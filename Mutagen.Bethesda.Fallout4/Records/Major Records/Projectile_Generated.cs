@@ -177,16 +177,19 @@ namespace Mutagen.Bethesda.Fallout4
         public Projectile.Flag Flags { get; set; } = default(Projectile.Flag);
         #endregion
         #region Type
-        public Projectile.TypeEnum Type { get; set; } = default(Projectile.TypeEnum);
+        public static readonly Projectile.TypeEnum TypeDefault = Projectile.TypeEnum.Missile;
+        public Projectile.TypeEnum Type { get; set; } = TypeDefault;
         #endregion
         #region Gravity
         public Single Gravity { get; set; } = default(Single);
         #endregion
         #region Speed
-        public Single Speed { get; set; } = default(Single);
+        public static readonly Single SpeedDefault = 1000;
+        public Single Speed { get; set; } = SpeedDefault;
         #endregion
         #region Range
-        public Single Range { get; set; } = default(Single);
+        public static readonly Single RangeDefault = 4000;
+        public Single Range { get; set; } = RangeDefault;
         #endregion
         #region Light
         private readonly IFormLink<ILightGetter> _Light = new FormLink<ILightGetter>();
@@ -2240,10 +2243,10 @@ namespace Mutagen.Bethesda.Fallout4
             item.Destructible = null;
             item.Unused = default;
             item.Flags = default(Projectile.Flag);
-            item.Type = default(Projectile.TypeEnum);
+            item.Type = Projectile.TypeDefault;
             item.Gravity = default(Single);
-            item.Speed = default(Single);
-            item.Range = default(Single);
+            item.Speed = Projectile.SpeedDefault;
+            item.Range = Projectile.RangeDefault;
             item.Light.Clear();
             item.MuzzleFlash.Clear();
             item.ExplosionAltTriggerProximity = default(Single);
@@ -3987,7 +3990,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region Type
         private int _TypeLocation => _DNAMLocation!.Value.Min + 0x2;
         private bool _Type_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _TypeLocation + 1 >= 2;
-        public Projectile.TypeEnum Type => _Type_IsSet ? EnumBinaryTranslation<Projectile.TypeEnum, MutagenFrame, MutagenWriter>.ConvertNarrow(BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Span.Slice(_TypeLocation, 0x2)), 2) : default(Projectile.TypeEnum);
+        public Projectile.TypeEnum Type => _Type_IsSet ? EnumBinaryTranslation<Projectile.TypeEnum, MutagenFrame, MutagenWriter>.ConvertNarrow(BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Span.Slice(_TypeLocation, 0x2)), 2) : Projectile.TypeDefault;
         #endregion
         #region Gravity
         private int _GravityLocation => _DNAMLocation!.Value.Min + 0x4;
@@ -3997,12 +4000,12 @@ namespace Mutagen.Bethesda.Fallout4
         #region Speed
         private int _SpeedLocation => _DNAMLocation!.Value.Min + 0x8;
         private bool _Speed_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _SpeedLocation + 1 >= 4;
-        public Single Speed => _Speed_IsSet ? _recordData.Slice(_SpeedLocation, 4).Float() : default(Single);
+        public Single Speed => _Speed_IsSet ? _recordData.Slice(_SpeedLocation, 4).Float() : Projectile.SpeedDefault;
         #endregion
         #region Range
         private int _RangeLocation => _DNAMLocation!.Value.Min + 0xC;
         private bool _Range_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _RangeLocation + 1 >= 4;
-        public Single Range => _Range_IsSet ? _recordData.Slice(_RangeLocation, 4).Float() : default(Single);
+        public Single Range => _Range_IsSet ? _recordData.Slice(_RangeLocation, 4).Float() : Projectile.RangeDefault;
         #endregion
         #region Light
         private int _LightLocation => _DNAMLocation!.Value.Min + 0x10;

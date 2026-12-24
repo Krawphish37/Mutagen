@@ -2142,9 +2142,9 @@ namespace Mutagen.Bethesda.Skyrim
                 writer: writer,
                 item: item.StartPhase,
                 header: translationParams.ConvertToCustom(RecordTypes.SNAM));
-            UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+            UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.EndPhase,
+                item: item.EndPhase ?? default,
                 header: translationParams.ConvertToCustom(RecordTypes.ENAM));
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,

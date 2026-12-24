@@ -260,10 +260,8 @@
     <Property name="Width" type="Single" field="Float" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="Height" type="Single" field="Float" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="Position" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="8" length="12" />
-    <Property name="RotationQ1" type="Single" field="Float" nullable="false" binary="Normal" offset="20" length="4" />
-    <Property name="RotationQ2" type="Single" field="Float" nullable="false" binary="Normal" offset="24" length="4" />
-    <Property name="RotationQ3" type="Single" field="Float" nullable="false" binary="Normal" offset="28" length="4" />
-    <Property name="RotationQ4" type="Single" field="Float" nullable="false" binary="Normal" offset="32" length="4" />
+    <Property name="RotationAxis" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="20" length="12" />
+    <Property name="RotationAngle" type="Single" field="Float" nullable="false" binary="Normal" offset="32" length="4" />
   </Object>
   <Object name="CameraPath" baseClass="Fallout3MajorRecord" objType="Record" recordTypes="CPTH">
     <Property name="Conditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="false" binary="Normal" subrecords="CTDA" />
@@ -804,6 +802,7 @@
     <Property name="Speaker" type="IFormLinkNullable&lt;INpcSpawnGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="ANAM" />
     <Property name="ActorValuePerk" type="IFormLinkNullable&lt;IActorValueOrPerkGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="KNAM" />
     <Property name="SpeechChallenge" type="DialogResponses.SpeechChallengeEnum" field="Enum" nullable="true" binary="Normal" subrecords="DNAM" />
+    <Property name="MajorFlags" type="DialogResponses.MajorFlag" derived="majorFlag" from="MajorRecordFlagsRaw" />
   </Object>
   <Object name="DialogResponsesData" objType="Subrecord" recordTypes="DATA">
     <Property name="Type" type="DialogResponses.InfoType" field="Enum" nullable="false" binary="Normal" offset="0" length="1" />
@@ -1283,7 +1282,7 @@
     <Property name="AngleThreshold" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="8" length="4" />
     <Property name="PlacementRadius" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="12" length="4" />
     <Property name="SoundLevel" type="SoundLevel" field="Enum" nullable="false" binary="Normal" data="DATA" offset="16" length="4" />
-    <Property name="NoDecalData" type="Boolean" field="Bool" nullable="false" binary="Normal" data="DATA" offset="20" length="4" />
+    <Property name="NoDecalData" type="Boolean" field="Bool" nullable="false" binary="Custom" data="DATA" offset="20" length="4" reader="NoDecalData" />
     <Property name="Decal" type="Decal" field="Loqui" nullable="true" binary="Normal" subrecords="DODT" />
     <Property name="TextureSet" type="IFormLinkNullable&lt;ITextureSetGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="DNAM" />
     <Property name="Sound1" type="IFormLinkNullable&lt;ISoundGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="SNAM" />
@@ -2643,7 +2642,7 @@
     <Property name="Unknown" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="RefCount" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="CompiledSize" type="Int32" field="Int32" nullable="false" binary="Custom" offset="8" length="4" reader="CompiledSize" derivative="true" />
-    <Property name="VariableCount" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="12" length="4" />
+    <Property name="LastVariableIndex" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="12" length="4" />
     <Property name="Type" type="ScriptFields.ScriptType" field="Enum" nullable="false" binary="Normal" offset="16" length="2" />
     <Property name="Enabled" type="UInt16" field="UInt16" nullable="false" binary="Normal" offset="18" length="2" />
   </Object>

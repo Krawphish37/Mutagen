@@ -80,7 +80,8 @@ namespace Mutagen.Bethesda.Starfield
         public Single FogClipDistance { get; set; } = default(Single);
         #endregion
         #region FogPower
-        public Single FogPower { get; set; } = default(Single);
+        public static readonly Single FogPowerDefault = 1;
+        public Single FogPower { get; set; } = FogPowerDefault;
         #endregion
         #region FogFarColor
         public Color FogFarColor { get; set; } = default(Color);
@@ -110,7 +111,8 @@ namespace Mutagen.Bethesda.Starfield
         public Color ForColorHighFar { get; set; } = default(Color);
         #endregion
         #region HighDensityScale
-        public Single HighDensityScale { get; set; } = default(Single);
+        public static readonly Single HighDensityScaleDefault = 1;
+        public Single HighDensityScale { get; set; } = HighDensityScaleDefault;
         #endregion
         #region FogNearScale
         public Single FogNearScale { get; set; } = default(Single);
@@ -1675,7 +1677,7 @@ namespace Mutagen.Bethesda.Starfield
             item.DirectionalRotationZ = default(Int32);
             item.DirectionalFade = default(Single);
             item.FogClipDistance = default(Single);
-            item.FogPower = default(Single);
+            item.FogPower = CellLighting.FogPowerDefault;
             item.FogFarColor = default(Color);
             item.FogMax = default(Single);
             item.LightFadeBegin = default(Single);
@@ -1685,7 +1687,7 @@ namespace Mutagen.Bethesda.Starfield
             item.NearHeightRange = default(Single);
             item.ForColorHighNear = default(Color);
             item.ForColorHighFar = default(Color);
-            item.HighDensityScale = default(Single);
+            item.HighDensityScale = CellLighting.HighDensityScaleDefault;
             item.FogNearScale = default(Single);
             item.FogFarScale = default(Single);
             item.FogHighNearScale = default(Single);

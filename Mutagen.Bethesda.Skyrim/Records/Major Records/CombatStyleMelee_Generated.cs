@@ -73,7 +73,8 @@ namespace Mutagen.Bethesda.Skyrim
         public Single BashPowerAttackMult { get; set; } = default(Single);
         #endregion
         #region SpecialAttackMult
-        public Single SpecialAttackMult { get; set; } = default(Single);
+        public static readonly Single SpecialAttackMultDefault = 0.1f;
+        public Single SpecialAttackMult { get; set; } = SpecialAttackMultDefault;
         #endregion
 
         #region To String
@@ -634,7 +635,7 @@ namespace Mutagen.Bethesda.Skyrim
         private CombatStyleMelee.VersioningBreaks VersioningPassed()
         {
             var passed = default(CombatStyleMelee.VersioningBreaks);
-            if (this.SpecialAttackMult != default)
+            if (this.SpecialAttackMult != SpecialAttackMultDefault)
             {
                 passed = CombatStyleMelee.VersioningBreaks.Break0;
             }
@@ -1008,7 +1009,7 @@ namespace Mutagen.Bethesda.Skyrim
             item.BashRecoilMult = default(Single);
             item.BashAttackMult = default(Single);
             item.BashPowerAttackMult = default(Single);
-            item.SpecialAttackMult = default(Single);
+            item.SpecialAttackMult = CombatStyleMelee.SpecialAttackMultDefault;
         }
         
         #region Mutagen
@@ -1572,7 +1573,7 @@ namespace Mutagen.Bethesda.Skyrim
         public Single BashRecoilMult => _structData.Slice(0x10, 0x4).Float();
         public Single BashAttackMult => _structData.Slice(0x14, 0x4).Float();
         public Single BashPowerAttackMult => _structData.Slice(0x18, 0x4).Float();
-        public Single SpecialAttackMult => _structData.Length <= 0x1C ? default(Single) : _structData.Slice(0x1C, 0x4).Float();
+        public Single SpecialAttackMult => _structData.Length <= 0x1C ? CombatStyleMelee.SpecialAttackMultDefault : _structData.Slice(0x1C, 0x4).Float();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

@@ -74,7 +74,8 @@ namespace Mutagen.Bethesda.Skyrim
         public Color Specular { get; set; } = default(Color);
         #endregion
         #region Scale
-        public Single Scale { get; set; } = default(Single);
+        public static readonly Single ScaleDefault = 1;
+        public Single Scale { get; set; } = ScaleDefault;
         #endregion
 
         #region To String
@@ -636,7 +637,7 @@ namespace Mutagen.Bethesda.Skyrim
         {
             var passed = default(AmbientColors.VersioningBreaks);
             if (this.Specular.ToArgb() != 0
-                || this.Scale != default)
+                || this.Scale != ScaleDefault)
             {
                 passed = AmbientColors.VersioningBreaks.Break0;
             }
@@ -1003,7 +1004,7 @@ namespace Mutagen.Bethesda.Skyrim
             item.DirectionalZPlus = default(Color);
             item.DirectionalZMinus = default(Color);
             item.Specular = default(Color);
-            item.Scale = default(Single);
+            item.Scale = AmbientColors.ScaleDefault;
         }
         
         #region Mutagen
@@ -1563,7 +1564,7 @@ namespace Mutagen.Bethesda.Skyrim
         public Color DirectionalZPlus => _structData.Slice(0x10, 0x4).ReadColor(ColorBinaryType.Alpha);
         public Color DirectionalZMinus => _structData.Slice(0x14, 0x4).ReadColor(ColorBinaryType.Alpha);
         public Color Specular => _structData.Length <= 0x18 ? default(Color) : _structData.Slice(0x18, 0x4).ReadColor(ColorBinaryType.Alpha);
-        public Single Scale => _structData.Length <= 0x1C ? default(Single) : _structData.Slice(0x1C, 0x4).Float();
+        public Single Scale => _structData.Length <= 0x1C ? AmbientColors.ScaleDefault : _structData.Slice(0x1C, 0x4).Float();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

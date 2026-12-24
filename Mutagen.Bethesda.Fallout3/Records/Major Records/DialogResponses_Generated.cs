@@ -1472,6 +1472,11 @@ namespace Mutagen.Bethesda.Fallout3
 
         protected override Type LinkType => typeof(IDialogResponses);
 
+        public MajorFlag MajorFlags
+        {
+            get => (MajorFlag)this.MajorRecordFlagsRaw;
+            set => this.MajorRecordFlagsRaw = (int)value;
+        }
         #region Equals and Hash
         public override bool Equals(object? obj)
         {
@@ -1573,6 +1578,10 @@ namespace Mutagen.Bethesda.Fallout3
         new IFormLinkNullable<INpcSpawnGetter> Speaker { get; set; }
         new IFormLinkNullable<IActorValueOrPerkGetter> ActorValuePerk { get; set; }
         new DialogResponses.SpeechChallengeEnum? SpeechChallenge { get; set; }
+        #region Mutagen
+        new DialogResponses.MajorFlag MajorFlags { get; set; }
+        #endregion
+
     }
 
     public partial interface IDialogResponsesInternal :
@@ -1608,6 +1617,10 @@ namespace Mutagen.Bethesda.Fallout3
         IFormLinkNullableGetter<INpcSpawnGetter> Speaker { get; }
         IFormLinkNullableGetter<IActorValueOrPerkGetter> ActorValuePerk { get; }
         DialogResponses.SpeechChallengeEnum? SpeechChallenge { get; }
+
+        #region Mutagen
+        DialogResponses.MajorFlag MajorFlags { get; }
+        #endregion
 
     }
 
@@ -3195,11 +3208,15 @@ namespace Mutagen.Bethesda.Fallout3
                 header: translationParams.ConvertToCustom(RecordTypes.DNAM));
         }
 
+        internal static partial bool CustomBinaryWrite(
+            MutagenWriter writer,
+            IDialogResponsesGetter item);
         public void Write(
             MutagenWriter writer,
             IDialogResponsesGetter item,
             TypedWriteParams translationParams)
         {
+            if (CustomBinaryWrite(writer, item)) return;
             PluginUtilityTranslation.WriteMajorRecord(
                 writer: writer,
                 item: item,
@@ -3485,6 +3502,7 @@ namespace Mutagen.Bethesda.Fallout3
         }
         protected override Type LinkType => typeof(IDialogResponsesGetter);
 
+        public DialogResponses.MajorFlag MajorFlags => (DialogResponses.MajorFlag)this.MajorRecordFlagsRaw;
 
         #region Data
         private RangeInt32? _DataLocation;

@@ -65,17 +65,6 @@ namespace Mutagen.Bethesda.Skyrim
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         ISoundOutputDataGetter? ISoundOutputModelGetter.Data => this.Data;
         #endregion
-        #region FNAM
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _FNAM;
-        public MemorySlice<Byte>? FNAM
-        {
-            get => this._FNAM;
-            set => this._FNAM = value;
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? ISoundOutputModelGetter.FNAM => this.FNAM;
-        #endregion
         #region Type
         public SoundOutputModel.TypeEnum? Type { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -91,17 +80,6 @@ namespace Mutagen.Bethesda.Skyrim
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         ReadOnlyMemorySlice<Byte>? ISoundOutputModelGetter.CNAM => this.CNAM;
-        #endregion
-        #region SNAM
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _SNAM;
-        public MemorySlice<Byte>? SNAM
-        {
-            get => this._SNAM;
-            set => this._SNAM = value;
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? ISoundOutputModelGetter.SNAM => this.SNAM;
         #endregion
         #region OutputChannels
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -151,10 +129,8 @@ namespace Mutagen.Bethesda.Skyrim
             : base(initialValue)
             {
                 this.Data = new MaskItem<TItem, SoundOutputData.Mask<TItem>?>(initialValue, new SoundOutputData.Mask<TItem>(initialValue));
-                this.FNAM = initialValue;
                 this.Type = initialValue;
                 this.CNAM = initialValue;
-                this.SNAM = initialValue;
                 this.OutputChannels = new MaskItem<TItem, SoundOutputChannels.Mask<TItem>?>(initialValue, new SoundOutputChannels.Mask<TItem>(initialValue));
                 this.Attenuation = new MaskItem<TItem, SoundOutputAttenuation.Mask<TItem>?>(initialValue, new SoundOutputAttenuation.Mask<TItem>(initialValue));
             }
@@ -171,10 +147,8 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem Version2,
                 TItem SkyrimMajorRecordFlags,
                 TItem Data,
-                TItem FNAM,
                 TItem Type,
                 TItem CNAM,
-                TItem SNAM,
                 TItem OutputChannels,
                 TItem Attenuation)
             : base(
@@ -190,10 +164,8 @@ namespace Mutagen.Bethesda.Skyrim
                 SkyrimMajorRecordFlags: SkyrimMajorRecordFlags)
             {
                 this.Data = new MaskItem<TItem, SoundOutputData.Mask<TItem>?>(Data, new SoundOutputData.Mask<TItem>(Data));
-                this.FNAM = FNAM;
                 this.Type = Type;
                 this.CNAM = CNAM;
-                this.SNAM = SNAM;
                 this.OutputChannels = new MaskItem<TItem, SoundOutputChannels.Mask<TItem>?>(OutputChannels, new SoundOutputChannels.Mask<TItem>(OutputChannels));
                 this.Attenuation = new MaskItem<TItem, SoundOutputAttenuation.Mask<TItem>?>(Attenuation, new SoundOutputAttenuation.Mask<TItem>(Attenuation));
             }
@@ -208,10 +180,8 @@ namespace Mutagen.Bethesda.Skyrim
 
             #region Members
             public MaskItem<TItem, SoundOutputData.Mask<TItem>?>? Data { get; set; }
-            public TItem FNAM;
             public TItem Type;
             public TItem CNAM;
-            public TItem SNAM;
             public MaskItem<TItem, SoundOutputChannels.Mask<TItem>?>? OutputChannels { get; set; }
             public MaskItem<TItem, SoundOutputAttenuation.Mask<TItem>?>? Attenuation { get; set; }
             #endregion
@@ -228,10 +198,8 @@ namespace Mutagen.Bethesda.Skyrim
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
                 if (!object.Equals(this.Data, rhs.Data)) return false;
-                if (!object.Equals(this.FNAM, rhs.FNAM)) return false;
                 if (!object.Equals(this.Type, rhs.Type)) return false;
                 if (!object.Equals(this.CNAM, rhs.CNAM)) return false;
-                if (!object.Equals(this.SNAM, rhs.SNAM)) return false;
                 if (!object.Equals(this.OutputChannels, rhs.OutputChannels)) return false;
                 if (!object.Equals(this.Attenuation, rhs.Attenuation)) return false;
                 return true;
@@ -240,10 +208,8 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 var hash = new HashCode();
                 hash.Add(this.Data);
-                hash.Add(this.FNAM);
                 hash.Add(this.Type);
                 hash.Add(this.CNAM);
-                hash.Add(this.SNAM);
                 hash.Add(this.OutputChannels);
                 hash.Add(this.Attenuation);
                 hash.Add(base.GetHashCode());
@@ -261,10 +227,8 @@ namespace Mutagen.Bethesda.Skyrim
                     if (!eval(this.Data.Overall)) return false;
                     if (this.Data.Specific != null && !this.Data.Specific.All(eval)) return false;
                 }
-                if (!eval(this.FNAM)) return false;
                 if (!eval(this.Type)) return false;
                 if (!eval(this.CNAM)) return false;
-                if (!eval(this.SNAM)) return false;
                 if (OutputChannels != null)
                 {
                     if (!eval(this.OutputChannels.Overall)) return false;
@@ -288,10 +252,8 @@ namespace Mutagen.Bethesda.Skyrim
                     if (eval(this.Data.Overall)) return true;
                     if (this.Data.Specific != null && this.Data.Specific.Any(eval)) return true;
                 }
-                if (eval(this.FNAM)) return true;
                 if (eval(this.Type)) return true;
                 if (eval(this.CNAM)) return true;
-                if (eval(this.SNAM)) return true;
                 if (OutputChannels != null)
                 {
                     if (eval(this.OutputChannels.Overall)) return true;
@@ -318,10 +280,8 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 base.Translate_InternalFill(obj, eval);
                 obj.Data = this.Data == null ? null : new MaskItem<R, SoundOutputData.Mask<R>?>(eval(this.Data.Overall), this.Data.Specific?.Translate(eval));
-                obj.FNAM = eval(this.FNAM);
                 obj.Type = eval(this.Type);
                 obj.CNAM = eval(this.CNAM);
-                obj.SNAM = eval(this.SNAM);
                 obj.OutputChannels = this.OutputChannels == null ? null : new MaskItem<R, SoundOutputChannels.Mask<R>?>(eval(this.OutputChannels.Overall), this.OutputChannels.Specific?.Translate(eval));
                 obj.Attenuation = this.Attenuation == null ? null : new MaskItem<R, SoundOutputAttenuation.Mask<R>?>(eval(this.Attenuation.Overall), this.Attenuation.Specific?.Translate(eval));
             }
@@ -346,10 +306,6 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         Data?.Print(sb);
                     }
-                    if (printMask?.FNAM ?? true)
-                    {
-                        sb.AppendItem(FNAM, "FNAM");
-                    }
                     if (printMask?.Type ?? true)
                     {
                         sb.AppendItem(Type, "Type");
@@ -357,10 +313,6 @@ namespace Mutagen.Bethesda.Skyrim
                     if (printMask?.CNAM ?? true)
                     {
                         sb.AppendItem(CNAM, "CNAM");
-                    }
-                    if (printMask?.SNAM ?? true)
-                    {
-                        sb.AppendItem(SNAM, "SNAM");
                     }
                     if (printMask?.OutputChannels?.Overall ?? true)
                     {
@@ -382,10 +334,8 @@ namespace Mutagen.Bethesda.Skyrim
         {
             #region Members
             public MaskItem<Exception?, SoundOutputData.ErrorMask?>? Data;
-            public Exception? FNAM;
             public Exception? Type;
             public Exception? CNAM;
-            public Exception? SNAM;
             public MaskItem<Exception?, SoundOutputChannels.ErrorMask?>? OutputChannels;
             public MaskItem<Exception?, SoundOutputAttenuation.ErrorMask?>? Attenuation;
             #endregion
@@ -398,14 +348,10 @@ namespace Mutagen.Bethesda.Skyrim
                 {
                     case SoundOutputModel_FieldIndex.Data:
                         return Data;
-                    case SoundOutputModel_FieldIndex.FNAM:
-                        return FNAM;
                     case SoundOutputModel_FieldIndex.Type:
                         return Type;
                     case SoundOutputModel_FieldIndex.CNAM:
                         return CNAM;
-                    case SoundOutputModel_FieldIndex.SNAM:
-                        return SNAM;
                     case SoundOutputModel_FieldIndex.OutputChannels:
                         return OutputChannels;
                     case SoundOutputModel_FieldIndex.Attenuation:
@@ -423,17 +369,11 @@ namespace Mutagen.Bethesda.Skyrim
                     case SoundOutputModel_FieldIndex.Data:
                         this.Data = new MaskItem<Exception?, SoundOutputData.ErrorMask?>(ex, null);
                         break;
-                    case SoundOutputModel_FieldIndex.FNAM:
-                        this.FNAM = ex;
-                        break;
                     case SoundOutputModel_FieldIndex.Type:
                         this.Type = ex;
                         break;
                     case SoundOutputModel_FieldIndex.CNAM:
                         this.CNAM = ex;
-                        break;
-                    case SoundOutputModel_FieldIndex.SNAM:
-                        this.SNAM = ex;
                         break;
                     case SoundOutputModel_FieldIndex.OutputChannels:
                         this.OutputChannels = new MaskItem<Exception?, SoundOutputChannels.ErrorMask?>(ex, null);
@@ -455,17 +395,11 @@ namespace Mutagen.Bethesda.Skyrim
                     case SoundOutputModel_FieldIndex.Data:
                         this.Data = (MaskItem<Exception?, SoundOutputData.ErrorMask?>?)obj;
                         break;
-                    case SoundOutputModel_FieldIndex.FNAM:
-                        this.FNAM = (Exception?)obj;
-                        break;
                     case SoundOutputModel_FieldIndex.Type:
                         this.Type = (Exception?)obj;
                         break;
                     case SoundOutputModel_FieldIndex.CNAM:
                         this.CNAM = (Exception?)obj;
-                        break;
-                    case SoundOutputModel_FieldIndex.SNAM:
-                        this.SNAM = (Exception?)obj;
                         break;
                     case SoundOutputModel_FieldIndex.OutputChannels:
                         this.OutputChannels = (MaskItem<Exception?, SoundOutputChannels.ErrorMask?>?)obj;
@@ -483,10 +417,8 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 if (Overall != null) return true;
                 if (Data != null) return true;
-                if (FNAM != null) return true;
                 if (Type != null) return true;
                 if (CNAM != null) return true;
-                if (SNAM != null) return true;
                 if (OutputChannels != null) return true;
                 if (Attenuation != null) return true;
                 return false;
@@ -517,16 +449,10 @@ namespace Mutagen.Bethesda.Skyrim
                 base.PrintFillInternal(sb);
                 Data?.Print(sb);
                 {
-                    sb.AppendItem(FNAM, "FNAM");
-                }
-                {
                     sb.AppendItem(Type, "Type");
                 }
                 {
                     sb.AppendItem(CNAM, "CNAM");
-                }
-                {
-                    sb.AppendItem(SNAM, "SNAM");
                 }
                 OutputChannels?.Print(sb);
                 Attenuation?.Print(sb);
@@ -539,10 +465,8 @@ namespace Mutagen.Bethesda.Skyrim
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.Data = this.Data.Combine(rhs.Data, (l, r) => l.Combine(r));
-                ret.FNAM = this.FNAM.Combine(rhs.FNAM);
                 ret.Type = this.Type.Combine(rhs.Type);
                 ret.CNAM = this.CNAM.Combine(rhs.CNAM);
-                ret.SNAM = this.SNAM.Combine(rhs.SNAM);
                 ret.OutputChannels = this.OutputChannels.Combine(rhs.OutputChannels, (l, r) => l.Combine(r));
                 ret.Attenuation = this.Attenuation.Combine(rhs.Attenuation, (l, r) => l.Combine(r));
                 return ret;
@@ -568,10 +492,8 @@ namespace Mutagen.Bethesda.Skyrim
         {
             #region Members
             public SoundOutputData.TranslationMask? Data;
-            public bool FNAM;
             public bool Type;
             public bool CNAM;
-            public bool SNAM;
             public SoundOutputChannels.TranslationMask? OutputChannels;
             public SoundOutputAttenuation.TranslationMask? Attenuation;
             #endregion
@@ -582,10 +504,8 @@ namespace Mutagen.Bethesda.Skyrim
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
-                this.FNAM = defaultOn;
                 this.Type = defaultOn;
                 this.CNAM = defaultOn;
-                this.SNAM = defaultOn;
             }
 
             #endregion
@@ -594,10 +514,8 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 base.GetCrystal(ret);
                 ret.Add((Data != null ? Data.OnOverall : DefaultOn, Data?.GetCrystal()));
-                ret.Add((FNAM, null));
                 ret.Add((Type, null));
                 ret.Add((CNAM, null));
-                ret.Add((SNAM, null));
                 ret.Add((OutputChannels != null ? OutputChannels.OnOverall : DefaultOn, OutputChannels?.GetCrystal()));
                 ret.Add((Attenuation != null ? Attenuation.OnOverall : DefaultOn, Attenuation?.GetCrystal()));
             }
@@ -745,10 +663,8 @@ namespace Mutagen.Bethesda.Skyrim
         ISoundOutputModelGetter
     {
         new SoundOutputData? Data { get; set; }
-        new MemorySlice<Byte>? FNAM { get; set; }
         new SoundOutputModel.TypeEnum? Type { get; set; }
         new MemorySlice<Byte>? CNAM { get; set; }
-        new MemorySlice<Byte>? SNAM { get; set; }
         new SoundOutputChannels? OutputChannels { get; set; }
         new SoundOutputAttenuation? Attenuation { get; set; }
     }
@@ -769,10 +685,8 @@ namespace Mutagen.Bethesda.Skyrim
     {
         static new ILoquiRegistration StaticRegistration => SoundOutputModel_Registration.Instance;
         ISoundOutputDataGetter? Data { get; }
-        ReadOnlyMemorySlice<Byte>? FNAM { get; }
         SoundOutputModel.TypeEnum? Type { get; }
         ReadOnlyMemorySlice<Byte>? CNAM { get; }
-        ReadOnlyMemorySlice<Byte>? SNAM { get; }
         ISoundOutputChannelsGetter? OutputChannels { get; }
         ISoundOutputAttenuationGetter? Attenuation { get; }
 
@@ -955,12 +869,10 @@ namespace Mutagen.Bethesda.Skyrim
         Version2 = 8,
         SkyrimMajorRecordFlags = 9,
         Data = 10,
-        FNAM = 11,
-        Type = 12,
-        CNAM = 13,
-        SNAM = 14,
-        OutputChannels = 15,
-        Attenuation = 16,
+        Type = 11,
+        CNAM = 12,
+        OutputChannels = 13,
+        Attenuation = 14,
     }
     #endregion
 
@@ -971,9 +883,9 @@ namespace Mutagen.Bethesda.Skyrim
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Skyrim.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 7;
+        public const ushort AdditionalFieldCount = 5;
 
-        public const ushort FieldCount = 17;
+        public const ushort FieldCount = 15;
 
         public static readonly Type MaskType = typeof(SoundOutputModel.Mask<>);
 
@@ -1058,10 +970,8 @@ namespace Mutagen.Bethesda.Skyrim
         {
             ClearPartial();
             item.Data = null;
-            item.FNAM = default;
             item.Type = default;
             item.CNAM = default;
-            item.SNAM = default;
             item.OutputChannels = null;
             item.Attenuation = null;
             base.Clear(item);
@@ -1153,10 +1063,8 @@ namespace Mutagen.Bethesda.Skyrim
                 rhs.Data,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.FNAM = MemorySliceExt.SequenceEqual(item.FNAM, rhs.FNAM);
             ret.Type = item.Type == rhs.Type;
             ret.CNAM = MemorySliceExt.SequenceEqual(item.CNAM, rhs.CNAM);
-            ret.SNAM = MemorySliceExt.SequenceEqual(item.SNAM, rhs.SNAM);
             ret.OutputChannels = EqualsMaskHelper.EqualsHelper(
                 item.OutputChannels,
                 rhs.OutputChannels,
@@ -1221,11 +1129,6 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 DataItem?.Print(sb, "Data");
             }
-            if ((printMask?.FNAM ?? true)
-                && item.FNAM is {} FNAMItem)
-            {
-                sb.AppendLine($"FNAM => {SpanExt.ToHexString(FNAMItem)}");
-            }
             if ((printMask?.Type ?? true)
                 && item.Type is {} TypeItem)
             {
@@ -1235,11 +1138,6 @@ namespace Mutagen.Bethesda.Skyrim
                 && item.CNAM is {} CNAMItem)
             {
                 sb.AppendLine($"CNAM => {SpanExt.ToHexString(CNAMItem)}");
-            }
-            if ((printMask?.SNAM ?? true)
-                && item.SNAM is {} SNAMItem)
-            {
-                sb.AppendLine($"SNAM => {SpanExt.ToHexString(SNAMItem)}");
             }
             if ((printMask?.OutputChannels?.Overall ?? true)
                 && item.OutputChannels is {} OutputChannelsItem)
@@ -1321,10 +1219,6 @@ namespace Mutagen.Bethesda.Skyrim
                 }
                 else if (!isDataEqual) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)SoundOutputModel_FieldIndex.FNAM) ?? true))
-            {
-                if (!MemorySliceExt.SequenceEqual(lhs.FNAM, rhs.FNAM)) return false;
-            }
             if ((equalsMask?.GetShouldTranslate((int)SoundOutputModel_FieldIndex.Type) ?? true))
             {
                 if (lhs.Type != rhs.Type) return false;
@@ -1332,10 +1226,6 @@ namespace Mutagen.Bethesda.Skyrim
             if ((equalsMask?.GetShouldTranslate((int)SoundOutputModel_FieldIndex.CNAM) ?? true))
             {
                 if (!MemorySliceExt.SequenceEqual(lhs.CNAM, rhs.CNAM)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)SoundOutputModel_FieldIndex.SNAM) ?? true))
-            {
-                if (!MemorySliceExt.SequenceEqual(lhs.SNAM, rhs.SNAM)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)SoundOutputModel_FieldIndex.OutputChannels) ?? true))
             {
@@ -1385,10 +1275,6 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 hash.Add(Dataitem);
             }
-            if (item.FNAM is {} FNAMItem)
-            {
-                hash.AddBytes(FNAMItem);
-            }
             if (item.Type is {} Typeitem)
             {
                 hash.Add(Typeitem);
@@ -1396,10 +1282,6 @@ namespace Mutagen.Bethesda.Skyrim
             if (item.CNAM is {} CNAMItem)
             {
                 hash.AddBytes(CNAMItem);
-            }
-            if (item.SNAM is {} SNAMItem)
-            {
-                hash.AddBytes(SNAMItem);
             }
             if (item.OutputChannels is {} OutputChannelsitem)
             {
@@ -1560,17 +1442,6 @@ namespace Mutagen.Bethesda.Skyrim
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)SoundOutputModel_FieldIndex.FNAM) ?? true))
-            {
-                if(rhs.FNAM is {} FNAMrhs)
-                {
-                    item.FNAM = FNAMrhs.ToArray();
-                }
-                else
-                {
-                    item.FNAM = default;
-                }
-            }
             if ((copyMask?.GetShouldTranslate((int)SoundOutputModel_FieldIndex.Type) ?? true))
             {
                 item.Type = rhs.Type;
@@ -1584,17 +1455,6 @@ namespace Mutagen.Bethesda.Skyrim
                 else
                 {
                     item.CNAM = default;
-                }
-            }
-            if ((copyMask?.GetShouldTranslate((int)SoundOutputModel_FieldIndex.SNAM) ?? true))
-            {
-                if(rhs.SNAM is {} SNAMrhs)
-                {
-                    item.SNAM = SNAMrhs.ToArray();
-                }
-                else
-                {
-                    item.SNAM = default;
                 }
             }
             if ((copyMask?.GetShouldTranslate((int)SoundOutputModel_FieldIndex.OutputChannels) ?? true))
@@ -1838,17 +1698,12 @@ namespace Mutagen.Bethesda.Skyrim
                 item: item,
                 writer: writer,
                 translationParams: translationParams);
-            if (item.Data is {} DataItem)
-            {
-                ((SoundOutputDataBinaryWriteTranslation)((IBinaryItem)DataItem).BinaryWriteTranslator).Write(
-                    item: DataItem,
-                    writer: writer,
-                    translationParams: translationParams);
-            }
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            SoundOutputModelBinaryWriteTranslation.WriteBinaryData(
                 writer: writer,
-                item: item.FNAM,
-                header: translationParams.ConvertToCustom(RecordTypes.FNAM));
+                item: item);
+            SoundOutputModelBinaryWriteTranslation.WriteBinaryOlderData(
+                writer: writer,
+                item: item);
             EnumBinaryTranslation<SoundOutputModel.TypeEnum, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer,
                 item.Type,
@@ -1858,17 +1713,12 @@ namespace Mutagen.Bethesda.Skyrim
                 writer: writer,
                 item: item.CNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.CNAM));
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            SoundOutputModelBinaryWriteTranslation.WriteBinaryOlderOutputChannels(
                 writer: writer,
-                item: item.SNAM,
-                header: translationParams.ConvertToCustom(RecordTypes.SNAM));
-            if (item.OutputChannels is {} OutputChannelsItem)
-            {
-                ((SoundOutputChannelsBinaryWriteTranslation)((IBinaryItem)OutputChannelsItem).BinaryWriteTranslator).Write(
-                    item: OutputChannelsItem,
-                    writer: writer,
-                    translationParams: translationParams);
-            }
+                item: item);
+            SoundOutputModelBinaryWriteTranslation.WriteBinaryOutputChannels(
+                writer: writer,
+                item: item);
             if (item.Attenuation is {} AttenuationItem)
             {
                 ((SoundOutputAttenuationBinaryWriteTranslation)((IBinaryItem)AttenuationItem).BinaryWriteTranslator).Write(
@@ -1876,6 +1726,58 @@ namespace Mutagen.Bethesda.Skyrim
                     writer: writer,
                     translationParams: translationParams);
             }
+        }
+
+        public static partial void WriteBinaryDataCustom(
+            MutagenWriter writer,
+            ISoundOutputModelGetter item);
+
+        public static void WriteBinaryData(
+            MutagenWriter writer,
+            ISoundOutputModelGetter item)
+        {
+            WriteBinaryDataCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryOlderDataCustom(
+            MutagenWriter writer,
+            ISoundOutputModelGetter item);
+
+        public static void WriteBinaryOlderData(
+            MutagenWriter writer,
+            ISoundOutputModelGetter item)
+        {
+            WriteBinaryOlderDataCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryOlderOutputChannelsCustom(
+            MutagenWriter writer,
+            ISoundOutputModelGetter item);
+
+        public static void WriteBinaryOlderOutputChannels(
+            MutagenWriter writer,
+            ISoundOutputModelGetter item)
+        {
+            WriteBinaryOlderOutputChannelsCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryOutputChannelsCustom(
+            MutagenWriter writer,
+            ISoundOutputModelGetter item);
+
+        public static void WriteBinaryOutputChannels(
+            MutagenWriter writer,
+            ISoundOutputModelGetter item)
+        {
+            WriteBinaryOutputChannelsCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -1946,18 +1848,22 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 case RecordTypeInts.NAM1:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Data");
-                    item.Data = Mutagen.Bethesda.Skyrim.SoundOutputData.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Data");
+                    SoundOutputModelBinaryCreateTranslation.FillBinaryDataCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SoundOutputModel_FieldIndex.Data;
                 }
                 case RecordTypeInts.FNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FNAM");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.FNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "OlderData");
+                    return SoundOutputModelBinaryCreateTranslation.FillBinaryOlderDataCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)SoundOutputModel_FieldIndex.FNAM;
                 }
                 case RecordTypeInts.MNAM:
                 {
@@ -1979,16 +1885,20 @@ namespace Mutagen.Bethesda.Skyrim
                 }
                 case RecordTypeInts.SNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SNAM");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.SNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "OlderOutputChannels");
+                    return SoundOutputModelBinaryCreateTranslation.FillBinaryOlderOutputChannelsCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)SoundOutputModel_FieldIndex.SNAM;
                 }
                 case RecordTypeInts.ONAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "OutputChannels");
-                    item.OutputChannels = Mutagen.Bethesda.Skyrim.SoundOutputChannels.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "OutputChannels");
+                    SoundOutputModelBinaryCreateTranslation.FillBinaryOutputChannelsCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SoundOutputModel_FieldIndex.OutputChannels;
                 }
@@ -2010,6 +1920,26 @@ namespace Mutagen.Bethesda.Skyrim
                         translationParams: translationParams.WithNoConverter());
             }
         }
+
+        public static partial void FillBinaryDataCustom(
+            MutagenFrame frame,
+            ISoundOutputModelInternal item,
+            PreviousParse lastParsed);
+
+        public static partial ParseResult FillBinaryOlderDataCustom(
+            MutagenFrame frame,
+            ISoundOutputModelInternal item,
+            PreviousParse lastParsed);
+
+        public static partial ParseResult FillBinaryOlderOutputChannelsCustom(
+            MutagenFrame frame,
+            ISoundOutputModelInternal item,
+            PreviousParse lastParsed);
+
+        public static partial void FillBinaryOutputChannelsCustom(
+            MutagenFrame frame,
+            ISoundOutputModelInternal item,
+            PreviousParse lastParsed);
 
     }
 
@@ -2058,12 +1988,18 @@ namespace Mutagen.Bethesda.Skyrim
 
 
         #region Data
-        private RangeInt32? _DataLocation;
-        public ISoundOutputDataGetter? Data => _DataLocation.HasValue ? SoundOutputDataBinaryOverlay.SoundOutputDataFactory(_recordData.Slice(_DataLocation!.Value.Min), _package) : default;
+        partial void DataCustomParse(
+            OverlayStream stream,
+            int finalPos,
+            int offset);
+        public partial ISoundOutputDataGetter? GetDataCustom();
+        public ISoundOutputDataGetter? Data => GetDataCustom();
         #endregion
-        #region FNAM
-        private int? _FNAMLocation;
-        public ReadOnlyMemorySlice<Byte>? FNAM => _FNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _FNAMLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
+        #region OlderData
+        public partial ParseResult OlderDataCustomParse(
+            OverlayStream stream,
+            int offset,
+            PreviousParse lastParsed);
         #endregion
         #region Type
         private int? _TypeLocation;
@@ -2073,13 +2009,19 @@ namespace Mutagen.Bethesda.Skyrim
         private int? _CNAMLocation;
         public ReadOnlyMemorySlice<Byte>? CNAM => _CNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _CNAMLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
         #endregion
-        #region SNAM
-        private int? _SNAMLocation;
-        public ReadOnlyMemorySlice<Byte>? SNAM => _SNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _SNAMLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
+        #region OlderOutputChannels
+        public partial ParseResult OlderOutputChannelsCustomParse(
+            OverlayStream stream,
+            int offset,
+            PreviousParse lastParsed);
         #endregion
         #region OutputChannels
-        private RangeInt32? _OutputChannelsLocation;
-        public ISoundOutputChannelsGetter? OutputChannels => _OutputChannelsLocation.HasValue ? SoundOutputChannelsBinaryOverlay.SoundOutputChannelsFactory(_recordData.Slice(_OutputChannelsLocation!.Value.Min), _package) : default;
+        partial void OutputChannelsCustomParse(
+            OverlayStream stream,
+            int finalPos,
+            int offset);
+        public partial ISoundOutputChannelsGetter? GetOutputChannelsCustom();
+        public ISoundOutputChannelsGetter? OutputChannels => GetOutputChannelsCustom();
         #endregion
         #region Attenuation
         private RangeInt32? _AttenuationLocation;
@@ -2156,13 +2098,18 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 case RecordTypeInts.NAM1:
                 {
-                    _DataLocation = new RangeInt32((stream.Position - offset), finalPos - offset);
+                    DataCustomParse(
+                        stream,
+                        finalPos,
+                        offset);
                     return (int)SoundOutputModel_FieldIndex.Data;
                 }
                 case RecordTypeInts.FNAM:
                 {
-                    _FNAMLocation = (stream.Position - offset);
-                    return (int)SoundOutputModel_FieldIndex.FNAM;
+                    return OlderDataCustomParse(
+                        stream,
+                        offset,
+                        lastParsed: lastParsed);
                 }
                 case RecordTypeInts.MNAM:
                 {
@@ -2176,12 +2123,17 @@ namespace Mutagen.Bethesda.Skyrim
                 }
                 case RecordTypeInts.SNAM:
                 {
-                    _SNAMLocation = (stream.Position - offset);
-                    return (int)SoundOutputModel_FieldIndex.SNAM;
+                    return OlderOutputChannelsCustomParse(
+                        stream,
+                        offset,
+                        lastParsed: lastParsed);
                 }
                 case RecordTypeInts.ONAM:
                 {
-                    _OutputChannelsLocation = new RangeInt32((stream.Position - offset), finalPos - offset);
+                    OutputChannelsCustomParse(
+                        stream,
+                        finalPos,
+                        offset);
                     return (int)SoundOutputModel_FieldIndex.OutputChannels;
                 }
                 case RecordTypeInts.ANAM:

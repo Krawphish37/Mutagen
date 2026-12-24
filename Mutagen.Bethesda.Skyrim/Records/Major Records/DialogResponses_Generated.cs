@@ -77,17 +77,6 @@ namespace Mutagen.Bethesda.Skyrim
         IAVirtualMachineAdapter? IHaveVirtualMachineAdapter.VirtualMachineAdapter => this.VirtualMachineAdapter;
         #endregion
         #endregion
-        #region DATA
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _DATA;
-        public MemorySlice<Byte>? DATA
-        {
-            get => this._DATA;
-            set => this._DATA = value;
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? IDialogResponsesGetter.DATA => this.DATA;
-        #endregion
         #region Flags
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         private DialogResponseFlags? _Flags;
@@ -251,7 +240,6 @@ namespace Mutagen.Bethesda.Skyrim
             : base(initialValue)
             {
                 this.VirtualMachineAdapter = new MaskItem<TItem, DialogResponsesAdapter.Mask<TItem>?>(initialValue, new DialogResponsesAdapter.Mask<TItem>(initialValue));
-                this.DATA = initialValue;
                 this.Flags = new MaskItem<TItem, DialogResponseFlags.Mask<TItem>?>(initialValue, new DialogResponseFlags.Mask<TItem>(initialValue));
                 this.Topic = initialValue;
                 this.PreviousDialog = initialValue;
@@ -279,7 +267,6 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem Version2,
                 TItem SkyrimMajorRecordFlags,
                 TItem VirtualMachineAdapter,
-                TItem DATA,
                 TItem Flags,
                 TItem Topic,
                 TItem PreviousDialog,
@@ -306,7 +293,6 @@ namespace Mutagen.Bethesda.Skyrim
                 SkyrimMajorRecordFlags: SkyrimMajorRecordFlags)
             {
                 this.VirtualMachineAdapter = new MaskItem<TItem, DialogResponsesAdapter.Mask<TItem>?>(VirtualMachineAdapter, new DialogResponsesAdapter.Mask<TItem>(VirtualMachineAdapter));
-                this.DATA = DATA;
                 this.Flags = new MaskItem<TItem, DialogResponseFlags.Mask<TItem>?>(Flags, new DialogResponseFlags.Mask<TItem>(Flags));
                 this.Topic = Topic;
                 this.PreviousDialog = PreviousDialog;
@@ -332,7 +318,6 @@ namespace Mutagen.Bethesda.Skyrim
 
             #region Members
             public MaskItem<TItem, DialogResponsesAdapter.Mask<TItem>?>? VirtualMachineAdapter { get; set; }
-            public TItem DATA;
             public MaskItem<TItem, DialogResponseFlags.Mask<TItem>?>? Flags { get; set; }
             public TItem Topic;
             public TItem PreviousDialog;
@@ -360,7 +345,6 @@ namespace Mutagen.Bethesda.Skyrim
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
                 if (!object.Equals(this.VirtualMachineAdapter, rhs.VirtualMachineAdapter)) return false;
-                if (!object.Equals(this.DATA, rhs.DATA)) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
                 if (!object.Equals(this.Topic, rhs.Topic)) return false;
                 if (!object.Equals(this.PreviousDialog, rhs.PreviousDialog)) return false;
@@ -380,7 +364,6 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 var hash = new HashCode();
                 hash.Add(this.VirtualMachineAdapter);
-                hash.Add(this.DATA);
                 hash.Add(this.Flags);
                 hash.Add(this.Topic);
                 hash.Add(this.PreviousDialog);
@@ -409,7 +392,6 @@ namespace Mutagen.Bethesda.Skyrim
                     if (!eval(this.VirtualMachineAdapter.Overall)) return false;
                     if (this.VirtualMachineAdapter.Specific != null && !this.VirtualMachineAdapter.Specific.All(eval)) return false;
                 }
-                if (!eval(this.DATA)) return false;
                 if (Flags != null)
                 {
                     if (!eval(this.Flags.Overall)) return false;
@@ -483,7 +465,6 @@ namespace Mutagen.Bethesda.Skyrim
                     if (eval(this.VirtualMachineAdapter.Overall)) return true;
                     if (this.VirtualMachineAdapter.Specific != null && this.VirtualMachineAdapter.Specific.Any(eval)) return true;
                 }
-                if (eval(this.DATA)) return true;
                 if (Flags != null)
                 {
                     if (eval(this.Flags.Overall)) return true;
@@ -560,7 +541,6 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 base.Translate_InternalFill(obj, eval);
                 obj.VirtualMachineAdapter = this.VirtualMachineAdapter == null ? null : new MaskItem<R, DialogResponsesAdapter.Mask<R>?>(eval(this.VirtualMachineAdapter.Overall), this.VirtualMachineAdapter.Specific?.Translate(eval));
-                obj.DATA = eval(this.DATA);
                 obj.Flags = this.Flags == null ? null : new MaskItem<R, DialogResponseFlags.Mask<R>?>(eval(this.Flags.Overall), this.Flags.Specific?.Translate(eval));
                 obj.Topic = eval(this.Topic);
                 obj.PreviousDialog = eval(this.PreviousDialog);
@@ -650,10 +630,6 @@ namespace Mutagen.Bethesda.Skyrim
                     if (printMask?.VirtualMachineAdapter?.Overall ?? true)
                     {
                         VirtualMachineAdapter?.Print(sb);
-                    }
-                    if (printMask?.DATA ?? true)
-                    {
-                        sb.AppendItem(DATA, "DATA");
                     }
                     if (printMask?.Flags?.Overall ?? true)
                     {
@@ -781,7 +757,6 @@ namespace Mutagen.Bethesda.Skyrim
         {
             #region Members
             public MaskItem<Exception?, DialogResponsesAdapter.ErrorMask?>? VirtualMachineAdapter;
-            public Exception? DATA;
             public MaskItem<Exception?, DialogResponseFlags.ErrorMask?>? Flags;
             public Exception? Topic;
             public Exception? PreviousDialog;
@@ -805,8 +780,6 @@ namespace Mutagen.Bethesda.Skyrim
                 {
                     case DialogResponses_FieldIndex.VirtualMachineAdapter:
                         return VirtualMachineAdapter;
-                    case DialogResponses_FieldIndex.DATA:
-                        return DATA;
                     case DialogResponses_FieldIndex.Flags:
                         return Flags;
                     case DialogResponses_FieldIndex.Topic:
@@ -845,9 +818,6 @@ namespace Mutagen.Bethesda.Skyrim
                 {
                     case DialogResponses_FieldIndex.VirtualMachineAdapter:
                         this.VirtualMachineAdapter = new MaskItem<Exception?, DialogResponsesAdapter.ErrorMask?>(ex, null);
-                        break;
-                    case DialogResponses_FieldIndex.DATA:
-                        this.DATA = ex;
                         break;
                     case DialogResponses_FieldIndex.Flags:
                         this.Flags = new MaskItem<Exception?, DialogResponseFlags.ErrorMask?>(ex, null);
@@ -902,9 +872,6 @@ namespace Mutagen.Bethesda.Skyrim
                     case DialogResponses_FieldIndex.VirtualMachineAdapter:
                         this.VirtualMachineAdapter = (MaskItem<Exception?, DialogResponsesAdapter.ErrorMask?>?)obj;
                         break;
-                    case DialogResponses_FieldIndex.DATA:
-                        this.DATA = (Exception?)obj;
-                        break;
                     case DialogResponses_FieldIndex.Flags:
                         this.Flags = (MaskItem<Exception?, DialogResponseFlags.ErrorMask?>?)obj;
                         break;
@@ -954,7 +921,6 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 if (Overall != null) return true;
                 if (VirtualMachineAdapter != null) return true;
-                if (DATA != null) return true;
                 if (Flags != null) return true;
                 if (Topic != null) return true;
                 if (PreviousDialog != null) return true;
@@ -995,9 +961,6 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 base.PrintFillInternal(sb);
                 VirtualMachineAdapter?.Print(sb);
-                {
-                    sb.AppendItem(DATA, "DATA");
-                }
                 Flags?.Print(sb);
                 {
                     sb.AppendItem(Topic, "Topic");
@@ -1106,7 +1069,6 @@ namespace Mutagen.Bethesda.Skyrim
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.VirtualMachineAdapter = this.VirtualMachineAdapter.Combine(rhs.VirtualMachineAdapter, (l, r) => l.Combine(r));
-                ret.DATA = this.DATA.Combine(rhs.DATA);
                 ret.Flags = this.Flags.Combine(rhs.Flags, (l, r) => l.Combine(r));
                 ret.Topic = this.Topic.Combine(rhs.Topic);
                 ret.PreviousDialog = this.PreviousDialog.Combine(rhs.PreviousDialog);
@@ -1143,7 +1105,6 @@ namespace Mutagen.Bethesda.Skyrim
         {
             #region Members
             public DialogResponsesAdapter.TranslationMask? VirtualMachineAdapter;
-            public bool DATA;
             public DialogResponseFlags.TranslationMask? Flags;
             public bool Topic;
             public bool PreviousDialog;
@@ -1165,7 +1126,6 @@ namespace Mutagen.Bethesda.Skyrim
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
-                this.DATA = defaultOn;
                 this.Topic = defaultOn;
                 this.PreviousDialog = defaultOn;
                 this.FavorLevel = defaultOn;
@@ -1183,7 +1143,6 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 base.GetCrystal(ret);
                 ret.Add((VirtualMachineAdapter != null ? VirtualMachineAdapter.OnOverall : DefaultOn, VirtualMachineAdapter?.GetCrystal()));
-                ret.Add((DATA, null));
                 ret.Add((Flags != null ? Flags.OnOverall : DefaultOn, Flags?.GetCrystal()));
                 ret.Add((Topic, null));
                 ret.Add((PreviousDialog, null));
@@ -1359,7 +1318,6 @@ namespace Mutagen.Bethesda.Skyrim
         /// Aspects: IHaveVirtualMachineAdapter
         /// </summary>
         new DialogResponsesAdapter? VirtualMachineAdapter { get; set; }
-        new MemorySlice<Byte>? DATA { get; set; }
         new DialogResponseFlags? Flags { get; set; }
         new IFormLinkNullable<IDialogTopicGetter> Topic { get; set; }
         new IFormLinkNullable<IDialogResponsesGetter> PreviousDialog { get; set; }
@@ -1403,7 +1361,6 @@ namespace Mutagen.Bethesda.Skyrim
         /// </summary>
         IDialogResponsesAdapterGetter? VirtualMachineAdapter { get; }
         #endregion
-        ReadOnlyMemorySlice<Byte>? DATA { get; }
         IDialogResponseFlagsGetter? Flags { get; }
         IFormLinkNullableGetter<IDialogTopicGetter> Topic { get; }
         IFormLinkNullableGetter<IDialogResponsesGetter> PreviousDialog { get; }
@@ -1601,20 +1558,19 @@ namespace Mutagen.Bethesda.Skyrim
         Version2 = 8,
         SkyrimMajorRecordFlags = 9,
         VirtualMachineAdapter = 10,
-        DATA = 11,
-        Flags = 12,
-        Topic = 13,
-        PreviousDialog = 14,
-        FavorLevel = 15,
-        LinkTo = 16,
-        ResponseData = 17,
-        Responses = 18,
-        Conditions = 19,
-        UnknownData = 20,
-        Prompt = 21,
-        Speaker = 22,
-        WalkAwayTopic = 23,
-        AudioOutputOverride = 24,
+        Flags = 11,
+        Topic = 12,
+        PreviousDialog = 13,
+        FavorLevel = 14,
+        LinkTo = 15,
+        ResponseData = 16,
+        Responses = 17,
+        Conditions = 18,
+        UnknownData = 19,
+        Prompt = 20,
+        Speaker = 21,
+        WalkAwayTopic = 22,
+        AudioOutputOverride = 23,
     }
     #endregion
 
@@ -1625,9 +1581,9 @@ namespace Mutagen.Bethesda.Skyrim
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Skyrim.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 15;
+        public const ushort AdditionalFieldCount = 14;
 
-        public const ushort FieldCount = 25;
+        public const ushort FieldCount = 24;
 
         public static readonly Type MaskType = typeof(DialogResponses.Mask<>);
 
@@ -1730,7 +1686,6 @@ namespace Mutagen.Bethesda.Skyrim
         {
             ClearPartial();
             item.VirtualMachineAdapter = null;
-            item.DATA = default;
             item.Flags = null;
             item.Topic.Clear();
             item.PreviousDialog.Clear();
@@ -1877,7 +1832,6 @@ namespace Mutagen.Bethesda.Skyrim
                 rhs.VirtualMachineAdapter,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.DATA = MemorySliceExt.SequenceEqual(item.DATA, rhs.DATA);
             ret.Flags = EqualsMaskHelper.EqualsHelper(
                 item.Flags,
                 rhs.Flags,
@@ -1960,11 +1914,6 @@ namespace Mutagen.Bethesda.Skyrim
                 && item.VirtualMachineAdapter is {} VirtualMachineAdapterItem)
             {
                 VirtualMachineAdapterItem?.Print(sb, "VirtualMachineAdapter");
-            }
-            if ((printMask?.DATA ?? true)
-                && item.DATA is {} DATAItem)
-            {
-                sb.AppendLine($"DATA => {SpanExt.ToHexString(DATAItem)}");
             }
             if ((printMask?.Flags?.Overall ?? true)
                 && item.Flags is {} FlagsItem)
@@ -2131,10 +2080,6 @@ namespace Mutagen.Bethesda.Skyrim
                 }
                 else if (!isVirtualMachineAdapterEqual) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)DialogResponses_FieldIndex.DATA) ?? true))
-            {
-                if (!MemorySliceExt.SequenceEqual(lhs.DATA, rhs.DATA)) return false;
-            }
             if ((equalsMask?.GetShouldTranslate((int)DialogResponses_FieldIndex.Flags) ?? true))
             {
                 if (EqualsMaskHelper.RefEquality(lhs.Flags, rhs.Flags, out var lhsFlags, out var rhsFlags, out var isFlagsEqual))
@@ -2222,10 +2167,6 @@ namespace Mutagen.Bethesda.Skyrim
             if (item.VirtualMachineAdapter is {} VirtualMachineAdapteritem)
             {
                 hash.Add(VirtualMachineAdapteritem);
-            }
-            if (item.DATA is {} DATAItem)
-            {
-                hash.AddBytes(DATAItem);
             }
             if (item.Flags is {} Flagsitem)
             {
@@ -2482,17 +2423,6 @@ namespace Mutagen.Bethesda.Skyrim
                 finally
                 {
                     errorMask?.PopIndex();
-                }
-            }
-            if ((copyMask?.GetShouldTranslate((int)DialogResponses_FieldIndex.DATA) ?? true))
-            {
-                if(rhs.DATA is {} DATArhs)
-                {
-                    item.DATA = DATArhs.ToArray();
-                }
-                else
-                {
-                    item.DATA = default;
                 }
             }
             if ((copyMask?.GetShouldTranslate((int)DialogResponses_FieldIndex.Flags) ?? true))
@@ -2840,17 +2770,12 @@ namespace Mutagen.Bethesda.Skyrim
                     writer: writer,
                     translationParams: translationParams.With(RecordTypes.XXXX));
             }
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            DialogResponsesBinaryWriteTranslation.WriteBinaryOlderFlags(
                 writer: writer,
-                item: item.DATA,
-                header: translationParams.ConvertToCustom(RecordTypes.DATA));
-            if (item.Flags is {} FlagsItem)
-            {
-                ((DialogResponseFlagsBinaryWriteTranslation)((IBinaryItem)FlagsItem).BinaryWriteTranslator).Write(
-                    item: FlagsItem,
-                    writer: writer,
-                    translationParams: translationParams);
-            }
+                item: item);
+            DialogResponsesBinaryWriteTranslation.WriteBinaryFlags(
+                writer: writer,
+                item: item);
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
                 item: item.Topic,
@@ -2931,6 +2856,32 @@ namespace Mutagen.Bethesda.Skyrim
                 header: translationParams.ConvertToCustom(RecordTypes.ONAM));
         }
 
+        public static partial void WriteBinaryOlderFlagsCustom(
+            MutagenWriter writer,
+            IDialogResponsesGetter item);
+
+        public static void WriteBinaryOlderFlags(
+            MutagenWriter writer,
+            IDialogResponsesGetter item)
+        {
+            WriteBinaryOlderFlagsCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryFlagsCustom(
+            MutagenWriter writer,
+            IDialogResponsesGetter item);
+
+        public static void WriteBinaryFlags(
+            MutagenWriter writer,
+            IDialogResponsesGetter item)
+        {
+            WriteBinaryFlagsCustom(
+                writer: writer,
+                item: item);
+        }
+
         public void Write(
             MutagenWriter writer,
             IDialogResponsesGetter item,
@@ -3008,16 +2959,20 @@ namespace Mutagen.Bethesda.Skyrim
                 }
                 case RecordTypeInts.DATA:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DATA");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.DATA = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "OlderFlags");
+                    return DialogResponsesBinaryCreateTranslation.FillBinaryOlderFlagsCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)DialogResponses_FieldIndex.DATA;
                 }
                 case RecordTypeInts.ENAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flags");
-                    item.Flags = Mutagen.Bethesda.Skyrim.DialogResponseFlags.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Flags");
+                    DialogResponsesBinaryCreateTranslation.FillBinaryFlagsCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)DialogResponses_FieldIndex.Flags;
                 }
@@ -3158,6 +3113,16 @@ namespace Mutagen.Bethesda.Skyrim
             }
         }
 
+        public static partial ParseResult FillBinaryOlderFlagsCustom(
+            MutagenFrame frame,
+            IDialogResponsesInternal item,
+            PreviousParse lastParsed);
+
+        public static partial void FillBinaryFlagsCustom(
+            MutagenFrame frame,
+            IDialogResponsesInternal item,
+            PreviousParse lastParsed);
+
     }
 
 }
@@ -3213,13 +3178,19 @@ namespace Mutagen.Bethesda.Skyrim
         public IDialogResponsesAdapterGetter? VirtualMachineAdapter => _VirtualMachineAdapterLocation.HasValue ? DialogResponsesAdapterBinaryOverlay.DialogResponsesAdapterFactory(_recordData.Slice(_VirtualMachineAdapterLocation!.Value.Min), _package, TypedParseParams.FromLengthOverride(_VirtualMachineAdapterLengthOverride)) : default;
         IAVirtualMachineAdapterGetter? IHaveVirtualMachineAdapterGetter.VirtualMachineAdapter => this.VirtualMachineAdapter;
         #endregion
-        #region DATA
-        private int? _DATALocation;
-        public ReadOnlyMemorySlice<Byte>? DATA => _DATALocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _DATALocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
+        #region OlderFlags
+        public partial ParseResult OlderFlagsCustomParse(
+            OverlayStream stream,
+            int offset,
+            PreviousParse lastParsed);
         #endregion
         #region Flags
-        private RangeInt32? _FlagsLocation;
-        public IDialogResponseFlagsGetter? Flags => _FlagsLocation.HasValue ? DialogResponseFlagsBinaryOverlay.DialogResponseFlagsFactory(_recordData.Slice(_FlagsLocation!.Value.Min), _package) : default;
+        partial void FlagsCustomParse(
+            OverlayStream stream,
+            int finalPos,
+            int offset);
+        public partial IDialogResponseFlagsGetter? GetFlagsCustom();
+        public IDialogResponseFlagsGetter? Flags => GetFlagsCustom();
         #endregion
         #region Topic
         private int? _TopicLocation;
@@ -3338,12 +3309,17 @@ namespace Mutagen.Bethesda.Skyrim
                 }
                 case RecordTypeInts.DATA:
                 {
-                    _DATALocation = (stream.Position - offset);
-                    return (int)DialogResponses_FieldIndex.DATA;
+                    return OlderFlagsCustomParse(
+                        stream,
+                        offset,
+                        lastParsed: lastParsed);
                 }
                 case RecordTypeInts.ENAM:
                 {
-                    _FlagsLocation = new RangeInt32((stream.Position - offset), finalPos - offset);
+                    FlagsCustomParse(
+                        stream,
+                        finalPos,
+                        offset);
                     return (int)DialogResponses_FieldIndex.Flags;
                 }
                 case RecordTypeInts.TPIC:

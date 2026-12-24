@@ -3186,10 +3186,9 @@ namespace Mutagen.Bethesda.Skyrim
                         writer: subWriter,
                         translationParams: conv);
                 });
-            UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+            QuestBinaryWriteTranslation.WriteBinaryNextAliasID(
                 writer: writer,
-                item: item.NextAliasID,
-                header: translationParams.ConvertToCustom(RecordTypes.ANAM));
+                item: item);
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IQuestAliasGetter>.Instance.Write(
                 writer: writer,
                 items: item.Aliases,
@@ -3231,6 +3230,19 @@ namespace Mutagen.Bethesda.Skyrim
             IQuestGetter item)
         {
             WriteBinaryUnusedConditionsLogicCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryNextAliasIDCustom(
+            MutagenWriter writer,
+            IQuestGetter item);
+
+        public static void WriteBinaryNextAliasID(
+            MutagenWriter writer,
+            IQuestGetter item)
+        {
+            WriteBinaryNextAliasIDCustom(
                 writer: writer,
                 item: item);
         }
@@ -3428,9 +3440,11 @@ namespace Mutagen.Bethesda.Skyrim
                 }
                 case RecordTypeInts.ANAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NextAliasID");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.NextAliasID = frame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "NextAliasID");
+                    QuestBinaryCreateTranslation.FillBinaryNextAliasIDCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Quest_FieldIndex.NextAliasID;
                 }
@@ -3483,6 +3497,11 @@ namespace Mutagen.Bethesda.Skyrim
             PreviousParse lastParsed);
 
         public static partial ParseResult FillBinaryUnusedConditionsLogicCustom(
+            MutagenFrame frame,
+            IQuestInternal item,
+            PreviousParse lastParsed);
+
+        public static partial void FillBinaryNextAliasIDCustom(
             MutagenFrame frame,
             IQuestInternal item,
             PreviousParse lastParsed);

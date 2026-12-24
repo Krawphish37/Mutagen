@@ -60,17 +60,11 @@ namespace Mutagen.Bethesda.Fallout3
         #region Position
         public P3Float Position { get; set; } = default(P3Float);
         #endregion
-        #region RotationQ1
-        public Single RotationQ1 { get; set; } = default(Single);
+        #region RotationAxis
+        public P3Float RotationAxis { get; set; } = default(P3Float);
         #endregion
-        #region RotationQ2
-        public Single RotationQ2 { get; set; } = default(Single);
-        #endregion
-        #region RotationQ3
-        public Single RotationQ3 { get; set; } = default(Single);
-        #endregion
-        #region RotationQ4
-        public Single RotationQ4 { get; set; } = default(Single);
+        #region RotationAngle
+        public Single RotationAngle { get; set; } = default(Single);
         #endregion
 
         #region To String
@@ -114,28 +108,22 @@ namespace Mutagen.Bethesda.Fallout3
                 this.Width = initialValue;
                 this.Height = initialValue;
                 this.Position = initialValue;
-                this.RotationQ1 = initialValue;
-                this.RotationQ2 = initialValue;
-                this.RotationQ3 = initialValue;
-                this.RotationQ4 = initialValue;
+                this.RotationAxis = initialValue;
+                this.RotationAngle = initialValue;
             }
 
             public Mask(
                 TItem Width,
                 TItem Height,
                 TItem Position,
-                TItem RotationQ1,
-                TItem RotationQ2,
-                TItem RotationQ3,
-                TItem RotationQ4)
+                TItem RotationAxis,
+                TItem RotationAngle)
             {
                 this.Width = Width;
                 this.Height = Height;
                 this.Position = Position;
-                this.RotationQ1 = RotationQ1;
-                this.RotationQ2 = RotationQ2;
-                this.RotationQ3 = RotationQ3;
-                this.RotationQ4 = RotationQ4;
+                this.RotationAxis = RotationAxis;
+                this.RotationAngle = RotationAngle;
             }
 
             #pragma warning disable CS8618
@@ -150,10 +138,8 @@ namespace Mutagen.Bethesda.Fallout3
             public TItem Width;
             public TItem Height;
             public TItem Position;
-            public TItem RotationQ1;
-            public TItem RotationQ2;
-            public TItem RotationQ3;
-            public TItem RotationQ4;
+            public TItem RotationAxis;
+            public TItem RotationAngle;
             #endregion
 
             #region Equals
@@ -169,10 +155,8 @@ namespace Mutagen.Bethesda.Fallout3
                 if (!object.Equals(this.Width, rhs.Width)) return false;
                 if (!object.Equals(this.Height, rhs.Height)) return false;
                 if (!object.Equals(this.Position, rhs.Position)) return false;
-                if (!object.Equals(this.RotationQ1, rhs.RotationQ1)) return false;
-                if (!object.Equals(this.RotationQ2, rhs.RotationQ2)) return false;
-                if (!object.Equals(this.RotationQ3, rhs.RotationQ3)) return false;
-                if (!object.Equals(this.RotationQ4, rhs.RotationQ4)) return false;
+                if (!object.Equals(this.RotationAxis, rhs.RotationAxis)) return false;
+                if (!object.Equals(this.RotationAngle, rhs.RotationAngle)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -181,10 +165,8 @@ namespace Mutagen.Bethesda.Fallout3
                 hash.Add(this.Width);
                 hash.Add(this.Height);
                 hash.Add(this.Position);
-                hash.Add(this.RotationQ1);
-                hash.Add(this.RotationQ2);
-                hash.Add(this.RotationQ3);
-                hash.Add(this.RotationQ4);
+                hash.Add(this.RotationAxis);
+                hash.Add(this.RotationAngle);
                 return hash.ToHashCode();
             }
 
@@ -196,10 +178,8 @@ namespace Mutagen.Bethesda.Fallout3
                 if (!eval(this.Width)) return false;
                 if (!eval(this.Height)) return false;
                 if (!eval(this.Position)) return false;
-                if (!eval(this.RotationQ1)) return false;
-                if (!eval(this.RotationQ2)) return false;
-                if (!eval(this.RotationQ3)) return false;
-                if (!eval(this.RotationQ4)) return false;
+                if (!eval(this.RotationAxis)) return false;
+                if (!eval(this.RotationAngle)) return false;
                 return true;
             }
             #endregion
@@ -210,10 +190,8 @@ namespace Mutagen.Bethesda.Fallout3
                 if (eval(this.Width)) return true;
                 if (eval(this.Height)) return true;
                 if (eval(this.Position)) return true;
-                if (eval(this.RotationQ1)) return true;
-                if (eval(this.RotationQ2)) return true;
-                if (eval(this.RotationQ3)) return true;
-                if (eval(this.RotationQ4)) return true;
+                if (eval(this.RotationAxis)) return true;
+                if (eval(this.RotationAngle)) return true;
                 return false;
             }
             #endregion
@@ -231,10 +209,8 @@ namespace Mutagen.Bethesda.Fallout3
                 obj.Width = eval(this.Width);
                 obj.Height = eval(this.Height);
                 obj.Position = eval(this.Position);
-                obj.RotationQ1 = eval(this.RotationQ1);
-                obj.RotationQ2 = eval(this.RotationQ2);
-                obj.RotationQ3 = eval(this.RotationQ3);
-                obj.RotationQ4 = eval(this.RotationQ4);
+                obj.RotationAxis = eval(this.RotationAxis);
+                obj.RotationAngle = eval(this.RotationAngle);
             }
             #endregion
 
@@ -265,21 +241,13 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         sb.AppendItem(Position, "Position");
                     }
-                    if (printMask?.RotationQ1 ?? true)
+                    if (printMask?.RotationAxis ?? true)
                     {
-                        sb.AppendItem(RotationQ1, "RotationQ1");
+                        sb.AppendItem(RotationAxis, "RotationAxis");
                     }
-                    if (printMask?.RotationQ2 ?? true)
+                    if (printMask?.RotationAngle ?? true)
                     {
-                        sb.AppendItem(RotationQ2, "RotationQ2");
-                    }
-                    if (printMask?.RotationQ3 ?? true)
-                    {
-                        sb.AppendItem(RotationQ3, "RotationQ3");
-                    }
-                    if (printMask?.RotationQ4 ?? true)
-                    {
-                        sb.AppendItem(RotationQ4, "RotationQ4");
+                        sb.AppendItem(RotationAngle, "RotationAngle");
                     }
                 }
             }
@@ -308,10 +276,8 @@ namespace Mutagen.Bethesda.Fallout3
             public Exception? Width;
             public Exception? Height;
             public Exception? Position;
-            public Exception? RotationQ1;
-            public Exception? RotationQ2;
-            public Exception? RotationQ3;
-            public Exception? RotationQ4;
+            public Exception? RotationAxis;
+            public Exception? RotationAngle;
             #endregion
 
             #region IErrorMask
@@ -326,14 +292,10 @@ namespace Mutagen.Bethesda.Fallout3
                         return Height;
                     case Bounding_FieldIndex.Position:
                         return Position;
-                    case Bounding_FieldIndex.RotationQ1:
-                        return RotationQ1;
-                    case Bounding_FieldIndex.RotationQ2:
-                        return RotationQ2;
-                    case Bounding_FieldIndex.RotationQ3:
-                        return RotationQ3;
-                    case Bounding_FieldIndex.RotationQ4:
-                        return RotationQ4;
+                    case Bounding_FieldIndex.RotationAxis:
+                        return RotationAxis;
+                    case Bounding_FieldIndex.RotationAngle:
+                        return RotationAngle;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -353,17 +315,11 @@ namespace Mutagen.Bethesda.Fallout3
                     case Bounding_FieldIndex.Position:
                         this.Position = ex;
                         break;
-                    case Bounding_FieldIndex.RotationQ1:
-                        this.RotationQ1 = ex;
+                    case Bounding_FieldIndex.RotationAxis:
+                        this.RotationAxis = ex;
                         break;
-                    case Bounding_FieldIndex.RotationQ2:
-                        this.RotationQ2 = ex;
-                        break;
-                    case Bounding_FieldIndex.RotationQ3:
-                        this.RotationQ3 = ex;
-                        break;
-                    case Bounding_FieldIndex.RotationQ4:
-                        this.RotationQ4 = ex;
+                    case Bounding_FieldIndex.RotationAngle:
+                        this.RotationAngle = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -384,17 +340,11 @@ namespace Mutagen.Bethesda.Fallout3
                     case Bounding_FieldIndex.Position:
                         this.Position = (Exception?)obj;
                         break;
-                    case Bounding_FieldIndex.RotationQ1:
-                        this.RotationQ1 = (Exception?)obj;
+                    case Bounding_FieldIndex.RotationAxis:
+                        this.RotationAxis = (Exception?)obj;
                         break;
-                    case Bounding_FieldIndex.RotationQ2:
-                        this.RotationQ2 = (Exception?)obj;
-                        break;
-                    case Bounding_FieldIndex.RotationQ3:
-                        this.RotationQ3 = (Exception?)obj;
-                        break;
-                    case Bounding_FieldIndex.RotationQ4:
-                        this.RotationQ4 = (Exception?)obj;
+                    case Bounding_FieldIndex.RotationAngle:
+                        this.RotationAngle = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -407,10 +357,8 @@ namespace Mutagen.Bethesda.Fallout3
                 if (Width != null) return true;
                 if (Height != null) return true;
                 if (Position != null) return true;
-                if (RotationQ1 != null) return true;
-                if (RotationQ2 != null) return true;
-                if (RotationQ3 != null) return true;
-                if (RotationQ4 != null) return true;
+                if (RotationAxis != null) return true;
+                if (RotationAngle != null) return true;
                 return false;
             }
             #endregion
@@ -446,16 +394,10 @@ namespace Mutagen.Bethesda.Fallout3
                     sb.AppendItem(Position, "Position");
                 }
                 {
-                    sb.AppendItem(RotationQ1, "RotationQ1");
+                    sb.AppendItem(RotationAxis, "RotationAxis");
                 }
                 {
-                    sb.AppendItem(RotationQ2, "RotationQ2");
-                }
-                {
-                    sb.AppendItem(RotationQ3, "RotationQ3");
-                }
-                {
-                    sb.AppendItem(RotationQ4, "RotationQ4");
+                    sb.AppendItem(RotationAngle, "RotationAngle");
                 }
             }
             #endregion
@@ -468,10 +410,8 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.Width = this.Width.Combine(rhs.Width);
                 ret.Height = this.Height.Combine(rhs.Height);
                 ret.Position = this.Position.Combine(rhs.Position);
-                ret.RotationQ1 = this.RotationQ1.Combine(rhs.RotationQ1);
-                ret.RotationQ2 = this.RotationQ2.Combine(rhs.RotationQ2);
-                ret.RotationQ3 = this.RotationQ3.Combine(rhs.RotationQ3);
-                ret.RotationQ4 = this.RotationQ4.Combine(rhs.RotationQ4);
+                ret.RotationAxis = this.RotationAxis.Combine(rhs.RotationAxis);
+                ret.RotationAngle = this.RotationAngle.Combine(rhs.RotationAngle);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -498,10 +438,8 @@ namespace Mutagen.Bethesda.Fallout3
             public bool Width;
             public bool Height;
             public bool Position;
-            public bool RotationQ1;
-            public bool RotationQ2;
-            public bool RotationQ3;
-            public bool RotationQ4;
+            public bool RotationAxis;
+            public bool RotationAngle;
             #endregion
 
             #region Ctors
@@ -514,10 +452,8 @@ namespace Mutagen.Bethesda.Fallout3
                 this.Width = defaultOn;
                 this.Height = defaultOn;
                 this.Position = defaultOn;
-                this.RotationQ1 = defaultOn;
-                this.RotationQ2 = defaultOn;
-                this.RotationQ3 = defaultOn;
-                this.RotationQ4 = defaultOn;
+                this.RotationAxis = defaultOn;
+                this.RotationAngle = defaultOn;
             }
 
             #endregion
@@ -536,10 +472,8 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.Add((Width, null));
                 ret.Add((Height, null));
                 ret.Add((Position, null));
-                ret.Add((RotationQ1, null));
-                ret.Add((RotationQ2, null));
-                ret.Add((RotationQ3, null));
-                ret.Add((RotationQ4, null));
+                ret.Add((RotationAxis, null));
+                ret.Add((RotationAngle, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -615,10 +549,8 @@ namespace Mutagen.Bethesda.Fallout3
         new Single Width { get; set; }
         new Single Height { get; set; }
         new P3Float Position { get; set; }
-        new Single RotationQ1 { get; set; }
-        new Single RotationQ2 { get; set; }
-        new Single RotationQ3 { get; set; }
-        new Single RotationQ4 { get; set; }
+        new P3Float RotationAxis { get; set; }
+        new Single RotationAngle { get; set; }
     }
 
     public partial interface IBoundingGetter :
@@ -636,10 +568,8 @@ namespace Mutagen.Bethesda.Fallout3
         Single Width { get; }
         Single Height { get; }
         P3Float Position { get; }
-        Single RotationQ1 { get; }
-        Single RotationQ2 { get; }
-        Single RotationQ3 { get; }
-        Single RotationQ4 { get; }
+        P3Float RotationAxis { get; }
+        Single RotationAngle { get; }
 
     }
 
@@ -812,10 +742,8 @@ namespace Mutagen.Bethesda.Fallout3
         Width = 0,
         Height = 1,
         Position = 2,
-        RotationQ1 = 3,
-        RotationQ2 = 4,
-        RotationQ3 = 5,
-        RotationQ4 = 6,
+        RotationAxis = 3,
+        RotationAngle = 4,
     }
     #endregion
 
@@ -826,9 +754,9 @@ namespace Mutagen.Bethesda.Fallout3
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Fallout3.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 7;
+        public const ushort AdditionalFieldCount = 5;
 
-        public const ushort FieldCount = 7;
+        public const ushort FieldCount = 5;
 
         public static readonly Type MaskType = typeof(Bounding.Mask<>);
 
@@ -897,10 +825,8 @@ namespace Mutagen.Bethesda.Fallout3
             item.Width = default(Single);
             item.Height = default(Single);
             item.Position = default(P3Float);
-            item.RotationQ1 = default(Single);
-            item.RotationQ2 = default(Single);
-            item.RotationQ3 = default(Single);
-            item.RotationQ4 = default(Single);
+            item.RotationAxis = default(P3Float);
+            item.RotationAngle = default(Single);
         }
         
         #region Mutagen
@@ -953,10 +879,8 @@ namespace Mutagen.Bethesda.Fallout3
             ret.Width = item.Width.EqualsWithin(rhs.Width);
             ret.Height = item.Height.EqualsWithin(rhs.Height);
             ret.Position = item.Position.Equals(rhs.Position);
-            ret.RotationQ1 = item.RotationQ1.EqualsWithin(rhs.RotationQ1);
-            ret.RotationQ2 = item.RotationQ2.EqualsWithin(rhs.RotationQ2);
-            ret.RotationQ3 = item.RotationQ3.EqualsWithin(rhs.RotationQ3);
-            ret.RotationQ4 = item.RotationQ4.EqualsWithin(rhs.RotationQ4);
+            ret.RotationAxis = item.RotationAxis.Equals(rhs.RotationAxis);
+            ret.RotationAngle = item.RotationAngle.EqualsWithin(rhs.RotationAngle);
         }
         
         public string Print(
@@ -1013,21 +937,13 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 sb.AppendItem(item.Position, "Position");
             }
-            if (printMask?.RotationQ1 ?? true)
+            if (printMask?.RotationAxis ?? true)
             {
-                sb.AppendItem(item.RotationQ1, "RotationQ1");
+                sb.AppendItem(item.RotationAxis, "RotationAxis");
             }
-            if (printMask?.RotationQ2 ?? true)
+            if (printMask?.RotationAngle ?? true)
             {
-                sb.AppendItem(item.RotationQ2, "RotationQ2");
-            }
-            if (printMask?.RotationQ3 ?? true)
-            {
-                sb.AppendItem(item.RotationQ3, "RotationQ3");
-            }
-            if (printMask?.RotationQ4 ?? true)
-            {
-                sb.AppendItem(item.RotationQ4, "RotationQ4");
+                sb.AppendItem(item.RotationAngle, "RotationAngle");
             }
         }
         
@@ -1050,21 +966,13 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 if (!lhs.Position.Equals(rhs.Position)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Bounding_FieldIndex.RotationQ1) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Bounding_FieldIndex.RotationAxis) ?? true))
             {
-                if (!lhs.RotationQ1.EqualsWithin(rhs.RotationQ1)) return false;
+                if (!lhs.RotationAxis.Equals(rhs.RotationAxis)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Bounding_FieldIndex.RotationQ2) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Bounding_FieldIndex.RotationAngle) ?? true))
             {
-                if (!lhs.RotationQ2.EqualsWithin(rhs.RotationQ2)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Bounding_FieldIndex.RotationQ3) ?? true))
-            {
-                if (!lhs.RotationQ3.EqualsWithin(rhs.RotationQ3)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Bounding_FieldIndex.RotationQ4) ?? true))
-            {
-                if (!lhs.RotationQ4.EqualsWithin(rhs.RotationQ4)) return false;
+                if (!lhs.RotationAngle.EqualsWithin(rhs.RotationAngle)) return false;
             }
             return true;
         }
@@ -1075,10 +983,8 @@ namespace Mutagen.Bethesda.Fallout3
             hash.Add(item.Width);
             hash.Add(item.Height);
             hash.Add(item.Position);
-            hash.Add(item.RotationQ1);
-            hash.Add(item.RotationQ2);
-            hash.Add(item.RotationQ3);
-            hash.Add(item.RotationQ4);
+            hash.Add(item.RotationAxis);
+            hash.Add(item.RotationAngle);
             return hash.ToHashCode();
         }
         
@@ -1123,21 +1029,13 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 item.Position = rhs.Position;
             }
-            if ((copyMask?.GetShouldTranslate((int)Bounding_FieldIndex.RotationQ1) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Bounding_FieldIndex.RotationAxis) ?? true))
             {
-                item.RotationQ1 = rhs.RotationQ1;
+                item.RotationAxis = rhs.RotationAxis;
             }
-            if ((copyMask?.GetShouldTranslate((int)Bounding_FieldIndex.RotationQ2) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Bounding_FieldIndex.RotationAngle) ?? true))
             {
-                item.RotationQ2 = rhs.RotationQ2;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Bounding_FieldIndex.RotationQ3) ?? true))
-            {
-                item.RotationQ3 = rhs.RotationQ3;
-            }
-            if ((copyMask?.GetShouldTranslate((int)Bounding_FieldIndex.RotationQ4) ?? true))
-            {
-                item.RotationQ4 = rhs.RotationQ4;
+                item.RotationAngle = rhs.RotationAngle;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1270,18 +1168,12 @@ namespace Mutagen.Bethesda.Fallout3
             P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.Position);
+            P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.RotationAxis);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.RotationQ1);
-            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                writer: writer,
-                item: item.RotationQ2);
-            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                writer: writer,
-                item: item.RotationQ3);
-            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                writer: writer,
-                item: item.RotationQ4);
+                item: item.RotationAngle);
         }
 
         public void Write(
@@ -1324,17 +1216,11 @@ namespace Mutagen.Bethesda.Fallout3
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Position");
             item.Position = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RotationQ1");
-            item.RotationQ1 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RotationAxis");
+            item.RotationAxis = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RotationQ2");
-            item.RotationQ2 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RotationQ3");
-            item.RotationQ3 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RotationQ4");
-            item.RotationQ4 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RotationAngle");
+            item.RotationAngle = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1404,10 +1290,8 @@ namespace Mutagen.Bethesda.Fallout3
         public Single Width => _structData.Slice(0x0, 0x4).Float();
         public Single Height => _structData.Slice(0x4, 0x4).Float();
         public P3Float Position => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x8, 0xC));
-        public Single RotationQ1 => _structData.Slice(0x14, 0x4).Float();
-        public Single RotationQ2 => _structData.Slice(0x18, 0x4).Float();
-        public Single RotationQ3 => _structData.Slice(0x1C, 0x4).Float();
-        public Single RotationQ4 => _structData.Slice(0x20, 0x4).Float();
+        public P3Float RotationAxis => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x14, 0xC));
+        public Single RotationAngle => _structData.Slice(0x20, 0x4).Float();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

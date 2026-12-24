@@ -1581,7 +1581,7 @@ internal class MergedWorldspaceCell : ICellGetter
     public ReadOnlyMemorySlice<Byte>? OcclusionData => _primary.OcclusionData;
     public ICellMaxHeightDataGetter? MaxHeightData => _primary.MaxHeightData;
     public IFormLinkGetter<ILightingTemplateGetter> LightingTemplate => _primary.LightingTemplate;
-    public ReadOnlyMemorySlice<Byte>? LNAM => _primary.LNAM;
+    public CellLighting.Inherit? LNAM => _primary.LNAM;
     public Single? WaterHeight => _primary.WaterHeight;
     public String? WaterNoiseTexture => _primary.WaterNoiseTexture;
     public IReadOnlyList<IFormLinkGetter<IRegionGetter>>? Regions => _primary.Regions;

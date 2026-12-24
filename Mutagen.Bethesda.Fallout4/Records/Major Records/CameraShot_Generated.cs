@@ -100,7 +100,8 @@ namespace Mutagen.Bethesda.Fallout4
         public CameraShot.LocationType Target { get; set; } = default(CameraShot.LocationType);
         #endregion
         #region Flags
-        public CameraShot.Flag Flags { get; set; } = default(CameraShot.Flag);
+        public static readonly CameraShot.Flag FlagsDefault = CameraShot.Flag.PositionFollowsLocation | CameraShot.Flag.RotationFollowsTarget;
+        public CameraShot.Flag Flags { get; set; } = FlagsDefault;
         #endregion
         #region TimeMultiplierPlayer
         public Single TimeMultiplierPlayer { get; set; } = default(Single);
@@ -109,7 +110,8 @@ namespace Mutagen.Bethesda.Fallout4
         public Single TimeMultiplierTarget { get; set; } = default(Single);
         #endregion
         #region TimeMultiplierGlobal
-        public Single TimeMultiplierGlobal { get; set; } = default(Single);
+        public static readonly Single TimeMultiplierGlobalDefault = 1f;
+        public Single TimeMultiplierGlobal { get; set; } = TimeMultiplierGlobalDefault;
         #endregion
         #region MaxTime
         public Single MaxTime { get; set; } = default(Single);
@@ -1583,10 +1585,10 @@ namespace Mutagen.Bethesda.Fallout4
             item.Action = default(CameraShot.ActionType);
             item.Location = default(CameraShot.LocationType);
             item.Target = default(CameraShot.LocationType);
-            item.Flags = default(CameraShot.Flag);
+            item.Flags = CameraShot.FlagsDefault;
             item.TimeMultiplierPlayer = default(Single);
             item.TimeMultiplierTarget = default(Single);
-            item.TimeMultiplierGlobal = default(Single);
+            item.TimeMultiplierGlobal = CameraShot.TimeMultiplierGlobalDefault;
             item.MaxTime = default(Single);
             item.MinTime = default(Single);
             item.TargetPercentBetweenActors = default(Single);
@@ -2874,7 +2876,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region Flags
         private int _FlagsLocation => _DATALocation!.Value.Min + 0xC;
         private bool _Flags_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _FlagsLocation + 1 >= 4;
-        public CameraShot.Flag Flags => _Flags_IsSet ? (CameraShot.Flag)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_FlagsLocation, 0x4)) : default(CameraShot.Flag);
+        public CameraShot.Flag Flags => _Flags_IsSet ? (CameraShot.Flag)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_FlagsLocation, 0x4)) : CameraShot.FlagsDefault;
         #endregion
         #region TimeMultiplierPlayer
         private int _TimeMultiplierPlayerLocation => _DATALocation!.Value.Min + 0x10;
@@ -2889,7 +2891,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region TimeMultiplierGlobal
         private int _TimeMultiplierGlobalLocation => _DATALocation!.Value.Min + 0x18;
         private bool _TimeMultiplierGlobal_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _TimeMultiplierGlobalLocation + 1 >= 4;
-        public Single TimeMultiplierGlobal => _TimeMultiplierGlobal_IsSet ? _recordData.Slice(_TimeMultiplierGlobalLocation, 4).Float() : default(Single);
+        public Single TimeMultiplierGlobal => _TimeMultiplierGlobal_IsSet ? _recordData.Slice(_TimeMultiplierGlobalLocation, 4).Float() : CameraShot.TimeMultiplierGlobalDefault;
         #endregion
         #region MaxTime
         private int _MaxTimeLocation => _DATALocation!.Value.Min + 0x1C;

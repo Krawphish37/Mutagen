@@ -2710,7 +2710,7 @@ namespace Mutagen.Bethesda.Fallout3
                     parent: curContext,
                     getOrAddAsOverride: (m, r) =>
                     {
-                        var parent = getOrAddAsOverride(m, linkCache.Resolve<IDialogTopicGetter>(obj.FormKey));
+                        var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<IDialogTopicGetter>(obj.FormKey));
                         var ret = parent.Responses.FirstOrDefault(x => x.FormKey == r.FormKey);
                         if (ret != null) return ret;
                         ret = (DialogResponses)((IDialogResponsesGetter)r).DeepCopy();
@@ -2720,7 +2720,7 @@ namespace Mutagen.Bethesda.Fallout3
                     duplicateInto: (m, r, e, f) =>
                     {
                         var dup = (DialogResponses)((IDialogResponsesGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                        getOrAddAsOverride(m, linkCache.Resolve<IDialogTopicGetter>(obj.FormKey)).Responses.Add(dup);
+                        getOrAddAsOverride(m, linkCache.ResolveWhole<IDialogTopicGetter>(obj.FormKey)).Responses.Add(dup);
                         return dup;
                     });
             }
@@ -2787,7 +2787,7 @@ namespace Mutagen.Bethesda.Fallout3
                                 parent: curContext,
                                 getOrAddAsOverride: (m, r) =>
                                 {
-                                    var parent = getOrAddAsOverride(m, linkCache.Resolve<IDialogTopicGetter>(obj.FormKey));
+                                    var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<IDialogTopicGetter>(obj.FormKey));
                                     var ret = parent.Responses.FirstOrDefault(x => x.FormKey == r.FormKey);
                                     if (ret != null) return ret;
                                     ret = (DialogResponses)((IDialogResponsesGetter)r).DeepCopy();
@@ -2797,7 +2797,7 @@ namespace Mutagen.Bethesda.Fallout3
                                 duplicateInto: (m, r, e, f) =>
                                 {
                                     var dup = (DialogResponses)((IDialogResponsesGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                    getOrAddAsOverride(m, linkCache.Resolve<IDialogTopicGetter>(obj.FormKey)).Responses.Add(dup);
+                                    getOrAddAsOverride(m, linkCache.ResolveWhole<IDialogTopicGetter>(obj.FormKey)).Responses.Add(dup);
                                     return dup;
                                 });
                         }

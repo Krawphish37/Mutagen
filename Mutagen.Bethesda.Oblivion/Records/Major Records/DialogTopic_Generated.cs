@@ -2089,7 +2089,7 @@ namespace Mutagen.Bethesda.Oblivion
                     parent: curContext,
                     getOrAddAsOverride: (m, r) =>
                     {
-                        var parent = getOrAddAsOverride(m, linkCache.Resolve<IDialogTopicGetter>(obj.FormKey));
+                        var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<IDialogTopicGetter>(obj.FormKey));
                         var ret = parent.Items.FirstOrDefault(x => x.FormKey == r.FormKey);
                         if (ret != null) return ret;
                         ret = (DialogItem)((IDialogItemGetter)r).DeepCopy();
@@ -2099,7 +2099,7 @@ namespace Mutagen.Bethesda.Oblivion
                     duplicateInto: (m, r, e, f) =>
                     {
                         var dup = (DialogItem)((IDialogItemGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                        getOrAddAsOverride(m, linkCache.Resolve<IDialogTopicGetter>(obj.FormKey)).Items.Add(dup);
+                        getOrAddAsOverride(m, linkCache.ResolveWhole<IDialogTopicGetter>(obj.FormKey)).Items.Add(dup);
                         return dup;
                     });
             }
@@ -2166,7 +2166,7 @@ namespace Mutagen.Bethesda.Oblivion
                                 parent: curContext,
                                 getOrAddAsOverride: (m, r) =>
                                 {
-                                    var parent = getOrAddAsOverride(m, linkCache.Resolve<IDialogTopicGetter>(obj.FormKey));
+                                    var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<IDialogTopicGetter>(obj.FormKey));
                                     var ret = parent.Items.FirstOrDefault(x => x.FormKey == r.FormKey);
                                     if (ret != null) return ret;
                                     ret = (DialogItem)((IDialogItemGetter)r).DeepCopy();
@@ -2176,7 +2176,7 @@ namespace Mutagen.Bethesda.Oblivion
                                 duplicateInto: (m, r, e, f) =>
                                 {
                                     var dup = (DialogItem)((IDialogItemGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                    getOrAddAsOverride(m, linkCache.Resolve<IDialogTopicGetter>(obj.FormKey)).Items.Add(dup);
+                                    getOrAddAsOverride(m, linkCache.ResolveWhole<IDialogTopicGetter>(obj.FormKey)).Items.Add(dup);
                                     return dup;
                                 });
                         }

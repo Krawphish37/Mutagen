@@ -129,8 +129,9 @@ namespace Mutagen.Bethesda.Fallout4
         public Single MeleeBlockWhenStaggeredMult { get; set; } = default(Single);
         #endregion
         #region MeleeAttackWhenStaggeredMult
+        public static readonly Single MeleeAttackWhenStaggeredMultDefault = 1;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _MeleeAttackWhenStaggeredMult;
+        private Single _MeleeAttackWhenStaggeredMult = MeleeAttackWhenStaggeredMultDefault;
         public Single MeleeAttackWhenStaggeredMult
         {
             get => this._MeleeAttackWhenStaggeredMult;
@@ -189,8 +190,9 @@ namespace Mutagen.Bethesda.Fallout4
         public Single LongRangeCrouchMult { get; set; } = default(Single);
         #endregion
         #region LongRangeWaitMult
+        public static readonly Single LongRangeWaitMultDefault = 0.5f;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _LongRangeWaitMult;
+        private Single _LongRangeWaitMult = LongRangeWaitMultDefault;
         public Single LongRangeWaitMult
         {
             get => this._LongRangeWaitMult;
@@ -202,8 +204,9 @@ namespace Mutagen.Bethesda.Fallout4
         }
         #endregion
         #region LongRangeRangeMult
+        public static readonly Single LongRangeRangeMultDefault = 0.5f;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _LongRangeRangeMult;
+        private Single _LongRangeRangeMult = LongRangeRangeMultDefault;
         public Single LongRangeRangeMult
         {
             get => this._LongRangeRangeMult;
@@ -2145,7 +2148,7 @@ namespace Mutagen.Bethesda.Fallout4
         private CombatStyle.CSMEDataType CSMEDataTypeStatePassed()
         {
             var passed = default(CombatStyle.CSMEDataType);
-            if (this.MeleeAttackWhenStaggeredMult != default)
+            if (this.MeleeAttackWhenStaggeredMult != MeleeAttackWhenStaggeredMultDefault)
             {
                 passed = CombatStyle.CSMEDataType.Break0;
             }
@@ -2173,11 +2176,11 @@ namespace Mutagen.Bethesda.Fallout4
         private CombatStyle.CSLRDataType CSLRDataTypeStatePassed()
         {
             var passed = default(CombatStyle.CSLRDataType);
-            if (this.LongRangeRangeMult != default)
+            if (this.LongRangeRangeMult != LongRangeRangeMultDefault)
             {
                 passed = CombatStyle.CSLRDataType.Break0 | CombatStyle.CSLRDataType.Break1;
             }
-            else if (this.LongRangeWaitMult != default)
+            else if (this.LongRangeWaitMult != LongRangeWaitMultDefault)
             {
                 passed = CombatStyle.CSLRDataType.Break0;
             }
@@ -2747,7 +2750,7 @@ namespace Mutagen.Bethesda.Fallout4
             item.MeleeBashPowerAttackMult = default(Single);
             item.MeleeSpecialAttackMult = default(Single);
             item.MeleeBlockWhenStaggeredMult = default(Single);
-            item.MeleeAttackWhenStaggeredMult = default(Single);
+            item.MeleeAttackWhenStaggeredMult = CombatStyle.MeleeAttackWhenStaggeredMultDefault;
             item.RangedAccuracyMult = default;
             item.CloseRangeDuelingCircleMult = default(Single);
             item.CloseRangeDuelingFallbackMult = default(Single);
@@ -2763,8 +2766,8 @@ namespace Mutagen.Bethesda.Fallout4
             item.LongRangeStrafeMult = default(Single);
             item.LongRangeAdjustRangeMult = default(Single);
             item.LongRangeCrouchMult = default(Single);
-            item.LongRangeWaitMult = default(Single);
-            item.LongRangeRangeMult = default(Single);
+            item.LongRangeWaitMult = CombatStyle.LongRangeWaitMultDefault;
+            item.LongRangeRangeMult = CombatStyle.LongRangeRangeMultDefault;
             item.CoverSearchDistanceMult = default;
             item.HoverChance = default(Single);
             item.DiveBombChance = default(Single);
@@ -4432,6 +4435,7 @@ namespace Mutagen.Bethesda.Fallout4
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
+                        item.MeleeAttackWhenStaggeredMult = CombatStyle.MeleeAttackWhenStaggeredMultDefault;
                         item.CSMEDataTypeState |= CombatStyle.CSMEDataType.Break0;
                         return (int)CombatStyle_FieldIndex.MeleeBlockWhenStaggeredMult;
                     }
@@ -4517,6 +4521,8 @@ namespace Mutagen.Bethesda.Fallout4
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
+                        item.LongRangeWaitMult = CombatStyle.LongRangeWaitMultDefault;
+                        item.LongRangeRangeMult = CombatStyle.LongRangeRangeMultDefault;
                         item.CSLRDataTypeState |= CombatStyle.CSLRDataType.Break0;
                         item.CSLRDataTypeState |= CombatStyle.CSLRDataType.Break1;
                         return (int)CombatStyle_FieldIndex.LongRangeCrouchMult;
@@ -4527,6 +4533,7 @@ namespace Mutagen.Bethesda.Fallout4
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
+                        item.LongRangeRangeMult = CombatStyle.LongRangeRangeMultDefault;
                         item.CSLRDataTypeState |= CombatStyle.CSLRDataType.Break1;
                         return (int)CombatStyle_FieldIndex.LongRangeWaitMult;
                     }
@@ -4766,7 +4773,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region MeleeAttackWhenStaggeredMult
         private int _MeleeAttackWhenStaggeredMultLocation => _CSMELocation!.Value.Min + 0x24;
         private bool _MeleeAttackWhenStaggeredMult_IsSet => _CSMELocation.HasValue && !CSMEDataTypeState.HasFlag(CombatStyle.CSMEDataType.Break0) && _CSMELocation!.Value.Max - _MeleeAttackWhenStaggeredMultLocation + 1 >= 4;
-        public Single MeleeAttackWhenStaggeredMult => _MeleeAttackWhenStaggeredMult_IsSet ? _recordData.Slice(_MeleeAttackWhenStaggeredMultLocation, 4).Float() : default(Single);
+        public Single MeleeAttackWhenStaggeredMult => _MeleeAttackWhenStaggeredMult_IsSet ? _recordData.Slice(_MeleeAttackWhenStaggeredMultLocation, 4).Float() : CombatStyle.MeleeAttackWhenStaggeredMultDefault;
         #endregion
         #region RangedAccuracyMult
         private int? _RangedAccuracyMultLocation;
@@ -4848,12 +4855,12 @@ namespace Mutagen.Bethesda.Fallout4
         #region LongRangeWaitMult
         private int _LongRangeWaitMultLocation => _CSLRLocation!.Value.Min + 0xC;
         private bool _LongRangeWaitMult_IsSet => _CSLRLocation.HasValue && !CSLRDataTypeState.HasFlag(CombatStyle.CSLRDataType.Break0) && _CSLRLocation!.Value.Max - _LongRangeWaitMultLocation + 1 >= 4;
-        public Single LongRangeWaitMult => _LongRangeWaitMult_IsSet ? _recordData.Slice(_LongRangeWaitMultLocation, 4).Float() : default(Single);
+        public Single LongRangeWaitMult => _LongRangeWaitMult_IsSet ? _recordData.Slice(_LongRangeWaitMultLocation, 4).Float() : CombatStyle.LongRangeWaitMultDefault;
         #endregion
         #region LongRangeRangeMult
         private int _LongRangeRangeMultLocation => _CSLRLocation!.Value.Min + 0x10;
         private bool _LongRangeRangeMult_IsSet => _CSLRLocation.HasValue && !CSLRDataTypeState.HasFlag(CombatStyle.CSLRDataType.Break1) && _CSLRLocation!.Value.Max - _LongRangeRangeMultLocation + 1 >= 4;
-        public Single LongRangeRangeMult => _LongRangeRangeMult_IsSet ? _recordData.Slice(_LongRangeRangeMultLocation, 4).Float() : default(Single);
+        public Single LongRangeRangeMult => _LongRangeRangeMult_IsSet ? _recordData.Slice(_LongRangeRangeMultLocation, 4).Float() : CombatStyle.LongRangeRangeMultDefault;
         #endregion
         #region CoverSearchDistanceMult
         private int? _CoverSearchDistanceMultLocation;

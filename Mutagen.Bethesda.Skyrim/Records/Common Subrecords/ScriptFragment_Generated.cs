@@ -52,7 +52,7 @@ namespace Mutagen.Bethesda.Skyrim
         #endregion
 
         #region ExtraBindDataVersion
-        public static readonly SByte ExtraBindDataVersionDefault = 2;
+        public static readonly SByte ExtraBindDataVersionDefault = 1;
         public SByte ExtraBindDataVersion { get; set; } = ExtraBindDataVersionDefault;
         #endregion
         #region ScriptName

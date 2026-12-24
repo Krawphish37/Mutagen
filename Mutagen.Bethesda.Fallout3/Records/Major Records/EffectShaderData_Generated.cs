@@ -68,13 +68,16 @@ namespace Mutagen.Bethesda.Fallout3
         ReadOnlyMemorySlice<Byte> IEffectShaderDataGetter.Unused1 => this.Unused1;
         #endregion
         #region MembraneShaderSourceBlendMode
-        public EffectShaderData.BlendMode MembraneShaderSourceBlendMode { get; set; } = default(EffectShaderData.BlendMode);
+        public static readonly EffectShaderData.BlendMode MembraneShaderSourceBlendModeDefault = EffectShaderData.BlendMode.SourceAlpha;
+        public EffectShaderData.BlendMode MembraneShaderSourceBlendMode { get; set; } = MembraneShaderSourceBlendModeDefault;
         #endregion
         #region MembraneShaderBlendOperation
-        public EffectShaderData.BlendOperation MembraneShaderBlendOperation { get; set; } = default(EffectShaderData.BlendOperation);
+        public static readonly EffectShaderData.BlendOperation MembraneShaderBlendOperationDefault = EffectShaderData.BlendOperation.Add;
+        public EffectShaderData.BlendOperation MembraneShaderBlendOperation { get; set; } = MembraneShaderBlendOperationDefault;
         #endregion
         #region MembraneShaderZTestFunction
-        public EffectShaderData.ZTest MembraneShaderZTestFunction { get; set; } = default(EffectShaderData.ZTest);
+        public static readonly EffectShaderData.ZTest MembraneShaderZTestFunctionDefault = EffectShaderData.ZTest.EqualTo;
+        public EffectShaderData.ZTest MembraneShaderZTestFunction { get; set; } = MembraneShaderZTestFunctionDefault;
         #endregion
         #region FillTextureEffectColor
         public Color FillTextureEffectColor { get; set; } = default(Color);
@@ -104,7 +107,8 @@ namespace Mutagen.Bethesda.Fallout3
         public Single FillTextureEffectTextureAnimationSpeedV { get; set; } = default(Single);
         #endregion
         #region EdgeEffectFallOff
-        public Single EdgeEffectFallOff { get; set; } = default(Single);
+        public static readonly Single EdgeEffectFallOffDefault = 1f;
+        public Single EdgeEffectFallOff { get; set; } = EdgeEffectFallOffDefault;
         #endregion
         #region EdgeEffectColor
         public Color EdgeEffectColor { get; set; } = default(Color);
@@ -125,7 +129,8 @@ namespace Mutagen.Bethesda.Fallout3
         public Single EdgeEffectAlphaPulseAmplitude { get; set; } = default(Single);
         #endregion
         #region EdgeEffectAlphaPulseFrequency
-        public Single EdgeEffectAlphaPulseFrequency { get; set; } = default(Single);
+        public static readonly Single EdgeEffectAlphaPulseFrequencyDefault = 1f;
+        public Single EdgeEffectAlphaPulseFrequency { get; set; } = EdgeEffectAlphaPulseFrequencyDefault;
         #endregion
         #region FillTextureEffectFullAlphaRatio
         public Single FillTextureEffectFullAlphaRatio { get; set; } = default(Single);
@@ -134,19 +139,24 @@ namespace Mutagen.Bethesda.Fallout3
         public Single EdgeEffectFullAlphaRatio { get; set; } = default(Single);
         #endregion
         #region MembraneShaderDestBlendMode
-        public EffectShaderData.BlendMode MembraneShaderDestBlendMode { get; set; } = default(EffectShaderData.BlendMode);
+        public static readonly EffectShaderData.BlendMode MembraneShaderDestBlendModeDefault = EffectShaderData.BlendMode.SourceInvertedAlpha;
+        public EffectShaderData.BlendMode MembraneShaderDestBlendMode { get; set; } = MembraneShaderDestBlendModeDefault;
         #endregion
         #region ParticleShaderSourceBlendMode
-        public EffectShaderData.BlendMode ParticleShaderSourceBlendMode { get; set; } = default(EffectShaderData.BlendMode);
+        public static readonly EffectShaderData.BlendMode ParticleShaderSourceBlendModeDefault = EffectShaderData.BlendMode.SourceAlpha;
+        public EffectShaderData.BlendMode ParticleShaderSourceBlendMode { get; set; } = ParticleShaderSourceBlendModeDefault;
         #endregion
         #region ParticleShaderBlendOperation
-        public EffectShaderData.BlendOperation ParticleShaderBlendOperation { get; set; } = default(EffectShaderData.BlendOperation);
+        public static readonly EffectShaderData.BlendOperation ParticleShaderBlendOperationDefault = EffectShaderData.BlendOperation.Add;
+        public EffectShaderData.BlendOperation ParticleShaderBlendOperation { get; set; } = ParticleShaderBlendOperationDefault;
         #endregion
         #region ParticleShaderZTestFunction
-        public EffectShaderData.ZTest ParticleShaderZTestFunction { get; set; } = default(EffectShaderData.ZTest);
+        public static readonly EffectShaderData.ZTest ParticleShaderZTestFunctionDefault = EffectShaderData.ZTest.Normal;
+        public EffectShaderData.ZTest ParticleShaderZTestFunction { get; set; } = ParticleShaderZTestFunctionDefault;
         #endregion
         #region ParticleShaderDestBlendMode
-        public EffectShaderData.BlendMode ParticleShaderDestBlendMode { get; set; } = default(EffectShaderData.BlendMode);
+        public static readonly EffectShaderData.BlendMode ParticleShaderDestBlendModeDefault = EffectShaderData.BlendMode.SourceInvertedAlpha;
+        public EffectShaderData.BlendMode ParticleShaderDestBlendMode { get; set; } = ParticleShaderDestBlendModeDefault;
         #endregion
         #region ParticleShaderParticleBirthRampUpTime
         public Single ParticleShaderParticleBirthRampUpTime { get; set; } = default(Single);
@@ -158,13 +168,15 @@ namespace Mutagen.Bethesda.Fallout3
         public Single ParticleShaderParticleBirthRampDownTime { get; set; } = default(Single);
         #endregion
         #region ParticleShaderFullParticleBirthRatio
-        public Single ParticleShaderFullParticleBirthRatio { get; set; } = default(Single);
+        public static readonly Single ParticleShaderFullParticleBirthRatioDefault = 1f;
+        public Single ParticleShaderFullParticleBirthRatio { get; set; } = ParticleShaderFullParticleBirthRatioDefault;
         #endregion
         #region ParticleShaderPersistentParticleBirthRatio
         public Single ParticleShaderPersistentParticleBirthRatio { get; set; } = default(Single);
         #endregion
         #region ParticleShaderParticleLifetime
-        public Single ParticleShaderParticleLifetime { get; set; } = default(Single);
+        public static readonly Single ParticleShaderParticleLifetimeDefault = 1f;
+        public Single ParticleShaderParticleLifetime { get; set; } = ParticleShaderParticleLifetimeDefault;
         #endregion
         #region ParticleShaderParticleLifetimePlusMinus
         public Single ParticleShaderParticleLifetimePlusMinus { get; set; } = default(Single);
@@ -194,25 +206,31 @@ namespace Mutagen.Bethesda.Fallout3
         public Single ParticleShaderAcceleration3 { get; set; } = default(Single);
         #endregion
         #region ParticleShaderScaleKey1
-        public Single ParticleShaderScaleKey1 { get; set; } = default(Single);
+        public static readonly Single ParticleShaderScaleKey1Default = 1f;
+        public Single ParticleShaderScaleKey1 { get; set; } = ParticleShaderScaleKey1Default;
         #endregion
         #region ParticleShaderScaleKey2
-        public Single ParticleShaderScaleKey2 { get; set; } = default(Single);
+        public static readonly Single ParticleShaderScaleKey2Default = 1f;
+        public Single ParticleShaderScaleKey2 { get; set; } = ParticleShaderScaleKey2Default;
         #endregion
         #region ParticleShaderScaleKey1Time
         public Single ParticleShaderScaleKey1Time { get; set; } = default(Single);
         #endregion
         #region ParticleShaderScaleKey2Time
-        public Single ParticleShaderScaleKey2Time { get; set; } = default(Single);
+        public static readonly Single ParticleShaderScaleKey2TimeDefault = 1f;
+        public Single ParticleShaderScaleKey2Time { get; set; } = ParticleShaderScaleKey2TimeDefault;
         #endregion
         #region ColorKey1Color
-        public Color ColorKey1Color { get; set; } = default(Color);
+        public static readonly Color ColorKey1ColorDefault = Color.FromArgb(0, 255, 255, 255);
+        public Color ColorKey1Color { get; set; } = ColorKey1ColorDefault;
         #endregion
         #region ColorKey2Color
-        public Color ColorKey2Color { get; set; } = default(Color);
+        public static readonly Color ColorKey2ColorDefault = Color.FromArgb(0, 255, 255, 255);
+        public Color ColorKey2Color { get; set; } = ColorKey2ColorDefault;
         #endregion
         #region ColorKey3Color
-        public Color ColorKey3Color { get; set; } = default(Color);
+        public static readonly Color ColorKey3ColorDefault = Color.FromArgb(0, 255, 255, 255);
+        public Color ColorKey3Color { get; set; } = ColorKey3ColorDefault;
         #endregion
         #region ColorKey1ColorAlpha
         public Single ColorKey1ColorAlpha { get; set; } = default(Single);
@@ -227,10 +245,12 @@ namespace Mutagen.Bethesda.Fallout3
         public Single ColorKey1ColorKeyTime { get; set; } = default(Single);
         #endregion
         #region ColorKey2ColorKeyTime
-        public Single ColorKey2ColorKeyTime { get; set; } = default(Single);
+        public static readonly Single ColorKey2ColorKeyTimeDefault = 0.5f;
+        public Single ColorKey2ColorKeyTime { get; set; } = ColorKey2ColorKeyTimeDefault;
         #endregion
         #region ColorKey3ColorKeyTime
-        public Single ColorKey3ColorKeyTime { get; set; } = default(Single);
+        public static readonly Single ColorKey3ColorKeyTimeDefault = 1f;
+        public Single ColorKey3ColorKeyTime { get; set; } = ColorKey3ColorKeyTimeDefault;
         #endregion
         #region ParticleShaderInitialSpeedAlongNormalVariance
         public Single ParticleShaderInitialSpeedAlongNormalVariance { get; set; } = default(Single);
@@ -261,10 +281,12 @@ namespace Mutagen.Bethesda.Fallout3
         public Single HolesStartTime { get; set; } = default(Single);
         #endregion
         #region HolesEndTime
-        public Single HolesEndTime { get; set; } = default(Single);
+        public static readonly Single HolesEndTimeDefault = 10;
+        public Single HolesEndTime { get; set; } = HolesEndTimeDefault;
         #endregion
         #region HolesStartValue
-        public Single HolesStartValue { get; set; } = default(Single);
+        public static readonly Single HolesStartValueDefault = 255;
+        public Single HolesStartValue { get; set; } = HolesStartValueDefault;
         #endregion
         #region HolesEndValue
         public Single HolesEndValue { get; set; } = default(Single);
@@ -273,34 +295,43 @@ namespace Mutagen.Bethesda.Fallout3
         public Single EdgeWidth { get; set; } = default(Single);
         #endregion
         #region EdgeColor
-        public Color EdgeColor { get; set; } = default(Color);
+        public static readonly Color EdgeColorDefault = Color.FromArgb(0, 255, 255, 255);
+        public Color EdgeColor { get; set; } = EdgeColorDefault;
         #endregion
         #region ExplosionWindSpeed
         public Single ExplosionWindSpeed { get; set; } = default(Single);
         #endregion
         #region TextureCountU
-        public UInt32 TextureCountU { get; set; } = default(UInt32);
+        public static readonly UInt32 TextureCountUDefault = 1;
+        public UInt32 TextureCountU { get; set; } = TextureCountUDefault;
         #endregion
         #region TextureCountV
-        public UInt32 TextureCountV { get; set; } = default(UInt32);
+        public static readonly UInt32 TextureCountVDefault = 1;
+        public UInt32 TextureCountV { get; set; } = TextureCountVDefault;
         #endregion
         #region AddonModelsFadeInTime
-        public Single AddonModelsFadeInTime { get; set; } = default(Single);
+        public static readonly Single AddonModelsFadeInTimeDefault = 1;
+        public Single AddonModelsFadeInTime { get; set; } = AddonModelsFadeInTimeDefault;
         #endregion
         #region AddonModelsFadeOutTime
-        public Single AddonModelsFadeOutTime { get; set; } = default(Single);
+        public static readonly Single AddonModelsFadeOutTimeDefault = 1;
+        public Single AddonModelsFadeOutTime { get; set; } = AddonModelsFadeOutTimeDefault;
         #endregion
         #region AddonModelsScaleStart
-        public Single AddonModelsScaleStart { get; set; } = default(Single);
+        public static readonly Single AddonModelsScaleStartDefault = 1;
+        public Single AddonModelsScaleStart { get; set; } = AddonModelsScaleStartDefault;
         #endregion
         #region AddonModelsScaleEnd
-        public Single AddonModelsScaleEnd { get; set; } = default(Single);
+        public static readonly Single AddonModelsScaleEndDefault = 1;
+        public Single AddonModelsScaleEnd { get; set; } = AddonModelsScaleEndDefault;
         #endregion
         #region AddonModelsScaleInTime
-        public Single AddonModelsScaleInTime { get; set; } = default(Single);
+        public static readonly Single AddonModelsScaleInTimeDefault = 1;
+        public Single AddonModelsScaleInTime { get; set; } = AddonModelsScaleInTimeDefault;
         #endregion
         #region AddonModelsScaleOutTime
-        public Single AddonModelsScaleOutTime { get; set; } = default(Single);
+        public static readonly Single AddonModelsScaleOutTimeDefault = 1;
+        public Single AddonModelsScaleOutTime { get; set; } = AddonModelsScaleOutTimeDefault;
         #endregion
 
         #region To String
@@ -2965,27 +2996,27 @@ namespace Mutagen.Bethesda.Fallout3
         private EffectShaderData.VersioningBreaks VersioningPassed()
         {
             var passed = default(EffectShaderData.VersioningBreaks);
-            if (this.AddonModelsScaleInTime != default
-                || this.AddonModelsScaleOutTime != default)
+            if (this.AddonModelsScaleInTime != AddonModelsScaleInTimeDefault
+                || this.AddonModelsScaleOutTime != AddonModelsScaleOutTimeDefault)
             {
                 passed = EffectShaderData.VersioningBreaks.Break0 | EffectShaderData.VersioningBreaks.Break1 | EffectShaderData.VersioningBreaks.Break2 | EffectShaderData.VersioningBreaks.Break3 | EffectShaderData.VersioningBreaks.Break4;
             }
-            else if (this.AddonModelsFadeInTime != default
-                || this.AddonModelsFadeOutTime != default
-                || this.AddonModelsScaleStart != default
-                || this.AddonModelsScaleEnd != default)
+            else if (this.AddonModelsFadeInTime != AddonModelsFadeInTimeDefault
+                || this.AddonModelsFadeOutTime != AddonModelsFadeOutTimeDefault
+                || this.AddonModelsScaleStart != AddonModelsScaleStartDefault
+                || this.AddonModelsScaleEnd != AddonModelsScaleEndDefault)
             {
                 passed = EffectShaderData.VersioningBreaks.Break0 | EffectShaderData.VersioningBreaks.Break1 | EffectShaderData.VersioningBreaks.Break2 | EffectShaderData.VersioningBreaks.Break3;
             }
             else if (this.HolesStartTime != default
-                || this.HolesEndTime != default
-                || this.HolesStartValue != default
+                || this.HolesEndTime != HolesEndTimeDefault
+                || this.HolesStartValue != HolesStartValueDefault
                 || this.HolesEndValue != default
                 || this.EdgeWidth != default
-                || this.EdgeColor.ToArgb() != 0
+                || this.EdgeColor.ToArgb() != EdgeColorDefault.ToArgb()
                 || this.ExplosionWindSpeed != default
-                || this.TextureCountU != default
-                || this.TextureCountV != default)
+                || this.TextureCountU != TextureCountUDefault
+                || this.TextureCountV != TextureCountVDefault)
             {
                 passed = EffectShaderData.VersioningBreaks.Break0 | EffectShaderData.VersioningBreaks.Break1 | EffectShaderData.VersioningBreaks.Break2;
             }
@@ -3580,9 +3611,9 @@ namespace Mutagen.Bethesda.Fallout3
             item.Versioning = default(EffectShaderData.VersioningBreaks);
             item.Flags = default(EffectShaderData.Flag);
             item.Unused1 = new byte[3];
-            item.MembraneShaderSourceBlendMode = default(EffectShaderData.BlendMode);
-            item.MembraneShaderBlendOperation = default(EffectShaderData.BlendOperation);
-            item.MembraneShaderZTestFunction = default(EffectShaderData.ZTest);
+            item.MembraneShaderSourceBlendMode = EffectShaderData.MembraneShaderSourceBlendModeDefault;
+            item.MembraneShaderBlendOperation = EffectShaderData.MembraneShaderBlendOperationDefault;
+            item.MembraneShaderZTestFunction = EffectShaderData.MembraneShaderZTestFunctionDefault;
             item.FillTextureEffectColor = default(Color);
             item.FillTextureEffectAlphaFadeInTime = default(Single);
             item.FillTextureEffectFullAlphaTime = default(Single);
@@ -3592,27 +3623,27 @@ namespace Mutagen.Bethesda.Fallout3
             item.FillTextureEffectAlphaPulseFrequency = default(Single);
             item.FillTextureEffectTextureAnimationSpeedU = default(Single);
             item.FillTextureEffectTextureAnimationSpeedV = default(Single);
-            item.EdgeEffectFallOff = default(Single);
+            item.EdgeEffectFallOff = EffectShaderData.EdgeEffectFallOffDefault;
             item.EdgeEffectColor = default(Color);
             item.EdgeEffectAlphaFadeInTime = default(Single);
             item.EdgeEffectFullAlphaTime = default(Single);
             item.EdgeEffectAlphaFadeOutTime = default(Single);
             item.EdgeEffectPersistentAlphaRatio = default(Single);
             item.EdgeEffectAlphaPulseAmplitude = default(Single);
-            item.EdgeEffectAlphaPulseFrequency = default(Single);
+            item.EdgeEffectAlphaPulseFrequency = EffectShaderData.EdgeEffectAlphaPulseFrequencyDefault;
             item.FillTextureEffectFullAlphaRatio = default(Single);
             item.EdgeEffectFullAlphaRatio = default(Single);
-            item.MembraneShaderDestBlendMode = default(EffectShaderData.BlendMode);
-            item.ParticleShaderSourceBlendMode = default(EffectShaderData.BlendMode);
-            item.ParticleShaderBlendOperation = default(EffectShaderData.BlendOperation);
-            item.ParticleShaderZTestFunction = default(EffectShaderData.ZTest);
-            item.ParticleShaderDestBlendMode = default(EffectShaderData.BlendMode);
+            item.MembraneShaderDestBlendMode = EffectShaderData.MembraneShaderDestBlendModeDefault;
+            item.ParticleShaderSourceBlendMode = EffectShaderData.ParticleShaderSourceBlendModeDefault;
+            item.ParticleShaderBlendOperation = EffectShaderData.ParticleShaderBlendOperationDefault;
+            item.ParticleShaderZTestFunction = EffectShaderData.ParticleShaderZTestFunctionDefault;
+            item.ParticleShaderDestBlendMode = EffectShaderData.ParticleShaderDestBlendModeDefault;
             item.ParticleShaderParticleBirthRampUpTime = default(Single);
             item.ParticleShaderFullParticleBirthTime = default(Single);
             item.ParticleShaderParticleBirthRampDownTime = default(Single);
-            item.ParticleShaderFullParticleBirthRatio = default(Single);
+            item.ParticleShaderFullParticleBirthRatio = EffectShaderData.ParticleShaderFullParticleBirthRatioDefault;
             item.ParticleShaderPersistentParticleBirthRatio = default(Single);
-            item.ParticleShaderParticleLifetime = default(Single);
+            item.ParticleShaderParticleLifetime = EffectShaderData.ParticleShaderParticleLifetimeDefault;
             item.ParticleShaderParticleLifetimePlusMinus = default(Single);
             item.ParticleShaderInitialSpeedAlongNormal = default(Single);
             item.ParticleShaderAccelerationAlongNormal = default(Single);
@@ -3622,19 +3653,19 @@ namespace Mutagen.Bethesda.Fallout3
             item.ParticleShaderAcceleration1 = default(Single);
             item.ParticleShaderAcceleration2 = default(Single);
             item.ParticleShaderAcceleration3 = default(Single);
-            item.ParticleShaderScaleKey1 = default(Single);
-            item.ParticleShaderScaleKey2 = default(Single);
+            item.ParticleShaderScaleKey1 = EffectShaderData.ParticleShaderScaleKey1Default;
+            item.ParticleShaderScaleKey2 = EffectShaderData.ParticleShaderScaleKey2Default;
             item.ParticleShaderScaleKey1Time = default(Single);
-            item.ParticleShaderScaleKey2Time = default(Single);
-            item.ColorKey1Color = default(Color);
-            item.ColorKey2Color = default(Color);
-            item.ColorKey3Color = default(Color);
+            item.ParticleShaderScaleKey2Time = EffectShaderData.ParticleShaderScaleKey2TimeDefault;
+            item.ColorKey1Color = EffectShaderData.ColorKey1ColorDefault;
+            item.ColorKey2Color = EffectShaderData.ColorKey2ColorDefault;
+            item.ColorKey3Color = EffectShaderData.ColorKey3ColorDefault;
             item.ColorKey1ColorAlpha = default(Single);
             item.ColorKey2ColorAlpha = default(Single);
             item.ColorKey3ColorAlpha = default(Single);
             item.ColorKey1ColorKeyTime = default(Single);
-            item.ColorKey2ColorKeyTime = default(Single);
-            item.ColorKey3ColorKeyTime = default(Single);
+            item.ColorKey2ColorKeyTime = EffectShaderData.ColorKey2ColorKeyTimeDefault;
+            item.ColorKey3ColorKeyTime = EffectShaderData.ColorKey3ColorKeyTimeDefault;
             item.ParticleShaderInitialSpeedAlongNormalVariance = default(Single);
             item.ParticleShaderInitialRotation = default(Single);
             item.ParticleShaderInitialRotationVariance = default(Single);
@@ -3642,20 +3673,20 @@ namespace Mutagen.Bethesda.Fallout3
             item.ParticleShaderRotationSpeedVariance = default(Single);
             item.AddonModels.Clear();
             item.HolesStartTime = default(Single);
-            item.HolesEndTime = default(Single);
-            item.HolesStartValue = default(Single);
+            item.HolesEndTime = EffectShaderData.HolesEndTimeDefault;
+            item.HolesStartValue = EffectShaderData.HolesStartValueDefault;
             item.HolesEndValue = default(Single);
             item.EdgeWidth = default(Single);
-            item.EdgeColor = default(Color);
+            item.EdgeColor = EffectShaderData.EdgeColorDefault;
             item.ExplosionWindSpeed = default(Single);
-            item.TextureCountU = default(UInt32);
-            item.TextureCountV = default(UInt32);
-            item.AddonModelsFadeInTime = default(Single);
-            item.AddonModelsFadeOutTime = default(Single);
-            item.AddonModelsScaleStart = default(Single);
-            item.AddonModelsScaleEnd = default(Single);
-            item.AddonModelsScaleInTime = default(Single);
-            item.AddonModelsScaleOutTime = default(Single);
+            item.TextureCountU = EffectShaderData.TextureCountUDefault;
+            item.TextureCountV = EffectShaderData.TextureCountVDefault;
+            item.AddonModelsFadeInTime = EffectShaderData.AddonModelsFadeInTimeDefault;
+            item.AddonModelsFadeOutTime = EffectShaderData.AddonModelsFadeOutTimeDefault;
+            item.AddonModelsScaleStart = EffectShaderData.AddonModelsScaleStartDefault;
+            item.AddonModelsScaleEnd = EffectShaderData.AddonModelsScaleEndDefault;
+            item.AddonModelsScaleInTime = EffectShaderData.AddonModelsScaleInTimeDefault;
+            item.AddonModelsScaleOutTime = EffectShaderData.AddonModelsScaleOutTimeDefault;
         }
         
         #region Mutagen
@@ -5734,20 +5765,20 @@ namespace Mutagen.Bethesda.Fallout3
         public Single ParticleShaderRotationSpeedVariance => _structData.Length <= 0xF0 ? default(Single) : _structData.Slice(0xF0, 0x4).Float();
         public IFormLinkGetter<IDebrisGetter> AddonModels => _structData.Length <= 0xF4 ? FormLink<IDebrisGetter>.Null : FormLinkBinaryTranslation.Instance.OverlayFactory<IDebrisGetter>(_package, _structData.Span.Slice(0xF4, 0x4));
         public Single HolesStartTime => _structData.Length <= 0xF8 ? default(Single) : _structData.Slice(0xF8, 0x4).Float();
-        public Single HolesEndTime => _structData.Length <= 0xFC ? default(Single) : _structData.Slice(0xFC, 0x4).Float();
-        public Single HolesStartValue => _structData.Length <= 0x100 ? default(Single) : _structData.Slice(0x100, 0x4).Float();
+        public Single HolesEndTime => _structData.Length <= 0xFC ? EffectShaderData.HolesEndTimeDefault : _structData.Slice(0xFC, 0x4).Float();
+        public Single HolesStartValue => _structData.Length <= 0x100 ? EffectShaderData.HolesStartValueDefault : _structData.Slice(0x100, 0x4).Float();
         public Single HolesEndValue => _structData.Length <= 0x104 ? default(Single) : _structData.Slice(0x104, 0x4).Float();
         public Single EdgeWidth => _structData.Length <= 0x108 ? default(Single) : _structData.Slice(0x108, 0x4).Float();
-        public Color EdgeColor => _structData.Length <= 0x10C ? default(Color) : _structData.Slice(0x10C, 0x4).ReadColor(ColorBinaryType.Alpha);
+        public Color EdgeColor => _structData.Length <= 0x10C ? EffectShaderData.EdgeColorDefault : _structData.Slice(0x10C, 0x4).ReadColor(ColorBinaryType.Alpha);
         public Single ExplosionWindSpeed => _structData.Length <= 0x110 ? default(Single) : _structData.Slice(0x110, 0x4).Float();
-        public UInt32 TextureCountU => _structData.Length <= 0x114 ? default(UInt32) : BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x114, 0x4));
-        public UInt32 TextureCountV => _structData.Length <= 0x118 ? default(UInt32) : BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x118, 0x4));
-        public Single AddonModelsFadeInTime => _structData.Length <= 0x11C ? default(Single) : _structData.Slice(0x11C, 0x4).Float();
-        public Single AddonModelsFadeOutTime => _structData.Length <= 0x120 ? default(Single) : _structData.Slice(0x120, 0x4).Float();
-        public Single AddonModelsScaleStart => _structData.Length <= 0x124 ? default(Single) : _structData.Slice(0x124, 0x4).Float();
-        public Single AddonModelsScaleEnd => _structData.Length <= 0x128 ? default(Single) : _structData.Slice(0x128, 0x4).Float();
-        public Single AddonModelsScaleInTime => _structData.Length <= 0x12C ? default(Single) : _structData.Slice(0x12C, 0x4).Float();
-        public Single AddonModelsScaleOutTime => _structData.Length <= 0x130 ? default(Single) : _structData.Slice(0x130, 0x4).Float();
+        public UInt32 TextureCountU => _structData.Length <= 0x114 ? EffectShaderData.TextureCountUDefault : BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x114, 0x4));
+        public UInt32 TextureCountV => _structData.Length <= 0x118 ? EffectShaderData.TextureCountVDefault : BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x118, 0x4));
+        public Single AddonModelsFadeInTime => _structData.Length <= 0x11C ? EffectShaderData.AddonModelsFadeInTimeDefault : _structData.Slice(0x11C, 0x4).Float();
+        public Single AddonModelsFadeOutTime => _structData.Length <= 0x120 ? EffectShaderData.AddonModelsFadeOutTimeDefault : _structData.Slice(0x120, 0x4).Float();
+        public Single AddonModelsScaleStart => _structData.Length <= 0x124 ? EffectShaderData.AddonModelsScaleStartDefault : _structData.Slice(0x124, 0x4).Float();
+        public Single AddonModelsScaleEnd => _structData.Length <= 0x128 ? EffectShaderData.AddonModelsScaleEndDefault : _structData.Slice(0x128, 0x4).Float();
+        public Single AddonModelsScaleInTime => _structData.Length <= 0x12C ? EffectShaderData.AddonModelsScaleInTimeDefault : _structData.Slice(0x12C, 0x4).Float();
+        public Single AddonModelsScaleOutTime => _structData.Length <= 0x130 ? EffectShaderData.AddonModelsScaleOutTimeDefault : _structData.Slice(0x130, 0x4).Float();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

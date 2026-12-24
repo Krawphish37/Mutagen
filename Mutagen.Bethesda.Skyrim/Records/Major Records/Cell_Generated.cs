@@ -153,15 +153,9 @@ namespace Mutagen.Bethesda.Skyrim
         IFormLinkGetter<ILightingTemplateGetter> ICellGetter.LightingTemplate => this.LightingTemplate;
         #endregion
         #region LNAM
+        public CellLighting.Inherit? LNAM { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _LNAM;
-        public MemorySlice<Byte>? LNAM
-        {
-            get => this._LNAM;
-            set => this._LNAM = value;
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? ICellGetter.LNAM => this.LNAM;
+        CellLighting.Inherit? ICellGetter.LNAM => this.LNAM;
         #endregion
         #region WaterHeight
         public Single? WaterHeight { get; set; }
@@ -2193,7 +2187,7 @@ namespace Mutagen.Bethesda.Skyrim
         new MemorySlice<Byte>? OcclusionData { get; set; }
         new CellMaxHeightData? MaxHeightData { get; set; }
         new IFormLink<ILightingTemplateGetter> LightingTemplate { get; set; }
-        new MemorySlice<Byte>? LNAM { get; set; }
+        new CellLighting.Inherit? LNAM { get; set; }
         new Single? WaterHeight { get; set; }
         new String? WaterNoiseTexture { get; set; }
         new ExtendedList<IFormLinkGetter<IRegionGetter>>? Regions { get; set; }
@@ -2262,7 +2256,7 @@ namespace Mutagen.Bethesda.Skyrim
         ReadOnlyMemorySlice<Byte>? OcclusionData { get; }
         ICellMaxHeightDataGetter? MaxHeightData { get; }
         IFormLinkGetter<ILightingTemplateGetter> LightingTemplate { get; }
-        ReadOnlyMemorySlice<Byte>? LNAM { get; }
+        CellLighting.Inherit? LNAM { get; }
         Single? WaterHeight { get; }
         String? WaterNoiseTexture { get; }
         IReadOnlyList<IFormLinkGetter<IRegionGetter>>? Regions { get; }
@@ -3260,7 +3254,7 @@ namespace Mutagen.Bethesda.Skyrim
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
             ret.LightingTemplate = item.LightingTemplate.Equals(rhs.LightingTemplate);
-            ret.LNAM = MemorySliceExt.SequenceEqual(item.LNAM, rhs.LNAM);
+            ret.LNAM = item.LNAM == rhs.LNAM;
             ret.WaterHeight = item.WaterHeight.EqualsWithin(rhs.WaterHeight);
             ret.WaterNoiseTexture = string.Equals(item.WaterNoiseTexture, rhs.WaterNoiseTexture);
             ret.Regions = item.Regions.CollectionEqualsHelper(
@@ -3393,7 +3387,7 @@ namespace Mutagen.Bethesda.Skyrim
             if ((printMask?.LNAM ?? true)
                 && item.LNAM is {} LNAMItem)
             {
-                sb.AppendLine($"LNAM => {SpanExt.ToHexString(LNAMItem)}");
+                sb.AppendItem(LNAMItem, "LNAM");
             }
             if ((printMask?.WaterHeight ?? true)
                 && item.WaterHeight is {} WaterHeightItem)
@@ -3656,7 +3650,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.LNAM) ?? true))
             {
-                if (!MemorySliceExt.SequenceEqual(lhs.LNAM, rhs.LNAM)) return false;
+                if (lhs.LNAM != rhs.LNAM) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.WaterHeight) ?? true))
             {
@@ -3824,9 +3818,9 @@ namespace Mutagen.Bethesda.Skyrim
                 hash.Add(MaxHeightDataitem);
             }
             hash.Add(item.LightingTemplate);
-            if (item.LNAM is {} LNAMItem)
+            if (item.LNAM is {} LNAMitem)
             {
-                hash.AddBytes(LNAMItem);
+                hash.Add(LNAMitem);
             }
             if (item.WaterHeight is {} WaterHeightitem)
             {
@@ -4212,7 +4206,7 @@ namespace Mutagen.Bethesda.Skyrim
                     parent: curContext,
                     getOrAddAsOverride: (m, r) =>
                     {
-                        var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                        var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                         var ret = parent.Persistent.FirstOrDefault(x => x.FormKey == r.FormKey);
                         if (ret != null) return ret;
                         ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
@@ -4222,7 +4216,7 @@ namespace Mutagen.Bethesda.Skyrim
                     duplicateInto: (m, r, e, f) =>
                     {
                         var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                        getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
+                        getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
                         return dup;
                     });
             }
@@ -4234,7 +4228,7 @@ namespace Mutagen.Bethesda.Skyrim
                     parent: curContext,
                     getOrAddAsOverride: (m, r) =>
                     {
-                        var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                        var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                         var ret = parent.Temporary.FirstOrDefault(x => x.FormKey == r.FormKey);
                         if (ret != null) return ret;
                         ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
@@ -4244,7 +4238,7 @@ namespace Mutagen.Bethesda.Skyrim
                     duplicateInto: (m, r, e, f) =>
                     {
                         var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                        getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
+                        getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
                         return dup;
                     });
             }
@@ -4257,7 +4251,7 @@ namespace Mutagen.Bethesda.Skyrim
                         parent: curContext,
                         getOrAddAsOverride: (m, r) =>
                         {
-                            var baseRec = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                            var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                             if (baseRec.Landscape != null) return baseRec.Landscape;
                             var copy = r.DeepCopy(ModContextExt.LandscapeCopyMask);
                             baseRec.Landscape = copy;
@@ -4265,7 +4259,7 @@ namespace Mutagen.Bethesda.Skyrim
                         },
                         duplicateInto: (m, r, e, f) =>
                         {
-                            var baseRec = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                            var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                             var dupRec = r.Duplicate(f ?? m.GetNextFormKey(e), ModContextExt.LandscapeCopyMask);
                             baseRec.Landscape = dupRec;
                             return dupRec;
@@ -4280,7 +4274,7 @@ namespace Mutagen.Bethesda.Skyrim
                     parent: curContext,
                     getOrAddAsOverride: (m, r) =>
                     {
-                        var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                        var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                         var ret = parent.NavigationMeshes.FirstOrDefault(x => x.FormKey == r.FormKey);
                         if (ret != null) return ret;
                         ret = (NavigationMesh)((INavigationMeshGetter)r).DeepCopy();
@@ -4290,7 +4284,7 @@ namespace Mutagen.Bethesda.Skyrim
                     duplicateInto: (m, r, e, f) =>
                     {
                         var dup = (NavigationMesh)((INavigationMeshGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                        getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).NavigationMeshes.Add(dup);
+                        getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).NavigationMeshes.Add(dup);
                         return dup;
                     });
             }
@@ -4363,7 +4357,7 @@ namespace Mutagen.Bethesda.Skyrim
                             parent: curContext,
                             getOrAddAsOverride: (m, r) =>
                             {
-                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                 var ret = parent.Persistent.FirstOrDefault(x => x.FormKey == r.FormKey);
                                 if (ret != null) return ret;
                                 ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
@@ -4373,7 +4367,7 @@ namespace Mutagen.Bethesda.Skyrim
                             duplicateInto: (m, r, e, f) =>
                             {
                                 var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
+                                getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
                                 return dup;
                             });
                     }
@@ -4385,7 +4379,7 @@ namespace Mutagen.Bethesda.Skyrim
                             parent: curContext,
                             getOrAddAsOverride: (m, r) =>
                             {
-                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                 var ret = parent.Temporary.FirstOrDefault(x => x.FormKey == r.FormKey);
                                 if (ret != null) return ret;
                                 ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
@@ -4395,7 +4389,7 @@ namespace Mutagen.Bethesda.Skyrim
                             duplicateInto: (m, r, e, f) =>
                             {
                                 var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
+                                getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
                                 return dup;
                             });
                     }
@@ -4410,7 +4404,7 @@ namespace Mutagen.Bethesda.Skyrim
                             parent: curContext,
                             getOrAddAsOverride: (m, r) =>
                             {
-                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                 var ret = parent.Persistent.FirstOrDefault(x => x.FormKey == r.FormKey);
                                 if (ret != null) return ret;
                                 ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
@@ -4420,7 +4414,7 @@ namespace Mutagen.Bethesda.Skyrim
                             duplicateInto: (m, r, e, f) =>
                             {
                                 var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
+                                getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
                                 return dup;
                             });
                     }
@@ -4432,7 +4426,7 @@ namespace Mutagen.Bethesda.Skyrim
                             parent: curContext,
                             getOrAddAsOverride: (m, r) =>
                             {
-                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                 var ret = parent.Temporary.FirstOrDefault(x => x.FormKey == r.FormKey);
                                 if (ret != null) return ret;
                                 ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
@@ -4442,7 +4436,7 @@ namespace Mutagen.Bethesda.Skyrim
                             duplicateInto: (m, r, e, f) =>
                             {
                                 var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
+                                getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
                                 return dup;
                             });
                     }
@@ -4460,7 +4454,7 @@ namespace Mutagen.Bethesda.Skyrim
                                 parent: curContext,
                                 getOrAddAsOverride: (m, r) =>
                                 {
-                                    var baseRec = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                    var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                     if (baseRec.Landscape != null) return baseRec.Landscape;
                                     var copy = r.DeepCopy(ModContextExt.LandscapeCopyMask);
                                     baseRec.Landscape = copy;
@@ -4468,7 +4462,7 @@ namespace Mutagen.Bethesda.Skyrim
                                 },
                                 duplicateInto: (m, r, e, f) =>
                                 {
-                                    var baseRec = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                    var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                     var dupRec = r.Duplicate(f ?? m.GetNextFormKey(e), ModContextExt.LandscapeCopyMask);
                                     baseRec.Landscape = dupRec;
                                     return dupRec;
@@ -4490,7 +4484,7 @@ namespace Mutagen.Bethesda.Skyrim
                                 parent: curContext,
                                 getOrAddAsOverride: (m, r) =>
                                 {
-                                    var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                    var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                     var ret = parent.NavigationMeshes.FirstOrDefault(x => x.FormKey == r.FormKey);
                                     if (ret != null) return ret;
                                     ret = (NavigationMesh)((INavigationMeshGetter)r).DeepCopy();
@@ -4500,7 +4494,7 @@ namespace Mutagen.Bethesda.Skyrim
                                 duplicateInto: (m, r, e, f) =>
                                 {
                                     var dup = (NavigationMesh)((INavigationMeshGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                    getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).NavigationMeshes.Add(dup);
+                                    getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).NavigationMeshes.Add(dup);
                                     return dup;
                                 });
                         }
@@ -4518,7 +4512,7 @@ namespace Mutagen.Bethesda.Skyrim
                             parent: curContext,
                             getOrAddAsOverride: (m, r) =>
                             {
-                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                 var ret = parent.Persistent.FirstOrDefault(x => x.FormKey == r.FormKey);
                                 if (ret != null) return ret;
                                 ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
@@ -4528,7 +4522,7 @@ namespace Mutagen.Bethesda.Skyrim
                             duplicateInto: (m, r, e, f) =>
                             {
                                 var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
+                                getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
                                 return dup;
                             });
                     }
@@ -4540,7 +4534,7 @@ namespace Mutagen.Bethesda.Skyrim
                             parent: curContext,
                             getOrAddAsOverride: (m, r) =>
                             {
-                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                 var ret = parent.Temporary.FirstOrDefault(x => x.FormKey == r.FormKey);
                                 if (ret != null) return ret;
                                 ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
@@ -4550,7 +4544,7 @@ namespace Mutagen.Bethesda.Skyrim
                             duplicateInto: (m, r, e, f) =>
                             {
                                 var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
+                                getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
                                 return dup;
                             });
                     }
@@ -4567,7 +4561,7 @@ namespace Mutagen.Bethesda.Skyrim
                             parent: curContext,
                             getOrAddAsOverride: (m, r) =>
                             {
-                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                 var ret = parent.Persistent.FirstOrDefault(x => x.FormKey == r.FormKey);
                                 if (ret != null) return ret;
                                 ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
@@ -4577,7 +4571,7 @@ namespace Mutagen.Bethesda.Skyrim
                             duplicateInto: (m, r, e, f) =>
                             {
                                 var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
+                                getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
                                 return dup;
                             });
                     }
@@ -4589,7 +4583,7 @@ namespace Mutagen.Bethesda.Skyrim
                             parent: curContext,
                             getOrAddAsOverride: (m, r) =>
                             {
-                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                 var ret = parent.Temporary.FirstOrDefault(x => x.FormKey == r.FormKey);
                                 if (ret != null) return ret;
                                 ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
@@ -4599,7 +4593,7 @@ namespace Mutagen.Bethesda.Skyrim
                             duplicateInto: (m, r, e, f) =>
                             {
                                 var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
+                                getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
                                 return dup;
                             });
                     }
@@ -4860,14 +4854,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             if ((copyMask?.GetShouldTranslate((int)Cell_FieldIndex.LNAM) ?? true))
             {
-                if(rhs.LNAM is {} LNAMrhs)
-                {
-                    item.LNAM = LNAMrhs.ToArray();
-                }
-                else
-                {
-                    item.LNAM = default;
-                }
+                item.LNAM = rhs.LNAM;
             }
             if ((copyMask?.GetShouldTranslate((int)Cell_FieldIndex.WaterHeight) ?? true))
             {
@@ -5352,9 +5339,10 @@ namespace Mutagen.Bethesda.Skyrim
                 writer: writer,
                 item: item.LightingTemplate,
                 header: translationParams.ConvertToCustom(RecordTypes.LTMP));
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                writer: writer,
-                item: item.LNAM,
+            EnumBinaryTranslation<CellLighting.Inherit, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+                writer,
+                item.LNAM,
+                length: 4,
                 header: translationParams.ConvertToCustom(RecordTypes.LNAM));
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
@@ -5379,14 +5367,12 @@ namespace Mutagen.Bethesda.Skyrim
                 writer: writer,
                 item: item.Location,
                 header: translationParams.ConvertToCustom(RecordTypes.XLCN));
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            CellBinaryWriteTranslation.WriteBinaryXWCN(
                 writer: writer,
-                item: item.XWCN,
-                header: translationParams.ConvertToCustom(RecordTypes.XWCN));
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                item: item);
+            CellBinaryWriteTranslation.WriteBinaryXWCS(
                 writer: writer,
-                item: item.XWCS,
-                header: translationParams.ConvertToCustom(RecordTypes.XWCS));
+                item: item);
             if (item.WaterVelocity is {} WaterVelocityItem)
             {
                 ((CellWaterVelocityBinaryWriteTranslation)((IBinaryItem)WaterVelocityItem).BinaryWriteTranslator).Write(
@@ -5435,6 +5421,32 @@ namespace Mutagen.Bethesda.Skyrim
                 writer: writer,
                 item: item.ImageSpace,
                 header: translationParams.ConvertToCustom(RecordTypes.XCIM));
+        }
+
+        public static partial void WriteBinaryXWCNCustom(
+            MutagenWriter writer,
+            ICellGetter item);
+
+        public static void WriteBinaryXWCN(
+            MutagenWriter writer,
+            ICellGetter item)
+        {
+            WriteBinaryXWCNCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryXWCSCustom(
+            MutagenWriter writer,
+            ICellGetter item);
+
+        public static void WriteBinaryXWCS(
+            MutagenWriter writer,
+            ICellGetter item)
+        {
+            WriteBinaryXWCSCustom(
+                writer: writer,
+                item: item);
         }
 
         public static partial void CustomBinaryEndExport(
@@ -5590,7 +5602,9 @@ namespace Mutagen.Bethesda.Skyrim
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LNAM");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.LNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    item.LNAM = EnumBinaryTranslation<CellLighting.Inherit, MutagenFrame, MutagenWriter>.Instance.Parse(
+                        reader: frame,
+                        length: contentLength);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Cell_FieldIndex.LNAM;
                 }
@@ -5635,17 +5649,21 @@ namespace Mutagen.Bethesda.Skyrim
                 }
                 case RecordTypeInts.XWCN:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XWCN");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.XWCN = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "XWCN");
+                    CellBinaryCreateTranslation.FillBinaryXWCNCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Cell_FieldIndex.XWCN;
                 }
                 case RecordTypeInts.XWCS:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XWCS");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.XWCS = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "XWCS");
+                    CellBinaryCreateTranslation.FillBinaryXWCSCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Cell_FieldIndex.XWCS;
                 }
@@ -5750,6 +5768,16 @@ namespace Mutagen.Bethesda.Skyrim
                         translationParams: translationParams.WithNoConverter());
             }
         }
+
+        public static partial void FillBinaryXWCNCustom(
+            MutagenFrame frame,
+            ICellInternal item,
+            PreviousParse lastParsed);
+
+        public static partial void FillBinaryXWCSCustom(
+            MutagenFrame frame,
+            ICellInternal item,
+            PreviousParse lastParsed);
 
         public static partial void CustomBinaryEndImport(
             MutagenFrame frame,
@@ -5859,7 +5887,7 @@ namespace Mutagen.Bethesda.Skyrim
         #endregion
         #region LNAM
         private int? _LNAMLocation;
-        public ReadOnlyMemorySlice<Byte>? LNAM => _LNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _LNAMLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
+        public CellLighting.Inherit? LNAM => EnumBinaryTranslation<CellLighting.Inherit, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_LNAMLocation, _recordData, _package, 4);
         #endregion
         #region WaterHeight
         private int? _WaterHeightLocation;

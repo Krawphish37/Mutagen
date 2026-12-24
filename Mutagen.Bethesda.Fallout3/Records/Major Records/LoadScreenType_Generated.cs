@@ -73,19 +73,24 @@ namespace Mutagen.Bethesda.Fallout3
         public Single Orientation { get; set; } = default(Single);
         #endregion
         #region Font
-        public LoadScreenType.LoadScreenItemEnum Font { get; set; } = default(LoadScreenType.LoadScreenItemEnum);
+        public static readonly LoadScreenType.LoadScreenItemEnum FontDefault = LoadScreenType.LoadScreenItemEnum.Item7;
+        public LoadScreenType.LoadScreenItemEnum Font { get; set; } = FontDefault;
         #endregion
         #region FontColorR
-        public Single FontColorR { get; set; } = default(Single);
+        public static readonly Single FontColorRDefault = 255f;
+        public Single FontColorR { get; set; } = FontColorRDefault;
         #endregion
         #region FontColorG
-        public Single FontColorG { get; set; } = default(Single);
+        public static readonly Single FontColorGDefault = 255f;
+        public Single FontColorG { get; set; } = FontColorGDefault;
         #endregion
         #region FontColorB
-        public Single FontColorB { get; set; } = default(Single);
+        public static readonly Single FontColorBDefault = 255f;
+        public Single FontColorB { get; set; } = FontColorBDefault;
         #endregion
         #region Alignment
-        public LoadScreenType.LoadScreenAlignment Alignment { get; set; } = default(LoadScreenType.LoadScreenAlignment);
+        public static readonly LoadScreenType.LoadScreenAlignment AlignmentDefault = LoadScreenType.LoadScreenAlignment.Left;
+        public LoadScreenType.LoadScreenAlignment Alignment { get; set; } = AlignmentDefault;
         #endregion
         #region Unknown1
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -99,22 +104,27 @@ namespace Mutagen.Bethesda.Fallout3
         ReadOnlyMemorySlice<Byte> ILoadScreenTypeGetter.Unknown1 => this.Unknown1;
         #endregion
         #region Font2
-        public LoadScreenType.LoadScreenItemEnum Font2 { get; set; } = default(LoadScreenType.LoadScreenItemEnum);
+        public static readonly LoadScreenType.LoadScreenItemEnum Font2Default = LoadScreenType.LoadScreenItemEnum.Item7;
+        public LoadScreenType.LoadScreenItemEnum Font2 { get; set; } = Font2Default;
         #endregion
         #region Font2ColorR
-        public Single Font2ColorR { get; set; } = default(Single);
+        public static readonly Single Font2ColorRDefault = 255f;
+        public Single Font2ColorR { get; set; } = Font2ColorRDefault;
         #endregion
         #region Font2ColorG
-        public Single Font2ColorG { get; set; } = default(Single);
+        public static readonly Single Font2ColorGDefault = 255f;
+        public Single Font2ColorG { get; set; } = Font2ColorGDefault;
         #endregion
         #region Font2ColorB
-        public Single Font2ColorB { get; set; } = default(Single);
+        public static readonly Single Font2ColorBDefault = 255f;
+        public Single Font2ColorB { get; set; } = Font2ColorBDefault;
         #endregion
         #region Unknown2
         public Int32 Unknown2 { get; set; } = default(Int32);
         #endregion
         #region Stats
-        public LoadScreenType.LoadScreenItemEnum Stats { get; set; } = default(LoadScreenType.LoadScreenItemEnum);
+        public static readonly LoadScreenType.LoadScreenItemEnum StatsDefault = LoadScreenType.LoadScreenItemEnum.Item4;
+        public LoadScreenType.LoadScreenItemEnum Stats { get; set; } = StatsDefault;
         #endregion
 
         #region To String
@@ -1396,18 +1406,18 @@ namespace Mutagen.Bethesda.Fallout3
             item.Width = default(UInt32);
             item.Height = default(UInt32);
             item.Orientation = default(Single);
-            item.Font = default(LoadScreenType.LoadScreenItemEnum);
-            item.FontColorR = default(Single);
-            item.FontColorG = default(Single);
-            item.FontColorB = default(Single);
-            item.Alignment = default(LoadScreenType.LoadScreenAlignment);
+            item.Font = LoadScreenType.FontDefault;
+            item.FontColorR = LoadScreenType.FontColorRDefault;
+            item.FontColorG = LoadScreenType.FontColorGDefault;
+            item.FontColorB = LoadScreenType.FontColorBDefault;
+            item.Alignment = LoadScreenType.AlignmentDefault;
             item.Unknown1 = new byte[20];
-            item.Font2 = default(LoadScreenType.LoadScreenItemEnum);
-            item.Font2ColorR = default(Single);
-            item.Font2ColorG = default(Single);
-            item.Font2ColorB = default(Single);
+            item.Font2 = LoadScreenType.Font2Default;
+            item.Font2ColorR = LoadScreenType.Font2ColorRDefault;
+            item.Font2ColorG = LoadScreenType.Font2ColorGDefault;
+            item.Font2ColorB = LoadScreenType.Font2ColorBDefault;
             item.Unknown2 = default(Int32);
-            item.Stats = default(LoadScreenType.LoadScreenItemEnum);
+            item.Stats = LoadScreenType.StatsDefault;
             base.Clear(item);
         }
         
@@ -2496,27 +2506,27 @@ namespace Mutagen.Bethesda.Fallout3
         #region Font
         private int _FontLocation => _DATALocation!.Value.Min + 0x18;
         private bool _Font_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _FontLocation + 1 >= 4;
-        public LoadScreenType.LoadScreenItemEnum Font => _Font_IsSet ? (LoadScreenType.LoadScreenItemEnum)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_FontLocation, 0x4)) : default(LoadScreenType.LoadScreenItemEnum);
+        public LoadScreenType.LoadScreenItemEnum Font => _Font_IsSet ? (LoadScreenType.LoadScreenItemEnum)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_FontLocation, 0x4)) : LoadScreenType.FontDefault;
         #endregion
         #region FontColorR
         private int _FontColorRLocation => _DATALocation!.Value.Min + 0x1C;
         private bool _FontColorR_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _FontColorRLocation + 1 >= 4;
-        public Single FontColorR => _FontColorR_IsSet ? _recordData.Slice(_FontColorRLocation, 4).Float() : default(Single);
+        public Single FontColorR => _FontColorR_IsSet ? _recordData.Slice(_FontColorRLocation, 4).Float() : LoadScreenType.FontColorRDefault;
         #endregion
         #region FontColorG
         private int _FontColorGLocation => _DATALocation!.Value.Min + 0x20;
         private bool _FontColorG_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _FontColorGLocation + 1 >= 4;
-        public Single FontColorG => _FontColorG_IsSet ? _recordData.Slice(_FontColorGLocation, 4).Float() : default(Single);
+        public Single FontColorG => _FontColorG_IsSet ? _recordData.Slice(_FontColorGLocation, 4).Float() : LoadScreenType.FontColorGDefault;
         #endregion
         #region FontColorB
         private int _FontColorBLocation => _DATALocation!.Value.Min + 0x24;
         private bool _FontColorB_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _FontColorBLocation + 1 >= 4;
-        public Single FontColorB => _FontColorB_IsSet ? _recordData.Slice(_FontColorBLocation, 4).Float() : default(Single);
+        public Single FontColorB => _FontColorB_IsSet ? _recordData.Slice(_FontColorBLocation, 4).Float() : LoadScreenType.FontColorBDefault;
         #endregion
         #region Alignment
         private int _AlignmentLocation => _DATALocation!.Value.Min + 0x28;
         private bool _Alignment_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _AlignmentLocation + 1 >= 4;
-        public LoadScreenType.LoadScreenAlignment Alignment => _Alignment_IsSet ? (LoadScreenType.LoadScreenAlignment)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_AlignmentLocation, 0x4)) : default(LoadScreenType.LoadScreenAlignment);
+        public LoadScreenType.LoadScreenAlignment Alignment => _Alignment_IsSet ? (LoadScreenType.LoadScreenAlignment)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_AlignmentLocation, 0x4)) : LoadScreenType.AlignmentDefault;
         #endregion
         #region Unknown1
         private int _Unknown1Location => _DATALocation!.Value.Min + 0x2C;
@@ -2526,22 +2536,22 @@ namespace Mutagen.Bethesda.Fallout3
         #region Font2
         private int _Font2Location => _DATALocation!.Value.Min + 0x40;
         private bool _Font2_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Font2Location + 1 >= 4;
-        public LoadScreenType.LoadScreenItemEnum Font2 => _Font2_IsSet ? (LoadScreenType.LoadScreenItemEnum)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_Font2Location, 0x4)) : default(LoadScreenType.LoadScreenItemEnum);
+        public LoadScreenType.LoadScreenItemEnum Font2 => _Font2_IsSet ? (LoadScreenType.LoadScreenItemEnum)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_Font2Location, 0x4)) : LoadScreenType.Font2Default;
         #endregion
         #region Font2ColorR
         private int _Font2ColorRLocation => _DATALocation!.Value.Min + 0x44;
         private bool _Font2ColorR_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Font2ColorRLocation + 1 >= 4;
-        public Single Font2ColorR => _Font2ColorR_IsSet ? _recordData.Slice(_Font2ColorRLocation, 4).Float() : default(Single);
+        public Single Font2ColorR => _Font2ColorR_IsSet ? _recordData.Slice(_Font2ColorRLocation, 4).Float() : LoadScreenType.Font2ColorRDefault;
         #endregion
         #region Font2ColorG
         private int _Font2ColorGLocation => _DATALocation!.Value.Min + 0x48;
         private bool _Font2ColorG_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Font2ColorGLocation + 1 >= 4;
-        public Single Font2ColorG => _Font2ColorG_IsSet ? _recordData.Slice(_Font2ColorGLocation, 4).Float() : default(Single);
+        public Single Font2ColorG => _Font2ColorG_IsSet ? _recordData.Slice(_Font2ColorGLocation, 4).Float() : LoadScreenType.Font2ColorGDefault;
         #endregion
         #region Font2ColorB
         private int _Font2ColorBLocation => _DATALocation!.Value.Min + 0x4C;
         private bool _Font2ColorB_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _Font2ColorBLocation + 1 >= 4;
-        public Single Font2ColorB => _Font2ColorB_IsSet ? _recordData.Slice(_Font2ColorBLocation, 4).Float() : default(Single);
+        public Single Font2ColorB => _Font2ColorB_IsSet ? _recordData.Slice(_Font2ColorBLocation, 4).Float() : LoadScreenType.Font2ColorBDefault;
         #endregion
         #region Unknown2
         private int _Unknown2Location => _DATALocation!.Value.Min + 0x50;
@@ -2551,7 +2561,7 @@ namespace Mutagen.Bethesda.Fallout3
         #region Stats
         private int _StatsLocation => _DATALocation!.Value.Min + 0x54;
         private bool _Stats_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _StatsLocation + 1 >= 4;
-        public LoadScreenType.LoadScreenItemEnum Stats => _Stats_IsSet ? (LoadScreenType.LoadScreenItemEnum)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_StatsLocation, 0x4)) : default(LoadScreenType.LoadScreenItemEnum);
+        public LoadScreenType.LoadScreenItemEnum Stats => _Stats_IsSet ? (LoadScreenType.LoadScreenItemEnum)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_StatsLocation, 0x4)) : LoadScreenType.StatsDefault;
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,

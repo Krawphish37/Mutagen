@@ -6958,8 +6958,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 passed = ImageSpaceAdapter.DNAMDataType.Break0;
             }
+            this.DNAMDataTypeStatePassedByHand(ref passed);
             return passed;
         }
+        partial void DNAMDataTypeStatePassedByHand(ref ImageSpaceAdapter.DNAMDataType passed);
         #endregion
         #region Equals and Hash
         public override bool Equals(object? obj)
@@ -11904,8 +11906,12 @@ namespace Mutagen.Bethesda.Fallout4
                     item: item);
                 if (!item.DNAMDataTypeState.HasFlag(ImageSpaceAdapter.DNAMDataType.Break0))
                 {
-                    writer.Write(item.Unknown);
-                    writer.Write(item.Unknown2);
+                    ImageSpaceAdapterBinaryWriteTranslation.WriteBinaryVignetteRadiusCount(
+                        writer: writer,
+                        item: item);
+                    ImageSpaceAdapterBinaryWriteTranslation.WriteBinaryVignetteStrengthCount(
+                        writer: writer,
+                        item: item);
                 }
             }
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IKeyFrameGetter>.Instance.Write(
@@ -12633,6 +12639,32 @@ namespace Mutagen.Bethesda.Fallout4
                 item: item);
         }
 
+        public static partial void WriteBinaryVignetteRadiusCountCustom(
+            MutagenWriter writer,
+            IImageSpaceAdapterGetter item);
+
+        public static void WriteBinaryVignetteRadiusCount(
+            MutagenWriter writer,
+            IImageSpaceAdapterGetter item)
+        {
+            WriteBinaryVignetteRadiusCountCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryVignetteStrengthCountCustom(
+            MutagenWriter writer,
+            IImageSpaceAdapterGetter item);
+
+        public static void WriteBinaryVignetteStrengthCount(
+            MutagenWriter writer,
+            IImageSpaceAdapterGetter item)
+        {
+            WriteBinaryVignetteStrengthCountCustom(
+                writer: writer,
+                item: item);
+        }
+
         public void Write(
             MutagenWriter writer,
             IImageSpaceAdapterGetter item,
@@ -12769,12 +12801,16 @@ namespace Mutagen.Bethesda.Fallout4
                         return (int)ImageSpaceAdapter_FieldIndex.Unknown4;
                     }
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown");
-                    item.Unknown = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "VignetteRadiusCount");
+                    ImageSpaceAdapterBinaryCreateTranslation.FillBinaryVignetteRadiusCountCustom(
+                        frame: dataFrame,
+                        item: item);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown2");
-                    item.Unknown2 = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "VignetteStrengthCount");
+                    ImageSpaceAdapterBinaryCreateTranslation.FillBinaryVignetteStrengthCountCustom(
+                        frame: dataFrame,
+                        item: item);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)ImageSpaceAdapter_FieldIndex.Unknown2;
                 }
@@ -13486,6 +13522,14 @@ namespace Mutagen.Bethesda.Fallout4
             MutagenFrame frame,
             IImageSpaceAdapterInternal item);
 
+        public static partial void FillBinaryVignetteRadiusCountCustom(
+            MutagenFrame frame,
+            IImageSpaceAdapterInternal item);
+
+        public static partial void FillBinaryVignetteStrengthCountCustom(
+            MutagenFrame frame,
+            IImageSpaceAdapterInternal item);
+
     }
 
 }
@@ -13590,15 +13634,19 @@ namespace Mutagen.Bethesda.Fallout4
             OverlayStream stream,
             int offset);
         #endregion
-        #region Unknown
-        private int _UnknownLocation => _DNAMLocation!.Value.Min + 0xF4;
-        private bool _Unknown_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(ImageSpaceAdapter.DNAMDataType.Break0) && _DNAMLocation!.Value.Max - _UnknownLocation + 1 >= 4;
-        public UInt32 Unknown => _Unknown_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_UnknownLocation, 4)) : default(UInt32);
+        #region VignetteRadiusCount
+        private int _VignetteRadiusCountLocation => _DNAMLocation!.Value.Min + 0xF4;
+        private bool _VignetteRadiusCount_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(ImageSpaceAdapter.DNAMDataType.Break0);
+        partial void VignetteRadiusCountCustomParse(
+            OverlayStream stream,
+            int offset);
         #endregion
-        #region Unknown2
-        private int _Unknown2Location => _DNAMLocation!.Value.Min + 0xF8;
-        private bool _Unknown2_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(ImageSpaceAdapter.DNAMDataType.Break0) && _DNAMLocation!.Value.Max - _Unknown2Location + 1 >= 4;
-        public UInt32 Unknown2 => _Unknown2_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_Unknown2Location, 4)) : default(UInt32);
+        #region VignetteStrengthCount
+        private int _VignetteStrengthCountLocation => _DNAMLocation!.Value.Min + 0xF8;
+        private bool _VignetteStrengthCount_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(ImageSpaceAdapter.DNAMDataType.Break0);
+        partial void VignetteStrengthCountCustomParse(
+            OverlayStream stream,
+            int offset);
         #endregion
         public IReadOnlyList<IKeyFrameGetter>? BlurRadius { get; private set; }
         public IReadOnlyList<IKeyFrameGetter>? DoubleVisionStrength { get; private set; }

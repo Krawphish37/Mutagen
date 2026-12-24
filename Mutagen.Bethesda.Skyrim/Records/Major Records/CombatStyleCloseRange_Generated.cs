@@ -58,10 +58,12 @@ namespace Mutagen.Bethesda.Skyrim
         public Single FallbackMult { get; set; } = default(Single);
         #endregion
         #region FlankDistance
-        public Single FlankDistance { get; set; } = default(Single);
+        public static readonly Single FlankDistanceDefault = 0.2f;
+        public Single FlankDistance { get; set; } = FlankDistanceDefault;
         #endregion
         #region StalkTime
-        public Single StalkTime { get; set; } = default(Single);
+        public static readonly Single StalkTimeDefault = 0.2f;
+        public Single StalkTime { get; set; } = StalkTimeDefault;
         #endregion
 
         #region To String
@@ -502,8 +504,8 @@ namespace Mutagen.Bethesda.Skyrim
         private CombatStyleCloseRange.VersioningBreaks VersioningPassed()
         {
             var passed = default(CombatStyleCloseRange.VersioningBreaks);
-            if (this.FlankDistance != default
-                || this.StalkTime != default)
+            if (this.FlankDistance != FlankDistanceDefault
+                || this.StalkTime != StalkTimeDefault)
             {
                 passed = CombatStyleCloseRange.VersioningBreaks.Break0;
             }
@@ -860,8 +862,8 @@ namespace Mutagen.Bethesda.Skyrim
             item.Versioning = default(CombatStyleCloseRange.VersioningBreaks);
             item.CircleMult = default(Single);
             item.FallbackMult = default(Single);
-            item.FlankDistance = default(Single);
-            item.StalkTime = default(Single);
+            item.FlankDistance = CombatStyleCloseRange.FlankDistanceDefault;
+            item.StalkTime = CombatStyleCloseRange.StalkTimeDefault;
         }
         
         #region Mutagen
@@ -1340,8 +1342,8 @@ namespace Mutagen.Bethesda.Skyrim
         public CombatStyleCloseRange.VersioningBreaks Versioning { get; private set; }
         public Single CircleMult => _structData.Slice(0x0, 0x4).Float();
         public Single FallbackMult => _structData.Slice(0x4, 0x4).Float();
-        public Single FlankDistance => _structData.Length <= 0x8 ? default(Single) : _structData.Slice(0x8, 0x4).Float();
-        public Single StalkTime => _structData.Length <= 0xC ? default(Single) : _structData.Slice(0xC, 0x4).Float();
+        public Single FlankDistance => _structData.Length <= 0x8 ? CombatStyleCloseRange.FlankDistanceDefault : _structData.Slice(0x8, 0x4).Float();
+        public Single StalkTime => _structData.Length <= 0xC ? CombatStyleCloseRange.StalkTimeDefault : _structData.Slice(0xC, 0x4).Float();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

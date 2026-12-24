@@ -348,17 +348,17 @@ namespace Mutagen.Bethesda.Fallout4
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkNullableGetter<IGodRaysGetter> ICellGetter.GodRays => this.GodRays;
         #endregion
-        #region PhysicsReferences
+        #region PreVisReferences
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<IFormLinkGetter<IPlacedThingGetter>>? _PhysicsReferences;
-        public ExtendedList<IFormLinkGetter<IPlacedThingGetter>>? PhysicsReferences
+        private ExtendedList<IFormLinkGetter<IPlacedThingGetter>>? _PreVisReferences;
+        public ExtendedList<IFormLinkGetter<IPlacedThingGetter>>? PreVisReferences
         {
-            get => this._PhysicsReferences;
-            set => this._PhysicsReferences = value;
+            get => this._PreVisReferences;
+            set => this._PreVisReferences = value;
         }
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<IFormLinkGetter<IPlacedThingGetter>>? ICellGetter.PhysicsReferences => _PhysicsReferences;
+        IReadOnlyList<IFormLinkGetter<IPlacedThingGetter>>? ICellGetter.PreVisReferences => _PreVisReferences;
         #endregion
 
         #endregion
@@ -515,7 +515,7 @@ namespace Mutagen.Bethesda.Fallout4
                 this.Music = initialValue;
                 this.ImageSpace = initialValue;
                 this.GodRays = initialValue;
-                this.PhysicsReferences = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
+                this.PreVisReferences = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.CombinedMeshes = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.CombinedMeshReferences = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, CellCombinedMeshReference.Mask<TItem>?>>?>(initialValue, []);
                 this.Landscape = new MaskItem<TItem, Landscape.Mask<TItem>?>(initialValue, new Landscape.Mask<TItem>(initialValue));
@@ -570,7 +570,7 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem Music,
                 TItem ImageSpace,
                 TItem GodRays,
-                TItem PhysicsReferences,
+                TItem PreVisReferences,
                 TItem CombinedMeshes,
                 TItem CombinedMeshReferences,
                 TItem Landscape,
@@ -624,7 +624,7 @@ namespace Mutagen.Bethesda.Fallout4
                 this.Music = Music;
                 this.ImageSpace = ImageSpace;
                 this.GodRays = GodRays;
-                this.PhysicsReferences = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(PhysicsReferences, []);
+                this.PreVisReferences = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(PreVisReferences, []);
                 this.CombinedMeshes = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(CombinedMeshes, []);
                 this.CombinedMeshReferences = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, CellCombinedMeshReference.Mask<TItem>?>>?>(CombinedMeshReferences, []);
                 this.Landscape = new MaskItem<TItem, Landscape.Mask<TItem>?>(Landscape, new Landscape.Mask<TItem>(Landscape));
@@ -677,7 +677,7 @@ namespace Mutagen.Bethesda.Fallout4
             public TItem Music;
             public TItem ImageSpace;
             public TItem GodRays;
-            public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? PhysicsReferences;
+            public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? PreVisReferences;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? CombinedMeshes;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, CellCombinedMeshReference.Mask<TItem>?>>?>? CombinedMeshReferences;
             public MaskItem<TItem, Landscape.Mask<TItem>?>? Landscape { get; set; }
@@ -732,7 +732,7 @@ namespace Mutagen.Bethesda.Fallout4
                 if (!object.Equals(this.Music, rhs.Music)) return false;
                 if (!object.Equals(this.ImageSpace, rhs.ImageSpace)) return false;
                 if (!object.Equals(this.GodRays, rhs.GodRays)) return false;
-                if (!object.Equals(this.PhysicsReferences, rhs.PhysicsReferences)) return false;
+                if (!object.Equals(this.PreVisReferences, rhs.PreVisReferences)) return false;
                 if (!object.Equals(this.CombinedMeshes, rhs.CombinedMeshes)) return false;
                 if (!object.Equals(this.CombinedMeshReferences, rhs.CombinedMeshReferences)) return false;
                 if (!object.Equals(this.Landscape, rhs.Landscape)) return false;
@@ -779,7 +779,7 @@ namespace Mutagen.Bethesda.Fallout4
                 hash.Add(this.Music);
                 hash.Add(this.ImageSpace);
                 hash.Add(this.GodRays);
-                hash.Add(this.PhysicsReferences);
+                hash.Add(this.PreVisReferences);
                 hash.Add(this.CombinedMeshes);
                 hash.Add(this.CombinedMeshReferences);
                 hash.Add(this.Landscape);
@@ -865,12 +865,12 @@ namespace Mutagen.Bethesda.Fallout4
                 if (!eval(this.Music)) return false;
                 if (!eval(this.ImageSpace)) return false;
                 if (!eval(this.GodRays)) return false;
-                if (this.PhysicsReferences != null)
+                if (this.PreVisReferences != null)
                 {
-                    if (!eval(this.PhysicsReferences.Overall)) return false;
-                    if (this.PhysicsReferences.Specific != null)
+                    if (!eval(this.PreVisReferences.Overall)) return false;
+                    if (this.PreVisReferences.Specific != null)
                     {
-                        foreach (var item in this.PhysicsReferences.Specific)
+                        foreach (var item in this.PreVisReferences.Specific)
                         {
                             if (!eval(item.Value)) return false;
                         }
@@ -1017,12 +1017,12 @@ namespace Mutagen.Bethesda.Fallout4
                 if (eval(this.Music)) return true;
                 if (eval(this.ImageSpace)) return true;
                 if (eval(this.GodRays)) return true;
-                if (this.PhysicsReferences != null)
+                if (this.PreVisReferences != null)
                 {
-                    if (eval(this.PhysicsReferences.Overall)) return true;
-                    if (this.PhysicsReferences.Specific != null)
+                    if (eval(this.PreVisReferences.Overall)) return true;
+                    if (this.PreVisReferences.Specific != null)
                     {
-                        foreach (var item in this.PhysicsReferences.Specific)
+                        foreach (var item in this.PreVisReferences.Specific)
                         {
                             if (!eval(item.Value)) return false;
                         }
@@ -1155,14 +1155,14 @@ namespace Mutagen.Bethesda.Fallout4
                 obj.Music = eval(this.Music);
                 obj.ImageSpace = eval(this.ImageSpace);
                 obj.GodRays = eval(this.GodRays);
-                if (PhysicsReferences != null)
+                if (PreVisReferences != null)
                 {
-                    obj.PhysicsReferences = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.PhysicsReferences.Overall), []);
-                    if (PhysicsReferences.Specific != null)
+                    obj.PreVisReferences = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.PreVisReferences.Overall), []);
+                    if (PreVisReferences.Specific != null)
                     {
                         var l = new List<(int Index, R Item)>();
-                        obj.PhysicsReferences.Specific = l;
-                        foreach (var item in PhysicsReferences.Specific)
+                        obj.PreVisReferences.Specific = l;
+                        foreach (var item in PreVisReferences.Specific)
                         {
                             R mask = eval(item.Value);
                             l.Add((item.Index, mask));
@@ -1403,16 +1403,16 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         sb.AppendItem(GodRays, "GodRays");
                     }
-                    if ((printMask?.PhysicsReferences?.Overall ?? true)
-                        && PhysicsReferences is {} PhysicsReferencesItem)
+                    if ((printMask?.PreVisReferences?.Overall ?? true)
+                        && PreVisReferences is {} PreVisReferencesItem)
                     {
-                        sb.AppendLine("PhysicsReferences =>");
+                        sb.AppendLine("PreVisReferences =>");
                         using (sb.Brace())
                         {
-                            sb.AppendItem(PhysicsReferencesItem.Overall);
-                            if (PhysicsReferencesItem.Specific != null)
+                            sb.AppendItem(PreVisReferencesItem.Overall);
+                            if (PreVisReferencesItem.Specific != null)
                             {
-                                foreach (var subItem in PhysicsReferencesItem.Specific)
+                                foreach (var subItem in PreVisReferencesItem.Specific)
                                 {
                                     using (sb.Brace())
                                     {
@@ -1589,7 +1589,7 @@ namespace Mutagen.Bethesda.Fallout4
             public Exception? Music;
             public Exception? ImageSpace;
             public Exception? GodRays;
-            public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? PhysicsReferences;
+            public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? PreVisReferences;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? CombinedMeshes;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, CellCombinedMeshReference.ErrorMask?>>?>? CombinedMeshReferences;
             public MaskItem<Exception?, Landscape.ErrorMask?>? Landscape;
@@ -1668,8 +1668,8 @@ namespace Mutagen.Bethesda.Fallout4
                         return ImageSpace;
                     case Cell_FieldIndex.GodRays:
                         return GodRays;
-                    case Cell_FieldIndex.PhysicsReferences:
-                        return PhysicsReferences;
+                    case Cell_FieldIndex.PreVisReferences:
+                        return PreVisReferences;
                     case Cell_FieldIndex.CombinedMeshes:
                         return CombinedMeshes;
                     case Cell_FieldIndex.CombinedMeshReferences:
@@ -1791,8 +1791,8 @@ namespace Mutagen.Bethesda.Fallout4
                     case Cell_FieldIndex.GodRays:
                         this.GodRays = ex;
                         break;
-                    case Cell_FieldIndex.PhysicsReferences:
-                        this.PhysicsReferences = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
+                    case Cell_FieldIndex.PreVisReferences:
+                        this.PreVisReferences = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
                         break;
                     case Cell_FieldIndex.CombinedMeshes:
                         this.CombinedMeshes = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
@@ -1928,8 +1928,8 @@ namespace Mutagen.Bethesda.Fallout4
                     case Cell_FieldIndex.GodRays:
                         this.GodRays = (Exception?)obj;
                         break;
-                    case Cell_FieldIndex.PhysicsReferences:
-                        this.PhysicsReferences = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
+                    case Cell_FieldIndex.PreVisReferences:
+                        this.PreVisReferences = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
                         break;
                     case Cell_FieldIndex.CombinedMeshes:
                         this.CombinedMeshes = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
@@ -2005,7 +2005,7 @@ namespace Mutagen.Bethesda.Fallout4
                 if (Music != null) return true;
                 if (ImageSpace != null) return true;
                 if (GodRays != null) return true;
-                if (PhysicsReferences != null) return true;
+                if (PreVisReferences != null) return true;
                 if (CombinedMeshes != null) return true;
                 if (CombinedMeshReferences != null) return true;
                 if (Landscape != null) return true;
@@ -2136,15 +2136,15 @@ namespace Mutagen.Bethesda.Fallout4
                 {
                     sb.AppendItem(GodRays, "GodRays");
                 }
-                if (PhysicsReferences is {} PhysicsReferencesItem)
+                if (PreVisReferences is {} PreVisReferencesItem)
                 {
-                    sb.AppendLine("PhysicsReferences =>");
+                    sb.AppendLine("PreVisReferences =>");
                     using (sb.Brace())
                     {
-                        sb.AppendItem(PhysicsReferencesItem.Overall);
-                        if (PhysicsReferencesItem.Specific != null)
+                        sb.AppendItem(PreVisReferencesItem.Overall);
+                        if (PreVisReferencesItem.Specific != null)
                         {
-                            foreach (var subItem in PhysicsReferencesItem.Specific)
+                            foreach (var subItem in PreVisReferencesItem.Specific)
                             {
                                 using (sb.Brace())
                                 {
@@ -2304,7 +2304,7 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Music = this.Music.Combine(rhs.Music);
                 ret.ImageSpace = this.ImageSpace.Combine(rhs.ImageSpace);
                 ret.GodRays = this.GodRays.Combine(rhs.GodRays);
-                ret.PhysicsReferences = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.PhysicsReferences?.Overall, rhs.PhysicsReferences?.Overall), Noggog.ExceptionExt.Combine(this.PhysicsReferences?.Specific, rhs.PhysicsReferences?.Specific));
+                ret.PreVisReferences = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.PreVisReferences?.Overall, rhs.PreVisReferences?.Overall), Noggog.ExceptionExt.Combine(this.PreVisReferences?.Specific, rhs.PreVisReferences?.Specific));
                 ret.CombinedMeshes = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.CombinedMeshes?.Overall, rhs.CombinedMeshes?.Overall), Noggog.ExceptionExt.Combine(this.CombinedMeshes?.Specific, rhs.CombinedMeshes?.Specific));
                 ret.CombinedMeshReferences = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, CellCombinedMeshReference.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.CombinedMeshReferences?.Overall, rhs.CombinedMeshReferences?.Overall), Noggog.ExceptionExt.Combine(this.CombinedMeshReferences?.Specific, rhs.CombinedMeshReferences?.Specific));
                 ret.Landscape = this.Landscape.Combine(rhs.Landscape, (l, r) => l.Combine(r));
@@ -2368,7 +2368,7 @@ namespace Mutagen.Bethesda.Fallout4
             public bool Music;
             public bool ImageSpace;
             public bool GodRays;
-            public bool PhysicsReferences;
+            public bool PreVisReferences;
             public bool CombinedMeshes;
             public CellCombinedMeshReference.TranslationMask? CombinedMeshReferences;
             public Landscape.TranslationMask? Landscape;
@@ -2412,7 +2412,7 @@ namespace Mutagen.Bethesda.Fallout4
                 this.Music = defaultOn;
                 this.ImageSpace = defaultOn;
                 this.GodRays = defaultOn;
-                this.PhysicsReferences = defaultOn;
+                this.PreVisReferences = defaultOn;
                 this.CombinedMeshes = defaultOn;
                 this.Timestamp = defaultOn;
                 this.UnknownGroupData = defaultOn;
@@ -2458,7 +2458,7 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((Music, null));
                 ret.Add((ImageSpace, null));
                 ret.Add((GodRays, null));
-                ret.Add((PhysicsReferences, null));
+                ret.Add((PreVisReferences, null));
                 ret.Add((CombinedMeshes, null));
                 ret.Add((CombinedMeshReferences == null ? DefaultOn : !CombinedMeshReferences.GetCrystal().CopyNothing, CombinedMeshReferences?.GetCrystal()));
                 ret.Add((Landscape != null ? Landscape.OnOverall : DefaultOn, Landscape?.GetCrystal()));
@@ -2704,7 +2704,7 @@ namespace Mutagen.Bethesda.Fallout4
         new IFormLinkNullable<IMusicTypeGetter> Music { get; set; }
         new IFormLinkNullable<IImageSpaceGetter> ImageSpace { get; set; }
         new IFormLinkNullable<IGodRaysGetter> GodRays { get; set; }
-        new ExtendedList<IFormLinkGetter<IPlacedThingGetter>>? PhysicsReferences { get; set; }
+        new ExtendedList<IFormLinkGetter<IPlacedThingGetter>>? PreVisReferences { get; set; }
         new ExtendedList<UInt32>? CombinedMeshes { get; set; }
         new ExtendedList<CellCombinedMeshReference>? CombinedMeshReferences { get; set; }
         new Landscape? Landscape { get; set; }
@@ -2780,7 +2780,7 @@ namespace Mutagen.Bethesda.Fallout4
         IFormLinkNullableGetter<IMusicTypeGetter> Music { get; }
         IFormLinkNullableGetter<IImageSpaceGetter> ImageSpace { get; }
         IFormLinkNullableGetter<IGodRaysGetter> GodRays { get; }
-        IReadOnlyList<IFormLinkGetter<IPlacedThingGetter>>? PhysicsReferences { get; }
+        IReadOnlyList<IFormLinkGetter<IPlacedThingGetter>>? PreVisReferences { get; }
         IReadOnlyList<UInt32>? CombinedMeshes { get; }
         IReadOnlyList<ICellCombinedMeshReferenceGetter>? CombinedMeshReferences { get; }
         ILandscapeGetter? Landscape { get; }
@@ -3231,7 +3231,7 @@ namespace Mutagen.Bethesda.Fallout4
         Music = 36,
         ImageSpace = 37,
         GodRays = 38,
-        PhysicsReferences = 39,
+        PreVisReferences = 39,
         CombinedMeshes = 40,
         CombinedMeshReferences = 41,
         Landscape = 42,
@@ -3427,7 +3427,7 @@ namespace Mutagen.Bethesda.Fallout4
             item.Music.Clear();
             item.ImageSpace.Clear();
             item.GodRays.Clear();
-            item.PhysicsReferences = null;
+            item.PreVisReferences = null;
             item.CombinedMeshes = null;
             item.CombinedMeshReferences = null;
             item.Landscape = null;
@@ -3471,7 +3471,7 @@ namespace Mutagen.Bethesda.Fallout4
             obj.Music.Relink(mapping);
             obj.ImageSpace.Relink(mapping);
             obj.GodRays.Relink(mapping);
-            obj.PhysicsReferences?.RemapLinks(mapping);
+            obj.PreVisReferences?.RemapLinks(mapping);
             obj.CombinedMeshReferences?.RemapLinks(mapping);
             obj.Landscape?.RemapLinks(mapping);
             obj.NavigationMeshes.RemapLinks(mapping);
@@ -3859,8 +3859,8 @@ namespace Mutagen.Bethesda.Fallout4
             ret.Music = item.Music.Equals(rhs.Music);
             ret.ImageSpace = item.ImageSpace.Equals(rhs.ImageSpace);
             ret.GodRays = item.GodRays.Equals(rhs.GodRays);
-            ret.PhysicsReferences = item.PhysicsReferences.CollectionEqualsHelper(
-                rhs.PhysicsReferences,
+            ret.PreVisReferences = item.PreVisReferences.CollectionEqualsHelper(
+                rhs.PreVisReferences,
                 (l, r) => object.Equals(l, r),
                 include);
             ret.CombinedMeshes = item.CombinedMeshes.CollectionEqualsHelper(
@@ -4087,13 +4087,13 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 sb.AppendItem(item.GodRays.FormKeyNullable, "GodRays");
             }
-            if ((printMask?.PhysicsReferences?.Overall ?? true)
-                && item.PhysicsReferences is {} PhysicsReferencesItem)
+            if ((printMask?.PreVisReferences?.Overall ?? true)
+                && item.PreVisReferences is {} PreVisReferencesItem)
             {
-                sb.AppendLine("PhysicsReferences =>");
+                sb.AppendLine("PreVisReferences =>");
                 using (sb.Brace())
                 {
-                    foreach (var subItem in PhysicsReferencesItem)
+                    foreach (var subItem in PreVisReferencesItem)
                     {
                         using (sb.Brace())
                         {
@@ -4405,9 +4405,9 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 if (!lhs.GodRays.Equals(rhs.GodRays)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.PhysicsReferences) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.PreVisReferences) ?? true))
             {
-                if (!lhs.PhysicsReferences.SequenceEqualNullable(rhs.PhysicsReferences, (l, r) => object.Equals(l, r))) return false;
+                if (!lhs.PreVisReferences.SequenceEqualNullable(rhs.PreVisReferences, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Cell_FieldIndex.CombinedMeshes) ?? true))
             {
@@ -4575,9 +4575,9 @@ namespace Mutagen.Bethesda.Fallout4
             hash.Add(item.Music);
             hash.Add(item.ImageSpace);
             hash.Add(item.GodRays);
-            if (item.PhysicsReferences is {} PhysicsReferencesitem)
+            if (item.PreVisReferences is {} PreVisReferencesitem)
             {
-                foreach (var subItem in PhysicsReferencesitem)
+                foreach (var subItem in PreVisReferencesitem)
                 {
                     hash.Add(subItem);
                 }
@@ -4712,9 +4712,9 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 yield return GodRaysInfo;
             }
-            if (obj.PhysicsReferences is {} PhysicsReferencesItem)
+            if (obj.PreVisReferences is {} PreVisReferencesItem)
             {
-                foreach (var item in PhysicsReferencesItem)
+                foreach (var item in PreVisReferencesItem)
                 {
                     yield return FormLinkInformation.Factory(item);
                 }
@@ -4975,7 +4975,7 @@ namespace Mutagen.Bethesda.Fallout4
                     parent: curContext,
                     getOrAddAsOverride: (m, r) =>
                     {
-                        var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                        var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                         var ret = parent.Persistent.FirstOrDefault(x => x.FormKey == r.FormKey);
                         if (ret != null) return ret;
                         ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
@@ -4985,7 +4985,7 @@ namespace Mutagen.Bethesda.Fallout4
                     duplicateInto: (m, r, e, f) =>
                     {
                         var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                        getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
+                        getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
                         return dup;
                     });
             }
@@ -4997,7 +4997,7 @@ namespace Mutagen.Bethesda.Fallout4
                     parent: curContext,
                     getOrAddAsOverride: (m, r) =>
                     {
-                        var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                        var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                         var ret = parent.Temporary.FirstOrDefault(x => x.FormKey == r.FormKey);
                         if (ret != null) return ret;
                         ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
@@ -5007,7 +5007,7 @@ namespace Mutagen.Bethesda.Fallout4
                     duplicateInto: (m, r, e, f) =>
                     {
                         var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                        getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
+                        getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
                         return dup;
                     });
             }
@@ -5020,7 +5020,7 @@ namespace Mutagen.Bethesda.Fallout4
                         parent: curContext,
                         getOrAddAsOverride: (m, r) =>
                         {
-                            var baseRec = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                            var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                             if (baseRec.Landscape != null) return baseRec.Landscape;
                             var copy = r.DeepCopy(ModContextExt.LandscapeCopyMask);
                             baseRec.Landscape = copy;
@@ -5028,7 +5028,7 @@ namespace Mutagen.Bethesda.Fallout4
                         },
                         duplicateInto: (m, r, e, f) =>
                         {
-                            var baseRec = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                            var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                             var dupRec = r.Duplicate(f ?? m.GetNextFormKey(e), ModContextExt.LandscapeCopyMask);
                             baseRec.Landscape = dupRec;
                             return dupRec;
@@ -5043,7 +5043,7 @@ namespace Mutagen.Bethesda.Fallout4
                     parent: curContext,
                     getOrAddAsOverride: (m, r) =>
                     {
-                        var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                        var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                         var ret = parent.NavigationMeshes.FirstOrDefault(x => x.FormKey == r.FormKey);
                         if (ret != null) return ret;
                         ret = (NavigationMesh)((INavigationMeshGetter)r).DeepCopy();
@@ -5053,7 +5053,7 @@ namespace Mutagen.Bethesda.Fallout4
                     duplicateInto: (m, r, e, f) =>
                     {
                         var dup = (NavigationMesh)((INavigationMeshGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                        getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).NavigationMeshes.Add(dup);
+                        getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).NavigationMeshes.Add(dup);
                         return dup;
                     });
             }
@@ -5126,7 +5126,7 @@ namespace Mutagen.Bethesda.Fallout4
                             parent: curContext,
                             getOrAddAsOverride: (m, r) =>
                             {
-                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                 var ret = parent.Persistent.FirstOrDefault(x => x.FormKey == r.FormKey);
                                 if (ret != null) return ret;
                                 ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
@@ -5136,7 +5136,7 @@ namespace Mutagen.Bethesda.Fallout4
                             duplicateInto: (m, r, e, f) =>
                             {
                                 var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
+                                getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
                                 return dup;
                             });
                     }
@@ -5148,7 +5148,7 @@ namespace Mutagen.Bethesda.Fallout4
                             parent: curContext,
                             getOrAddAsOverride: (m, r) =>
                             {
-                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                 var ret = parent.Temporary.FirstOrDefault(x => x.FormKey == r.FormKey);
                                 if (ret != null) return ret;
                                 ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
@@ -5158,7 +5158,7 @@ namespace Mutagen.Bethesda.Fallout4
                             duplicateInto: (m, r, e, f) =>
                             {
                                 var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
+                                getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
                                 return dup;
                             });
                     }
@@ -5177,7 +5177,7 @@ namespace Mutagen.Bethesda.Fallout4
                             parent: curContext,
                             getOrAddAsOverride: (m, r) =>
                             {
-                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                 var ret = parent.Persistent.FirstOrDefault(x => x.FormKey == r.FormKey);
                                 if (ret != null) return ret;
                                 ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
@@ -5187,7 +5187,7 @@ namespace Mutagen.Bethesda.Fallout4
                             duplicateInto: (m, r, e, f) =>
                             {
                                 var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
+                                getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
                                 return dup;
                             });
                     }
@@ -5199,7 +5199,7 @@ namespace Mutagen.Bethesda.Fallout4
                             parent: curContext,
                             getOrAddAsOverride: (m, r) =>
                             {
-                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                 var ret = parent.Temporary.FirstOrDefault(x => x.FormKey == r.FormKey);
                                 if (ret != null) return ret;
                                 ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
@@ -5209,7 +5209,7 @@ namespace Mutagen.Bethesda.Fallout4
                             duplicateInto: (m, r, e, f) =>
                             {
                                 var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
+                                getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
                                 return dup;
                             });
                     }
@@ -5227,7 +5227,7 @@ namespace Mutagen.Bethesda.Fallout4
                                 parent: curContext,
                                 getOrAddAsOverride: (m, r) =>
                                 {
-                                    var baseRec = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                    var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                     if (baseRec.Landscape != null) return baseRec.Landscape;
                                     var copy = r.DeepCopy(ModContextExt.LandscapeCopyMask);
                                     baseRec.Landscape = copy;
@@ -5235,7 +5235,7 @@ namespace Mutagen.Bethesda.Fallout4
                                 },
                                 duplicateInto: (m, r, e, f) =>
                                 {
-                                    var baseRec = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                    var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                     var dupRec = r.Duplicate(f ?? m.GetNextFormKey(e), ModContextExt.LandscapeCopyMask);
                                     baseRec.Landscape = dupRec;
                                     return dupRec;
@@ -5257,7 +5257,7 @@ namespace Mutagen.Bethesda.Fallout4
                                 parent: curContext,
                                 getOrAddAsOverride: (m, r) =>
                                 {
-                                    var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                    var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                     var ret = parent.NavigationMeshes.FirstOrDefault(x => x.FormKey == r.FormKey);
                                     if (ret != null) return ret;
                                     ret = (NavigationMesh)((INavigationMeshGetter)r).DeepCopy();
@@ -5267,7 +5267,7 @@ namespace Mutagen.Bethesda.Fallout4
                                 duplicateInto: (m, r, e, f) =>
                                 {
                                     var dup = (NavigationMesh)((INavigationMeshGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                    getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).NavigationMeshes.Add(dup);
+                                    getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).NavigationMeshes.Add(dup);
                                     return dup;
                                 });
                         }
@@ -5285,7 +5285,7 @@ namespace Mutagen.Bethesda.Fallout4
                             parent: curContext,
                             getOrAddAsOverride: (m, r) =>
                             {
-                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                 var ret = parent.Persistent.FirstOrDefault(x => x.FormKey == r.FormKey);
                                 if (ret != null) return ret;
                                 ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
@@ -5295,7 +5295,7 @@ namespace Mutagen.Bethesda.Fallout4
                             duplicateInto: (m, r, e, f) =>
                             {
                                 var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
+                                getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
                                 return dup;
                             });
                     }
@@ -5307,7 +5307,7 @@ namespace Mutagen.Bethesda.Fallout4
                             parent: curContext,
                             getOrAddAsOverride: (m, r) =>
                             {
-                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                 var ret = parent.Temporary.FirstOrDefault(x => x.FormKey == r.FormKey);
                                 if (ret != null) return ret;
                                 ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
@@ -5317,7 +5317,7 @@ namespace Mutagen.Bethesda.Fallout4
                             duplicateInto: (m, r, e, f) =>
                             {
                                 var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
+                                getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
                                 return dup;
                             });
                     }
@@ -5334,7 +5334,7 @@ namespace Mutagen.Bethesda.Fallout4
                             parent: curContext,
                             getOrAddAsOverride: (m, r) =>
                             {
-                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                 var ret = parent.Persistent.FirstOrDefault(x => x.FormKey == r.FormKey);
                                 if (ret != null) return ret;
                                 ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
@@ -5344,7 +5344,7 @@ namespace Mutagen.Bethesda.Fallout4
                             duplicateInto: (m, r, e, f) =>
                             {
                                 var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
+                                getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
                                 return dup;
                             });
                     }
@@ -5356,7 +5356,7 @@ namespace Mutagen.Bethesda.Fallout4
                             parent: curContext,
                             getOrAddAsOverride: (m, r) =>
                             {
-                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                 var ret = parent.Temporary.FirstOrDefault(x => x.FormKey == r.FormKey);
                                 if (ret != null) return ret;
                                 ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
@@ -5366,7 +5366,7 @@ namespace Mutagen.Bethesda.Fallout4
                             duplicateInto: (m, r, e, f) =>
                             {
                                 var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
+                                getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
                                 return dup;
                             });
                     }
@@ -5807,21 +5807,21 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.GodRays.SetTo(rhs.GodRays.FormKeyNullable);
             }
-            if ((copyMask?.GetShouldTranslate((int)Cell_FieldIndex.PhysicsReferences) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Cell_FieldIndex.PreVisReferences) ?? true))
             {
-                errorMask?.PushIndex((int)Cell_FieldIndex.PhysicsReferences);
+                errorMask?.PushIndex((int)Cell_FieldIndex.PreVisReferences);
                 try
                 {
-                    if ((rhs.PhysicsReferences != null))
+                    if ((rhs.PreVisReferences != null))
                     {
-                        item.PhysicsReferences = 
-                            rhs.PhysicsReferences
+                        item.PreVisReferences = 
+                            rhs.PreVisReferences
                                 .Select(b => (IFormLinkGetter<IPlacedThingGetter>)new FormLink<IPlacedThingGetter>(b.FormKey))
                             .ToExtendedList<IFormLinkGetter<IPlacedThingGetter>>();
                     }
                     else
                     {
-                        item.PhysicsReferences = null;
+                        item.PreVisReferences = null;
                     }
                 }
                 catch (Exception ex)
@@ -6223,10 +6223,9 @@ namespace Mutagen.Bethesda.Fallout4
                 writer: writer,
                 item: item.PreVisFilesTimestamp,
                 header: translationParams.ConvertToCustom(RecordTypes.VISI));
-            FormLinkBinaryTranslation.Instance.WriteNullable(
+            CellBinaryWriteTranslation.WriteBinaryInPreVisFileOf(
                 writer: writer,
-                item: item.InPreVisFileOf,
-                header: translationParams.ConvertToCustom(RecordTypes.RVIS));
+                item: item);
             UInt16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
                 item: item.PreCombinedFilesTimestamp,
@@ -6289,10 +6288,9 @@ namespace Mutagen.Bethesda.Fallout4
                 writer: writer,
                 item: item.Location,
                 header: translationParams.ConvertToCustom(RecordTypes.XLCN));
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            CellBinaryWriteTranslation.WriteBinaryXWCN(
                 writer: writer,
-                item: item.XWCN,
-                header: translationParams.ConvertToCustom(RecordTypes.XWCN));
+                item: item);
             if (item.WaterVelocity is {} WaterVelocityItem)
             {
                 ((CellWaterVelocityBinaryWriteTranslation)((IBinaryItem)WaterVelocityItem).BinaryWriteTranslator).Write(
@@ -6357,7 +6355,7 @@ namespace Mutagen.Bethesda.Fallout4
                 header: translationParams.ConvertToCustom(RecordTypes.XGDR));
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IPlacedThingGetter>>.Instance.Write(
                 writer: writer,
-                items: item.PhysicsReferences,
+                items: item.PreVisReferences,
                 recordType: translationParams.ConvertToCustom(RecordTypes.XPRI),
                 transl: (MutagenWriter subWriter, IFormLinkGetter<IPlacedThingGetter> subItem, TypedWriteParams conv) =>
                 {
@@ -6366,6 +6364,32 @@ namespace Mutagen.Bethesda.Fallout4
                         item: subItem);
                 });
             CellBinaryWriteTranslation.WriteBinaryCombinedMeshLogic(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryInPreVisFileOfCustom(
+            MutagenWriter writer,
+            ICellGetter item);
+
+        public static void WriteBinaryInPreVisFileOf(
+            MutagenWriter writer,
+            ICellGetter item)
+        {
+            WriteBinaryInPreVisFileOfCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryXWCNCustom(
+            MutagenWriter writer,
+            ICellGetter item);
+
+        public static void WriteBinaryXWCN(
+            MutagenWriter writer,
+            ICellGetter item)
+        {
+            WriteBinaryXWCNCustom(
                 writer: writer,
                 item: item);
         }
@@ -6505,9 +6529,11 @@ namespace Mutagen.Bethesda.Fallout4
                 }
                 case RecordTypeInts.RVIS:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "InPreVisFileOf");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.InPreVisFileOf.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "InPreVisFileOf");
+                    CellBinaryCreateTranslation.FillBinaryInPreVisFileOfCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Cell_FieldIndex.InPreVisFileOf;
                 }
@@ -6602,9 +6628,11 @@ namespace Mutagen.Bethesda.Fallout4
                 }
                 case RecordTypeInts.XWCN:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XWCN");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.XWCN = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "XWCN");
+                    CellBinaryCreateTranslation.FillBinaryXWCNCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Cell_FieldIndex.XWCN;
                 }
@@ -6711,15 +6739,15 @@ namespace Mutagen.Bethesda.Fallout4
                 }
                 case RecordTypeInts.XPRI:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "PhysicsReferences");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "PreVisReferences");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.PhysicsReferences = 
+                    item.PreVisReferences = 
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IPlacedThingGetter>>.Instance.Parse(
                             reader: frame.SpawnWithLength(contentLength),
                             transl: FormLinkBinaryTranslation.Instance.Parse)
                         .CastExtendedList<IFormLinkGetter<IPlacedThingGetter>>();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Cell_FieldIndex.PhysicsReferences;
+                    return (int)Cell_FieldIndex.PreVisReferences;
                 }
                 case RecordTypeInts.XCRI:
                 {
@@ -6746,6 +6774,16 @@ namespace Mutagen.Bethesda.Fallout4
                         translationParams: translationParams.WithNoConverter());
             }
         }
+
+        public static partial void FillBinaryInPreVisFileOfCustom(
+            MutagenFrame frame,
+            ICellInternal item,
+            PreviousParse lastParsed);
+
+        public static partial void FillBinaryXWCNCustom(
+            MutagenFrame frame,
+            ICellInternal item,
+            PreviousParse lastParsed);
 
         public static partial ParseResult FillBinaryCombinedMeshLogicCustom(
             MutagenFrame frame,
@@ -6839,8 +6877,13 @@ namespace Mutagen.Bethesda.Fallout4
         public UInt16? PreVisFilesTimestamp => _PreVisFilesTimestampLocation.HasValue ? BinaryPrimitives.ReadUInt16LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _PreVisFilesTimestampLocation.Value, _package.MetaData.Constants)) : default(UInt16?);
         #endregion
         #region InPreVisFileOf
-        private int? _InPreVisFileOfLocation;
-        public IFormLinkNullableGetter<ICellGetter> InPreVisFileOf => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ICellGetter>(_package, _recordData, _InPreVisFileOfLocation);
+        partial void InPreVisFileOfCustomParse(
+            OverlayStream stream,
+            int finalPos,
+            int offset);
+        public bool InPreVisFileOf_IsSet => GetInPreVisFileOfIsSetCustom();
+        public partial IFormLinkNullableGetter<ICellGetter> GetInPreVisFileOfCustom();
+        public IFormLinkNullableGetter<ICellGetter> InPreVisFileOf => GetInPreVisFileOfCustom();
         #endregion
         #region PreCombinedFilesTimestamp
         private int? _PreCombinedFilesTimestampLocation;
@@ -6936,7 +6979,7 @@ namespace Mutagen.Bethesda.Fallout4
         private int? _GodRaysLocation;
         public IFormLinkNullableGetter<IGodRaysGetter> GodRays => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IGodRaysGetter>(_package, _recordData, _GodRaysLocation);
         #endregion
-        public IReadOnlyList<IFormLinkGetter<IPlacedThingGetter>>? PhysicsReferences { get; private set; }
+        public IReadOnlyList<IFormLinkGetter<IPlacedThingGetter>>? PreVisReferences { get; private set; }
         #region CombinedMeshLogic
         public partial ParseResult CombinedMeshLogicCustomParse(
             OverlayStream stream,
@@ -7038,7 +7081,10 @@ namespace Mutagen.Bethesda.Fallout4
                 }
                 case RecordTypeInts.RVIS:
                 {
-                    _InPreVisFileOfLocation = (stream.Position - offset);
+                    InPreVisFileOfCustomParse(
+                        stream: stream,
+                        finalPos: finalPos,
+                        offset: offset);
                     return (int)Cell_FieldIndex.InPreVisFileOf;
                 }
                 case RecordTypeInts.PCMB:
@@ -7176,13 +7222,13 @@ namespace Mutagen.Bethesda.Fallout4
                 }
                 case RecordTypeInts.XPRI:
                 {
-                    this.PhysicsReferences = BinaryOverlayList.FactoryByStartIndexWithTrigger<IFormLinkGetter<IPlacedThingGetter>>(
+                    this.PreVisReferences = BinaryOverlayList.FactoryByStartIndexWithTrigger<IFormLinkGetter<IPlacedThingGetter>>(
                         stream: stream,
                         package: _package,
                         finalPos: finalPos,
                         itemLength: 4,
                         getter: (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<IPlacedThingGetter>(p, s));
-                    return (int)Cell_FieldIndex.PhysicsReferences;
+                    return (int)Cell_FieldIndex.PreVisReferences;
                 }
                 case RecordTypeInts.XCRI:
                 {

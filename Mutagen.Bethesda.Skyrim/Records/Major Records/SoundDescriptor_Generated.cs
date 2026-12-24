@@ -107,10 +107,10 @@ namespace Mutagen.Bethesda.Skyrim
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkNullableGetter<ISoundOutputModelGetter> ISoundDescriptorGetter.OutputModel => this.OutputModel;
         #endregion
-        #region String
-        public UInt32? String { get; set; }
+        #region Unknown
+        public UInt32? Unknown { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        UInt32? ISoundDescriptorGetter.String => this.String;
+        UInt32? ISoundDescriptorGetter.Unknown => this.Unknown;
         #endregion
         #region Conditions
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -144,7 +144,8 @@ namespace Mutagen.Bethesda.Skyrim
         public SByte PercentFrequencyVariance { get; set; } = default(SByte);
         #endregion
         #region Priority
-        public Byte Priority { get; set; } = default(Byte);
+        public static readonly Byte PriorityDefault = 128;
+        public Byte Priority { get; set; } = PriorityDefault;
         #endregion
         #region Variance
         public Byte Variance { get; set; } = default(Byte);
@@ -182,7 +183,7 @@ namespace Mutagen.Bethesda.Skyrim
                 this.AlternateSoundFor = initialValue;
                 this.SoundFiles = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.OutputModel = initialValue;
-                this.String = initialValue;
+                this.Unknown = initialValue;
                 this.Conditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(initialValue, []);
                 this.LoopAndRumble = new MaskItem<TItem, SoundLoopAndRumble.Mask<TItem>?>(initialValue, new SoundLoopAndRumble.Mask<TItem>(initialValue));
                 this.PercentFrequencyShift = initialValue;
@@ -208,7 +209,7 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem AlternateSoundFor,
                 TItem SoundFiles,
                 TItem OutputModel,
-                TItem String,
+                TItem Unknown,
                 TItem Conditions,
                 TItem LoopAndRumble,
                 TItem PercentFrequencyShift,
@@ -233,7 +234,7 @@ namespace Mutagen.Bethesda.Skyrim
                 this.AlternateSoundFor = AlternateSoundFor;
                 this.SoundFiles = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(SoundFiles, []);
                 this.OutputModel = OutputModel;
-                this.String = String;
+                this.Unknown = Unknown;
                 this.Conditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(Conditions, []);
                 this.LoopAndRumble = new MaskItem<TItem, SoundLoopAndRumble.Mask<TItem>?>(LoopAndRumble, new SoundLoopAndRumble.Mask<TItem>(LoopAndRumble));
                 this.PercentFrequencyShift = PercentFrequencyShift;
@@ -257,7 +258,7 @@ namespace Mutagen.Bethesda.Skyrim
             public TItem AlternateSoundFor;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? SoundFiles;
             public TItem OutputModel;
-            public TItem String;
+            public TItem Unknown;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>? Conditions;
             public MaskItem<TItem, SoundLoopAndRumble.Mask<TItem>?>? LoopAndRumble { get; set; }
             public TItem PercentFrequencyShift;
@@ -283,7 +284,7 @@ namespace Mutagen.Bethesda.Skyrim
                 if (!object.Equals(this.AlternateSoundFor, rhs.AlternateSoundFor)) return false;
                 if (!object.Equals(this.SoundFiles, rhs.SoundFiles)) return false;
                 if (!object.Equals(this.OutputModel, rhs.OutputModel)) return false;
-                if (!object.Equals(this.String, rhs.String)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 if (!object.Equals(this.Conditions, rhs.Conditions)) return false;
                 if (!object.Equals(this.LoopAndRumble, rhs.LoopAndRumble)) return false;
                 if (!object.Equals(this.PercentFrequencyShift, rhs.PercentFrequencyShift)) return false;
@@ -301,7 +302,7 @@ namespace Mutagen.Bethesda.Skyrim
                 hash.Add(this.AlternateSoundFor);
                 hash.Add(this.SoundFiles);
                 hash.Add(this.OutputModel);
-                hash.Add(this.String);
+                hash.Add(this.Unknown);
                 hash.Add(this.Conditions);
                 hash.Add(this.LoopAndRumble);
                 hash.Add(this.PercentFrequencyShift);
@@ -334,7 +335,7 @@ namespace Mutagen.Bethesda.Skyrim
                     }
                 }
                 if (!eval(this.OutputModel)) return false;
-                if (!eval(this.String)) return false;
+                if (!eval(this.Unknown)) return false;
                 if (this.Conditions != null)
                 {
                     if (!eval(this.Conditions.Overall)) return false;
@@ -380,7 +381,7 @@ namespace Mutagen.Bethesda.Skyrim
                     }
                 }
                 if (eval(this.OutputModel)) return true;
-                if (eval(this.String)) return true;
+                if (eval(this.Unknown)) return true;
                 if (this.Conditions != null)
                 {
                     if (eval(this.Conditions.Overall)) return true;
@@ -436,7 +437,7 @@ namespace Mutagen.Bethesda.Skyrim
                     }
                 }
                 obj.OutputModel = eval(this.OutputModel);
-                obj.String = eval(this.String);
+                obj.Unknown = eval(this.Unknown);
                 if (Conditions != null)
                 {
                     obj.Conditions = new MaskItem<R, IEnumerable<MaskItemIndexed<R, Condition.Mask<R>?>>?>(eval(this.Conditions.Overall), []);
@@ -513,9 +514,9 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         sb.AppendItem(OutputModel, "OutputModel");
                     }
-                    if (printMask?.String ?? true)
+                    if (printMask?.Unknown ?? true)
                     {
-                        sb.AppendItem(String, "String");
+                        sb.AppendItem(Unknown, "Unknown");
                     }
                     if ((printMask?.Conditions?.Overall ?? true)
                         && Conditions is {} ConditionsItem)
@@ -576,7 +577,7 @@ namespace Mutagen.Bethesda.Skyrim
             public Exception? AlternateSoundFor;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? SoundFiles;
             public Exception? OutputModel;
-            public Exception? String;
+            public Exception? Unknown;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>? Conditions;
             public MaskItem<Exception?, SoundLoopAndRumble.ErrorMask?>? LoopAndRumble;
             public Exception? PercentFrequencyShift;
@@ -602,8 +603,8 @@ namespace Mutagen.Bethesda.Skyrim
                         return SoundFiles;
                     case SoundDescriptor_FieldIndex.OutputModel:
                         return OutputModel;
-                    case SoundDescriptor_FieldIndex.String:
-                        return String;
+                    case SoundDescriptor_FieldIndex.Unknown:
+                        return Unknown;
                     case SoundDescriptor_FieldIndex.Conditions:
                         return Conditions;
                     case SoundDescriptor_FieldIndex.LoopAndRumble:
@@ -643,8 +644,8 @@ namespace Mutagen.Bethesda.Skyrim
                     case SoundDescriptor_FieldIndex.OutputModel:
                         this.OutputModel = ex;
                         break;
-                    case SoundDescriptor_FieldIndex.String:
-                        this.String = ex;
+                    case SoundDescriptor_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     case SoundDescriptor_FieldIndex.Conditions:
                         this.Conditions = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>(ex, null);
@@ -693,8 +694,8 @@ namespace Mutagen.Bethesda.Skyrim
                     case SoundDescriptor_FieldIndex.OutputModel:
                         this.OutputModel = (Exception?)obj;
                         break;
-                    case SoundDescriptor_FieldIndex.String:
-                        this.String = (Exception?)obj;
+                    case SoundDescriptor_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
                         break;
                     case SoundDescriptor_FieldIndex.Conditions:
                         this.Conditions = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>)obj;
@@ -731,7 +732,7 @@ namespace Mutagen.Bethesda.Skyrim
                 if (AlternateSoundFor != null) return true;
                 if (SoundFiles != null) return true;
                 if (OutputModel != null) return true;
-                if (String != null) return true;
+                if (Unknown != null) return true;
                 if (Conditions != null) return true;
                 if (LoopAndRumble != null) return true;
                 if (PercentFrequencyShift != null) return true;
@@ -798,7 +799,7 @@ namespace Mutagen.Bethesda.Skyrim
                     sb.AppendItem(OutputModel, "OutputModel");
                 }
                 {
-                    sb.AppendItem(String, "String");
+                    sb.AppendItem(Unknown, "Unknown");
                 }
                 if (Conditions is {} ConditionsItem)
                 {
@@ -847,7 +848,7 @@ namespace Mutagen.Bethesda.Skyrim
                 ret.AlternateSoundFor = this.AlternateSoundFor.Combine(rhs.AlternateSoundFor);
                 ret.SoundFiles = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.SoundFiles?.Overall, rhs.SoundFiles?.Overall), Noggog.ExceptionExt.Combine(this.SoundFiles?.Specific, rhs.SoundFiles?.Specific));
                 ret.OutputModel = this.OutputModel.Combine(rhs.OutputModel);
-                ret.String = this.String.Combine(rhs.String);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 ret.Conditions = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Conditions?.Overall, rhs.Conditions?.Overall), Noggog.ExceptionExt.Combine(this.Conditions?.Specific, rhs.Conditions?.Specific));
                 ret.LoopAndRumble = this.LoopAndRumble.Combine(rhs.LoopAndRumble, (l, r) => l.Combine(r));
                 ret.PercentFrequencyShift = this.PercentFrequencyShift.Combine(rhs.PercentFrequencyShift);
@@ -882,7 +883,7 @@ namespace Mutagen.Bethesda.Skyrim
             public bool AlternateSoundFor;
             public bool SoundFiles;
             public bool OutputModel;
-            public bool String;
+            public bool Unknown;
             public Condition.TranslationMask? Conditions;
             public SoundLoopAndRumble.TranslationMask? LoopAndRumble;
             public bool PercentFrequencyShift;
@@ -903,7 +904,7 @@ namespace Mutagen.Bethesda.Skyrim
                 this.AlternateSoundFor = defaultOn;
                 this.SoundFiles = defaultOn;
                 this.OutputModel = defaultOn;
-                this.String = defaultOn;
+                this.Unknown = defaultOn;
                 this.PercentFrequencyShift = defaultOn;
                 this.PercentFrequencyVariance = defaultOn;
                 this.Priority = defaultOn;
@@ -921,7 +922,7 @@ namespace Mutagen.Bethesda.Skyrim
                 ret.Add((AlternateSoundFor, null));
                 ret.Add((SoundFiles, null));
                 ret.Add((OutputModel, null));
-                ret.Add((String, null));
+                ret.Add((Unknown, null));
                 ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
                 ret.Add((LoopAndRumble != null ? LoopAndRumble.OnOverall : DefaultOn, LoopAndRumble?.GetCrystal()));
                 ret.Add((PercentFrequencyShift, null));
@@ -1087,7 +1088,7 @@ namespace Mutagen.Bethesda.Skyrim
         new IFormLinkNullable<ISoundDescriptorGetter> AlternateSoundFor { get; set; }
         new ExtendedList<IAssetLink<SkyrimSoundAssetType>> SoundFiles { get; }
         new IFormLinkNullable<ISoundOutputModelGetter> OutputModel { get; set; }
-        new UInt32? String { get; set; }
+        new UInt32? Unknown { get; set; }
         new ExtendedList<Condition> Conditions { get; }
         new SoundLoopAndRumble? LoopAndRumble { get; set; }
         new SByte PercentFrequencyShift { get; set; }
@@ -1120,7 +1121,7 @@ namespace Mutagen.Bethesda.Skyrim
         IFormLinkNullableGetter<ISoundDescriptorGetter> AlternateSoundFor { get; }
         IReadOnlyList<IAssetLinkGetter<SkyrimSoundAssetType>> SoundFiles { get; }
         IFormLinkNullableGetter<ISoundOutputModelGetter> OutputModel { get; }
-        UInt32? String { get; }
+        UInt32? Unknown { get; }
         IReadOnlyList<IConditionGetter> Conditions { get; }
         ISoundLoopAndRumbleGetter? LoopAndRumble { get; }
         SByte PercentFrequencyShift { get; }
@@ -1312,7 +1313,7 @@ namespace Mutagen.Bethesda.Skyrim
         AlternateSoundFor = 12,
         SoundFiles = 13,
         OutputModel = 14,
-        String = 15,
+        Unknown = 15,
         Conditions = 16,
         LoopAndRumble = 17,
         PercentFrequencyShift = 18,
@@ -1425,12 +1426,12 @@ namespace Mutagen.Bethesda.Skyrim
             item.AlternateSoundFor.Clear();
             item.SoundFiles.Clear();
             item.OutputModel.Clear();
-            item.String = default;
+            item.Unknown = default;
             item.Conditions.Clear();
             item.LoopAndRumble = null;
             item.PercentFrequencyShift = default(SByte);
             item.PercentFrequencyVariance = default(SByte);
-            item.Priority = default(Byte);
+            item.Priority = SoundDescriptor.PriorityDefault;
             item.Variance = default(Byte);
             item.StaticAttenuation = default(Single);
             base.Clear(item);
@@ -1555,7 +1556,7 @@ namespace Mutagen.Bethesda.Skyrim
                 (l, r) => object.Equals(l, r),
                 include);
             ret.OutputModel = item.OutputModel.Equals(rhs.OutputModel);
-            ret.String = item.String == rhs.String;
+            ret.Unknown = item.Unknown == rhs.Unknown;
             ret.Conditions = item.Conditions.CollectionEqualsHelper(
                 rhs.Conditions,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -1650,10 +1651,10 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 sb.AppendItem(item.OutputModel.FormKeyNullable, "OutputModel");
             }
-            if ((printMask?.String ?? true)
-                && item.String is {} StringItem)
+            if ((printMask?.Unknown ?? true)
+                && item.Unknown is {} UnknownItem)
             {
-                sb.AppendItem(StringItem, "String");
+                sb.AppendItem(UnknownItem, "Unknown");
             }
             if (printMask?.Conditions?.Overall ?? true)
             {
@@ -1776,9 +1777,9 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 if (!lhs.OutputModel.Equals(rhs.OutputModel)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)SoundDescriptor_FieldIndex.String) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)SoundDescriptor_FieldIndex.Unknown) ?? true))
             {
-                if (lhs.String != rhs.String) return false;
+                if (lhs.Unknown != rhs.Unknown) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)SoundDescriptor_FieldIndex.Conditions) ?? true))
             {
@@ -1851,9 +1852,9 @@ namespace Mutagen.Bethesda.Skyrim
                 hash.Add(subItem);
             }
             hash.Add(item.OutputModel);
-            if (item.String is {} Stringitem)
+            if (item.Unknown is {} Unknownitem)
             {
-                hash.Add(Stringitem);
+                hash.Add(Unknownitem);
             }
             foreach (var subItem in item.Conditions)
             {
@@ -2060,9 +2061,9 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 item.OutputModel.SetTo(rhs.OutputModel.FormKeyNullable);
             }
-            if ((copyMask?.GetShouldTranslate((int)SoundDescriptor_FieldIndex.String) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)SoundDescriptor_FieldIndex.Unknown) ?? true))
             {
-                item.String = rhs.String;
+                item.Unknown = rhs.Unknown;
             }
             if ((copyMask?.GetShouldTranslate((int)SoundDescriptor_FieldIndex.Conditions) ?? true))
             {
@@ -2325,7 +2326,7 @@ namespace Mutagen.Bethesda.Skyrim
                 translationParams: translationParams);
             EnumBinaryTranslation<SoundDescriptor.DescriptorType, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer,
-                item.Type,
+                item.Type ?? PresentFields.ValueOrNone(item, SoundDescriptor.DescriptorType.Standard),
                 length: 4,
                 header: translationParams.ConvertToCustom(RecordTypes.CNAM));
             FormLinkBinaryTranslation.Instance.WriteNullable(
@@ -2351,10 +2352,9 @@ namespace Mutagen.Bethesda.Skyrim
                 writer: writer,
                 item: item.OutputModel,
                 header: translationParams.ConvertToCustom(RecordTypes.ONAM));
-            UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+            SoundDescriptorBinaryWriteTranslation.WriteBinaryUnknown(
                 writer: writer,
-                item: item.String,
-                header: translationParams.ConvertToCustom(RecordTypes.FNAM));
+                item: item);
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IConditionGetter>.Instance.Write(
                 writer: writer,
                 items: item.Conditions,
@@ -2366,13 +2366,9 @@ namespace Mutagen.Bethesda.Skyrim
                         writer: subWriter,
                         translationParams: conv);
                 });
-            if (item.LoopAndRumble is {} LoopAndRumbleItem)
-            {
-                ((SoundLoopAndRumbleBinaryWriteTranslation)((IBinaryItem)LoopAndRumbleItem).BinaryWriteTranslator).Write(
-                    item: LoopAndRumbleItem,
-                    writer: writer,
-                    translationParams: translationParams);
-            }
+            SoundDescriptorBinaryWriteTranslation.WriteBinaryLoopAndRumble(
+                writer: writer,
+                item: item);
             using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.BNAM)))
             {
                 writer.Write(item.PercentFrequencyShift);
@@ -2386,6 +2382,32 @@ namespace Mutagen.Bethesda.Skyrim
                     multiplier: 100f,
                     divisor: null);
             }
+        }
+
+        public static partial void WriteBinaryUnknownCustom(
+            MutagenWriter writer,
+            ISoundDescriptorGetter item);
+
+        public static void WriteBinaryUnknown(
+            MutagenWriter writer,
+            ISoundDescriptorGetter item)
+        {
+            WriteBinaryUnknownCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryLoopAndRumbleCustom(
+            MutagenWriter writer,
+            ISoundDescriptorGetter item);
+
+        public static void WriteBinaryLoopAndRumble(
+            MutagenWriter writer,
+            ISoundDescriptorGetter item)
+        {
+            WriteBinaryLoopAndRumbleCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -2506,11 +2528,13 @@ namespace Mutagen.Bethesda.Skyrim
                 }
                 case RecordTypeInts.FNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "String");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.String = frame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Unknown");
+                    SoundDescriptorBinaryCreateTranslation.FillBinaryUnknownCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)SoundDescriptor_FieldIndex.String;
+                    return (int)SoundDescriptor_FieldIndex.Unknown;
                 }
                 case RecordTypeInts.CTDA:
                 {
@@ -2526,8 +2550,11 @@ namespace Mutagen.Bethesda.Skyrim
                 }
                 case RecordTypeInts.LNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LoopAndRumble");
-                    item.LoopAndRumble = Mutagen.Bethesda.Skyrim.SoundLoopAndRumble.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "LoopAndRumble");
+                    SoundDescriptorBinaryCreateTranslation.FillBinaryLoopAndRumbleCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SoundDescriptor_FieldIndex.LoopAndRumble;
                 }
@@ -2572,6 +2599,16 @@ namespace Mutagen.Bethesda.Skyrim
                         translationParams: translationParams.WithNoConverter());
             }
         }
+
+        public static partial void FillBinaryUnknownCustom(
+            MutagenFrame frame,
+            ISoundDescriptorInternal item,
+            PreviousParse lastParsed);
+
+        public static partial void FillBinaryLoopAndRumbleCustom(
+            MutagenFrame frame,
+            ISoundDescriptorInternal item,
+            PreviousParse lastParsed);
 
     }
 
@@ -2638,14 +2675,22 @@ namespace Mutagen.Bethesda.Skyrim
         private int? _OutputModelLocation;
         public IFormLinkNullableGetter<ISoundOutputModelGetter> OutputModel => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ISoundOutputModelGetter>(_package, _recordData, _OutputModelLocation);
         #endregion
-        #region String
-        private int? _StringLocation;
-        public UInt32? String => _StringLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _StringLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
+        #region Unknown
+        partial void UnknownCustomParse(
+            OverlayStream stream,
+            int finalPos,
+            int offset);
+        public partial UInt32? GetUnknownCustom();
+        public UInt32? Unknown => GetUnknownCustom();
         #endregion
         public IReadOnlyList<IConditionGetter> Conditions { get; private set; } = [];
         #region LoopAndRumble
-        private RangeInt32? _LoopAndRumbleLocation;
-        public ISoundLoopAndRumbleGetter? LoopAndRumble => _LoopAndRumbleLocation.HasValue ? SoundLoopAndRumbleBinaryOverlay.SoundLoopAndRumbleFactory(_recordData.Slice(_LoopAndRumbleLocation!.Value.Min), _package) : default;
+        partial void LoopAndRumbleCustomParse(
+            OverlayStream stream,
+            int finalPos,
+            int offset);
+        public partial ISoundLoopAndRumbleGetter? GetLoopAndRumbleCustom();
+        public ISoundLoopAndRumbleGetter? LoopAndRumble => GetLoopAndRumbleCustom();
         #endregion
         private RangeInt32? _BNAMLocation;
         #region PercentFrequencyShift
@@ -2661,7 +2706,7 @@ namespace Mutagen.Bethesda.Skyrim
         #region Priority
         private int _PriorityLocation => _BNAMLocation!.Value.Min + 0x2;
         private bool _Priority_IsSet => _BNAMLocation.HasValue && _BNAMLocation!.Value.Max - _PriorityLocation + 1 >= 1;
-        public Byte Priority => _Priority_IsSet ? _recordData.Span[_PriorityLocation] : default(Byte);
+        public Byte Priority => _Priority_IsSet ? _recordData.Span[_PriorityLocation] : SoundDescriptor.PriorityDefault;
         #endregion
         #region Variance
         private int _VarianceLocation => _BNAMLocation!.Value.Min + 0x3;
@@ -2778,8 +2823,11 @@ namespace Mutagen.Bethesda.Skyrim
                 }
                 case RecordTypeInts.FNAM:
                 {
-                    _StringLocation = (stream.Position - offset);
-                    return (int)SoundDescriptor_FieldIndex.String;
+                    UnknownCustomParse(
+                        stream: stream,
+                        finalPos: finalPos,
+                        offset: offset);
+                    return (int)SoundDescriptor_FieldIndex.Unknown;
                 }
                 case RecordTypeInts.CTDA:
                 {
@@ -2798,7 +2846,10 @@ namespace Mutagen.Bethesda.Skyrim
                 }
                 case RecordTypeInts.LNAM:
                 {
-                    _LoopAndRumbleLocation = new RangeInt32((stream.Position - offset), finalPos - offset);
+                    LoopAndRumbleCustomParse(
+                        stream,
+                        finalPos,
+                        offset);
                     return (int)SoundDescriptor_FieldIndex.LoopAndRumble;
                 }
                 case RecordTypeInts.BNAM:

@@ -64,10 +64,12 @@ namespace Mutagen.Bethesda.Fallout3
         public Single NightFar { get; set; } = default(Single);
         #endregion
         #region DayPower
-        public Single DayPower { get; set; } = default(Single);
+        public static readonly Single DayPowerDefault = 1f;
+        public Single DayPower { get; set; } = DayPowerDefault;
         #endregion
         #region NightPower
-        public Single NightPower { get; set; } = default(Single);
+        public static readonly Single NightPowerDefault = 1f;
+        public Single NightPower { get; set; } = NightPowerDefault;
         #endregion
 
         #region To String
@@ -869,8 +871,8 @@ namespace Mutagen.Bethesda.Fallout3
             item.DayFar = default(Single);
             item.NightNear = default(Single);
             item.NightFar = default(Single);
-            item.DayPower = default(Single);
-            item.NightPower = default(Single);
+            item.DayPower = WeatherFogDistance.DayPowerDefault;
+            item.NightPower = WeatherFogDistance.NightPowerDefault;
         }
         
         #region Mutagen

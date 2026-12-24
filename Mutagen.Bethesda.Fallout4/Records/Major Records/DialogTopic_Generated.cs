@@ -2283,7 +2283,7 @@ namespace Mutagen.Bethesda.Fallout4
                     parent: curContext,
                     getOrAddAsOverride: (m, r) =>
                     {
-                        var parent = getOrAddAsOverride(m, linkCache.Resolve<IDialogTopicGetter>(obj.FormKey));
+                        var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<IDialogTopicGetter>(obj.FormKey));
                         var ret = parent.Responses.FirstOrDefault(x => x.FormKey == r.FormKey);
                         if (ret != null) return ret;
                         ret = (DialogResponses)((IDialogResponsesGetter)r).DeepCopy();
@@ -2293,7 +2293,7 @@ namespace Mutagen.Bethesda.Fallout4
                     duplicateInto: (m, r, e, f) =>
                     {
                         var dup = (DialogResponses)((IDialogResponsesGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                        getOrAddAsOverride(m, linkCache.Resolve<IDialogTopicGetter>(obj.FormKey)).Responses.Add(dup);
+                        getOrAddAsOverride(m, linkCache.ResolveWhole<IDialogTopicGetter>(obj.FormKey)).Responses.Add(dup);
                         return dup;
                     });
             }
@@ -2360,7 +2360,7 @@ namespace Mutagen.Bethesda.Fallout4
                                 parent: curContext,
                                 getOrAddAsOverride: (m, r) =>
                                 {
-                                    var parent = getOrAddAsOverride(m, linkCache.Resolve<IDialogTopicGetter>(obj.FormKey));
+                                    var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<IDialogTopicGetter>(obj.FormKey));
                                     var ret = parent.Responses.FirstOrDefault(x => x.FormKey == r.FormKey);
                                     if (ret != null) return ret;
                                     ret = (DialogResponses)((IDialogResponsesGetter)r).DeepCopy();
@@ -2370,7 +2370,7 @@ namespace Mutagen.Bethesda.Fallout4
                                 duplicateInto: (m, r, e, f) =>
                                 {
                                     var dup = (DialogResponses)((IDialogResponsesGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                    getOrAddAsOverride(m, linkCache.Resolve<IDialogTopicGetter>(obj.FormKey)).Responses.Add(dup);
+                                    getOrAddAsOverride(m, linkCache.ResolveWhole<IDialogTopicGetter>(obj.FormKey)).Responses.Add(dup);
                                     return dup;
                                 });
                         }
@@ -2798,11 +2798,23 @@ namespace Mutagen.Bethesda.Fallout4
                     item.Subtype,
                     length: 2);
             }
-            RecordTypeBinaryTranslation.Instance.Write(
+            DialogTopicBinaryWriteTranslation.WriteBinarySubtypeName(
                 writer: writer,
-                item: item.SubtypeName,
-                header: translationParams.ConvertToCustom(RecordTypes.SNAM));
+                item: item);
             DialogTopicBinaryWriteTranslation.WriteBinaryInfoCount(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinarySubtypeNameCustom(
+            MutagenWriter writer,
+            IDialogTopicGetter item);
+
+        public static void WriteBinarySubtypeName(
+            MutagenWriter writer,
+            IDialogTopicGetter item)
+        {
+            WriteBinarySubtypeNameCustom(
                 writer: writer,
                 item: item);
         }
@@ -2980,9 +2992,11 @@ namespace Mutagen.Bethesda.Fallout4
                 }
                 case RecordTypeInts.SNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SubtypeName");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.SubtypeName = RecordTypeBinaryTranslation.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "SubtypeName");
+                    DialogTopicBinaryCreateTranslation.FillBinarySubtypeNameCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)DialogTopic_FieldIndex.SubtypeName;
                 }
@@ -3006,6 +3020,11 @@ namespace Mutagen.Bethesda.Fallout4
                         translationParams: translationParams.WithNoConverter());
             }
         }
+
+        public static partial void FillBinarySubtypeNameCustom(
+            MutagenFrame frame,
+            IDialogTopicInternal item,
+            PreviousParse lastParsed);
 
         public static partial ParseResult FillBinaryInfoCountCustom(
             MutagenFrame frame,

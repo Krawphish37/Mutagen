@@ -387,7 +387,8 @@ namespace Mutagen.Bethesda.Fallout4
         public Single MinRange { get; set; } = default(Single);
         #endregion
         #region MaxRange
-        public Single MaxRange { get; set; } = default(Single);
+        public static readonly Single MaxRangeDefault = 2000;
+        public Single MaxRange { get; set; } = MaxRangeDefault;
         #endregion
         #region AttackDelay
         public Single AttackDelay { get; set; } = default(Single);
@@ -535,7 +536,8 @@ namespace Mutagen.Bethesda.Fallout4
         public UInt16 Unknown2 { get; set; } = default(UInt16);
         #endregion
         #region ActionPointCost
-        public Single ActionPointCost { get; set; } = default(Single);
+        public static readonly Single ActionPointCostDefault = 20;
+        public Single ActionPointCost { get; set; } = ActionPointCostDefault;
         #endregion
         #region FullPowerSeconds
         public Single FullPowerSeconds { get; set; } = default(Single);
@@ -561,7 +563,8 @@ namespace Mutagen.Bethesda.Fallout4
         IWeaponExtraDataGetter? IWeaponGetter.ExtraData => this.ExtraData;
         #endregion
         #region CritDamageMult
-        public Single CritDamageMult { get; set; } = default(Single);
+        public static readonly Single CritDamageMultDefault = 2;
+        public Single CritDamageMult { get; set; } = CritDamageMultDefault;
         #endregion
         #region CritChargeBonus
         public Single CritChargeBonus { get; set; } = default(Single);
@@ -4185,7 +4188,7 @@ namespace Mutagen.Bethesda.Fallout4
             item.ReloadSpeed = default(Single);
             item.Reach = default(Single);
             item.MinRange = default(Single);
-            item.MaxRange = default(Single);
+            item.MaxRange = Weapon.MaxRangeDefault;
             item.AttackDelay = default(Single);
             item.Unknown = default(Single);
             item.DamageOutOfRangeMult = default(Single);
@@ -4211,13 +4214,13 @@ namespace Mutagen.Bethesda.Fallout4
             item.AccuracyBonus = default(Byte);
             item.AnimationAttackSeconds = default(Single);
             item.Unknown2 = default(UInt16);
-            item.ActionPointCost = default(Single);
+            item.ActionPointCost = Weapon.ActionPointCostDefault;
             item.FullPowerSeconds = default(Single);
             item.MinPowerPerShot = default(Single);
             item.Stagger = default(Stagger);
             item.Unknown3 = default(Int32);
             item.ExtraData = null;
-            item.CritDamageMult = default(Single);
+            item.CritDamageMult = Weapon.CritDamageMultDefault;
             item.CritChargeBonus = default(Single);
             item.CritEffect.Clear();
             item.ImpactDataSet.Clear();
@@ -7482,7 +7485,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region MaxRange
         private int _MaxRangeLocation => _DNAMLocation!.Value.Min + 0x14;
         private bool _MaxRange_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _MaxRangeLocation + 1 >= 4;
-        public Single MaxRange => _MaxRange_IsSet ? _recordData.Slice(_MaxRangeLocation, 4).Float() : default(Single);
+        public Single MaxRange => _MaxRange_IsSet ? _recordData.Slice(_MaxRangeLocation, 4).Float() : Weapon.MaxRangeDefault;
         #endregion
         #region AttackDelay
         private int _AttackDelayLocation => _DNAMLocation!.Value.Min + 0x18;
@@ -7612,7 +7615,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region ActionPointCost
         private int _ActionPointCostLocation => _DNAMLocation!.Value.Min + 0x70;
         private bool _ActionPointCost_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _ActionPointCostLocation + 1 >= 4;
-        public Single ActionPointCost => _ActionPointCost_IsSet ? _recordData.Slice(_ActionPointCostLocation, 4).Float() : default(Single);
+        public Single ActionPointCost => _ActionPointCost_IsSet ? _recordData.Slice(_ActionPointCostLocation, 4).Float() : Weapon.ActionPointCostDefault;
         #endregion
         #region FullPowerSeconds
         private int _FullPowerSecondsLocation => _DNAMLocation!.Value.Min + 0x74;
@@ -7642,7 +7645,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region CritDamageMult
         private int _CritDamageMultLocation => _CRDTLocation!.Value.Min;
         private bool _CritDamageMult_IsSet => _CRDTLocation.HasValue && _CRDTLocation!.Value.Max - _CritDamageMultLocation + 1 >= 4;
-        public Single CritDamageMult => _CritDamageMult_IsSet ? _recordData.Slice(_CritDamageMultLocation, 4).Float() : default(Single);
+        public Single CritDamageMult => _CritDamageMult_IsSet ? _recordData.Slice(_CritDamageMultLocation, 4).Float() : Weapon.CritDamageMultDefault;
         #endregion
         #region CritChargeBonus
         private int _CritChargeBonusLocation => _CRDTLocation!.Value.Min + 0x4;

@@ -136,16 +136,20 @@ namespace Mutagen.Bethesda.Oblivion
         public EffectShader.SourceBlendMode MembraneShaderDestBlendMode { get; set; } = default(EffectShader.SourceBlendMode);
         #endregion
         #region ParticleShaderSourceBlendMode
-        public EffectShader.SourceBlendMode ParticleShaderSourceBlendMode { get; set; } = default(EffectShader.SourceBlendMode);
+        public static readonly EffectShader.SourceBlendMode ParticleShaderSourceBlendModeDefault = EffectShader.SourceBlendMode.SourceAlpha;
+        public EffectShader.SourceBlendMode ParticleShaderSourceBlendMode { get; set; } = ParticleShaderSourceBlendModeDefault;
         #endregion
         #region ParticleShaderBlendOperation
-        public EffectShader.BlendOperation ParticleShaderBlendOperation { get; set; } = default(EffectShader.BlendOperation);
+        public static readonly EffectShader.BlendOperation ParticleShaderBlendOperationDefault = EffectShader.BlendOperation.Add;
+        public EffectShader.BlendOperation ParticleShaderBlendOperation { get; set; } = ParticleShaderBlendOperationDefault;
         #endregion
         #region ParticleShaderZTestFunction
-        public EffectShader.ZTestFunction ParticleShaderZTestFunction { get; set; } = default(EffectShader.ZTestFunction);
+        public static readonly EffectShader.ZTestFunction ParticleShaderZTestFunctionDefault = EffectShader.ZTestFunction.Normal;
+        public EffectShader.ZTestFunction ParticleShaderZTestFunction { get; set; } = ParticleShaderZTestFunctionDefault;
         #endregion
         #region ParticleShaderDestBlendMode
-        public EffectShader.SourceBlendMode ParticleShaderDestBlendMode { get; set; } = default(EffectShader.SourceBlendMode);
+        public static readonly EffectShader.SourceBlendMode ParticleShaderDestBlendModeDefault = EffectShader.SourceBlendMode.SourceInvertedAlpha;
+        public EffectShader.SourceBlendMode ParticleShaderDestBlendMode { get; set; } = ParticleShaderDestBlendModeDefault;
         #endregion
         #region ParticleShaderParticleBirthRampUpTime
         public Single ParticleShaderParticleBirthRampUpTime { get; set; } = default(Single);
@@ -157,13 +161,16 @@ namespace Mutagen.Bethesda.Oblivion
         public Single ParticleShaderParticleBirthRampDownTime { get; set; } = default(Single);
         #endregion
         #region ParticleShaderFullParticleBirthRatio
-        public Single ParticleShaderFullParticleBirthRatio { get; set; } = default(Single);
+        public static readonly Single ParticleShaderFullParticleBirthRatioDefault = 1;
+        public Single ParticleShaderFullParticleBirthRatio { get; set; } = ParticleShaderFullParticleBirthRatioDefault;
         #endregion
         #region ParticleShaderPersistentParticleBirthRatio
-        public Single ParticleShaderPersistentParticleBirthRatio { get; set; } = default(Single);
+        public static readonly Single ParticleShaderPersistentParticleBirthRatioDefault = 1;
+        public Single ParticleShaderPersistentParticleBirthRatio { get; set; } = ParticleShaderPersistentParticleBirthRatioDefault;
         #endregion
         #region ParticleShaderParticleLifetime
-        public Single ParticleShaderParticleLifetime { get; set; } = default(Single);
+        public static readonly Single ParticleShaderParticleLifetimeDefault = 1;
+        public Single ParticleShaderParticleLifetime { get; set; } = ParticleShaderParticleLifetimeDefault;
         #endregion
         #region ParticleShaderParticleLifetimePlusMinus
         public Single ParticleShaderParticleLifetimePlusMinus { get; set; } = default(Single);
@@ -193,43 +200,54 @@ namespace Mutagen.Bethesda.Oblivion
         public Single ParticleShaderAcceleration3 { get; set; } = default(Single);
         #endregion
         #region ParticleShaderScaleKey1
-        public Single ParticleShaderScaleKey1 { get; set; } = default(Single);
+        public static readonly Single ParticleShaderScaleKey1Default = 1;
+        public Single ParticleShaderScaleKey1 { get; set; } = ParticleShaderScaleKey1Default;
         #endregion
         #region ParticleShaderScaleKey2
-        public Single ParticleShaderScaleKey2 { get; set; } = default(Single);
+        public static readonly Single ParticleShaderScaleKey2Default = 1;
+        public Single ParticleShaderScaleKey2 { get; set; } = ParticleShaderScaleKey2Default;
         #endregion
         #region ParticleShaderScaleKey1Time
         public Single ParticleShaderScaleKey1Time { get; set; } = default(Single);
         #endregion
         #region ParticleShaderScaleKey2Time
-        public Single ParticleShaderScaleKey2Time { get; set; } = default(Single);
+        public static readonly Single ParticleShaderScaleKey2TimeDefault = 1;
+        public Single ParticleShaderScaleKey2Time { get; set; } = ParticleShaderScaleKey2TimeDefault;
         #endregion
         #region ColorKey1Color
-        public Color ColorKey1Color { get; set; } = default(Color);
+        public static readonly Color ColorKey1ColorDefault = Color.FromArgb(0, 255, 255, 255);
+        public Color ColorKey1Color { get; set; } = ColorKey1ColorDefault;
         #endregion
         #region ColorKey2Color
-        public Color ColorKey2Color { get; set; } = default(Color);
+        public static readonly Color ColorKey2ColorDefault = Color.FromArgb(0, 255, 255, 255);
+        public Color ColorKey2Color { get; set; } = ColorKey2ColorDefault;
         #endregion
         #region ColorKey3Color
-        public Color ColorKey3Color { get; set; } = default(Color);
+        public static readonly Color ColorKey3ColorDefault = Color.FromArgb(0, 255, 255, 255);
+        public Color ColorKey3Color { get; set; } = ColorKey3ColorDefault;
         #endregion
         #region ColorKey1ColorAlpha
-        public Single ColorKey1ColorAlpha { get; set; } = default(Single);
+        public static readonly Single ColorKey1ColorAlphaDefault = 1;
+        public Single ColorKey1ColorAlpha { get; set; } = ColorKey1ColorAlphaDefault;
         #endregion
         #region ColorKey2ColorAlpha
-        public Single ColorKey2ColorAlpha { get; set; } = default(Single);
+        public static readonly Single ColorKey2ColorAlphaDefault = 1;
+        public Single ColorKey2ColorAlpha { get; set; } = ColorKey2ColorAlphaDefault;
         #endregion
         #region ColorKey3ColorAlpha
-        public Single ColorKey3ColorAlpha { get; set; } = default(Single);
+        public static readonly Single ColorKey3ColorAlphaDefault = 1;
+        public Single ColorKey3ColorAlpha { get; set; } = ColorKey3ColorAlphaDefault;
         #endregion
         #region ColorKey1ColorKeyTime
         public Single ColorKey1ColorKeyTime { get; set; } = default(Single);
         #endregion
         #region ColorKey2ColorKeyTime
-        public Single ColorKey2ColorKeyTime { get; set; } = default(Single);
+        public static readonly Single ColorKey2ColorKeyTimeDefault = 0.5f;
+        public Single ColorKey2ColorKeyTime { get; set; } = ColorKey2ColorKeyTimeDefault;
         #endregion
         #region ColorKey3ColorKeyTime
-        public Single ColorKey3ColorKeyTime { get; set; } = default(Single);
+        public static readonly Single ColorKey3ColorKeyTimeDefault = 1;
+        public Single ColorKey3ColorKeyTime { get; set; } = ColorKey3ColorKeyTimeDefault;
         #endregion
 
         #region To String
@@ -2260,16 +2278,16 @@ namespace Mutagen.Bethesda.Oblivion
         private EffectShaderData.VersioningBreaks VersioningPassed()
         {
             var passed = default(EffectShaderData.VersioningBreaks);
-            if (this.ParticleShaderSourceBlendMode != default
-                || this.ParticleShaderBlendOperation != default
-                || this.ParticleShaderZTestFunction != default
-                || this.ParticleShaderDestBlendMode != default
+            if (this.ParticleShaderSourceBlendMode != ParticleShaderSourceBlendModeDefault
+                || this.ParticleShaderBlendOperation != ParticleShaderBlendOperationDefault
+                || this.ParticleShaderZTestFunction != ParticleShaderZTestFunctionDefault
+                || this.ParticleShaderDestBlendMode != ParticleShaderDestBlendModeDefault
                 || this.ParticleShaderParticleBirthRampUpTime != default
                 || this.ParticleShaderFullParticleBirthTime != default
                 || this.ParticleShaderParticleBirthRampDownTime != default
-                || this.ParticleShaderFullParticleBirthRatio != default
-                || this.ParticleShaderPersistentParticleBirthRatio != default
-                || this.ParticleShaderParticleLifetime != default
+                || this.ParticleShaderFullParticleBirthRatio != ParticleShaderFullParticleBirthRatioDefault
+                || this.ParticleShaderPersistentParticleBirthRatio != ParticleShaderPersistentParticleBirthRatioDefault
+                || this.ParticleShaderParticleLifetime != ParticleShaderParticleLifetimeDefault
                 || this.ParticleShaderParticleLifetimePlusMinus != default
                 || this.ParticleShaderInitialSpeedAlongNormal != default
                 || this.ParticleShaderAccelerationAlongNormal != default
@@ -2279,19 +2297,19 @@ namespace Mutagen.Bethesda.Oblivion
                 || this.ParticleShaderAcceleration1 != default
                 || this.ParticleShaderAcceleration2 != default
                 || this.ParticleShaderAcceleration3 != default
-                || this.ParticleShaderScaleKey1 != default
-                || this.ParticleShaderScaleKey2 != default
+                || this.ParticleShaderScaleKey1 != ParticleShaderScaleKey1Default
+                || this.ParticleShaderScaleKey2 != ParticleShaderScaleKey2Default
                 || this.ParticleShaderScaleKey1Time != default
-                || this.ParticleShaderScaleKey2Time != default
-                || this.ColorKey1Color.ToArgb() != 0
-                || this.ColorKey2Color.ToArgb() != 0
-                || this.ColorKey3Color.ToArgb() != 0
-                || this.ColorKey1ColorAlpha != default
-                || this.ColorKey2ColorAlpha != default
-                || this.ColorKey3ColorAlpha != default
+                || this.ParticleShaderScaleKey2Time != ParticleShaderScaleKey2TimeDefault
+                || this.ColorKey1Color.ToArgb() != ColorKey1ColorDefault.ToArgb()
+                || this.ColorKey2Color.ToArgb() != ColorKey2ColorDefault.ToArgb()
+                || this.ColorKey3Color.ToArgb() != ColorKey3ColorDefault.ToArgb()
+                || this.ColorKey1ColorAlpha != ColorKey1ColorAlphaDefault
+                || this.ColorKey2ColorAlpha != ColorKey2ColorAlphaDefault
+                || this.ColorKey3ColorAlpha != ColorKey3ColorAlphaDefault
                 || this.ColorKey1ColorKeyTime != default
-                || this.ColorKey2ColorKeyTime != default
-                || this.ColorKey3ColorKeyTime != default)
+                || this.ColorKey2ColorKeyTime != ColorKey2ColorKeyTimeDefault
+                || this.ColorKey3ColorKeyTime != ColorKey3ColorKeyTimeDefault)
             {
                 passed = EffectShaderData.VersioningBreaks.Break0;
             }
@@ -2830,16 +2848,16 @@ namespace Mutagen.Bethesda.Oblivion
             item.FillTextureEffectFullAlphaRatio = default(Single);
             item.EdgeEffectFullAlphaRatio = default(Single);
             item.MembraneShaderDestBlendMode = default(EffectShader.SourceBlendMode);
-            item.ParticleShaderSourceBlendMode = default(EffectShader.SourceBlendMode);
-            item.ParticleShaderBlendOperation = default(EffectShader.BlendOperation);
-            item.ParticleShaderZTestFunction = default(EffectShader.ZTestFunction);
-            item.ParticleShaderDestBlendMode = default(EffectShader.SourceBlendMode);
+            item.ParticleShaderSourceBlendMode = EffectShaderData.ParticleShaderSourceBlendModeDefault;
+            item.ParticleShaderBlendOperation = EffectShaderData.ParticleShaderBlendOperationDefault;
+            item.ParticleShaderZTestFunction = EffectShaderData.ParticleShaderZTestFunctionDefault;
+            item.ParticleShaderDestBlendMode = EffectShaderData.ParticleShaderDestBlendModeDefault;
             item.ParticleShaderParticleBirthRampUpTime = default(Single);
             item.ParticleShaderFullParticleBirthTime = default(Single);
             item.ParticleShaderParticleBirthRampDownTime = default(Single);
-            item.ParticleShaderFullParticleBirthRatio = default(Single);
-            item.ParticleShaderPersistentParticleBirthRatio = default(Single);
-            item.ParticleShaderParticleLifetime = default(Single);
+            item.ParticleShaderFullParticleBirthRatio = EffectShaderData.ParticleShaderFullParticleBirthRatioDefault;
+            item.ParticleShaderPersistentParticleBirthRatio = EffectShaderData.ParticleShaderPersistentParticleBirthRatioDefault;
+            item.ParticleShaderParticleLifetime = EffectShaderData.ParticleShaderParticleLifetimeDefault;
             item.ParticleShaderParticleLifetimePlusMinus = default(Single);
             item.ParticleShaderInitialSpeedAlongNormal = default(Single);
             item.ParticleShaderAccelerationAlongNormal = default(Single);
@@ -2849,19 +2867,19 @@ namespace Mutagen.Bethesda.Oblivion
             item.ParticleShaderAcceleration1 = default(Single);
             item.ParticleShaderAcceleration2 = default(Single);
             item.ParticleShaderAcceleration3 = default(Single);
-            item.ParticleShaderScaleKey1 = default(Single);
-            item.ParticleShaderScaleKey2 = default(Single);
+            item.ParticleShaderScaleKey1 = EffectShaderData.ParticleShaderScaleKey1Default;
+            item.ParticleShaderScaleKey2 = EffectShaderData.ParticleShaderScaleKey2Default;
             item.ParticleShaderScaleKey1Time = default(Single);
-            item.ParticleShaderScaleKey2Time = default(Single);
-            item.ColorKey1Color = default(Color);
-            item.ColorKey2Color = default(Color);
-            item.ColorKey3Color = default(Color);
-            item.ColorKey1ColorAlpha = default(Single);
-            item.ColorKey2ColorAlpha = default(Single);
-            item.ColorKey3ColorAlpha = default(Single);
+            item.ParticleShaderScaleKey2Time = EffectShaderData.ParticleShaderScaleKey2TimeDefault;
+            item.ColorKey1Color = EffectShaderData.ColorKey1ColorDefault;
+            item.ColorKey2Color = EffectShaderData.ColorKey2ColorDefault;
+            item.ColorKey3Color = EffectShaderData.ColorKey3ColorDefault;
+            item.ColorKey1ColorAlpha = EffectShaderData.ColorKey1ColorAlphaDefault;
+            item.ColorKey2ColorAlpha = EffectShaderData.ColorKey2ColorAlphaDefault;
+            item.ColorKey3ColorAlpha = EffectShaderData.ColorKey3ColorAlphaDefault;
             item.ColorKey1ColorKeyTime = default(Single);
-            item.ColorKey2ColorKeyTime = default(Single);
-            item.ColorKey3ColorKeyTime = default(Single);
+            item.ColorKey2ColorKeyTime = EffectShaderData.ColorKey2ColorKeyTimeDefault;
+            item.ColorKey3ColorKeyTime = EffectShaderData.ColorKey3ColorKeyTimeDefault;
         }
         
         #region Mutagen
@@ -4450,16 +4468,16 @@ namespace Mutagen.Bethesda.Oblivion
         public Single FillTextureEffectFullAlphaRatio => _structData.Slice(0x54, 0x4).Float();
         public Single EdgeEffectFullAlphaRatio => _structData.Slice(0x58, 0x4).Float();
         public EffectShader.SourceBlendMode MembraneShaderDestBlendMode => (EffectShader.SourceBlendMode)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x5C, 0x4));
-        public EffectShader.SourceBlendMode ParticleShaderSourceBlendMode => _structData.Span.Length <= 0x60 ? default(EffectShader.SourceBlendMode) : (EffectShader.SourceBlendMode)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x60, 0x4));
-        public EffectShader.BlendOperation ParticleShaderBlendOperation => _structData.Span.Length <= 0x64 ? default(EffectShader.BlendOperation) : (EffectShader.BlendOperation)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x64, 0x4));
-        public EffectShader.ZTestFunction ParticleShaderZTestFunction => _structData.Span.Length <= 0x68 ? default(EffectShader.ZTestFunction) : (EffectShader.ZTestFunction)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x68, 0x4));
-        public EffectShader.SourceBlendMode ParticleShaderDestBlendMode => _structData.Span.Length <= 0x6C ? default(EffectShader.SourceBlendMode) : (EffectShader.SourceBlendMode)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x6C, 0x4));
+        public EffectShader.SourceBlendMode ParticleShaderSourceBlendMode => _structData.Span.Length <= 0x60 ? EffectShaderData.ParticleShaderSourceBlendModeDefault : (EffectShader.SourceBlendMode)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x60, 0x4));
+        public EffectShader.BlendOperation ParticleShaderBlendOperation => _structData.Span.Length <= 0x64 ? EffectShaderData.ParticleShaderBlendOperationDefault : (EffectShader.BlendOperation)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x64, 0x4));
+        public EffectShader.ZTestFunction ParticleShaderZTestFunction => _structData.Span.Length <= 0x68 ? EffectShaderData.ParticleShaderZTestFunctionDefault : (EffectShader.ZTestFunction)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x68, 0x4));
+        public EffectShader.SourceBlendMode ParticleShaderDestBlendMode => _structData.Span.Length <= 0x6C ? EffectShaderData.ParticleShaderDestBlendModeDefault : (EffectShader.SourceBlendMode)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x6C, 0x4));
         public Single ParticleShaderParticleBirthRampUpTime => _structData.Length <= 0x70 ? default(Single) : _structData.Slice(0x70, 0x4).Float();
         public Single ParticleShaderFullParticleBirthTime => _structData.Length <= 0x74 ? default(Single) : _structData.Slice(0x74, 0x4).Float();
         public Single ParticleShaderParticleBirthRampDownTime => _structData.Length <= 0x78 ? default(Single) : _structData.Slice(0x78, 0x4).Float();
-        public Single ParticleShaderFullParticleBirthRatio => _structData.Length <= 0x7C ? default(Single) : _structData.Slice(0x7C, 0x4).Float();
-        public Single ParticleShaderPersistentParticleBirthRatio => _structData.Length <= 0x80 ? default(Single) : _structData.Slice(0x80, 0x4).Float();
-        public Single ParticleShaderParticleLifetime => _structData.Length <= 0x84 ? default(Single) : _structData.Slice(0x84, 0x4).Float();
+        public Single ParticleShaderFullParticleBirthRatio => _structData.Length <= 0x7C ? EffectShaderData.ParticleShaderFullParticleBirthRatioDefault : _structData.Slice(0x7C, 0x4).Float();
+        public Single ParticleShaderPersistentParticleBirthRatio => _structData.Length <= 0x80 ? EffectShaderData.ParticleShaderPersistentParticleBirthRatioDefault : _structData.Slice(0x80, 0x4).Float();
+        public Single ParticleShaderParticleLifetime => _structData.Length <= 0x84 ? EffectShaderData.ParticleShaderParticleLifetimeDefault : _structData.Slice(0x84, 0x4).Float();
         public Single ParticleShaderParticleLifetimePlusMinus => _structData.Length <= 0x88 ? default(Single) : _structData.Slice(0x88, 0x4).Float();
         public Single ParticleShaderInitialSpeedAlongNormal => _structData.Length <= 0x8C ? default(Single) : _structData.Slice(0x8C, 0x4).Float();
         public Single ParticleShaderAccelerationAlongNormal => _structData.Length <= 0x90 ? default(Single) : _structData.Slice(0x90, 0x4).Float();
@@ -4469,19 +4487,19 @@ namespace Mutagen.Bethesda.Oblivion
         public Single ParticleShaderAcceleration1 => _structData.Length <= 0xA0 ? default(Single) : _structData.Slice(0xA0, 0x4).Float();
         public Single ParticleShaderAcceleration2 => _structData.Length <= 0xA4 ? default(Single) : _structData.Slice(0xA4, 0x4).Float();
         public Single ParticleShaderAcceleration3 => _structData.Length <= 0xA8 ? default(Single) : _structData.Slice(0xA8, 0x4).Float();
-        public Single ParticleShaderScaleKey1 => _structData.Length <= 0xAC ? default(Single) : _structData.Slice(0xAC, 0x4).Float();
-        public Single ParticleShaderScaleKey2 => _structData.Length <= 0xB0 ? default(Single) : _structData.Slice(0xB0, 0x4).Float();
+        public Single ParticleShaderScaleKey1 => _structData.Length <= 0xAC ? EffectShaderData.ParticleShaderScaleKey1Default : _structData.Slice(0xAC, 0x4).Float();
+        public Single ParticleShaderScaleKey2 => _structData.Length <= 0xB0 ? EffectShaderData.ParticleShaderScaleKey2Default : _structData.Slice(0xB0, 0x4).Float();
         public Single ParticleShaderScaleKey1Time => _structData.Length <= 0xB4 ? default(Single) : _structData.Slice(0xB4, 0x4).Float();
-        public Single ParticleShaderScaleKey2Time => _structData.Length <= 0xB8 ? default(Single) : _structData.Slice(0xB8, 0x4).Float();
-        public Color ColorKey1Color => _structData.Length <= 0xBC ? default(Color) : _structData.Slice(0xBC, 0x4).ReadColor(ColorBinaryType.Alpha);
-        public Color ColorKey2Color => _structData.Length <= 0xC0 ? default(Color) : _structData.Slice(0xC0, 0x4).ReadColor(ColorBinaryType.Alpha);
-        public Color ColorKey3Color => _structData.Length <= 0xC4 ? default(Color) : _structData.Slice(0xC4, 0x4).ReadColor(ColorBinaryType.Alpha);
-        public Single ColorKey1ColorAlpha => _structData.Length <= 0xC8 ? default(Single) : _structData.Slice(0xC8, 0x4).Float();
-        public Single ColorKey2ColorAlpha => _structData.Length <= 0xCC ? default(Single) : _structData.Slice(0xCC, 0x4).Float();
-        public Single ColorKey3ColorAlpha => _structData.Length <= 0xD0 ? default(Single) : _structData.Slice(0xD0, 0x4).Float();
+        public Single ParticleShaderScaleKey2Time => _structData.Length <= 0xB8 ? EffectShaderData.ParticleShaderScaleKey2TimeDefault : _structData.Slice(0xB8, 0x4).Float();
+        public Color ColorKey1Color => _structData.Length <= 0xBC ? EffectShaderData.ColorKey1ColorDefault : _structData.Slice(0xBC, 0x4).ReadColor(ColorBinaryType.Alpha);
+        public Color ColorKey2Color => _structData.Length <= 0xC0 ? EffectShaderData.ColorKey2ColorDefault : _structData.Slice(0xC0, 0x4).ReadColor(ColorBinaryType.Alpha);
+        public Color ColorKey3Color => _structData.Length <= 0xC4 ? EffectShaderData.ColorKey3ColorDefault : _structData.Slice(0xC4, 0x4).ReadColor(ColorBinaryType.Alpha);
+        public Single ColorKey1ColorAlpha => _structData.Length <= 0xC8 ? EffectShaderData.ColorKey1ColorAlphaDefault : _structData.Slice(0xC8, 0x4).Float();
+        public Single ColorKey2ColorAlpha => _structData.Length <= 0xCC ? EffectShaderData.ColorKey2ColorAlphaDefault : _structData.Slice(0xCC, 0x4).Float();
+        public Single ColorKey3ColorAlpha => _structData.Length <= 0xD0 ? EffectShaderData.ColorKey3ColorAlphaDefault : _structData.Slice(0xD0, 0x4).Float();
         public Single ColorKey1ColorKeyTime => _structData.Length <= 0xD4 ? default(Single) : _structData.Slice(0xD4, 0x4).Float();
-        public Single ColorKey2ColorKeyTime => _structData.Length <= 0xD8 ? default(Single) : _structData.Slice(0xD8, 0x4).Float();
-        public Single ColorKey3ColorKeyTime => _structData.Length <= 0xDC ? default(Single) : _structData.Slice(0xDC, 0x4).Float();
+        public Single ColorKey2ColorKeyTime => _structData.Length <= 0xD8 ? EffectShaderData.ColorKey2ColorKeyTimeDefault : _structData.Slice(0xD8, 0x4).Float();
+        public Single ColorKey3ColorKeyTime => _structData.Length <= 0xDC ? EffectShaderData.ColorKey3ColorKeyTimeDefault : _structData.Slice(0xDC, 0x4).Float();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

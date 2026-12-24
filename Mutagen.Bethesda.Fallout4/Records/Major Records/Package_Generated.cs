@@ -90,7 +90,8 @@ namespace Mutagen.Bethesda.Fallout4
         public Byte Unknown { get; set; } = default(Byte);
         #endregion
         #region InterruptFlags
-        public Package.InterruptFlag InterruptFlags { get; set; } = default(Package.InterruptFlag);
+        public static readonly Package.InterruptFlag InterruptFlagsDefault = (Package.InterruptFlag)0xFFFF;
+        public Package.InterruptFlag InterruptFlags { get; set; } = InterruptFlagsDefault;
         #endregion
         #region Unknown2
         public UInt16 Unknown2 { get; set; } = default(UInt16);
@@ -2125,7 +2126,7 @@ namespace Mutagen.Bethesda.Fallout4
             item.InterruptOverride = default(Package.Interrupt);
             item.PreferredSpeed = default(Package.Speed);
             item.Unknown = default(Byte);
-            item.InterruptFlags = default(Package.InterruptFlag);
+            item.InterruptFlags = Package.InterruptFlagsDefault;
             item.Unknown2 = default(UInt16);
             item.ScheduleMonth = default(SByte);
             item.ScheduleDayOfWeek = default(Package.DayOfWeek);
@@ -3900,7 +3901,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region InterruptFlags
         private int _InterruptFlagsLocation => _PKDTLocation!.Value.Min + 0x8;
         private bool _InterruptFlags_IsSet => _PKDTLocation.HasValue && _PKDTLocation!.Value.Max - _InterruptFlagsLocation + 1 >= 2;
-        public Package.InterruptFlag InterruptFlags => _InterruptFlags_IsSet ? EnumBinaryTranslation<Package.InterruptFlag, MutagenFrame, MutagenWriter>.ConvertNarrow(BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Span.Slice(_InterruptFlagsLocation, 0x2)), 2) : default(Package.InterruptFlag);
+        public Package.InterruptFlag InterruptFlags => _InterruptFlags_IsSet ? EnumBinaryTranslation<Package.InterruptFlag, MutagenFrame, MutagenWriter>.ConvertNarrow(BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Span.Slice(_InterruptFlagsLocation, 0x2)), 2) : Package.InterruptFlagsDefault;
         #endregion
         #region Unknown2
         private int _Unknown2Location => _PKDTLocation!.Value.Min + 0xA;

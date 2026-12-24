@@ -2835,7 +2835,7 @@ namespace Mutagen.Bethesda.Oblivion
                         parent: curContext,
                         getOrAddAsOverride: (m, r) =>
                         {
-                            var baseRec = getOrAddAsOverride(m, linkCache.Resolve<IWorldspaceGetter>(obj.FormKey));
+                            var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<IWorldspaceGetter>(obj.FormKey));
                             if (baseRec.TopCell != null) return baseRec.TopCell;
                             var copy = r.DeepCopy(ModContextExt.CellCopyMask);
                             baseRec.TopCell = copy;
@@ -2843,7 +2843,7 @@ namespace Mutagen.Bethesda.Oblivion
                         },
                         duplicateInto: (m, r, e, f) =>
                         {
-                            var baseRec = getOrAddAsOverride(m, linkCache.Resolve<IWorldspaceGetter>(obj.FormKey));
+                            var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<IWorldspaceGetter>(obj.FormKey));
                             var dupRec = r.Duplicate(f ?? m.GetNextFormKey(e), ModContextExt.CellCopyMask);
                             baseRec.TopCell = dupRec;
                             return dupRec;
@@ -2855,7 +2855,7 @@ namespace Mutagen.Bethesda.Oblivion
                         parent: curContext,
                         getOrAddAsOverride: (m, r) =>
                         {
-                            var baseRec = getOrAddAsOverride(m, linkCache.Resolve<IWorldspaceGetter>(obj.FormKey));
+                            var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<IWorldspaceGetter>(obj.FormKey));
                             if (baseRec.TopCell != null) return baseRec.TopCell;
                             var copy = r.DeepCopy(ModContextExt.CellCopyMask);
                             baseRec.TopCell = copy;
@@ -2863,7 +2863,7 @@ namespace Mutagen.Bethesda.Oblivion
                         },
                         duplicateInto: (m, r, e, f) =>
                         {
-                            var baseRec = getOrAddAsOverride(m, linkCache.Resolve<IWorldspaceGetter>(obj.FormKey));
+                            var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<IWorldspaceGetter>(obj.FormKey));
                             var dupRec = r.Duplicate(f ?? m.GetNextFormKey(e), ModContextExt.CellCopyMask);
                             baseRec.TopCell = dupRec;
                             return dupRec;
@@ -2882,7 +2882,7 @@ namespace Mutagen.Bethesda.Oblivion
                         parent: curContext,
                         getOrAddAsOverride: (m, r) =>
                         {
-                            var baseRec = getOrAddAsOverride(m, linkCache.Resolve<IWorldspaceGetter>(obj.FormKey));
+                            var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<IWorldspaceGetter>(obj.FormKey));
                             if (baseRec.Road != null) return baseRec.Road;
                             var copy = r.DeepCopy(ModContextExt.RoadCopyMask);
                             baseRec.Road = copy;
@@ -2890,7 +2890,7 @@ namespace Mutagen.Bethesda.Oblivion
                         },
                         duplicateInto: (m, r, e, f) =>
                         {
-                            var baseRec = getOrAddAsOverride(m, linkCache.Resolve<IWorldspaceGetter>(obj.FormKey));
+                            var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<IWorldspaceGetter>(obj.FormKey));
                             var dupRec = r.Duplicate(f ?? m.GetNextFormKey(e), ModContextExt.RoadCopyMask);
                             baseRec.Road = dupRec;
                             return dupRec;
@@ -2970,7 +2970,7 @@ namespace Mutagen.Bethesda.Oblivion
                                 parent: curContext,
                                 getOrAddAsOverride: (m, r) =>
                                 {
-                                    var baseRec = getOrAddAsOverride(m, linkCache.Resolve<IWorldspaceGetter>(obj.FormKey));
+                                    var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<IWorldspaceGetter>(obj.FormKey));
                                     if (baseRec.TopCell != null) return baseRec.TopCell;
                                     var copy = r.DeepCopy(ModContextExt.CellCopyMask);
                                     baseRec.TopCell = copy;
@@ -2978,7 +2978,7 @@ namespace Mutagen.Bethesda.Oblivion
                                 },
                                 duplicateInto: (m, r, e, f) =>
                                 {
-                                    var baseRec = getOrAddAsOverride(m, linkCache.Resolve<IWorldspaceGetter>(obj.FormKey));
+                                    var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<IWorldspaceGetter>(obj.FormKey));
                                     var dupRec = r.Duplicate(f ?? m.GetNextFormKey(e), ModContextExt.CellCopyMask);
                                     baseRec.TopCell = dupRec;
                                     return dupRec;
@@ -2992,7 +2992,7 @@ namespace Mutagen.Bethesda.Oblivion
                                 throwIfUnknown: false,
                                 getOrAddAsOverride: (m, r) =>
                                 {
-                                    var baseRec = getOrAddAsOverride(m, linkCache.Resolve<IWorldspaceGetter>(obj.FormKey));
+                                    var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<IWorldspaceGetter>(obj.FormKey));
                                     if (baseRec.TopCell != null) return baseRec.TopCell;
                                     var copy = r.DeepCopy(ModContextExt.CellCopyMask);
                                     baseRec.TopCell = copy;
@@ -3000,7 +3000,7 @@ namespace Mutagen.Bethesda.Oblivion
                                 },
                                 duplicateInto: (m, r, e, f) =>
                                 {
-                                    var baseRec = getOrAddAsOverride(m, linkCache.Resolve<IWorldspaceGetter>(obj.FormKey));
+                                    var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<IWorldspaceGetter>(obj.FormKey));
                                     var dupRec = r.Duplicate(f ?? m.GetNextFormKey(e), ModContextExt.CellCopyMask);
                                     baseRec.TopCell = dupRec;
                                     return dupRec;
@@ -3038,7 +3038,7 @@ namespace Mutagen.Bethesda.Oblivion
                                 throwIfUnknown: false,
                                 getOrAddAsOverride: (m, r) =>
                                 {
-                                    var baseRec = getOrAddAsOverride(m, linkCache.Resolve<IWorldspaceGetter>(obj.FormKey));
+                                    var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<IWorldspaceGetter>(obj.FormKey));
                                     if (baseRec.TopCell != null) return baseRec.TopCell;
                                     var copy = r.DeepCopy(ModContextExt.CellCopyMask);
                                     baseRec.TopCell = copy;
@@ -3046,7 +3046,7 @@ namespace Mutagen.Bethesda.Oblivion
                                 },
                                 duplicateInto: (m, r, e, f) =>
                                 {
-                                    var baseRec = getOrAddAsOverride(m, linkCache.Resolve<IWorldspaceGetter>(obj.FormKey));
+                                    var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<IWorldspaceGetter>(obj.FormKey));
                                     var dupRec = r.Duplicate(f ?? m.GetNextFormKey(e), ModContextExt.CellCopyMask);
                                     baseRec.TopCell = dupRec;
                                     return dupRec;
@@ -3084,7 +3084,7 @@ namespace Mutagen.Bethesda.Oblivion
                                 throwIfUnknown: false,
                                 getOrAddAsOverride: (m, r) =>
                                 {
-                                    var baseRec = getOrAddAsOverride(m, linkCache.Resolve<IWorldspaceGetter>(obj.FormKey));
+                                    var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<IWorldspaceGetter>(obj.FormKey));
                                     if (baseRec.TopCell != null) return baseRec.TopCell;
                                     var copy = r.DeepCopy(ModContextExt.CellCopyMask);
                                     baseRec.TopCell = copy;
@@ -3092,7 +3092,7 @@ namespace Mutagen.Bethesda.Oblivion
                                 },
                                 duplicateInto: (m, r, e, f) =>
                                 {
-                                    var baseRec = getOrAddAsOverride(m, linkCache.Resolve<IWorldspaceGetter>(obj.FormKey));
+                                    var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<IWorldspaceGetter>(obj.FormKey));
                                     var dupRec = r.Duplicate(f ?? m.GetNextFormKey(e), ModContextExt.CellCopyMask);
                                     baseRec.TopCell = dupRec;
                                     return dupRec;
@@ -3130,7 +3130,7 @@ namespace Mutagen.Bethesda.Oblivion
                                 throwIfUnknown: false,
                                 getOrAddAsOverride: (m, r) =>
                                 {
-                                    var baseRec = getOrAddAsOverride(m, linkCache.Resolve<IWorldspaceGetter>(obj.FormKey));
+                                    var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<IWorldspaceGetter>(obj.FormKey));
                                     if (baseRec.TopCell != null) return baseRec.TopCell;
                                     var copy = r.DeepCopy(ModContextExt.CellCopyMask);
                                     baseRec.TopCell = copy;
@@ -3138,7 +3138,7 @@ namespace Mutagen.Bethesda.Oblivion
                                 },
                                 duplicateInto: (m, r, e, f) =>
                                 {
-                                    var baseRec = getOrAddAsOverride(m, linkCache.Resolve<IWorldspaceGetter>(obj.FormKey));
+                                    var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<IWorldspaceGetter>(obj.FormKey));
                                     var dupRec = r.Duplicate(f ?? m.GetNextFormKey(e), ModContextExt.CellCopyMask);
                                     baseRec.TopCell = dupRec;
                                     return dupRec;
@@ -3176,7 +3176,7 @@ namespace Mutagen.Bethesda.Oblivion
                                 throwIfUnknown: false,
                                 getOrAddAsOverride: (m, r) =>
                                 {
-                                    var baseRec = getOrAddAsOverride(m, linkCache.Resolve<IWorldspaceGetter>(obj.FormKey));
+                                    var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<IWorldspaceGetter>(obj.FormKey));
                                     if (baseRec.TopCell != null) return baseRec.TopCell;
                                     var copy = r.DeepCopy(ModContextExt.CellCopyMask);
                                     baseRec.TopCell = copy;
@@ -3184,7 +3184,7 @@ namespace Mutagen.Bethesda.Oblivion
                                 },
                                 duplicateInto: (m, r, e, f) =>
                                 {
-                                    var baseRec = getOrAddAsOverride(m, linkCache.Resolve<IWorldspaceGetter>(obj.FormKey));
+                                    var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<IWorldspaceGetter>(obj.FormKey));
                                     var dupRec = r.Duplicate(f ?? m.GetNextFormKey(e), ModContextExt.CellCopyMask);
                                     baseRec.TopCell = dupRec;
                                     return dupRec;
@@ -3222,7 +3222,7 @@ namespace Mutagen.Bethesda.Oblivion
                                 throwIfUnknown: false,
                                 getOrAddAsOverride: (m, r) =>
                                 {
-                                    var baseRec = getOrAddAsOverride(m, linkCache.Resolve<IWorldspaceGetter>(obj.FormKey));
+                                    var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<IWorldspaceGetter>(obj.FormKey));
                                     if (baseRec.TopCell != null) return baseRec.TopCell;
                                     var copy = r.DeepCopy(ModContextExt.CellCopyMask);
                                     baseRec.TopCell = copy;
@@ -3230,7 +3230,7 @@ namespace Mutagen.Bethesda.Oblivion
                                 },
                                 duplicateInto: (m, r, e, f) =>
                                 {
-                                    var baseRec = getOrAddAsOverride(m, linkCache.Resolve<IWorldspaceGetter>(obj.FormKey));
+                                    var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<IWorldspaceGetter>(obj.FormKey));
                                     var dupRec = r.Duplicate(f ?? m.GetNextFormKey(e), ModContextExt.CellCopyMask);
                                     baseRec.TopCell = dupRec;
                                     return dupRec;
@@ -3265,7 +3265,7 @@ namespace Mutagen.Bethesda.Oblivion
                                 parent: curContext,
                                 getOrAddAsOverride: (m, r) =>
                                 {
-                                    var baseRec = getOrAddAsOverride(m, linkCache.Resolve<IWorldspaceGetter>(obj.FormKey));
+                                    var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<IWorldspaceGetter>(obj.FormKey));
                                     if (baseRec.Road != null) return baseRec.Road;
                                     var copy = r.DeepCopy(ModContextExt.RoadCopyMask);
                                     baseRec.Road = copy;
@@ -3273,7 +3273,7 @@ namespace Mutagen.Bethesda.Oblivion
                                 },
                                 duplicateInto: (m, r, e, f) =>
                                 {
-                                    var baseRec = getOrAddAsOverride(m, linkCache.Resolve<IWorldspaceGetter>(obj.FormKey));
+                                    var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<IWorldspaceGetter>(obj.FormKey));
                                     var dupRec = r.Duplicate(f ?? m.GetNextFormKey(e), ModContextExt.RoadCopyMask);
                                     baseRec.Road = dupRec;
                                     return dupRec;

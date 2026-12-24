@@ -129,7 +129,8 @@ namespace Mutagen.Bethesda.Skyrim
         public TargetType TargetType { get; set; } = default(TargetType);
         #endregion
         #region EnchantType
-        public ObjectEffect.EnchantTypeEnum EnchantType { get; set; } = default(ObjectEffect.EnchantTypeEnum);
+        public static readonly ObjectEffect.EnchantTypeEnum EnchantTypeDefault = ObjectEffect.EnchantTypeEnum.Enchantment;
+        public ObjectEffect.EnchantTypeEnum EnchantType { get; set; } = EnchantTypeDefault;
         #endregion
         #region ChargeTime
         public Single ChargeTime { get; set; } = default(Single);
@@ -1428,7 +1429,7 @@ namespace Mutagen.Bethesda.Skyrim
             item.CastType = default(CastType);
             item.EnchantmentAmount = default(Int32);
             item.TargetType = default(TargetType);
-            item.EnchantType = default(ObjectEffect.EnchantTypeEnum);
+            item.EnchantType = ObjectEffect.EnchantTypeDefault;
             item.ChargeTime = default(Single);
             item.BaseEnchantment.Clear();
             item.WornRestrictions.Clear();
@@ -2560,7 +2561,7 @@ namespace Mutagen.Bethesda.Skyrim
         #region EnchantType
         private int _EnchantTypeLocation => _ENITLocation!.Value.Min + 0x14;
         private bool _EnchantType_IsSet => _ENITLocation.HasValue && _ENITLocation!.Value.Max - _EnchantTypeLocation + 1 >= 4;
-        public ObjectEffect.EnchantTypeEnum EnchantType => _EnchantType_IsSet ? (ObjectEffect.EnchantTypeEnum)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_EnchantTypeLocation, 0x4)) : default(ObjectEffect.EnchantTypeEnum);
+        public ObjectEffect.EnchantTypeEnum EnchantType => _EnchantType_IsSet ? (ObjectEffect.EnchantTypeEnum)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_EnchantTypeLocation, 0x4)) : ObjectEffect.EnchantTypeDefault;
         #endregion
         #region ChargeTime
         private int _ChargeTimeLocation => _ENITLocation!.Value.Min + 0x18;

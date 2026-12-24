@@ -251,16 +251,20 @@ namespace Mutagen.Bethesda.Fallout4
         public Single FogDistanceNightFar { get; set; } = default(Single);
         #endregion
         #region FogDistanceDayPower
-        public Single FogDistanceDayPower { get; set; } = default(Single);
+        public static readonly Single FogDistanceDayPowerDefault = 1f;
+        public Single FogDistanceDayPower { get; set; } = FogDistanceDayPowerDefault;
         #endregion
         #region FogDistanceNightPower
-        public Single FogDistanceNightPower { get; set; } = default(Single);
+        public static readonly Single FogDistanceNightPowerDefault = 1f;
+        public Single FogDistanceNightPower { get; set; } = FogDistanceNightPowerDefault;
         #endregion
         #region FogDistanceDayMax
-        public Single FogDistanceDayMax { get; set; } = default(Single);
+        public static readonly Single FogDistanceDayMaxDefault = 1f;
+        public Single FogDistanceDayMax { get; set; } = FogDistanceDayMaxDefault;
         #endregion
         #region FogDistanceNightMax
-        public Single FogDistanceNightMax { get; set; } = default(Single);
+        public static readonly Single FogDistanceNightMaxDefault = 1f;
+        public Single FogDistanceNightMax { get; set; } = FogDistanceNightMaxDefault;
         #endregion
         #region FogDistanceDayNearHeightMid
         public static readonly Single FogDistanceDayNearHeightMidDefault = 0f;
@@ -435,7 +439,8 @@ namespace Mutagen.Bethesda.Fallout4
         public Percent ThunderLightningEndFadeOut { get; set; } = default(Percent);
         #endregion
         #region ThunderLightningFrequency
-        public Percent ThunderLightningFrequency { get; set; } = default(Percent);
+        public static readonly Percent ThunderLightningFrequencyDefault = Percent.One;
+        public Percent ThunderLightningFrequency { get; set; } = ThunderLightningFrequencyDefault;
         #endregion
         #region Flags
         public Weather.Flag Flags { get; set; } = default(Weather.Flag);
@@ -3961,7 +3966,7 @@ namespace Mutagen.Bethesda.Fallout4
         private Weather.DATADataType DATADataTypeStatePassed()
         {
             var passed = default(Weather.DATADataType);
-            if (this.WindTurbulance.Value != 0)
+            if (this.WindTurbulance.Value != 0 && this.WindTurbulance != Percent.FactoryPutInRange(0x33 / 255d))
             {
                 passed = Weather.DATADataType.Break0;
             }
@@ -4676,10 +4681,10 @@ namespace Mutagen.Bethesda.Fallout4
             item.FogDistanceDayFar = default(Single);
             item.FogDistanceNightNear = default(Single);
             item.FogDistanceNightFar = default(Single);
-            item.FogDistanceDayPower = default(Single);
-            item.FogDistanceNightPower = default(Single);
-            item.FogDistanceDayMax = default(Single);
-            item.FogDistanceNightMax = default(Single);
+            item.FogDistanceDayPower = Weather.FogDistanceDayPowerDefault;
+            item.FogDistanceNightPower = Weather.FogDistanceNightPowerDefault;
+            item.FogDistanceDayMax = Weather.FogDistanceDayMaxDefault;
+            item.FogDistanceNightMax = Weather.FogDistanceNightMaxDefault;
             item.FogDistanceDayNearHeightMid = Weather.FogDistanceDayNearHeightMidDefault;
             item.FogDistanceDayNearHeightRange = Weather.FogDistanceDayNearHeightRangeDefault;
             item.FogDistanceNightNearHeightMid = Weather.FogDistanceNightNearHeightMidDefault;
@@ -4699,7 +4704,7 @@ namespace Mutagen.Bethesda.Fallout4
             item.PrecipitationEndFadeOut = default(Percent);
             item.ThunderLightningBeginFadeIn = default(Percent);
             item.ThunderLightningEndFadeOut = default(Percent);
-            item.ThunderLightningFrequency = default(Percent);
+            item.ThunderLightningFrequency = Weather.ThunderLightningFrequencyDefault;
             item.Flags = default(Weather.Flag);
             item.LightningColor = default(Color);
             item.VisualEffectBegin = default(Percent);
@@ -8168,6 +8173,7 @@ namespace Mutagen.Bethesda.Fallout4
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
+                        item.WindTurbulance = Percent.FactoryPutInRange(0x33 / 255d);
                         item.DATADataTypeState |= Weather.DATADataType.Break0;
                         return (int)Weather_FieldIndex.WindDirectionRange;
                     }
@@ -8601,22 +8607,22 @@ namespace Mutagen.Bethesda.Fallout4
         #region FogDistanceDayPower
         private int _FogDistanceDayPowerLocation => _FNAMLocation!.Value.Min + 0x10;
         private bool _FogDistanceDayPower_IsSet => _FNAMLocation.HasValue && _FNAMLocation!.Value.Max - _FogDistanceDayPowerLocation + 1 >= 4;
-        public Single FogDistanceDayPower => _FogDistanceDayPower_IsSet ? _recordData.Slice(_FogDistanceDayPowerLocation, 4).Float() : default(Single);
+        public Single FogDistanceDayPower => _FogDistanceDayPower_IsSet ? _recordData.Slice(_FogDistanceDayPowerLocation, 4).Float() : Weather.FogDistanceDayPowerDefault;
         #endregion
         #region FogDistanceNightPower
         private int _FogDistanceNightPowerLocation => _FNAMLocation!.Value.Min + 0x14;
         private bool _FogDistanceNightPower_IsSet => _FNAMLocation.HasValue && _FNAMLocation!.Value.Max - _FogDistanceNightPowerLocation + 1 >= 4;
-        public Single FogDistanceNightPower => _FogDistanceNightPower_IsSet ? _recordData.Slice(_FogDistanceNightPowerLocation, 4).Float() : default(Single);
+        public Single FogDistanceNightPower => _FogDistanceNightPower_IsSet ? _recordData.Slice(_FogDistanceNightPowerLocation, 4).Float() : Weather.FogDistanceNightPowerDefault;
         #endregion
         #region FogDistanceDayMax
         private int _FogDistanceDayMaxLocation => _FNAMLocation!.Value.Min + 0x18;
         private bool _FogDistanceDayMax_IsSet => _FNAMLocation.HasValue && _FNAMLocation!.Value.Max - _FogDistanceDayMaxLocation + 1 >= 4;
-        public Single FogDistanceDayMax => _FogDistanceDayMax_IsSet ? _recordData.Slice(_FogDistanceDayMaxLocation, 4).Float() : default(Single);
+        public Single FogDistanceDayMax => _FogDistanceDayMax_IsSet ? _recordData.Slice(_FogDistanceDayMaxLocation, 4).Float() : Weather.FogDistanceDayMaxDefault;
         #endregion
         #region FogDistanceNightMax
         private int _FogDistanceNightMaxLocation => _FNAMLocation!.Value.Min + 0x1C;
         private bool _FogDistanceNightMax_IsSet => _FNAMLocation.HasValue && _FNAMLocation!.Value.Max - _FogDistanceNightMaxLocation + 1 >= 4;
-        public Single FogDistanceNightMax => _FogDistanceNightMax_IsSet ? _recordData.Slice(_FogDistanceNightMaxLocation, 4).Float() : default(Single);
+        public Single FogDistanceNightMax => _FogDistanceNightMax_IsSet ? _recordData.Slice(_FogDistanceNightMaxLocation, 4).Float() : Weather.FogDistanceNightMaxDefault;
         #endregion
         #region FogDistanceDayNearHeightMid
         private int _FogDistanceDayNearHeightMidLocation => _FNAMLocation!.Value.Min + 0x20;
@@ -8718,7 +8724,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region ThunderLightningFrequency
         private int _ThunderLightningFrequencyLocation => _DATALocation!.Value.Min + 0xA;
         private bool _ThunderLightningFrequency_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ThunderLightningFrequencyLocation + 1 >= 1;
-        public Percent ThunderLightningFrequency => _ThunderLightningFrequency_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_ThunderLightningFrequencyLocation, 1), FloatIntegerType.Byte) : default(Percent);
+        public Percent ThunderLightningFrequency => _ThunderLightningFrequency_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_ThunderLightningFrequencyLocation, 1), FloatIntegerType.Byte) : Weather.ThunderLightningFrequencyDefault;
         #endregion
         #region Flags
         private int _FlagsLocation => _DATALocation!.Value.Min + 0xB;
@@ -8753,7 +8759,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region WindTurbulance
         private int _WindTurbulanceLocation => _DATALocation!.Value.Min + 0x13;
         private bool _WindTurbulance_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(Weather.DATADataType.Break0) && _DATALocation!.Value.Max - _WindTurbulanceLocation + 1 >= 1;
-        public Percent WindTurbulance => _WindTurbulance_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_WindTurbulanceLocation, 1), FloatIntegerType.Byte) : default(Percent);
+        public Percent WindTurbulance => _WindTurbulance_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_WindTurbulanceLocation, 1), FloatIntegerType.Byte) : _DATALocation.HasValue ? Percent.FactoryPutInRange(0x33 / 255d) : default(Percent);
         #endregion
         #region DisabledCloudLayers
         public partial ParseResult DisabledCloudLayersCustomParse(

@@ -5064,7 +5064,7 @@ namespace Mutagen.Bethesda.Starfield
                     parent: curContext,
                     getOrAddAsOverride: (m, r) =>
                     {
-                        var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                        var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                         var ret = parent.Persistent.FirstOrDefault(x => x.FormKey == r.FormKey);
                         if (ret != null) return ret;
                         ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
@@ -5074,7 +5074,7 @@ namespace Mutagen.Bethesda.Starfield
                     duplicateInto: (m, r, e, f) =>
                     {
                         var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                        getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
+                        getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
                         return dup;
                     });
             }
@@ -5086,7 +5086,7 @@ namespace Mutagen.Bethesda.Starfield
                     parent: curContext,
                     getOrAddAsOverride: (m, r) =>
                     {
-                        var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                        var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                         var ret = parent.Temporary.FirstOrDefault(x => x.FormKey == r.FormKey);
                         if (ret != null) return ret;
                         ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
@@ -5096,7 +5096,7 @@ namespace Mutagen.Bethesda.Starfield
                     duplicateInto: (m, r, e, f) =>
                     {
                         var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                        getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
+                        getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
                         return dup;
                     });
             }
@@ -5108,7 +5108,7 @@ namespace Mutagen.Bethesda.Starfield
                     parent: curContext,
                     getOrAddAsOverride: (m, r) =>
                     {
-                        var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                        var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                         var ret = parent.NavigationMeshes.FirstOrDefault(x => x.FormKey == r.FormKey);
                         if (ret != null) return ret;
                         ret = (NavigationMesh)((INavigationMeshGetter)r).DeepCopy();
@@ -5118,7 +5118,7 @@ namespace Mutagen.Bethesda.Starfield
                     duplicateInto: (m, r, e, f) =>
                     {
                         var dup = (NavigationMesh)((INavigationMeshGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                        getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).NavigationMeshes.Add(dup);
+                        getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).NavigationMeshes.Add(dup);
                         return dup;
                     });
             }
@@ -5195,7 +5195,7 @@ namespace Mutagen.Bethesda.Starfield
                             parent: curContext,
                             getOrAddAsOverride: (m, r) =>
                             {
-                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                 var ret = parent.Persistent.FirstOrDefault(x => x.FormKey == r.FormKey);
                                 if (ret != null) return ret;
                                 ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
@@ -5205,7 +5205,7 @@ namespace Mutagen.Bethesda.Starfield
                             duplicateInto: (m, r, e, f) =>
                             {
                                 var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
+                                getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
                                 return dup;
                             });
                     }
@@ -5217,7 +5217,7 @@ namespace Mutagen.Bethesda.Starfield
                             parent: curContext,
                             getOrAddAsOverride: (m, r) =>
                             {
-                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                 var ret = parent.Temporary.FirstOrDefault(x => x.FormKey == r.FormKey);
                                 if (ret != null) return ret;
                                 ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
@@ -5227,7 +5227,7 @@ namespace Mutagen.Bethesda.Starfield
                             duplicateInto: (m, r, e, f) =>
                             {
                                 var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
+                                getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
                                 return dup;
                             });
                     }
@@ -5254,7 +5254,7 @@ namespace Mutagen.Bethesda.Starfield
                             parent: curContext,
                             getOrAddAsOverride: (m, r) =>
                             {
-                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                 var ret = parent.Persistent.FirstOrDefault(x => x.FormKey == r.FormKey);
                                 if (ret != null) return ret;
                                 ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
@@ -5264,7 +5264,7 @@ namespace Mutagen.Bethesda.Starfield
                             duplicateInto: (m, r, e, f) =>
                             {
                                 var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
+                                getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
                                 return dup;
                             });
                     }
@@ -5276,7 +5276,7 @@ namespace Mutagen.Bethesda.Starfield
                             parent: curContext,
                             getOrAddAsOverride: (m, r) =>
                             {
-                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                 var ret = parent.Temporary.FirstOrDefault(x => x.FormKey == r.FormKey);
                                 if (ret != null) return ret;
                                 ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
@@ -5286,7 +5286,7 @@ namespace Mutagen.Bethesda.Starfield
                             duplicateInto: (m, r, e, f) =>
                             {
                                 var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
+                                getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
                                 return dup;
                             });
                     }
@@ -5309,7 +5309,7 @@ namespace Mutagen.Bethesda.Starfield
                                 parent: curContext,
                                 getOrAddAsOverride: (m, r) =>
                                 {
-                                    var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                    var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                     var ret = parent.NavigationMeshes.FirstOrDefault(x => x.FormKey == r.FormKey);
                                     if (ret != null) return ret;
                                     ret = (NavigationMesh)((INavigationMeshGetter)r).DeepCopy();
@@ -5319,7 +5319,7 @@ namespace Mutagen.Bethesda.Starfield
                                 duplicateInto: (m, r, e, f) =>
                                 {
                                     var dup = (NavigationMesh)((INavigationMeshGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                    getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).NavigationMeshes.Add(dup);
+                                    getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).NavigationMeshes.Add(dup);
                                     return dup;
                                 });
                         }
@@ -5337,7 +5337,7 @@ namespace Mutagen.Bethesda.Starfield
                             parent: curContext,
                             getOrAddAsOverride: (m, r) =>
                             {
-                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                 var ret = parent.Persistent.FirstOrDefault(x => x.FormKey == r.FormKey);
                                 if (ret != null) return ret;
                                 ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
@@ -5347,7 +5347,7 @@ namespace Mutagen.Bethesda.Starfield
                             duplicateInto: (m, r, e, f) =>
                             {
                                 var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
+                                getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
                                 return dup;
                             });
                     }
@@ -5359,7 +5359,7 @@ namespace Mutagen.Bethesda.Starfield
                             parent: curContext,
                             getOrAddAsOverride: (m, r) =>
                             {
-                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                 var ret = parent.Temporary.FirstOrDefault(x => x.FormKey == r.FormKey);
                                 if (ret != null) return ret;
                                 ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
@@ -5369,7 +5369,7 @@ namespace Mutagen.Bethesda.Starfield
                             duplicateInto: (m, r, e, f) =>
                             {
                                 var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
+                                getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
                                 return dup;
                             });
                     }
@@ -5386,7 +5386,7 @@ namespace Mutagen.Bethesda.Starfield
                             parent: curContext,
                             getOrAddAsOverride: (m, r) =>
                             {
-                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                 var ret = parent.Persistent.FirstOrDefault(x => x.FormKey == r.FormKey);
                                 if (ret != null) return ret;
                                 ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
@@ -5396,7 +5396,7 @@ namespace Mutagen.Bethesda.Starfield
                             duplicateInto: (m, r, e, f) =>
                             {
                                 var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
+                                getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
                                 return dup;
                             });
                     }
@@ -5408,7 +5408,7 @@ namespace Mutagen.Bethesda.Starfield
                             parent: curContext,
                             getOrAddAsOverride: (m, r) =>
                             {
-                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                 var ret = parent.Temporary.FirstOrDefault(x => x.FormKey == r.FormKey);
                                 if (ret != null) return ret;
                                 ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
@@ -5418,7 +5418,7 @@ namespace Mutagen.Bethesda.Starfield
                             duplicateInto: (m, r, e, f) =>
                             {
                                 var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
+                                getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
                                 return dup;
                             });
                     }

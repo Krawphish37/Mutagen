@@ -585,17 +585,14 @@ namespace Mutagen.Bethesda.Fallout4
         private FurnitureMarkerParameters.VersioningBreaks VersioningPassed()
         {
             var passed = default(FurnitureMarkerParameters.VersioningBreaks);
-            if (this.EntryTypes != default
-                || this.Unknown.Span.ContainsAnyExcept((byte)0))
-            {
-                passed = FurnitureMarkerParameters.VersioningBreaks.Break0 | FurnitureMarkerParameters.VersioningBreaks.Break1;
-            }
-            else if (!this.Keyword.IsNull)
+            if (!this.Keyword.IsNull)
             {
                 passed = FurnitureMarkerParameters.VersioningBreaks.Break0;
             }
+            this.VersioningPassedByHand(ref passed);
             return passed;
         }
+        partial void VersioningPassedByHand(ref FurnitureMarkerParameters.VersioningBreaks passed);
         #endregion
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => FurnitureMarkerParametersCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => FurnitureMarkerParametersSetterCommon.Instance.RemapLinks(this, mapping);

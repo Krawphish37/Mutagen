@@ -1655,7 +1655,7 @@ internal class MergedWorldspaceCell : ICellGetter
     public IFormLinkNullableGetter<IMusicTypeGetter> Music => _primary.Music;
     public IFormLinkNullableGetter<IImageSpaceGetter> ImageSpace => _primary.ImageSpace;
     public IFormLinkNullableGetter<IGodRaysGetter> GodRays => _primary.GodRays;
-    public IReadOnlyList<IFormLinkGetter<IPlacedThingGetter>>? PhysicsReferences => _primary.PhysicsReferences;
+    public IReadOnlyList<IFormLinkGetter<IPlacedThingGetter>>? PreVisReferences => _primary.PreVisReferences;
     public IReadOnlyList<UInt32>? CombinedMeshes => _primary.CombinedMeshes;
     public IReadOnlyList<ICellCombinedMeshReferenceGetter>? CombinedMeshReferences => _primary.CombinedMeshReferences;
     public ILandscapeGetter? Landscape => _primary.Landscape;

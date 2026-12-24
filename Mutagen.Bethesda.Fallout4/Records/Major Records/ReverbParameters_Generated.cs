@@ -55,10 +55,12 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
 
         #region DecayMilliseconds
-        public UInt16 DecayMilliseconds { get; set; } = default(UInt16);
+        public static readonly UInt16 DecayMillisecondsDefault = 1250;
+        public UInt16 DecayMilliseconds { get; set; } = DecayMillisecondsDefault;
         #endregion
         #region HfReferenceHertz
-        public UInt16 HfReferenceHertz { get; set; } = default(UInt16);
+        public static readonly UInt16 HfReferenceHertzDefault = 800;
+        public UInt16 HfReferenceHertz { get; set; } = HfReferenceHertzDefault;
         #endregion
         #region RoomFilter
         public SByte RoomFilter { get; set; } = default(SByte);
@@ -73,7 +75,8 @@ namespace Mutagen.Bethesda.Fallout4
         public SByte ReverbAmp { get; set; } = default(SByte);
         #endregion
         #region DecayHfRatio
-        public Single DecayHfRatio { get; set; } = default(Single);
+        public static readonly Single DecayHfRatioDefault = 1f;
+        public Single DecayHfRatio { get; set; } = DecayHfRatioDefault;
         #endregion
         #region ReflectDelayMS
         public Byte ReflectDelayMS { get; set; } = default(Byte);
@@ -82,10 +85,12 @@ namespace Mutagen.Bethesda.Fallout4
         public Byte ReverbDelayMS { get; set; } = default(Byte);
         #endregion
         #region DiffusionPercent
-        public Byte DiffusionPercent { get; set; } = default(Byte);
+        public static readonly Byte DiffusionPercentDefault = 100;
+        public Byte DiffusionPercent { get; set; } = DiffusionPercentDefault;
         #endregion
         #region DensityPercent
-        public Byte DensityPercent { get; set; } = default(Byte);
+        public static readonly Byte DensityPercentDefault = 100;
+        public Byte DensityPercent { get; set; } = DensityPercentDefault;
         #endregion
         #region Unknown
         public Byte Unknown { get; set; } = default(Byte);
@@ -1203,17 +1208,17 @@ namespace Mutagen.Bethesda.Fallout4
         public void Clear(IReverbParametersInternal item)
         {
             ClearPartial();
-            item.DecayMilliseconds = default(UInt16);
-            item.HfReferenceHertz = default(UInt16);
+            item.DecayMilliseconds = ReverbParameters.DecayMillisecondsDefault;
+            item.HfReferenceHertz = ReverbParameters.HfReferenceHertzDefault;
             item.RoomFilter = default(SByte);
             item.RoomHfFilter = default(SByte);
             item.Reflections = default(SByte);
             item.ReverbAmp = default(SByte);
-            item.DecayHfRatio = default(Single);
+            item.DecayHfRatio = ReverbParameters.DecayHfRatioDefault;
             item.ReflectDelayMS = default(Byte);
             item.ReverbDelayMS = default(Byte);
-            item.DiffusionPercent = default(Byte);
-            item.DensityPercent = default(Byte);
+            item.DiffusionPercent = ReverbParameters.DiffusionPercentDefault;
+            item.DensityPercent = ReverbParameters.DensityPercentDefault;
             item.Unknown = default(Byte);
             item.ReverbClass = default(ReverbClass);
             base.Clear(item);
@@ -2158,12 +2163,12 @@ namespace Mutagen.Bethesda.Fallout4
         #region DecayMilliseconds
         private int _DecayMillisecondsLocation => _DATALocation!.Value.Min;
         private bool _DecayMilliseconds_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _DecayMillisecondsLocation + 1 >= 2;
-        public UInt16 DecayMilliseconds => _DecayMilliseconds_IsSet ? BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Slice(_DecayMillisecondsLocation, 2)) : default(UInt16);
+        public UInt16 DecayMilliseconds => _DecayMilliseconds_IsSet ? BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Slice(_DecayMillisecondsLocation, 2)) : ReverbParameters.DecayMillisecondsDefault;
         #endregion
         #region HfReferenceHertz
         private int _HfReferenceHertzLocation => _DATALocation!.Value.Min + 0x2;
         private bool _HfReferenceHertz_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _HfReferenceHertzLocation + 1 >= 2;
-        public UInt16 HfReferenceHertz => _HfReferenceHertz_IsSet ? BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Slice(_HfReferenceHertzLocation, 2)) : default(UInt16);
+        public UInt16 HfReferenceHertz => _HfReferenceHertz_IsSet ? BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Slice(_HfReferenceHertzLocation, 2)) : ReverbParameters.HfReferenceHertzDefault;
         #endregion
         #region RoomFilter
         private int _RoomFilterLocation => _DATALocation!.Value.Min + 0x4;
@@ -2188,7 +2193,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region DecayHfRatio
         private int _DecayHfRatioLocation => _DATALocation!.Value.Min + 0x8;
         private bool _DecayHfRatio_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _DecayHfRatioLocation + 1 >= 1;
-        public Single DecayHfRatio => _DecayHfRatio_IsSet ? FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.GetFloat(_recordData.Slice(_DecayHfRatioLocation, 1), FloatIntegerType.Byte, multiplier: null, divisor: 100f) : default(Single);
+        public Single DecayHfRatio => _DecayHfRatio_IsSet ? FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.GetFloat(_recordData.Slice(_DecayHfRatioLocation, 1), FloatIntegerType.Byte, multiplier: null, divisor: 100f) : ReverbParameters.DecayHfRatioDefault;
         #endregion
         #region ReflectDelayMS
         private int _ReflectDelayMSLocation => _DATALocation!.Value.Min + 0x9;
@@ -2203,12 +2208,12 @@ namespace Mutagen.Bethesda.Fallout4
         #region DiffusionPercent
         private int _DiffusionPercentLocation => _DATALocation!.Value.Min + 0xB;
         private bool _DiffusionPercent_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _DiffusionPercentLocation + 1 >= 1;
-        public Byte DiffusionPercent => _DiffusionPercent_IsSet ? _recordData.Span[_DiffusionPercentLocation] : default(Byte);
+        public Byte DiffusionPercent => _DiffusionPercent_IsSet ? _recordData.Span[_DiffusionPercentLocation] : ReverbParameters.DiffusionPercentDefault;
         #endregion
         #region DensityPercent
         private int _DensityPercentLocation => _DATALocation!.Value.Min + 0xC;
         private bool _DensityPercent_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _DensityPercentLocation + 1 >= 1;
-        public Byte DensityPercent => _DensityPercent_IsSet ? _recordData.Span[_DensityPercentLocation] : default(Byte);
+        public Byte DensityPercent => _DensityPercent_IsSet ? _recordData.Span[_DensityPercentLocation] : ReverbParameters.DensityPercentDefault;
         #endregion
         #region Unknown
         private int _UnknownLocation => _DATALocation!.Value.Min + 0xD;

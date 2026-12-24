@@ -91,19 +91,23 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #endregion
         #region Duration
-        public Single Duration { get; set; } = default(Single);
+        public static readonly Single DurationDefault = 0.25f;
+        public Single Duration { get; set; } = DurationDefault;
         #endregion
         #region Orientation
         public Impact.OrientationType Orientation { get; set; } = default(Impact.OrientationType);
         #endregion
         #region AngleThreshold
-        public Single AngleThreshold { get; set; } = default(Single);
+        public static readonly Single AngleThresholdDefault = 15f;
+        public Single AngleThreshold { get; set; } = AngleThresholdDefault;
         #endregion
         #region PlacementRadius
-        public Single PlacementRadius { get; set; } = default(Single);
+        public static readonly Single PlacementRadiusDefault = 16f;
+        public Single PlacementRadius { get; set; } = PlacementRadiusDefault;
         #endregion
         #region SoundLevel
-        public SoundLevel SoundLevel { get; set; } = default(SoundLevel);
+        public static readonly SoundLevel SoundLevelDefault = SoundLevel.Normal;
+        public SoundLevel SoundLevel { get; set; } = SoundLevelDefault;
         #endregion
         #region NoDecalData
         public Boolean NoDecalData { get; set; } = default(Boolean);
@@ -1777,11 +1781,11 @@ namespace Mutagen.Bethesda.Starfield
             ClearPartial();
             item.Components.Clear();
             item.Model = null;
-            item.Duration = default(Single);
+            item.Duration = Impact.DurationDefault;
             item.Orientation = default(Impact.OrientationType);
-            item.AngleThreshold = default(Single);
-            item.PlacementRadius = default(Single);
-            item.SoundLevel = default(SoundLevel);
+            item.AngleThreshold = Impact.AngleThresholdDefault;
+            item.PlacementRadius = Impact.PlacementRadiusDefault;
+            item.SoundLevel = Impact.SoundLevelDefault;
             item.NoDecalData = default(Boolean);
             item.Result = default(Impact.ResultType);
             item.Unknown = default(Int16);
@@ -3046,7 +3050,9 @@ namespace Mutagen.Bethesda.Starfield
                     writer,
                     item.SoundLevel,
                     length: 4);
-                writer.Write(item.NoDecalData);
+                ImpactBinaryWriteTranslation.WriteBinaryNoDecalData(
+                    writer: writer,
+                    item: item);
                 EnumBinaryTranslation<Impact.ResultType, MutagenFrame, MutagenWriter>.Instance.Write(
                     writer,
                     item.Result,
@@ -3122,6 +3128,19 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.DecalLifetime,
                 header: translationParams.ConvertToCustom(RecordTypes.INAM));
+        }
+
+        public static partial void WriteBinaryNoDecalDataCustom(
+            MutagenWriter writer,
+            IImpactGetter item);
+
+        public static void WriteBinaryNoDecalData(
+            MutagenWriter writer,
+            IImpactGetter item)
+        {
+            WriteBinaryNoDecalDataCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -3245,9 +3264,10 @@ namespace Mutagen.Bethesda.Starfield
                         reader: dataFrame,
                         length: 4);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "NoDecalData");
-                    item.NoDecalData = dataFrame.ReadBoolean();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "NoDecalData");
+                    ImpactBinaryCreateTranslation.FillBinaryNoDecalDataCustom(
+                        frame: dataFrame,
+                        item: item);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 1) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Result");
@@ -3352,6 +3372,10 @@ namespace Mutagen.Bethesda.Starfield
             }
         }
 
+        public static partial void FillBinaryNoDecalDataCustom(
+            MutagenFrame frame,
+            IImpactInternal item);
+
     }
 
 }
@@ -3406,7 +3430,7 @@ namespace Mutagen.Bethesda.Starfield
         #region Duration
         private int _DurationLocation => _DATALocation!.Value.Min;
         private bool _Duration_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _DurationLocation + 1 >= 4;
-        public Single Duration => _Duration_IsSet ? _recordData.Slice(_DurationLocation, 4).Float() : default(Single);
+        public Single Duration => _Duration_IsSet ? _recordData.Slice(_DurationLocation, 4).Float() : Impact.DurationDefault;
         #endregion
         #region Orientation
         private int _OrientationLocation => _DATALocation!.Value.Min + 0x4;
@@ -3416,22 +3440,22 @@ namespace Mutagen.Bethesda.Starfield
         #region AngleThreshold
         private int _AngleThresholdLocation => _DATALocation!.Value.Min + 0x8;
         private bool _AngleThreshold_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _AngleThresholdLocation + 1 >= 4;
-        public Single AngleThreshold => _AngleThreshold_IsSet ? _recordData.Slice(_AngleThresholdLocation, 4).Float() : default(Single);
+        public Single AngleThreshold => _AngleThreshold_IsSet ? _recordData.Slice(_AngleThresholdLocation, 4).Float() : Impact.AngleThresholdDefault;
         #endregion
         #region PlacementRadius
         private int _PlacementRadiusLocation => _DATALocation!.Value.Min + 0xC;
         private bool _PlacementRadius_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _PlacementRadiusLocation + 1 >= 4;
-        public Single PlacementRadius => _PlacementRadius_IsSet ? _recordData.Slice(_PlacementRadiusLocation, 4).Float() : default(Single);
+        public Single PlacementRadius => _PlacementRadius_IsSet ? _recordData.Slice(_PlacementRadiusLocation, 4).Float() : Impact.PlacementRadiusDefault;
         #endregion
         #region SoundLevel
         private int _SoundLevelLocation => _DATALocation!.Value.Min + 0x10;
         private bool _SoundLevel_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _SoundLevelLocation + 1 >= 4;
-        public SoundLevel SoundLevel => _SoundLevel_IsSet ? (SoundLevel)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_SoundLevelLocation, 0x4)) : default(SoundLevel);
+        public SoundLevel SoundLevel => _SoundLevel_IsSet ? (SoundLevel)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_SoundLevelLocation, 0x4)) : Impact.SoundLevelDefault;
         #endregion
         #region NoDecalData
         private int _NoDecalDataLocation => _DATALocation!.Value.Min + 0x14;
-        private bool _NoDecalData_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _NoDecalDataLocation + 1 >= 1;
-        public Boolean NoDecalData => _NoDecalData_IsSet ? _recordData.Slice(_NoDecalDataLocation, 1)[0] >= 1 : default(Boolean);
+        public partial Boolean GetNoDecalDataCustom();
+        public Boolean NoDecalData => GetNoDecalDataCustom();
         #endregion
         #region Result
         private int _ResultLocation => _DATALocation!.Value.Min + 0x15;

@@ -77,13 +77,15 @@ namespace Mutagen.Bethesda.Fallout3
         public Int32 DirectionalRotationZ { get; set; } = default(Int32);
         #endregion
         #region DirectionalFade
-        public Single DirectionalFade { get; set; } = default(Single);
+        public static readonly Single DirectionalFadeDefault = 1f;
+        public Single DirectionalFade { get; set; } = DirectionalFadeDefault;
         #endregion
         #region FogClipDistance
         public Single FogClipDistance { get; set; } = default(Single);
         #endregion
         #region FogPower
-        public Single FogPower { get; set; } = default(Single);
+        public static readonly Single FogPowerDefault = 1f;
+        public Single FogPower { get; set; } = FogPowerDefault;
         #endregion
 
         #region To String
@@ -1102,9 +1104,9 @@ namespace Mutagen.Bethesda.Fallout3
             item.FogFar = default(Single);
             item.DirectionalRotationXY = default(Int32);
             item.DirectionalRotationZ = default(Int32);
-            item.DirectionalFade = default(Single);
+            item.DirectionalFade = LightingTemplate.DirectionalFadeDefault;
             item.FogClipDistance = default(Single);
-            item.FogPower = default(Single);
+            item.FogPower = LightingTemplate.FogPowerDefault;
             base.Clear(item);
         }
         
@@ -2022,7 +2024,7 @@ namespace Mutagen.Bethesda.Fallout3
         #region DirectionalFade
         private int _DirectionalFadeLocation => _DATALocation!.Value.Min + 0x1C;
         private bool _DirectionalFade_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _DirectionalFadeLocation + 1 >= 4;
-        public Single DirectionalFade => _DirectionalFade_IsSet ? _recordData.Slice(_DirectionalFadeLocation, 4).Float() : default(Single);
+        public Single DirectionalFade => _DirectionalFade_IsSet ? _recordData.Slice(_DirectionalFadeLocation, 4).Float() : LightingTemplate.DirectionalFadeDefault;
         #endregion
         #region FogClipDistance
         private int _FogClipDistanceLocation => _DATALocation!.Value.Min + 0x20;
@@ -2032,7 +2034,7 @@ namespace Mutagen.Bethesda.Fallout3
         #region FogPower
         private int _FogPowerLocation => _DATALocation!.Value.Min + 0x24;
         private bool _FogPower_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _FogPowerLocation + 1 >= 4;
-        public Single FogPower => _FogPower_IsSet ? _recordData.Slice(_FogPowerLocation, 4).Float() : default(Single);
+        public Single FogPower => _FogPower_IsSet ? _recordData.Slice(_FogPowerLocation, 4).Float() : LightingTemplate.FogPowerDefault;
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,

@@ -220,10 +220,12 @@ namespace Mutagen.Bethesda.Skyrim
         public Single BaseMass { get; set; } = default(Single);
         #endregion
         #region AccelerationRate
-        public Single AccelerationRate { get; set; } = default(Single);
+        public static readonly Single AccelerationRateDefault = 1;
+        public Single AccelerationRate { get; set; } = AccelerationRateDefault;
         #endregion
         #region DecelerationRate
-        public Single DecelerationRate { get; set; } = default(Single);
+        public static readonly Single DecelerationRateDefault = 1;
+        public Single DecelerationRate { get; set; } = DecelerationRateDefault;
         #endregion
         #region Size
         public Size Size { get; set; } = default(Size);
@@ -4752,8 +4754,8 @@ namespace Mutagen.Bethesda.Skyrim
             item.Starting.Clear();
             item.BaseCarryWeight = default(Single);
             item.BaseMass = default(Single);
-            item.AccelerationRate = default(Single);
-            item.DecelerationRate = default(Single);
+            item.AccelerationRate = Race.AccelerationRateDefault;
+            item.DecelerationRate = Race.DecelerationRateDefault;
             item.Size = default(Size);
             item.HeadBipedObject = Race.HeadBipedObjectDefault;
             item.HairBipedObject = Race.HairBipedObjectDefault;
@@ -8783,12 +8785,12 @@ namespace Mutagen.Bethesda.Skyrim
         #region AccelerationRate
         private int _AccelerationRateLocation => _DATALocation!.Value.Min + 0x38;
         private bool _AccelerationRate_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _AccelerationRateLocation + 1 >= 4;
-        public Single AccelerationRate => _AccelerationRate_IsSet ? _recordData.Slice(_AccelerationRateLocation, 4).Float() : default(Single);
+        public Single AccelerationRate => _AccelerationRate_IsSet ? _recordData.Slice(_AccelerationRateLocation, 4).Float() : Race.AccelerationRateDefault;
         #endregion
         #region DecelerationRate
         private int _DecelerationRateLocation => _DATALocation!.Value.Min + 0x3C;
         private bool _DecelerationRate_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _DecelerationRateLocation + 1 >= 4;
-        public Single DecelerationRate => _DecelerationRate_IsSet ? _recordData.Slice(_DecelerationRateLocation, 4).Float() : default(Single);
+        public Single DecelerationRate => _DecelerationRate_IsSet ? _recordData.Slice(_DecelerationRateLocation, 4).Float() : Race.DecelerationRateDefault;
         #endregion
         #region Size
         private int _SizeLocation => _DATALocation!.Value.Min + 0x40;

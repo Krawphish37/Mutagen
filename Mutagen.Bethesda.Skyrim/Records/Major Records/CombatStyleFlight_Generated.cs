@@ -55,25 +55,32 @@ namespace Mutagen.Bethesda.Skyrim
         public Single HoverChance { get; set; } = default(Single);
         #endregion
         #region DiveBombChance
-        public Single DiveBombChance { get; set; } = default(Single);
+        public static readonly Single DiveBombChanceDefault = 1;
+        public Single DiveBombChance { get; set; } = DiveBombChanceDefault;
         #endregion
         #region GroundAttackChance
-        public Single GroundAttackChance { get; set; } = default(Single);
+        public static readonly Single GroundAttackChanceDefault = 0.5f;
+        public Single GroundAttackChance { get; set; } = GroundAttackChanceDefault;
         #endregion
         #region HoverTime
-        public Single HoverTime { get; set; } = default(Single);
+        public static readonly Single HoverTimeDefault = 0.5f;
+        public Single HoverTime { get; set; } = HoverTimeDefault;
         #endregion
         #region GroundAttackTime
-        public Single GroundAttackTime { get; set; } = default(Single);
+        public static readonly Single GroundAttackTimeDefault = 0.5f;
+        public Single GroundAttackTime { get; set; } = GroundAttackTimeDefault;
         #endregion
         #region PerchAttackChance
-        public Single PerchAttackChance { get; set; } = default(Single);
+        public static readonly Single PerchAttackChanceDefault = 0.5f;
+        public Single PerchAttackChance { get; set; } = PerchAttackChanceDefault;
         #endregion
         #region PerchAttackTime
-        public Single PerchAttackTime { get; set; } = default(Single);
+        public static readonly Single PerchAttackTimeDefault = 0.5f;
+        public Single PerchAttackTime { get; set; } = PerchAttackTimeDefault;
         #endregion
         #region FlyingAttackChance
-        public Single FlyingAttackChance { get; set; } = default(Single);
+        public static readonly Single FlyingAttackChanceDefault = 0.75f;
+        public Single FlyingAttackChance { get; set; } = FlyingAttackChanceDefault;
         #endregion
 
         #region To String
@@ -637,22 +644,22 @@ namespace Mutagen.Bethesda.Skyrim
         private CombatStyleFlight.VersioningBreaks VersioningPassed()
         {
             var passed = default(CombatStyleFlight.VersioningBreaks);
-            if (this.FlyingAttackChance != default)
+            if (this.FlyingAttackChance != FlyingAttackChanceDefault)
             {
                 passed = CombatStyleFlight.VersioningBreaks.Break0 | CombatStyleFlight.VersioningBreaks.Break1 | CombatStyleFlight.VersioningBreaks.Break2 | CombatStyleFlight.VersioningBreaks.Break3;
             }
-            else if (this.PerchAttackChance != default
-                || this.PerchAttackTime != default)
+            else if (this.PerchAttackChance != PerchAttackChanceDefault
+                || this.PerchAttackTime != PerchAttackTimeDefault)
             {
                 passed = CombatStyleFlight.VersioningBreaks.Break0 | CombatStyleFlight.VersioningBreaks.Break1 | CombatStyleFlight.VersioningBreaks.Break2;
             }
-            else if (this.HoverTime != default
-                || this.GroundAttackTime != default)
+            else if (this.HoverTime != HoverTimeDefault
+                || this.GroundAttackTime != GroundAttackTimeDefault)
             {
                 passed = CombatStyleFlight.VersioningBreaks.Break0 | CombatStyleFlight.VersioningBreaks.Break1;
             }
-            else if (this.DiveBombChance != default
-                || this.GroundAttackChance != default)
+            else if (this.DiveBombChance != DiveBombChanceDefault
+                || this.GroundAttackChance != GroundAttackChanceDefault)
             {
                 passed = CombatStyleFlight.VersioningBreaks.Break0;
             }
@@ -1020,13 +1027,13 @@ namespace Mutagen.Bethesda.Skyrim
             ClearPartial();
             item.Versioning = default(CombatStyleFlight.VersioningBreaks);
             item.HoverChance = default(Single);
-            item.DiveBombChance = default(Single);
-            item.GroundAttackChance = default(Single);
-            item.HoverTime = default(Single);
-            item.GroundAttackTime = default(Single);
-            item.PerchAttackChance = default(Single);
-            item.PerchAttackTime = default(Single);
-            item.FlyingAttackChance = default(Single);
+            item.DiveBombChance = CombatStyleFlight.DiveBombChanceDefault;
+            item.GroundAttackChance = CombatStyleFlight.GroundAttackChanceDefault;
+            item.HoverTime = CombatStyleFlight.HoverTimeDefault;
+            item.GroundAttackTime = CombatStyleFlight.GroundAttackTimeDefault;
+            item.PerchAttackChance = CombatStyleFlight.PerchAttackChanceDefault;
+            item.PerchAttackTime = CombatStyleFlight.PerchAttackTimeDefault;
+            item.FlyingAttackChance = CombatStyleFlight.FlyingAttackChanceDefault;
         }
         
         #region Mutagen
@@ -1608,13 +1615,13 @@ namespace Mutagen.Bethesda.Skyrim
 
         public CombatStyleFlight.VersioningBreaks Versioning { get; private set; }
         public Single HoverChance => _structData.Slice(0x0, 0x4).Float();
-        public Single DiveBombChance => _structData.Length <= 0x4 ? default(Single) : _structData.Slice(0x4, 0x4).Float();
-        public Single GroundAttackChance => _structData.Length <= 0x8 ? default(Single) : _structData.Slice(0x8, 0x4).Float();
-        public Single HoverTime => _structData.Length <= 0xC ? default(Single) : _structData.Slice(0xC, 0x4).Float();
-        public Single GroundAttackTime => _structData.Length <= 0x10 ? default(Single) : _structData.Slice(0x10, 0x4).Float();
-        public Single PerchAttackChance => _structData.Length <= 0x14 ? default(Single) : _structData.Slice(0x14, 0x4).Float();
-        public Single PerchAttackTime => _structData.Length <= 0x18 ? default(Single) : _structData.Slice(0x18, 0x4).Float();
-        public Single FlyingAttackChance => _structData.Length <= 0x1C ? default(Single) : _structData.Slice(0x1C, 0x4).Float();
+        public Single DiveBombChance => _structData.Length <= 0x4 ? CombatStyleFlight.DiveBombChanceDefault : _structData.Slice(0x4, 0x4).Float();
+        public Single GroundAttackChance => _structData.Length <= 0x8 ? CombatStyleFlight.GroundAttackChanceDefault : _structData.Slice(0x8, 0x4).Float();
+        public Single HoverTime => _structData.Length <= 0xC ? CombatStyleFlight.HoverTimeDefault : _structData.Slice(0xC, 0x4).Float();
+        public Single GroundAttackTime => _structData.Length <= 0x10 ? CombatStyleFlight.GroundAttackTimeDefault : _structData.Slice(0x10, 0x4).Float();
+        public Single PerchAttackChance => _structData.Length <= 0x14 ? CombatStyleFlight.PerchAttackChanceDefault : _structData.Slice(0x14, 0x4).Float();
+        public Single PerchAttackTime => _structData.Length <= 0x18 ? CombatStyleFlight.PerchAttackTimeDefault : _structData.Slice(0x18, 0x4).Float();
+        public Single FlyingAttackChance => _structData.Length <= 0x1C ? CombatStyleFlight.FlyingAttackChanceDefault : _structData.Slice(0x1C, 0x4).Float();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

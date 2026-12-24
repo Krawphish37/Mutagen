@@ -65,10 +65,12 @@ namespace Mutagen.Bethesda.Fallout4
         public Single AmplitudeScale { get; set; } = default(Single);
         #endregion
         #region UvScale
-        public Single UvScale { get; set; } = default(Single);
+        public static readonly Single UvScaleDefault = 100f;
+        public Single UvScale { get; set; } = UvScaleDefault;
         #endregion
         #region NoiseFalloff
-        public Single NoiseFalloff { get; set; } = default(Single);
+        public static readonly Single NoiseFalloffDefault = 300f;
+        public Single NoiseFalloff { get; set; } = NoiseFalloffDefault;
         #endregion
         #region Texture
         public AssetLink<Fallout4TextureAssetType>? Texture { get; set; }
@@ -876,8 +878,8 @@ namespace Mutagen.Bethesda.Fallout4
             item.WindDirection = default(Single);
             item.WindSpeed = default(Single);
             item.AmplitudeScale = default(Single);
-            item.UvScale = default(Single);
-            item.NoiseFalloff = default(Single);
+            item.UvScale = WaterNoiseProperties.UvScaleDefault;
+            item.NoiseFalloff = WaterNoiseProperties.NoiseFalloffDefault;
             item.Texture = default;
         }
         

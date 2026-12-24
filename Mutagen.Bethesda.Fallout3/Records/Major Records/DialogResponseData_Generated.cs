@@ -56,7 +56,8 @@ namespace Mutagen.Bethesda.Fallout3
         public DialogResponses.EmotionType EmotionType { get; set; } = default(DialogResponses.EmotionType);
         #endregion
         #region EmotionValue
-        public Int32 EmotionValue { get; set; } = default(Int32);
+        public static readonly Int32 EmotionValueDefault = 50;
+        public Int32 EmotionValue { get; set; } = EmotionValueDefault;
         #endregion
         #region Unused1
         public UInt32 Unused1 { get; set; } = default(UInt32);
@@ -86,7 +87,8 @@ namespace Mutagen.Bethesda.Fallout3
         IFormLinkGetter<ISoundGetter> IDialogResponseDataGetter.ResponseSound => this.ResponseSound;
         #endregion
         #region UseEmotionAnimation
-        public Boolean UseEmotionAnimation { get; set; } = default(Boolean);
+        public static readonly Boolean UseEmotionAnimationDefault = true;
+        public Boolean UseEmotionAnimation { get; set; } = UseEmotionAnimationDefault;
         #endregion
         #region Unused3
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -659,7 +661,7 @@ namespace Mutagen.Bethesda.Fallout3
         private DialogResponseData.VersioningBreaks VersioningPassed()
         {
             var passed = default(DialogResponseData.VersioningBreaks);
-            if (this.UseEmotionAnimation
+            if (this.UseEmotionAnimation != UseEmotionAnimationDefault
                 || this.Unused3.Span.ContainsAnyExcept((byte)0))
             {
                 passed = DialogResponseData.VersioningBreaks.Break0 | DialogResponseData.VersioningBreaks.Break1;
@@ -1036,12 +1038,12 @@ namespace Mutagen.Bethesda.Fallout3
             ClearPartial();
             item.Versioning = default(DialogResponseData.VersioningBreaks);
             item.EmotionType = default(DialogResponses.EmotionType);
-            item.EmotionValue = default(Int32);
+            item.EmotionValue = DialogResponseData.EmotionValueDefault;
             item.Unused1 = default(UInt32);
             item.ResponseNumber = default(Byte);
             item.Unused2 = new byte[3];
             item.ResponseSound.Clear();
-            item.UseEmotionAnimation = default(Boolean);
+            item.UseEmotionAnimation = DialogResponseData.UseEmotionAnimationDefault;
             item.Unused3 = new byte[3];
         }
         
@@ -1611,7 +1613,7 @@ namespace Mutagen.Bethesda.Fallout3
         public Byte ResponseNumber => _structData.Span[0xC];
         public ReadOnlyMemorySlice<Byte> Unused2 => _structData.Span.Slice(0xD, 0x3).ToArray();
         public IFormLinkGetter<ISoundGetter> ResponseSound => _structData.Length <= 0x10 ? FormLink<ISoundGetter>.Null : FormLinkBinaryTranslation.Instance.OverlayFactory<ISoundGetter>(_package, _structData.Span.Slice(0x10, 0x4));
-        public Boolean UseEmotionAnimation => _structData.Length <= 0x14 ? default(Boolean) : _structData.Slice(0x14, 0x1)[0] >= 1;
+        public Boolean UseEmotionAnimation => _structData.Length <= 0x14 ? DialogResponseData.UseEmotionAnimationDefault : _structData.Slice(0x14, 0x1)[0] >= 1;
         public ReadOnlyMemorySlice<Byte> Unused3 => _structData.Span.Length <= 0x15 ? UtilityTranslation.Zeros.Slice(0, 3) : _structData.Span.Slice(0x15, 0x3).ToArray();
         partial void CustomFactoryEnd(
             OverlayStream stream,

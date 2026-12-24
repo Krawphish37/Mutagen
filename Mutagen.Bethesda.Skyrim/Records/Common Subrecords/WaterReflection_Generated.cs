@@ -431,7 +431,9 @@ namespace Mutagen.Bethesda.Skyrim
         }
         #region Versioning
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private WaterReflection.VersioningBreaks _Versioning;
+        private WaterReflection.VersioningBreaks _Versioning = VersioningDefault;
+        /// <summary>What an object made in code has: the records of the game end there</summary>
+        public static readonly WaterReflection.VersioningBreaks VersioningDefault = WaterReflection.VersioningBreaks.Break0;
         /// <summary>
         /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
         /// A break that something has been set behind is never among them.
@@ -796,7 +798,7 @@ namespace Mutagen.Bethesda.Skyrim
         public void Clear(IWaterReflection item)
         {
             ClearPartial();
-            item.Versioning = default(WaterReflection.VersioningBreaks);
+            item.Versioning = WaterReflection.VersioningDefault;
             item.Water.Clear();
             item.Type = default(WaterReflection.Flag);
         }
@@ -1169,6 +1171,7 @@ namespace Mutagen.Bethesda.Skyrim
                 item.Versioning |= WaterReflection.VersioningBreaks.Break0;
                 return;
             }
+            item.Versioning &= ~WaterReflection.VersioningBreaks.Break0;
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Type");
             item.Type = EnumBinaryTranslation<WaterReflection.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
                 reader: frame,

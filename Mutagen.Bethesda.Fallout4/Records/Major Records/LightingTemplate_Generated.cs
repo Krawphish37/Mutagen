@@ -84,7 +84,8 @@ namespace Mutagen.Bethesda.Fallout4
         public Single FogClipDistance { get; set; } = default(Single);
         #endregion
         #region FogPower
-        public Single FogPower { get; set; } = default(Single);
+        public static readonly Single FogPowerDefault = 1f;
+        public Single FogPower { get; set; } = FogPowerDefault;
         #endregion
         #region Unused
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -101,7 +102,8 @@ namespace Mutagen.Bethesda.Fallout4
         public Color FogFarColor { get; set; } = default(Color);
         #endregion
         #region FogMax
-        public Single FogMax { get; set; } = default(Single);
+        public static readonly Single FogMaxDefault = 1f;
+        public Single FogMax { get; set; } = FogMaxDefault;
         #endregion
         #region LightFadeStartDistance
         public Single LightFadeStartDistance { get; set; } = default(Single);
@@ -126,8 +128,9 @@ namespace Mutagen.Bethesda.Fallout4
         }
         #endregion
         #region NearHeightRange
+        public static readonly Single NearHeightRangeDefault = 10000;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _NearHeightRange;
+        private Single _NearHeightRange = NearHeightRangeDefault;
         public Single NearHeightRange
         {
             get => this._NearHeightRange;
@@ -165,8 +168,9 @@ namespace Mutagen.Bethesda.Fallout4
         }
         #endregion
         #region HighDensityScale
+        public static readonly Single HighDensityScaleDefault = 1;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _HighDensityScale;
+        private Single _HighDensityScale = HighDensityScaleDefault;
         public Single HighDensityScale
         {
             get => this._HighDensityScale;
@@ -178,8 +182,9 @@ namespace Mutagen.Bethesda.Fallout4
         }
         #endregion
         #region FogNearScale
+        public static readonly Single FogNearScaleDefault = 1;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _FogNearScale;
+        private Single _FogNearScale = FogNearScaleDefault;
         public Single FogNearScale
         {
             get => this._FogNearScale;
@@ -191,8 +196,9 @@ namespace Mutagen.Bethesda.Fallout4
         }
         #endregion
         #region FogFarScale
+        public static readonly Single FogFarScaleDefault = 1;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _FogFarScale;
+        private Single _FogFarScale = FogFarScaleDefault;
         public Single FogFarScale
         {
             get => this._FogFarScale;
@@ -204,8 +210,9 @@ namespace Mutagen.Bethesda.Fallout4
         }
         #endregion
         #region FogHighNearScale
+        public static readonly Single FogHighNearScaleDefault = 1;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _FogHighNearScale;
+        private Single _FogHighNearScale = FogHighNearScaleDefault;
         public Single FogHighNearScale
         {
             get => this._FogHighNearScale;
@@ -217,8 +224,9 @@ namespace Mutagen.Bethesda.Fallout4
         }
         #endregion
         #region FogHighFarScale
+        public static readonly Single FogHighFarScaleDefault = 1;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _FogHighFarScale;
+        private Single _FogHighFarScale = FogHighFarScaleDefault;
         public Single FogHighFarScale
         {
             get => this._FogHighFarScale;
@@ -244,8 +252,9 @@ namespace Mutagen.Bethesda.Fallout4
         }
         #endregion
         #region FogHeightRange
+        public static readonly Single FogHeightRangeDefault = 10000;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _FogHeightRange;
+        private Single _FogHeightRange = FogHeightRangeDefault;
         public Single FogHeightRange
         {
             get => this._FogHeightRange;
@@ -1518,19 +1527,19 @@ namespace Mutagen.Bethesda.Fallout4
         {
             var passed = default(LightingTemplate.DATADataType);
             if (this.FogHeightMid != default
-                || this.FogHeightRange != default)
+                || this.FogHeightRange != FogHeightRangeDefault)
             {
                 passed = LightingTemplate.DATADataType.Break0 | LightingTemplate.DATADataType.Break1;
             }
             else if (this.NearHeightMid != default
-                || this.NearHeightRange != default
+                || this.NearHeightRange != NearHeightRangeDefault
                 || this.FogColorHighNear.ToArgb() != 0
                 || this.FogColorHighFar.ToArgb() != 0
-                || this.HighDensityScale != default
-                || this.FogNearScale != default
-                || this.FogFarScale != default
-                || this.FogHighNearScale != default
-                || this.FogHighFarScale != default)
+                || this.HighDensityScale != HighDensityScaleDefault
+                || this.FogNearScale != FogNearScaleDefault
+                || this.FogFarScale != FogFarScaleDefault
+                || this.FogHighNearScale != FogHighNearScaleDefault
+                || this.FogHighFarScale != FogHighFarScaleDefault)
             {
                 passed = LightingTemplate.DATADataType.Break0;
             }
@@ -2009,24 +2018,24 @@ namespace Mutagen.Bethesda.Fallout4
             item.DirectionalRotationZ = default(Int32);
             item.DirectionalFade = default(Single);
             item.FogClipDistance = default(Single);
-            item.FogPower = default(Single);
+            item.FogPower = LightingTemplate.FogPowerDefault;
             item.Unused = new byte[32];
             item.FogFarColor = default(Color);
-            item.FogMax = default(Single);
+            item.FogMax = LightingTemplate.FogMaxDefault;
             item.LightFadeStartDistance = default(Single);
             item.LightFadeEndDistance = default(Single);
             item.Unknown = default(Int32);
             item.NearHeightMid = default(Single);
-            item.NearHeightRange = default(Single);
+            item.NearHeightRange = LightingTemplate.NearHeightRangeDefault;
             item.FogColorHighNear = default(Color);
             item.FogColorHighFar = default(Color);
-            item.HighDensityScale = default(Single);
-            item.FogNearScale = default(Single);
-            item.FogFarScale = default(Single);
-            item.FogHighNearScale = default(Single);
-            item.FogHighFarScale = default(Single);
+            item.HighDensityScale = LightingTemplate.HighDensityScaleDefault;
+            item.FogNearScale = LightingTemplate.FogNearScaleDefault;
+            item.FogFarScale = LightingTemplate.FogFarScaleDefault;
+            item.FogHighNearScale = LightingTemplate.FogHighNearScaleDefault;
+            item.FogHighFarScale = LightingTemplate.FogHighFarScaleDefault;
             item.FogHeightMid = default(Single);
-            item.FogHeightRange = default(Single);
+            item.FogHeightRange = LightingTemplate.FogHeightRangeDefault;
             item.DirectionalAmbientColors = null;
             item.GodRays.Clear();
             item.DATADataTypeState = default(LightingTemplate.DATADataType);
@@ -3279,6 +3288,13 @@ namespace Mutagen.Bethesda.Fallout4
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
+                        item.NearHeightRange = LightingTemplate.NearHeightRangeDefault;
+                        item.HighDensityScale = LightingTemplate.HighDensityScaleDefault;
+                        item.FogNearScale = LightingTemplate.FogNearScaleDefault;
+                        item.FogFarScale = LightingTemplate.FogFarScaleDefault;
+                        item.FogHighNearScale = LightingTemplate.FogHighNearScaleDefault;
+                        item.FogHighFarScale = LightingTemplate.FogHighFarScaleDefault;
+                        item.FogHeightRange = LightingTemplate.FogHeightRangeDefault;
                         item.DATADataTypeState |= LightingTemplate.DATADataType.Break0;
                         item.DATADataTypeState |= LightingTemplate.DATADataType.Break1;
                         return (int)LightingTemplate_FieldIndex.Unknown;
@@ -3321,6 +3337,7 @@ namespace Mutagen.Bethesda.Fallout4
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
+                        item.FogHeightRange = LightingTemplate.FogHeightRangeDefault;
                         item.DATADataTypeState |= LightingTemplate.DATADataType.Break1;
                         return (int)LightingTemplate_FieldIndex.FogHighFarScale;
                     }
@@ -3459,7 +3476,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region FogPower
         private int _FogPowerLocation => _DATALocation!.Value.Min + 0x24;
         private bool _FogPower_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _FogPowerLocation + 1 >= 4;
-        public Single FogPower => _FogPower_IsSet ? _recordData.Slice(_FogPowerLocation, 4).Float() : default(Single);
+        public Single FogPower => _FogPower_IsSet ? _recordData.Slice(_FogPowerLocation, 4).Float() : LightingTemplate.FogPowerDefault;
         #endregion
         #region Unused
         private int _UnusedLocation => _DATALocation!.Value.Min + 0x28;
@@ -3474,7 +3491,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region FogMax
         private int _FogMaxLocation => _DATALocation!.Value.Min + 0x4C;
         private bool _FogMax_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _FogMaxLocation + 1 >= 4;
-        public Single FogMax => _FogMax_IsSet ? _recordData.Slice(_FogMaxLocation, 4).Float() : default(Single);
+        public Single FogMax => _FogMax_IsSet ? _recordData.Slice(_FogMaxLocation, 4).Float() : LightingTemplate.FogMaxDefault;
         #endregion
         #region LightFadeStartDistance
         private int _LightFadeStartDistanceLocation => _DATALocation!.Value.Min + 0x50;
@@ -3499,7 +3516,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region NearHeightRange
         private int _NearHeightRangeLocation => _DATALocation!.Value.Min + 0x60;
         private bool _NearHeightRange_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(LightingTemplate.DATADataType.Break0) && _DATALocation!.Value.Max - _NearHeightRangeLocation + 1 >= 4;
-        public Single NearHeightRange => _NearHeightRange_IsSet ? _recordData.Slice(_NearHeightRangeLocation, 4).Float() : default(Single);
+        public Single NearHeightRange => _NearHeightRange_IsSet ? _recordData.Slice(_NearHeightRangeLocation, 4).Float() : LightingTemplate.NearHeightRangeDefault;
         #endregion
         #region FogColorHighNear
         private int _FogColorHighNearLocation => _DATALocation!.Value.Min + 0x64;
@@ -3514,27 +3531,27 @@ namespace Mutagen.Bethesda.Fallout4
         #region HighDensityScale
         private int _HighDensityScaleLocation => _DATALocation!.Value.Min + 0x6C;
         private bool _HighDensityScale_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(LightingTemplate.DATADataType.Break0) && _DATALocation!.Value.Max - _HighDensityScaleLocation + 1 >= 4;
-        public Single HighDensityScale => _HighDensityScale_IsSet ? _recordData.Slice(_HighDensityScaleLocation, 4).Float() : default(Single);
+        public Single HighDensityScale => _HighDensityScale_IsSet ? _recordData.Slice(_HighDensityScaleLocation, 4).Float() : LightingTemplate.HighDensityScaleDefault;
         #endregion
         #region FogNearScale
         private int _FogNearScaleLocation => _DATALocation!.Value.Min + 0x70;
         private bool _FogNearScale_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(LightingTemplate.DATADataType.Break0) && _DATALocation!.Value.Max - _FogNearScaleLocation + 1 >= 4;
-        public Single FogNearScale => _FogNearScale_IsSet ? _recordData.Slice(_FogNearScaleLocation, 4).Float() : default(Single);
+        public Single FogNearScale => _FogNearScale_IsSet ? _recordData.Slice(_FogNearScaleLocation, 4).Float() : LightingTemplate.FogNearScaleDefault;
         #endregion
         #region FogFarScale
         private int _FogFarScaleLocation => _DATALocation!.Value.Min + 0x74;
         private bool _FogFarScale_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(LightingTemplate.DATADataType.Break0) && _DATALocation!.Value.Max - _FogFarScaleLocation + 1 >= 4;
-        public Single FogFarScale => _FogFarScale_IsSet ? _recordData.Slice(_FogFarScaleLocation, 4).Float() : default(Single);
+        public Single FogFarScale => _FogFarScale_IsSet ? _recordData.Slice(_FogFarScaleLocation, 4).Float() : LightingTemplate.FogFarScaleDefault;
         #endregion
         #region FogHighNearScale
         private int _FogHighNearScaleLocation => _DATALocation!.Value.Min + 0x78;
         private bool _FogHighNearScale_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(LightingTemplate.DATADataType.Break0) && _DATALocation!.Value.Max - _FogHighNearScaleLocation + 1 >= 4;
-        public Single FogHighNearScale => _FogHighNearScale_IsSet ? _recordData.Slice(_FogHighNearScaleLocation, 4).Float() : default(Single);
+        public Single FogHighNearScale => _FogHighNearScale_IsSet ? _recordData.Slice(_FogHighNearScaleLocation, 4).Float() : LightingTemplate.FogHighNearScaleDefault;
         #endregion
         #region FogHighFarScale
         private int _FogHighFarScaleLocation => _DATALocation!.Value.Min + 0x7C;
         private bool _FogHighFarScale_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(LightingTemplate.DATADataType.Break0) && _DATALocation!.Value.Max - _FogHighFarScaleLocation + 1 >= 4;
-        public Single FogHighFarScale => _FogHighFarScale_IsSet ? _recordData.Slice(_FogHighFarScaleLocation, 4).Float() : default(Single);
+        public Single FogHighFarScale => _FogHighFarScale_IsSet ? _recordData.Slice(_FogHighFarScaleLocation, 4).Float() : LightingTemplate.FogHighFarScaleDefault;
         #endregion
         #region FogHeightMid
         private int _FogHeightMidLocation => _DATALocation!.Value.Min + 0x80;
@@ -3544,7 +3561,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region FogHeightRange
         private int _FogHeightRangeLocation => _DATALocation!.Value.Min + 0x84;
         private bool _FogHeightRange_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(LightingTemplate.DATADataType.Break1) && _DATALocation!.Value.Max - _FogHeightRangeLocation + 1 >= 4;
-        public Single FogHeightRange => _FogHeightRange_IsSet ? _recordData.Slice(_FogHeightRangeLocation, 4).Float() : default(Single);
+        public Single FogHeightRange => _FogHeightRange_IsSet ? _recordData.Slice(_FogHeightRangeLocation, 4).Float() : LightingTemplate.FogHeightRangeDefault;
         #endregion
         public IAmbientColorsGetter? DirectionalAmbientColors { get; private set; }
         #region GodRays

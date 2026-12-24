@@ -206,13 +206,14 @@ namespace Mutagen.Bethesda.Skyrim
         public Single FalloffExponent { get; set; } = default(Single);
         #endregion
         #region FOV
-        public Single FOV { get; set; } = default(Single);
+        public static readonly Single FOVDefault = 90f;
+        public Single FOV { get; set; } = FOVDefault;
         #endregion
         #region NearClip
         public Single NearClip { get; set; } = default(Single);
         #endregion
-        #region FlickerPeriod
-        public Single FlickerPeriod { get; set; } = default(Single);
+        #region FlickerFrequency
+        public Single FlickerFrequency { get; set; } = default(Single);
         #endregion
         #region FlickerIntensityAmplitude
         public Single FlickerIntensityAmplitude { get; set; } = default(Single);
@@ -227,7 +228,8 @@ namespace Mutagen.Bethesda.Skyrim
         public Single Weight { get; set; } = default(Single);
         #endregion
         #region FadeValue
-        public Single FadeValue { get; set; } = default(Single);
+        public static readonly Single FadeValueDefault = 1;
+        public Single FadeValue { get; set; } = FadeValueDefault;
         #endregion
         #region Sound
         private readonly IFormLinkNullable<ISoundDescriptorGetter> _Sound = new FormLinkNullable<ISoundDescriptorGetter>();
@@ -287,7 +289,7 @@ namespace Mutagen.Bethesda.Skyrim
                 this.FalloffExponent = initialValue;
                 this.FOV = initialValue;
                 this.NearClip = initialValue;
-                this.FlickerPeriod = initialValue;
+                this.FlickerFrequency = initialValue;
                 this.FlickerIntensityAmplitude = initialValue;
                 this.FlickerMovementAmplitude = initialValue;
                 this.Value = initialValue;
@@ -321,7 +323,7 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem FalloffExponent,
                 TItem FOV,
                 TItem NearClip,
-                TItem FlickerPeriod,
+                TItem FlickerFrequency,
                 TItem FlickerIntensityAmplitude,
                 TItem FlickerMovementAmplitude,
                 TItem Value,
@@ -354,7 +356,7 @@ namespace Mutagen.Bethesda.Skyrim
                 this.FalloffExponent = FalloffExponent;
                 this.FOV = FOV;
                 this.NearClip = NearClip;
-                this.FlickerPeriod = FlickerPeriod;
+                this.FlickerFrequency = FlickerFrequency;
                 this.FlickerIntensityAmplitude = FlickerIntensityAmplitude;
                 this.FlickerMovementAmplitude = FlickerMovementAmplitude;
                 this.Value = Value;
@@ -386,7 +388,7 @@ namespace Mutagen.Bethesda.Skyrim
             public TItem FalloffExponent;
             public TItem FOV;
             public TItem NearClip;
-            public TItem FlickerPeriod;
+            public TItem FlickerFrequency;
             public TItem FlickerIntensityAmplitude;
             public TItem FlickerMovementAmplitude;
             public TItem Value;
@@ -420,7 +422,7 @@ namespace Mutagen.Bethesda.Skyrim
                 if (!object.Equals(this.FalloffExponent, rhs.FalloffExponent)) return false;
                 if (!object.Equals(this.FOV, rhs.FOV)) return false;
                 if (!object.Equals(this.NearClip, rhs.NearClip)) return false;
-                if (!object.Equals(this.FlickerPeriod, rhs.FlickerPeriod)) return false;
+                if (!object.Equals(this.FlickerFrequency, rhs.FlickerFrequency)) return false;
                 if (!object.Equals(this.FlickerIntensityAmplitude, rhs.FlickerIntensityAmplitude)) return false;
                 if (!object.Equals(this.FlickerMovementAmplitude, rhs.FlickerMovementAmplitude)) return false;
                 if (!object.Equals(this.Value, rhs.Value)) return false;
@@ -446,7 +448,7 @@ namespace Mutagen.Bethesda.Skyrim
                 hash.Add(this.FalloffExponent);
                 hash.Add(this.FOV);
                 hash.Add(this.NearClip);
-                hash.Add(this.FlickerPeriod);
+                hash.Add(this.FlickerFrequency);
                 hash.Add(this.FlickerIntensityAmplitude);
                 hash.Add(this.FlickerMovementAmplitude);
                 hash.Add(this.Value);
@@ -497,7 +499,7 @@ namespace Mutagen.Bethesda.Skyrim
                 if (!eval(this.FalloffExponent)) return false;
                 if (!eval(this.FOV)) return false;
                 if (!eval(this.NearClip)) return false;
-                if (!eval(this.FlickerPeriod)) return false;
+                if (!eval(this.FlickerFrequency)) return false;
                 if (!eval(this.FlickerIntensityAmplitude)) return false;
                 if (!eval(this.FlickerMovementAmplitude)) return false;
                 if (!eval(this.Value)) return false;
@@ -546,7 +548,7 @@ namespace Mutagen.Bethesda.Skyrim
                 if (eval(this.FalloffExponent)) return true;
                 if (eval(this.FOV)) return true;
                 if (eval(this.NearClip)) return true;
-                if (eval(this.FlickerPeriod)) return true;
+                if (eval(this.FlickerFrequency)) return true;
                 if (eval(this.FlickerIntensityAmplitude)) return true;
                 if (eval(this.FlickerMovementAmplitude)) return true;
                 if (eval(this.Value)) return true;
@@ -582,7 +584,7 @@ namespace Mutagen.Bethesda.Skyrim
                 obj.FalloffExponent = eval(this.FalloffExponent);
                 obj.FOV = eval(this.FOV);
                 obj.NearClip = eval(this.NearClip);
-                obj.FlickerPeriod = eval(this.FlickerPeriod);
+                obj.FlickerFrequency = eval(this.FlickerFrequency);
                 obj.FlickerIntensityAmplitude = eval(this.FlickerIntensityAmplitude);
                 obj.FlickerMovementAmplitude = eval(this.FlickerMovementAmplitude);
                 obj.Value = eval(this.Value);
@@ -660,9 +662,9 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         sb.AppendItem(NearClip, "NearClip");
                     }
-                    if (printMask?.FlickerPeriod ?? true)
+                    if (printMask?.FlickerFrequency ?? true)
                     {
-                        sb.AppendItem(FlickerPeriod, "FlickerPeriod");
+                        sb.AppendItem(FlickerFrequency, "FlickerFrequency");
                     }
                     if (printMask?.FlickerIntensityAmplitude ?? true)
                     {
@@ -716,7 +718,7 @@ namespace Mutagen.Bethesda.Skyrim
             public Exception? FalloffExponent;
             public Exception? FOV;
             public Exception? NearClip;
-            public Exception? FlickerPeriod;
+            public Exception? FlickerFrequency;
             public Exception? FlickerIntensityAmplitude;
             public Exception? FlickerMovementAmplitude;
             public Exception? Value;
@@ -758,8 +760,8 @@ namespace Mutagen.Bethesda.Skyrim
                         return FOV;
                     case Light_FieldIndex.NearClip:
                         return NearClip;
-                    case Light_FieldIndex.FlickerPeriod:
-                        return FlickerPeriod;
+                    case Light_FieldIndex.FlickerFrequency:
+                        return FlickerFrequency;
                     case Light_FieldIndex.FlickerIntensityAmplitude:
                         return FlickerIntensityAmplitude;
                     case Light_FieldIndex.FlickerMovementAmplitude:
@@ -823,8 +825,8 @@ namespace Mutagen.Bethesda.Skyrim
                     case Light_FieldIndex.NearClip:
                         this.NearClip = ex;
                         break;
-                    case Light_FieldIndex.FlickerPeriod:
-                        this.FlickerPeriod = ex;
+                    case Light_FieldIndex.FlickerFrequency:
+                        this.FlickerFrequency = ex;
                         break;
                     case Light_FieldIndex.FlickerIntensityAmplitude:
                         this.FlickerIntensityAmplitude = ex;
@@ -897,8 +899,8 @@ namespace Mutagen.Bethesda.Skyrim
                     case Light_FieldIndex.NearClip:
                         this.NearClip = (Exception?)obj;
                         break;
-                    case Light_FieldIndex.FlickerPeriod:
-                        this.FlickerPeriod = (Exception?)obj;
+                    case Light_FieldIndex.FlickerFrequency:
+                        this.FlickerFrequency = (Exception?)obj;
                         break;
                     case Light_FieldIndex.FlickerIntensityAmplitude:
                         this.FlickerIntensityAmplitude = (Exception?)obj;
@@ -943,7 +945,7 @@ namespace Mutagen.Bethesda.Skyrim
                 if (FalloffExponent != null) return true;
                 if (FOV != null) return true;
                 if (NearClip != null) return true;
-                if (FlickerPeriod != null) return true;
+                if (FlickerFrequency != null) return true;
                 if (FlickerIntensityAmplitude != null) return true;
                 if (FlickerMovementAmplitude != null) return true;
                 if (Value != null) return true;
@@ -1007,7 +1009,7 @@ namespace Mutagen.Bethesda.Skyrim
                     sb.AppendItem(NearClip, "NearClip");
                 }
                 {
-                    sb.AppendItem(FlickerPeriod, "FlickerPeriod");
+                    sb.AppendItem(FlickerFrequency, "FlickerFrequency");
                 }
                 {
                     sb.AppendItem(FlickerIntensityAmplitude, "FlickerIntensityAmplitude");
@@ -1051,7 +1053,7 @@ namespace Mutagen.Bethesda.Skyrim
                 ret.FalloffExponent = this.FalloffExponent.Combine(rhs.FalloffExponent);
                 ret.FOV = this.FOV.Combine(rhs.FOV);
                 ret.NearClip = this.NearClip.Combine(rhs.NearClip);
-                ret.FlickerPeriod = this.FlickerPeriod.Combine(rhs.FlickerPeriod);
+                ret.FlickerFrequency = this.FlickerFrequency.Combine(rhs.FlickerFrequency);
                 ret.FlickerIntensityAmplitude = this.FlickerIntensityAmplitude.Combine(rhs.FlickerIntensityAmplitude);
                 ret.FlickerMovementAmplitude = this.FlickerMovementAmplitude.Combine(rhs.FlickerMovementAmplitude);
                 ret.Value = this.Value.Combine(rhs.Value);
@@ -1094,7 +1096,7 @@ namespace Mutagen.Bethesda.Skyrim
             public bool FalloffExponent;
             public bool FOV;
             public bool NearClip;
-            public bool FlickerPeriod;
+            public bool FlickerFrequency;
             public bool FlickerIntensityAmplitude;
             public bool FlickerMovementAmplitude;
             public bool Value;
@@ -1118,7 +1120,7 @@ namespace Mutagen.Bethesda.Skyrim
                 this.FalloffExponent = defaultOn;
                 this.FOV = defaultOn;
                 this.NearClip = defaultOn;
-                this.FlickerPeriod = defaultOn;
+                this.FlickerFrequency = defaultOn;
                 this.FlickerIntensityAmplitude = defaultOn;
                 this.FlickerMovementAmplitude = defaultOn;
                 this.Value = defaultOn;
@@ -1146,7 +1148,7 @@ namespace Mutagen.Bethesda.Skyrim
                 ret.Add((FalloffExponent, null));
                 ret.Add((FOV, null));
                 ret.Add((NearClip, null));
-                ret.Add((FlickerPeriod, null));
+                ret.Add((FlickerFrequency, null));
                 ret.Add((FlickerIntensityAmplitude, null));
                 ret.Add((FlickerMovementAmplitude, null));
                 ret.Add((Value, null));
@@ -1361,7 +1363,7 @@ namespace Mutagen.Bethesda.Skyrim
         new Single FalloffExponent { get; set; }
         new Single FOV { get; set; }
         new Single NearClip { get; set; }
-        new Single FlickerPeriod { get; set; }
+        new Single FlickerFrequency { get; set; }
         new Single FlickerIntensityAmplitude { get; set; }
         new Single FlickerMovementAmplitude { get; set; }
         new UInt32 Value { get; set; }
@@ -1454,7 +1456,7 @@ namespace Mutagen.Bethesda.Skyrim
         Single FalloffExponent { get; }
         Single FOV { get; }
         Single NearClip { get; }
-        Single FlickerPeriod { get; }
+        Single FlickerFrequency { get; }
         Single FlickerIntensityAmplitude { get; }
         Single FlickerMovementAmplitude { get; }
         UInt32 Value { get; }
@@ -1658,7 +1660,7 @@ namespace Mutagen.Bethesda.Skyrim
         FalloffExponent = 20,
         FOV = 21,
         NearClip = 22,
-        FlickerPeriod = 23,
+        FlickerFrequency = 23,
         FlickerIntensityAmplitude = 24,
         FlickerMovementAmplitude = 25,
         Value = 26,
@@ -1779,14 +1781,14 @@ namespace Mutagen.Bethesda.Skyrim
             item.Color = default(Color);
             item.Flags = default(Light.Flag);
             item.FalloffExponent = default(Single);
-            item.FOV = default(Single);
+            item.FOV = Light.FOVDefault;
             item.NearClip = default(Single);
-            item.FlickerPeriod = default(Single);
+            item.FlickerFrequency = default(Single);
             item.FlickerIntensityAmplitude = default(Single);
             item.FlickerMovementAmplitude = default(Single);
             item.Value = default(UInt32);
             item.Weight = default(Single);
-            item.FadeValue = default(Single);
+            item.FadeValue = Light.FadeValueDefault;
             item.Sound.Clear();
             item.Lens.Clear();
             base.Clear(item);
@@ -1957,7 +1959,7 @@ namespace Mutagen.Bethesda.Skyrim
             ret.FalloffExponent = item.FalloffExponent.EqualsWithin(rhs.FalloffExponent);
             ret.FOV = item.FOV.EqualsWithin(rhs.FOV);
             ret.NearClip = item.NearClip.EqualsWithin(rhs.NearClip);
-            ret.FlickerPeriod = item.FlickerPeriod.EqualsWithin(rhs.FlickerPeriod);
+            ret.FlickerFrequency = item.FlickerFrequency.EqualsWithin(rhs.FlickerFrequency);
             ret.FlickerIntensityAmplitude = item.FlickerIntensityAmplitude.EqualsWithin(rhs.FlickerIntensityAmplitude);
             ret.FlickerMovementAmplitude = item.FlickerMovementAmplitude.EqualsWithin(rhs.FlickerMovementAmplitude);
             ret.Value = item.Value == rhs.Value;
@@ -2071,9 +2073,9 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 sb.AppendItem(item.NearClip, "NearClip");
             }
-            if (printMask?.FlickerPeriod ?? true)
+            if (printMask?.FlickerFrequency ?? true)
             {
-                sb.AppendItem(item.FlickerPeriod, "FlickerPeriod");
+                sb.AppendItem(item.FlickerFrequency, "FlickerFrequency");
             }
             if (printMask?.FlickerIntensityAmplitude ?? true)
             {
@@ -2237,9 +2239,9 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 if (!lhs.NearClip.EqualsWithin(rhs.NearClip)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Light_FieldIndex.FlickerPeriod) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Light_FieldIndex.FlickerFrequency) ?? true))
             {
-                if (!lhs.FlickerPeriod.EqualsWithin(rhs.FlickerPeriod)) return false;
+                if (!lhs.FlickerFrequency.EqualsWithin(rhs.FlickerFrequency)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Light_FieldIndex.FlickerIntensityAmplitude) ?? true))
             {
@@ -2325,7 +2327,7 @@ namespace Mutagen.Bethesda.Skyrim
             hash.Add(item.FalloffExponent);
             hash.Add(item.FOV);
             hash.Add(item.NearClip);
-            hash.Add(item.FlickerPeriod);
+            hash.Add(item.FlickerFrequency);
             hash.Add(item.FlickerIntensityAmplitude);
             hash.Add(item.FlickerMovementAmplitude);
             hash.Add(item.Value);
@@ -2682,9 +2684,9 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 item.NearClip = rhs.NearClip;
             }
-            if ((copyMask?.GetShouldTranslate((int)Light_FieldIndex.FlickerPeriod) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Light_FieldIndex.FlickerFrequency) ?? true))
             {
-                item.FlickerPeriod = rhs.FlickerPeriod;
+                item.FlickerFrequency = rhs.FlickerFrequency;
             }
             if ((copyMask?.GetShouldTranslate((int)Light_FieldIndex.FlickerIntensityAmplitude) ?? true))
             {
@@ -2964,7 +2966,7 @@ namespace Mutagen.Bethesda.Skyrim
                     item: item.NearClip);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.FlickerPeriod);
+                    item: item.FlickerFrequency);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.FlickerIntensityAmplitude);
@@ -3149,8 +3151,8 @@ namespace Mutagen.Bethesda.Skyrim
                     item.NearClip = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FlickerPeriod");
-                    item.FlickerPeriod = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FlickerFrequency");
+                    item.FlickerFrequency = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FlickerIntensityAmplitude");
@@ -3315,17 +3317,17 @@ namespace Mutagen.Bethesda.Skyrim
         #region FOV
         private int _FOVLocation => _DATALocation!.Value.Min + 0x14;
         private bool _FOV_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _FOVLocation + 1 >= 4;
-        public Single FOV => _FOV_IsSet ? _recordData.Slice(_FOVLocation, 4).Float() : default(Single);
+        public Single FOV => _FOV_IsSet ? _recordData.Slice(_FOVLocation, 4).Float() : Light.FOVDefault;
         #endregion
         #region NearClip
         private int _NearClipLocation => _DATALocation!.Value.Min + 0x18;
         private bool _NearClip_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _NearClipLocation + 1 >= 4;
         public Single NearClip => _NearClip_IsSet ? _recordData.Slice(_NearClipLocation, 4).Float() : default(Single);
         #endregion
-        #region FlickerPeriod
-        private int _FlickerPeriodLocation => _DATALocation!.Value.Min + 0x1C;
-        private bool _FlickerPeriod_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _FlickerPeriodLocation + 1 >= 4;
-        public Single FlickerPeriod => _FlickerPeriod_IsSet ? _recordData.Slice(_FlickerPeriodLocation, 4).Float() : default(Single);
+        #region FlickerFrequency
+        private int _FlickerFrequencyLocation => _DATALocation!.Value.Min + 0x1C;
+        private bool _FlickerFrequency_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _FlickerFrequencyLocation + 1 >= 4;
+        public Single FlickerFrequency => _FlickerFrequency_IsSet ? _recordData.Slice(_FlickerFrequencyLocation, 4).Float() : default(Single);
         #endregion
         #region FlickerIntensityAmplitude
         private int _FlickerIntensityAmplitudeLocation => _DATALocation!.Value.Min + 0x20;
@@ -3349,7 +3351,7 @@ namespace Mutagen.Bethesda.Skyrim
         #endregion
         #region FadeValue
         private int? _FadeValueLocation;
-        public Single FadeValue => _FadeValueLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _FadeValueLocation.Value, _package.MetaData.Constants).Float() : default(Single);
+        public Single FadeValue => _FadeValueLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _FadeValueLocation.Value, _package.MetaData.Constants).Float() : Light.FadeValueDefault;
         #endregion
         #region Sound
         private int? _SoundLocation;

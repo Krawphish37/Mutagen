@@ -3160,13 +3160,9 @@ namespace Mutagen.Bethesda.Starfield
                         writer: subWriter,
                         translationParams: conv);
                 });
-            if (item.Flags is {} FlagsItem)
-            {
-                ((DialogResponseFlagsBinaryWriteTranslation)((IBinaryItem)FlagsItem).BinaryWriteTranslator).Write(
-                    item: FlagsItem,
-                    writer: writer,
-                    translationParams: translationParams);
-            }
+            DialogResponsesBinaryWriteTranslation.WriteBinaryFlags(
+                writer: writer,
+                item: item);
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
                 item: item.TPIC,
@@ -3268,6 +3264,19 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.PERK));
         }
 
+        public static partial void WriteBinaryFlagsCustom(
+            MutagenWriter writer,
+            IDialogResponsesGetter item);
+
+        public static void WriteBinaryFlags(
+            MutagenWriter writer,
+            IDialogResponsesGetter item)
+        {
+            WriteBinaryFlagsCustom(
+                writer: writer,
+                item: item);
+        }
+
         public void Write(
             MutagenWriter writer,
             IDialogResponsesGetter item,
@@ -3357,8 +3366,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.ENAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flags");
-                    item.Flags = Mutagen.Bethesda.Starfield.DialogResponseFlags.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Flags");
+                    DialogResponsesBinaryCreateTranslation.FillBinaryFlagsCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)DialogResponses_FieldIndex.Flags;
                 }
@@ -3538,6 +3550,11 @@ namespace Mutagen.Bethesda.Starfield
                         translationParams: translationParams.WithNoConverter());
             }
         }
+
+        public static partial void FillBinaryFlagsCustom(
+            MutagenFrame frame,
+            IDialogResponsesInternal item,
+            PreviousParse lastParsed);
 
     }
 

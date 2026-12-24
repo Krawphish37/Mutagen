@@ -68,7 +68,8 @@ namespace Mutagen.Bethesda.Skyrim
         public Int16 CalcMaxLevel { get; set; } = default(Int16);
         #endregion
         #region SpeedMultiplier
-        public Int16 SpeedMultiplier { get; set; } = default(Int16);
+        public static readonly Int16 SpeedMultiplierDefault = 100;
+        public Int16 SpeedMultiplier { get; set; } = SpeedMultiplierDefault;
         #endregion
         #region DispositionBase
         public Int16 DispositionBase { get; set; } = default(Int16);
@@ -1054,7 +1055,7 @@ namespace Mutagen.Bethesda.Skyrim
             item.Level.Clear();
             item.CalcMinLevel = default(Int16);
             item.CalcMaxLevel = default(Int16);
-            item.SpeedMultiplier = default(Int16);
+            item.SpeedMultiplier = NpcConfiguration.SpeedMultiplierDefault;
             item.DispositionBase = default(Int16);
             item.TemplateFlags = default(NpcConfiguration.TemplateFlag);
             item.HealthOffset = default(Int16);

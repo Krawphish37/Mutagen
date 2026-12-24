@@ -83,7 +83,8 @@ namespace Mutagen.Bethesda.Fallout3
         public Byte ThunderLightningEndFadeOut { get; set; } = default(Byte);
         #endregion
         #region ThunderLightningFrequency
-        public Byte ThunderLightningFrequency { get; set; } = default(Byte);
+        public static readonly Byte ThunderLightningFrequencyDefault = byte.MaxValue;
+        public Byte ThunderLightningFrequency { get; set; } = ThunderLightningFrequencyDefault;
         #endregion
         #region WeatherClassification
         public Weather.Classification WeatherClassification { get; set; } = default(Weather.Classification);
@@ -1128,7 +1129,7 @@ namespace Mutagen.Bethesda.Fallout3
             item.PrecipitationEndFadeOut = default(Byte);
             item.ThunderLightningBeginFadeIn = default(Byte);
             item.ThunderLightningEndFadeOut = default(Byte);
-            item.ThunderLightningFrequency = default(Byte);
+            item.ThunderLightningFrequency = WeatherData.ThunderLightningFrequencyDefault;
             item.WeatherClassification = default(Weather.Classification);
             item.LightningColor = default(Color);
         }

@@ -929,7 +929,7 @@ namespace Mutagen.Bethesda.Starfield
             APackageTargetBinaryWriteTranslation.WriteBinaryDataParse(
                 writer: writer,
                 item: item);
-            writer.Write(item.CountOrDistance, length: 4);
+            writer.Write(item.CountOrDistance);
         }
 
         public static partial void WriteBinaryDataParseCustom(

@@ -3077,7 +3077,7 @@ namespace Mutagen.Bethesda.Starfield
                     parent: curContext,
                     getOrAddAsOverride: (m, r) =>
                     {
-                        var parent = getOrAddAsOverride(m, linkCache.Resolve<IDialogTopicGetter>(obj.FormKey));
+                        var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<IDialogTopicGetter>(obj.FormKey));
                         var ret = parent.Responses.FirstOrDefault(x => x.FormKey == r.FormKey);
                         if (ret != null) return ret;
                         ret = (DialogResponses)((IDialogResponsesGetter)r).DeepCopy();
@@ -3087,7 +3087,7 @@ namespace Mutagen.Bethesda.Starfield
                     duplicateInto: (m, r, e, f) =>
                     {
                         var dup = (DialogResponses)((IDialogResponsesGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                        getOrAddAsOverride(m, linkCache.Resolve<IDialogTopicGetter>(obj.FormKey)).Responses.Add(dup);
+                        getOrAddAsOverride(m, linkCache.ResolveWhole<IDialogTopicGetter>(obj.FormKey)).Responses.Add(dup);
                         return dup;
                     });
             }
@@ -3158,7 +3158,7 @@ namespace Mutagen.Bethesda.Starfield
                                 parent: curContext,
                                 getOrAddAsOverride: (m, r) =>
                                 {
-                                    var parent = getOrAddAsOverride(m, linkCache.Resolve<IDialogTopicGetter>(obj.FormKey));
+                                    var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<IDialogTopicGetter>(obj.FormKey));
                                     var ret = parent.Responses.FirstOrDefault(x => x.FormKey == r.FormKey);
                                     if (ret != null) return ret;
                                     ret = (DialogResponses)((IDialogResponsesGetter)r).DeepCopy();
@@ -3168,7 +3168,7 @@ namespace Mutagen.Bethesda.Starfield
                                 duplicateInto: (m, r, e, f) =>
                                 {
                                     var dup = (DialogResponses)((IDialogResponsesGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                    getOrAddAsOverride(m, linkCache.Resolve<IDialogTopicGetter>(obj.FormKey)).Responses.Add(dup);
+                                    getOrAddAsOverride(m, linkCache.ResolveWhole<IDialogTopicGetter>(obj.FormKey)).Responses.Add(dup);
                                     return dup;
                                 });
                         }
@@ -3688,11 +3688,9 @@ namespace Mutagen.Bethesda.Starfield
                     item.Subtype,
                     length: 2);
             }
-            EnumBinaryTranslation<DialogTopic.SubtypeNameEnum, MutagenFrame, MutagenWriter>.Instance.Write(
-                writer,
-                item.SubtypeName,
-                length: 4,
-                header: translationParams.ConvertToCustom(RecordTypes.SNAM));
+            DialogTopicBinaryWriteTranslation.WriteBinarySubtypeName(
+                writer: writer,
+                item: item);
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IDialogResponsesGetter>>.Instance.Write(
                 writer: writer,
                 items: item.TopicInfoList,
@@ -3704,6 +3702,19 @@ namespace Mutagen.Bethesda.Starfield
                         item: subItem);
                 });
             DialogTopicBinaryWriteTranslation.WriteBinaryInfoListCount(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinarySubtypeNameCustom(
+            MutagenWriter writer,
+            IDialogTopicGetter item);
+
+        public static void WriteBinarySubtypeName(
+            MutagenWriter writer,
+            IDialogTopicGetter item)
+        {
+            WriteBinarySubtypeNameCustom(
                 writer: writer,
                 item: item);
         }
@@ -3901,11 +3912,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.SNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SubtypeName");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.SubtypeName = EnumBinaryTranslation<DialogTopic.SubtypeNameEnum, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: frame,
-                        length: contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "SubtypeName");
+                    DialogTopicBinaryCreateTranslation.FillBinarySubtypeNameCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)DialogTopic_FieldIndex.SubtypeName;
                 }
@@ -3941,6 +3952,11 @@ namespace Mutagen.Bethesda.Starfield
                         translationParams: translationParams.WithNoConverter());
             }
         }
+
+        public static partial void FillBinarySubtypeNameCustom(
+            MutagenFrame frame,
+            IDialogTopicInternal item,
+            PreviousParse lastParsed);
 
         public static partial ParseResult FillBinaryInfoListCountCustom(
             MutagenFrame frame,

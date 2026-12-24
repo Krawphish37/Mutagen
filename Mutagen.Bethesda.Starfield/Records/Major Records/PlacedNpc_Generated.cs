@@ -333,8 +333,8 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IEnableParentGetter? IPlacedNpcGetter.EnableParent => this.EnableParent;
         #endregion
-        #region IsActivationPoint
-        public Boolean IsActivationPoint { get; set; } = default(Boolean);
+        #region IsAttachPoint
+        public Boolean IsAttachPoint { get; set; } = default(Boolean);
         #endregion
         #region Scale
         public Single? Scale { get; set; }
@@ -407,7 +407,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.RagdollBipedRotation = initialValue;
                 this.Health = initialValue;
                 this.EnableParent = new MaskItem<TItem, EnableParent.Mask<TItem>?>(initialValue, new EnableParent.Mask<TItem>(initialValue));
-                this.IsActivationPoint = initialValue;
+                this.IsAttachPoint = initialValue;
                 this.Scale = initialValue;
                 this.Position = initialValue;
                 this.Rotation = initialValue;
@@ -455,7 +455,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem RagdollBipedRotation,
                 TItem Health,
                 TItem EnableParent,
-                TItem IsActivationPoint,
+                TItem IsAttachPoint,
                 TItem Scale,
                 TItem Position,
                 TItem Rotation,
@@ -502,7 +502,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.RagdollBipedRotation = RagdollBipedRotation;
                 this.Health = Health;
                 this.EnableParent = new MaskItem<TItem, EnableParent.Mask<TItem>?>(EnableParent, new EnableParent.Mask<TItem>(EnableParent));
-                this.IsActivationPoint = IsActivationPoint;
+                this.IsAttachPoint = IsAttachPoint;
                 this.Scale = Scale;
                 this.Position = Position;
                 this.Rotation = Rotation;
@@ -548,7 +548,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem RagdollBipedRotation;
             public TItem Health;
             public MaskItem<TItem, EnableParent.Mask<TItem>?>? EnableParent { get; set; }
-            public TItem IsActivationPoint;
+            public TItem IsAttachPoint;
             public TItem Scale;
             public TItem Position;
             public TItem Rotation;
@@ -596,7 +596,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.RagdollBipedRotation, rhs.RagdollBipedRotation)) return false;
                 if (!object.Equals(this.Health, rhs.Health)) return false;
                 if (!object.Equals(this.EnableParent, rhs.EnableParent)) return false;
-                if (!object.Equals(this.IsActivationPoint, rhs.IsActivationPoint)) return false;
+                if (!object.Equals(this.IsAttachPoint, rhs.IsAttachPoint)) return false;
                 if (!object.Equals(this.Scale, rhs.Scale)) return false;
                 if (!object.Equals(this.Position, rhs.Position)) return false;
                 if (!object.Equals(this.Rotation, rhs.Rotation)) return false;
@@ -636,7 +636,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.RagdollBipedRotation);
                 hash.Add(this.Health);
                 hash.Add(this.EnableParent);
-                hash.Add(this.IsActivationPoint);
+                hash.Add(this.IsAttachPoint);
                 hash.Add(this.Scale);
                 hash.Add(this.Position);
                 hash.Add(this.Rotation);
@@ -755,7 +755,7 @@ namespace Mutagen.Bethesda.Starfield
                     if (!eval(this.EnableParent.Overall)) return false;
                     if (this.EnableParent.Specific != null && !this.EnableParent.Specific.All(eval)) return false;
                 }
-                if (!eval(this.IsActivationPoint)) return false;
+                if (!eval(this.IsAttachPoint)) return false;
                 if (!eval(this.Scale)) return false;
                 if (!eval(this.Position)) return false;
                 if (!eval(this.Rotation)) return false;
@@ -872,7 +872,7 @@ namespace Mutagen.Bethesda.Starfield
                     if (eval(this.EnableParent.Overall)) return true;
                     if (this.EnableParent.Specific != null && this.EnableParent.Specific.Any(eval)) return true;
                 }
-                if (eval(this.IsActivationPoint)) return true;
+                if (eval(this.IsAttachPoint)) return true;
                 if (eval(this.Scale)) return true;
                 if (eval(this.Position)) return true;
                 if (eval(this.Rotation)) return true;
@@ -991,7 +991,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.RagdollBipedRotation = eval(this.RagdollBipedRotation);
                 obj.Health = eval(this.Health);
                 obj.EnableParent = this.EnableParent == null ? null : new MaskItem<R, EnableParent.Mask<R>?>(eval(this.EnableParent.Overall), this.EnableParent.Specific?.Translate(eval));
-                obj.IsActivationPoint = eval(this.IsActivationPoint);
+                obj.IsAttachPoint = eval(this.IsAttachPoint);
                 obj.Scale = eval(this.Scale);
                 obj.Position = eval(this.Position);
                 obj.Rotation = eval(this.Rotation);
@@ -1211,9 +1211,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         EnableParent?.Print(sb);
                     }
-                    if (printMask?.IsActivationPoint ?? true)
+                    if (printMask?.IsAttachPoint ?? true)
                     {
-                        sb.AppendItem(IsActivationPoint, "IsActivationPoint");
+                        sb.AppendItem(IsAttachPoint, "IsAttachPoint");
                     }
                     if (printMask?.Scale ?? true)
                     {
@@ -1272,7 +1272,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? RagdollBipedRotation;
             public Exception? Health;
             public MaskItem<Exception?, EnableParent.ErrorMask?>? EnableParent;
-            public Exception? IsActivationPoint;
+            public Exception? IsAttachPoint;
             public Exception? Scale;
             public Exception? Position;
             public Exception? Rotation;
@@ -1345,8 +1345,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Health;
                     case PlacedNpc_FieldIndex.EnableParent:
                         return EnableParent;
-                    case PlacedNpc_FieldIndex.IsActivationPoint:
-                        return IsActivationPoint;
+                    case PlacedNpc_FieldIndex.IsAttachPoint:
+                        return IsAttachPoint;
                     case PlacedNpc_FieldIndex.Scale:
                         return Scale;
                     case PlacedNpc_FieldIndex.Position:
@@ -1455,8 +1455,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PlacedNpc_FieldIndex.EnableParent:
                         this.EnableParent = new MaskItem<Exception?, EnableParent.ErrorMask?>(ex, null);
                         break;
-                    case PlacedNpc_FieldIndex.IsActivationPoint:
-                        this.IsActivationPoint = ex;
+                    case PlacedNpc_FieldIndex.IsAttachPoint:
+                        this.IsAttachPoint = ex;
                         break;
                     case PlacedNpc_FieldIndex.Scale:
                         this.Scale = ex;
@@ -1571,8 +1571,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PlacedNpc_FieldIndex.EnableParent:
                         this.EnableParent = (MaskItem<Exception?, EnableParent.ErrorMask?>?)obj;
                         break;
-                    case PlacedNpc_FieldIndex.IsActivationPoint:
-                        this.IsActivationPoint = (Exception?)obj;
+                    case PlacedNpc_FieldIndex.IsAttachPoint:
+                        this.IsAttachPoint = (Exception?)obj;
                         break;
                     case PlacedNpc_FieldIndex.Scale:
                         this.Scale = (Exception?)obj;
@@ -1625,7 +1625,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (RagdollBipedRotation != null) return true;
                 if (Health != null) return true;
                 if (EnableParent != null) return true;
-                if (IsActivationPoint != null) return true;
+                if (IsAttachPoint != null) return true;
                 if (Scale != null) return true;
                 if (Position != null) return true;
                 if (Rotation != null) return true;
@@ -1814,7 +1814,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 EnableParent?.Print(sb);
                 {
-                    sb.AppendItem(IsActivationPoint, "IsActivationPoint");
+                    sb.AppendItem(IsAttachPoint, "IsAttachPoint");
                 }
                 {
                     sb.AppendItem(Scale, "Scale");
@@ -1866,7 +1866,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.RagdollBipedRotation = this.RagdollBipedRotation.Combine(rhs.RagdollBipedRotation);
                 ret.Health = this.Health.Combine(rhs.Health);
                 ret.EnableParent = this.EnableParent.Combine(rhs.EnableParent, (l, r) => l.Combine(r));
-                ret.IsActivationPoint = this.IsActivationPoint.Combine(rhs.IsActivationPoint);
+                ret.IsAttachPoint = this.IsAttachPoint.Combine(rhs.IsAttachPoint);
                 ret.Scale = this.Scale.Combine(rhs.Scale);
                 ret.Position = this.Position.Combine(rhs.Position);
                 ret.Rotation = this.Rotation.Combine(rhs.Rotation);
@@ -1923,7 +1923,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool RagdollBipedRotation;
             public bool Health;
             public EnableParent.TranslationMask? EnableParent;
-            public bool IsActivationPoint;
+            public bool IsAttachPoint;
             public bool Scale;
             public bool Position;
             public bool Rotation;
@@ -1957,7 +1957,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.AttachRef = defaultOn;
                 this.RagdollBipedRotation = defaultOn;
                 this.Health = defaultOn;
-                this.IsActivationPoint = defaultOn;
+                this.IsAttachPoint = defaultOn;
                 this.Scale = defaultOn;
                 this.Position = defaultOn;
                 this.Rotation = defaultOn;
@@ -1999,7 +1999,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((RagdollBipedRotation, null));
                 ret.Add((Health, null));
                 ret.Add((EnableParent != null ? EnableParent.OnOverall : DefaultOn, EnableParent?.GetCrystal()));
-                ret.Add((IsActivationPoint, null));
+                ret.Add((IsAttachPoint, null));
                 ret.Add((Scale, null));
                 ret.Add((Position, null));
                 ret.Add((Rotation, null));
@@ -2201,7 +2201,7 @@ namespace Mutagen.Bethesda.Starfield
         new P3Float? RagdollBipedRotation { get; set; }
         new Percent? Health { get; set; }
         new EnableParent? EnableParent { get; set; }
-        new Boolean IsActivationPoint { get; set; }
+        new Boolean IsAttachPoint { get; set; }
         new Single? Scale { get; set; }
         new P3Float Position { get; set; }
         new P3Float Rotation { get; set; }
@@ -2271,7 +2271,7 @@ namespace Mutagen.Bethesda.Starfield
         P3Float? RagdollBipedRotation { get; }
         Percent? Health { get; }
         IEnableParentGetter? EnableParent { get; }
-        Boolean IsActivationPoint { get; }
+        Boolean IsAttachPoint { get; }
         Single? Scale { get; }
         P3Float Position { get; }
         P3Float Rotation { get; }
@@ -2489,7 +2489,7 @@ namespace Mutagen.Bethesda.Starfield
         RagdollBipedRotation = 37,
         Health = 38,
         EnableParent = 39,
-        IsActivationPoint = 40,
+        IsAttachPoint = 40,
         Scale = 41,
         Position = 42,
         Rotation = 43,
@@ -2649,7 +2649,7 @@ namespace Mutagen.Bethesda.Starfield
             item.RagdollBipedRotation = default;
             item.Health = default;
             item.EnableParent = null;
-            item.IsActivationPoint = default(Boolean);
+            item.IsAttachPoint = default(Boolean);
             item.Scale = default;
             item.Position = default(P3Float);
             item.Rotation = default(P3Float);
@@ -2844,7 +2844,7 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.EnableParent,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.IsActivationPoint = item.IsActivationPoint == rhs.IsActivationPoint;
+            ret.IsAttachPoint = item.IsAttachPoint == rhs.IsAttachPoint;
             ret.Scale = item.Scale.EqualsWithin(rhs.Scale);
             ret.Position = item.Position.Equals(rhs.Position);
             ret.Rotation = item.Rotation.Equals(rhs.Rotation);
@@ -3084,9 +3084,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 EnableParentItem?.Print(sb, "EnableParent");
             }
-            if (printMask?.IsActivationPoint ?? true)
+            if (printMask?.IsAttachPoint ?? true)
             {
-                sb.AppendItem(item.IsActivationPoint, "IsActivationPoint");
+                sb.AppendItem(item.IsAttachPoint, "IsAttachPoint");
             }
             if ((printMask?.Scale ?? true)
                 && item.Scale is {} ScaleItem)
@@ -3308,9 +3308,9 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 else if (!isEnableParentEqual) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedNpc_FieldIndex.IsActivationPoint) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedNpc_FieldIndex.IsAttachPoint) ?? true))
             {
-                if (lhs.IsActivationPoint != rhs.IsActivationPoint) return false;
+                if (lhs.IsAttachPoint != rhs.IsAttachPoint) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedNpc_FieldIndex.Scale) ?? true))
             {
@@ -3449,7 +3449,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(EnableParentitem);
             }
-            hash.Add(item.IsActivationPoint);
+            hash.Add(item.IsAttachPoint);
             if (item.Scale is {} Scaleitem)
             {
                 hash.Add(Scaleitem);
@@ -4021,9 +4021,9 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedNpc_FieldIndex.IsActivationPoint) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedNpc_FieldIndex.IsAttachPoint) ?? true))
             {
-                item.IsActivationPoint = rhs.IsActivationPoint;
+                item.IsAttachPoint = rhs.IsAttachPoint;
             }
             if ((copyMask?.GetShouldTranslate((int)PlacedNpc_FieldIndex.Scale) ?? true))
             {
@@ -4271,7 +4271,7 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.XRDS));
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IRagdollDataGetter>.Instance.Write(
                 writer: writer,
-                items: item.RagdollData,
+                items: item.RagdollData.NoneIfEmpty(),
                 recordType: translationParams.ConvertToCustom(RecordTypes.XRGD),
                 transl: (MutagenWriter subWriter, IRagdollDataGetter subItem, TypedWriteParams conv) =>
                 {
@@ -4404,7 +4404,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             BooleanBinaryTranslation<MutagenFrame>.Instance.WriteAsMarker(
                 writer: writer,
-                item: item.IsActivationPoint,
+                item: item.IsAttachPoint,
                 header: translationParams.ConvertToCustom(RecordTypes.XATP));
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
@@ -4755,10 +4755,10 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.XATP:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "IsActivationPoint");
-                    item.IsActivationPoint = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "IsAttachPoint");
+                    item.IsAttachPoint = true;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)PlacedNpc_FieldIndex.IsActivationPoint;
+                    return (int)PlacedNpc_FieldIndex.IsAttachPoint;
                 }
                 case RecordTypeInts.XSCL:
                 {
@@ -4960,9 +4960,9 @@ namespace Mutagen.Bethesda.Starfield
         private RangeInt32? _EnableParentLocation;
         public IEnableParentGetter? EnableParent => _EnableParentLocation.HasValue ? EnableParentBinaryOverlay.EnableParentFactory(_recordData.Slice(_EnableParentLocation!.Value.Min), _package) : default;
         #endregion
-        #region IsActivationPoint
-        private int? _IsActivationPointLocation;
-        public Boolean IsActivationPoint => _IsActivationPointLocation.HasValue ? true : default(Boolean);
+        #region IsAttachPoint
+        private int? _IsAttachPointLocation;
+        public Boolean IsAttachPoint => _IsAttachPointLocation.HasValue ? true : default(Boolean);
         #endregion
         #region Scale
         private int? _ScaleLocation;
@@ -5249,8 +5249,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.XATP:
                 {
-                    _IsActivationPointLocation = (stream.Position - offset);
-                    return (int)PlacedNpc_FieldIndex.IsActivationPoint;
+                    _IsAttachPointLocation = (stream.Position - offset);
+                    return (int)PlacedNpc_FieldIndex.IsAttachPoint;
                 }
                 case RecordTypeInts.XSCL:
                 {

@@ -53,28 +53,36 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
 
         #region MinWidth
-        public Single MinWidth { get; set; } = default(Single);
+        public static readonly Single MinWidthDefault = 8f;
+        public Single MinWidth { get; set; } = MinWidthDefault;
         #endregion
         #region MaxWidth
-        public Single MaxWidth { get; set; } = default(Single);
+        public static readonly Single MaxWidthDefault = 32f;
+        public Single MaxWidth { get; set; } = MaxWidthDefault;
         #endregion
         #region MinHeight
-        public Single MinHeight { get; set; } = default(Single);
+        public static readonly Single MinHeightDefault = 8f;
+        public Single MinHeight { get; set; } = MinHeightDefault;
         #endregion
         #region MaxHeight
-        public Single MaxHeight { get; set; } = default(Single);
+        public static readonly Single MaxHeightDefault = 32f;
+        public Single MaxHeight { get; set; } = MaxHeightDefault;
         #endregion
         #region Depth
-        public Single Depth { get; set; } = default(Single);
+        public static readonly Single DepthDefault = 32f;
+        public Single Depth { get; set; } = DepthDefault;
         #endregion
         #region Shininess
-        public Single Shininess { get; set; } = default(Single);
+        public static readonly Single ShininessDefault = 4f;
+        public Single Shininess { get; set; } = ShininessDefault;
         #endregion
         #region ParallaxScale
-        public Single ParallaxScale { get; set; } = default(Single);
+        public static readonly Single ParallaxScaleDefault = 1f;
+        public Single ParallaxScale { get; set; } = ParallaxScaleDefault;
         #endregion
         #region ParallaxPasses
-        public Byte ParallaxPasses { get; set; } = default(Byte);
+        public static readonly Byte ParallaxPassesDefault = 72;
+        public Byte ParallaxPasses { get; set; } = ParallaxPassesDefault;
         public static RangeUInt8 ParallaxPasses_Range = new RangeUInt8(Byte.MinValue, 30);
         #endregion
         #region Flags
@@ -84,7 +92,8 @@ namespace Mutagen.Bethesda.Fallout4
         public UInt16 AlphaThreshold { get; set; } = default(UInt16);
         #endregion
         #region Color
-        public Color Color { get; set; } = default(Color);
+        public static readonly Color ColorDefault = Color.FromArgb(0, 255, 255, 255);
+        public Color Color { get; set; } = ColorDefault;
         #endregion
 
         #region To String
@@ -1047,17 +1056,17 @@ namespace Mutagen.Bethesda.Fallout4
         public void Clear(IDecal item)
         {
             ClearPartial();
-            item.MinWidth = default(Single);
-            item.MaxWidth = default(Single);
-            item.MinHeight = default(Single);
-            item.MaxHeight = default(Single);
-            item.Depth = default(Single);
-            item.Shininess = default(Single);
-            item.ParallaxScale = default(Single);
-            item.ParallaxPasses = default(Byte);
+            item.MinWidth = Decal.MinWidthDefault;
+            item.MaxWidth = Decal.MaxWidthDefault;
+            item.MinHeight = Decal.MinHeightDefault;
+            item.MaxHeight = Decal.MaxHeightDefault;
+            item.Depth = Decal.DepthDefault;
+            item.Shininess = Decal.ShininessDefault;
+            item.ParallaxScale = Decal.ParallaxScaleDefault;
+            item.ParallaxPasses = Decal.ParallaxPassesDefault;
             item.Flags = default(Decal.Flag);
             item.AlphaThreshold = default(UInt16);
-            item.Color = default(Color);
+            item.Color = Decal.ColorDefault;
         }
         
         #region Mutagen

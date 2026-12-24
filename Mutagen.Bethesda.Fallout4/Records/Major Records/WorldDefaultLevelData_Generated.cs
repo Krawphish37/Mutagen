@@ -1102,7 +1102,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Data,
+                item: item.Data ?? default(ReadOnlyMemorySlice<Byte>),
                 header: translationParams.ConvertToCustom(RecordTypes.WLEV),
                 overflowRecord: RecordTypes.XXXX);
         }

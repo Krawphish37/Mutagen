@@ -6508,7 +6508,12 @@ namespace Mutagen.Bethesda.Oblivion
         
         public uint GetRecordCount(IOblivionModGetter item)
         {
-            uint count = (uint)item.EnumerateMajorRecords().Count();
+            return (uint)item.EnumerateMajorRecords().Count() + GetGroupCount(item);
+        }
+        
+        public uint GetGroupCount(IOblivionModGetter item)
+        {
+            uint count = 0;
             count += item.GameSettings.RecordCache.Count > 0 ? 1 : default(uint);
             count += item.Globals.RecordCache.Count > 0 ? 1 : default(uint);
             count += item.Classes.RecordCache.Count > 0 ? 1 : default(uint);
@@ -7809,8 +7814,8 @@ namespace Mutagen.Bethesda.Oblivion
                     linkCache: linkCache,
                     modKey: obj.ModKey,
                     parent: null,
-                    getOrAddAsOverride: (m, r) => m.DialogTopics.GetOrAddAsOverride(linkCache.Resolve<IDialogTopicGetter>(r.FormKey)),
-                    duplicateInto: (m, r, e, f) => m.DialogTopics.DuplicateInAsNewRecord(linkCache.Resolve<IDialogTopicGetter>(r.FormKey), e, f)))
+                    getOrAddAsOverride: (m, r) => m.DialogTopics.GetOrAddAsOverride(linkCache.ResolveWhole<IDialogTopicGetter>(r.FormKey)),
+                    duplicateInto: (m, r, e, f) => m.DialogTopics.DuplicateInAsNewRecord(linkCache.ResolveWhole<IDialogTopicGetter>(r.FormKey), e, f)))
                 {
                     yield return item;
                 }
@@ -8182,8 +8187,8 @@ namespace Mutagen.Bethesda.Oblivion
                     linkCache: linkCache,
                     modKey: obj.ModKey,
                     parent: null,
-                    getOrAddAsOverride: (m, r) => m.Worldspaces.GetOrAddAsOverride(linkCache.Resolve<IWorldspaceGetter>(r.FormKey)),
-                    duplicateInto: (m, r, e, f) => m.Worldspaces.DuplicateInAsNewRecord(linkCache.Resolve<IWorldspaceGetter>(r.FormKey), e, f)))
+                    getOrAddAsOverride: (m, r) => m.Worldspaces.GetOrAddAsOverride(linkCache.ResolveWhole<IWorldspaceGetter>(r.FormKey)),
+                    duplicateInto: (m, r, e, f) => m.Worldspaces.DuplicateInAsNewRecord(linkCache.ResolveWhole<IWorldspaceGetter>(r.FormKey), e, f)))
                 {
                     yield return item;
                 }
@@ -8353,8 +8358,8 @@ namespace Mutagen.Bethesda.Oblivion
                             throwIfUnknown: throwIfUnknown,
                             modKey: obj.ModKey,
                             parent: null,
-                            getOrAddAsOverride: (m, r) => m.Worldspaces.GetOrAddAsOverride(linkCache.Resolve<IWorldspaceGetter>(r.FormKey)),
-                            duplicateInto: (m, r, e, f) => m.Worldspaces.DuplicateInAsNewRecord(linkCache.Resolve<IWorldspaceGetter>(r.FormKey), e, f)))
+                            getOrAddAsOverride: (m, r) => m.Worldspaces.GetOrAddAsOverride(linkCache.ResolveWhole<IWorldspaceGetter>(r.FormKey)),
+                            duplicateInto: (m, r, e, f) => m.Worldspaces.DuplicateInAsNewRecord(linkCache.ResolveWhole<IWorldspaceGetter>(r.FormKey), e, f)))
                         {
                             yield return item;
                         }
@@ -8457,8 +8462,8 @@ namespace Mutagen.Bethesda.Oblivion
                             throwIfUnknown: throwIfUnknown,
                             modKey: obj.ModKey,
                             parent: null,
-                            getOrAddAsOverride: (m, r) => m.DialogTopics.GetOrAddAsOverride(linkCache.Resolve<IDialogTopicGetter>(r.FormKey)),
-                            duplicateInto: (m, r, e, f) => m.DialogTopics.DuplicateInAsNewRecord(linkCache.Resolve<IDialogTopicGetter>(r.FormKey), e, f)))
+                            getOrAddAsOverride: (m, r) => m.DialogTopics.GetOrAddAsOverride(linkCache.ResolveWhole<IDialogTopicGetter>(r.FormKey)),
+                            duplicateInto: (m, r, e, f) => m.DialogTopics.DuplicateInAsNewRecord(linkCache.ResolveWhole<IDialogTopicGetter>(r.FormKey), e, f)))
                         {
                             yield return item;
                         }
@@ -8703,8 +8708,8 @@ namespace Mutagen.Bethesda.Oblivion
                             throwIfUnknown: throwIfUnknown,
                             modKey: obj.ModKey,
                             parent: null,
-                            getOrAddAsOverride: (m, r) => m.Worldspaces.GetOrAddAsOverride(linkCache.Resolve<IWorldspaceGetter>(r.FormKey)),
-                            duplicateInto: (m, r, e, f) => m.Worldspaces.DuplicateInAsNewRecord(linkCache.Resolve<IWorldspaceGetter>(r.FormKey), e, f)))
+                            getOrAddAsOverride: (m, r) => m.Worldspaces.GetOrAddAsOverride(linkCache.ResolveWhole<IWorldspaceGetter>(r.FormKey)),
+                            duplicateInto: (m, r, e, f) => m.Worldspaces.DuplicateInAsNewRecord(linkCache.ResolveWhole<IWorldspaceGetter>(r.FormKey), e, f)))
                         {
                             yield return item;
                         }
@@ -8858,8 +8863,8 @@ namespace Mutagen.Bethesda.Oblivion
                             throwIfUnknown: throwIfUnknown,
                             modKey: obj.ModKey,
                             parent: null,
-                            getOrAddAsOverride: (m, r) => m.Worldspaces.GetOrAddAsOverride(linkCache.Resolve<IWorldspaceGetter>(r.FormKey)),
-                            duplicateInto: (m, r, e, f) => m.Worldspaces.DuplicateInAsNewRecord(linkCache.Resolve<IWorldspaceGetter>(r.FormKey), e, f)))
+                            getOrAddAsOverride: (m, r) => m.Worldspaces.GetOrAddAsOverride(linkCache.ResolveWhole<IWorldspaceGetter>(r.FormKey)),
+                            duplicateInto: (m, r, e, f) => m.Worldspaces.DuplicateInAsNewRecord(linkCache.ResolveWhole<IWorldspaceGetter>(r.FormKey), e, f)))
                         {
                             yield return item;
                         }
@@ -8887,8 +8892,8 @@ namespace Mutagen.Bethesda.Oblivion
                             throwIfUnknown: throwIfUnknown,
                             modKey: obj.ModKey,
                             parent: null,
-                            getOrAddAsOverride: (m, r) => m.Worldspaces.GetOrAddAsOverride(linkCache.Resolve<IWorldspaceGetter>(r.FormKey)),
-                            duplicateInto: (m, r, e, f) => m.Worldspaces.DuplicateInAsNewRecord(linkCache.Resolve<IWorldspaceGetter>(r.FormKey), e, f)))
+                            getOrAddAsOverride: (m, r) => m.Worldspaces.GetOrAddAsOverride(linkCache.ResolveWhole<IWorldspaceGetter>(r.FormKey)),
+                            duplicateInto: (m, r, e, f) => m.Worldspaces.DuplicateInAsNewRecord(linkCache.ResolveWhole<IWorldspaceGetter>(r.FormKey), e, f)))
                         {
                             yield return item;
                         }
@@ -8916,8 +8921,8 @@ namespace Mutagen.Bethesda.Oblivion
                             throwIfUnknown: throwIfUnknown,
                             modKey: obj.ModKey,
                             parent: null,
-                            getOrAddAsOverride: (m, r) => m.Worldspaces.GetOrAddAsOverride(linkCache.Resolve<IWorldspaceGetter>(r.FormKey)),
-                            duplicateInto: (m, r, e, f) => m.Worldspaces.DuplicateInAsNewRecord(linkCache.Resolve<IWorldspaceGetter>(r.FormKey), e, f)))
+                            getOrAddAsOverride: (m, r) => m.Worldspaces.GetOrAddAsOverride(linkCache.ResolveWhole<IWorldspaceGetter>(r.FormKey)),
+                            duplicateInto: (m, r, e, f) => m.Worldspaces.DuplicateInAsNewRecord(linkCache.ResolveWhole<IWorldspaceGetter>(r.FormKey), e, f)))
                         {
                             yield return item;
                         }
@@ -8945,8 +8950,8 @@ namespace Mutagen.Bethesda.Oblivion
                             throwIfUnknown: throwIfUnknown,
                             modKey: obj.ModKey,
                             parent: null,
-                            getOrAddAsOverride: (m, r) => m.Worldspaces.GetOrAddAsOverride(linkCache.Resolve<IWorldspaceGetter>(r.FormKey)),
-                            duplicateInto: (m, r, e, f) => m.Worldspaces.DuplicateInAsNewRecord(linkCache.Resolve<IWorldspaceGetter>(r.FormKey), e, f)))
+                            getOrAddAsOverride: (m, r) => m.Worldspaces.GetOrAddAsOverride(linkCache.ResolveWhole<IWorldspaceGetter>(r.FormKey)),
+                            duplicateInto: (m, r, e, f) => m.Worldspaces.DuplicateInAsNewRecord(linkCache.ResolveWhole<IWorldspaceGetter>(r.FormKey), e, f)))
                         {
                             yield return item;
                         }
@@ -9021,8 +9026,8 @@ namespace Mutagen.Bethesda.Oblivion
                             throwIfUnknown: throwIfUnknown,
                             modKey: obj.ModKey,
                             parent: null,
-                            getOrAddAsOverride: (m, r) => m.Worldspaces.GetOrAddAsOverride(linkCache.Resolve<IWorldspaceGetter>(r.FormKey)),
-                            duplicateInto: (m, r, e, f) => m.Worldspaces.DuplicateInAsNewRecord(linkCache.Resolve<IWorldspaceGetter>(r.FormKey), e, f)))
+                            getOrAddAsOverride: (m, r) => m.Worldspaces.GetOrAddAsOverride(linkCache.ResolveWhole<IWorldspaceGetter>(r.FormKey)),
+                            duplicateInto: (m, r, e, f) => m.Worldspaces.DuplicateInAsNewRecord(linkCache.ResolveWhole<IWorldspaceGetter>(r.FormKey), e, f)))
                         {
                             yield return item;
                         }

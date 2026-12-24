@@ -17832,7 +17832,12 @@ namespace Mutagen.Bethesda.Starfield
         
         public uint GetRecordCount(IStarfieldModGetter item)
         {
-            uint count = (uint)item.EnumerateMajorRecords().Count();
+            return (uint)item.EnumerateMajorRecords().Count() + GetGroupCount(item);
+        }
+        
+        public uint GetGroupCount(IStarfieldModGetter item)
+        {
+            uint count = 0;
             count += item.GameSettings.RecordCache.Count > 0 ? 1 : default(uint);
             count += item.Keywords.RecordCache.Count > 0 ? 1 : default(uint);
             count += item.FormFolderKeywordLists.RecordCache.Count > 0 ? 1 : default(uint);
@@ -22475,8 +22480,8 @@ namespace Mutagen.Bethesda.Starfield
                     linkCache: linkCache,
                     modKey: obj.ModKey,
                     parent: null,
-                    getOrAddAsOverride: (m, r) => m.Quests.GetOrAddAsOverride(linkCache.Resolve<IQuestGetter>(r.FormKey)),
-                    duplicateInto: (m, r, e, f) => m.Quests.DuplicateInAsNewRecord(linkCache.Resolve<IQuestGetter>(r.FormKey), e, f)))
+                    getOrAddAsOverride: (m, r) => m.Quests.GetOrAddAsOverride(linkCache.ResolveWhole<IQuestGetter>(r.FormKey)),
+                    duplicateInto: (m, r, e, f) => m.Quests.DuplicateInAsNewRecord(linkCache.ResolveWhole<IQuestGetter>(r.FormKey), e, f)))
                 {
                     yield return item;
                 }
@@ -22902,8 +22907,8 @@ namespace Mutagen.Bethesda.Starfield
                     linkCache: linkCache,
                     modKey: obj.ModKey,
                     parent: null,
-                    getOrAddAsOverride: (m, r) => m.Worldspaces.GetOrAddAsOverride(linkCache.Resolve<IWorldspaceGetter>(r.FormKey)),
-                    duplicateInto: (m, r, e, f) => m.Worldspaces.DuplicateInAsNewRecord(linkCache.Resolve<IWorldspaceGetter>(r.FormKey), e, f)))
+                    getOrAddAsOverride: (m, r) => m.Worldspaces.GetOrAddAsOverride(linkCache.ResolveWhole<IWorldspaceGetter>(r.FormKey)),
+                    duplicateInto: (m, r, e, f) => m.Worldspaces.DuplicateInAsNewRecord(linkCache.ResolveWhole<IWorldspaceGetter>(r.FormKey), e, f)))
                 {
                     yield return item;
                 }
@@ -23228,8 +23233,8 @@ namespace Mutagen.Bethesda.Starfield
                             throwIfUnknown: throwIfUnknown,
                             modKey: obj.ModKey,
                             parent: null,
-                            getOrAddAsOverride: (m, r) => m.Worldspaces.GetOrAddAsOverride(linkCache.Resolve<IWorldspaceGetter>(r.FormKey)),
-                            duplicateInto: (m, r, e, f) => m.Worldspaces.DuplicateInAsNewRecord(linkCache.Resolve<IWorldspaceGetter>(r.FormKey), e, f)))
+                            getOrAddAsOverride: (m, r) => m.Worldspaces.GetOrAddAsOverride(linkCache.ResolveWhole<IWorldspaceGetter>(r.FormKey)),
+                            duplicateInto: (m, r, e, f) => m.Worldspaces.DuplicateInAsNewRecord(linkCache.ResolveWhole<IWorldspaceGetter>(r.FormKey), e, f)))
                         {
                             yield return item;
                         }
@@ -23453,8 +23458,8 @@ namespace Mutagen.Bethesda.Starfield
                             throwIfUnknown: throwIfUnknown,
                             modKey: obj.ModKey,
                             parent: null,
-                            getOrAddAsOverride: (m, r) => m.Worldspaces.GetOrAddAsOverride(linkCache.Resolve<IWorldspaceGetter>(r.FormKey)),
-                            duplicateInto: (m, r, e, f) => m.Worldspaces.DuplicateInAsNewRecord(linkCache.Resolve<IWorldspaceGetter>(r.FormKey), e, f)))
+                            getOrAddAsOverride: (m, r) => m.Worldspaces.GetOrAddAsOverride(linkCache.ResolveWhole<IWorldspaceGetter>(r.FormKey)),
+                            duplicateInto: (m, r, e, f) => m.Worldspaces.DuplicateInAsNewRecord(linkCache.ResolveWhole<IWorldspaceGetter>(r.FormKey), e, f)))
                         {
                             yield return item;
                         }
@@ -23697,8 +23702,8 @@ namespace Mutagen.Bethesda.Starfield
                             throwIfUnknown: throwIfUnknown,
                             modKey: obj.ModKey,
                             parent: null,
-                            getOrAddAsOverride: (m, r) => m.Quests.GetOrAddAsOverride(linkCache.Resolve<IQuestGetter>(r.FormKey)),
-                            duplicateInto: (m, r, e, f) => m.Quests.DuplicateInAsNewRecord(linkCache.Resolve<IQuestGetter>(r.FormKey), e, f)))
+                            getOrAddAsOverride: (m, r) => m.Quests.GetOrAddAsOverride(linkCache.ResolveWhole<IQuestGetter>(r.FormKey)),
+                            duplicateInto: (m, r, e, f) => m.Quests.DuplicateInAsNewRecord(linkCache.ResolveWhole<IQuestGetter>(r.FormKey), e, f)))
                         {
                             yield return item;
                         }
@@ -23717,8 +23722,8 @@ namespace Mutagen.Bethesda.Starfield
                             throwIfUnknown: throwIfUnknown,
                             modKey: obj.ModKey,
                             parent: null,
-                            getOrAddAsOverride: (m, r) => m.Quests.GetOrAddAsOverride(linkCache.Resolve<IQuestGetter>(r.FormKey)),
-                            duplicateInto: (m, r, e, f) => m.Quests.DuplicateInAsNewRecord(linkCache.Resolve<IQuestGetter>(r.FormKey), e, f)))
+                            getOrAddAsOverride: (m, r) => m.Quests.GetOrAddAsOverride(linkCache.ResolveWhole<IQuestGetter>(r.FormKey)),
+                            duplicateInto: (m, r, e, f) => m.Quests.DuplicateInAsNewRecord(linkCache.ResolveWhole<IQuestGetter>(r.FormKey), e, f)))
                         {
                             yield return item;
                         }
@@ -23737,8 +23742,8 @@ namespace Mutagen.Bethesda.Starfield
                             throwIfUnknown: throwIfUnknown,
                             modKey: obj.ModKey,
                             parent: null,
-                            getOrAddAsOverride: (m, r) => m.Quests.GetOrAddAsOverride(linkCache.Resolve<IQuestGetter>(r.FormKey)),
-                            duplicateInto: (m, r, e, f) => m.Quests.DuplicateInAsNewRecord(linkCache.Resolve<IQuestGetter>(r.FormKey), e, f)))
+                            getOrAddAsOverride: (m, r) => m.Quests.GetOrAddAsOverride(linkCache.ResolveWhole<IQuestGetter>(r.FormKey)),
+                            duplicateInto: (m, r, e, f) => m.Quests.DuplicateInAsNewRecord(linkCache.ResolveWhole<IQuestGetter>(r.FormKey), e, f)))
                         {
                             yield return item;
                         }
@@ -24639,8 +24644,8 @@ namespace Mutagen.Bethesda.Starfield
                             throwIfUnknown: throwIfUnknown,
                             modKey: obj.ModKey,
                             parent: null,
-                            getOrAddAsOverride: (m, r) => m.Worldspaces.GetOrAddAsOverride(linkCache.Resolve<IWorldspaceGetter>(r.FormKey)),
-                            duplicateInto: (m, r, e, f) => m.Worldspaces.DuplicateInAsNewRecord(linkCache.Resolve<IWorldspaceGetter>(r.FormKey), e, f)))
+                            getOrAddAsOverride: (m, r) => m.Worldspaces.GetOrAddAsOverride(linkCache.ResolveWhole<IWorldspaceGetter>(r.FormKey)),
+                            duplicateInto: (m, r, e, f) => m.Worldspaces.DuplicateInAsNewRecord(linkCache.ResolveWhole<IWorldspaceGetter>(r.FormKey), e, f)))
                         {
                             yield return item;
                         }
@@ -24864,8 +24869,8 @@ namespace Mutagen.Bethesda.Starfield
                             throwIfUnknown: throwIfUnknown,
                             modKey: obj.ModKey,
                             parent: null,
-                            getOrAddAsOverride: (m, r) => m.Worldspaces.GetOrAddAsOverride(linkCache.Resolve<IWorldspaceGetter>(r.FormKey)),
-                            duplicateInto: (m, r, e, f) => m.Worldspaces.DuplicateInAsNewRecord(linkCache.Resolve<IWorldspaceGetter>(r.FormKey), e, f)))
+                            getOrAddAsOverride: (m, r) => m.Worldspaces.GetOrAddAsOverride(linkCache.ResolveWhole<IWorldspaceGetter>(r.FormKey)),
+                            duplicateInto: (m, r, e, f) => m.Worldspaces.DuplicateInAsNewRecord(linkCache.ResolveWhole<IWorldspaceGetter>(r.FormKey), e, f)))
                         {
                             yield return item;
                         }
@@ -24893,8 +24898,8 @@ namespace Mutagen.Bethesda.Starfield
                             throwIfUnknown: throwIfUnknown,
                             modKey: obj.ModKey,
                             parent: null,
-                            getOrAddAsOverride: (m, r) => m.Worldspaces.GetOrAddAsOverride(linkCache.Resolve<IWorldspaceGetter>(r.FormKey)),
-                            duplicateInto: (m, r, e, f) => m.Worldspaces.DuplicateInAsNewRecord(linkCache.Resolve<IWorldspaceGetter>(r.FormKey), e, f)))
+                            getOrAddAsOverride: (m, r) => m.Worldspaces.GetOrAddAsOverride(linkCache.ResolveWhole<IWorldspaceGetter>(r.FormKey)),
+                            duplicateInto: (m, r, e, f) => m.Worldspaces.DuplicateInAsNewRecord(linkCache.ResolveWhole<IWorldspaceGetter>(r.FormKey), e, f)))
                         {
                             yield return item;
                         }
@@ -25123,8 +25128,8 @@ namespace Mutagen.Bethesda.Starfield
                             throwIfUnknown: throwIfUnknown,
                             modKey: obj.ModKey,
                             parent: null,
-                            getOrAddAsOverride: (m, r) => m.Quests.GetOrAddAsOverride(linkCache.Resolve<IQuestGetter>(r.FormKey)),
-                            duplicateInto: (m, r, e, f) => m.Quests.DuplicateInAsNewRecord(linkCache.Resolve<IQuestGetter>(r.FormKey), e, f)))
+                            getOrAddAsOverride: (m, r) => m.Quests.GetOrAddAsOverride(linkCache.ResolveWhole<IQuestGetter>(r.FormKey)),
+                            duplicateInto: (m, r, e, f) => m.Quests.DuplicateInAsNewRecord(linkCache.ResolveWhole<IQuestGetter>(r.FormKey), e, f)))
                         {
                             yield return item;
                         }

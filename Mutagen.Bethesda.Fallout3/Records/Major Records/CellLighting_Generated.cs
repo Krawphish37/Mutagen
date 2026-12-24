@@ -74,13 +74,15 @@ namespace Mutagen.Bethesda.Fallout3
         public Int32 DirectionalRotationZ { get; set; } = default(Int32);
         #endregion
         #region DirectionalFade
-        public Single DirectionalFade { get; set; } = default(Single);
+        public static readonly Single DirectionalFadeDefault = 1;
+        public Single DirectionalFade { get; set; } = DirectionalFadeDefault;
         #endregion
         #region FogClipDistance
         public Single FogClipDistance { get; set; } = default(Single);
         #endregion
         #region FogPower
-        public Single FogPower { get; set; } = default(Single);
+        public static readonly Single FogPowerDefault = 1;
+        public Single FogPower { get; set; } = FogPowerDefault;
         #endregion
 
         #region To String
@@ -703,7 +705,7 @@ namespace Mutagen.Bethesda.Fallout3
         private CellLighting.VersioningBreaks VersioningPassed()
         {
             var passed = default(CellLighting.VersioningBreaks);
-            if (this.FogPower != default)
+            if (this.FogPower != FogPowerDefault)
             {
                 passed = CellLighting.VersioningBreaks.Break0 | CellLighting.VersioningBreaks.Break1 | CellLighting.VersioningBreaks.Break2;
             }
@@ -711,7 +713,7 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 passed = CellLighting.VersioningBreaks.Break0 | CellLighting.VersioningBreaks.Break1;
             }
-            else if (this.DirectionalFade != default)
+            else if (this.DirectionalFade != DirectionalFadeDefault)
             {
                 passed = CellLighting.VersioningBreaks.Break0;
             }
@@ -1091,9 +1093,9 @@ namespace Mutagen.Bethesda.Fallout3
             item.FogFar = default(Single);
             item.DirectionalRotationXY = default(Int32);
             item.DirectionalRotationZ = default(Int32);
-            item.DirectionalFade = default(Single);
+            item.DirectionalFade = CellLighting.DirectionalFadeDefault;
             item.FogClipDistance = default(Single);
-            item.FogPower = default(Single);
+            item.FogPower = CellLighting.FogPowerDefault;
         }
         
         #region Mutagen
@@ -1709,9 +1711,9 @@ namespace Mutagen.Bethesda.Fallout3
         public Single FogFar => _structData.Slice(0x10, 0x4).Float();
         public Int32 DirectionalRotationXY => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x14, 0x4));
         public Int32 DirectionalRotationZ => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x18, 0x4));
-        public Single DirectionalFade => _structData.Length <= 0x1C ? default(Single) : _structData.Slice(0x1C, 0x4).Float();
+        public Single DirectionalFade => _structData.Length <= 0x1C ? CellLighting.DirectionalFadeDefault : _structData.Slice(0x1C, 0x4).Float();
         public Single FogClipDistance => _structData.Length <= 0x20 ? default(Single) : _structData.Slice(0x20, 0x4).Float();
-        public Single FogPower => _structData.Length <= 0x24 ? default(Single) : _structData.Slice(0x24, 0x4).Float();
+        public Single FogPower => _structData.Length <= 0x24 ? CellLighting.FogPowerDefault : _structData.Slice(0x24, 0x4).Float();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

@@ -97,17 +97,17 @@ namespace Mutagen.Bethesda.Skyrim
         }
         #endregion
         #endregion
-        #region UnusedNoisemaps
+        #region OldNoiseTextures
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<String> _UnusedNoisemaps = new ExtendedList<String>();
-        public ExtendedList<String> UnusedNoisemaps
+        private ExtendedList<String> _OldNoiseTextures = new ExtendedList<String>();
+        public ExtendedList<String> OldNoiseTextures
         {
-            get => this._UnusedNoisemaps;
-            init => this._UnusedNoisemaps = value;
+            get => this._OldNoiseTextures;
+            init => this._OldNoiseTextures = value;
         }
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<String> IWaterGetter.UnusedNoisemaps => _UnusedNoisemaps;
+        IReadOnlyList<String> IWaterGetter.OldNoiseTextures => _OldNoiseTextures;
         #endregion
 
         #endregion
@@ -140,15 +140,15 @@ namespace Mutagen.Bethesda.Skyrim
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkNullableGetter<IMaterialTypeGetter> IWaterGetter.Material => this.Material;
         #endregion
-        #region OpenSound
-        private readonly IFormLinkNullable<ISoundDescriptorGetter> _OpenSound = new FormLinkNullable<ISoundDescriptorGetter>();
-        public IFormLinkNullable<ISoundDescriptorGetter> OpenSound
+        #region Sound
+        private readonly IFormLinkNullable<ISoundDescriptorGetter> _Sound = new FormLinkNullable<ISoundDescriptorGetter>();
+        public IFormLinkNullable<ISoundDescriptorGetter> Sound
         {
-            get => _OpenSound;
-            set => _OpenSound.SetTo(value);
+            get => _Sound;
+            set => _Sound.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkNullableGetter<ISoundDescriptorGetter> IWaterGetter.OpenSound => this.OpenSound;
+        IFormLinkNullableGetter<ISoundDescriptorGetter> IWaterGetter.Sound => this.Sound;
         #endregion
         #region Spell
         private readonly IFormLinkNullable<ISpellGetter> _Spell = new FormLinkNullable<ISpellGetter>();
@@ -190,10 +190,12 @@ namespace Mutagen.Bethesda.Skyrim
         public Single SpecularSunPower { get; set; } = default(Single);
         #endregion
         #region WaterReflectivity
-        public Single WaterReflectivity { get; set; } = default(Single);
+        public static readonly Single WaterReflectivityDefault = 0.5f;
+        public Single WaterReflectivity { get; set; } = WaterReflectivityDefault;
         #endregion
         #region WaterFresnel
-        public Single WaterFresnel { get; set; } = default(Single);
+        public static readonly Single WaterFresnelDefault = 0.025f;
+        public Single WaterFresnel { get; set; } = WaterFresnelDefault;
         #endregion
         #region Unknown2
         public Int32 Unknown2 { get; set; } = default(Int32);
@@ -205,10 +207,12 @@ namespace Mutagen.Bethesda.Skyrim
         public Single FogAboveWaterDistanceFarPlane { get; set; } = default(Single);
         #endregion
         #region ShallowColor
-        public Color ShallowColor { get; set; } = default(Color);
+        public static readonly Color ShallowColorDefault = Color.FromArgb(0, 0, 128, 128);
+        public Color ShallowColor { get; set; } = ShallowColorDefault;
         #endregion
         #region DeepColor
-        public Color DeepColor { get; set; } = default(Color);
+        public static readonly Color DeepColorDefault = Color.FromArgb(0, 0, 0, 25);
+        public Color DeepColor { get; set; } = DeepColorDefault;
         #endregion
         #region ReflectionColor
         public Color ReflectionColor { get; set; } = default(Color);
@@ -276,13 +280,15 @@ namespace Mutagen.Bethesda.Skyrim
         public Single Unknown6 { get; set; } = default(Single);
         #endregion
         #region FogUnderWaterAmount
-        public Single FogUnderWaterAmount { get; set; } = default(Single);
+        public static readonly Single FogUnderWaterAmountDefault = 1f;
+        public Single FogUnderWaterAmount { get; set; } = FogUnderWaterAmountDefault;
         #endregion
         #region FogUnderWaterDistanceNearPlane
         public Single FogUnderWaterDistanceNearPlane { get; set; } = default(Single);
         #endregion
         #region FogUnderWaterDistanceFarPlane
-        public Single FogUnderWaterDistanceFarPlane { get; set; } = default(Single);
+        public static readonly Single FogUnderWaterDistanceFarPlaneDefault = 1000f;
+        public Single FogUnderWaterDistanceFarPlane { get; set; } = FogUnderWaterDistanceFarPlaneDefault;
         #endregion
         #region WaterRefractionMagnitude
         public Single WaterRefractionMagnitude { get; set; } = default(Single);
@@ -300,13 +306,16 @@ namespace Mutagen.Bethesda.Skyrim
         public Single SpecularBrightness { get; set; } = default(Single);
         #endregion
         #region NoiseLayerOneUvScale
-        public Single NoiseLayerOneUvScale { get; set; } = default(Single);
+        public static readonly Single NoiseLayerOneUvScaleDefault = 100f;
+        public Single NoiseLayerOneUvScale { get; set; } = NoiseLayerOneUvScaleDefault;
         #endregion
         #region NoiseLayerTwoUvScale
-        public Single NoiseLayerTwoUvScale { get; set; } = default(Single);
+        public static readonly Single NoiseLayerTwoUvScaleDefault = 100f;
+        public Single NoiseLayerTwoUvScale { get; set; } = NoiseLayerTwoUvScaleDefault;
         #endregion
         #region NoiseLayerThreeUvScale
-        public Single NoiseLayerThreeUvScale { get; set; } = default(Single);
+        public static readonly Single NoiseLayerThreeUvScaleDefault = 100f;
+        public Single NoiseLayerThreeUvScale { get; set; } = NoiseLayerThreeUvScaleDefault;
         #endregion
         #region NoiseLayerOneAmplitudeScale
         public Single NoiseLayerOneAmplitudeScale { get; set; } = default(Single);
@@ -342,8 +351,9 @@ namespace Mutagen.Bethesda.Skyrim
         public Single SpecularSunSparklePower { get; set; } = default(Single);
         #endregion
         #region NoiseFlowmapScale
+        public static readonly Single NoiseFlowmapScaleDefault = 1;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _NoiseFlowmapScale;
+        private Single _NoiseFlowmapScale = NoiseFlowmapScaleDefault;
         public Single NoiseFlowmapScale
         {
             get => this._NoiseFlowmapScale;
@@ -421,12 +431,12 @@ namespace Mutagen.Bethesda.Skyrim
             : base(initialValue)
             {
                 this.Name = initialValue;
-                this.UnusedNoisemaps = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
+                this.OldNoiseTextures = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.Opacity = initialValue;
                 this.Flags = initialValue;
                 this.MNAM = initialValue;
                 this.Material = initialValue;
-                this.OpenSound = initialValue;
+                this.Sound = initialValue;
                 this.Spell = initialValue;
                 this.ImageSpace = initialValue;
                 this.DamagePerSecond = initialValue;
@@ -503,12 +513,12 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem Version2,
                 TItem SkyrimMajorRecordFlags,
                 TItem Name,
-                TItem UnusedNoisemaps,
+                TItem OldNoiseTextures,
                 TItem Opacity,
                 TItem Flags,
                 TItem MNAM,
                 TItem Material,
-                TItem OpenSound,
+                TItem Sound,
                 TItem Spell,
                 TItem ImageSpace,
                 TItem DamagePerSecond,
@@ -584,12 +594,12 @@ namespace Mutagen.Bethesda.Skyrim
                 SkyrimMajorRecordFlags: SkyrimMajorRecordFlags)
             {
                 this.Name = Name;
-                this.UnusedNoisemaps = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(UnusedNoisemaps, []);
+                this.OldNoiseTextures = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(OldNoiseTextures, []);
                 this.Opacity = Opacity;
                 this.Flags = Flags;
                 this.MNAM = MNAM;
                 this.Material = Material;
-                this.OpenSound = OpenSound;
+                this.Sound = Sound;
                 this.Spell = Spell;
                 this.ImageSpace = ImageSpace;
                 this.DamagePerSecond = DamagePerSecond;
@@ -664,12 +674,12 @@ namespace Mutagen.Bethesda.Skyrim
 
             #region Members
             public TItem Name;
-            public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? UnusedNoisemaps;
+            public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? OldNoiseTextures;
             public TItem Opacity;
             public TItem Flags;
             public TItem MNAM;
             public TItem Material;
-            public TItem OpenSound;
+            public TItem Sound;
             public TItem Spell;
             public TItem ImageSpace;
             public TItem DamagePerSecond;
@@ -746,12 +756,12 @@ namespace Mutagen.Bethesda.Skyrim
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
                 if (!object.Equals(this.Name, rhs.Name)) return false;
-                if (!object.Equals(this.UnusedNoisemaps, rhs.UnusedNoisemaps)) return false;
+                if (!object.Equals(this.OldNoiseTextures, rhs.OldNoiseTextures)) return false;
                 if (!object.Equals(this.Opacity, rhs.Opacity)) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
                 if (!object.Equals(this.MNAM, rhs.MNAM)) return false;
                 if (!object.Equals(this.Material, rhs.Material)) return false;
-                if (!object.Equals(this.OpenSound, rhs.OpenSound)) return false;
+                if (!object.Equals(this.Sound, rhs.Sound)) return false;
                 if (!object.Equals(this.Spell, rhs.Spell)) return false;
                 if (!object.Equals(this.ImageSpace, rhs.ImageSpace)) return false;
                 if (!object.Equals(this.DamagePerSecond, rhs.DamagePerSecond)) return false;
@@ -820,12 +830,12 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 var hash = new HashCode();
                 hash.Add(this.Name);
-                hash.Add(this.UnusedNoisemaps);
+                hash.Add(this.OldNoiseTextures);
                 hash.Add(this.Opacity);
                 hash.Add(this.Flags);
                 hash.Add(this.MNAM);
                 hash.Add(this.Material);
-                hash.Add(this.OpenSound);
+                hash.Add(this.Sound);
                 hash.Add(this.Spell);
                 hash.Add(this.ImageSpace);
                 hash.Add(this.DamagePerSecond);
@@ -899,12 +909,12 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 if (!base.All(eval)) return false;
                 if (!eval(this.Name)) return false;
-                if (this.UnusedNoisemaps != null)
+                if (this.OldNoiseTextures != null)
                 {
-                    if (!eval(this.UnusedNoisemaps.Overall)) return false;
-                    if (this.UnusedNoisemaps.Specific != null)
+                    if (!eval(this.OldNoiseTextures.Overall)) return false;
+                    if (this.OldNoiseTextures.Specific != null)
                     {
-                        foreach (var item in this.UnusedNoisemaps.Specific)
+                        foreach (var item in this.OldNoiseTextures.Specific)
                         {
                             if (!eval(item.Value)) return false;
                         }
@@ -914,7 +924,7 @@ namespace Mutagen.Bethesda.Skyrim
                 if (!eval(this.Flags)) return false;
                 if (!eval(this.MNAM)) return false;
                 if (!eval(this.Material)) return false;
-                if (!eval(this.OpenSound)) return false;
+                if (!eval(this.Sound)) return false;
                 if (!eval(this.Spell)) return false;
                 if (!eval(this.ImageSpace)) return false;
                 if (!eval(this.DamagePerSecond)) return false;
@@ -986,12 +996,12 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 if (base.Any(eval)) return true;
                 if (eval(this.Name)) return true;
-                if (this.UnusedNoisemaps != null)
+                if (this.OldNoiseTextures != null)
                 {
-                    if (eval(this.UnusedNoisemaps.Overall)) return true;
-                    if (this.UnusedNoisemaps.Specific != null)
+                    if (eval(this.OldNoiseTextures.Overall)) return true;
+                    if (this.OldNoiseTextures.Specific != null)
                     {
-                        foreach (var item in this.UnusedNoisemaps.Specific)
+                        foreach (var item in this.OldNoiseTextures.Specific)
                         {
                             if (!eval(item.Value)) return false;
                         }
@@ -1001,7 +1011,7 @@ namespace Mutagen.Bethesda.Skyrim
                 if (eval(this.Flags)) return true;
                 if (eval(this.MNAM)) return true;
                 if (eval(this.Material)) return true;
-                if (eval(this.OpenSound)) return true;
+                if (eval(this.Sound)) return true;
                 if (eval(this.Spell)) return true;
                 if (eval(this.ImageSpace)) return true;
                 if (eval(this.DamagePerSecond)) return true;
@@ -1080,14 +1090,14 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 base.Translate_InternalFill(obj, eval);
                 obj.Name = eval(this.Name);
-                if (UnusedNoisemaps != null)
+                if (OldNoiseTextures != null)
                 {
-                    obj.UnusedNoisemaps = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.UnusedNoisemaps.Overall), []);
-                    if (UnusedNoisemaps.Specific != null)
+                    obj.OldNoiseTextures = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.OldNoiseTextures.Overall), []);
+                    if (OldNoiseTextures.Specific != null)
                     {
                         var l = new List<(int Index, R Item)>();
-                        obj.UnusedNoisemaps.Specific = l;
-                        foreach (var item in UnusedNoisemaps.Specific)
+                        obj.OldNoiseTextures.Specific = l;
+                        foreach (var item in OldNoiseTextures.Specific)
                         {
                             R mask = eval(item.Value);
                             l.Add((item.Index, mask));
@@ -1098,7 +1108,7 @@ namespace Mutagen.Bethesda.Skyrim
                 obj.Flags = eval(this.Flags);
                 obj.MNAM = eval(this.MNAM);
                 obj.Material = eval(this.Material);
-                obj.OpenSound = eval(this.OpenSound);
+                obj.Sound = eval(this.Sound);
                 obj.Spell = eval(this.Spell);
                 obj.ImageSpace = eval(this.ImageSpace);
                 obj.DamagePerSecond = eval(this.DamagePerSecond);
@@ -1183,16 +1193,16 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         sb.AppendItem(Name, "Name");
                     }
-                    if ((printMask?.UnusedNoisemaps?.Overall ?? true)
-                        && UnusedNoisemaps is {} UnusedNoisemapsItem)
+                    if ((printMask?.OldNoiseTextures?.Overall ?? true)
+                        && OldNoiseTextures is {} OldNoiseTexturesItem)
                     {
-                        sb.AppendLine("UnusedNoisemaps =>");
+                        sb.AppendLine("OldNoiseTextures =>");
                         using (sb.Brace())
                         {
-                            sb.AppendItem(UnusedNoisemapsItem.Overall);
-                            if (UnusedNoisemapsItem.Specific != null)
+                            sb.AppendItem(OldNoiseTexturesItem.Overall);
+                            if (OldNoiseTexturesItem.Specific != null)
                             {
-                                foreach (var subItem in UnusedNoisemapsItem.Specific)
+                                foreach (var subItem in OldNoiseTexturesItem.Specific)
                                 {
                                     using (sb.Brace())
                                     {
@@ -1220,9 +1230,9 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         sb.AppendItem(Material, "Material");
                     }
-                    if (printMask?.OpenSound ?? true)
+                    if (printMask?.Sound ?? true)
                     {
-                        sb.AppendItem(OpenSound, "OpenSound");
+                        sb.AppendItem(Sound, "Sound");
                     }
                     if (printMask?.Spell ?? true)
                     {
@@ -1484,12 +1494,12 @@ namespace Mutagen.Bethesda.Skyrim
         {
             #region Members
             public Exception? Name;
-            public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? UnusedNoisemaps;
+            public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? OldNoiseTextures;
             public Exception? Opacity;
             public Exception? Flags;
             public Exception? MNAM;
             public Exception? Material;
-            public Exception? OpenSound;
+            public Exception? Sound;
             public Exception? Spell;
             public Exception? ImageSpace;
             public Exception? DamagePerSecond;
@@ -1562,8 +1572,8 @@ namespace Mutagen.Bethesda.Skyrim
                 {
                     case Water_FieldIndex.Name:
                         return Name;
-                    case Water_FieldIndex.UnusedNoisemaps:
-                        return UnusedNoisemaps;
+                    case Water_FieldIndex.OldNoiseTextures:
+                        return OldNoiseTextures;
                     case Water_FieldIndex.Opacity:
                         return Opacity;
                     case Water_FieldIndex.Flags:
@@ -1572,8 +1582,8 @@ namespace Mutagen.Bethesda.Skyrim
                         return MNAM;
                     case Water_FieldIndex.Material:
                         return Material;
-                    case Water_FieldIndex.OpenSound:
-                        return OpenSound;
+                    case Water_FieldIndex.Sound:
+                        return Sound;
                     case Water_FieldIndex.Spell:
                         return Spell;
                     case Water_FieldIndex.ImageSpace:
@@ -1711,8 +1721,8 @@ namespace Mutagen.Bethesda.Skyrim
                     case Water_FieldIndex.Name:
                         this.Name = ex;
                         break;
-                    case Water_FieldIndex.UnusedNoisemaps:
-                        this.UnusedNoisemaps = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
+                    case Water_FieldIndex.OldNoiseTextures:
+                        this.OldNoiseTextures = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
                         break;
                     case Water_FieldIndex.Opacity:
                         this.Opacity = ex;
@@ -1726,8 +1736,8 @@ namespace Mutagen.Bethesda.Skyrim
                     case Water_FieldIndex.Material:
                         this.Material = ex;
                         break;
-                    case Water_FieldIndex.OpenSound:
-                        this.OpenSound = ex;
+                    case Water_FieldIndex.Sound:
+                        this.Sound = ex;
                         break;
                     case Water_FieldIndex.Spell:
                         this.Spell = ex;
@@ -1929,8 +1939,8 @@ namespace Mutagen.Bethesda.Skyrim
                     case Water_FieldIndex.Name:
                         this.Name = (Exception?)obj;
                         break;
-                    case Water_FieldIndex.UnusedNoisemaps:
-                        this.UnusedNoisemaps = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
+                    case Water_FieldIndex.OldNoiseTextures:
+                        this.OldNoiseTextures = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
                         break;
                     case Water_FieldIndex.Opacity:
                         this.Opacity = (Exception?)obj;
@@ -1944,8 +1954,8 @@ namespace Mutagen.Bethesda.Skyrim
                     case Water_FieldIndex.Material:
                         this.Material = (Exception?)obj;
                         break;
-                    case Water_FieldIndex.OpenSound:
-                        this.OpenSound = (Exception?)obj;
+                    case Water_FieldIndex.Sound:
+                        this.Sound = (Exception?)obj;
                         break;
                     case Water_FieldIndex.Spell:
                         this.Spell = (Exception?)obj;
@@ -2143,12 +2153,12 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 if (Overall != null) return true;
                 if (Name != null) return true;
-                if (UnusedNoisemaps != null) return true;
+                if (OldNoiseTextures != null) return true;
                 if (Opacity != null) return true;
                 if (Flags != null) return true;
                 if (MNAM != null) return true;
                 if (Material != null) return true;
-                if (OpenSound != null) return true;
+                if (Sound != null) return true;
                 if (Spell != null) return true;
                 if (ImageSpace != null) return true;
                 if (DamagePerSecond != null) return true;
@@ -2240,15 +2250,15 @@ namespace Mutagen.Bethesda.Skyrim
                 {
                     sb.AppendItem(Name, "Name");
                 }
-                if (UnusedNoisemaps is {} UnusedNoisemapsItem)
+                if (OldNoiseTextures is {} OldNoiseTexturesItem)
                 {
-                    sb.AppendLine("UnusedNoisemaps =>");
+                    sb.AppendLine("OldNoiseTextures =>");
                     using (sb.Brace())
                     {
-                        sb.AppendItem(UnusedNoisemapsItem.Overall);
-                        if (UnusedNoisemapsItem.Specific != null)
+                        sb.AppendItem(OldNoiseTexturesItem.Overall);
+                        if (OldNoiseTexturesItem.Specific != null)
                         {
-                            foreach (var subItem in UnusedNoisemapsItem.Specific)
+                            foreach (var subItem in OldNoiseTexturesItem.Specific)
                             {
                                 using (sb.Brace())
                                 {
@@ -2273,7 +2283,7 @@ namespace Mutagen.Bethesda.Skyrim
                     sb.AppendItem(Material, "Material");
                 }
                 {
-                    sb.AppendItem(OpenSound, "OpenSound");
+                    sb.AppendItem(Sound, "Sound");
                 }
                 {
                     sb.AppendItem(Spell, "Spell");
@@ -2470,12 +2480,12 @@ namespace Mutagen.Bethesda.Skyrim
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.Name = this.Name.Combine(rhs.Name);
-                ret.UnusedNoisemaps = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.UnusedNoisemaps?.Overall, rhs.UnusedNoisemaps?.Overall), Noggog.ExceptionExt.Combine(this.UnusedNoisemaps?.Specific, rhs.UnusedNoisemaps?.Specific));
+                ret.OldNoiseTextures = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.OldNoiseTextures?.Overall, rhs.OldNoiseTextures?.Overall), Noggog.ExceptionExt.Combine(this.OldNoiseTextures?.Specific, rhs.OldNoiseTextures?.Specific));
                 ret.Opacity = this.Opacity.Combine(rhs.Opacity);
                 ret.Flags = this.Flags.Combine(rhs.Flags);
                 ret.MNAM = this.MNAM.Combine(rhs.MNAM);
                 ret.Material = this.Material.Combine(rhs.Material);
-                ret.OpenSound = this.OpenSound.Combine(rhs.OpenSound);
+                ret.Sound = this.Sound.Combine(rhs.Sound);
                 ret.Spell = this.Spell.Combine(rhs.Spell);
                 ret.ImageSpace = this.ImageSpace.Combine(rhs.ImageSpace);
                 ret.DamagePerSecond = this.DamagePerSecond.Combine(rhs.DamagePerSecond);
@@ -2561,12 +2571,12 @@ namespace Mutagen.Bethesda.Skyrim
         {
             #region Members
             public bool Name;
-            public bool UnusedNoisemaps;
+            public bool OldNoiseTextures;
             public bool Opacity;
             public bool Flags;
             public bool MNAM;
             public bool Material;
-            public bool OpenSound;
+            public bool Sound;
             public bool Spell;
             public bool ImageSpace;
             public bool DamagePerSecond;
@@ -2638,12 +2648,12 @@ namespace Mutagen.Bethesda.Skyrim
                 : base(defaultOn, onOverall)
             {
                 this.Name = defaultOn;
-                this.UnusedNoisemaps = defaultOn;
+                this.OldNoiseTextures = defaultOn;
                 this.Opacity = defaultOn;
                 this.Flags = defaultOn;
                 this.MNAM = defaultOn;
                 this.Material = defaultOn;
-                this.OpenSound = defaultOn;
+                this.Sound = defaultOn;
                 this.Spell = defaultOn;
                 this.ImageSpace = defaultOn;
                 this.DamagePerSecond = defaultOn;
@@ -2714,12 +2724,12 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 base.GetCrystal(ret);
                 ret.Add((Name, null));
-                ret.Add((UnusedNoisemaps, null));
+                ret.Add((OldNoiseTextures, null));
                 ret.Add((Opacity, null));
                 ret.Add((Flags, null));
                 ret.Add((MNAM, null));
                 ret.Add((Material, null));
-                ret.Add((OpenSound, null));
+                ret.Add((Sound, null));
                 ret.Add((Spell, null));
                 ret.Add((ImageSpace, null));
                 ret.Add((DamagePerSecond, null));
@@ -2865,7 +2875,7 @@ namespace Mutagen.Bethesda.Skyrim
         private Water.DNAMDataType DNAMDataTypeStatePassed()
         {
             var passed = default(Water.DNAMDataType);
-            if (this.NoiseFlowmapScale != default)
+            if (this.NoiseFlowmapScale != NoiseFlowmapScaleDefault)
             {
                 passed = Water.DNAMDataType.Break0;
             }
@@ -2969,12 +2979,12 @@ namespace Mutagen.Bethesda.Skyrim
         /// Aspects: INamed, INamedRequired, ITranslatedNamed, ITranslatedNamedRequired
         /// </summary>
         new TranslatedString? Name { get; set; }
-        new ExtendedList<String> UnusedNoisemaps { get; }
+        new ExtendedList<String> OldNoiseTextures { get; }
         new Byte Opacity { get; set; }
         new Water.Flag? Flags { get; set; }
         new MemorySlice<Byte>? MNAM { get; set; }
         new IFormLinkNullable<IMaterialTypeGetter> Material { get; set; }
-        new IFormLinkNullable<ISoundDescriptorGetter> OpenSound { get; set; }
+        new IFormLinkNullable<ISoundDescriptorGetter> Sound { get; set; }
         new IFormLinkNullable<ISpellGetter> Spell { get; set; }
         new IFormLinkNullable<IImageSpaceGetter> ImageSpace { get; set; }
         new UInt16? DamagePerSecond { get; set; }
@@ -3066,12 +3076,12 @@ namespace Mutagen.Bethesda.Skyrim
         /// </summary>
         ITranslatedStringGetter? Name { get; }
         #endregion
-        IReadOnlyList<String> UnusedNoisemaps { get; }
+        IReadOnlyList<String> OldNoiseTextures { get; }
         Byte Opacity { get; }
         Water.Flag? Flags { get; }
         ReadOnlyMemorySlice<Byte>? MNAM { get; }
         IFormLinkNullableGetter<IMaterialTypeGetter> Material { get; }
-        IFormLinkNullableGetter<ISoundDescriptorGetter> OpenSound { get; }
+        IFormLinkNullableGetter<ISoundDescriptorGetter> Sound { get; }
         IFormLinkNullableGetter<ISpellGetter> Spell { get; }
         IFormLinkNullableGetter<IImageSpaceGetter> ImageSpace { get; }
         UInt16? DamagePerSecond { get; }
@@ -3314,12 +3324,12 @@ namespace Mutagen.Bethesda.Skyrim
         Version2 = 8,
         SkyrimMajorRecordFlags = 9,
         Name = 10,
-        UnusedNoisemaps = 11,
+        OldNoiseTextures = 11,
         Opacity = 12,
         Flags = 13,
         MNAM = 14,
         Material = 15,
-        OpenSound = 16,
+        Sound = 16,
         Spell = 17,
         ImageSpace = 18,
         DamagePerSecond = 19,
@@ -3490,24 +3500,24 @@ namespace Mutagen.Bethesda.Skyrim
         {
             ClearPartial();
             item.Name = default;
-            item.UnusedNoisemaps.Clear();
+            item.OldNoiseTextures.Clear();
             item.Opacity = default(Byte);
             item.Flags = default;
             item.MNAM = default;
             item.Material.Clear();
-            item.OpenSound.Clear();
+            item.Sound.Clear();
             item.Spell.Clear();
             item.ImageSpace.Clear();
             item.DamagePerSecond = default;
             item.Unknown = new byte[16];
             item.SpecularSunPower = default(Single);
-            item.WaterReflectivity = default(Single);
-            item.WaterFresnel = default(Single);
+            item.WaterReflectivity = Water.WaterReflectivityDefault;
+            item.WaterFresnel = Water.WaterFresnelDefault;
             item.Unknown2 = default(Int32);
             item.FogAboveWaterDistanceNearPlane = default(Single);
             item.FogAboveWaterDistanceFarPlane = default(Single);
-            item.ShallowColor = default(Color);
-            item.DeepColor = default(Color);
+            item.ShallowColor = Water.ShallowColorDefault;
+            item.DeepColor = Water.DeepColorDefault;
             item.ReflectionColor = default(Color);
             item.Unknown3 = new byte[20];
             item.DisplacementStartingSize = default(Single);
@@ -3527,17 +3537,17 @@ namespace Mutagen.Bethesda.Skyrim
             item.Unknown8 = default(Single);
             item.FogAboveWaterAmount = default(Single);
             item.Unknown6 = default(Single);
-            item.FogUnderWaterAmount = default(Single);
+            item.FogUnderWaterAmount = Water.FogUnderWaterAmountDefault;
             item.FogUnderWaterDistanceNearPlane = default(Single);
-            item.FogUnderWaterDistanceFarPlane = default(Single);
+            item.FogUnderWaterDistanceFarPlane = Water.FogUnderWaterDistanceFarPlaneDefault;
             item.WaterRefractionMagnitude = default(Single);
             item.SpecularPower = default(Single);
             item.Unknown7 = default(Single);
             item.SpecularRadius = default(Single);
             item.SpecularBrightness = default(Single);
-            item.NoiseLayerOneUvScale = default(Single);
-            item.NoiseLayerTwoUvScale = default(Single);
-            item.NoiseLayerThreeUvScale = default(Single);
+            item.NoiseLayerOneUvScale = Water.NoiseLayerOneUvScaleDefault;
+            item.NoiseLayerTwoUvScale = Water.NoiseLayerTwoUvScaleDefault;
+            item.NoiseLayerThreeUvScale = Water.NoiseLayerThreeUvScaleDefault;
             item.NoiseLayerOneAmplitudeScale = default(Single);
             item.NoiseLayerTwoAmplitudeScale = default(Single);
             item.NoiseLayerThreeAmplitudeScale = default(Single);
@@ -3549,7 +3559,7 @@ namespace Mutagen.Bethesda.Skyrim
             item.DepthNormals = default(Single);
             item.DepthSpecularLighting = default(Single);
             item.SpecularSunSparklePower = default(Single);
-            item.NoiseFlowmapScale = default(Single);
+            item.NoiseFlowmapScale = Water.NoiseFlowmapScaleDefault;
             item.GNAM = default;
             item.LinearVelocity = default;
             item.AngularVelocity = default;
@@ -3576,7 +3586,7 @@ namespace Mutagen.Bethesda.Skyrim
         {
             base.RemapLinks(obj, mapping);
             obj.Material.Relink(mapping);
-            obj.OpenSound.Relink(mapping);
+            obj.Sound.Relink(mapping);
             obj.Spell.Relink(mapping);
             obj.ImageSpace.Relink(mapping);
         }
@@ -3688,15 +3698,15 @@ namespace Mutagen.Bethesda.Skyrim
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.Name = object.Equals(item.Name, rhs.Name);
-            ret.UnusedNoisemaps = item.UnusedNoisemaps.CollectionEqualsHelper(
-                rhs.UnusedNoisemaps,
+            ret.OldNoiseTextures = item.OldNoiseTextures.CollectionEqualsHelper(
+                rhs.OldNoiseTextures,
                 (l, r) => string.Equals(l, r),
                 include);
             ret.Opacity = item.Opacity == rhs.Opacity;
             ret.Flags = item.Flags == rhs.Flags;
             ret.MNAM = MemorySliceExt.SequenceEqual(item.MNAM, rhs.MNAM);
             ret.Material = item.Material.Equals(rhs.Material);
-            ret.OpenSound = item.OpenSound.Equals(rhs.OpenSound);
+            ret.Sound = item.Sound.Equals(rhs.Sound);
             ret.Spell = item.Spell.Equals(rhs.Spell);
             ret.ImageSpace = item.ImageSpace.Equals(rhs.ImageSpace);
             ret.DamagePerSecond = item.DamagePerSecond == rhs.DamagePerSecond;
@@ -3813,12 +3823,12 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 sb.AppendItem(NameItem, "Name");
             }
-            if (printMask?.UnusedNoisemaps?.Overall ?? true)
+            if (printMask?.OldNoiseTextures?.Overall ?? true)
             {
-                sb.AppendLine("UnusedNoisemaps =>");
+                sb.AppendLine("OldNoiseTextures =>");
                 using (sb.Brace())
                 {
-                    foreach (var subItem in item.UnusedNoisemaps)
+                    foreach (var subItem in item.OldNoiseTextures)
                     {
                         using (sb.Brace())
                         {
@@ -3845,9 +3855,9 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 sb.AppendItem(item.Material.FormKeyNullable, "Material");
             }
-            if (printMask?.OpenSound ?? true)
+            if (printMask?.Sound ?? true)
             {
-                sb.AppendItem(item.OpenSound.FormKeyNullable, "OpenSound");
+                sb.AppendItem(item.Sound.FormKeyNullable, "Sound");
             }
             if (printMask?.Spell ?? true)
             {
@@ -4171,9 +4181,9 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 if (!object.Equals(lhs.Name, rhs.Name)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.UnusedNoisemaps) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.OldNoiseTextures) ?? true))
             {
-                if (!lhs.UnusedNoisemaps.SequenceEqual(rhs.UnusedNoisemaps, (l, r) => string.Equals(l, r))) return false;
+                if (!lhs.OldNoiseTextures.SequenceEqual(rhs.OldNoiseTextures, (l, r) => string.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.Opacity) ?? true))
             {
@@ -4191,9 +4201,9 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 if (!lhs.Material.Equals(rhs.Material)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.OpenSound) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.Sound) ?? true))
             {
-                if (!lhs.OpenSound.Equals(rhs.OpenSound)) return false;
+                if (!lhs.Sound.Equals(rhs.Sound)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.Spell) ?? true))
             {
@@ -4475,7 +4485,7 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 hash.Add(Nameitem);
             }
-            foreach (var subItem in item.UnusedNoisemaps)
+            foreach (var subItem in item.OldNoiseTextures)
             {
                 hash.Add(subItem);
             }
@@ -4489,7 +4499,7 @@ namespace Mutagen.Bethesda.Skyrim
                 hash.AddBytes(MNAMItem);
             }
             hash.Add(item.Material);
-            hash.Add(item.OpenSound);
+            hash.Add(item.Sound);
             hash.Add(item.Spell);
             hash.Add(item.ImageSpace);
             if (item.DamagePerSecond is {} DamagePerSeconditem)
@@ -4609,9 +4619,9 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 yield return MaterialInfo;
             }
-            if (FormLinkInformation.TryFactory(obj.OpenSound, out var OpenSoundInfo))
+            if (FormLinkInformation.TryFactory(obj.Sound, out var SoundInfo))
             {
-                yield return OpenSoundInfo;
+                yield return SoundInfo;
             }
             if (FormLinkInformation.TryFactory(obj.Spell, out var SpellInfo))
             {
@@ -4749,12 +4759,12 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 item.Name = rhs.Name?.DeepCopy();
             }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.UnusedNoisemaps) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.OldNoiseTextures) ?? true))
             {
-                errorMask?.PushIndex((int)Water_FieldIndex.UnusedNoisemaps);
+                errorMask?.PushIndex((int)Water_FieldIndex.OldNoiseTextures);
                 try
                 {
-                    item.UnusedNoisemaps.SetTo(rhs.UnusedNoisemaps);
+                    item.OldNoiseTextures.SetTo(rhs.OldNoiseTextures);
                 }
                 catch (Exception ex)
                 when (errorMask != null)
@@ -4789,9 +4799,9 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 item.Material.SetTo(rhs.Material.FormKeyNullable);
             }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.OpenSound) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.Sound) ?? true))
             {
-                item.OpenSound.SetTo(rhs.OpenSound.FormKeyNullable);
+                item.Sound.SetTo(rhs.Sound.FormKeyNullable);
             }
             if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.Spell) ?? true))
             {
@@ -5254,7 +5264,7 @@ namespace Mutagen.Bethesda.Skyrim
                 source: StringsSource.Normal);
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<String>.Instance.WritePerItem(
                 writer: writer,
-                items: item.UnusedNoisemaps,
+                items: item.OldNoiseTextures,
                 recordType: translationParams.ConvertToCustom(RecordTypes.NNAM),
                 transl: StringBinaryTranslation.Instance.Write);
             ByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
@@ -5276,7 +5286,7 @@ namespace Mutagen.Bethesda.Skyrim
                 header: translationParams.ConvertToCustom(RecordTypes.TNAM));
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.OpenSound,
+                item: item.Sound,
                 header: translationParams.ConvertToCustom(RecordTypes.SNAM));
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
@@ -5571,14 +5581,14 @@ namespace Mutagen.Bethesda.Skyrim
                 }
                 case RecordTypeInts.NNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "UnusedNoisemaps");
-                    item.UnusedNoisemaps.SetTo(
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "OldNoiseTextures");
+                    item.OldNoiseTextures.SetTo(
                         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<String>.Instance.Parse(
                             reader: frame,
                             triggeringRecord: translationParams.ConvertToCustom(RecordTypes.NNAM),
                             transl: StringBinaryTranslation.Instance.Parse));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Water_FieldIndex.UnusedNoisemaps;
+                    return (int)Water_FieldIndex.OldNoiseTextures;
                 }
                 case RecordTypeInts.ANAM:
                 {
@@ -5616,11 +5626,11 @@ namespace Mutagen.Bethesda.Skyrim
                 }
                 case RecordTypeInts.SNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "OpenSound");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Sound");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.OpenSound.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    item.Sound.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Water_FieldIndex.OpenSound;
+                    return (int)Water_FieldIndex.Sound;
                 }
                 case RecordTypeInts.XNAM:
                 {
@@ -5850,6 +5860,7 @@ namespace Mutagen.Bethesda.Skyrim
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
+                        item.NoiseFlowmapScale = Water.NoiseFlowmapScaleDefault;
                         item.DNAMDataTypeState |= Water.DNAMDataType.Break0;
                         return (int)Water_FieldIndex.SpecularSunSparklePower;
                     }
@@ -5987,7 +5998,7 @@ namespace Mutagen.Bethesda.Skyrim
         ITranslatedStringGetter ITranslatedNamedRequiredGetter.Name => this.Name ?? TranslatedString.Empty;
         #endregion
         #endregion
-        public IReadOnlyList<String> UnusedNoisemaps { get; private set; } = [];
+        public IReadOnlyList<String> OldNoiseTextures { get; private set; } = [];
         #region Opacity
         private int? _OpacityLocation;
         public Byte Opacity => _OpacityLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _OpacityLocation.Value, _package.MetaData.Constants)[0] : default(Byte);
@@ -6004,9 +6015,9 @@ namespace Mutagen.Bethesda.Skyrim
         private int? _MaterialLocation;
         public IFormLinkNullableGetter<IMaterialTypeGetter> Material => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IMaterialTypeGetter>(_package, _recordData, _MaterialLocation);
         #endregion
-        #region OpenSound
-        private int? _OpenSoundLocation;
-        public IFormLinkNullableGetter<ISoundDescriptorGetter> OpenSound => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ISoundDescriptorGetter>(_package, _recordData, _OpenSoundLocation);
+        #region Sound
+        private int? _SoundLocation;
+        public IFormLinkNullableGetter<ISoundDescriptorGetter> Sound => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ISoundDescriptorGetter>(_package, _recordData, _SoundLocation);
         #endregion
         #region Spell
         private int? _SpellLocation;
@@ -6035,12 +6046,12 @@ namespace Mutagen.Bethesda.Skyrim
         #region WaterReflectivity
         private int _WaterReflectivityLocation => _DNAMLocation!.Value.Min + 0x14;
         private bool _WaterReflectivity_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _WaterReflectivityLocation + 1 >= 4;
-        public Single WaterReflectivity => _WaterReflectivity_IsSet ? _recordData.Slice(_WaterReflectivityLocation, 4).Float() : default(Single);
+        public Single WaterReflectivity => _WaterReflectivity_IsSet ? _recordData.Slice(_WaterReflectivityLocation, 4).Float() : Water.WaterReflectivityDefault;
         #endregion
         #region WaterFresnel
         private int _WaterFresnelLocation => _DNAMLocation!.Value.Min + 0x18;
         private bool _WaterFresnel_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _WaterFresnelLocation + 1 >= 4;
-        public Single WaterFresnel => _WaterFresnel_IsSet ? _recordData.Slice(_WaterFresnelLocation, 4).Float() : default(Single);
+        public Single WaterFresnel => _WaterFresnel_IsSet ? _recordData.Slice(_WaterFresnelLocation, 4).Float() : Water.WaterFresnelDefault;
         #endregion
         #region Unknown2
         private int _Unknown2Location => _DNAMLocation!.Value.Min + 0x1C;
@@ -6060,12 +6071,12 @@ namespace Mutagen.Bethesda.Skyrim
         #region ShallowColor
         private int _ShallowColorLocation => _DNAMLocation!.Value.Min + 0x28;
         private bool _ShallowColor_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _ShallowColorLocation + 1 >= 4;
-        public Color ShallowColor => _ShallowColor_IsSet ? _recordData.Slice(_ShallowColorLocation, 4).ReadColor(ColorBinaryType.Alpha) : default(Color);
+        public Color ShallowColor => _ShallowColor_IsSet ? _recordData.Slice(_ShallowColorLocation, 4).ReadColor(ColorBinaryType.Alpha) : Water.ShallowColorDefault;
         #endregion
         #region DeepColor
         private int _DeepColorLocation => _DNAMLocation!.Value.Min + 0x2C;
         private bool _DeepColor_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _DeepColorLocation + 1 >= 4;
-        public Color DeepColor => _DeepColor_IsSet ? _recordData.Slice(_DeepColorLocation, 4).ReadColor(ColorBinaryType.Alpha) : default(Color);
+        public Color DeepColor => _DeepColor_IsSet ? _recordData.Slice(_DeepColorLocation, 4).ReadColor(ColorBinaryType.Alpha) : Water.DeepColorDefault;
         #endregion
         #region ReflectionColor
         private int _ReflectionColorLocation => _DNAMLocation!.Value.Min + 0x30;
@@ -6165,7 +6176,7 @@ namespace Mutagen.Bethesda.Skyrim
         #region FogUnderWaterAmount
         private int _FogUnderWaterAmountLocation => _DNAMLocation!.Value.Min + 0x8C;
         private bool _FogUnderWaterAmount_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _FogUnderWaterAmountLocation + 1 >= 4;
-        public Single FogUnderWaterAmount => _FogUnderWaterAmount_IsSet ? _recordData.Slice(_FogUnderWaterAmountLocation, 4).Float() : default(Single);
+        public Single FogUnderWaterAmount => _FogUnderWaterAmount_IsSet ? _recordData.Slice(_FogUnderWaterAmountLocation, 4).Float() : Water.FogUnderWaterAmountDefault;
         #endregion
         #region FogUnderWaterDistanceNearPlane
         private int _FogUnderWaterDistanceNearPlaneLocation => _DNAMLocation!.Value.Min + 0x90;
@@ -6175,7 +6186,7 @@ namespace Mutagen.Bethesda.Skyrim
         #region FogUnderWaterDistanceFarPlane
         private int _FogUnderWaterDistanceFarPlaneLocation => _DNAMLocation!.Value.Min + 0x94;
         private bool _FogUnderWaterDistanceFarPlane_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _FogUnderWaterDistanceFarPlaneLocation + 1 >= 4;
-        public Single FogUnderWaterDistanceFarPlane => _FogUnderWaterDistanceFarPlane_IsSet ? _recordData.Slice(_FogUnderWaterDistanceFarPlaneLocation, 4).Float() : default(Single);
+        public Single FogUnderWaterDistanceFarPlane => _FogUnderWaterDistanceFarPlane_IsSet ? _recordData.Slice(_FogUnderWaterDistanceFarPlaneLocation, 4).Float() : Water.FogUnderWaterDistanceFarPlaneDefault;
         #endregion
         #region WaterRefractionMagnitude
         private int _WaterRefractionMagnitudeLocation => _DNAMLocation!.Value.Min + 0x98;
@@ -6205,17 +6216,17 @@ namespace Mutagen.Bethesda.Skyrim
         #region NoiseLayerOneUvScale
         private int _NoiseLayerOneUvScaleLocation => _DNAMLocation!.Value.Min + 0xAC;
         private bool _NoiseLayerOneUvScale_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _NoiseLayerOneUvScaleLocation + 1 >= 4;
-        public Single NoiseLayerOneUvScale => _NoiseLayerOneUvScale_IsSet ? _recordData.Slice(_NoiseLayerOneUvScaleLocation, 4).Float() : default(Single);
+        public Single NoiseLayerOneUvScale => _NoiseLayerOneUvScale_IsSet ? _recordData.Slice(_NoiseLayerOneUvScaleLocation, 4).Float() : Water.NoiseLayerOneUvScaleDefault;
         #endregion
         #region NoiseLayerTwoUvScale
         private int _NoiseLayerTwoUvScaleLocation => _DNAMLocation!.Value.Min + 0xB0;
         private bool _NoiseLayerTwoUvScale_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _NoiseLayerTwoUvScaleLocation + 1 >= 4;
-        public Single NoiseLayerTwoUvScale => _NoiseLayerTwoUvScale_IsSet ? _recordData.Slice(_NoiseLayerTwoUvScaleLocation, 4).Float() : default(Single);
+        public Single NoiseLayerTwoUvScale => _NoiseLayerTwoUvScale_IsSet ? _recordData.Slice(_NoiseLayerTwoUvScaleLocation, 4).Float() : Water.NoiseLayerTwoUvScaleDefault;
         #endregion
         #region NoiseLayerThreeUvScale
         private int _NoiseLayerThreeUvScaleLocation => _DNAMLocation!.Value.Min + 0xB4;
         private bool _NoiseLayerThreeUvScale_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _NoiseLayerThreeUvScaleLocation + 1 >= 4;
-        public Single NoiseLayerThreeUvScale => _NoiseLayerThreeUvScale_IsSet ? _recordData.Slice(_NoiseLayerThreeUvScaleLocation, 4).Float() : default(Single);
+        public Single NoiseLayerThreeUvScale => _NoiseLayerThreeUvScale_IsSet ? _recordData.Slice(_NoiseLayerThreeUvScaleLocation, 4).Float() : Water.NoiseLayerThreeUvScaleDefault;
         #endregion
         #region NoiseLayerOneAmplitudeScale
         private int _NoiseLayerOneAmplitudeScaleLocation => _DNAMLocation!.Value.Min + 0xB8;
@@ -6275,7 +6286,7 @@ namespace Mutagen.Bethesda.Skyrim
         #region NoiseFlowmapScale
         private int _NoiseFlowmapScaleLocation => _DNAMLocation!.Value.Min + 0xE4;
         private bool _NoiseFlowmapScale_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Water.DNAMDataType.Break0) && _DNAMLocation!.Value.Max - _NoiseFlowmapScaleLocation + 1 >= 4;
-        public Single NoiseFlowmapScale => _NoiseFlowmapScale_IsSet ? _recordData.Slice(_NoiseFlowmapScaleLocation, 4).Float() : default(Single);
+        public Single NoiseFlowmapScale => _NoiseFlowmapScale_IsSet ? _recordData.Slice(_NoiseFlowmapScaleLocation, 4).Float() : Water.NoiseFlowmapScaleDefault;
         #endregion
         #region GNAM
         private int? _GNAMLocation;
@@ -6381,7 +6392,7 @@ namespace Mutagen.Bethesda.Skyrim
                 }
                 case RecordTypeInts.NNAM:
                 {
-                    this.UnusedNoisemaps = BinaryOverlayList.FactoryByArray<String>(
+                    this.OldNoiseTextures = BinaryOverlayList.FactoryByArray<String>(
                         mem: stream.RemainingMemory,
                         package: _package,
                         getter: (s, p) => BinaryStringUtility.ProcessWholeToZString(p.MetaData.Constants.Subrecord(s).Content, encoding: p.MetaData.Encodings.NonTranslated),
@@ -6391,7 +6402,7 @@ namespace Mutagen.Bethesda.Skyrim
                             trigger: RecordTypes.NNAM,
                             skipHeader: false,
                             translationParams: translationParams));
-                    return (int)Water_FieldIndex.UnusedNoisemaps;
+                    return (int)Water_FieldIndex.OldNoiseTextures;
                 }
                 case RecordTypeInts.ANAM:
                 {
@@ -6415,8 +6426,8 @@ namespace Mutagen.Bethesda.Skyrim
                 }
                 case RecordTypeInts.SNAM:
                 {
-                    _OpenSoundLocation = (stream.Position - offset);
-                    return (int)Water_FieldIndex.OpenSound;
+                    _SoundLocation = (stream.Position - offset);
+                    return (int)Water_FieldIndex.Sound;
                 }
                 case RecordTypeInts.XNAM:
                 {

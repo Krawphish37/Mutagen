@@ -284,8 +284,8 @@ namespace Mutagen.Bethesda.Starfield
         #region NearClip
         public Single NearClip { get; set; } = default(Single);
         #endregion
-        #region FlickerPeriod
-        public Single FlickerPeriod { get; set; } = default(Single);
+        #region FlickerFrequency
+        public Single FlickerFrequency { get; set; } = default(Single);
         #endregion
         #region FlickerIntensityAmplitude
         public Single FlickerIntensityAmplitude { get; set; } = default(Single);
@@ -428,7 +428,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.FalloffExponent = initialValue;
                 this.FOV = initialValue;
                 this.NearClip = initialValue;
-                this.FlickerPeriod = initialValue;
+                this.FlickerFrequency = initialValue;
                 this.FlickerIntensityAmplitude = initialValue;
                 this.FlickerMovementAmplitude = initialValue;
                 this.ShadowOffset = initialValue;
@@ -485,7 +485,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FalloffExponent,
                 TItem FOV,
                 TItem NearClip,
-                TItem FlickerPeriod,
+                TItem FlickerFrequency,
                 TItem FlickerIntensityAmplitude,
                 TItem FlickerMovementAmplitude,
                 TItem ShadowOffset,
@@ -541,7 +541,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.FalloffExponent = FalloffExponent;
                 this.FOV = FOV;
                 this.NearClip = NearClip;
-                this.FlickerPeriod = FlickerPeriod;
+                this.FlickerFrequency = FlickerFrequency;
                 this.FlickerIntensityAmplitude = FlickerIntensityAmplitude;
                 this.FlickerMovementAmplitude = FlickerMovementAmplitude;
                 this.ShadowOffset = ShadowOffset;
@@ -596,7 +596,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem FalloffExponent;
             public TItem FOV;
             public TItem NearClip;
-            public TItem FlickerPeriod;
+            public TItem FlickerFrequency;
             public TItem FlickerIntensityAmplitude;
             public TItem FlickerMovementAmplitude;
             public TItem ShadowOffset;
@@ -653,7 +653,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.FalloffExponent, rhs.FalloffExponent)) return false;
                 if (!object.Equals(this.FOV, rhs.FOV)) return false;
                 if (!object.Equals(this.NearClip, rhs.NearClip)) return false;
-                if (!object.Equals(this.FlickerPeriod, rhs.FlickerPeriod)) return false;
+                if (!object.Equals(this.FlickerFrequency, rhs.FlickerFrequency)) return false;
                 if (!object.Equals(this.FlickerIntensityAmplitude, rhs.FlickerIntensityAmplitude)) return false;
                 if (!object.Equals(this.FlickerMovementAmplitude, rhs.FlickerMovementAmplitude)) return false;
                 if (!object.Equals(this.ShadowOffset, rhs.ShadowOffset)) return false;
@@ -702,7 +702,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.FalloffExponent);
                 hash.Add(this.FOV);
                 hash.Add(this.NearClip);
-                hash.Add(this.FlickerPeriod);
+                hash.Add(this.FlickerFrequency);
                 hash.Add(this.FlickerIntensityAmplitude);
                 hash.Add(this.FlickerMovementAmplitude);
                 hash.Add(this.ShadowOffset);
@@ -812,7 +812,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!eval(this.FalloffExponent)) return false;
                 if (!eval(this.FOV)) return false;
                 if (!eval(this.NearClip)) return false;
-                if (!eval(this.FlickerPeriod)) return false;
+                if (!eval(this.FlickerFrequency)) return false;
                 if (!eval(this.FlickerIntensityAmplitude)) return false;
                 if (!eval(this.FlickerMovementAmplitude)) return false;
                 if (!eval(this.ShadowOffset)) return false;
@@ -940,7 +940,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (eval(this.FalloffExponent)) return true;
                 if (eval(this.FOV)) return true;
                 if (eval(this.NearClip)) return true;
-                if (eval(this.FlickerPeriod)) return true;
+                if (eval(this.FlickerFrequency)) return true;
                 if (eval(this.FlickerIntensityAmplitude)) return true;
                 if (eval(this.FlickerMovementAmplitude)) return true;
                 if (eval(this.ShadowOffset)) return true;
@@ -1060,7 +1060,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.FalloffExponent = eval(this.FalloffExponent);
                 obj.FOV = eval(this.FOV);
                 obj.NearClip = eval(this.NearClip);
-                obj.FlickerPeriod = eval(this.FlickerPeriod);
+                obj.FlickerFrequency = eval(this.FlickerFrequency);
                 obj.FlickerIntensityAmplitude = eval(this.FlickerIntensityAmplitude);
                 obj.FlickerMovementAmplitude = eval(this.FlickerMovementAmplitude);
                 obj.ShadowOffset = eval(this.ShadowOffset);
@@ -1229,9 +1229,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(NearClip, "NearClip");
                     }
-                    if (printMask?.FlickerPeriod ?? true)
+                    if (printMask?.FlickerFrequency ?? true)
                     {
-                        sb.AppendItem(FlickerPeriod, "FlickerPeriod");
+                        sb.AppendItem(FlickerFrequency, "FlickerFrequency");
                     }
                     if (printMask?.FlickerIntensityAmplitude ?? true)
                     {
@@ -1356,7 +1356,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? FalloffExponent;
             public Exception? FOV;
             public Exception? NearClip;
-            public Exception? FlickerPeriod;
+            public Exception? FlickerFrequency;
             public Exception? FlickerIntensityAmplitude;
             public Exception? FlickerMovementAmplitude;
             public Exception? ShadowOffset;
@@ -1428,8 +1428,8 @@ namespace Mutagen.Bethesda.Starfield
                         return FOV;
                     case Light_FieldIndex.NearClip:
                         return NearClip;
-                    case Light_FieldIndex.FlickerPeriod:
-                        return FlickerPeriod;
+                    case Light_FieldIndex.FlickerFrequency:
+                        return FlickerFrequency;
                     case Light_FieldIndex.FlickerIntensityAmplitude:
                         return FlickerIntensityAmplitude;
                     case Light_FieldIndex.FlickerMovementAmplitude:
@@ -1546,8 +1546,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Light_FieldIndex.NearClip:
                         this.NearClip = ex;
                         break;
-                    case Light_FieldIndex.FlickerPeriod:
-                        this.FlickerPeriod = ex;
+                    case Light_FieldIndex.FlickerFrequency:
+                        this.FlickerFrequency = ex;
                         break;
                     case Light_FieldIndex.FlickerIntensityAmplitude:
                         this.FlickerIntensityAmplitude = ex;
@@ -1689,8 +1689,8 @@ namespace Mutagen.Bethesda.Starfield
                     case Light_FieldIndex.NearClip:
                         this.NearClip = (Exception?)obj;
                         break;
-                    case Light_FieldIndex.FlickerPeriod:
-                        this.FlickerPeriod = (Exception?)obj;
+                    case Light_FieldIndex.FlickerFrequency:
+                        this.FlickerFrequency = (Exception?)obj;
                         break;
                     case Light_FieldIndex.FlickerIntensityAmplitude:
                         this.FlickerIntensityAmplitude = (Exception?)obj;
@@ -1790,7 +1790,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (FalloffExponent != null) return true;
                 if (FOV != null) return true;
                 if (NearClip != null) return true;
-                if (FlickerPeriod != null) return true;
+                if (FlickerFrequency != null) return true;
                 if (FlickerIntensityAmplitude != null) return true;
                 if (FlickerMovementAmplitude != null) return true;
                 if (ShadowOffset != null) return true;
@@ -1936,7 +1936,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(NearClip, "NearClip");
                 }
                 {
-                    sb.AppendItem(FlickerPeriod, "FlickerPeriod");
+                    sb.AppendItem(FlickerFrequency, "FlickerFrequency");
                 }
                 {
                     sb.AppendItem(FlickerIntensityAmplitude, "FlickerIntensityAmplitude");
@@ -2025,7 +2025,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.FalloffExponent = this.FalloffExponent.Combine(rhs.FalloffExponent);
                 ret.FOV = this.FOV.Combine(rhs.FOV);
                 ret.NearClip = this.NearClip.Combine(rhs.NearClip);
-                ret.FlickerPeriod = this.FlickerPeriod.Combine(rhs.FlickerPeriod);
+                ret.FlickerFrequency = this.FlickerFrequency.Combine(rhs.FlickerFrequency);
                 ret.FlickerIntensityAmplitude = this.FlickerIntensityAmplitude.Combine(rhs.FlickerIntensityAmplitude);
                 ret.FlickerMovementAmplitude = this.FlickerMovementAmplitude.Combine(rhs.FlickerMovementAmplitude);
                 ret.ShadowOffset = this.ShadowOffset.Combine(rhs.ShadowOffset);
@@ -2091,7 +2091,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool FalloffExponent;
             public bool FOV;
             public bool NearClip;
-            public bool FlickerPeriod;
+            public bool FlickerFrequency;
             public bool FlickerIntensityAmplitude;
             public bool FlickerMovementAmplitude;
             public bool ShadowOffset;
@@ -2135,7 +2135,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.FalloffExponent = defaultOn;
                 this.FOV = defaultOn;
                 this.NearClip = defaultOn;
-                this.FlickerPeriod = defaultOn;
+                this.FlickerFrequency = defaultOn;
                 this.FlickerIntensityAmplitude = defaultOn;
                 this.FlickerMovementAmplitude = defaultOn;
                 this.ShadowOffset = defaultOn;
@@ -2181,7 +2181,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((FalloffExponent, null));
                 ret.Add((FOV, null));
                 ret.Add((NearClip, null));
-                ret.Add((FlickerPeriod, null));
+                ret.Add((FlickerFrequency, null));
                 ret.Add((FlickerIntensityAmplitude, null));
                 ret.Add((FlickerMovementAmplitude, null));
                 ret.Add((ShadowOffset, null));
@@ -2414,7 +2414,7 @@ namespace Mutagen.Bethesda.Starfield
         new Single FalloffExponent { get; set; }
         new Single FOV { get; set; }
         new Single NearClip { get; set; }
-        new Single FlickerPeriod { get; set; }
+        new Single FlickerFrequency { get; set; }
         new Single FlickerIntensityAmplitude { get; set; }
         new Single FlickerMovementAmplitude { get; set; }
         new Single ShadowOffset { get; set; }
@@ -2525,7 +2525,7 @@ namespace Mutagen.Bethesda.Starfield
         Single FalloffExponent { get; }
         Single FOV { get; }
         Single NearClip { get; }
-        Single FlickerPeriod { get; }
+        Single FlickerFrequency { get; }
         Single FlickerIntensityAmplitude { get; }
         Single FlickerMovementAmplitude { get; }
         Single ShadowOffset { get; }
@@ -2752,7 +2752,7 @@ namespace Mutagen.Bethesda.Starfield
         FalloffExponent = 27,
         FOV = 28,
         NearClip = 29,
-        FlickerPeriod = 30,
+        FlickerFrequency = 30,
         FlickerIntensityAmplitude = 31,
         FlickerMovementAmplitude = 32,
         ShadowOffset = 33,
@@ -2920,7 +2920,7 @@ namespace Mutagen.Bethesda.Starfield
             item.FalloffExponent = Light.FalloffExponentDefault;
             item.FOV = Light.FOVDefault;
             item.NearClip = default(Single);
-            item.FlickerPeriod = default(Single);
+            item.FlickerFrequency = default(Single);
             item.FlickerIntensityAmplitude = default(Single);
             item.FlickerMovementAmplitude = default(Single);
             item.ShadowOffset = default(Single);
@@ -3127,7 +3127,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.FalloffExponent = item.FalloffExponent.EqualsWithin(rhs.FalloffExponent);
             ret.FOV = item.FOV.EqualsWithin(rhs.FOV);
             ret.NearClip = item.NearClip.EqualsWithin(rhs.NearClip);
-            ret.FlickerPeriod = item.FlickerPeriod.EqualsWithin(rhs.FlickerPeriod);
+            ret.FlickerFrequency = item.FlickerFrequency.EqualsWithin(rhs.FlickerFrequency);
             ret.FlickerIntensityAmplitude = item.FlickerIntensityAmplitude.EqualsWithin(rhs.FlickerIntensityAmplitude);
             ret.FlickerMovementAmplitude = item.FlickerMovementAmplitude.EqualsWithin(rhs.FlickerMovementAmplitude);
             ret.ShadowOffset = item.ShadowOffset.EqualsWithin(rhs.ShadowOffset);
@@ -3323,9 +3323,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.NearClip, "NearClip");
             }
-            if (printMask?.FlickerPeriod ?? true)
+            if (printMask?.FlickerFrequency ?? true)
             {
-                sb.AppendItem(item.FlickerPeriod, "FlickerPeriod");
+                sb.AppendItem(item.FlickerFrequency, "FlickerFrequency");
             }
             if (printMask?.FlickerIntensityAmplitude ?? true)
             {
@@ -3588,9 +3588,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.NearClip.EqualsWithin(rhs.NearClip)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Light_FieldIndex.FlickerPeriod) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Light_FieldIndex.FlickerFrequency) ?? true))
             {
-                if (!lhs.FlickerPeriod.EqualsWithin(rhs.FlickerPeriod)) return false;
+                if (!lhs.FlickerFrequency.EqualsWithin(rhs.FlickerFrequency)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Light_FieldIndex.FlickerIntensityAmplitude) ?? true))
             {
@@ -3788,7 +3788,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.FalloffExponent);
             hash.Add(item.FOV);
             hash.Add(item.NearClip);
-            hash.Add(item.FlickerPeriod);
+            hash.Add(item.FlickerFrequency);
             hash.Add(item.FlickerIntensityAmplitude);
             hash.Add(item.FlickerMovementAmplitude);
             hash.Add(item.ShadowOffset);
@@ -4315,9 +4315,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.NearClip = rhs.NearClip;
             }
-            if ((copyMask?.GetShouldTranslate((int)Light_FieldIndex.FlickerPeriod) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Light_FieldIndex.FlickerFrequency) ?? true))
             {
-                item.FlickerPeriod = rhs.FlickerPeriod;
+                item.FlickerFrequency = rhs.FlickerFrequency;
             }
             if ((copyMask?.GetShouldTranslate((int)Light_FieldIndex.FlickerIntensityAmplitude) ?? true))
             {
@@ -4811,7 +4811,7 @@ namespace Mutagen.Bethesda.Starfield
                     item: item.NearClip);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.FlickerPeriod);
+                    item: item.FlickerFrequency);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.FlickerIntensityAmplitude);
@@ -5142,8 +5142,8 @@ namespace Mutagen.Bethesda.Starfield
                     item.NearClip = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FlickerPeriod");
-                    item.FlickerPeriod = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FlickerFrequency");
+                    item.FlickerFrequency = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FlickerIntensityAmplitude");
@@ -5436,10 +5436,10 @@ namespace Mutagen.Bethesda.Starfield
         private bool _NearClip_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _NearClipLocation + 1 >= 4;
         public Single NearClip => _NearClip_IsSet ? _recordData.Slice(_NearClipLocation, 4).Float() : default(Single);
         #endregion
-        #region FlickerPeriod
-        private int _FlickerPeriodLocation => _DAT2Location!.Value.Min + 0x1C;
-        private bool _FlickerPeriod_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _FlickerPeriodLocation + 1 >= 4;
-        public Single FlickerPeriod => _FlickerPeriod_IsSet ? _recordData.Slice(_FlickerPeriodLocation, 4).Float() : default(Single);
+        #region FlickerFrequency
+        private int _FlickerFrequencyLocation => _DAT2Location!.Value.Min + 0x1C;
+        private bool _FlickerFrequency_IsSet => _DAT2Location.HasValue && _DAT2Location!.Value.Max - _FlickerFrequencyLocation + 1 >= 4;
+        public Single FlickerFrequency => _FlickerFrequency_IsSet ? _recordData.Slice(_FlickerFrequencyLocation, 4).Float() : default(Single);
         #endregion
         #region FlickerIntensityAmplitude
         private int _FlickerIntensityAmplitudeLocation => _DAT2Location!.Value.Min + 0x20;

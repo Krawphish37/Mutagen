@@ -1183,9 +1183,9 @@ namespace Mutagen.Bethesda.Fallout3
             MutagenWriter writer,
             TypedWriteParams translationParams)
         {
-            Int32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+            Int32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.RankNumber,
+                item: item.RankNumber ?? default,
                 header: translationParams.ConvertToCustom(RecordTypes.RNAM));
             GenderedItemBinaryTranslation.Write(
                 writer: writer,

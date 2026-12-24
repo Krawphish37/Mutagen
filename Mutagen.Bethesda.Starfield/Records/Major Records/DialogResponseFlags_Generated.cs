@@ -1019,7 +1019,7 @@ namespace Mutagen.Bethesda.Starfield
             IDialogResponseFlagsGetter item,
             MutagenWriter writer)
         {
-            writer.Write(item.Flags, length: 2);
+            writer.Write(item.Flags);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.ResetHours,

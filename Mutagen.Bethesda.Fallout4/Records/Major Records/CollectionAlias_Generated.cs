@@ -1031,9 +1031,9 @@ namespace Mutagen.Bethesda.Fallout4
                 writer: writer,
                 item: item.AliasID,
                 header: translationParams.ConvertToCustom(RecordTypes.ALCS));
-            ByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+            ByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.MaxInitialFillCount,
+                item: item.MaxInitialFillCount ?? default,
                 header: translationParams.ConvertToCustom(RecordTypes.ALMI));
         }
 

@@ -1280,7 +1280,7 @@ namespace Mutagen.Bethesda.Starfield
             MutagenWriter writer,
             TypedWriteParams translationParams)
         {
-            StringBinaryTranslation.Instance.WriteNullable(
+            StringBinaryTranslation.Instance.WriteOrBlank(
                 writer: writer,
                 item: item.Text,
                 header: translationParams.ConvertToCustom(RecordTypes.ITXT),

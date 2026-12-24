@@ -183,17 +183,17 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
 
         #endregion
-        #region UnusedConditions
+        #region EventConditions
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<Condition>? _UnusedConditions;
-        public ExtendedList<Condition>? UnusedConditions
+        private ExtendedList<Condition>? _EventConditions;
+        public ExtendedList<Condition>? EventConditions
         {
-            get => this._UnusedConditions;
-            set => this._UnusedConditions = value;
+            get => this._EventConditions;
+            set => this._EventConditions = value;
         }
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<IConditionGetter>? IQuestGetter.UnusedConditions => _UnusedConditions;
+        IReadOnlyList<IConditionGetter>? IQuestGetter.EventConditions => _EventConditions;
         #endregion
 
         #endregion
@@ -346,7 +346,7 @@ namespace Mutagen.Bethesda.Fallout4
                 this.TextDisplayGlobals = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.Filter = initialValue;
                 this.DialogConditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(initialValue, []);
-                this.UnusedConditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(initialValue, []);
+                this.EventConditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(initialValue, []);
                 this.Stages = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, QuestStage.Mask<TItem>?>>?>(initialValue, []);
                 this.Objectives = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, QuestObjective.Mask<TItem>?>>?>(initialValue, []);
                 this.NextAliasID = initialValue;
@@ -381,7 +381,7 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem TextDisplayGlobals,
                 TItem Filter,
                 TItem DialogConditions,
-                TItem UnusedConditions,
+                TItem EventConditions,
                 TItem Stages,
                 TItem Objectives,
                 TItem NextAliasID,
@@ -415,7 +415,7 @@ namespace Mutagen.Bethesda.Fallout4
                 this.TextDisplayGlobals = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(TextDisplayGlobals, []);
                 this.Filter = Filter;
                 this.DialogConditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(DialogConditions, []);
-                this.UnusedConditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(UnusedConditions, []);
+                this.EventConditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(EventConditions, []);
                 this.Stages = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, QuestStage.Mask<TItem>?>>?>(Stages, []);
                 this.Objectives = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, QuestObjective.Mask<TItem>?>>?>(Objectives, []);
                 this.NextAliasID = NextAliasID;
@@ -448,7 +448,7 @@ namespace Mutagen.Bethesda.Fallout4
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? TextDisplayGlobals;
             public TItem Filter;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>? DialogConditions;
-            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>? UnusedConditions;
+            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>? EventConditions;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, QuestStage.Mask<TItem>?>>?>? Stages;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, QuestObjective.Mask<TItem>?>>?>? Objectives;
             public TItem NextAliasID;
@@ -483,7 +483,7 @@ namespace Mutagen.Bethesda.Fallout4
                 if (!object.Equals(this.TextDisplayGlobals, rhs.TextDisplayGlobals)) return false;
                 if (!object.Equals(this.Filter, rhs.Filter)) return false;
                 if (!object.Equals(this.DialogConditions, rhs.DialogConditions)) return false;
-                if (!object.Equals(this.UnusedConditions, rhs.UnusedConditions)) return false;
+                if (!object.Equals(this.EventConditions, rhs.EventConditions)) return false;
                 if (!object.Equals(this.Stages, rhs.Stages)) return false;
                 if (!object.Equals(this.Objectives, rhs.Objectives)) return false;
                 if (!object.Equals(this.NextAliasID, rhs.NextAliasID)) return false;
@@ -510,7 +510,7 @@ namespace Mutagen.Bethesda.Fallout4
                 hash.Add(this.TextDisplayGlobals);
                 hash.Add(this.Filter);
                 hash.Add(this.DialogConditions);
-                hash.Add(this.UnusedConditions);
+                hash.Add(this.EventConditions);
                 hash.Add(this.Stages);
                 hash.Add(this.Objectives);
                 hash.Add(this.NextAliasID);
@@ -571,12 +571,12 @@ namespace Mutagen.Bethesda.Fallout4
                         }
                     }
                 }
-                if (this.UnusedConditions != null)
+                if (this.EventConditions != null)
                 {
-                    if (!eval(this.UnusedConditions.Overall)) return false;
-                    if (this.UnusedConditions.Specific != null)
+                    if (!eval(this.EventConditions.Overall)) return false;
+                    if (this.EventConditions.Specific != null)
                     {
-                        foreach (var item in this.UnusedConditions.Specific)
+                        foreach (var item in this.EventConditions.Specific)
                         {
                             if (!eval(item.Overall)) return false;
                             if (item.Specific != null && !item.Specific.All(eval)) return false;
@@ -707,12 +707,12 @@ namespace Mutagen.Bethesda.Fallout4
                         }
                     }
                 }
-                if (this.UnusedConditions != null)
+                if (this.EventConditions != null)
                 {
-                    if (eval(this.UnusedConditions.Overall)) return true;
-                    if (this.UnusedConditions.Specific != null)
+                    if (eval(this.EventConditions.Overall)) return true;
+                    if (this.EventConditions.Specific != null)
                     {
-                        foreach (var item in this.UnusedConditions.Specific)
+                        foreach (var item in this.EventConditions.Specific)
                         {
                             if (!eval(item.Overall)) return false;
                             if (item.Specific != null && !item.Specific.All(eval)) return false;
@@ -848,14 +848,14 @@ namespace Mutagen.Bethesda.Fallout4
                         }
                     }
                 }
-                if (UnusedConditions != null)
+                if (EventConditions != null)
                 {
-                    obj.UnusedConditions = new MaskItem<R, IEnumerable<MaskItemIndexed<R, Condition.Mask<R>?>>?>(eval(this.UnusedConditions.Overall), []);
-                    if (UnusedConditions.Specific != null)
+                    obj.EventConditions = new MaskItem<R, IEnumerable<MaskItemIndexed<R, Condition.Mask<R>?>>?>(eval(this.EventConditions.Overall), []);
+                    if (EventConditions.Specific != null)
                     {
                         var l = new List<MaskItemIndexed<R, Condition.Mask<R>?>>();
-                        obj.UnusedConditions.Specific = l;
-                        foreach (var item in UnusedConditions.Specific)
+                        obj.EventConditions.Specific = l;
+                        foreach (var item in EventConditions.Specific)
                         {
                             MaskItemIndexed<R, Condition.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, Condition.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
                             if (mask == null) continue;
@@ -1045,16 +1045,16 @@ namespace Mutagen.Bethesda.Fallout4
                             }
                         }
                     }
-                    if ((printMask?.UnusedConditions?.Overall ?? true)
-                        && UnusedConditions is {} UnusedConditionsItem)
+                    if ((printMask?.EventConditions?.Overall ?? true)
+                        && EventConditions is {} EventConditionsItem)
                     {
-                        sb.AppendLine("UnusedConditions =>");
+                        sb.AppendLine("EventConditions =>");
                         using (sb.Brace())
                         {
-                            sb.AppendItem(UnusedConditionsItem.Overall);
-                            if (UnusedConditionsItem.Specific != null)
+                            sb.AppendItem(EventConditionsItem.Overall);
+                            if (EventConditionsItem.Specific != null)
                             {
-                                foreach (var subItem in UnusedConditionsItem.Specific)
+                                foreach (var subItem in EventConditionsItem.Specific)
                                 {
                                     using (sb.Brace())
                                     {
@@ -1222,7 +1222,7 @@ namespace Mutagen.Bethesda.Fallout4
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? TextDisplayGlobals;
             public Exception? Filter;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>? DialogConditions;
-            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>? UnusedConditions;
+            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>? EventConditions;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, QuestStage.ErrorMask?>>?>? Stages;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, QuestObjective.ErrorMask?>>?>? Objectives;
             public Exception? NextAliasID;
@@ -1261,8 +1261,8 @@ namespace Mutagen.Bethesda.Fallout4
                         return Filter;
                     case Quest_FieldIndex.DialogConditions:
                         return DialogConditions;
-                    case Quest_FieldIndex.UnusedConditions:
-                        return UnusedConditions;
+                    case Quest_FieldIndex.EventConditions:
+                        return EventConditions;
                     case Quest_FieldIndex.Stages:
                         return Stages;
                     case Quest_FieldIndex.Objectives:
@@ -1324,8 +1324,8 @@ namespace Mutagen.Bethesda.Fallout4
                     case Quest_FieldIndex.DialogConditions:
                         this.DialogConditions = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>(ex, null);
                         break;
-                    case Quest_FieldIndex.UnusedConditions:
-                        this.UnusedConditions = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>(ex, null);
+                    case Quest_FieldIndex.EventConditions:
+                        this.EventConditions = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>(ex, null);
                         break;
                     case Quest_FieldIndex.Stages:
                         this.Stages = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, QuestStage.ErrorMask?>>?>(ex, null);
@@ -1401,8 +1401,8 @@ namespace Mutagen.Bethesda.Fallout4
                     case Quest_FieldIndex.DialogConditions:
                         this.DialogConditions = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>)obj;
                         break;
-                    case Quest_FieldIndex.UnusedConditions:
-                        this.UnusedConditions = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>)obj;
+                    case Quest_FieldIndex.EventConditions:
+                        this.EventConditions = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>)obj;
                         break;
                     case Quest_FieldIndex.Stages:
                         this.Stages = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, QuestStage.ErrorMask?>>?>)obj;
@@ -1458,7 +1458,7 @@ namespace Mutagen.Bethesda.Fallout4
                 if (TextDisplayGlobals != null) return true;
                 if (Filter != null) return true;
                 if (DialogConditions != null) return true;
-                if (UnusedConditions != null) return true;
+                if (EventConditions != null) return true;
                 if (Stages != null) return true;
                 if (Objectives != null) return true;
                 if (NextAliasID != null) return true;
@@ -1552,15 +1552,15 @@ namespace Mutagen.Bethesda.Fallout4
                         }
                     }
                 }
-                if (UnusedConditions is {} UnusedConditionsItem)
+                if (EventConditions is {} EventConditionsItem)
                 {
-                    sb.AppendLine("UnusedConditions =>");
+                    sb.AppendLine("EventConditions =>");
                     using (sb.Brace())
                     {
-                        sb.AppendItem(UnusedConditionsItem.Overall);
-                        if (UnusedConditionsItem.Specific != null)
+                        sb.AppendItem(EventConditionsItem.Overall);
+                        if (EventConditionsItem.Specific != null)
                         {
-                            foreach (var subItem in UnusedConditionsItem.Specific)
+                            foreach (var subItem in EventConditionsItem.Specific)
                             {
                                 using (sb.Brace())
                                 {
@@ -1713,7 +1713,7 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.TextDisplayGlobals = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.TextDisplayGlobals?.Overall, rhs.TextDisplayGlobals?.Overall), Noggog.ExceptionExt.Combine(this.TextDisplayGlobals?.Specific, rhs.TextDisplayGlobals?.Specific));
                 ret.Filter = this.Filter.Combine(rhs.Filter);
                 ret.DialogConditions = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.DialogConditions?.Overall, rhs.DialogConditions?.Overall), Noggog.ExceptionExt.Combine(this.DialogConditions?.Specific, rhs.DialogConditions?.Specific));
-                ret.UnusedConditions = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.UnusedConditions?.Overall, rhs.UnusedConditions?.Overall), Noggog.ExceptionExt.Combine(this.UnusedConditions?.Specific, rhs.UnusedConditions?.Specific));
+                ret.EventConditions = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.EventConditions?.Overall, rhs.EventConditions?.Overall), Noggog.ExceptionExt.Combine(this.EventConditions?.Specific, rhs.EventConditions?.Specific));
                 ret.Stages = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, QuestStage.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Stages?.Overall, rhs.Stages?.Overall), Noggog.ExceptionExt.Combine(this.Stages?.Specific, rhs.Stages?.Specific));
                 ret.Objectives = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, QuestObjective.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Objectives?.Overall, rhs.Objectives?.Overall), Noggog.ExceptionExt.Combine(this.Objectives?.Specific, rhs.Objectives?.Specific));
                 ret.NextAliasID = this.NextAliasID.Combine(rhs.NextAliasID);
@@ -1757,7 +1757,7 @@ namespace Mutagen.Bethesda.Fallout4
             public bool TextDisplayGlobals;
             public bool Filter;
             public Condition.TranslationMask? DialogConditions;
-            public Condition.TranslationMask? UnusedConditions;
+            public Condition.TranslationMask? EventConditions;
             public QuestStage.TranslationMask? Stages;
             public QuestObjective.TranslationMask? Objectives;
             public bool NextAliasID;
@@ -1806,7 +1806,7 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((TextDisplayGlobals, null));
                 ret.Add((Filter, null));
                 ret.Add((DialogConditions == null ? DefaultOn : !DialogConditions.GetCrystal().CopyNothing, DialogConditions?.GetCrystal()));
-                ret.Add((UnusedConditions == null ? DefaultOn : !UnusedConditions.GetCrystal().CopyNothing, UnusedConditions?.GetCrystal()));
+                ret.Add((EventConditions == null ? DefaultOn : !EventConditions.GetCrystal().CopyNothing, EventConditions?.GetCrystal()));
                 ret.Add((Stages == null ? DefaultOn : !Stages.GetCrystal().CopyNothing, Stages?.GetCrystal()));
                 ret.Add((Objectives == null ? DefaultOn : !Objectives.GetCrystal().CopyNothing, Objectives?.GetCrystal()));
                 ret.Add((NextAliasID, null));
@@ -2035,7 +2035,7 @@ namespace Mutagen.Bethesda.Fallout4
         new ExtendedList<IFormLinkGetter<IGlobalGetter>> TextDisplayGlobals { get; }
         new String? Filter { get; set; }
         new ExtendedList<Condition> DialogConditions { get; }
-        new ExtendedList<Condition>? UnusedConditions { get; set; }
+        new ExtendedList<Condition>? EventConditions { get; set; }
         new ExtendedList<QuestStage> Stages { get; }
         new ExtendedList<QuestObjective> Objectives { get; }
         new UInt32? NextAliasID { get; set; }
@@ -2096,7 +2096,7 @@ namespace Mutagen.Bethesda.Fallout4
         IReadOnlyList<IFormLinkGetter<IGlobalGetter>> TextDisplayGlobals { get; }
         String? Filter { get; }
         IReadOnlyList<IConditionGetter> DialogConditions { get; }
-        IReadOnlyList<IConditionGetter>? UnusedConditions { get; }
+        IReadOnlyList<IConditionGetter>? EventConditions { get; }
         IReadOnlyList<IQuestStageGetter> Stages { get; }
         IReadOnlyList<IQuestObjectiveGetter> Objectives { get; }
         UInt32? NextAliasID { get; }
@@ -2527,7 +2527,7 @@ namespace Mutagen.Bethesda.Fallout4
         TextDisplayGlobals = 16,
         Filter = 17,
         DialogConditions = 18,
-        UnusedConditions = 19,
+        EventConditions = 19,
         Stages = 20,
         Objectives = 21,
         NextAliasID = 22,
@@ -2740,7 +2740,7 @@ namespace Mutagen.Bethesda.Fallout4
             item.TextDisplayGlobals.Clear();
             item.Filter = default;
             item.DialogConditions.Clear();
-            item.UnusedConditions = null;
+            item.EventConditions = null;
             item.Stages.Clear();
             item.Objectives.Clear();
             item.NextAliasID = default;
@@ -2775,7 +2775,7 @@ namespace Mutagen.Bethesda.Fallout4
             obj.QuestCompletionXp.Relink(mapping);
             obj.TextDisplayGlobals.RemapLinks(mapping);
             obj.DialogConditions.RemapLinks(mapping);
-            obj.UnusedConditions?.RemapLinks(mapping);
+            obj.EventConditions?.RemapLinks(mapping);
             obj.Stages.RemapLinks(mapping);
             obj.Objectives.RemapLinks(mapping);
             obj.Aliases?.RemapLinks(mapping);
@@ -3053,8 +3053,8 @@ namespace Mutagen.Bethesda.Fallout4
                 rhs.DialogConditions,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
-            ret.UnusedConditions = item.UnusedConditions.CollectionEqualsHelper(
-                rhs.UnusedConditions,
+            ret.EventConditions = item.EventConditions.CollectionEqualsHelper(
+                rhs.EventConditions,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
             ret.Stages = item.Stages.CollectionEqualsHelper(
@@ -3197,13 +3197,13 @@ namespace Mutagen.Bethesda.Fallout4
                     }
                 }
             }
-            if ((printMask?.UnusedConditions?.Overall ?? true)
-                && item.UnusedConditions is {} UnusedConditionsItem)
+            if ((printMask?.EventConditions?.Overall ?? true)
+                && item.EventConditions is {} EventConditionsItem)
             {
-                sb.AppendLine("UnusedConditions =>");
+                sb.AppendLine("EventConditions =>");
                 using (sb.Brace())
                 {
-                    foreach (var subItem in UnusedConditionsItem)
+                    foreach (var subItem in EventConditionsItem)
                     {
                         using (sb.Brace())
                         {
@@ -3430,9 +3430,9 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 if (!lhs.DialogConditions.SequenceEqual(rhs.DialogConditions, (l, r) => ((ConditionCommon)((IConditionGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)Quest_FieldIndex.DialogConditions)))) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Quest_FieldIndex.UnusedConditions) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Quest_FieldIndex.EventConditions) ?? true))
             {
-                if (!lhs.UnusedConditions.SequenceEqualNullable(rhs.UnusedConditions, (l, r) => ((ConditionCommon)((IConditionGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)Quest_FieldIndex.UnusedConditions)))) return false;
+                if (!lhs.EventConditions.SequenceEqualNullable(rhs.EventConditions, (l, r) => ((ConditionCommon)((IConditionGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)Quest_FieldIndex.EventConditions)))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Quest_FieldIndex.Stages) ?? true))
             {
@@ -3540,9 +3540,9 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 hash.Add(subItem);
             }
-            if (item.UnusedConditions is {} UnusedConditionsitem)
+            if (item.EventConditions is {} EventConditionsitem)
             {
-                foreach (var subItem in UnusedConditionsitem)
+                foreach (var subItem in EventConditionsitem)
                 {
                     hash.Add(subItem);
                 }
@@ -3642,9 +3642,9 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 yield return FormLinkInformation.Factory(item);
             }
-            if (obj.UnusedConditions is {} UnusedConditionsItem)
+            if (obj.EventConditions is {} EventConditionsItem)
             {
-                foreach (var item in UnusedConditionsItem.WhereCastable<IConditionGetter, IFormLinkContainerGetter>()
+                foreach (var item in EventConditionsItem.WhereCastable<IConditionGetter, IFormLinkContainerGetter>()
                     .SelectMany((f) => f.EnumerateFormLinks(iterateNestedRecords)))
                 {
                     yield return FormLinkInformation.Factory(item);
@@ -3893,7 +3893,7 @@ namespace Mutagen.Bethesda.Fallout4
                     parent: curContext,
                     getOrAddAsOverride: (m, r) =>
                     {
-                        var parent = getOrAddAsOverride(m, linkCache.Resolve<IQuestGetter>(obj.FormKey));
+                        var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<IQuestGetter>(obj.FormKey));
                         var ret = parent.DialogBranches.FirstOrDefault(x => x.FormKey == r.FormKey);
                         if (ret != null) return ret;
                         ret = (DialogBranch)((IDialogBranchGetter)r).DeepCopy();
@@ -3903,7 +3903,7 @@ namespace Mutagen.Bethesda.Fallout4
                     duplicateInto: (m, r, e, f) =>
                     {
                         var dup = (DialogBranch)((IDialogBranchGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                        getOrAddAsOverride(m, linkCache.Resolve<IQuestGetter>(obj.FormKey)).DialogBranches.Add(dup);
+                        getOrAddAsOverride(m, linkCache.ResolveWhole<IQuestGetter>(obj.FormKey)).DialogBranches.Add(dup);
                         return dup;
                     });
             }
@@ -3915,7 +3915,7 @@ namespace Mutagen.Bethesda.Fallout4
                     parent: curContext,
                     getOrAddAsOverride: (m, r) =>
                     {
-                        var parent = getOrAddAsOverride(m, linkCache.Resolve<IQuestGetter>(obj.FormKey));
+                        var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<IQuestGetter>(obj.FormKey));
                         var ret = parent.DialogTopics.FirstOrDefault(x => x.FormKey == r.FormKey);
                         if (ret != null) return ret;
                         ret = (DialogTopic)((IDialogTopicGetter)r).DeepCopy(ModContextExt.DialogTopicCopyMask);
@@ -3925,7 +3925,7 @@ namespace Mutagen.Bethesda.Fallout4
                     duplicateInto: (m, r, e, f) =>
                     {
                         var dup = (DialogTopic)((IDialogTopicGetter)r).Duplicate(f ?? m.GetNextFormKey(e), ModContextExt.DialogTopicCopyMask);
-                        getOrAddAsOverride(m, linkCache.Resolve<IQuestGetter>(obj.FormKey)).DialogTopics.Add(dup);
+                        getOrAddAsOverride(m, linkCache.ResolveWhole<IQuestGetter>(obj.FormKey)).DialogTopics.Add(dup);
                         return dup;
                     });
                 foreach (var item in ((DialogTopicCommon)((IDialogTopicGetter)subItem).CommonInstance()!).EnumerateMajorRecordContexts(
@@ -3935,7 +3935,7 @@ namespace Mutagen.Bethesda.Fallout4
                     parent: curContext,
                     getOrAddAsOverride: (m, r) =>
                     {
-                        var parent = getOrAddAsOverride(m, linkCache.Resolve<IQuestGetter>(obj.FormKey));
+                        var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<IQuestGetter>(obj.FormKey));
                         var ret = parent.DialogTopics.FirstOrDefault(x => x.FormKey == r.FormKey);
                         if (ret != null) return ret;
                         ret = (DialogTopic)((IDialogTopicGetter)r).DeepCopy(ModContextExt.DialogTopicCopyMask);
@@ -3945,7 +3945,7 @@ namespace Mutagen.Bethesda.Fallout4
                     duplicateInto: (m, r, e, f) =>
                     {
                         var dup = (DialogTopic)((IDialogTopicGetter)r).Duplicate(f ?? m.GetNextFormKey(e), ModContextExt.DialogTopicCopyMask);
-                        getOrAddAsOverride(m, linkCache.Resolve<IQuestGetter>(obj.FormKey)).DialogTopics.Add(dup);
+                        getOrAddAsOverride(m, linkCache.ResolveWhole<IQuestGetter>(obj.FormKey)).DialogTopics.Add(dup);
                         return dup;
                     }))
                 {
@@ -3960,7 +3960,7 @@ namespace Mutagen.Bethesda.Fallout4
                     parent: curContext,
                     getOrAddAsOverride: (m, r) =>
                     {
-                        var parent = getOrAddAsOverride(m, linkCache.Resolve<IQuestGetter>(obj.FormKey));
+                        var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<IQuestGetter>(obj.FormKey));
                         var ret = parent.Scenes.FirstOrDefault(x => x.FormKey == r.FormKey);
                         if (ret != null) return ret;
                         ret = (Scene)((ISceneGetter)r).DeepCopy();
@@ -3970,7 +3970,7 @@ namespace Mutagen.Bethesda.Fallout4
                     duplicateInto: (m, r, e, f) =>
                     {
                         var dup = (Scene)((ISceneGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                        getOrAddAsOverride(m, linkCache.Resolve<IQuestGetter>(obj.FormKey)).Scenes.Add(dup);
+                        getOrAddAsOverride(m, linkCache.ResolveWhole<IQuestGetter>(obj.FormKey)).Scenes.Add(dup);
                         return dup;
                     });
             }
@@ -4045,7 +4045,7 @@ namespace Mutagen.Bethesda.Fallout4
                                 parent: curContext,
                                 getOrAddAsOverride: (m, r) =>
                                 {
-                                    var parent = getOrAddAsOverride(m, linkCache.Resolve<IQuestGetter>(obj.FormKey));
+                                    var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<IQuestGetter>(obj.FormKey));
                                     var ret = parent.DialogBranches.FirstOrDefault(x => x.FormKey == r.FormKey);
                                     if (ret != null) return ret;
                                     ret = (DialogBranch)((IDialogBranchGetter)r).DeepCopy();
@@ -4055,7 +4055,7 @@ namespace Mutagen.Bethesda.Fallout4
                                 duplicateInto: (m, r, e, f) =>
                                 {
                                     var dup = (DialogBranch)((IDialogBranchGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                    getOrAddAsOverride(m, linkCache.Resolve<IQuestGetter>(obj.FormKey)).DialogBranches.Add(dup);
+                                    getOrAddAsOverride(m, linkCache.ResolveWhole<IQuestGetter>(obj.FormKey)).DialogBranches.Add(dup);
                                     return dup;
                                 });
                         }
@@ -4075,7 +4075,7 @@ namespace Mutagen.Bethesda.Fallout4
                                 parent: curContext,
                                 getOrAddAsOverride: (m, r) =>
                                 {
-                                    var parent = getOrAddAsOverride(m, linkCache.Resolve<IQuestGetter>(obj.FormKey));
+                                    var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<IQuestGetter>(obj.FormKey));
                                     var ret = parent.DialogTopics.FirstOrDefault(x => x.FormKey == r.FormKey);
                                     if (ret != null) return ret;
                                     ret = (DialogTopic)((IDialogTopicGetter)r).DeepCopy(ModContextExt.DialogTopicCopyMask);
@@ -4085,7 +4085,7 @@ namespace Mutagen.Bethesda.Fallout4
                                 duplicateInto: (m, r, e, f) =>
                                 {
                                     var dup = (DialogTopic)((IDialogTopicGetter)r).Duplicate(f ?? m.GetNextFormKey(e), ModContextExt.DialogTopicCopyMask);
-                                    getOrAddAsOverride(m, linkCache.Resolve<IQuestGetter>(obj.FormKey)).DialogTopics.Add(dup);
+                                    getOrAddAsOverride(m, linkCache.ResolveWhole<IQuestGetter>(obj.FormKey)).DialogTopics.Add(dup);
                                     return dup;
                                 });
                         }
@@ -4098,7 +4098,7 @@ namespace Mutagen.Bethesda.Fallout4
                             throwIfUnknown: false,
                             getOrAddAsOverride: (m, r) =>
                             {
-                                var parent = getOrAddAsOverride(m, linkCache.Resolve<IQuestGetter>(obj.FormKey));
+                                var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<IQuestGetter>(obj.FormKey));
                                 var ret = parent.DialogTopics.FirstOrDefault(x => x.FormKey == r.FormKey);
                                 if (ret != null) return ret;
                                 ret = (DialogTopic)((IDialogTopicGetter)r).DeepCopy(ModContextExt.DialogTopicCopyMask);
@@ -4108,7 +4108,7 @@ namespace Mutagen.Bethesda.Fallout4
                             duplicateInto: (m, r, e, f) =>
                             {
                                 var dup = (DialogTopic)((IDialogTopicGetter)r).Duplicate(f ?? m.GetNextFormKey(e), ModContextExt.DialogTopicCopyMask);
-                                getOrAddAsOverride(m, linkCache.Resolve<IQuestGetter>(obj.FormKey)).DialogTopics.Add(dup);
+                                getOrAddAsOverride(m, linkCache.ResolveWhole<IQuestGetter>(obj.FormKey)).DialogTopics.Add(dup);
                                 return dup;
                             }))
                         {
@@ -4130,7 +4130,7 @@ namespace Mutagen.Bethesda.Fallout4
                                 parent: curContext,
                                 getOrAddAsOverride: (m, r) =>
                                 {
-                                    var parent = getOrAddAsOverride(m, linkCache.Resolve<IQuestGetter>(obj.FormKey));
+                                    var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<IQuestGetter>(obj.FormKey));
                                     var ret = parent.DialogTopics.FirstOrDefault(x => x.FormKey == r.FormKey);
                                     if (ret != null) return ret;
                                     ret = (DialogTopic)((IDialogTopicGetter)r).DeepCopy(ModContextExt.DialogTopicCopyMask);
@@ -4140,7 +4140,7 @@ namespace Mutagen.Bethesda.Fallout4
                                 duplicateInto: (m, r, e, f) =>
                                 {
                                     var dup = (DialogTopic)((IDialogTopicGetter)r).Duplicate(f ?? m.GetNextFormKey(e), ModContextExt.DialogTopicCopyMask);
-                                    getOrAddAsOverride(m, linkCache.Resolve<IQuestGetter>(obj.FormKey)).DialogTopics.Add(dup);
+                                    getOrAddAsOverride(m, linkCache.ResolveWhole<IQuestGetter>(obj.FormKey)).DialogTopics.Add(dup);
                                     return dup;
                                 });
                         }
@@ -4153,7 +4153,7 @@ namespace Mutagen.Bethesda.Fallout4
                             throwIfUnknown: false,
                             getOrAddAsOverride: (m, r) =>
                             {
-                                var parent = getOrAddAsOverride(m, linkCache.Resolve<IQuestGetter>(obj.FormKey));
+                                var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<IQuestGetter>(obj.FormKey));
                                 var ret = parent.DialogTopics.FirstOrDefault(x => x.FormKey == r.FormKey);
                                 if (ret != null) return ret;
                                 ret = (DialogTopic)((IDialogTopicGetter)r).DeepCopy(ModContextExt.DialogTopicCopyMask);
@@ -4163,7 +4163,7 @@ namespace Mutagen.Bethesda.Fallout4
                             duplicateInto: (m, r, e, f) =>
                             {
                                 var dup = (DialogTopic)((IDialogTopicGetter)r).Duplicate(f ?? m.GetNextFormKey(e), ModContextExt.DialogTopicCopyMask);
-                                getOrAddAsOverride(m, linkCache.Resolve<IQuestGetter>(obj.FormKey)).DialogTopics.Add(dup);
+                                getOrAddAsOverride(m, linkCache.ResolveWhole<IQuestGetter>(obj.FormKey)).DialogTopics.Add(dup);
                                 return dup;
                             }))
                         {
@@ -4193,7 +4193,7 @@ namespace Mutagen.Bethesda.Fallout4
                                 parent: curContext,
                                 getOrAddAsOverride: (m, r) =>
                                 {
-                                    var parent = getOrAddAsOverride(m, linkCache.Resolve<IQuestGetter>(obj.FormKey));
+                                    var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<IQuestGetter>(obj.FormKey));
                                     var ret = parent.Scenes.FirstOrDefault(x => x.FormKey == r.FormKey);
                                     if (ret != null) return ret;
                                     ret = (Scene)((ISceneGetter)r).DeepCopy();
@@ -4203,7 +4203,7 @@ namespace Mutagen.Bethesda.Fallout4
                                 duplicateInto: (m, r, e, f) =>
                                 {
                                     var dup = (Scene)((ISceneGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                    getOrAddAsOverride(m, linkCache.Resolve<IQuestGetter>(obj.FormKey)).Scenes.Add(dup);
+                                    getOrAddAsOverride(m, linkCache.ResolveWhole<IQuestGetter>(obj.FormKey)).Scenes.Add(dup);
                                     return dup;
                                 });
                         }
@@ -4459,15 +4459,15 @@ namespace Mutagen.Bethesda.Fallout4
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)Quest_FieldIndex.UnusedConditions) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Quest_FieldIndex.EventConditions) ?? true))
             {
-                errorMask?.PushIndex((int)Quest_FieldIndex.UnusedConditions);
+                errorMask?.PushIndex((int)Quest_FieldIndex.EventConditions);
                 try
                 {
-                    if ((rhs.UnusedConditions != null))
+                    if ((rhs.EventConditions != null))
                     {
-                        item.UnusedConditions = 
-                            rhs.UnusedConditions
+                        item.EventConditions = 
+                            rhs.EventConditions
                             .Select(r =>
                             {
                                 return r.DeepCopy(
@@ -4478,7 +4478,7 @@ namespace Mutagen.Bethesda.Fallout4
                     }
                     else
                     {
-                        item.UnusedConditions = null;
+                        item.EventConditions = null;
                     }
                 }
                 catch (Exception ex)

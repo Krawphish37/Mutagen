@@ -73,50 +73,6 @@ namespace Mutagen.Bethesda.Skyrim
         #endregion
 
         #endregion
-        #region DNAM
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _DNAM;
-        public MemorySlice<Byte>? DNAM
-        {
-            get => this._DNAM;
-            set => this._DNAM = value;
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? IWeatherGetter.DNAM => this.DNAM;
-        #endregion
-        #region CNAM
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _CNAM;
-        public MemorySlice<Byte>? CNAM
-        {
-            get => this._CNAM;
-            set => this._CNAM = value;
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? IWeatherGetter.CNAM => this.CNAM;
-        #endregion
-        #region ANAM
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _ANAM;
-        public MemorySlice<Byte>? ANAM
-        {
-            get => this._ANAM;
-            set => this._ANAM = value;
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? IWeatherGetter.ANAM => this.ANAM;
-        #endregion
-        #region BNAM
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _BNAM;
-        public MemorySlice<Byte>? BNAM
-        {
-            get => this._BNAM;
-            set => this._BNAM = value;
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? IWeatherGetter.BNAM => this.BNAM;
-        #endregion
         #region LNAM
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         protected MemorySlice<Byte>? _LNAM;
@@ -147,17 +103,6 @@ namespace Mutagen.Bethesda.Skyrim
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkGetter<IVisualEffectGetter> IWeatherGetter.VisualEffect => this.VisualEffect;
-        #endregion
-        #region ONAM
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _ONAM;
-        public MemorySlice<Byte>? ONAM
-        {
-            get => this._ONAM;
-            set => this._ONAM = value;
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? IWeatherGetter.ONAM => this.ONAM;
         #endregion
         #region Clouds
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -244,7 +189,7 @@ namespace Mutagen.Bethesda.Skyrim
         IWeatherColorGetter IWeatherGetter.SkyStaticsColor => SkyStaticsColor;
         #endregion
         #region WaterMultiplierColor
-        public WeatherColor WaterMultiplierColor { get; set; } = new WeatherColor();
+        public WeatherColor WaterMultiplierColor { get; set; } = WeatherColor.White();
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IWeatherColorGetter IWeatherGetter.WaterMultiplierColor => WaterMultiplierColor;
         #endregion
@@ -271,16 +216,20 @@ namespace Mutagen.Bethesda.Skyrim
         public Single FogDistanceNightFar { get; set; } = default(Single);
         #endregion
         #region FogDistanceDayPower
-        public Single FogDistanceDayPower { get; set; } = default(Single);
+        public static readonly Single FogDistanceDayPowerDefault = 1;
+        public Single FogDistanceDayPower { get; set; } = FogDistanceDayPowerDefault;
         #endregion
         #region FogDistanceNightPower
-        public Single FogDistanceNightPower { get; set; } = default(Single);
+        public static readonly Single FogDistanceNightPowerDefault = 1;
+        public Single FogDistanceNightPower { get; set; } = FogDistanceNightPowerDefault;
         #endregion
         #region FogDistanceDayMax
-        public Single FogDistanceDayMax { get; set; } = default(Single);
+        public static readonly Single FogDistanceDayMaxDefault = 1;
+        public Single FogDistanceDayMax { get; set; } = FogDistanceDayMaxDefault;
         #endregion
         #region FogDistanceNightMax
-        public Single FogDistanceNightMax { get; set; } = default(Single);
+        public static readonly Single FogDistanceNightMaxDefault = 1;
+        public Single FogDistanceNightMax { get; set; } = FogDistanceNightMaxDefault;
         #endregion
         #region WindSpeed
         public Percent WindSpeed { get; set; } = default(Percent);
@@ -311,7 +260,8 @@ namespace Mutagen.Bethesda.Skyrim
         public Percent ThunderLightningEndFadeOut { get; set; } = default(Percent);
         #endregion
         #region ThunderLightningFrequency
-        public Percent ThunderLightningFrequency { get; set; } = default(Percent);
+        public static readonly Percent ThunderLightningFrequencyDefault = Percent.One;
+        public Percent ThunderLightningFrequency { get; set; } = ThunderLightningFrequencyDefault;
         #endregion
         #region Flags
         public Weather.Flag Flags { get; set; } = default(Weather.Flag);
@@ -463,14 +413,9 @@ namespace Mutagen.Bethesda.Skyrim
             : base(initialValue)
             {
                 this.CloudTextures = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
-                this.DNAM = initialValue;
-                this.CNAM = initialValue;
-                this.ANAM = initialValue;
-                this.BNAM = initialValue;
                 this.LNAM = initialValue;
                 this.Precipitation = initialValue;
                 this.VisualEffect = initialValue;
-                this.ONAM = initialValue;
                 this.Clouds = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, CloudLayer.Mask<TItem>?>>?>(initialValue, []);
                 this.SkyUpperColor = new MaskItem<TItem, WeatherColor.Mask<TItem>?>(initialValue, new WeatherColor.Mask<TItem>(initialValue));
                 this.FogNearColor = new MaskItem<TItem, WeatherColor.Mask<TItem>?>(initialValue, new WeatherColor.Mask<TItem>(initialValue));
@@ -537,14 +482,9 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem Version2,
                 TItem SkyrimMajorRecordFlags,
                 TItem CloudTextures,
-                TItem DNAM,
-                TItem CNAM,
-                TItem ANAM,
-                TItem BNAM,
                 TItem LNAM,
                 TItem Precipitation,
                 TItem VisualEffect,
-                TItem ONAM,
                 TItem Clouds,
                 TItem SkyUpperColor,
                 TItem FogNearColor,
@@ -610,14 +550,9 @@ namespace Mutagen.Bethesda.Skyrim
                 SkyrimMajorRecordFlags: SkyrimMajorRecordFlags)
             {
                 this.CloudTextures = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(CloudTextures, []);
-                this.DNAM = DNAM;
-                this.CNAM = CNAM;
-                this.ANAM = ANAM;
-                this.BNAM = BNAM;
                 this.LNAM = LNAM;
                 this.Precipitation = Precipitation;
                 this.VisualEffect = VisualEffect;
-                this.ONAM = ONAM;
                 this.Clouds = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, CloudLayer.Mask<TItem>?>>?>(Clouds, []);
                 this.SkyUpperColor = new MaskItem<TItem, WeatherColor.Mask<TItem>?>(SkyUpperColor, new WeatherColor.Mask<TItem>(SkyUpperColor));
                 this.FogNearColor = new MaskItem<TItem, WeatherColor.Mask<TItem>?>(FogNearColor, new WeatherColor.Mask<TItem>(FogNearColor));
@@ -682,14 +617,9 @@ namespace Mutagen.Bethesda.Skyrim
 
             #region Members
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? CloudTextures;
-            public TItem DNAM;
-            public TItem CNAM;
-            public TItem ANAM;
-            public TItem BNAM;
             public TItem LNAM;
             public TItem Precipitation;
             public TItem VisualEffect;
-            public TItem ONAM;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, CloudLayer.Mask<TItem>?>>?>? Clouds;
             public MaskItem<TItem, WeatherColor.Mask<TItem>?>? SkyUpperColor { get; set; }
             public MaskItem<TItem, WeatherColor.Mask<TItem>?>? FogNearColor { get; set; }
@@ -756,14 +686,9 @@ namespace Mutagen.Bethesda.Skyrim
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
                 if (!object.Equals(this.CloudTextures, rhs.CloudTextures)) return false;
-                if (!object.Equals(this.DNAM, rhs.DNAM)) return false;
-                if (!object.Equals(this.CNAM, rhs.CNAM)) return false;
-                if (!object.Equals(this.ANAM, rhs.ANAM)) return false;
-                if (!object.Equals(this.BNAM, rhs.BNAM)) return false;
                 if (!object.Equals(this.LNAM, rhs.LNAM)) return false;
                 if (!object.Equals(this.Precipitation, rhs.Precipitation)) return false;
                 if (!object.Equals(this.VisualEffect, rhs.VisualEffect)) return false;
-                if (!object.Equals(this.ONAM, rhs.ONAM)) return false;
                 if (!object.Equals(this.Clouds, rhs.Clouds)) return false;
                 if (!object.Equals(this.SkyUpperColor, rhs.SkyUpperColor)) return false;
                 if (!object.Equals(this.FogNearColor, rhs.FogNearColor)) return false;
@@ -822,14 +747,9 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 var hash = new HashCode();
                 hash.Add(this.CloudTextures);
-                hash.Add(this.DNAM);
-                hash.Add(this.CNAM);
-                hash.Add(this.ANAM);
-                hash.Add(this.BNAM);
                 hash.Add(this.LNAM);
                 hash.Add(this.Precipitation);
                 hash.Add(this.VisualEffect);
-                hash.Add(this.ONAM);
                 hash.Add(this.Clouds);
                 hash.Add(this.SkyUpperColor);
                 hash.Add(this.FogNearColor);
@@ -903,14 +823,9 @@ namespace Mutagen.Bethesda.Skyrim
                         }
                     }
                 }
-                if (!eval(this.DNAM)) return false;
-                if (!eval(this.CNAM)) return false;
-                if (!eval(this.ANAM)) return false;
-                if (!eval(this.BNAM)) return false;
                 if (!eval(this.LNAM)) return false;
                 if (!eval(this.Precipitation)) return false;
                 if (!eval(this.VisualEffect)) return false;
-                if (!eval(this.ONAM)) return false;
                 if (this.Clouds != null)
                 {
                     if (!eval(this.Clouds.Overall)) return false;
@@ -1098,14 +1013,9 @@ namespace Mutagen.Bethesda.Skyrim
                         }
                     }
                 }
-                if (eval(this.DNAM)) return true;
-                if (eval(this.CNAM)) return true;
-                if (eval(this.ANAM)) return true;
-                if (eval(this.BNAM)) return true;
                 if (eval(this.LNAM)) return true;
                 if (eval(this.Precipitation)) return true;
                 if (eval(this.VisualEffect)) return true;
-                if (eval(this.ONAM)) return true;
                 if (this.Clouds != null)
                 {
                     if (eval(this.Clouds.Overall)) return true;
@@ -1303,14 +1213,9 @@ namespace Mutagen.Bethesda.Skyrim
                         }
                     }
                 }
-                obj.DNAM = eval(this.DNAM);
-                obj.CNAM = eval(this.CNAM);
-                obj.ANAM = eval(this.ANAM);
-                obj.BNAM = eval(this.BNAM);
                 obj.LNAM = eval(this.LNAM);
                 obj.Precipitation = eval(this.Precipitation);
                 obj.VisualEffect = eval(this.VisualEffect);
-                obj.ONAM = eval(this.ONAM);
                 if (Clouds != null)
                 {
                     obj.Clouds = new MaskItem<R, IEnumerable<MaskItemIndexed<R, CloudLayer.Mask<R>?>>?>(eval(this.Clouds.Overall), []);
@@ -1443,22 +1348,6 @@ namespace Mutagen.Bethesda.Skyrim
                             }
                         }
                     }
-                    if (printMask?.DNAM ?? true)
-                    {
-                        sb.AppendItem(DNAM, "DNAM");
-                    }
-                    if (printMask?.CNAM ?? true)
-                    {
-                        sb.AppendItem(CNAM, "CNAM");
-                    }
-                    if (printMask?.ANAM ?? true)
-                    {
-                        sb.AppendItem(ANAM, "ANAM");
-                    }
-                    if (printMask?.BNAM ?? true)
-                    {
-                        sb.AppendItem(BNAM, "BNAM");
-                    }
                     if (printMask?.LNAM ?? true)
                     {
                         sb.AppendItem(LNAM, "LNAM");
@@ -1470,10 +1359,6 @@ namespace Mutagen.Bethesda.Skyrim
                     if (printMask?.VisualEffect ?? true)
                     {
                         sb.AppendItem(VisualEffect, "VisualEffect");
-                    }
-                    if (printMask?.ONAM ?? true)
-                    {
-                        sb.AppendItem(ONAM, "ONAM");
                     }
                     if ((printMask?.Clouds?.Overall ?? true)
                         && Clouds is {} CloudsItem)
@@ -1742,14 +1627,9 @@ namespace Mutagen.Bethesda.Skyrim
         {
             #region Members
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? CloudTextures;
-            public Exception? DNAM;
-            public Exception? CNAM;
-            public Exception? ANAM;
-            public Exception? BNAM;
             public Exception? LNAM;
             public Exception? Precipitation;
             public Exception? VisualEffect;
-            public Exception? ONAM;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, CloudLayer.ErrorMask?>>?>? Clouds;
             public MaskItem<Exception?, WeatherColor.ErrorMask?>? SkyUpperColor;
             public MaskItem<Exception?, WeatherColor.ErrorMask?>? FogNearColor;
@@ -1812,22 +1692,12 @@ namespace Mutagen.Bethesda.Skyrim
                 {
                     case Weather_FieldIndex.CloudTextures:
                         return CloudTextures;
-                    case Weather_FieldIndex.DNAM:
-                        return DNAM;
-                    case Weather_FieldIndex.CNAM:
-                        return CNAM;
-                    case Weather_FieldIndex.ANAM:
-                        return ANAM;
-                    case Weather_FieldIndex.BNAM:
-                        return BNAM;
                     case Weather_FieldIndex.LNAM:
                         return LNAM;
                     case Weather_FieldIndex.Precipitation:
                         return Precipitation;
                     case Weather_FieldIndex.VisualEffect:
                         return VisualEffect;
-                    case Weather_FieldIndex.ONAM:
-                        return ONAM;
                     case Weather_FieldIndex.Clouds:
                         return Clouds;
                     case Weather_FieldIndex.SkyUpperColor:
@@ -1945,18 +1815,6 @@ namespace Mutagen.Bethesda.Skyrim
                     case Weather_FieldIndex.CloudTextures:
                         this.CloudTextures = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
                         break;
-                    case Weather_FieldIndex.DNAM:
-                        this.DNAM = ex;
-                        break;
-                    case Weather_FieldIndex.CNAM:
-                        this.CNAM = ex;
-                        break;
-                    case Weather_FieldIndex.ANAM:
-                        this.ANAM = ex;
-                        break;
-                    case Weather_FieldIndex.BNAM:
-                        this.BNAM = ex;
-                        break;
                     case Weather_FieldIndex.LNAM:
                         this.LNAM = ex;
                         break;
@@ -1965,9 +1823,6 @@ namespace Mutagen.Bethesda.Skyrim
                         break;
                     case Weather_FieldIndex.VisualEffect:
                         this.VisualEffect = ex;
-                        break;
-                    case Weather_FieldIndex.ONAM:
-                        this.ONAM = ex;
                         break;
                     case Weather_FieldIndex.Clouds:
                         this.Clouds = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, CloudLayer.ErrorMask?>>?>(ex, null);
@@ -2139,18 +1994,6 @@ namespace Mutagen.Bethesda.Skyrim
                     case Weather_FieldIndex.CloudTextures:
                         this.CloudTextures = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
                         break;
-                    case Weather_FieldIndex.DNAM:
-                        this.DNAM = (Exception?)obj;
-                        break;
-                    case Weather_FieldIndex.CNAM:
-                        this.CNAM = (Exception?)obj;
-                        break;
-                    case Weather_FieldIndex.ANAM:
-                        this.ANAM = (Exception?)obj;
-                        break;
-                    case Weather_FieldIndex.BNAM:
-                        this.BNAM = (Exception?)obj;
-                        break;
                     case Weather_FieldIndex.LNAM:
                         this.LNAM = (Exception?)obj;
                         break;
@@ -2159,9 +2002,6 @@ namespace Mutagen.Bethesda.Skyrim
                         break;
                     case Weather_FieldIndex.VisualEffect:
                         this.VisualEffect = (Exception?)obj;
-                        break;
-                    case Weather_FieldIndex.ONAM:
-                        this.ONAM = (Exception?)obj;
                         break;
                     case Weather_FieldIndex.Clouds:
                         this.Clouds = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, CloudLayer.ErrorMask?>>?>)obj;
@@ -2329,14 +2169,9 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 if (Overall != null) return true;
                 if (CloudTextures != null) return true;
-                if (DNAM != null) return true;
-                if (CNAM != null) return true;
-                if (ANAM != null) return true;
-                if (BNAM != null) return true;
                 if (LNAM != null) return true;
                 if (Precipitation != null) return true;
                 if (VisualEffect != null) return true;
-                if (ONAM != null) return true;
                 if (Clouds != null) return true;
                 if (SkyUpperColor != null) return true;
                 if (FogNearColor != null) return true;
@@ -2436,18 +2271,6 @@ namespace Mutagen.Bethesda.Skyrim
                     }
                 }
                 {
-                    sb.AppendItem(DNAM, "DNAM");
-                }
-                {
-                    sb.AppendItem(CNAM, "CNAM");
-                }
-                {
-                    sb.AppendItem(ANAM, "ANAM");
-                }
-                {
-                    sb.AppendItem(BNAM, "BNAM");
-                }
-                {
                     sb.AppendItem(LNAM, "LNAM");
                 }
                 {
@@ -2455,9 +2278,6 @@ namespace Mutagen.Bethesda.Skyrim
                 }
                 {
                     sb.AppendItem(VisualEffect, "VisualEffect");
-                }
-                {
-                    sb.AppendItem(ONAM, "ONAM");
                 }
                 if (Clouds is {} CloudsItem)
                 {
@@ -2629,14 +2449,9 @@ namespace Mutagen.Bethesda.Skyrim
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.CloudTextures = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.CloudTextures?.Overall, rhs.CloudTextures?.Overall), Noggog.ExceptionExt.Combine(this.CloudTextures?.Specific, rhs.CloudTextures?.Specific));
-                ret.DNAM = this.DNAM.Combine(rhs.DNAM);
-                ret.CNAM = this.CNAM.Combine(rhs.CNAM);
-                ret.ANAM = this.ANAM.Combine(rhs.ANAM);
-                ret.BNAM = this.BNAM.Combine(rhs.BNAM);
                 ret.LNAM = this.LNAM.Combine(rhs.LNAM);
                 ret.Precipitation = this.Precipitation.Combine(rhs.Precipitation);
                 ret.VisualEffect = this.VisualEffect.Combine(rhs.VisualEffect);
-                ret.ONAM = this.ONAM.Combine(rhs.ONAM);
                 ret.Clouds = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, CloudLayer.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Clouds?.Overall, rhs.Clouds?.Overall), Noggog.ExceptionExt.Combine(this.Clouds?.Specific, rhs.Clouds?.Specific));
                 ret.SkyUpperColor = this.SkyUpperColor.Combine(rhs.SkyUpperColor, (l, r) => l.Combine(r));
                 ret.FogNearColor = this.FogNearColor.Combine(rhs.FogNearColor, (l, r) => l.Combine(r));
@@ -2712,14 +2527,9 @@ namespace Mutagen.Bethesda.Skyrim
         {
             #region Members
             public bool CloudTextures;
-            public bool DNAM;
-            public bool CNAM;
-            public bool ANAM;
-            public bool BNAM;
             public bool LNAM;
             public bool Precipitation;
             public bool VisualEffect;
-            public bool ONAM;
             public CloudLayer.TranslationMask? Clouds;
             public WeatherColor.TranslationMask? SkyUpperColor;
             public WeatherColor.TranslationMask? FogNearColor;
@@ -2781,14 +2591,9 @@ namespace Mutagen.Bethesda.Skyrim
                 : base(defaultOn, onOverall)
             {
                 this.CloudTextures = defaultOn;
-                this.DNAM = defaultOn;
-                this.CNAM = defaultOn;
-                this.ANAM = defaultOn;
-                this.BNAM = defaultOn;
                 this.LNAM = defaultOn;
                 this.Precipitation = defaultOn;
                 this.VisualEffect = defaultOn;
-                this.ONAM = defaultOn;
                 this.FogDistanceDayNear = defaultOn;
                 this.FogDistanceDayFar = defaultOn;
                 this.FogDistanceNightNear = defaultOn;
@@ -2826,14 +2631,9 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 base.GetCrystal(ret);
                 ret.Add((CloudTextures, null));
-                ret.Add((DNAM, null));
-                ret.Add((CNAM, null));
-                ret.Add((ANAM, null));
-                ret.Add((BNAM, null));
                 ret.Add((LNAM, null));
                 ret.Add((Precipitation, null));
                 ret.Add((VisualEffect, null));
-                ret.Add((ONAM, null));
                 ret.Add((Clouds == null ? DefaultOn : !Clouds.GetCrystal().CopyNothing, Clouds?.GetCrystal()));
                 ret.Add((SkyUpperColor != null ? SkyUpperColor.OnOverall : DefaultOn, SkyUpperColor?.GetCrystal()));
                 ret.Add((FogNearColor != null ? FogNearColor.OnOverall : DefaultOn, FogNearColor?.GetCrystal()));
@@ -2970,7 +2770,7 @@ namespace Mutagen.Bethesda.Skyrim
         private Weather.NAM0DataType NAM0DataTypeStatePassed()
         {
             var passed = default(Weather.NAM0DataType);
-            if (!this.WaterMultiplierColor.Equals(new WeatherColor())
+            if (!this.WaterMultiplierColor.Equals(WeatherColor.White())
                 || !this.SunGlareColor.Equals(new WeatherColor())
                 || !this.MoonGlareColor.Equals(new WeatherColor()))
             {
@@ -3073,14 +2873,9 @@ namespace Mutagen.Bethesda.Skyrim
         IWeatherGetter
     {
         new IAssetLink<SkyrimTextureAssetType>?[] CloudTextures { get; }
-        new MemorySlice<Byte>? DNAM { get; set; }
-        new MemorySlice<Byte>? CNAM { get; set; }
-        new MemorySlice<Byte>? ANAM { get; set; }
-        new MemorySlice<Byte>? BNAM { get; set; }
         new MemorySlice<Byte>? LNAM { get; set; }
         new IFormLinkNullable<IShaderParticleGeometryGetter> Precipitation { get; set; }
         new IFormLink<IVisualEffectGetter> VisualEffect { get; set; }
-        new MemorySlice<Byte>? ONAM { get; set; }
         new CloudLayer[] Clouds { get; }
         new WeatherColor SkyUpperColor { get; set; }
         new WeatherColor FogNearColor { get; set; }
@@ -3153,14 +2948,9 @@ namespace Mutagen.Bethesda.Skyrim
     {
         static new ILoquiRegistration StaticRegistration => Weather_Registration.Instance;
         IReadOnlyList<IAssetLinkGetter<SkyrimTextureAssetType>?> CloudTextures { get; }
-        ReadOnlyMemorySlice<Byte>? DNAM { get; }
-        ReadOnlyMemorySlice<Byte>? CNAM { get; }
-        ReadOnlyMemorySlice<Byte>? ANAM { get; }
-        ReadOnlyMemorySlice<Byte>? BNAM { get; }
         ReadOnlyMemorySlice<Byte>? LNAM { get; }
         IFormLinkNullableGetter<IShaderParticleGeometryGetter> Precipitation { get; }
         IFormLinkGetter<IVisualEffectGetter> VisualEffect { get; }
-        ReadOnlyMemorySlice<Byte>? ONAM { get; }
         IReadOnlyList<ICloudLayerGetter> Clouds { get; }
         IWeatherColorGetter SkyUpperColor { get; }
         IWeatherColorGetter FogNearColor { get; }
@@ -3393,66 +3183,61 @@ namespace Mutagen.Bethesda.Skyrim
         Version2 = 8,
         SkyrimMajorRecordFlags = 9,
         CloudTextures = 10,
-        DNAM = 11,
-        CNAM = 12,
-        ANAM = 13,
-        BNAM = 14,
-        LNAM = 15,
-        Precipitation = 16,
-        VisualEffect = 17,
-        ONAM = 18,
-        Clouds = 19,
-        SkyUpperColor = 20,
-        FogNearColor = 21,
-        UnknownColor = 22,
-        AmbientColor = 23,
-        SunlightColor = 24,
-        SunColor = 25,
-        StarsColor = 26,
-        SkyLowerColor = 27,
-        HorizonColor = 28,
-        EffectLightingColor = 29,
-        CloudLodDiffuseColor = 30,
-        CloudLodAmbientColor = 31,
-        FogFarColor = 32,
-        SkyStaticsColor = 33,
-        WaterMultiplierColor = 34,
-        SunGlareColor = 35,
-        MoonGlareColor = 36,
-        FogDistanceDayNear = 37,
-        FogDistanceDayFar = 38,
-        FogDistanceNightNear = 39,
-        FogDistanceNightFar = 40,
-        FogDistanceDayPower = 41,
-        FogDistanceNightPower = 42,
-        FogDistanceDayMax = 43,
-        FogDistanceNightMax = 44,
-        WindSpeed = 45,
-        Unknown = 46,
-        TransDelta = 47,
-        SunGlare = 48,
-        SunDamage = 49,
-        PrecipitationBeginFadeIn = 50,
-        PrecipitationEndFadeOut = 51,
-        ThunderLightningBeginFadeIn = 52,
-        ThunderLightningEndFadeOut = 53,
-        ThunderLightningFrequency = 54,
-        Flags = 55,
-        LightningColor = 56,
-        VisualEffectBegin = 57,
-        VisualEffectEnd = 58,
-        WindDirection = 59,
-        WindDirectionRange = 60,
-        Sounds = 61,
-        SkyStatics = 62,
-        ImageSpaces = 63,
-        VolumetricLighting = 64,
-        DirectionalAmbientLightingColors = 65,
-        NAM2 = 66,
-        NAM3 = 67,
-        Aurora = 68,
-        SunGlareLensFlare = 69,
-        NAM0DataTypeState = 70,
+        LNAM = 11,
+        Precipitation = 12,
+        VisualEffect = 13,
+        Clouds = 14,
+        SkyUpperColor = 15,
+        FogNearColor = 16,
+        UnknownColor = 17,
+        AmbientColor = 18,
+        SunlightColor = 19,
+        SunColor = 20,
+        StarsColor = 21,
+        SkyLowerColor = 22,
+        HorizonColor = 23,
+        EffectLightingColor = 24,
+        CloudLodDiffuseColor = 25,
+        CloudLodAmbientColor = 26,
+        FogFarColor = 27,
+        SkyStaticsColor = 28,
+        WaterMultiplierColor = 29,
+        SunGlareColor = 30,
+        MoonGlareColor = 31,
+        FogDistanceDayNear = 32,
+        FogDistanceDayFar = 33,
+        FogDistanceNightNear = 34,
+        FogDistanceNightFar = 35,
+        FogDistanceDayPower = 36,
+        FogDistanceNightPower = 37,
+        FogDistanceDayMax = 38,
+        FogDistanceNightMax = 39,
+        WindSpeed = 40,
+        Unknown = 41,
+        TransDelta = 42,
+        SunGlare = 43,
+        SunDamage = 44,
+        PrecipitationBeginFadeIn = 45,
+        PrecipitationEndFadeOut = 46,
+        ThunderLightningBeginFadeIn = 47,
+        ThunderLightningEndFadeOut = 48,
+        ThunderLightningFrequency = 49,
+        Flags = 50,
+        LightningColor = 51,
+        VisualEffectBegin = 52,
+        VisualEffectEnd = 53,
+        WindDirection = 54,
+        WindDirectionRange = 55,
+        Sounds = 56,
+        SkyStatics = 57,
+        ImageSpaces = 58,
+        VolumetricLighting = 59,
+        DirectionalAmbientLightingColors = 60,
+        NAM2 = 61,
+        NAM3 = 62,
+        Aurora = 63,
+        SunGlareLensFlare = 64,
+        NAM0DataTypeState = 65,
     }
     #endregion
 
@@ -3463,9 +3248,9 @@ namespace Mutagen.Bethesda.Skyrim
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Skyrim.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 61;
+        public const ushort AdditionalFieldCount = 56;
 
-        public const ushort FieldCount = 71;
+        public const ushort FieldCount = 66;
 
         public static readonly Type MaskType = typeof(Weather.Mask<>);
 
@@ -3498,14 +3283,9 @@ namespace Mutagen.Bethesda.Skyrim
             var triggers = RecordCollection.Factory(RecordTypes.WTHR);
             var all = RecordCollection.Factory(
                 RecordTypes.WTHR,
-                RecordTypes.DNAM,
-                RecordTypes.CNAM,
-                RecordTypes.ANAM,
-                RecordTypes.BNAM,
                 RecordTypes.LNAM,
                 RecordTypes.MNAM,
                 RecordTypes.NNAM,
-                RecordTypes.ONAM,
                 RecordTypes.RNAM,
                 RecordTypes.QNAM,
                 RecordTypes.PNAM,
@@ -3568,14 +3348,9 @@ namespace Mutagen.Bethesda.Skyrim
         {
             ClearPartial();
             item.CloudTextures.ResetToNull();
-            item.DNAM = default;
-            item.CNAM = default;
-            item.ANAM = default;
-            item.BNAM = default;
             item.LNAM = default;
             item.Precipitation.Clear();
             item.VisualEffect.Clear();
-            item.ONAM = default;
             item.Clouds.Fill(() => new CloudLayer());
             item.SkyUpperColor.Clear();
             item.FogNearColor.Clear();
@@ -3591,17 +3366,17 @@ namespace Mutagen.Bethesda.Skyrim
             item.CloudLodAmbientColor.Clear();
             item.FogFarColor.Clear();
             item.SkyStaticsColor.Clear();
-            item.WaterMultiplierColor.Clear();
+            item.WaterMultiplierColor = WeatherColor.White();
             item.SunGlareColor.Clear();
             item.MoonGlareColor.Clear();
             item.FogDistanceDayNear = default(Single);
             item.FogDistanceDayFar = default(Single);
             item.FogDistanceNightNear = default(Single);
             item.FogDistanceNightFar = default(Single);
-            item.FogDistanceDayPower = default(Single);
-            item.FogDistanceNightPower = default(Single);
-            item.FogDistanceDayMax = default(Single);
-            item.FogDistanceNightMax = default(Single);
+            item.FogDistanceDayPower = Weather.FogDistanceDayPowerDefault;
+            item.FogDistanceNightPower = Weather.FogDistanceNightPowerDefault;
+            item.FogDistanceDayMax = Weather.FogDistanceDayMaxDefault;
+            item.FogDistanceNightMax = Weather.FogDistanceNightMaxDefault;
             item.WindSpeed = default(Percent);
             item.Unknown = default(UInt16);
             item.TransDelta = default(Single);
@@ -3611,7 +3386,7 @@ namespace Mutagen.Bethesda.Skyrim
             item.PrecipitationEndFadeOut = default(Percent);
             item.ThunderLightningBeginFadeIn = default(Percent);
             item.ThunderLightningEndFadeOut = default(Percent);
-            item.ThunderLightningFrequency = default(Percent);
+            item.ThunderLightningFrequency = Weather.ThunderLightningFrequencyDefault;
             item.Flags = default(Weather.Flag);
             item.LightningColor = default(Color);
             item.VisualEffectBegin = default(Percent);
@@ -3758,14 +3533,9 @@ namespace Mutagen.Bethesda.Skyrim
                 rhs.CloudTextures,
                 (l, r) => object.Equals(l, r),
                 include);
-            ret.DNAM = MemorySliceExt.SequenceEqual(item.DNAM, rhs.DNAM);
-            ret.CNAM = MemorySliceExt.SequenceEqual(item.CNAM, rhs.CNAM);
-            ret.ANAM = MemorySliceExt.SequenceEqual(item.ANAM, rhs.ANAM);
-            ret.BNAM = MemorySliceExt.SequenceEqual(item.BNAM, rhs.BNAM);
             ret.LNAM = MemorySliceExt.SequenceEqual(item.LNAM, rhs.LNAM);
             ret.Precipitation = item.Precipitation.Equals(rhs.Precipitation);
             ret.VisualEffect = item.VisualEffect.Equals(rhs.VisualEffect);
-            ret.ONAM = MemorySliceExt.SequenceEqual(item.ONAM, rhs.ONAM);
             ret.Clouds = item.Clouds.CollectionEqualsHelper(
                 rhs.Clouds,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -3906,26 +3676,6 @@ namespace Mutagen.Bethesda.Skyrim
                     }
                 }
             }
-            if ((printMask?.DNAM ?? true)
-                && item.DNAM is {} DNAMItem)
-            {
-                sb.AppendLine($"DNAM => {SpanExt.ToHexString(DNAMItem)}");
-            }
-            if ((printMask?.CNAM ?? true)
-                && item.CNAM is {} CNAMItem)
-            {
-                sb.AppendLine($"CNAM => {SpanExt.ToHexString(CNAMItem)}");
-            }
-            if ((printMask?.ANAM ?? true)
-                && item.ANAM is {} ANAMItem)
-            {
-                sb.AppendLine($"ANAM => {SpanExt.ToHexString(ANAMItem)}");
-            }
-            if ((printMask?.BNAM ?? true)
-                && item.BNAM is {} BNAMItem)
-            {
-                sb.AppendLine($"BNAM => {SpanExt.ToHexString(BNAMItem)}");
-            }
             if ((printMask?.LNAM ?? true)
                 && item.LNAM is {} LNAMItem)
             {
@@ -3938,11 +3688,6 @@ namespace Mutagen.Bethesda.Skyrim
             if (printMask?.VisualEffect ?? true)
             {
                 sb.AppendItem(item.VisualEffect.FormKey, "VisualEffect");
-            }
-            if ((printMask?.ONAM ?? true)
-                && item.ONAM is {} ONAMItem)
-            {
-                sb.AppendLine($"ONAM => {SpanExt.ToHexString(ONAMItem)}");
             }
             if (printMask?.Clouds?.Overall ?? true)
             {
@@ -4254,22 +3999,6 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 if (!lhs.CloudTextures.SequenceEqual(rhs.CloudTextures, (l, r) => object.Equals(l, r))) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weather_FieldIndex.DNAM) ?? true))
-            {
-                if (!MemorySliceExt.SequenceEqual(lhs.DNAM, rhs.DNAM)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Weather_FieldIndex.CNAM) ?? true))
-            {
-                if (!MemorySliceExt.SequenceEqual(lhs.CNAM, rhs.CNAM)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Weather_FieldIndex.ANAM) ?? true))
-            {
-                if (!MemorySliceExt.SequenceEqual(lhs.ANAM, rhs.ANAM)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Weather_FieldIndex.BNAM) ?? true))
-            {
-                if (!MemorySliceExt.SequenceEqual(lhs.BNAM, rhs.BNAM)) return false;
-            }
             if ((equalsMask?.GetShouldTranslate((int)Weather_FieldIndex.LNAM) ?? true))
             {
                 if (!MemorySliceExt.SequenceEqual(lhs.LNAM, rhs.LNAM)) return false;
@@ -4281,10 +4010,6 @@ namespace Mutagen.Bethesda.Skyrim
             if ((equalsMask?.GetShouldTranslate((int)Weather_FieldIndex.VisualEffect) ?? true))
             {
                 if (!lhs.VisualEffect.Equals(rhs.VisualEffect)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Weather_FieldIndex.ONAM) ?? true))
-            {
-                if (!MemorySliceExt.SequenceEqual(lhs.ONAM, rhs.ONAM)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Weather_FieldIndex.Clouds) ?? true))
             {
@@ -4610,32 +4335,12 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 hash.Add(subItem);
             }
-            if (item.DNAM is {} DNAMItem)
-            {
-                hash.AddBytes(DNAMItem);
-            }
-            if (item.CNAM is {} CNAMItem)
-            {
-                hash.AddBytes(CNAMItem);
-            }
-            if (item.ANAM is {} ANAMItem)
-            {
-                hash.AddBytes(ANAMItem);
-            }
-            if (item.BNAM is {} BNAMItem)
-            {
-                hash.AddBytes(BNAMItem);
-            }
             if (item.LNAM is {} LNAMItem)
             {
                 hash.AddBytes(LNAMItem);
             }
             hash.Add(item.Precipitation);
             hash.Add(item.VisualEffect);
-            if (item.ONAM is {} ONAMItem)
-            {
-                hash.AddBytes(ONAMItem);
-            }
             foreach (var subItem in item.Clouds)
             {
                 hash.Add(subItem);
@@ -4905,50 +4610,6 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 item.CloudTextures.SetTo(rhs.CloudTextures.Select(x => x?.AsSetter()));
             }
-            if ((copyMask?.GetShouldTranslate((int)Weather_FieldIndex.DNAM) ?? true))
-            {
-                if(rhs.DNAM is {} DNAMrhs)
-                {
-                    item.DNAM = DNAMrhs.ToArray();
-                }
-                else
-                {
-                    item.DNAM = default;
-                }
-            }
-            if ((copyMask?.GetShouldTranslate((int)Weather_FieldIndex.CNAM) ?? true))
-            {
-                if(rhs.CNAM is {} CNAMrhs)
-                {
-                    item.CNAM = CNAMrhs.ToArray();
-                }
-                else
-                {
-                    item.CNAM = default;
-                }
-            }
-            if ((copyMask?.GetShouldTranslate((int)Weather_FieldIndex.ANAM) ?? true))
-            {
-                if(rhs.ANAM is {} ANAMrhs)
-                {
-                    item.ANAM = ANAMrhs.ToArray();
-                }
-                else
-                {
-                    item.ANAM = default;
-                }
-            }
-            if ((copyMask?.GetShouldTranslate((int)Weather_FieldIndex.BNAM) ?? true))
-            {
-                if(rhs.BNAM is {} BNAMrhs)
-                {
-                    item.BNAM = BNAMrhs.ToArray();
-                }
-                else
-                {
-                    item.BNAM = default;
-                }
-            }
             if ((copyMask?.GetShouldTranslate((int)Weather_FieldIndex.LNAM) ?? true))
             {
                 if(rhs.LNAM is {} LNAMrhs)
@@ -4967,17 +4628,6 @@ namespace Mutagen.Bethesda.Skyrim
             if ((copyMask?.GetShouldTranslate((int)Weather_FieldIndex.VisualEffect) ?? true))
             {
                 item.VisualEffect.SetTo(rhs.VisualEffect.FormKey);
-            }
-            if ((copyMask?.GetShouldTranslate((int)Weather_FieldIndex.ONAM) ?? true))
-            {
-                if(rhs.ONAM is {} ONAMrhs)
-                {
-                    item.ONAM = ONAMrhs.ToArray();
-                }
-                else
-                {
-                    item.ONAM = default;
-                }
             }
             if ((copyMask?.GetShouldTranslate((int)Weather_FieldIndex.Clouds) ?? true))
             {
@@ -5840,22 +5490,6 @@ namespace Mutagen.Bethesda.Skyrim
                 item: item);
             ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.DNAM,
-                header: translationParams.ConvertToCustom(RecordTypes.DNAM));
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                writer: writer,
-                item: item.CNAM,
-                header: translationParams.ConvertToCustom(RecordTypes.CNAM));
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                writer: writer,
-                item: item.ANAM,
-                header: translationParams.ConvertToCustom(RecordTypes.ANAM));
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                writer: writer,
-                item: item.BNAM,
-                header: translationParams.ConvertToCustom(RecordTypes.BNAM));
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                writer: writer,
                 item: item.LNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.LNAM));
             FormLinkBinaryTranslation.Instance.WriteNullable(
@@ -5866,10 +5500,6 @@ namespace Mutagen.Bethesda.Skyrim
                 writer: writer,
                 item: item.VisualEffect,
                 header: translationParams.ConvertToCustom(RecordTypes.NNAM));
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                writer: writer,
-                item: item.ONAM,
-                header: translationParams.ConvertToCustom(RecordTypes.ONAM));
             WeatherBinaryWriteTranslation.WriteBinaryClouds(
                 writer: writer,
                 item: item);
@@ -6301,38 +5931,6 @@ namespace Mutagen.Bethesda.Skyrim
             nextRecordType = translationParams.ConvertToStandard(nextRecordType);
             switch (nextRecordType.TypeInt)
             {
-                case RecordTypeInts.DNAM:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DNAM");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.DNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Weather_FieldIndex.DNAM;
-                }
-                case RecordTypeInts.CNAM:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CNAM");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.CNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Weather_FieldIndex.CNAM;
-                }
-                case RecordTypeInts.ANAM:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ANAM");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.ANAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Weather_FieldIndex.ANAM;
-                }
-                case RecordTypeInts.BNAM:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BNAM");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.BNAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Weather_FieldIndex.BNAM;
-                }
                 case RecordTypeInts.LNAM:
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LNAM");
@@ -6356,14 +5954,6 @@ namespace Mutagen.Bethesda.Skyrim
                     item.VisualEffect.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Weather_FieldIndex.VisualEffect;
-                }
-                case RecordTypeInts.ONAM:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ONAM");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.ONAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Weather_FieldIndex.ONAM;
                 }
                 case RecordTypeInts.RNAM:
                 {
@@ -6460,6 +6050,7 @@ namespace Mutagen.Bethesda.Skyrim
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
+                        item.WaterMultiplierColor = WeatherColor.White();
                         item.NAM0DataTypeState |= Weather.NAM0DataType.Break0;
                         item.NAM0DataTypeState |= Weather.NAM0DataType.Break1;
                         return (int)Weather_FieldIndex.FogFarColor;
@@ -6470,6 +6061,7 @@ namespace Mutagen.Bethesda.Skyrim
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
+                        item.WaterMultiplierColor = WeatherColor.White();
                         item.NAM0DataTypeState |= Weather.NAM0DataType.Break1;
                         return (int)Weather_FieldIndex.SkyStaticsColor;
                     }
@@ -6818,22 +6410,6 @@ namespace Mutagen.Bethesda.Skyrim
             int offset);
         protected int CloudTexturesParseEndingPos;
         #endregion
-        #region DNAM
-        private int? _DNAMLocation;
-        public ReadOnlyMemorySlice<Byte>? DNAM => _DNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _DNAMLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
-        #endregion
-        #region CNAM
-        private int? _CNAMLocation;
-        public ReadOnlyMemorySlice<Byte>? CNAM => _CNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _CNAMLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
-        #endregion
-        #region ANAM
-        private int? _ANAMLocation;
-        public ReadOnlyMemorySlice<Byte>? ANAM => _ANAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _ANAMLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
-        #endregion
-        #region BNAM
-        private int? _BNAMLocation;
-        public ReadOnlyMemorySlice<Byte>? BNAM => _BNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _BNAMLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
-        #endregion
         #region LNAM
         private int? _LNAMLocation;
         public ReadOnlyMemorySlice<Byte>? LNAM => _LNAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _LNAMLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
@@ -6845,10 +6421,6 @@ namespace Mutagen.Bethesda.Skyrim
         #region VisualEffect
         private int? _VisualEffectLocation;
         public IFormLinkGetter<IVisualEffectGetter> VisualEffect => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IVisualEffectGetter>(_package, _recordData, _VisualEffectLocation);
-        #endregion
-        #region ONAM
-        private int? _ONAMLocation;
-        public ReadOnlyMemorySlice<Byte>? ONAM => _ONAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _ONAMLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
         #endregion
         #region Clouds
         partial void CloudsCustomParse(
@@ -6966,7 +6538,7 @@ namespace Mutagen.Bethesda.Skyrim
         private int _WaterMultiplierColorLocation => _NAM0Location!.Value.Min + 0xE0;
         private bool _WaterMultiplierColor_IsSet => _NAM0Location.HasValue && !NAM0DataTypeState.HasFlag(Weather.NAM0DataType.Break1) && _NAM0Location!.Value.Max - _WaterMultiplierColorLocation + 1 >= 1;
         private IWeatherColorGetter? _WaterMultiplierColor => _WaterMultiplierColor_IsSet ? WeatherColorBinaryOverlay.WeatherColorFactory(_recordData.Slice(_WaterMultiplierColorLocation), _package) : default;
-        public IWeatherColorGetter WaterMultiplierColor => _WaterMultiplierColor ?? new WeatherColor();
+        public IWeatherColorGetter WaterMultiplierColor => _WaterMultiplierColor ?? WeatherColor.White();
         #endregion
         #region SunGlareColor
         private int _SunGlareColorLocation => _NAM0Location!.Value.Min + 0xF0;
@@ -7004,22 +6576,22 @@ namespace Mutagen.Bethesda.Skyrim
         #region FogDistanceDayPower
         private int _FogDistanceDayPowerLocation => _FNAMLocation!.Value.Min + 0x10;
         private bool _FogDistanceDayPower_IsSet => _FNAMLocation.HasValue && _FNAMLocation!.Value.Max - _FogDistanceDayPowerLocation + 1 >= 4;
-        public Single FogDistanceDayPower => _FogDistanceDayPower_IsSet ? _recordData.Slice(_FogDistanceDayPowerLocation, 4).Float() : default(Single);
+        public Single FogDistanceDayPower => _FogDistanceDayPower_IsSet ? _recordData.Slice(_FogDistanceDayPowerLocation, 4).Float() : Weather.FogDistanceDayPowerDefault;
         #endregion
         #region FogDistanceNightPower
         private int _FogDistanceNightPowerLocation => _FNAMLocation!.Value.Min + 0x14;
         private bool _FogDistanceNightPower_IsSet => _FNAMLocation.HasValue && _FNAMLocation!.Value.Max - _FogDistanceNightPowerLocation + 1 >= 4;
-        public Single FogDistanceNightPower => _FogDistanceNightPower_IsSet ? _recordData.Slice(_FogDistanceNightPowerLocation, 4).Float() : default(Single);
+        public Single FogDistanceNightPower => _FogDistanceNightPower_IsSet ? _recordData.Slice(_FogDistanceNightPowerLocation, 4).Float() : Weather.FogDistanceNightPowerDefault;
         #endregion
         #region FogDistanceDayMax
         private int _FogDistanceDayMaxLocation => _FNAMLocation!.Value.Min + 0x18;
         private bool _FogDistanceDayMax_IsSet => _FNAMLocation.HasValue && _FNAMLocation!.Value.Max - _FogDistanceDayMaxLocation + 1 >= 4;
-        public Single FogDistanceDayMax => _FogDistanceDayMax_IsSet ? _recordData.Slice(_FogDistanceDayMaxLocation, 4).Float() : default(Single);
+        public Single FogDistanceDayMax => _FogDistanceDayMax_IsSet ? _recordData.Slice(_FogDistanceDayMaxLocation, 4).Float() : Weather.FogDistanceDayMaxDefault;
         #endregion
         #region FogDistanceNightMax
         private int _FogDistanceNightMaxLocation => _FNAMLocation!.Value.Min + 0x1C;
         private bool _FogDistanceNightMax_IsSet => _FNAMLocation.HasValue && _FNAMLocation!.Value.Max - _FogDistanceNightMaxLocation + 1 >= 4;
-        public Single FogDistanceNightMax => _FogDistanceNightMax_IsSet ? _recordData.Slice(_FogDistanceNightMaxLocation, 4).Float() : default(Single);
+        public Single FogDistanceNightMax => _FogDistanceNightMax_IsSet ? _recordData.Slice(_FogDistanceNightMaxLocation, 4).Float() : Weather.FogDistanceNightMaxDefault;
         #endregion
         private RangeInt32? _DATALocation;
         #region WindSpeed
@@ -7070,7 +6642,7 @@ namespace Mutagen.Bethesda.Skyrim
         #region ThunderLightningFrequency
         private int _ThunderLightningFrequencyLocation => _DATALocation!.Value.Min + 0xA;
         private bool _ThunderLightningFrequency_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ThunderLightningFrequencyLocation + 1 >= 1;
-        public Percent ThunderLightningFrequency => _ThunderLightningFrequency_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_ThunderLightningFrequencyLocation, 1), FloatIntegerType.Byte) : default(Percent);
+        public Percent ThunderLightningFrequency => _ThunderLightningFrequency_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_ThunderLightningFrequencyLocation, 1), FloatIntegerType.Byte) : Weather.ThunderLightningFrequencyDefault;
         #endregion
         #region Flags
         private int _FlagsLocation => _DATALocation!.Value.Min + 0xB;
@@ -7208,26 +6780,6 @@ namespace Mutagen.Bethesda.Skyrim
             type = translationParams.ConvertToStandard(type);
             switch (type.TypeInt)
             {
-                case RecordTypeInts.DNAM:
-                {
-                    _DNAMLocation = (stream.Position - offset);
-                    return (int)Weather_FieldIndex.DNAM;
-                }
-                case RecordTypeInts.CNAM:
-                {
-                    _CNAMLocation = (stream.Position - offset);
-                    return (int)Weather_FieldIndex.CNAM;
-                }
-                case RecordTypeInts.ANAM:
-                {
-                    _ANAMLocation = (stream.Position - offset);
-                    return (int)Weather_FieldIndex.ANAM;
-                }
-                case RecordTypeInts.BNAM:
-                {
-                    _BNAMLocation = (stream.Position - offset);
-                    return (int)Weather_FieldIndex.BNAM;
-                }
                 case RecordTypeInts.LNAM:
                 {
                     _LNAMLocation = (stream.Position - offset);
@@ -7242,11 +6794,6 @@ namespace Mutagen.Bethesda.Skyrim
                 {
                     _VisualEffectLocation = (stream.Position - offset);
                     return (int)Weather_FieldIndex.VisualEffect;
-                }
-                case RecordTypeInts.ONAM:
-                {
-                    _ONAMLocation = (stream.Position - offset);
-                    return (int)Weather_FieldIndex.ONAM;
                 }
                 case RecordTypeInts.RNAM:
                 {

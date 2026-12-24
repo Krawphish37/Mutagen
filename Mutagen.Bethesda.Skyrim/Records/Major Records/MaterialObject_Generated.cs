@@ -92,23 +92,29 @@ namespace Mutagen.Bethesda.Skyrim
 
         #endregion
         #region FalloffScale
-        public Single FalloffScale { get; set; } = default(Single);
+        public static readonly Single FalloffScaleDefault = 0.4f;
+        public Single FalloffScale { get; set; } = FalloffScaleDefault;
         #endregion
         #region FalloffBias
-        public Single FalloffBias { get; set; } = default(Single);
+        public static readonly Single FalloffBiasDefault = 0.4f;
+        public Single FalloffBias { get; set; } = FalloffBiasDefault;
         #endregion
         #region NoiseUvScale
-        public Single NoiseUvScale { get; set; } = default(Single);
+        public static readonly Single NoiseUvScaleDefault = 512f;
+        public Single NoiseUvScale { get; set; } = NoiseUvScaleDefault;
         #endregion
         #region MaterialUvScale
-        public Single MaterialUvScale { get; set; } = default(Single);
+        public static readonly Single MaterialUvScaleDefault = 512f;
+        public Single MaterialUvScale { get; set; } = MaterialUvScaleDefault;
         #endregion
         #region ProjectionVector
-        public P3Float ProjectionVector { get; set; } = default(P3Float);
+        public static readonly P3Float ProjectionVectorDefault = new P3Float(0, 0, -1);
+        public P3Float ProjectionVector { get; set; } = ProjectionVectorDefault;
         #endregion
         #region NormalDampener
+        public static readonly Single NormalDampenerDefault = 1;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _NormalDampener;
+        private Single _NormalDampener = NormalDampenerDefault;
         public Single NormalDampener
         {
             get => this._NormalDampener;
@@ -148,8 +154,9 @@ namespace Mutagen.Bethesda.Skyrim
         }
         #endregion
         #region HasSnow
+        public static readonly Boolean HasSnowDefault = true;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Boolean _HasSnow;
+        private Boolean _HasSnow = HasSnowDefault;
         public Boolean HasSnow
         {
             get => this._HasSnow;
@@ -929,7 +936,7 @@ namespace Mutagen.Bethesda.Skyrim
         private MaterialObject.DATADataType DATADataTypeStatePassed()
         {
             var passed = default(MaterialObject.DATADataType);
-            if (this.HasSnow)
+            if (this.HasSnow != HasSnowDefault)
             {
                 passed = MaterialObject.DATADataType.Break0 | MaterialObject.DATADataType.Break1 | MaterialObject.DATADataType.Break2;
             }
@@ -938,7 +945,7 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 passed = MaterialObject.DATADataType.Break0 | MaterialObject.DATADataType.Break1;
             }
-            else if (this.NormalDampener != default)
+            else if (this.NormalDampener != NormalDampenerDefault)
             {
                 passed = MaterialObject.DATADataType.Break0;
             }
@@ -1372,15 +1379,15 @@ namespace Mutagen.Bethesda.Skyrim
             ClearPartial();
             item.Model = null;
             item.DNAMs.Clear();
-            item.FalloffScale = default(Single);
-            item.FalloffBias = default(Single);
-            item.NoiseUvScale = default(Single);
-            item.MaterialUvScale = default(Single);
-            item.ProjectionVector = default(P3Float);
-            item.NormalDampener = default(Single);
+            item.FalloffScale = MaterialObject.FalloffScaleDefault;
+            item.FalloffBias = MaterialObject.FalloffBiasDefault;
+            item.NoiseUvScale = MaterialObject.NoiseUvScaleDefault;
+            item.MaterialUvScale = MaterialObject.MaterialUvScaleDefault;
+            item.ProjectionVector = MaterialObject.ProjectionVectorDefault;
+            item.NormalDampener = MaterialObject.NormalDampenerDefault;
             item.SinglePassColor = default(Color);
             item.Flags = default(MaterialObject.Flag);
-            item.HasSnow = default(Boolean);
+            item.HasSnow = MaterialObject.HasSnowDefault;
             item.DATADataTypeState = default(MaterialObject.DATADataType);
             base.Clear(item);
         }
@@ -2385,6 +2392,8 @@ namespace Mutagen.Bethesda.Skyrim
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
+                        item.NormalDampener = MaterialObject.NormalDampenerDefault;
+                        item.HasSnow = MaterialObject.HasSnowDefault;
                         item.DATADataTypeState |= MaterialObject.DATADataType.Break0;
                         item.DATADataTypeState |= MaterialObject.DATADataType.Break1;
                         item.DATADataTypeState |= MaterialObject.DATADataType.Break2;
@@ -2396,6 +2405,7 @@ namespace Mutagen.Bethesda.Skyrim
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
+                        item.HasSnow = MaterialObject.HasSnowDefault;
                         item.DATADataTypeState |= MaterialObject.DATADataType.Break1;
                         item.DATADataTypeState |= MaterialObject.DATADataType.Break2;
                         return (int)MaterialObject_FieldIndex.NormalDampener;
@@ -2412,6 +2422,7 @@ namespace Mutagen.Bethesda.Skyrim
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
+                        item.HasSnow = MaterialObject.HasSnowDefault;
                         item.DATADataTypeState |= MaterialObject.DATADataType.Break2;
                         return (int)MaterialObject_FieldIndex.Flags;
                     }
@@ -2490,32 +2501,32 @@ namespace Mutagen.Bethesda.Skyrim
         #region FalloffScale
         private int _FalloffScaleLocation => _DATALocation!.Value.Min;
         private bool _FalloffScale_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _FalloffScaleLocation + 1 >= 4;
-        public Single FalloffScale => _FalloffScale_IsSet ? _recordData.Slice(_FalloffScaleLocation, 4).Float() : default(Single);
+        public Single FalloffScale => _FalloffScale_IsSet ? _recordData.Slice(_FalloffScaleLocation, 4).Float() : MaterialObject.FalloffScaleDefault;
         #endregion
         #region FalloffBias
         private int _FalloffBiasLocation => _DATALocation!.Value.Min + 0x4;
         private bool _FalloffBias_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _FalloffBiasLocation + 1 >= 4;
-        public Single FalloffBias => _FalloffBias_IsSet ? _recordData.Slice(_FalloffBiasLocation, 4).Float() : default(Single);
+        public Single FalloffBias => _FalloffBias_IsSet ? _recordData.Slice(_FalloffBiasLocation, 4).Float() : MaterialObject.FalloffBiasDefault;
         #endregion
         #region NoiseUvScale
         private int _NoiseUvScaleLocation => _DATALocation!.Value.Min + 0x8;
         private bool _NoiseUvScale_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _NoiseUvScaleLocation + 1 >= 4;
-        public Single NoiseUvScale => _NoiseUvScale_IsSet ? _recordData.Slice(_NoiseUvScaleLocation, 4).Float() : default(Single);
+        public Single NoiseUvScale => _NoiseUvScale_IsSet ? _recordData.Slice(_NoiseUvScaleLocation, 4).Float() : MaterialObject.NoiseUvScaleDefault;
         #endregion
         #region MaterialUvScale
         private int _MaterialUvScaleLocation => _DATALocation!.Value.Min + 0xC;
         private bool _MaterialUvScale_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _MaterialUvScaleLocation + 1 >= 4;
-        public Single MaterialUvScale => _MaterialUvScale_IsSet ? _recordData.Slice(_MaterialUvScaleLocation, 4).Float() : default(Single);
+        public Single MaterialUvScale => _MaterialUvScale_IsSet ? _recordData.Slice(_MaterialUvScaleLocation, 4).Float() : MaterialObject.MaterialUvScaleDefault;
         #endregion
         #region ProjectionVector
         private int _ProjectionVectorLocation => _DATALocation!.Value.Min + 0x10;
         private bool _ProjectionVector_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ProjectionVectorLocation + 1 >= 12;
-        public P3Float ProjectionVector => _ProjectionVector_IsSet ? P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_recordData.Slice(_ProjectionVectorLocation, 12)) : default(P3Float);
+        public P3Float ProjectionVector => _ProjectionVector_IsSet ? P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_recordData.Slice(_ProjectionVectorLocation, 12)) : MaterialObject.ProjectionVectorDefault;
         #endregion
         #region NormalDampener
         private int _NormalDampenerLocation => _DATALocation!.Value.Min + 0x1C;
         private bool _NormalDampener_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(MaterialObject.DATADataType.Break0) && _DATALocation!.Value.Max - _NormalDampenerLocation + 1 >= 4;
-        public Single NormalDampener => _NormalDampener_IsSet ? _recordData.Slice(_NormalDampenerLocation, 4).Float() : default(Single);
+        public Single NormalDampener => _NormalDampener_IsSet ? _recordData.Slice(_NormalDampenerLocation, 4).Float() : MaterialObject.NormalDampenerDefault;
         #endregion
         #region SinglePassColor
         private int _SinglePassColorLocation => _DATALocation!.Value.Min + 0x20;
@@ -2530,7 +2541,7 @@ namespace Mutagen.Bethesda.Skyrim
         #region HasSnow
         private int _HasSnowLocation => _DATALocation!.Value.Min + 0x30;
         private bool _HasSnow_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(MaterialObject.DATADataType.Break2) && _DATALocation!.Value.Max - _HasSnowLocation + 1 >= 4;
-        public Boolean HasSnow => _HasSnow_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_HasSnowLocation, 4)) >= 1 : default(Boolean);
+        public Boolean HasSnow => _HasSnow_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_HasSnowLocation, 4)) >= 1 : MaterialObject.HasSnowDefault;
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,

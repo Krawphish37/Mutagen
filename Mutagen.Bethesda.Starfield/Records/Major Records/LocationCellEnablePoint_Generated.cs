@@ -52,25 +52,25 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region Actor
-        private readonly IFormLink<IPlacedGetter> _Actor = new FormLink<IPlacedGetter>();
-        public IFormLink<IPlacedGetter> Actor
+        #region Reference
+        private readonly IFormLink<IPlacedGetter> _Reference = new FormLink<IPlacedGetter>();
+        public IFormLink<IPlacedGetter> Reference
         {
-            get => _Actor;
-            set => _Actor.SetTo(value);
+            get => _Reference;
+            set => _Reference.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<IPlacedGetter> ILocationCellEnablePointGetter.Actor => this.Actor;
+        IFormLinkGetter<IPlacedGetter> ILocationCellEnablePointGetter.Reference => this.Reference;
         #endregion
-        #region Ref
-        private readonly IFormLink<IPlacedGetter> _Ref = new FormLink<IPlacedGetter>();
-        public IFormLink<IPlacedGetter> Ref
+        #region EnableParent
+        private readonly IFormLink<IPlacedGetter> _EnableParent = new FormLink<IPlacedGetter>();
+        public IFormLink<IPlacedGetter> EnableParent
         {
-            get => _Ref;
-            set => _Ref.SetTo(value);
+            get => _EnableParent;
+            set => _EnableParent.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkGetter<IPlacedGetter> ILocationCellEnablePointGetter.Ref => this.Ref;
+        IFormLinkGetter<IPlacedGetter> ILocationCellEnablePointGetter.EnableParent => this.EnableParent;
         #endregion
         #region SetEnableStateToOppositeOfParent
         public Boolean SetEnableStateToOppositeOfParent { get; set; } = default(Boolean);
@@ -125,20 +125,20 @@ namespace Mutagen.Bethesda.Starfield
             #region Ctors
             public Mask(TItem initialValue)
             {
-                this.Actor = initialValue;
-                this.Ref = initialValue;
+                this.Reference = initialValue;
+                this.EnableParent = initialValue;
                 this.SetEnableStateToOppositeOfParent = initialValue;
                 this.Unknown = initialValue;
             }
 
             public Mask(
-                TItem Actor,
-                TItem Ref,
+                TItem Reference,
+                TItem EnableParent,
                 TItem SetEnableStateToOppositeOfParent,
                 TItem Unknown)
             {
-                this.Actor = Actor;
-                this.Ref = Ref;
+                this.Reference = Reference;
+                this.EnableParent = EnableParent;
                 this.SetEnableStateToOppositeOfParent = SetEnableStateToOppositeOfParent;
                 this.Unknown = Unknown;
             }
@@ -152,8 +152,8 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem Actor;
-            public TItem Ref;
+            public TItem Reference;
+            public TItem EnableParent;
             public TItem SetEnableStateToOppositeOfParent;
             public TItem Unknown;
             #endregion
@@ -168,8 +168,8 @@ namespace Mutagen.Bethesda.Starfield
             public bool Equals(Mask<TItem>? rhs)
             {
                 if (rhs == null) return false;
-                if (!object.Equals(this.Actor, rhs.Actor)) return false;
-                if (!object.Equals(this.Ref, rhs.Ref)) return false;
+                if (!object.Equals(this.Reference, rhs.Reference)) return false;
+                if (!object.Equals(this.EnableParent, rhs.EnableParent)) return false;
                 if (!object.Equals(this.SetEnableStateToOppositeOfParent, rhs.SetEnableStateToOppositeOfParent)) return false;
                 if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 return true;
@@ -177,8 +177,8 @@ namespace Mutagen.Bethesda.Starfield
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.Actor);
-                hash.Add(this.Ref);
+                hash.Add(this.Reference);
+                hash.Add(this.EnableParent);
                 hash.Add(this.SetEnableStateToOppositeOfParent);
                 hash.Add(this.Unknown);
                 return hash.ToHashCode();
@@ -189,8 +189,8 @@ namespace Mutagen.Bethesda.Starfield
             #region All
             public bool All(Func<TItem, bool> eval)
             {
-                if (!eval(this.Actor)) return false;
-                if (!eval(this.Ref)) return false;
+                if (!eval(this.Reference)) return false;
+                if (!eval(this.EnableParent)) return false;
                 if (!eval(this.SetEnableStateToOppositeOfParent)) return false;
                 if (!eval(this.Unknown)) return false;
                 return true;
@@ -200,8 +200,8 @@ namespace Mutagen.Bethesda.Starfield
             #region Any
             public bool Any(Func<TItem, bool> eval)
             {
-                if (eval(this.Actor)) return true;
-                if (eval(this.Ref)) return true;
+                if (eval(this.Reference)) return true;
+                if (eval(this.EnableParent)) return true;
                 if (eval(this.SetEnableStateToOppositeOfParent)) return true;
                 if (eval(this.Unknown)) return true;
                 return false;
@@ -218,8 +218,8 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
-                obj.Actor = eval(this.Actor);
-                obj.Ref = eval(this.Ref);
+                obj.Reference = eval(this.Reference);
+                obj.EnableParent = eval(this.EnableParent);
                 obj.SetEnableStateToOppositeOfParent = eval(this.SetEnableStateToOppositeOfParent);
                 obj.Unknown = eval(this.Unknown);
             }
@@ -240,13 +240,13 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(LocationCellEnablePoint.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.Actor ?? true)
+                    if (printMask?.Reference ?? true)
                     {
-                        sb.AppendItem(Actor, "Actor");
+                        sb.AppendItem(Reference, "Reference");
                     }
-                    if (printMask?.Ref ?? true)
+                    if (printMask?.EnableParent ?? true)
                     {
-                        sb.AppendItem(Ref, "Ref");
+                        sb.AppendItem(EnableParent, "EnableParent");
                     }
                     if (printMask?.SetEnableStateToOppositeOfParent ?? true)
                     {
@@ -280,8 +280,8 @@ namespace Mutagen.Bethesda.Starfield
                     return _warnings;
                 }
             }
-            public Exception? Actor;
-            public Exception? Ref;
+            public Exception? Reference;
+            public Exception? EnableParent;
             public Exception? SetEnableStateToOppositeOfParent;
             public Exception? Unknown;
             #endregion
@@ -292,10 +292,10 @@ namespace Mutagen.Bethesda.Starfield
                 LocationCellEnablePoint_FieldIndex enu = (LocationCellEnablePoint_FieldIndex)index;
                 switch (enu)
                 {
-                    case LocationCellEnablePoint_FieldIndex.Actor:
-                        return Actor;
-                    case LocationCellEnablePoint_FieldIndex.Ref:
-                        return Ref;
+                    case LocationCellEnablePoint_FieldIndex.Reference:
+                        return Reference;
+                    case LocationCellEnablePoint_FieldIndex.EnableParent:
+                        return EnableParent;
                     case LocationCellEnablePoint_FieldIndex.SetEnableStateToOppositeOfParent:
                         return SetEnableStateToOppositeOfParent;
                     case LocationCellEnablePoint_FieldIndex.Unknown:
@@ -310,11 +310,11 @@ namespace Mutagen.Bethesda.Starfield
                 LocationCellEnablePoint_FieldIndex enu = (LocationCellEnablePoint_FieldIndex)index;
                 switch (enu)
                 {
-                    case LocationCellEnablePoint_FieldIndex.Actor:
-                        this.Actor = ex;
+                    case LocationCellEnablePoint_FieldIndex.Reference:
+                        this.Reference = ex;
                         break;
-                    case LocationCellEnablePoint_FieldIndex.Ref:
-                        this.Ref = ex;
+                    case LocationCellEnablePoint_FieldIndex.EnableParent:
+                        this.EnableParent = ex;
                         break;
                     case LocationCellEnablePoint_FieldIndex.SetEnableStateToOppositeOfParent:
                         this.SetEnableStateToOppositeOfParent = ex;
@@ -332,11 +332,11 @@ namespace Mutagen.Bethesda.Starfield
                 LocationCellEnablePoint_FieldIndex enu = (LocationCellEnablePoint_FieldIndex)index;
                 switch (enu)
                 {
-                    case LocationCellEnablePoint_FieldIndex.Actor:
-                        this.Actor = (Exception?)obj;
+                    case LocationCellEnablePoint_FieldIndex.Reference:
+                        this.Reference = (Exception?)obj;
                         break;
-                    case LocationCellEnablePoint_FieldIndex.Ref:
-                        this.Ref = (Exception?)obj;
+                    case LocationCellEnablePoint_FieldIndex.EnableParent:
+                        this.EnableParent = (Exception?)obj;
                         break;
                     case LocationCellEnablePoint_FieldIndex.SetEnableStateToOppositeOfParent:
                         this.SetEnableStateToOppositeOfParent = (Exception?)obj;
@@ -352,8 +352,8 @@ namespace Mutagen.Bethesda.Starfield
             public bool IsInError()
             {
                 if (Overall != null) return true;
-                if (Actor != null) return true;
-                if (Ref != null) return true;
+                if (Reference != null) return true;
+                if (EnableParent != null) return true;
                 if (SetEnableStateToOppositeOfParent != null) return true;
                 if (Unknown != null) return true;
                 return false;
@@ -382,10 +382,10 @@ namespace Mutagen.Bethesda.Starfield
             protected void PrintFillInternal(StructuredStringBuilder sb)
             {
                 {
-                    sb.AppendItem(Actor, "Actor");
+                    sb.AppendItem(Reference, "Reference");
                 }
                 {
-                    sb.AppendItem(Ref, "Ref");
+                    sb.AppendItem(EnableParent, "EnableParent");
                 }
                 {
                     sb.AppendItem(SetEnableStateToOppositeOfParent, "SetEnableStateToOppositeOfParent");
@@ -401,8 +401,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.Actor = this.Actor.Combine(rhs.Actor);
-                ret.Ref = this.Ref.Combine(rhs.Ref);
+                ret.Reference = this.Reference.Combine(rhs.Reference);
+                ret.EnableParent = this.EnableParent.Combine(rhs.EnableParent);
                 ret.SetEnableStateToOppositeOfParent = this.SetEnableStateToOppositeOfParent.Combine(rhs.SetEnableStateToOppositeOfParent);
                 ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 return ret;
@@ -428,8 +428,8 @@ namespace Mutagen.Bethesda.Starfield
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
-            public bool Actor;
-            public bool Ref;
+            public bool Reference;
+            public bool EnableParent;
             public bool SetEnableStateToOppositeOfParent;
             public bool Unknown;
             #endregion
@@ -441,8 +441,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
-                this.Actor = defaultOn;
-                this.Ref = defaultOn;
+                this.Reference = defaultOn;
+                this.EnableParent = defaultOn;
                 this.SetEnableStateToOppositeOfParent = defaultOn;
                 this.Unknown = defaultOn;
             }
@@ -460,8 +460,8 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((Actor, null));
-                ret.Add((Ref, null));
+                ret.Add((Reference, null));
+                ret.Add((EnableParent, null));
                 ret.Add((SetEnableStateToOppositeOfParent, null));
                 ret.Add((Unknown, null));
             }
@@ -542,8 +542,8 @@ namespace Mutagen.Bethesda.Starfield
         ILocationCellEnablePointGetter,
         ILoquiObjectSetter<ILocationCellEnablePoint>
     {
-        new IFormLink<IPlacedGetter> Actor { get; set; }
-        new IFormLink<IPlacedGetter> Ref { get; set; }
+        new IFormLink<IPlacedGetter> Reference { get; set; }
+        new IFormLink<IPlacedGetter> EnableParent { get; set; }
         new Boolean SetEnableStateToOppositeOfParent { get; set; }
         new MemorySlice<Byte> Unknown { get; set; }
     }
@@ -561,8 +561,8 @@ namespace Mutagen.Bethesda.Starfield
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => LocationCellEnablePoint_Registration.Instance;
-        IFormLinkGetter<IPlacedGetter> Actor { get; }
-        IFormLinkGetter<IPlacedGetter> Ref { get; }
+        IFormLinkGetter<IPlacedGetter> Reference { get; }
+        IFormLinkGetter<IPlacedGetter> EnableParent { get; }
         Boolean SetEnableStateToOppositeOfParent { get; }
         ReadOnlyMemorySlice<Byte> Unknown { get; }
 
@@ -734,8 +734,8 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum LocationCellEnablePoint_FieldIndex
     {
-        Actor = 0,
-        Ref = 1,
+        Reference = 0,
+        EnableParent = 1,
         SetEnableStateToOppositeOfParent = 2,
         Unknown = 3,
     }
@@ -816,8 +816,8 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(ILocationCellEnablePoint item)
         {
             ClearPartial();
-            item.Actor.Clear();
-            item.Ref.Clear();
+            item.Reference.Clear();
+            item.EnableParent.Clear();
             item.SetEnableStateToOppositeOfParent = default(Boolean);
             item.Unknown = new byte[3];
         }
@@ -825,8 +825,8 @@ namespace Mutagen.Bethesda.Starfield
         #region Mutagen
         public void RemapLinks(ILocationCellEnablePoint obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
-            obj.Actor.Relink(mapping);
-            obj.Ref.Relink(mapping);
+            obj.Reference.Relink(mapping);
+            obj.EnableParent.Relink(mapping);
         }
         
         #endregion
@@ -871,8 +871,8 @@ namespace Mutagen.Bethesda.Starfield
             LocationCellEnablePoint.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.Actor = item.Actor.Equals(rhs.Actor);
-            ret.Ref = item.Ref.Equals(rhs.Ref);
+            ret.Reference = item.Reference.Equals(rhs.Reference);
+            ret.EnableParent = item.EnableParent.Equals(rhs.EnableParent);
             ret.SetEnableStateToOppositeOfParent = item.SetEnableStateToOppositeOfParent == rhs.SetEnableStateToOppositeOfParent;
             ret.Unknown = MemoryExtensions.SequenceEqual(item.Unknown.Span, rhs.Unknown.Span);
         }
@@ -919,13 +919,13 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             LocationCellEnablePoint.Mask<bool>? printMask = null)
         {
-            if (printMask?.Actor ?? true)
+            if (printMask?.Reference ?? true)
             {
-                sb.AppendItem(item.Actor.FormKey, "Actor");
+                sb.AppendItem(item.Reference.FormKey, "Reference");
             }
-            if (printMask?.Ref ?? true)
+            if (printMask?.EnableParent ?? true)
             {
-                sb.AppendItem(item.Ref.FormKey, "Ref");
+                sb.AppendItem(item.EnableParent.FormKey, "EnableParent");
             }
             if (printMask?.SetEnableStateToOppositeOfParent ?? true)
             {
@@ -944,13 +944,13 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
-            if ((equalsMask?.GetShouldTranslate((int)LocationCellEnablePoint_FieldIndex.Actor) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)LocationCellEnablePoint_FieldIndex.Reference) ?? true))
             {
-                if (!lhs.Actor.Equals(rhs.Actor)) return false;
+                if (!lhs.Reference.Equals(rhs.Reference)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)LocationCellEnablePoint_FieldIndex.Ref) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)LocationCellEnablePoint_FieldIndex.EnableParent) ?? true))
             {
-                if (!lhs.Ref.Equals(rhs.Ref)) return false;
+                if (!lhs.EnableParent.Equals(rhs.EnableParent)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)LocationCellEnablePoint_FieldIndex.SetEnableStateToOppositeOfParent) ?? true))
             {
@@ -966,8 +966,8 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(ILocationCellEnablePointGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Actor);
-            hash.Add(item.Ref);
+            hash.Add(item.Reference);
+            hash.Add(item.EnableParent);
             hash.Add(item.SetEnableStateToOppositeOfParent);
             hash.AddBytes(item.Unknown);
             return hash.ToHashCode();
@@ -984,8 +984,8 @@ namespace Mutagen.Bethesda.Starfield
         #region Mutagen
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(ILocationCellEnablePointGetter obj, bool iterateNestedRecords = true)
         {
-            yield return FormLinkInformation.Factory(obj.Actor);
-            yield return FormLinkInformation.Factory(obj.Ref);
+            yield return FormLinkInformation.Factory(obj.Reference);
+            yield return FormLinkInformation.Factory(obj.EnableParent);
             yield break;
         }
         
@@ -1004,13 +1004,13 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            if ((copyMask?.GetShouldTranslate((int)LocationCellEnablePoint_FieldIndex.Actor) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)LocationCellEnablePoint_FieldIndex.Reference) ?? true))
             {
-                item.Actor.SetTo(rhs.Actor.FormKey);
+                item.Reference.SetTo(rhs.Reference.FormKey);
             }
-            if ((copyMask?.GetShouldTranslate((int)LocationCellEnablePoint_FieldIndex.Ref) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)LocationCellEnablePoint_FieldIndex.EnableParent) ?? true))
             {
-                item.Ref.SetTo(rhs.Ref.FormKey);
+                item.EnableParent.SetTo(rhs.EnableParent.FormKey);
             }
             if ((copyMask?.GetShouldTranslate((int)LocationCellEnablePoint_FieldIndex.SetEnableStateToOppositeOfParent) ?? true))
             {
@@ -1144,10 +1144,10 @@ namespace Mutagen.Bethesda.Starfield
         {
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.Actor);
+                item: item.Reference);
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.Ref);
+                item: item.EnableParent);
             writer.Write(item.SetEnableStateToOppositeOfParent);
             ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
@@ -1185,11 +1185,11 @@ namespace Mutagen.Bethesda.Starfield
             ILocationCellEnablePoint item,
             MutagenFrame frame)
         {
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Actor");
-            item.Actor.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Reference");
+            item.Reference.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Ref");
-            item.Ref.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "EnableParent");
+            item.EnableParent.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SetEnableStateToOppositeOfParent");
             item.SetEnableStateToOppositeOfParent = frame.ReadBoolean();
@@ -1263,8 +1263,8 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
-        public IFormLinkGetter<IPlacedGetter> Actor => FormLinkBinaryTranslation.Instance.OverlayFactory<IPlacedGetter>(_package, _structData.Span.Slice(0x0, 0x4));
-        public IFormLinkGetter<IPlacedGetter> Ref => FormLinkBinaryTranslation.Instance.OverlayFactory<IPlacedGetter>(_package, _structData.Span.Slice(0x4, 0x4));
+        public IFormLinkGetter<IPlacedGetter> Reference => FormLinkBinaryTranslation.Instance.OverlayFactory<IPlacedGetter>(_package, _structData.Span.Slice(0x0, 0x4));
+        public IFormLinkGetter<IPlacedGetter> EnableParent => FormLinkBinaryTranslation.Instance.OverlayFactory<IPlacedGetter>(_package, _structData.Span.Slice(0x4, 0x4));
         public Boolean SetEnableStateToOppositeOfParent => _structData.Slice(0x8, 0x1)[0] >= 1;
         public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Slice(0x9, 0x3).ToArray();
         partial void CustomFactoryEnd(

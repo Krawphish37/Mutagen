@@ -3212,7 +3212,7 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.XEMI));
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IRagdollDataGetter>.Instance.Write(
                 writer: writer,
-                items: item.RagdollData,
+                items: item.RagdollData.NoneIfEmpty(),
                 recordType: translationParams.ConvertToCustom(RecordTypes.XRGD),
                 transl: (MutagenWriter subWriter, IRagdollDataGetter subItem, TypedWriteParams conv) =>
                 {

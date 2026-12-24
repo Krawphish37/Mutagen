@@ -57,7 +57,8 @@ namespace Mutagen.Bethesda.Skyrim
         public Emotion Emotion { get; set; } = default(Emotion);
         #endregion
         #region EmotionValue
-        public UInt32 EmotionValue { get; set; } = default(UInt32);
+        public static readonly UInt32 EmotionValueDefault = 50;
+        public UInt32 EmotionValue { get; set; } = EmotionValueDefault;
         #endregion
         #region Unknown
         public Int32 Unknown { get; set; } = default(Int32);
@@ -1174,7 +1175,7 @@ namespace Mutagen.Bethesda.Skyrim
         {
             ClearPartial();
             item.Emotion = default(Emotion);
-            item.EmotionValue = default(UInt32);
+            item.EmotionValue = DialogResponse.EmotionValueDefault;
             item.Unknown = default(Int32);
             item.ResponseNumber = default(Byte);
             item.Unknown2 = new byte[3];
@@ -1905,7 +1906,7 @@ namespace Mutagen.Bethesda.Skyrim
         #region EmotionValue
         private int _EmotionValueLocation => _TRDTLocation!.Value.Min + 0x4;
         private bool _EmotionValue_IsSet => _TRDTLocation.HasValue && _TRDTLocation!.Value.Max - _EmotionValueLocation + 1 >= 4;
-        public UInt32 EmotionValue => _EmotionValue_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_EmotionValueLocation, 4)) : default(UInt32);
+        public UInt32 EmotionValue => _EmotionValue_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_EmotionValueLocation, 4)) : DialogResponse.EmotionValueDefault;
         #endregion
         #region Unknown
         private int _UnknownLocation => _TRDTLocation!.Value.Min + 0x8;

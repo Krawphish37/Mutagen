@@ -52,7 +52,7 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #region ExtraBindDataVersion
-        public static readonly Byte ExtraBindDataVersionDefault = 3;
+        public static readonly Byte ExtraBindDataVersionDefault = 1;
         public Byte ExtraBindDataVersion { get; set; } = ExtraBindDataVersionDefault;
         #endregion
         #region ScriptName

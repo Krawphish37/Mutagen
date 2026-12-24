@@ -59,7 +59,8 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
 
         #region Type
-        public MusicTrack.TypeEnum Type { get; set; } = default(MusicTrack.TypeEnum);
+        public static readonly MusicTrack.TypeEnum TypeDefault = MusicTrack.TypeEnum.SingleTrack;
+        public MusicTrack.TypeEnum Type { get; set; } = TypeDefault;
         #endregion
         #region Duration
         public Single? Duration { get; set; }
@@ -1336,7 +1337,7 @@ namespace Mutagen.Bethesda.Fallout4
         public void Clear(IMusicTrackInternal item)
         {
             ClearPartial();
-            item.Type = default(MusicTrack.TypeEnum);
+            item.Type = MusicTrack.TypeDefault;
             item.Duration = default;
             item.FadeOut = default;
             item.TrackFilename = default;
@@ -2536,7 +2537,7 @@ namespace Mutagen.Bethesda.Fallout4
 
         #region Type
         private int? _TypeLocation;
-        public MusicTrack.TypeEnum Type => EnumBinaryTranslation<MusicTrack.TypeEnum, MutagenFrame, MutagenWriter>.Instance.ParseRecord(_TypeLocation, _recordData, _package, 4);
+        public MusicTrack.TypeEnum Type => _TypeLocation.HasValue ? EnumBinaryTranslation<MusicTrack.TypeEnum, MutagenFrame, MutagenWriter>.Instance.ParseRecord(_TypeLocation, _recordData, _package, 4) : MusicTrack.TypeDefault;
         #endregion
         #region Duration
         private int? _DurationLocation;

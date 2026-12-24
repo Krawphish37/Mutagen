@@ -71,7 +71,8 @@ namespace Mutagen.Bethesda.Fallout3
         public Int16 ReverbAttenuationControl { get; set; } = default(Int16);
         #endregion
         #region Priority
-        public Int32 Priority { get; set; } = default(Int32);
+        public static readonly Int32 PriorityDefault = 128;
+        public Int32 Priority { get; set; } = PriorityDefault;
         #endregion
         #region LoopBegin
         public Int32 LoopBegin { get; set; } = default(Int32);
@@ -891,7 +892,7 @@ namespace Mutagen.Bethesda.Fallout3
             ClearPartial();
             item.AttenuationCurve.Reset();
             item.ReverbAttenuationControl = default(Int16);
-            item.Priority = default(Int32);
+            item.Priority = SoundDataExtended.PriorityDefault;
             item.LoopBegin = default(Int32);
             item.LoopEnd = default(Int32);
             base.Clear(item);

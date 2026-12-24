@@ -252,13 +252,15 @@ namespace Mutagen.Bethesda.Fallout4
         public Single FalloffExponent { get; set; } = default(Single);
         #endregion
         #region FOV
-        public Single FOV { get; set; } = default(Single);
+        public static readonly Single FOVDefault = 90f;
+        public Single FOV { get; set; } = FOVDefault;
         #endregion
         #region NearClip
-        public Single NearClip { get; set; } = default(Single);
+        public static readonly Single NearClipDefault = 0.001f;
+        public Single NearClip { get; set; } = NearClipDefault;
         #endregion
-        #region FlickerPeriod
-        public Single FlickerPeriod { get; set; } = default(Single);
+        #region FlickerFrequency
+        public Single FlickerFrequency { get; set; } = default(Single);
         #endregion
         #region FlickerIntensityAmplitude
         public Single FlickerIntensityAmplitude { get; set; } = default(Single);
@@ -270,11 +272,13 @@ namespace Mutagen.Bethesda.Fallout4
         public Single Constant { get; set; } = default(Single);
         #endregion
         #region Scalar
-        public Single Scalar { get; set; } = default(Single);
+        public static readonly Single ScalarDefault = 1;
+        public Single Scalar { get; set; } = ScalarDefault;
         #endregion
         #region Exponent
+        public static readonly Single ExponentDefault = 2;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _Exponent;
+        private Single _Exponent = ExponentDefault;
         public Single Exponent
         {
             get => this._Exponent;
@@ -286,8 +290,9 @@ namespace Mutagen.Bethesda.Fallout4
         }
         #endregion
         #region GodRaysNearClip
+        public static readonly Single GodRaysNearClipDefault = 10;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _GodRaysNearClip;
+        private Single _GodRaysNearClip = GodRaysNearClipDefault;
         public Single GodRaysNearClip
         {
             get => this._GodRaysNearClip;
@@ -326,7 +331,8 @@ namespace Mutagen.Bethesda.Fallout4
         }
         #endregion
         #region FadeValue
-        public Single FadeValue { get; set; } = default(Single);
+        public static readonly Single FadeValueDefault = 1f;
+        public Single FadeValue { get; set; } = FadeValueDefault;
         #endregion
         #region Gobo
         public AssetLink<Fallout4TextureAssetType>? Gobo { get; set; }
@@ -404,7 +410,7 @@ namespace Mutagen.Bethesda.Fallout4
                 this.FalloffExponent = initialValue;
                 this.FOV = initialValue;
                 this.NearClip = initialValue;
-                this.FlickerPeriod = initialValue;
+                this.FlickerFrequency = initialValue;
                 this.FlickerIntensityAmplitude = initialValue;
                 this.FlickerMovementAmplitude = initialValue;
                 this.Constant = initialValue;
@@ -448,7 +454,7 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem FalloffExponent,
                 TItem FOV,
                 TItem NearClip,
-                TItem FlickerPeriod,
+                TItem FlickerFrequency,
                 TItem FlickerIntensityAmplitude,
                 TItem FlickerMovementAmplitude,
                 TItem Constant,
@@ -491,7 +497,7 @@ namespace Mutagen.Bethesda.Fallout4
                 this.FalloffExponent = FalloffExponent;
                 this.FOV = FOV;
                 this.NearClip = NearClip;
-                this.FlickerPeriod = FlickerPeriod;
+                this.FlickerFrequency = FlickerFrequency;
                 this.FlickerIntensityAmplitude = FlickerIntensityAmplitude;
                 this.FlickerMovementAmplitude = FlickerMovementAmplitude;
                 this.Constant = Constant;
@@ -533,7 +539,7 @@ namespace Mutagen.Bethesda.Fallout4
             public TItem FalloffExponent;
             public TItem FOV;
             public TItem NearClip;
-            public TItem FlickerPeriod;
+            public TItem FlickerFrequency;
             public TItem FlickerIntensityAmplitude;
             public TItem FlickerMovementAmplitude;
             public TItem Constant;
@@ -577,7 +583,7 @@ namespace Mutagen.Bethesda.Fallout4
                 if (!object.Equals(this.FalloffExponent, rhs.FalloffExponent)) return false;
                 if (!object.Equals(this.FOV, rhs.FOV)) return false;
                 if (!object.Equals(this.NearClip, rhs.NearClip)) return false;
-                if (!object.Equals(this.FlickerPeriod, rhs.FlickerPeriod)) return false;
+                if (!object.Equals(this.FlickerFrequency, rhs.FlickerFrequency)) return false;
                 if (!object.Equals(this.FlickerIntensityAmplitude, rhs.FlickerIntensityAmplitude)) return false;
                 if (!object.Equals(this.FlickerMovementAmplitude, rhs.FlickerMovementAmplitude)) return false;
                 if (!object.Equals(this.Constant, rhs.Constant)) return false;
@@ -613,7 +619,7 @@ namespace Mutagen.Bethesda.Fallout4
                 hash.Add(this.FalloffExponent);
                 hash.Add(this.FOV);
                 hash.Add(this.NearClip);
-                hash.Add(this.FlickerPeriod);
+                hash.Add(this.FlickerFrequency);
                 hash.Add(this.FlickerIntensityAmplitude);
                 hash.Add(this.FlickerMovementAmplitude);
                 hash.Add(this.Constant);
@@ -695,7 +701,7 @@ namespace Mutagen.Bethesda.Fallout4
                 if (!eval(this.FalloffExponent)) return false;
                 if (!eval(this.FOV)) return false;
                 if (!eval(this.NearClip)) return false;
-                if (!eval(this.FlickerPeriod)) return false;
+                if (!eval(this.FlickerFrequency)) return false;
                 if (!eval(this.FlickerIntensityAmplitude)) return false;
                 if (!eval(this.FlickerMovementAmplitude)) return false;
                 if (!eval(this.Constant)) return false;
@@ -775,7 +781,7 @@ namespace Mutagen.Bethesda.Fallout4
                 if (eval(this.FalloffExponent)) return true;
                 if (eval(this.FOV)) return true;
                 if (eval(this.NearClip)) return true;
-                if (eval(this.FlickerPeriod)) return true;
+                if (eval(this.FlickerFrequency)) return true;
                 if (eval(this.FlickerIntensityAmplitude)) return true;
                 if (eval(this.FlickerMovementAmplitude)) return true;
                 if (eval(this.Constant)) return true;
@@ -848,7 +854,7 @@ namespace Mutagen.Bethesda.Fallout4
                 obj.FalloffExponent = eval(this.FalloffExponent);
                 obj.FOV = eval(this.FOV);
                 obj.NearClip = eval(this.NearClip);
-                obj.FlickerPeriod = eval(this.FlickerPeriod);
+                obj.FlickerFrequency = eval(this.FlickerFrequency);
                 obj.FlickerIntensityAmplitude = eval(this.FlickerIntensityAmplitude);
                 obj.FlickerMovementAmplitude = eval(this.FlickerMovementAmplitude);
                 obj.Constant = eval(this.Constant);
@@ -977,9 +983,9 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         sb.AppendItem(NearClip, "NearClip");
                     }
-                    if (printMask?.FlickerPeriod ?? true)
+                    if (printMask?.FlickerFrequency ?? true)
                     {
-                        sb.AppendItem(FlickerPeriod, "FlickerPeriod");
+                        sb.AppendItem(FlickerFrequency, "FlickerFrequency");
                     }
                     if (printMask?.FlickerIntensityAmplitude ?? true)
                     {
@@ -1064,7 +1070,7 @@ namespace Mutagen.Bethesda.Fallout4
             public Exception? FalloffExponent;
             public Exception? FOV;
             public Exception? NearClip;
-            public Exception? FlickerPeriod;
+            public Exception? FlickerFrequency;
             public Exception? FlickerIntensityAmplitude;
             public Exception? FlickerMovementAmplitude;
             public Exception? Constant;
@@ -1119,8 +1125,8 @@ namespace Mutagen.Bethesda.Fallout4
                         return FOV;
                     case Light_FieldIndex.NearClip:
                         return NearClip;
-                    case Light_FieldIndex.FlickerPeriod:
-                        return FlickerPeriod;
+                    case Light_FieldIndex.FlickerFrequency:
+                        return FlickerFrequency;
                     case Light_FieldIndex.FlickerIntensityAmplitude:
                         return FlickerIntensityAmplitude;
                     case Light_FieldIndex.FlickerMovementAmplitude:
@@ -1207,8 +1213,8 @@ namespace Mutagen.Bethesda.Fallout4
                     case Light_FieldIndex.NearClip:
                         this.NearClip = ex;
                         break;
-                    case Light_FieldIndex.FlickerPeriod:
-                        this.FlickerPeriod = ex;
+                    case Light_FieldIndex.FlickerFrequency:
+                        this.FlickerFrequency = ex;
                         break;
                     case Light_FieldIndex.FlickerIntensityAmplitude:
                         this.FlickerIntensityAmplitude = ex;
@@ -1311,8 +1317,8 @@ namespace Mutagen.Bethesda.Fallout4
                     case Light_FieldIndex.NearClip:
                         this.NearClip = (Exception?)obj;
                         break;
-                    case Light_FieldIndex.FlickerPeriod:
-                        this.FlickerPeriod = (Exception?)obj;
+                    case Light_FieldIndex.FlickerFrequency:
+                        this.FlickerFrequency = (Exception?)obj;
                         break;
                     case Light_FieldIndex.FlickerIntensityAmplitude:
                         this.FlickerIntensityAmplitude = (Exception?)obj;
@@ -1381,7 +1387,7 @@ namespace Mutagen.Bethesda.Fallout4
                 if (FalloffExponent != null) return true;
                 if (FOV != null) return true;
                 if (NearClip != null) return true;
-                if (FlickerPeriod != null) return true;
+                if (FlickerFrequency != null) return true;
                 if (FlickerIntensityAmplitude != null) return true;
                 if (FlickerMovementAmplitude != null) return true;
                 if (Constant != null) return true;
@@ -1493,7 +1499,7 @@ namespace Mutagen.Bethesda.Fallout4
                     sb.AppendItem(NearClip, "NearClip");
                 }
                 {
-                    sb.AppendItem(FlickerPeriod, "FlickerPeriod");
+                    sb.AppendItem(FlickerFrequency, "FlickerFrequency");
                 }
                 {
                     sb.AppendItem(FlickerIntensityAmplitude, "FlickerIntensityAmplitude");
@@ -1561,7 +1567,7 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.FalloffExponent = this.FalloffExponent.Combine(rhs.FalloffExponent);
                 ret.FOV = this.FOV.Combine(rhs.FOV);
                 ret.NearClip = this.NearClip.Combine(rhs.NearClip);
-                ret.FlickerPeriod = this.FlickerPeriod.Combine(rhs.FlickerPeriod);
+                ret.FlickerFrequency = this.FlickerFrequency.Combine(rhs.FlickerFrequency);
                 ret.FlickerIntensityAmplitude = this.FlickerIntensityAmplitude.Combine(rhs.FlickerIntensityAmplitude);
                 ret.FlickerMovementAmplitude = this.FlickerMovementAmplitude.Combine(rhs.FlickerMovementAmplitude);
                 ret.Constant = this.Constant.Combine(rhs.Constant);
@@ -1614,7 +1620,7 @@ namespace Mutagen.Bethesda.Fallout4
             public bool FalloffExponent;
             public bool FOV;
             public bool NearClip;
-            public bool FlickerPeriod;
+            public bool FlickerFrequency;
             public bool FlickerIntensityAmplitude;
             public bool FlickerMovementAmplitude;
             public bool Constant;
@@ -1647,7 +1653,7 @@ namespace Mutagen.Bethesda.Fallout4
                 this.FalloffExponent = defaultOn;
                 this.FOV = defaultOn;
                 this.NearClip = defaultOn;
-                this.FlickerPeriod = defaultOn;
+                this.FlickerFrequency = defaultOn;
                 this.FlickerIntensityAmplitude = defaultOn;
                 this.FlickerMovementAmplitude = defaultOn;
                 this.Constant = defaultOn;
@@ -1685,7 +1691,7 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((FalloffExponent, null));
                 ret.Add((FOV, null));
                 ret.Add((NearClip, null));
-                ret.Add((FlickerPeriod, null));
+                ret.Add((FlickerFrequency, null));
                 ret.Add((FlickerIntensityAmplitude, null));
                 ret.Add((FlickerMovementAmplitude, null));
                 ret.Add((Constant, null));
@@ -1789,18 +1795,17 @@ namespace Mutagen.Bethesda.Fallout4
         private Light.DATADataType DATADataTypeStatePassed()
         {
             var passed = default(Light.DATADataType);
-            if (this.Weight != default)
-            {
-                passed = Light.DATADataType.Break0 | Light.DATADataType.Break1;
-            }
-            else if (this.Exponent != default
-                || this.GodRaysNearClip != default
-                || this.Value != default)
+            if (this.Exponent != ExponentDefault
+                || this.GodRaysNearClip != GodRaysNearClipDefault
+                || this.Constant != default
+                || this.Scalar != ScalarDefault)
             {
                 passed = Light.DATADataType.Break0;
             }
+            this.DATADataTypeStatePassedByHand(ref passed);
             return passed;
         }
+        partial void DATADataTypeStatePassedByHand(ref Light.DATADataType passed);
         #endregion
         public override IEnumerable<IAssetLinkGetter> EnumerateAssetLinks(AssetLinkQuery queryCategories, IAssetLinkCache? linkCache = null, Type? assetType = null, bool iterateNestedRecords = true) => LightCommon.Instance.EnumerateAssetLinks(this, queryCategories, linkCache, assetType, iterateNestedRecords);
         public override IEnumerable<IAssetLink> EnumerateListedAssetLinks(bool iterateNestedRecords = true) => LightSetterCommon.Instance.EnumerateListedAssetLinks(this, iterateNestedRecords);
@@ -1949,7 +1954,7 @@ namespace Mutagen.Bethesda.Fallout4
         new Single FalloffExponent { get; set; }
         new Single FOV { get; set; }
         new Single NearClip { get; set; }
-        new Single FlickerPeriod { get; set; }
+        new Single FlickerFrequency { get; set; }
         new Single FlickerIntensityAmplitude { get; set; }
         new Single FlickerMovementAmplitude { get; set; }
         new Single Constant { get; set; }
@@ -2059,7 +2064,7 @@ namespace Mutagen.Bethesda.Fallout4
         Single FalloffExponent { get; }
         Single FOV { get; }
         Single NearClip { get; }
-        Single FlickerPeriod { get; }
+        Single FlickerFrequency { get; }
         Single FlickerIntensityAmplitude { get; }
         Single FlickerMovementAmplitude { get; }
         Single Constant { get; }
@@ -2273,7 +2278,7 @@ namespace Mutagen.Bethesda.Fallout4
         FalloffExponent = 23,
         FOV = 24,
         NearClip = 25,
-        FlickerPeriod = 26,
+        FlickerFrequency = 26,
         FlickerIntensityAmplitude = 27,
         FlickerMovementAmplitude = 28,
         Constant = 29,
@@ -2414,18 +2419,18 @@ namespace Mutagen.Bethesda.Fallout4
             item.Color = default(Color);
             item.Flags = default(Light.Flag);
             item.FalloffExponent = default(Single);
-            item.FOV = default(Single);
-            item.NearClip = default(Single);
-            item.FlickerPeriod = default(Single);
+            item.FOV = Light.FOVDefault;
+            item.NearClip = Light.NearClipDefault;
+            item.FlickerFrequency = default(Single);
             item.FlickerIntensityAmplitude = default(Single);
             item.FlickerMovementAmplitude = default(Single);
             item.Constant = default(Single);
-            item.Scalar = default(Single);
-            item.Exponent = default(Single);
-            item.GodRaysNearClip = default(Single);
+            item.Scalar = Light.ScalarDefault;
+            item.Exponent = Light.ExponentDefault;
+            item.GodRaysNearClip = Light.GodRaysNearClipDefault;
             item.Value = default(UInt32);
             item.Weight = default(Single);
-            item.FadeValue = default(Single);
+            item.FadeValue = Light.FadeValueDefault;
             item.Gobo = default;
             item.Lens.Clear();
             item.GodRays.Clear();
@@ -2612,7 +2617,7 @@ namespace Mutagen.Bethesda.Fallout4
             ret.FalloffExponent = item.FalloffExponent.EqualsWithin(rhs.FalloffExponent);
             ret.FOV = item.FOV.EqualsWithin(rhs.FOV);
             ret.NearClip = item.NearClip.EqualsWithin(rhs.NearClip);
-            ret.FlickerPeriod = item.FlickerPeriod.EqualsWithin(rhs.FlickerPeriod);
+            ret.FlickerFrequency = item.FlickerFrequency.EqualsWithin(rhs.FlickerFrequency);
             ret.FlickerIntensityAmplitude = item.FlickerIntensityAmplitude.EqualsWithin(rhs.FlickerIntensityAmplitude);
             ret.FlickerMovementAmplitude = item.FlickerMovementAmplitude.EqualsWithin(rhs.FlickerMovementAmplitude);
             ret.Constant = item.Constant.EqualsWithin(rhs.Constant);
@@ -2767,9 +2772,9 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 sb.AppendItem(item.NearClip, "NearClip");
             }
-            if (printMask?.FlickerPeriod ?? true)
+            if (printMask?.FlickerFrequency ?? true)
             {
-                sb.AppendItem(item.FlickerPeriod, "FlickerPeriod");
+                sb.AppendItem(item.FlickerFrequency, "FlickerFrequency");
             }
             if (printMask?.FlickerIntensityAmplitude ?? true)
             {
@@ -2974,9 +2979,9 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 if (!lhs.NearClip.EqualsWithin(rhs.NearClip)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Light_FieldIndex.FlickerPeriod) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Light_FieldIndex.FlickerFrequency) ?? true))
             {
-                if (!lhs.FlickerPeriod.EqualsWithin(rhs.FlickerPeriod)) return false;
+                if (!lhs.FlickerFrequency.EqualsWithin(rhs.FlickerFrequency)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Light_FieldIndex.FlickerIntensityAmplitude) ?? true))
             {
@@ -3105,7 +3110,7 @@ namespace Mutagen.Bethesda.Fallout4
             hash.Add(item.FalloffExponent);
             hash.Add(item.FOV);
             hash.Add(item.NearClip);
-            hash.Add(item.FlickerPeriod);
+            hash.Add(item.FlickerFrequency);
             hash.Add(item.FlickerIntensityAmplitude);
             hash.Add(item.FlickerMovementAmplitude);
             hash.Add(item.Constant);
@@ -3557,9 +3562,9 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.NearClip = rhs.NearClip;
             }
-            if ((copyMask?.GetShouldTranslate((int)Light_FieldIndex.FlickerPeriod) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Light_FieldIndex.FlickerFrequency) ?? true))
             {
-                item.FlickerPeriod = rhs.FlickerPeriod;
+                item.FlickerFrequency = rhs.FlickerFrequency;
             }
             if ((copyMask?.GetShouldTranslate((int)Light_FieldIndex.FlickerIntensityAmplitude) ?? true))
             {
@@ -3904,19 +3909,19 @@ namespace Mutagen.Bethesda.Fallout4
                     item: item.NearClip);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.FlickerPeriod);
+                    item: item.FlickerFrequency);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.FlickerIntensityAmplitude);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.FlickerMovementAmplitude);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                LightBinaryWriteTranslation.WriteBinaryConstant(
                     writer: writer,
-                    item: item.Constant);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    item: item);
+                LightBinaryWriteTranslation.WriteBinaryScalar(
                     writer: writer,
-                    item: item.Scalar);
+                    item: item);
                 if (!item.DATADataTypeState.HasFlag(Light.DATADataType.Break0))
                 {
                     FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
@@ -3955,6 +3960,32 @@ namespace Mutagen.Bethesda.Fallout4
                 writer: writer,
                 item: item.Sound,
                 header: translationParams.ConvertToCustom(RecordTypes.SNAM));
+        }
+
+        public static partial void WriteBinaryConstantCustom(
+            MutagenWriter writer,
+            ILightGetter item);
+
+        public static void WriteBinaryConstant(
+            MutagenWriter writer,
+            ILightGetter item)
+        {
+            WriteBinaryConstantCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryScalarCustom(
+            MutagenWriter writer,
+            ILightGetter item);
+
+        public static void WriteBinaryScalar(
+            MutagenWriter writer,
+            ILightGetter item)
+        {
+            WriteBinaryScalarCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -4164,8 +4195,8 @@ namespace Mutagen.Bethesda.Fallout4
                     item.NearClip = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FlickerPeriod");
-                    item.FlickerPeriod = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FlickerFrequency");
+                    item.FlickerFrequency = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FlickerIntensityAmplitude");
@@ -4175,16 +4206,20 @@ namespace Mutagen.Bethesda.Fallout4
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FlickerMovementAmplitude");
                     item.FlickerMovementAmplitude = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Constant");
-                    item.Constant = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "Constant");
+                    LightBinaryCreateTranslation.FillBinaryConstantCustom(
+                        frame: dataFrame,
+                        item: item);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Scalar");
-                    item.Scalar = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "Scalar");
+                    LightBinaryCreateTranslation.FillBinaryScalarCustom(
+                        frame: dataFrame,
+                        item: item);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
+                        item.Exponent = Light.ExponentDefault;
+                        item.GodRaysNearClip = Light.GodRaysNearClipDefault;
                         item.DATADataTypeState |= Light.DATADataType.Break0;
                         item.DATADataTypeState |= Light.DATADataType.Break1;
                         return (int)Light_FieldIndex.Scalar;
@@ -4268,6 +4303,14 @@ namespace Mutagen.Bethesda.Fallout4
                         translationParams: translationParams.WithNoConverter());
             }
         }
+
+        public static partial void FillBinaryConstantCustom(
+            MutagenFrame frame,
+            ILightInternal item);
+
+        public static partial void FillBinaryScalarCustom(
+            MutagenFrame frame,
+            ILightInternal item);
 
     }
 
@@ -4383,17 +4426,17 @@ namespace Mutagen.Bethesda.Fallout4
         #region FOV
         private int _FOVLocation => _DATALocation!.Value.Min + 0x14;
         private bool _FOV_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _FOVLocation + 1 >= 4;
-        public Single FOV => _FOV_IsSet ? _recordData.Slice(_FOVLocation, 4).Float() : default(Single);
+        public Single FOV => _FOV_IsSet ? _recordData.Slice(_FOVLocation, 4).Float() : Light.FOVDefault;
         #endregion
         #region NearClip
         private int _NearClipLocation => _DATALocation!.Value.Min + 0x18;
         private bool _NearClip_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _NearClipLocation + 1 >= 4;
-        public Single NearClip => _NearClip_IsSet ? _recordData.Slice(_NearClipLocation, 4).Float() : default(Single);
+        public Single NearClip => _NearClip_IsSet ? _recordData.Slice(_NearClipLocation, 4).Float() : Light.NearClipDefault;
         #endregion
-        #region FlickerPeriod
-        private int _FlickerPeriodLocation => _DATALocation!.Value.Min + 0x1C;
-        private bool _FlickerPeriod_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _FlickerPeriodLocation + 1 >= 4;
-        public Single FlickerPeriod => _FlickerPeriod_IsSet ? _recordData.Slice(_FlickerPeriodLocation, 4).Float() : default(Single);
+        #region FlickerFrequency
+        private int _FlickerFrequencyLocation => _DATALocation!.Value.Min + 0x1C;
+        private bool _FlickerFrequency_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _FlickerFrequencyLocation + 1 >= 4;
+        public Single FlickerFrequency => _FlickerFrequency_IsSet ? _recordData.Slice(_FlickerFrequencyLocation, 4).Float() : default(Single);
         #endregion
         #region FlickerIntensityAmplitude
         private int _FlickerIntensityAmplitudeLocation => _DATALocation!.Value.Min + 0x20;
@@ -4407,37 +4450,37 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
         #region Constant
         private int _ConstantLocation => _DATALocation!.Value.Min + 0x28;
-        private bool _Constant_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ConstantLocation + 1 >= 4;
-        public Single Constant => _Constant_IsSet ? _recordData.Slice(_ConstantLocation, 4).Float() : default(Single);
+        public partial Single GetConstantCustom();
+        public Single Constant => GetConstantCustom();
         #endregion
         #region Scalar
         private int _ScalarLocation => _DATALocation!.Value.Min + 0x2C;
-        private bool _Scalar_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ScalarLocation + 1 >= 4;
-        public Single Scalar => _Scalar_IsSet ? _recordData.Slice(_ScalarLocation, 4).Float() : default(Single);
+        public partial Single GetScalarCustom();
+        public Single Scalar => GetScalarCustom();
         #endregion
         #region Exponent
         private int _ExponentLocation => _DATALocation!.Value.Min + 0x30;
         private bool _Exponent_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(Light.DATADataType.Break0) && _DATALocation!.Value.Max - _ExponentLocation + 1 >= 4;
-        public Single Exponent => _Exponent_IsSet ? _recordData.Slice(_ExponentLocation, 4).Float() : default(Single);
+        public Single Exponent => _Exponent_IsSet ? _recordData.Slice(_ExponentLocation, 4).Float() : Light.ExponentDefault;
         #endregion
         #region GodRaysNearClip
         private int _GodRaysNearClipLocation => _DATALocation!.Value.Min + 0x34;
         private bool _GodRaysNearClip_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(Light.DATADataType.Break0) && _DATALocation!.Value.Max - _GodRaysNearClipLocation + 1 >= 4;
-        public Single GodRaysNearClip => _GodRaysNearClip_IsSet ? _recordData.Slice(_GodRaysNearClipLocation, 4).Float() : default(Single);
+        public Single GodRaysNearClip => _GodRaysNearClip_IsSet ? _recordData.Slice(_GodRaysNearClipLocation, 4).Float() : Light.GodRaysNearClipDefault;
         #endregion
         #region Value
         private int _ValueLocation => _DATALocation!.Value.Min + 0x38;
-        private bool _Value_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(Light.DATADataType.Break0) && _DATALocation!.Value.Max - _ValueLocation + 1 >= 4;
-        public UInt32 Value => _Value_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_ValueLocation, 4)) : default(UInt32);
+        public partial UInt32 GetValueCustom();
+        public UInt32 Value => GetValueCustom();
         #endregion
         #region Weight
         private int _WeightLocation => _DATALocation!.Value.Min + 0x3C;
-        private bool _Weight_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(Light.DATADataType.Break1) && _DATALocation!.Value.Max - _WeightLocation + 1 >= 4;
-        public Single Weight => _Weight_IsSet ? _recordData.Slice(_WeightLocation, 4).Float() : default(Single);
+        public partial Single GetWeightCustom();
+        public Single Weight => GetWeightCustom();
         #endregion
         #region FadeValue
         private int? _FadeValueLocation;
-        public Single FadeValue => _FadeValueLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _FadeValueLocation.Value, _package.MetaData.Constants).Float() : default(Single);
+        public Single FadeValue => _FadeValueLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _FadeValueLocation.Value, _package.MetaData.Constants).Float() : Light.FadeValueDefault;
         #endregion
         #region Gobo
         private int? _GoboLocation;

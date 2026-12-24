@@ -155,7 +155,8 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
         #endregion
         #region LNAM
-        public UInt32 LNAM { get; set; } = default(UInt32);
+        public static readonly UInt32 LNAMDefault = 4;
+        public UInt32 LNAM { get; set; } = LNAMDefault;
         #endregion
         #region CloudSpeeds
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -1686,7 +1687,7 @@ namespace Mutagen.Bethesda.Fallout3
             item.CloudTextureLayer2 = default;
             item.CloudTextureLayer3 = default;
             item.Model = null;
-            item.LNAM = default(UInt32);
+            item.LNAM = Weather.LNAMDefault;
             item.CloudSpeeds = null;
             item.CloudLayerColors = null;
             item.Colors = null;
@@ -3296,7 +3297,7 @@ namespace Mutagen.Bethesda.Fallout3
         public IModelGetter? Model { get; private set; }
         #region LNAM
         private int? _LNAMLocation;
-        public UInt32 LNAM => _LNAMLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _LNAMLocation.Value, _package.MetaData.Constants)) : default(UInt32);
+        public UInt32 LNAM => _LNAMLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _LNAMLocation.Value, _package.MetaData.Constants)) : Weather.LNAMDefault;
         #endregion
         #region CloudSpeeds
         private RangeInt32? _CloudSpeedsLocation;

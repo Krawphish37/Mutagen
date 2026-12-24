@@ -54,7 +54,8 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
 
         #region ItemCondition
-        public Single ItemCondition { get; set; } = default(Single);
+        public static readonly Single ItemConditionDefault = 1;
+        public Single ItemCondition { get; set; } = ItemConditionDefault;
         #endregion
 
         #region To String
@@ -733,7 +734,7 @@ namespace Mutagen.Bethesda.Fallout3
         {
             ClearPartial();
             item.Owner.Clear();
-            item.ItemCondition = default(Single);
+            item.ItemCondition = ExtraData.ItemConditionDefault;
         }
         
         #region Mutagen

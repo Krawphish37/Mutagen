@@ -52,16 +52,20 @@ namespace Mutagen.Bethesda.Skyrim
         #endregion
 
         #region Sunrise
-        public Single Sunrise { get; set; } = default(Single);
+        public static readonly Single SunriseDefault = 1f;
+        public Single Sunrise { get; set; } = SunriseDefault;
         #endregion
         #region Day
-        public Single Day { get; set; } = default(Single);
+        public static readonly Single DayDefault = 1f;
+        public Single Day { get; set; } = DayDefault;
         #endregion
         #region Sunset
-        public Single Sunset { get; set; } = default(Single);
+        public static readonly Single SunsetDefault = 1f;
+        public Single Sunset { get; set; } = SunsetDefault;
         #endregion
         #region Night
-        public Single Night { get; set; } = default(Single);
+        public static readonly Single NightDefault = 1f;
+        public Single Night { get; set; } = NightDefault;
         #endregion
 
         #region To String
@@ -786,10 +790,10 @@ namespace Mutagen.Bethesda.Skyrim
         public void Clear(IWeatherAlpha item)
         {
             ClearPartial();
-            item.Sunrise = default(Single);
-            item.Day = default(Single);
-            item.Sunset = default(Single);
-            item.Night = default(Single);
+            item.Sunrise = WeatherAlpha.SunriseDefault;
+            item.Day = WeatherAlpha.DayDefault;
+            item.Sunset = WeatherAlpha.SunsetDefault;
+            item.Night = WeatherAlpha.NightDefault;
         }
         
         #region Mutagen

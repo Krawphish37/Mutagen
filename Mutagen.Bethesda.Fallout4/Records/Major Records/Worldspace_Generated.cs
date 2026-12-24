@@ -4265,7 +4265,7 @@ namespace Mutagen.Bethesda.Fallout4
                         parent: curContext,
                         getOrAddAsOverride: (m, r) =>
                         {
-                            var baseRec = getOrAddAsOverride(m, linkCache.Resolve<IWorldspaceGetter>(obj.FormKey));
+                            var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<IWorldspaceGetter>(obj.FormKey));
                             if (baseRec.TopCell != null) return baseRec.TopCell;
                             var copy = r.DeepCopy(ModContextExt.CellCopyMask);
                             baseRec.TopCell = copy;
@@ -4273,7 +4273,7 @@ namespace Mutagen.Bethesda.Fallout4
                         },
                         duplicateInto: (m, r, e, f) =>
                         {
-                            var baseRec = getOrAddAsOverride(m, linkCache.Resolve<IWorldspaceGetter>(obj.FormKey));
+                            var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<IWorldspaceGetter>(obj.FormKey));
                             var dupRec = r.Duplicate(f ?? m.GetNextFormKey(e), ModContextExt.CellCopyMask);
                             baseRec.TopCell = dupRec;
                             return dupRec;
@@ -4285,7 +4285,7 @@ namespace Mutagen.Bethesda.Fallout4
                         parent: curContext,
                         getOrAddAsOverride: (m, r) =>
                         {
-                            var baseRec = getOrAddAsOverride(m, linkCache.Resolve<IWorldspaceGetter>(obj.FormKey));
+                            var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<IWorldspaceGetter>(obj.FormKey));
                             if (baseRec.TopCell != null) return baseRec.TopCell;
                             var copy = r.DeepCopy(ModContextExt.CellCopyMask);
                             baseRec.TopCell = copy;
@@ -4293,7 +4293,7 @@ namespace Mutagen.Bethesda.Fallout4
                         },
                         duplicateInto: (m, r, e, f) =>
                         {
-                            var baseRec = getOrAddAsOverride(m, linkCache.Resolve<IWorldspaceGetter>(obj.FormKey));
+                            var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<IWorldspaceGetter>(obj.FormKey));
                             var dupRec = r.Duplicate(f ?? m.GetNextFormKey(e), ModContextExt.CellCopyMask);
                             baseRec.TopCell = dupRec;
                             return dupRec;
@@ -4387,7 +4387,7 @@ namespace Mutagen.Bethesda.Fallout4
                                 throwIfUnknown: false,
                                 getOrAddAsOverride: (m, r) =>
                                 {
-                                    var baseRec = getOrAddAsOverride(m, linkCache.Resolve<IWorldspaceGetter>(obj.FormKey));
+                                    var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<IWorldspaceGetter>(obj.FormKey));
                                     if (baseRec.TopCell != null) return baseRec.TopCell;
                                     var copy = r.DeepCopy(ModContextExt.CellCopyMask);
                                     baseRec.TopCell = copy;
@@ -4395,7 +4395,7 @@ namespace Mutagen.Bethesda.Fallout4
                                 },
                                 duplicateInto: (m, r, e, f) =>
                                 {
-                                    var baseRec = getOrAddAsOverride(m, linkCache.Resolve<IWorldspaceGetter>(obj.FormKey));
+                                    var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<IWorldspaceGetter>(obj.FormKey));
                                     var dupRec = r.Duplicate(f ?? m.GetNextFormKey(e), ModContextExt.CellCopyMask);
                                     baseRec.TopCell = dupRec;
                                     return dupRec;
@@ -4430,7 +4430,7 @@ namespace Mutagen.Bethesda.Fallout4
                                 parent: curContext,
                                 getOrAddAsOverride: (m, r) =>
                                 {
-                                    var baseRec = getOrAddAsOverride(m, linkCache.Resolve<IWorldspaceGetter>(obj.FormKey));
+                                    var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<IWorldspaceGetter>(obj.FormKey));
                                     if (baseRec.TopCell != null) return baseRec.TopCell;
                                     var copy = r.DeepCopy(ModContextExt.CellCopyMask);
                                     baseRec.TopCell = copy;
@@ -4438,7 +4438,7 @@ namespace Mutagen.Bethesda.Fallout4
                                 },
                                 duplicateInto: (m, r, e, f) =>
                                 {
-                                    var baseRec = getOrAddAsOverride(m, linkCache.Resolve<IWorldspaceGetter>(obj.FormKey));
+                                    var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<IWorldspaceGetter>(obj.FormKey));
                                     var dupRec = r.Duplicate(f ?? m.GetNextFormKey(e), ModContextExt.CellCopyMask);
                                     baseRec.TopCell = dupRec;
                                     return dupRec;
@@ -4452,7 +4452,7 @@ namespace Mutagen.Bethesda.Fallout4
                                 throwIfUnknown: false,
                                 getOrAddAsOverride: (m, r) =>
                                 {
-                                    var baseRec = getOrAddAsOverride(m, linkCache.Resolve<IWorldspaceGetter>(obj.FormKey));
+                                    var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<IWorldspaceGetter>(obj.FormKey));
                                     if (baseRec.TopCell != null) return baseRec.TopCell;
                                     var copy = r.DeepCopy(ModContextExt.CellCopyMask);
                                     baseRec.TopCell = copy;
@@ -4460,7 +4460,7 @@ namespace Mutagen.Bethesda.Fallout4
                                 },
                                 duplicateInto: (m, r, e, f) =>
                                 {
-                                    var baseRec = getOrAddAsOverride(m, linkCache.Resolve<IWorldspaceGetter>(obj.FormKey));
+                                    var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<IWorldspaceGetter>(obj.FormKey));
                                     var dupRec = r.Duplicate(f ?? m.GetNextFormKey(e), ModContextExt.CellCopyMask);
                                     baseRec.TopCell = dupRec;
                                     return dupRec;
@@ -4498,7 +4498,7 @@ namespace Mutagen.Bethesda.Fallout4
                                 throwIfUnknown: false,
                                 getOrAddAsOverride: (m, r) =>
                                 {
-                                    var baseRec = getOrAddAsOverride(m, linkCache.Resolve<IWorldspaceGetter>(obj.FormKey));
+                                    var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<IWorldspaceGetter>(obj.FormKey));
                                     if (baseRec.TopCell != null) return baseRec.TopCell;
                                     var copy = r.DeepCopy(ModContextExt.CellCopyMask);
                                     baseRec.TopCell = copy;
@@ -4506,7 +4506,7 @@ namespace Mutagen.Bethesda.Fallout4
                                 },
                                 duplicateInto: (m, r, e, f) =>
                                 {
-                                    var baseRec = getOrAddAsOverride(m, linkCache.Resolve<IWorldspaceGetter>(obj.FormKey));
+                                    var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<IWorldspaceGetter>(obj.FormKey));
                                     var dupRec = r.Duplicate(f ?? m.GetNextFormKey(e), ModContextExt.CellCopyMask);
                                     baseRec.TopCell = dupRec;
                                     return dupRec;
@@ -4544,7 +4544,7 @@ namespace Mutagen.Bethesda.Fallout4
                                 throwIfUnknown: false,
                                 getOrAddAsOverride: (m, r) =>
                                 {
-                                    var baseRec = getOrAddAsOverride(m, linkCache.Resolve<IWorldspaceGetter>(obj.FormKey));
+                                    var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<IWorldspaceGetter>(obj.FormKey));
                                     if (baseRec.TopCell != null) return baseRec.TopCell;
                                     var copy = r.DeepCopy(ModContextExt.CellCopyMask);
                                     baseRec.TopCell = copy;
@@ -4552,7 +4552,7 @@ namespace Mutagen.Bethesda.Fallout4
                                 },
                                 duplicateInto: (m, r, e, f) =>
                                 {
-                                    var baseRec = getOrAddAsOverride(m, linkCache.Resolve<IWorldspaceGetter>(obj.FormKey));
+                                    var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<IWorldspaceGetter>(obj.FormKey));
                                     var dupRec = r.Duplicate(f ?? m.GetNextFormKey(e), ModContextExt.CellCopyMask);
                                     baseRec.TopCell = dupRec;
                                     return dupRec;
@@ -4590,7 +4590,7 @@ namespace Mutagen.Bethesda.Fallout4
                                 throwIfUnknown: false,
                                 getOrAddAsOverride: (m, r) =>
                                 {
-                                    var baseRec = getOrAddAsOverride(m, linkCache.Resolve<IWorldspaceGetter>(obj.FormKey));
+                                    var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<IWorldspaceGetter>(obj.FormKey));
                                     if (baseRec.TopCell != null) return baseRec.TopCell;
                                     var copy = r.DeepCopy(ModContextExt.CellCopyMask);
                                     baseRec.TopCell = copy;
@@ -4598,7 +4598,7 @@ namespace Mutagen.Bethesda.Fallout4
                                 },
                                 duplicateInto: (m, r, e, f) =>
                                 {
-                                    var baseRec = getOrAddAsOverride(m, linkCache.Resolve<IWorldspaceGetter>(obj.FormKey));
+                                    var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<IWorldspaceGetter>(obj.FormKey));
                                     var dupRec = r.Duplicate(f ?? m.GetNextFormKey(e), ModContextExt.CellCopyMask);
                                     baseRec.TopCell = dupRec;
                                     return dupRec;
@@ -4636,7 +4636,7 @@ namespace Mutagen.Bethesda.Fallout4
                                 throwIfUnknown: false,
                                 getOrAddAsOverride: (m, r) =>
                                 {
-                                    var baseRec = getOrAddAsOverride(m, linkCache.Resolve<IWorldspaceGetter>(obj.FormKey));
+                                    var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<IWorldspaceGetter>(obj.FormKey));
                                     if (baseRec.TopCell != null) return baseRec.TopCell;
                                     var copy = r.DeepCopy(ModContextExt.CellCopyMask);
                                     baseRec.TopCell = copy;
@@ -4644,7 +4644,7 @@ namespace Mutagen.Bethesda.Fallout4
                                 },
                                 duplicateInto: (m, r, e, f) =>
                                 {
-                                    var baseRec = getOrAddAsOverride(m, linkCache.Resolve<IWorldspaceGetter>(obj.FormKey));
+                                    var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<IWorldspaceGetter>(obj.FormKey));
                                     var dupRec = r.Duplicate(f ?? m.GetNextFormKey(e), ModContextExt.CellCopyMask);
                                     baseRec.TopCell = dupRec;
                                     return dupRec;

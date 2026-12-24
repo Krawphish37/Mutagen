@@ -112,15 +112,15 @@ namespace Mutagen.Bethesda.Fallout4
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkNullableGetter<IMaterialTypeGetter> IWaterGetter.Material => this.Material;
         #endregion
-        #region OpenSound
-        private readonly IFormLinkNullable<ISoundDescriptorGetter> _OpenSound = new FormLinkNullable<ISoundDescriptorGetter>();
-        public IFormLinkNullable<ISoundDescriptorGetter> OpenSound
+        #region Sound
+        private readonly IFormLinkNullable<ISoundDescriptorGetter> _Sound = new FormLinkNullable<ISoundDescriptorGetter>();
+        public IFormLinkNullable<ISoundDescriptorGetter> Sound
         {
-            get => _OpenSound;
-            set => _OpenSound.SetTo(value);
+            get => _Sound;
+            set => _Sound.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkNullableGetter<ISoundDescriptorGetter> IWaterGetter.OpenSound => this.OpenSound;
+        IFormLinkNullableGetter<ISoundDescriptorGetter> IWaterGetter.Sound => this.Sound;
         #endregion
         #region ConsumeSpell
         private readonly IFormLinkNullable<ISpellGetter> _ConsumeSpell = new FormLinkNullable<ISpellGetter>();
@@ -164,100 +164,130 @@ namespace Mutagen.Bethesda.Fallout4
         ReadOnlyMemorySlice<Byte>? IWaterGetter.DATA => this.DATA;
         #endregion
         #region FogDepthAmount
-        public Single FogDepthAmount { get; set; } = default(Single);
+        public static readonly Single FogDepthAmountDefault = 8192f;
+        public Single FogDepthAmount { get; set; } = FogDepthAmountDefault;
         #endregion
         #region FogShallowColor
-        public Color FogShallowColor { get; set; } = default(Color);
+        public static readonly Color FogShallowColorDefault = Color.FromArgb(0, 0, 128, 128);
+        public Color FogShallowColor { get; set; } = FogShallowColorDefault;
         #endregion
         #region FogDeepColor
-        public Color FogDeepColor { get; set; } = default(Color);
+        public static readonly Color FogDeepColorDefault = Color.FromArgb(0, 0, 0, 25);
+        public Color FogDeepColor { get; set; } = FogDeepColorDefault;
         #endregion
         #region FogColorShallowRange
-        public Single FogColorShallowRange { get; set; } = default(Single);
+        public static readonly Single FogColorShallowRangeDefault = 0.6f;
+        public Single FogColorShallowRange { get; set; } = FogColorShallowRangeDefault;
         #endregion
         #region FogColorDeepRange
-        public Single FogColorDeepRange { get; set; } = default(Single);
+        public static readonly Single FogColorDeepRangeDefault = 0.3f;
+        public Single FogColorDeepRange { get; set; } = FogColorDeepRangeDefault;
         #endregion
         #region FogShallowAlpha
         public Single FogShallowAlpha { get; set; } = default(Single);
         #endregion
         #region FogDeepAlpha
-        public Single FogDeepAlpha { get; set; } = default(Single);
+        public static readonly Single FogDeepAlphaDefault = 1f;
+        public Single FogDeepAlpha { get; set; } = FogDeepAlphaDefault;
         #endregion
         #region FogAlphaShallowRange
-        public Single FogAlphaShallowRange { get; set; } = default(Single);
+        public static readonly Single FogAlphaShallowRangeDefault = 1f;
+        public Single FogAlphaShallowRange { get; set; } = FogAlphaShallowRangeDefault;
         #endregion
         #region FogAlphaDeepRange
-        public Single FogAlphaDeepRange { get; set; } = default(Single);
+        public static readonly Single FogAlphaDeepRangeDefault = 0.5f;
+        public Single FogAlphaDeepRange { get; set; } = FogAlphaDeepRangeDefault;
         #endregion
         #region FogUnderwaterColor
-        public Color FogUnderwaterColor { get; set; } = default(Color);
+        public static readonly Color FogUnderwaterColorDefault = Color.FromArgb(0, 0, 128, 128);
+        public Color FogUnderwaterColor { get; set; } = FogUnderwaterColorDefault;
         #endregion
         #region FogUnderwaterAmount
-        public Single FogUnderwaterAmount { get; set; } = default(Single);
+        public static readonly Single FogUnderwaterAmountDefault = 1f;
+        public Single FogUnderwaterAmount { get; set; } = FogUnderwaterAmountDefault;
         #endregion
         #region FogUnderwaterNear
         public Single FogUnderwaterNear { get; set; } = default(Single);
         #endregion
         #region FogUnderwaterFar
-        public Single FogUnderwaterFar { get; set; } = default(Single);
+        public static readonly Single FogUnderwaterFarDefault = 1000f;
+        public Single FogUnderwaterFar { get; set; } = FogUnderwaterFarDefault;
         #endregion
         #region PhysicalNormalMagnitude
-        public Single PhysicalNormalMagnitude { get; set; } = default(Single);
+        public static readonly Single PhysicalNormalMagnitudeDefault = 0.5f;
+        public Single PhysicalNormalMagnitude { get; set; } = PhysicalNormalMagnitudeDefault;
         #endregion
         #region PhysicalShallowNormalFalloff
-        public Single PhysicalShallowNormalFalloff { get; set; } = default(Single);
+        public static readonly Single PhysicalShallowNormalFalloffDefault = 1f;
+        public Single PhysicalShallowNormalFalloff { get; set; } = PhysicalShallowNormalFalloffDefault;
         #endregion
         #region PhysicalDeepNormalFalloff
-        public Single PhysicalDeepNormalFalloff { get; set; } = default(Single);
+        public static readonly Single PhysicalDeepNormalFalloffDefault = 0.75f;
+        public Single PhysicalDeepNormalFalloff { get; set; } = PhysicalDeepNormalFalloffDefault;
         #endregion
         #region PhysicalReflectivityAmount
-        public Single PhysicalReflectivityAmount { get; set; } = default(Single);
+        public static readonly Single PhysicalReflectivityAmountDefault = 0.5f;
+        public Single PhysicalReflectivityAmount { get; set; } = PhysicalReflectivityAmountDefault;
         #endregion
         #region PhysicalFresnelAmount
-        public Single PhysicalFresnelAmount { get; set; } = default(Single);
+        public static readonly Single PhysicalFresnelAmountDefault = 0.025f;
+        public Single PhysicalFresnelAmount { get; set; } = PhysicalFresnelAmountDefault;
         #endregion
         #region PhysicalSurfaceEffectFalloff
-        public Single PhysicalSurfaceEffectFalloff { get; set; } = default(Single);
+        public static readonly Single PhysicalSurfaceEffectFalloffDefault = 0.9f;
+        public Single PhysicalSurfaceEffectFalloff { get; set; } = PhysicalSurfaceEffectFalloffDefault;
         #endregion
         #region PhysicalDisplacementSimulatorForce
-        public Single PhysicalDisplacementSimulatorForce { get; set; } = default(Single);
+        public static readonly Single PhysicalDisplacementSimulatorForceDefault = 0.4f;
+        public Single PhysicalDisplacementSimulatorForce { get; set; } = PhysicalDisplacementSimulatorForceDefault;
         #endregion
         #region PhysicalDisplacementSimulatorVelocity
-        public Single PhysicalDisplacementSimulatorVelocity { get; set; } = default(Single);
+        public static readonly Single PhysicalDisplacementSimulatorVelocityDefault = 0.6f;
+        public Single PhysicalDisplacementSimulatorVelocity { get; set; } = PhysicalDisplacementSimulatorVelocityDefault;
         #endregion
         #region PhysicalDisplacementSimulatorFalloff
-        public Single PhysicalDisplacementSimulatorFalloff { get; set; } = default(Single);
+        public static readonly Single PhysicalDisplacementSimulatorFalloffDefault = 0.985f;
+        public Single PhysicalDisplacementSimulatorFalloff { get; set; } = PhysicalDisplacementSimulatorFalloffDefault;
         #endregion
         #region PhysicalDisplacementSimulatorDampener
-        public Single PhysicalDisplacementSimulatorDampener { get; set; } = default(Single);
+        public static readonly Single PhysicalDisplacementSimulatorDampenerDefault = 10f;
+        public Single PhysicalDisplacementSimulatorDampener { get; set; } = PhysicalDisplacementSimulatorDampenerDefault;
         #endregion
         #region PhysicalDisplacementSimulatorStartingSize
-        public Single PhysicalDisplacementSimulatorStartingSize { get; set; } = default(Single);
+        public static readonly Single PhysicalDisplacementSimulatorStartingSizeDefault = 0.05f;
+        public Single PhysicalDisplacementSimulatorStartingSize { get; set; } = PhysicalDisplacementSimulatorStartingSizeDefault;
         #endregion
         #region PhysicalReflectionColor
-        public Color PhysicalReflectionColor { get; set; } = default(Color);
+        public static readonly Color PhysicalReflectionColorDefault = Color.FromArgb(0, 255, 255, 255);
+        public Color PhysicalReflectionColor { get; set; } = PhysicalReflectionColorDefault;
         #endregion
         #region SpecularSunSpecularPower
-        public Single SpecularSunSpecularPower { get; set; } = default(Single);
+        public static readonly Single SpecularSunSpecularPowerDefault = 50f;
+        public Single SpecularSunSpecularPower { get; set; } = SpecularSunSpecularPowerDefault;
         #endregion
         #region SpecularSunSpecularMagnitude
-        public Single SpecularSunSpecularMagnitude { get; set; } = default(Single);
+        public static readonly Single SpecularSunSpecularMagnitudeDefault = 1f;
+        public Single SpecularSunSpecularMagnitude { get; set; } = SpecularSunSpecularMagnitudeDefault;
         #endregion
         #region SpecularSunSparklePower
-        public Single SpecularSunSparklePower { get; set; } = default(Single);
+        public static readonly Single SpecularSunSparklePowerDefault = 1f;
+        public Single SpecularSunSparklePower { get; set; } = SpecularSunSparklePowerDefault;
         #endregion
         #region SpecularSunSparkleMagnitude
-        public Single SpecularSunSparkleMagnitude { get; set; } = default(Single);
+        public static readonly Single SpecularSunSparkleMagnitudeDefault = 1f;
+        public Single SpecularSunSparkleMagnitude { get; set; } = SpecularSunSparkleMagnitudeDefault;
         #endregion
         #region SpecularInteriorSpecularRadius
-        public Single SpecularInteriorSpecularRadius { get; set; } = default(Single);
+        public static readonly Single SpecularInteriorSpecularRadiusDefault = 100000f;
+        public Single SpecularInteriorSpecularRadius { get; set; } = SpecularInteriorSpecularRadiusDefault;
         #endregion
         #region SpecularInteriorSpecularBrightness
-        public Single SpecularInteriorSpecularBrightness { get; set; } = default(Single);
+        public static readonly Single SpecularInteriorSpecularBrightnessDefault = 1f;
+        public Single SpecularInteriorSpecularBrightness { get; set; } = SpecularInteriorSpecularBrightnessDefault;
         #endregion
         #region SpecularInteriorSpecularPower
-        public Single SpecularInteriorSpecularPower { get; set; } = default(Single);
+        public static readonly Single SpecularInteriorSpecularPowerDefault = 100f;
+        public Single SpecularInteriorSpecularPower { get; set; } = SpecularInteriorSpecularPowerDefault;
         #endregion
         #region SiltAmount
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -273,8 +303,9 @@ namespace Mutagen.Bethesda.Fallout4
         }
         #endregion
         #region SiltLightColor
+        public static readonly Color SiltLightColorDefault = Color.FromArgb(255, 255, 255, 255);
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Color _SiltLightColor;
+        private Color _SiltLightColor = SiltLightColorDefault;
         public Color SiltLightColor
         {
             get => this._SiltLightColor;
@@ -299,8 +330,9 @@ namespace Mutagen.Bethesda.Fallout4
         }
         #endregion
         #region ScreenSpaceReflections
+        public static readonly Boolean ScreenSpaceReflectionsDefault = true;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Boolean _ScreenSpaceReflections;
+        private Boolean _ScreenSpaceReflections = ScreenSpaceReflectionsDefault;
         public Boolean ScreenSpaceReflections
         {
             get => this._ScreenSpaceReflections;
@@ -376,7 +408,7 @@ namespace Mutagen.Bethesda.Fallout4
                 this.Opacity = initialValue;
                 this.Flags = initialValue;
                 this.Material = initialValue;
-                this.OpenSound = initialValue;
+                this.Sound = initialValue;
                 this.ConsumeSpell = initialValue;
                 this.ContactSpell = initialValue;
                 this.ImageSpace = initialValue;
@@ -441,7 +473,7 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem Opacity,
                 TItem Flags,
                 TItem Material,
-                TItem OpenSound,
+                TItem Sound,
                 TItem ConsumeSpell,
                 TItem ContactSpell,
                 TItem ImageSpace,
@@ -505,7 +537,7 @@ namespace Mutagen.Bethesda.Fallout4
                 this.Opacity = Opacity;
                 this.Flags = Flags;
                 this.Material = Material;
-                this.OpenSound = OpenSound;
+                this.Sound = Sound;
                 this.ConsumeSpell = ConsumeSpell;
                 this.ContactSpell = ContactSpell;
                 this.ImageSpace = ImageSpace;
@@ -568,7 +600,7 @@ namespace Mutagen.Bethesda.Fallout4
             public TItem Opacity;
             public TItem Flags;
             public TItem Material;
-            public TItem OpenSound;
+            public TItem Sound;
             public TItem ConsumeSpell;
             public TItem ContactSpell;
             public TItem ImageSpace;
@@ -633,7 +665,7 @@ namespace Mutagen.Bethesda.Fallout4
                 if (!object.Equals(this.Opacity, rhs.Opacity)) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
                 if (!object.Equals(this.Material, rhs.Material)) return false;
-                if (!object.Equals(this.OpenSound, rhs.OpenSound)) return false;
+                if (!object.Equals(this.Sound, rhs.Sound)) return false;
                 if (!object.Equals(this.ConsumeSpell, rhs.ConsumeSpell)) return false;
                 if (!object.Equals(this.ContactSpell, rhs.ContactSpell)) return false;
                 if (!object.Equals(this.ImageSpace, rhs.ImageSpace)) return false;
@@ -690,7 +722,7 @@ namespace Mutagen.Bethesda.Fallout4
                 hash.Add(this.Opacity);
                 hash.Add(this.Flags);
                 hash.Add(this.Material);
-                hash.Add(this.OpenSound);
+                hash.Add(this.Sound);
                 hash.Add(this.ConsumeSpell);
                 hash.Add(this.ContactSpell);
                 hash.Add(this.ImageSpace);
@@ -752,7 +784,7 @@ namespace Mutagen.Bethesda.Fallout4
                 if (!eval(this.Opacity)) return false;
                 if (!eval(this.Flags)) return false;
                 if (!eval(this.Material)) return false;
-                if (!eval(this.OpenSound)) return false;
+                if (!eval(this.Sound)) return false;
                 if (!eval(this.ConsumeSpell)) return false;
                 if (!eval(this.ContactSpell)) return false;
                 if (!eval(this.ImageSpace)) return false;
@@ -824,7 +856,7 @@ namespace Mutagen.Bethesda.Fallout4
                 if (eval(this.Opacity)) return true;
                 if (eval(this.Flags)) return true;
                 if (eval(this.Material)) return true;
-                if (eval(this.OpenSound)) return true;
+                if (eval(this.Sound)) return true;
                 if (eval(this.ConsumeSpell)) return true;
                 if (eval(this.ContactSpell)) return true;
                 if (eval(this.ImageSpace)) return true;
@@ -903,7 +935,7 @@ namespace Mutagen.Bethesda.Fallout4
                 obj.Opacity = eval(this.Opacity);
                 obj.Flags = eval(this.Flags);
                 obj.Material = eval(this.Material);
-                obj.OpenSound = eval(this.OpenSound);
+                obj.Sound = eval(this.Sound);
                 obj.ConsumeSpell = eval(this.ConsumeSpell);
                 obj.ContactSpell = eval(this.ContactSpell);
                 obj.ImageSpace = eval(this.ImageSpace);
@@ -985,9 +1017,9 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         sb.AppendItem(Material, "Material");
                     }
-                    if (printMask?.OpenSound ?? true)
+                    if (printMask?.Sound ?? true)
                     {
-                        sb.AppendItem(OpenSound, "OpenSound");
+                        sb.AppendItem(Sound, "Sound");
                     }
                     if (printMask?.ConsumeSpell ?? true)
                     {
@@ -1192,7 +1224,7 @@ namespace Mutagen.Bethesda.Fallout4
             public Exception? Opacity;
             public Exception? Flags;
             public Exception? Material;
-            public Exception? OpenSound;
+            public Exception? Sound;
             public Exception? ConsumeSpell;
             public Exception? ContactSpell;
             public Exception? ImageSpace;
@@ -1256,8 +1288,8 @@ namespace Mutagen.Bethesda.Fallout4
                         return Flags;
                     case Water_FieldIndex.Material:
                         return Material;
-                    case Water_FieldIndex.OpenSound:
-                        return OpenSound;
+                    case Water_FieldIndex.Sound:
+                        return Sound;
                     case Water_FieldIndex.ConsumeSpell:
                         return ConsumeSpell;
                     case Water_FieldIndex.ContactSpell:
@@ -1374,8 +1406,8 @@ namespace Mutagen.Bethesda.Fallout4
                     case Water_FieldIndex.Material:
                         this.Material = ex;
                         break;
-                    case Water_FieldIndex.OpenSound:
-                        this.OpenSound = ex;
+                    case Water_FieldIndex.Sound:
+                        this.Sound = ex;
                         break;
                     case Water_FieldIndex.ConsumeSpell:
                         this.ConsumeSpell = ex;
@@ -1541,8 +1573,8 @@ namespace Mutagen.Bethesda.Fallout4
                     case Water_FieldIndex.Material:
                         this.Material = (Exception?)obj;
                         break;
-                    case Water_FieldIndex.OpenSound:
-                        this.OpenSound = (Exception?)obj;
+                    case Water_FieldIndex.Sound:
+                        this.Sound = (Exception?)obj;
                         break;
                     case Water_FieldIndex.ConsumeSpell:
                         this.ConsumeSpell = (Exception?)obj;
@@ -1698,7 +1730,7 @@ namespace Mutagen.Bethesda.Fallout4
                 if (Opacity != null) return true;
                 if (Flags != null) return true;
                 if (Material != null) return true;
-                if (OpenSound != null) return true;
+                if (Sound != null) return true;
                 if (ConsumeSpell != null) return true;
                 if (ContactSpell != null) return true;
                 if (ImageSpace != null) return true;
@@ -1785,7 +1817,7 @@ namespace Mutagen.Bethesda.Fallout4
                     sb.AppendItem(Material, "Material");
                 }
                 {
-                    sb.AppendItem(OpenSound, "OpenSound");
+                    sb.AppendItem(Sound, "Sound");
                 }
                 {
                     sb.AppendItem(ConsumeSpell, "ConsumeSpell");
@@ -1934,7 +1966,7 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Opacity = this.Opacity.Combine(rhs.Opacity);
                 ret.Flags = this.Flags.Combine(rhs.Flags);
                 ret.Material = this.Material.Combine(rhs.Material);
-                ret.OpenSound = this.OpenSound.Combine(rhs.OpenSound);
+                ret.Sound = this.Sound.Combine(rhs.Sound);
                 ret.ConsumeSpell = this.ConsumeSpell.Combine(rhs.ConsumeSpell);
                 ret.ContactSpell = this.ContactSpell.Combine(rhs.ContactSpell);
                 ret.ImageSpace = this.ImageSpace.Combine(rhs.ImageSpace);
@@ -2008,7 +2040,7 @@ namespace Mutagen.Bethesda.Fallout4
             public bool Opacity;
             public bool Flags;
             public bool Material;
-            public bool OpenSound;
+            public bool Sound;
             public bool ConsumeSpell;
             public bool ContactSpell;
             public bool ImageSpace;
@@ -2068,7 +2100,7 @@ namespace Mutagen.Bethesda.Fallout4
                 this.Opacity = defaultOn;
                 this.Flags = defaultOn;
                 this.Material = defaultOn;
-                this.OpenSound = defaultOn;
+                this.Sound = defaultOn;
                 this.ConsumeSpell = defaultOn;
                 this.ContactSpell = defaultOn;
                 this.ImageSpace = defaultOn;
@@ -2124,7 +2156,7 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((Opacity, null));
                 ret.Add((Flags, null));
                 ret.Add((Material, null));
-                ret.Add((OpenSound, null));
+                ret.Add((Sound, null));
                 ret.Add((ConsumeSpell, null));
                 ret.Add((ContactSpell, null));
                 ret.Add((ImageSpace, null));
@@ -2256,9 +2288,9 @@ namespace Mutagen.Bethesda.Fallout4
         {
             var passed = default(Water.DNAMDataType);
             if (this.SiltAmount != default
-                || this.SiltLightColor.ToArgb() != 0
+                || this.SiltLightColor.ToArgb() != SiltLightColorDefault.ToArgb()
                 || this.SiltDarkColor.ToArgb() != 0
-                || this.ScreenSpaceReflections)
+                || this.ScreenSpaceReflections != ScreenSpaceReflectionsDefault)
             {
                 passed = Water.DNAMDataType.Break0;
             }
@@ -2367,7 +2399,7 @@ namespace Mutagen.Bethesda.Fallout4
         new Byte Opacity { get; set; }
         new Water.Flag Flags { get; set; }
         new IFormLinkNullable<IMaterialTypeGetter> Material { get; set; }
-        new IFormLinkNullable<ISoundDescriptorGetter> OpenSound { get; set; }
+        new IFormLinkNullable<ISoundDescriptorGetter> Sound { get; set; }
         new IFormLinkNullable<ISpellGetter> ConsumeSpell { get; set; }
         new IFormLinkNullable<ISpellGetter> ContactSpell { get; set; }
         new IFormLinkNullable<IImageSpaceGetter> ImageSpace { get; set; }
@@ -2449,7 +2481,7 @@ namespace Mutagen.Bethesda.Fallout4
         Byte Opacity { get; }
         Water.Flag Flags { get; }
         IFormLinkNullableGetter<IMaterialTypeGetter> Material { get; }
-        IFormLinkNullableGetter<ISoundDescriptorGetter> OpenSound { get; }
+        IFormLinkNullableGetter<ISoundDescriptorGetter> Sound { get; }
         IFormLinkNullableGetter<ISpellGetter> ConsumeSpell { get; }
         IFormLinkNullableGetter<ISpellGetter> ContactSpell { get; }
         IFormLinkNullableGetter<IImageSpaceGetter> ImageSpace { get; }
@@ -2680,7 +2712,7 @@ namespace Mutagen.Bethesda.Fallout4
         Opacity = 11,
         Flags = 12,
         Material = 13,
-        OpenSound = 14,
+        Sound = 14,
         ConsumeSpell = 15,
         ContactSpell = 16,
         ImageSpace = 17,
@@ -2837,47 +2869,47 @@ namespace Mutagen.Bethesda.Fallout4
             item.Opacity = default(Byte);
             item.Flags = default(Water.Flag);
             item.Material.Clear();
-            item.OpenSound.Clear();
+            item.Sound.Clear();
             item.ConsumeSpell.Clear();
             item.ContactSpell.Clear();
             item.ImageSpace.Clear();
             item.DATA = default;
-            item.FogDepthAmount = default(Single);
-            item.FogShallowColor = default(Color);
-            item.FogDeepColor = default(Color);
-            item.FogColorShallowRange = default(Single);
-            item.FogColorDeepRange = default(Single);
+            item.FogDepthAmount = Water.FogDepthAmountDefault;
+            item.FogShallowColor = Water.FogShallowColorDefault;
+            item.FogDeepColor = Water.FogDeepColorDefault;
+            item.FogColorShallowRange = Water.FogColorShallowRangeDefault;
+            item.FogColorDeepRange = Water.FogColorDeepRangeDefault;
             item.FogShallowAlpha = default(Single);
-            item.FogDeepAlpha = default(Single);
-            item.FogAlphaShallowRange = default(Single);
-            item.FogAlphaDeepRange = default(Single);
-            item.FogUnderwaterColor = default(Color);
-            item.FogUnderwaterAmount = default(Single);
+            item.FogDeepAlpha = Water.FogDeepAlphaDefault;
+            item.FogAlphaShallowRange = Water.FogAlphaShallowRangeDefault;
+            item.FogAlphaDeepRange = Water.FogAlphaDeepRangeDefault;
+            item.FogUnderwaterColor = Water.FogUnderwaterColorDefault;
+            item.FogUnderwaterAmount = Water.FogUnderwaterAmountDefault;
             item.FogUnderwaterNear = default(Single);
-            item.FogUnderwaterFar = default(Single);
-            item.PhysicalNormalMagnitude = default(Single);
-            item.PhysicalShallowNormalFalloff = default(Single);
-            item.PhysicalDeepNormalFalloff = default(Single);
-            item.PhysicalReflectivityAmount = default(Single);
-            item.PhysicalFresnelAmount = default(Single);
-            item.PhysicalSurfaceEffectFalloff = default(Single);
-            item.PhysicalDisplacementSimulatorForce = default(Single);
-            item.PhysicalDisplacementSimulatorVelocity = default(Single);
-            item.PhysicalDisplacementSimulatorFalloff = default(Single);
-            item.PhysicalDisplacementSimulatorDampener = default(Single);
-            item.PhysicalDisplacementSimulatorStartingSize = default(Single);
-            item.PhysicalReflectionColor = default(Color);
-            item.SpecularSunSpecularPower = default(Single);
-            item.SpecularSunSpecularMagnitude = default(Single);
-            item.SpecularSunSparklePower = default(Single);
-            item.SpecularSunSparkleMagnitude = default(Single);
-            item.SpecularInteriorSpecularRadius = default(Single);
-            item.SpecularInteriorSpecularBrightness = default(Single);
-            item.SpecularInteriorSpecularPower = default(Single);
+            item.FogUnderwaterFar = Water.FogUnderwaterFarDefault;
+            item.PhysicalNormalMagnitude = Water.PhysicalNormalMagnitudeDefault;
+            item.PhysicalShallowNormalFalloff = Water.PhysicalShallowNormalFalloffDefault;
+            item.PhysicalDeepNormalFalloff = Water.PhysicalDeepNormalFalloffDefault;
+            item.PhysicalReflectivityAmount = Water.PhysicalReflectivityAmountDefault;
+            item.PhysicalFresnelAmount = Water.PhysicalFresnelAmountDefault;
+            item.PhysicalSurfaceEffectFalloff = Water.PhysicalSurfaceEffectFalloffDefault;
+            item.PhysicalDisplacementSimulatorForce = Water.PhysicalDisplacementSimulatorForceDefault;
+            item.PhysicalDisplacementSimulatorVelocity = Water.PhysicalDisplacementSimulatorVelocityDefault;
+            item.PhysicalDisplacementSimulatorFalloff = Water.PhysicalDisplacementSimulatorFalloffDefault;
+            item.PhysicalDisplacementSimulatorDampener = Water.PhysicalDisplacementSimulatorDampenerDefault;
+            item.PhysicalDisplacementSimulatorStartingSize = Water.PhysicalDisplacementSimulatorStartingSizeDefault;
+            item.PhysicalReflectionColor = Water.PhysicalReflectionColorDefault;
+            item.SpecularSunSpecularPower = Water.SpecularSunSpecularPowerDefault;
+            item.SpecularSunSpecularMagnitude = Water.SpecularSunSpecularMagnitudeDefault;
+            item.SpecularSunSparklePower = Water.SpecularSunSparklePowerDefault;
+            item.SpecularSunSparkleMagnitude = Water.SpecularSunSparkleMagnitudeDefault;
+            item.SpecularInteriorSpecularRadius = Water.SpecularInteriorSpecularRadiusDefault;
+            item.SpecularInteriorSpecularBrightness = Water.SpecularInteriorSpecularBrightnessDefault;
+            item.SpecularInteriorSpecularPower = Water.SpecularInteriorSpecularPowerDefault;
             item.SiltAmount = default(Single);
-            item.SiltLightColor = default(Color);
+            item.SiltLightColor = Water.SiltLightColorDefault;
             item.SiltDarkColor = default(Color);
-            item.ScreenSpaceReflections = default(Boolean);
+            item.ScreenSpaceReflections = Water.ScreenSpaceReflectionsDefault;
             item.NoiseLayerOne.Clear();
             item.NoiseLayerTwo.Clear();
             item.NoiseLayerThree.Clear();
@@ -2903,7 +2935,7 @@ namespace Mutagen.Bethesda.Fallout4
         {
             base.RemapLinks(obj, mapping);
             obj.Material.Relink(mapping);
-            obj.OpenSound.Relink(mapping);
+            obj.Sound.Relink(mapping);
             obj.ConsumeSpell.Relink(mapping);
             obj.ContactSpell.Relink(mapping);
             obj.ImageSpace.Relink(mapping);
@@ -3017,7 +3049,7 @@ namespace Mutagen.Bethesda.Fallout4
             ret.Opacity = item.Opacity == rhs.Opacity;
             ret.Flags = item.Flags == rhs.Flags;
             ret.Material = item.Material.Equals(rhs.Material);
-            ret.OpenSound = item.OpenSound.Equals(rhs.OpenSound);
+            ret.Sound = item.Sound.Equals(rhs.Sound);
             ret.ConsumeSpell = item.ConsumeSpell.Equals(rhs.ConsumeSpell);
             ret.ContactSpell = item.ContactSpell.Equals(rhs.ContactSpell);
             ret.ImageSpace = item.ImageSpace.Equals(rhs.ImageSpace);
@@ -3131,9 +3163,9 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 sb.AppendItem(item.Material.FormKeyNullable, "Material");
             }
-            if (printMask?.OpenSound ?? true)
+            if (printMask?.Sound ?? true)
             {
-                sb.AppendItem(item.OpenSound.FormKeyNullable, "OpenSound");
+                sb.AppendItem(item.Sound.FormKeyNullable, "Sound");
             }
             if (printMask?.ConsumeSpell ?? true)
             {
@@ -3405,9 +3437,9 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 if (!lhs.Material.Equals(rhs.Material)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.OpenSound) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.Sound) ?? true))
             {
-                if (!lhs.OpenSound.Equals(rhs.OpenSound)) return false;
+                if (!lhs.Sound.Equals(rhs.Sound)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Water_FieldIndex.ConsumeSpell) ?? true))
             {
@@ -3644,7 +3676,7 @@ namespace Mutagen.Bethesda.Fallout4
             hash.Add(item.Opacity);
             hash.Add(item.Flags);
             hash.Add(item.Material);
-            hash.Add(item.OpenSound);
+            hash.Add(item.Sound);
             hash.Add(item.ConsumeSpell);
             hash.Add(item.ContactSpell);
             hash.Add(item.ImageSpace);
@@ -3737,9 +3769,9 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 yield return MaterialInfo;
             }
-            if (FormLinkInformation.TryFactory(obj.OpenSound, out var OpenSoundInfo))
+            if (FormLinkInformation.TryFactory(obj.Sound, out var SoundInfo))
             {
-                yield return OpenSoundInfo;
+                yield return SoundInfo;
             }
             if (FormLinkInformation.TryFactory(obj.ConsumeSpell, out var ConsumeSpellInfo))
             {
@@ -3886,9 +3918,9 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.Material.SetTo(rhs.Material.FormKeyNullable);
             }
-            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.OpenSound) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.Sound) ?? true))
             {
-                item.OpenSound.SetTo(rhs.OpenSound.FormKeyNullable);
+                item.Sound.SetTo(rhs.Sound.FormKeyNullable);
             }
             if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.ConsumeSpell) ?? true))
             {
@@ -4365,7 +4397,7 @@ namespace Mutagen.Bethesda.Fallout4
                 header: translationParams.ConvertToCustom(RecordTypes.TNAM));
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.OpenSound,
+                item: item.Sound,
                 header: translationParams.ConvertToCustom(RecordTypes.SNAM));
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
@@ -4657,11 +4689,11 @@ namespace Mutagen.Bethesda.Fallout4
                 }
                 case RecordTypeInts.SNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "OpenSound");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Sound");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.OpenSound.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    item.Sound.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Water_FieldIndex.OpenSound;
+                    return (int)Water_FieldIndex.Sound;
                 }
                 case RecordTypeInts.XNAM:
                 {
@@ -4835,6 +4867,8 @@ namespace Mutagen.Bethesda.Fallout4
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
+                        item.SiltLightColor = Water.SiltLightColorDefault;
+                        item.ScreenSpaceReflections = Water.ScreenSpaceReflectionsDefault;
                         item.DNAMDataTypeState |= Water.DNAMDataType.Break0;
                         return (int)Water_FieldIndex.SpecularInteriorSpecularPower;
                     }
@@ -4984,9 +5018,9 @@ namespace Mutagen.Bethesda.Fallout4
         private int? _MaterialLocation;
         public IFormLinkNullableGetter<IMaterialTypeGetter> Material => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IMaterialTypeGetter>(_package, _recordData, _MaterialLocation);
         #endregion
-        #region OpenSound
-        private int? _OpenSoundLocation;
-        public IFormLinkNullableGetter<ISoundDescriptorGetter> OpenSound => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ISoundDescriptorGetter>(_package, _recordData, _OpenSoundLocation);
+        #region Sound
+        private int? _SoundLocation;
+        public IFormLinkNullableGetter<ISoundDescriptorGetter> Sound => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ISoundDescriptorGetter>(_package, _recordData, _SoundLocation);
         #endregion
         #region ConsumeSpell
         private int? _ConsumeSpellLocation;
@@ -5009,27 +5043,27 @@ namespace Mutagen.Bethesda.Fallout4
         #region FogDepthAmount
         private int _FogDepthAmountLocation => _DNAMLocation!.Value.Min;
         private bool _FogDepthAmount_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _FogDepthAmountLocation + 1 >= 4;
-        public Single FogDepthAmount => _FogDepthAmount_IsSet ? _recordData.Slice(_FogDepthAmountLocation, 4).Float() : default(Single);
+        public Single FogDepthAmount => _FogDepthAmount_IsSet ? _recordData.Slice(_FogDepthAmountLocation, 4).Float() : Water.FogDepthAmountDefault;
         #endregion
         #region FogShallowColor
         private int _FogShallowColorLocation => _DNAMLocation!.Value.Min + 0x4;
         private bool _FogShallowColor_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _FogShallowColorLocation + 1 >= 4;
-        public Color FogShallowColor => _FogShallowColor_IsSet ? _recordData.Slice(_FogShallowColorLocation, 4).ReadColor(ColorBinaryType.Alpha) : default(Color);
+        public Color FogShallowColor => _FogShallowColor_IsSet ? _recordData.Slice(_FogShallowColorLocation, 4).ReadColor(ColorBinaryType.Alpha) : Water.FogShallowColorDefault;
         #endregion
         #region FogDeepColor
         private int _FogDeepColorLocation => _DNAMLocation!.Value.Min + 0x8;
         private bool _FogDeepColor_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _FogDeepColorLocation + 1 >= 4;
-        public Color FogDeepColor => _FogDeepColor_IsSet ? _recordData.Slice(_FogDeepColorLocation, 4).ReadColor(ColorBinaryType.Alpha) : default(Color);
+        public Color FogDeepColor => _FogDeepColor_IsSet ? _recordData.Slice(_FogDeepColorLocation, 4).ReadColor(ColorBinaryType.Alpha) : Water.FogDeepColorDefault;
         #endregion
         #region FogColorShallowRange
         private int _FogColorShallowRangeLocation => _DNAMLocation!.Value.Min + 0xC;
         private bool _FogColorShallowRange_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _FogColorShallowRangeLocation + 1 >= 4;
-        public Single FogColorShallowRange => _FogColorShallowRange_IsSet ? _recordData.Slice(_FogColorShallowRangeLocation, 4).Float() : default(Single);
+        public Single FogColorShallowRange => _FogColorShallowRange_IsSet ? _recordData.Slice(_FogColorShallowRangeLocation, 4).Float() : Water.FogColorShallowRangeDefault;
         #endregion
         #region FogColorDeepRange
         private int _FogColorDeepRangeLocation => _DNAMLocation!.Value.Min + 0x10;
         private bool _FogColorDeepRange_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _FogColorDeepRangeLocation + 1 >= 4;
-        public Single FogColorDeepRange => _FogColorDeepRange_IsSet ? _recordData.Slice(_FogColorDeepRangeLocation, 4).Float() : default(Single);
+        public Single FogColorDeepRange => _FogColorDeepRange_IsSet ? _recordData.Slice(_FogColorDeepRangeLocation, 4).Float() : Water.FogColorDeepRangeDefault;
         #endregion
         #region FogShallowAlpha
         private int _FogShallowAlphaLocation => _DNAMLocation!.Value.Min + 0x14;
@@ -5039,27 +5073,27 @@ namespace Mutagen.Bethesda.Fallout4
         #region FogDeepAlpha
         private int _FogDeepAlphaLocation => _DNAMLocation!.Value.Min + 0x18;
         private bool _FogDeepAlpha_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _FogDeepAlphaLocation + 1 >= 4;
-        public Single FogDeepAlpha => _FogDeepAlpha_IsSet ? _recordData.Slice(_FogDeepAlphaLocation, 4).Float() : default(Single);
+        public Single FogDeepAlpha => _FogDeepAlpha_IsSet ? _recordData.Slice(_FogDeepAlphaLocation, 4).Float() : Water.FogDeepAlphaDefault;
         #endregion
         #region FogAlphaShallowRange
         private int _FogAlphaShallowRangeLocation => _DNAMLocation!.Value.Min + 0x1C;
         private bool _FogAlphaShallowRange_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _FogAlphaShallowRangeLocation + 1 >= 4;
-        public Single FogAlphaShallowRange => _FogAlphaShallowRange_IsSet ? _recordData.Slice(_FogAlphaShallowRangeLocation, 4).Float() : default(Single);
+        public Single FogAlphaShallowRange => _FogAlphaShallowRange_IsSet ? _recordData.Slice(_FogAlphaShallowRangeLocation, 4).Float() : Water.FogAlphaShallowRangeDefault;
         #endregion
         #region FogAlphaDeepRange
         private int _FogAlphaDeepRangeLocation => _DNAMLocation!.Value.Min + 0x20;
         private bool _FogAlphaDeepRange_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _FogAlphaDeepRangeLocation + 1 >= 4;
-        public Single FogAlphaDeepRange => _FogAlphaDeepRange_IsSet ? _recordData.Slice(_FogAlphaDeepRangeLocation, 4).Float() : default(Single);
+        public Single FogAlphaDeepRange => _FogAlphaDeepRange_IsSet ? _recordData.Slice(_FogAlphaDeepRangeLocation, 4).Float() : Water.FogAlphaDeepRangeDefault;
         #endregion
         #region FogUnderwaterColor
         private int _FogUnderwaterColorLocation => _DNAMLocation!.Value.Min + 0x24;
         private bool _FogUnderwaterColor_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _FogUnderwaterColorLocation + 1 >= 4;
-        public Color FogUnderwaterColor => _FogUnderwaterColor_IsSet ? _recordData.Slice(_FogUnderwaterColorLocation, 4).ReadColor(ColorBinaryType.Alpha) : default(Color);
+        public Color FogUnderwaterColor => _FogUnderwaterColor_IsSet ? _recordData.Slice(_FogUnderwaterColorLocation, 4).ReadColor(ColorBinaryType.Alpha) : Water.FogUnderwaterColorDefault;
         #endregion
         #region FogUnderwaterAmount
         private int _FogUnderwaterAmountLocation => _DNAMLocation!.Value.Min + 0x28;
         private bool _FogUnderwaterAmount_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _FogUnderwaterAmountLocation + 1 >= 4;
-        public Single FogUnderwaterAmount => _FogUnderwaterAmount_IsSet ? _recordData.Slice(_FogUnderwaterAmountLocation, 4).Float() : default(Single);
+        public Single FogUnderwaterAmount => _FogUnderwaterAmount_IsSet ? _recordData.Slice(_FogUnderwaterAmountLocation, 4).Float() : Water.FogUnderwaterAmountDefault;
         #endregion
         #region FogUnderwaterNear
         private int _FogUnderwaterNearLocation => _DNAMLocation!.Value.Min + 0x2C;
@@ -5069,102 +5103,102 @@ namespace Mutagen.Bethesda.Fallout4
         #region FogUnderwaterFar
         private int _FogUnderwaterFarLocation => _DNAMLocation!.Value.Min + 0x30;
         private bool _FogUnderwaterFar_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _FogUnderwaterFarLocation + 1 >= 4;
-        public Single FogUnderwaterFar => _FogUnderwaterFar_IsSet ? _recordData.Slice(_FogUnderwaterFarLocation, 4).Float() : default(Single);
+        public Single FogUnderwaterFar => _FogUnderwaterFar_IsSet ? _recordData.Slice(_FogUnderwaterFarLocation, 4).Float() : Water.FogUnderwaterFarDefault;
         #endregion
         #region PhysicalNormalMagnitude
         private int _PhysicalNormalMagnitudeLocation => _DNAMLocation!.Value.Min + 0x34;
         private bool _PhysicalNormalMagnitude_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _PhysicalNormalMagnitudeLocation + 1 >= 4;
-        public Single PhysicalNormalMagnitude => _PhysicalNormalMagnitude_IsSet ? _recordData.Slice(_PhysicalNormalMagnitudeLocation, 4).Float() : default(Single);
+        public Single PhysicalNormalMagnitude => _PhysicalNormalMagnitude_IsSet ? _recordData.Slice(_PhysicalNormalMagnitudeLocation, 4).Float() : Water.PhysicalNormalMagnitudeDefault;
         #endregion
         #region PhysicalShallowNormalFalloff
         private int _PhysicalShallowNormalFalloffLocation => _DNAMLocation!.Value.Min + 0x38;
         private bool _PhysicalShallowNormalFalloff_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _PhysicalShallowNormalFalloffLocation + 1 >= 4;
-        public Single PhysicalShallowNormalFalloff => _PhysicalShallowNormalFalloff_IsSet ? _recordData.Slice(_PhysicalShallowNormalFalloffLocation, 4).Float() : default(Single);
+        public Single PhysicalShallowNormalFalloff => _PhysicalShallowNormalFalloff_IsSet ? _recordData.Slice(_PhysicalShallowNormalFalloffLocation, 4).Float() : Water.PhysicalShallowNormalFalloffDefault;
         #endregion
         #region PhysicalDeepNormalFalloff
         private int _PhysicalDeepNormalFalloffLocation => _DNAMLocation!.Value.Min + 0x3C;
         private bool _PhysicalDeepNormalFalloff_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _PhysicalDeepNormalFalloffLocation + 1 >= 4;
-        public Single PhysicalDeepNormalFalloff => _PhysicalDeepNormalFalloff_IsSet ? _recordData.Slice(_PhysicalDeepNormalFalloffLocation, 4).Float() : default(Single);
+        public Single PhysicalDeepNormalFalloff => _PhysicalDeepNormalFalloff_IsSet ? _recordData.Slice(_PhysicalDeepNormalFalloffLocation, 4).Float() : Water.PhysicalDeepNormalFalloffDefault;
         #endregion
         #region PhysicalReflectivityAmount
         private int _PhysicalReflectivityAmountLocation => _DNAMLocation!.Value.Min + 0x40;
         private bool _PhysicalReflectivityAmount_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _PhysicalReflectivityAmountLocation + 1 >= 4;
-        public Single PhysicalReflectivityAmount => _PhysicalReflectivityAmount_IsSet ? _recordData.Slice(_PhysicalReflectivityAmountLocation, 4).Float() : default(Single);
+        public Single PhysicalReflectivityAmount => _PhysicalReflectivityAmount_IsSet ? _recordData.Slice(_PhysicalReflectivityAmountLocation, 4).Float() : Water.PhysicalReflectivityAmountDefault;
         #endregion
         #region PhysicalFresnelAmount
         private int _PhysicalFresnelAmountLocation => _DNAMLocation!.Value.Min + 0x44;
         private bool _PhysicalFresnelAmount_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _PhysicalFresnelAmountLocation + 1 >= 4;
-        public Single PhysicalFresnelAmount => _PhysicalFresnelAmount_IsSet ? _recordData.Slice(_PhysicalFresnelAmountLocation, 4).Float() : default(Single);
+        public Single PhysicalFresnelAmount => _PhysicalFresnelAmount_IsSet ? _recordData.Slice(_PhysicalFresnelAmountLocation, 4).Float() : Water.PhysicalFresnelAmountDefault;
         #endregion
         #region PhysicalSurfaceEffectFalloff
         private int _PhysicalSurfaceEffectFalloffLocation => _DNAMLocation!.Value.Min + 0x48;
         private bool _PhysicalSurfaceEffectFalloff_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _PhysicalSurfaceEffectFalloffLocation + 1 >= 4;
-        public Single PhysicalSurfaceEffectFalloff => _PhysicalSurfaceEffectFalloff_IsSet ? _recordData.Slice(_PhysicalSurfaceEffectFalloffLocation, 4).Float() : default(Single);
+        public Single PhysicalSurfaceEffectFalloff => _PhysicalSurfaceEffectFalloff_IsSet ? _recordData.Slice(_PhysicalSurfaceEffectFalloffLocation, 4).Float() : Water.PhysicalSurfaceEffectFalloffDefault;
         #endregion
         #region PhysicalDisplacementSimulatorForce
         private int _PhysicalDisplacementSimulatorForceLocation => _DNAMLocation!.Value.Min + 0x4C;
         private bool _PhysicalDisplacementSimulatorForce_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _PhysicalDisplacementSimulatorForceLocation + 1 >= 4;
-        public Single PhysicalDisplacementSimulatorForce => _PhysicalDisplacementSimulatorForce_IsSet ? _recordData.Slice(_PhysicalDisplacementSimulatorForceLocation, 4).Float() : default(Single);
+        public Single PhysicalDisplacementSimulatorForce => _PhysicalDisplacementSimulatorForce_IsSet ? _recordData.Slice(_PhysicalDisplacementSimulatorForceLocation, 4).Float() : Water.PhysicalDisplacementSimulatorForceDefault;
         #endregion
         #region PhysicalDisplacementSimulatorVelocity
         private int _PhysicalDisplacementSimulatorVelocityLocation => _DNAMLocation!.Value.Min + 0x50;
         private bool _PhysicalDisplacementSimulatorVelocity_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _PhysicalDisplacementSimulatorVelocityLocation + 1 >= 4;
-        public Single PhysicalDisplacementSimulatorVelocity => _PhysicalDisplacementSimulatorVelocity_IsSet ? _recordData.Slice(_PhysicalDisplacementSimulatorVelocityLocation, 4).Float() : default(Single);
+        public Single PhysicalDisplacementSimulatorVelocity => _PhysicalDisplacementSimulatorVelocity_IsSet ? _recordData.Slice(_PhysicalDisplacementSimulatorVelocityLocation, 4).Float() : Water.PhysicalDisplacementSimulatorVelocityDefault;
         #endregion
         #region PhysicalDisplacementSimulatorFalloff
         private int _PhysicalDisplacementSimulatorFalloffLocation => _DNAMLocation!.Value.Min + 0x54;
         private bool _PhysicalDisplacementSimulatorFalloff_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _PhysicalDisplacementSimulatorFalloffLocation + 1 >= 4;
-        public Single PhysicalDisplacementSimulatorFalloff => _PhysicalDisplacementSimulatorFalloff_IsSet ? _recordData.Slice(_PhysicalDisplacementSimulatorFalloffLocation, 4).Float() : default(Single);
+        public Single PhysicalDisplacementSimulatorFalloff => _PhysicalDisplacementSimulatorFalloff_IsSet ? _recordData.Slice(_PhysicalDisplacementSimulatorFalloffLocation, 4).Float() : Water.PhysicalDisplacementSimulatorFalloffDefault;
         #endregion
         #region PhysicalDisplacementSimulatorDampener
         private int _PhysicalDisplacementSimulatorDampenerLocation => _DNAMLocation!.Value.Min + 0x58;
         private bool _PhysicalDisplacementSimulatorDampener_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _PhysicalDisplacementSimulatorDampenerLocation + 1 >= 4;
-        public Single PhysicalDisplacementSimulatorDampener => _PhysicalDisplacementSimulatorDampener_IsSet ? _recordData.Slice(_PhysicalDisplacementSimulatorDampenerLocation, 4).Float() : default(Single);
+        public Single PhysicalDisplacementSimulatorDampener => _PhysicalDisplacementSimulatorDampener_IsSet ? _recordData.Slice(_PhysicalDisplacementSimulatorDampenerLocation, 4).Float() : Water.PhysicalDisplacementSimulatorDampenerDefault;
         #endregion
         #region PhysicalDisplacementSimulatorStartingSize
         private int _PhysicalDisplacementSimulatorStartingSizeLocation => _DNAMLocation!.Value.Min + 0x5C;
         private bool _PhysicalDisplacementSimulatorStartingSize_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _PhysicalDisplacementSimulatorStartingSizeLocation + 1 >= 4;
-        public Single PhysicalDisplacementSimulatorStartingSize => _PhysicalDisplacementSimulatorStartingSize_IsSet ? _recordData.Slice(_PhysicalDisplacementSimulatorStartingSizeLocation, 4).Float() : default(Single);
+        public Single PhysicalDisplacementSimulatorStartingSize => _PhysicalDisplacementSimulatorStartingSize_IsSet ? _recordData.Slice(_PhysicalDisplacementSimulatorStartingSizeLocation, 4).Float() : Water.PhysicalDisplacementSimulatorStartingSizeDefault;
         #endregion
         #region PhysicalReflectionColor
         private int _PhysicalReflectionColorLocation => _DNAMLocation!.Value.Min + 0x60;
         private bool _PhysicalReflectionColor_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _PhysicalReflectionColorLocation + 1 >= 4;
-        public Color PhysicalReflectionColor => _PhysicalReflectionColor_IsSet ? _recordData.Slice(_PhysicalReflectionColorLocation, 4).ReadColor(ColorBinaryType.Alpha) : default(Color);
+        public Color PhysicalReflectionColor => _PhysicalReflectionColor_IsSet ? _recordData.Slice(_PhysicalReflectionColorLocation, 4).ReadColor(ColorBinaryType.Alpha) : Water.PhysicalReflectionColorDefault;
         #endregion
         #region SpecularSunSpecularPower
         private int _SpecularSunSpecularPowerLocation => _DNAMLocation!.Value.Min + 0x64;
         private bool _SpecularSunSpecularPower_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _SpecularSunSpecularPowerLocation + 1 >= 4;
-        public Single SpecularSunSpecularPower => _SpecularSunSpecularPower_IsSet ? _recordData.Slice(_SpecularSunSpecularPowerLocation, 4).Float() : default(Single);
+        public Single SpecularSunSpecularPower => _SpecularSunSpecularPower_IsSet ? _recordData.Slice(_SpecularSunSpecularPowerLocation, 4).Float() : Water.SpecularSunSpecularPowerDefault;
         #endregion
         #region SpecularSunSpecularMagnitude
         private int _SpecularSunSpecularMagnitudeLocation => _DNAMLocation!.Value.Min + 0x68;
         private bool _SpecularSunSpecularMagnitude_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _SpecularSunSpecularMagnitudeLocation + 1 >= 4;
-        public Single SpecularSunSpecularMagnitude => _SpecularSunSpecularMagnitude_IsSet ? _recordData.Slice(_SpecularSunSpecularMagnitudeLocation, 4).Float() : default(Single);
+        public Single SpecularSunSpecularMagnitude => _SpecularSunSpecularMagnitude_IsSet ? _recordData.Slice(_SpecularSunSpecularMagnitudeLocation, 4).Float() : Water.SpecularSunSpecularMagnitudeDefault;
         #endregion
         #region SpecularSunSparklePower
         private int _SpecularSunSparklePowerLocation => _DNAMLocation!.Value.Min + 0x6C;
         private bool _SpecularSunSparklePower_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _SpecularSunSparklePowerLocation + 1 >= 4;
-        public Single SpecularSunSparklePower => _SpecularSunSparklePower_IsSet ? _recordData.Slice(_SpecularSunSparklePowerLocation, 4).Float() : default(Single);
+        public Single SpecularSunSparklePower => _SpecularSunSparklePower_IsSet ? _recordData.Slice(_SpecularSunSparklePowerLocation, 4).Float() : Water.SpecularSunSparklePowerDefault;
         #endregion
         #region SpecularSunSparkleMagnitude
         private int _SpecularSunSparkleMagnitudeLocation => _DNAMLocation!.Value.Min + 0x70;
         private bool _SpecularSunSparkleMagnitude_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _SpecularSunSparkleMagnitudeLocation + 1 >= 4;
-        public Single SpecularSunSparkleMagnitude => _SpecularSunSparkleMagnitude_IsSet ? _recordData.Slice(_SpecularSunSparkleMagnitudeLocation, 4).Float() : default(Single);
+        public Single SpecularSunSparkleMagnitude => _SpecularSunSparkleMagnitude_IsSet ? _recordData.Slice(_SpecularSunSparkleMagnitudeLocation, 4).Float() : Water.SpecularSunSparkleMagnitudeDefault;
         #endregion
         #region SpecularInteriorSpecularRadius
         private int _SpecularInteriorSpecularRadiusLocation => _DNAMLocation!.Value.Min + 0x74;
         private bool _SpecularInteriorSpecularRadius_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _SpecularInteriorSpecularRadiusLocation + 1 >= 4;
-        public Single SpecularInteriorSpecularRadius => _SpecularInteriorSpecularRadius_IsSet ? _recordData.Slice(_SpecularInteriorSpecularRadiusLocation, 4).Float() : default(Single);
+        public Single SpecularInteriorSpecularRadius => _SpecularInteriorSpecularRadius_IsSet ? _recordData.Slice(_SpecularInteriorSpecularRadiusLocation, 4).Float() : Water.SpecularInteriorSpecularRadiusDefault;
         #endregion
         #region SpecularInteriorSpecularBrightness
         private int _SpecularInteriorSpecularBrightnessLocation => _DNAMLocation!.Value.Min + 0x78;
         private bool _SpecularInteriorSpecularBrightness_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _SpecularInteriorSpecularBrightnessLocation + 1 >= 4;
-        public Single SpecularInteriorSpecularBrightness => _SpecularInteriorSpecularBrightness_IsSet ? _recordData.Slice(_SpecularInteriorSpecularBrightnessLocation, 4).Float() : default(Single);
+        public Single SpecularInteriorSpecularBrightness => _SpecularInteriorSpecularBrightness_IsSet ? _recordData.Slice(_SpecularInteriorSpecularBrightnessLocation, 4).Float() : Water.SpecularInteriorSpecularBrightnessDefault;
         #endregion
         #region SpecularInteriorSpecularPower
         private int _SpecularInteriorSpecularPowerLocation => _DNAMLocation!.Value.Min + 0x7C;
         private bool _SpecularInteriorSpecularPower_IsSet => _DNAMLocation.HasValue && _DNAMLocation!.Value.Max - _SpecularInteriorSpecularPowerLocation + 1 >= 4;
-        public Single SpecularInteriorSpecularPower => _SpecularInteriorSpecularPower_IsSet ? _recordData.Slice(_SpecularInteriorSpecularPowerLocation, 4).Float() : default(Single);
+        public Single SpecularInteriorSpecularPower => _SpecularInteriorSpecularPower_IsSet ? _recordData.Slice(_SpecularInteriorSpecularPowerLocation, 4).Float() : Water.SpecularInteriorSpecularPowerDefault;
         #endregion
         #region NoiseLayerParsing
         private int _NoiseLayerParsingLocation => _DNAMLocation!.Value.Min + 0x80;
@@ -5181,7 +5215,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region SiltLightColor
         private int _SiltLightColorLocation => _DNAMLocation!.Value.Min + 0xC0;
         private bool _SiltLightColor_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Water.DNAMDataType.Break0) && _DNAMLocation!.Value.Max - _SiltLightColorLocation + 1 >= 4;
-        public Color SiltLightColor => _SiltLightColor_IsSet ? _recordData.Slice(_SiltLightColorLocation, 4).ReadColor(ColorBinaryType.Alpha) : default(Color);
+        public Color SiltLightColor => _SiltLightColor_IsSet ? _recordData.Slice(_SiltLightColorLocation, 4).ReadColor(ColorBinaryType.Alpha) : Water.SiltLightColorDefault;
         #endregion
         #region SiltDarkColor
         private int _SiltDarkColorLocation => _DNAMLocation!.Value.Min + 0xC4;
@@ -5191,7 +5225,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region ScreenSpaceReflections
         private int _ScreenSpaceReflectionsLocation => _DNAMLocation!.Value.Min + 0xC8;
         private bool _ScreenSpaceReflections_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Water.DNAMDataType.Break0) && _DNAMLocation!.Value.Max - _ScreenSpaceReflectionsLocation + 1 >= 1;
-        public Boolean ScreenSpaceReflections => _ScreenSpaceReflections_IsSet ? _recordData.Slice(_ScreenSpaceReflectionsLocation, 1)[0] >= 1 : default(Boolean);
+        public Boolean ScreenSpaceReflections => _ScreenSpaceReflections_IsSet ? _recordData.Slice(_ScreenSpaceReflectionsLocation, 1)[0] >= 1 : Water.ScreenSpaceReflectionsDefault;
         #endregion
         #region GNAM
         private int? _GNAMLocation;
@@ -5302,8 +5336,8 @@ namespace Mutagen.Bethesda.Fallout4
                 }
                 case RecordTypeInts.SNAM:
                 {
-                    _OpenSoundLocation = (stream.Position - offset);
-                    return (int)Water_FieldIndex.OpenSound;
+                    _SoundLocation = (stream.Position - offset);
+                    return (int)Water_FieldIndex.Sound;
                 }
                 case RecordTypeInts.XNAM:
                 {

@@ -91,7 +91,8 @@ namespace Mutagen.Bethesda.Skyrim
         public WeaponData.AttackAnimationType AttackAnimation { get; set; } = AttackAnimationDefault;
         #endregion
         #region NumProjectiles
-        public Byte NumProjectiles { get; set; } = default(Byte);
+        public static readonly Byte NumProjectilesDefault = 1;
+        public Byte NumProjectiles { get; set; } = NumProjectilesDefault;
         #endregion
         #region EmbeddedWeaponAV
         public Byte EmbeddedWeaponAV { get; set; } = default(Byte);
@@ -1615,7 +1616,7 @@ namespace Mutagen.Bethesda.Skyrim
             item.Unknown = default(Int32);
             item.BaseVATStoHitChance = default(Byte);
             item.AttackAnimation = WeaponData.AttackAnimationDefault;
-            item.NumProjectiles = default(Byte);
+            item.NumProjectiles = WeaponData.NumProjectilesDefault;
             item.EmbeddedWeaponAV = default(Byte);
             item.RangeMin = default(Single);
             item.RangeMax = default(Single);

@@ -74,8 +74,9 @@ namespace Mutagen.Bethesda.Skyrim
         }
         #endregion
         #region EquipmentScoreMultMelee
+        public static readonly Single EquipmentScoreMultMeleeDefault = 1;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _EquipmentScoreMultMelee;
+        private Single _EquipmentScoreMultMelee = EquipmentScoreMultMeleeDefault;
         public Single EquipmentScoreMultMelee
         {
             get => this._EquipmentScoreMultMelee;
@@ -87,8 +88,9 @@ namespace Mutagen.Bethesda.Skyrim
         }
         #endregion
         #region EquipmentScoreMultMagic
+        public static readonly Single EquipmentScoreMultMagicDefault = 1;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _EquipmentScoreMultMagic;
+        private Single _EquipmentScoreMultMagic = EquipmentScoreMultMagicDefault;
         public Single EquipmentScoreMultMagic
         {
             get => this._EquipmentScoreMultMagic;
@@ -100,8 +102,9 @@ namespace Mutagen.Bethesda.Skyrim
         }
         #endregion
         #region EquipmentScoreMultRanged
+        public static readonly Single EquipmentScoreMultRangedDefault = 1;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _EquipmentScoreMultRanged;
+        private Single _EquipmentScoreMultRanged = EquipmentScoreMultRangedDefault;
         public Single EquipmentScoreMultRanged
         {
             get => this._EquipmentScoreMultRanged;
@@ -113,8 +116,9 @@ namespace Mutagen.Bethesda.Skyrim
         }
         #endregion
         #region EquipmentScoreMultShout
+        public static readonly Single EquipmentScoreMultShoutDefault = 1;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _EquipmentScoreMultShout;
+        private Single _EquipmentScoreMultShout = EquipmentScoreMultShoutDefault;
         public Single EquipmentScoreMultShout
         {
             get => this._EquipmentScoreMultShout;
@@ -126,8 +130,9 @@ namespace Mutagen.Bethesda.Skyrim
         }
         #endregion
         #region EquipmentScoreMultUnarmed
+        public static readonly Single EquipmentScoreMultUnarmedDefault = 1;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _EquipmentScoreMultUnarmed;
+        private Single _EquipmentScoreMultUnarmed = EquipmentScoreMultUnarmedDefault;
         public Single EquipmentScoreMultUnarmed
         {
             get => this._EquipmentScoreMultUnarmed;
@@ -139,8 +144,9 @@ namespace Mutagen.Bethesda.Skyrim
         }
         #endregion
         #region EquipmentScoreMultStaff
+        public static readonly Single EquipmentScoreMultStaffDefault = 1;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _EquipmentScoreMultStaff;
+        private Single _EquipmentScoreMultStaff = EquipmentScoreMultStaffDefault;
         public Single EquipmentScoreMultStaff
         {
             get => this._EquipmentScoreMultStaff;
@@ -153,8 +159,9 @@ namespace Mutagen.Bethesda.Skyrim
         }
         #endregion
         #region AvoidThreatChance
+        public static readonly Single AvoidThreatChanceDefault = 0.2f;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _AvoidThreatChance;
+        private Single _AvoidThreatChance = AvoidThreatChanceDefault;
         public Single AvoidThreatChance
         {
             get => this._AvoidThreatChance;
@@ -1082,17 +1089,17 @@ namespace Mutagen.Bethesda.Skyrim
         private CombatStyle.CSGDDataType CSGDDataTypeStatePassed()
         {
             var passed = default(CombatStyle.CSGDDataType);
-            if (this.EquipmentScoreMultStaff != default
-                || this.AvoidThreatChance != default)
+            if (this.EquipmentScoreMultStaff != EquipmentScoreMultStaffDefault
+                || this.AvoidThreatChance != AvoidThreatChanceDefault)
             {
                 passed = CombatStyle.CSGDDataType.Break0 | CombatStyle.CSGDDataType.Break1;
             }
             else if (this.GroupOffensiveMult != default
-                || this.EquipmentScoreMultMelee != default
-                || this.EquipmentScoreMultMagic != default
-                || this.EquipmentScoreMultRanged != default
-                || this.EquipmentScoreMultShout != default
-                || this.EquipmentScoreMultUnarmed != default)
+                || this.EquipmentScoreMultMelee != EquipmentScoreMultMeleeDefault
+                || this.EquipmentScoreMultMagic != EquipmentScoreMultMagicDefault
+                || this.EquipmentScoreMultRanged != EquipmentScoreMultRangedDefault
+                || this.EquipmentScoreMultShout != EquipmentScoreMultShoutDefault
+                || this.EquipmentScoreMultUnarmed != EquipmentScoreMultUnarmedDefault)
             {
                 passed = CombatStyle.CSGDDataType.Break0;
             }
@@ -1536,13 +1543,13 @@ namespace Mutagen.Bethesda.Skyrim
             item.OffensiveMult = default(Single);
             item.DefensiveMult = default(Single);
             item.GroupOffensiveMult = default(Single);
-            item.EquipmentScoreMultMelee = default(Single);
-            item.EquipmentScoreMultMagic = default(Single);
-            item.EquipmentScoreMultRanged = default(Single);
-            item.EquipmentScoreMultShout = default(Single);
-            item.EquipmentScoreMultUnarmed = default(Single);
-            item.EquipmentScoreMultStaff = default(Single);
-            item.AvoidThreatChance = default(Single);
+            item.EquipmentScoreMultMelee = CombatStyle.EquipmentScoreMultMeleeDefault;
+            item.EquipmentScoreMultMagic = CombatStyle.EquipmentScoreMultMagicDefault;
+            item.EquipmentScoreMultRanged = CombatStyle.EquipmentScoreMultRangedDefault;
+            item.EquipmentScoreMultShout = CombatStyle.EquipmentScoreMultShoutDefault;
+            item.EquipmentScoreMultUnarmed = CombatStyle.EquipmentScoreMultUnarmedDefault;
+            item.EquipmentScoreMultStaff = CombatStyle.EquipmentScoreMultStaffDefault;
+            item.AvoidThreatChance = CombatStyle.AvoidThreatChanceDefault;
             item.CSMD = default;
             item.Melee = null;
             item.CloseRange = null;
@@ -2619,6 +2626,13 @@ namespace Mutagen.Bethesda.Skyrim
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
+                        item.EquipmentScoreMultMelee = CombatStyle.EquipmentScoreMultMeleeDefault;
+                        item.EquipmentScoreMultMagic = CombatStyle.EquipmentScoreMultMagicDefault;
+                        item.EquipmentScoreMultRanged = CombatStyle.EquipmentScoreMultRangedDefault;
+                        item.EquipmentScoreMultShout = CombatStyle.EquipmentScoreMultShoutDefault;
+                        item.EquipmentScoreMultUnarmed = CombatStyle.EquipmentScoreMultUnarmedDefault;
+                        item.EquipmentScoreMultStaff = CombatStyle.EquipmentScoreMultStaffDefault;
+                        item.AvoidThreatChance = CombatStyle.AvoidThreatChanceDefault;
                         item.CSGDDataTypeState |= CombatStyle.CSGDDataType.Break0;
                         item.CSGDDataTypeState |= CombatStyle.CSGDDataType.Break1;
                         return (int)CombatStyle_FieldIndex.DefensiveMult;
@@ -2649,6 +2663,8 @@ namespace Mutagen.Bethesda.Skyrim
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
+                        item.EquipmentScoreMultStaff = CombatStyle.EquipmentScoreMultStaffDefault;
+                        item.AvoidThreatChance = CombatStyle.AvoidThreatChanceDefault;
                         item.CSGDDataTypeState |= CombatStyle.CSGDDataType.Break1;
                         return (int)CombatStyle_FieldIndex.EquipmentScoreMultUnarmed;
                     }
@@ -2788,37 +2804,37 @@ namespace Mutagen.Bethesda.Skyrim
         #region EquipmentScoreMultMelee
         private int _EquipmentScoreMultMeleeLocation => _CSGDLocation!.Value.Min + 0xC;
         private bool _EquipmentScoreMultMelee_IsSet => _CSGDLocation.HasValue && !CSGDDataTypeState.HasFlag(CombatStyle.CSGDDataType.Break0) && _CSGDLocation!.Value.Max - _EquipmentScoreMultMeleeLocation + 1 >= 4;
-        public Single EquipmentScoreMultMelee => _EquipmentScoreMultMelee_IsSet ? _recordData.Slice(_EquipmentScoreMultMeleeLocation, 4).Float() : default(Single);
+        public Single EquipmentScoreMultMelee => _EquipmentScoreMultMelee_IsSet ? _recordData.Slice(_EquipmentScoreMultMeleeLocation, 4).Float() : CombatStyle.EquipmentScoreMultMeleeDefault;
         #endregion
         #region EquipmentScoreMultMagic
         private int _EquipmentScoreMultMagicLocation => _CSGDLocation!.Value.Min + 0x10;
         private bool _EquipmentScoreMultMagic_IsSet => _CSGDLocation.HasValue && !CSGDDataTypeState.HasFlag(CombatStyle.CSGDDataType.Break0) && _CSGDLocation!.Value.Max - _EquipmentScoreMultMagicLocation + 1 >= 4;
-        public Single EquipmentScoreMultMagic => _EquipmentScoreMultMagic_IsSet ? _recordData.Slice(_EquipmentScoreMultMagicLocation, 4).Float() : default(Single);
+        public Single EquipmentScoreMultMagic => _EquipmentScoreMultMagic_IsSet ? _recordData.Slice(_EquipmentScoreMultMagicLocation, 4).Float() : CombatStyle.EquipmentScoreMultMagicDefault;
         #endregion
         #region EquipmentScoreMultRanged
         private int _EquipmentScoreMultRangedLocation => _CSGDLocation!.Value.Min + 0x14;
         private bool _EquipmentScoreMultRanged_IsSet => _CSGDLocation.HasValue && !CSGDDataTypeState.HasFlag(CombatStyle.CSGDDataType.Break0) && _CSGDLocation!.Value.Max - _EquipmentScoreMultRangedLocation + 1 >= 4;
-        public Single EquipmentScoreMultRanged => _EquipmentScoreMultRanged_IsSet ? _recordData.Slice(_EquipmentScoreMultRangedLocation, 4).Float() : default(Single);
+        public Single EquipmentScoreMultRanged => _EquipmentScoreMultRanged_IsSet ? _recordData.Slice(_EquipmentScoreMultRangedLocation, 4).Float() : CombatStyle.EquipmentScoreMultRangedDefault;
         #endregion
         #region EquipmentScoreMultShout
         private int _EquipmentScoreMultShoutLocation => _CSGDLocation!.Value.Min + 0x18;
         private bool _EquipmentScoreMultShout_IsSet => _CSGDLocation.HasValue && !CSGDDataTypeState.HasFlag(CombatStyle.CSGDDataType.Break0) && _CSGDLocation!.Value.Max - _EquipmentScoreMultShoutLocation + 1 >= 4;
-        public Single EquipmentScoreMultShout => _EquipmentScoreMultShout_IsSet ? _recordData.Slice(_EquipmentScoreMultShoutLocation, 4).Float() : default(Single);
+        public Single EquipmentScoreMultShout => _EquipmentScoreMultShout_IsSet ? _recordData.Slice(_EquipmentScoreMultShoutLocation, 4).Float() : CombatStyle.EquipmentScoreMultShoutDefault;
         #endregion
         #region EquipmentScoreMultUnarmed
         private int _EquipmentScoreMultUnarmedLocation => _CSGDLocation!.Value.Min + 0x1C;
         private bool _EquipmentScoreMultUnarmed_IsSet => _CSGDLocation.HasValue && !CSGDDataTypeState.HasFlag(CombatStyle.CSGDDataType.Break0) && _CSGDLocation!.Value.Max - _EquipmentScoreMultUnarmedLocation + 1 >= 4;
-        public Single EquipmentScoreMultUnarmed => _EquipmentScoreMultUnarmed_IsSet ? _recordData.Slice(_EquipmentScoreMultUnarmedLocation, 4).Float() : default(Single);
+        public Single EquipmentScoreMultUnarmed => _EquipmentScoreMultUnarmed_IsSet ? _recordData.Slice(_EquipmentScoreMultUnarmedLocation, 4).Float() : CombatStyle.EquipmentScoreMultUnarmedDefault;
         #endregion
         #region EquipmentScoreMultStaff
         private int _EquipmentScoreMultStaffLocation => _CSGDLocation!.Value.Min + 0x20;
         private bool _EquipmentScoreMultStaff_IsSet => _CSGDLocation.HasValue && !CSGDDataTypeState.HasFlag(CombatStyle.CSGDDataType.Break1) && _CSGDLocation!.Value.Max - _EquipmentScoreMultStaffLocation + 1 >= 4;
-        public Single EquipmentScoreMultStaff => _EquipmentScoreMultStaff_IsSet ? _recordData.Slice(_EquipmentScoreMultStaffLocation, 4).Float() : default(Single);
+        public Single EquipmentScoreMultStaff => _EquipmentScoreMultStaff_IsSet ? _recordData.Slice(_EquipmentScoreMultStaffLocation, 4).Float() : CombatStyle.EquipmentScoreMultStaffDefault;
         #endregion
         #region AvoidThreatChance
         private int _AvoidThreatChanceLocation => _CSGDLocation!.Value.Min + 0x24;
         private bool _AvoidThreatChance_IsSet => _CSGDLocation.HasValue && !CSGDDataTypeState.HasFlag(CombatStyle.CSGDDataType.Break1) && _CSGDLocation!.Value.Max - _AvoidThreatChanceLocation + 1 >= 4;
-        public Single AvoidThreatChance => _AvoidThreatChance_IsSet ? _recordData.Slice(_AvoidThreatChanceLocation, 4).Float() : default(Single);
+        public Single AvoidThreatChance => _AvoidThreatChance_IsSet ? _recordData.Slice(_AvoidThreatChanceLocation, 4).Float() : CombatStyle.AvoidThreatChanceDefault;
         #endregion
         #region CSMD
         private int? _CSMDLocation;

@@ -6452,10 +6452,9 @@ namespace Mutagen.Bethesda.Skyrim
                 writer: writer,
                 item: item.MultiBoundReference,
                 header: translationParams.ConvertToCustom(RecordTypes.XMBR));
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            PlacedObjectBinaryWriteTranslation.WriteBinaryXWCN(
                 writer: writer,
-                item: item.XWCN,
-                header: translationParams.ConvertToCustom(RecordTypes.XWCN));
+                item: item);
             ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.XWCS,
@@ -6643,6 +6642,19 @@ namespace Mutagen.Bethesda.Skyrim
             IPlacedObjectGetter item)
         {
             WriteBinaryBoundDataCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryXWCNCustom(
+            MutagenWriter writer,
+            IPlacedObjectGetter item);
+
+        public static void WriteBinaryXWCN(
+            MutagenWriter writer,
+            IPlacedObjectGetter item)
+        {
+            WriteBinaryXWCNCustom(
                 writer: writer,
                 item: item);
         }
@@ -6900,9 +6912,11 @@ namespace Mutagen.Bethesda.Skyrim
                 }
                 case RecordTypeInts.XWCN:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XWCN");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.XWCN = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "XWCN");
+                    PlacedObjectBinaryCreateTranslation.FillBinaryXWCNCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.XWCN;
                 }
@@ -7205,6 +7219,11 @@ namespace Mutagen.Bethesda.Skyrim
         }
 
         public static partial ParseResult FillBinaryBoundDataCustom(
+            MutagenFrame frame,
+            IPlacedObjectInternal item,
+            PreviousParse lastParsed);
+
+        public static partial void FillBinaryXWCNCustom(
             MutagenFrame frame,
             IPlacedObjectInternal item,
             PreviousParse lastParsed);

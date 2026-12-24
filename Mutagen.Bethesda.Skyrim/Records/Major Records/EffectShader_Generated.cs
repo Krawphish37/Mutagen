@@ -99,7 +99,7 @@ namespace Mutagen.Bethesda.Skyrim
         ReadOnlyMemorySlice<Byte> IEffectShaderGetter.Unknown2 => this.Unknown2;
         #endregion
         #region MembraneSourceBlendMode
-        public static readonly EffectShader.BlendMode MembraneSourceBlendModeDefault = BlendMode.Zero;
+        public static readonly EffectShader.BlendMode MembraneSourceBlendModeDefault = BlendMode.SourceAlpha;
         public EffectShader.BlendMode MembraneSourceBlendMode { get; set; } = MembraneSourceBlendModeDefault;
         #endregion
         #region MembraneBlendOperation
@@ -138,7 +138,8 @@ namespace Mutagen.Bethesda.Skyrim
         public Single FillTextureAnimationSpeedV { get; set; } = default(Single);
         #endregion
         #region EdgeEffectFallOff
-        public Single EdgeEffectFallOff { get; set; } = default(Single);
+        public static readonly Single EdgeEffectFallOffDefault = 1f;
+        public Single EdgeEffectFallOff { get; set; } = EdgeEffectFallOffDefault;
         #endregion
         #region EdgeEffectColor
         public Color EdgeEffectColor { get; set; } = default(Color);
@@ -159,20 +160,23 @@ namespace Mutagen.Bethesda.Skyrim
         public Single EdgeEffectAlphaPulseAmplitude { get; set; } = default(Single);
         #endregion
         #region EdgeEffectAlphaPulseFrequency
-        public Single EdgeEffectAlphaPulseFrequency { get; set; } = default(Single);
+        public static readonly Single EdgeEffectAlphaPulseFrequencyDefault = 1f;
+        public Single EdgeEffectAlphaPulseFrequency { get; set; } = EdgeEffectAlphaPulseFrequencyDefault;
         #endregion
         #region FillFullAlphaRatio
-        public Single FillFullAlphaRatio { get; set; } = default(Single);
+        public static readonly Single FillFullAlphaRatioDefault = 1f;
+        public Single FillFullAlphaRatio { get; set; } = FillFullAlphaRatioDefault;
         #endregion
         #region EdgeEffectFullAlphaRatio
-        public Single EdgeEffectFullAlphaRatio { get; set; } = default(Single);
+        public static readonly Single EdgeEffectFullAlphaRatioDefault = 1f;
+        public Single EdgeEffectFullAlphaRatio { get; set; } = EdgeEffectFullAlphaRatioDefault;
         #endregion
         #region MembraneDestBlendMode
-        public static readonly EffectShader.BlendMode MembraneDestBlendModeDefault = BlendMode.Zero;
+        public static readonly EffectShader.BlendMode MembraneDestBlendModeDefault = BlendMode.SourceInvertedAlpha;
         public EffectShader.BlendMode MembraneDestBlendMode { get; set; } = MembraneDestBlendModeDefault;
         #endregion
         #region ParticleSourceBlendMode
-        public static readonly EffectShader.BlendMode ParticleSourceBlendModeDefault = BlendMode.Zero;
+        public static readonly EffectShader.BlendMode ParticleSourceBlendModeDefault = BlendMode.SourceAlpha;
         public EffectShader.BlendMode ParticleSourceBlendMode { get; set; } = ParticleSourceBlendModeDefault;
         #endregion
         #region ParticleBlendOperation
@@ -184,7 +188,7 @@ namespace Mutagen.Bethesda.Skyrim
         public EffectShader.ZTest ParticleZTest { get; set; } = ParticleZTestDefault;
         #endregion
         #region ParticleDestBlendMode
-        public static readonly EffectShader.BlendMode ParticleDestBlendModeDefault = BlendMode.Zero;
+        public static readonly EffectShader.BlendMode ParticleDestBlendModeDefault = BlendMode.SourceInvertedAlpha;
         public EffectShader.BlendMode ParticleDestBlendMode { get; set; } = ParticleDestBlendModeDefault;
         #endregion
         #region ParticleBirthRampUpTime
@@ -197,13 +201,15 @@ namespace Mutagen.Bethesda.Skyrim
         public Single ParticleBirthRampDownTime { get; set; } = default(Single);
         #endregion
         #region ParticleFullBirthRatio
-        public Single ParticleFullBirthRatio { get; set; } = default(Single);
+        public static readonly Single ParticleFullBirthRatioDefault = 1f;
+        public Single ParticleFullBirthRatio { get; set; } = ParticleFullBirthRatioDefault;
         #endregion
         #region ParticlePeristentCount
         public Single ParticlePeristentCount { get; set; } = default(Single);
         #endregion
         #region ParticleLifetime
-        public Single ParticleLifetime { get; set; } = default(Single);
+        public static readonly Single ParticleLifetimeDefault = 1f;
+        public Single ParticleLifetime { get; set; } = ParticleLifetimeDefault;
         #endregion
         #region ParticleLifetimePlusMinus
         public Single ParticleLifetimePlusMinus { get; set; } = default(Single);
@@ -233,16 +239,19 @@ namespace Mutagen.Bethesda.Skyrim
         public Single ParticleAcceleration3 { get; set; } = default(Single);
         #endregion
         #region ParticleScaleKey1
-        public Single ParticleScaleKey1 { get; set; } = default(Single);
+        public static readonly Single ParticleScaleKey1Default = 1f;
+        public Single ParticleScaleKey1 { get; set; } = ParticleScaleKey1Default;
         #endregion
         #region ParticleScaleKey2
-        public Single ParticleScaleKey2 { get; set; } = default(Single);
+        public static readonly Single ParticleScaleKey2Default = 1f;
+        public Single ParticleScaleKey2 { get; set; } = ParticleScaleKey2Default;
         #endregion
         #region ParticleScaleKey1Time
         public Single ParticleScaleKey1Time { get; set; } = default(Single);
         #endregion
         #region ParticleScaleKey2Time
-        public Single ParticleScaleKey2Time { get; set; } = default(Single);
+        public static readonly Single ParticleScaleKey2TimeDefault = 1f;
+        public Single ParticleScaleKey2Time { get; set; } = ParticleScaleKey2TimeDefault;
         #endregion
         #region ColorKey1
         public Color ColorKey1 { get; set; } = default(Color);
@@ -257,7 +266,8 @@ namespace Mutagen.Bethesda.Skyrim
         public Single ColorKey1Alpha { get; set; } = default(Single);
         #endregion
         #region ColorKey2Alpha
-        public Single ColorKey2Alpha { get; set; } = default(Single);
+        public static readonly Single ColorKey2AlphaDefault = 1f;
+        public Single ColorKey2Alpha { get; set; } = ColorKey2AlphaDefault;
         #endregion
         #region ColorKey3Alpha
         public Single ColorKey3Alpha { get; set; } = default(Single);
@@ -266,10 +276,12 @@ namespace Mutagen.Bethesda.Skyrim
         public Single ColorKey1Time { get; set; } = default(Single);
         #endregion
         #region ColorKey2Time
-        public Single ColorKey2Time { get; set; } = default(Single);
+        public static readonly Single ColorKey2TimeDefault = 0.5f;
+        public Single ColorKey2Time { get; set; } = ColorKey2TimeDefault;
         #endregion
         #region ColorKey3Time
-        public Single ColorKey3Time { get; set; } = default(Single);
+        public static readonly Single ColorKey3TimeDefault = 1f;
+        public Single ColorKey3Time { get; set; } = ColorKey3TimeDefault;
         #endregion
         #region ParticleInitialSpeedAlongNormalPlusMinus
         public Single ParticleInitialSpeedAlongNormalPlusMinus { get; set; } = default(Single);
@@ -300,10 +312,12 @@ namespace Mutagen.Bethesda.Skyrim
         public Single HolesStartTime { get; set; } = default(Single);
         #endregion
         #region HolesEndTime
-        public Single HolesEndTime { get; set; } = default(Single);
+        public static readonly Single HolesEndTimeDefault = 10f;
+        public Single HolesEndTime { get; set; } = HolesEndTimeDefault;
         #endregion
         #region HolesStartValue
-        public Single HolesStartValue { get; set; } = default(Single);
+        public static readonly Single HolesStartValueDefault = 255f;
+        public Single HolesStartValue { get; set; } = HolesStartValueDefault;
         #endregion
         #region HolesEndValue
         public Single HolesEndValue { get; set; } = default(Single);
@@ -318,28 +332,36 @@ namespace Mutagen.Bethesda.Skyrim
         public Single ExplosionWindSpeed { get; set; } = default(Single);
         #endregion
         #region TextureCountU
-        public UInt32 TextureCountU { get; set; } = default(UInt32);
+        public static readonly UInt32 TextureCountUDefault = 1;
+        public UInt32 TextureCountU { get; set; } = TextureCountUDefault;
         #endregion
         #region TextureCountV
-        public UInt32 TextureCountV { get; set; } = default(UInt32);
+        public static readonly UInt32 TextureCountVDefault = 1;
+        public UInt32 TextureCountV { get; set; } = TextureCountVDefault;
         #endregion
         #region AddonModelsFadeInTime
-        public Single AddonModelsFadeInTime { get; set; } = default(Single);
+        public static readonly Single AddonModelsFadeInTimeDefault = 1f;
+        public Single AddonModelsFadeInTime { get; set; } = AddonModelsFadeInTimeDefault;
         #endregion
         #region AddonModelsFadeOutTime
-        public Single AddonModelsFadeOutTime { get; set; } = default(Single);
+        public static readonly Single AddonModelsFadeOutTimeDefault = 1f;
+        public Single AddonModelsFadeOutTime { get; set; } = AddonModelsFadeOutTimeDefault;
         #endregion
         #region AddonModelsScaleStart
-        public Single AddonModelsScaleStart { get; set; } = default(Single);
+        public static readonly Single AddonModelsScaleStartDefault = 1f;
+        public Single AddonModelsScaleStart { get; set; } = AddonModelsScaleStartDefault;
         #endregion
         #region AddonModelsScaleEnd
-        public Single AddonModelsScaleEnd { get; set; } = default(Single);
+        public static readonly Single AddonModelsScaleEndDefault = 1f;
+        public Single AddonModelsScaleEnd { get; set; } = AddonModelsScaleEndDefault;
         #endregion
         #region AddonModelsScaleInTime
-        public Single AddonModelsScaleInTime { get; set; } = default(Single);
+        public static readonly Single AddonModelsScaleInTimeDefault = 1f;
+        public Single AddonModelsScaleInTime { get; set; } = AddonModelsScaleInTimeDefault;
         #endregion
         #region AddonModelsScaleOutTime
-        public Single AddonModelsScaleOutTime { get; set; } = default(Single);
+        public static readonly Single AddonModelsScaleOutTimeDefault = 1f;
+        public Single AddonModelsScaleOutTime { get; set; } = AddonModelsScaleOutTimeDefault;
         #endregion
         #region AmbientSound
         private readonly IFormLink<ISoundGetter> _AmbientSound = new FormLink<ISoundGetter>();
@@ -464,8 +486,9 @@ namespace Mutagen.Bethesda.Skyrim
         }
         #endregion
         #region ColorScale
+        public static readonly Single ColorScaleDefault = 1;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _ColorScale;
+        private Single _ColorScale = ColorScaleDefault;
         public Single ColorScale
         {
             get => this._ColorScale;
@@ -629,8 +652,9 @@ namespace Mutagen.Bethesda.Skyrim
         }
         #endregion
         #region FillTextureScaleU
+        public static readonly Single FillTextureScaleUDefault = 1;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _FillTextureScaleU;
+        private Single _FillTextureScaleU = FillTextureScaleUDefault;
         public Single FillTextureScaleU
         {
             get => this._FillTextureScaleU;
@@ -644,8 +668,9 @@ namespace Mutagen.Bethesda.Skyrim
         }
         #endregion
         #region FillTextureScaleV
+        public static readonly Single FillTextureScaleVDefault = 1;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _FillTextureScaleV;
+        private Single _FillTextureScaleV = FillTextureScaleVDefault;
         public Single FillTextureScaleV
         {
             get => this._FillTextureScaleV;
@@ -660,8 +685,8 @@ namespace Mutagen.Bethesda.Skyrim
         #endregion
         #region SceneGraphEmitDepthLimit
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private UInt32 _SceneGraphEmitDepthLimit;
-        public UInt32 SceneGraphEmitDepthLimit
+        private UInt16 _SceneGraphEmitDepthLimit;
+        public UInt16 SceneGraphEmitDepthLimit
         {
             get => this._SceneGraphEmitDepthLimit;
             set
@@ -673,6 +698,17 @@ namespace Mutagen.Bethesda.Skyrim
                 this._SceneGraphEmitDepthLimit = value;
             }
         }
+        #endregion
+        #region Unknown3
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MemorySlice<Byte> _Unknown3 = new byte[2];
+        public MemorySlice<Byte> Unknown3
+        {
+            get => _Unknown3;
+            set => this._Unknown3 = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> IEffectShaderGetter.Unknown3 => this.Unknown3;
         #endregion
 
         #region To String
@@ -805,6 +841,7 @@ namespace Mutagen.Bethesda.Skyrim
                 this.FillTextureScaleU = initialValue;
                 this.FillTextureScaleV = initialValue;
                 this.SceneGraphEmitDepthLimit = initialValue;
+                this.Unknown3 = initialValue;
                 this.DATADataTypeState = initialValue;
             }
 
@@ -925,6 +962,7 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem FillTextureScaleU,
                 TItem FillTextureScaleV,
                 TItem SceneGraphEmitDepthLimit,
+                TItem Unknown3,
                 TItem DATADataTypeState)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
@@ -1044,6 +1082,7 @@ namespace Mutagen.Bethesda.Skyrim
                 this.FillTextureScaleU = FillTextureScaleU;
                 this.FillTextureScaleV = FillTextureScaleV;
                 this.SceneGraphEmitDepthLimit = SceneGraphEmitDepthLimit;
+                this.Unknown3 = Unknown3;
                 this.DATADataTypeState = DATADataTypeState;
             }
 
@@ -1162,6 +1201,7 @@ namespace Mutagen.Bethesda.Skyrim
             public TItem FillTextureScaleU;
             public TItem FillTextureScaleV;
             public TItem SceneGraphEmitDepthLimit;
+            public TItem Unknown3;
             public TItem DATADataTypeState;
             #endregion
 
@@ -1282,6 +1322,7 @@ namespace Mutagen.Bethesda.Skyrim
                 if (!object.Equals(this.FillTextureScaleU, rhs.FillTextureScaleU)) return false;
                 if (!object.Equals(this.FillTextureScaleV, rhs.FillTextureScaleV)) return false;
                 if (!object.Equals(this.SceneGraphEmitDepthLimit, rhs.SceneGraphEmitDepthLimit)) return false;
+                if (!object.Equals(this.Unknown3, rhs.Unknown3)) return false;
                 if (!object.Equals(this.DATADataTypeState, rhs.DATADataTypeState)) return false;
                 return true;
             }
@@ -1394,6 +1435,7 @@ namespace Mutagen.Bethesda.Skyrim
                 hash.Add(this.FillTextureScaleU);
                 hash.Add(this.FillTextureScaleV);
                 hash.Add(this.SceneGraphEmitDepthLimit);
+                hash.Add(this.Unknown3);
                 hash.Add(this.DATADataTypeState);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
@@ -1511,6 +1553,7 @@ namespace Mutagen.Bethesda.Skyrim
                 if (!eval(this.FillTextureScaleU)) return false;
                 if (!eval(this.FillTextureScaleV)) return false;
                 if (!eval(this.SceneGraphEmitDepthLimit)) return false;
+                if (!eval(this.Unknown3)) return false;
                 if (!eval(this.DATADataTypeState)) return false;
                 return true;
             }
@@ -1626,6 +1669,7 @@ namespace Mutagen.Bethesda.Skyrim
                 if (eval(this.FillTextureScaleU)) return true;
                 if (eval(this.FillTextureScaleV)) return true;
                 if (eval(this.SceneGraphEmitDepthLimit)) return true;
+                if (eval(this.Unknown3)) return true;
                 if (eval(this.DATADataTypeState)) return true;
                 return false;
             }
@@ -1748,6 +1792,7 @@ namespace Mutagen.Bethesda.Skyrim
                 obj.FillTextureScaleU = eval(this.FillTextureScaleU);
                 obj.FillTextureScaleV = eval(this.FillTextureScaleV);
                 obj.SceneGraphEmitDepthLimit = eval(this.SceneGraphEmitDepthLimit);
+                obj.Unknown3 = eval(this.Unknown3);
                 obj.DATADataTypeState = eval(this.DATADataTypeState);
             }
             #endregion
@@ -2191,6 +2236,10 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         sb.AppendItem(SceneGraphEmitDepthLimit, "SceneGraphEmitDepthLimit");
                     }
+                    if (printMask?.Unknown3 ?? true)
+                    {
+                        sb.AppendItem(Unknown3, "Unknown3");
+                    }
                     if (printMask?.DATADataTypeState ?? true)
                     {
                         sb.AppendItem(DATADataTypeState, "DATADataTypeState");
@@ -2312,6 +2361,7 @@ namespace Mutagen.Bethesda.Skyrim
             public Exception? FillTextureScaleU;
             public Exception? FillTextureScaleV;
             public Exception? SceneGraphEmitDepthLimit;
+            public Exception? Unknown3;
             public Exception? DATADataTypeState;
             #endregion
 
@@ -2533,6 +2583,8 @@ namespace Mutagen.Bethesda.Skyrim
                         return FillTextureScaleV;
                     case EffectShader_FieldIndex.SceneGraphEmitDepthLimit:
                         return SceneGraphEmitDepthLimit;
+                    case EffectShader_FieldIndex.Unknown3:
+                        return Unknown3;
                     case EffectShader_FieldIndex.DATADataTypeState:
                         return DATADataTypeState;
                     default:
@@ -2862,6 +2914,9 @@ namespace Mutagen.Bethesda.Skyrim
                         break;
                     case EffectShader_FieldIndex.SceneGraphEmitDepthLimit:
                         this.SceneGraphEmitDepthLimit = ex;
+                        break;
+                    case EffectShader_FieldIndex.Unknown3:
+                        this.Unknown3 = ex;
                         break;
                     case EffectShader_FieldIndex.DATADataTypeState:
                         this.DATADataTypeState = ex;
@@ -3195,6 +3250,9 @@ namespace Mutagen.Bethesda.Skyrim
                     case EffectShader_FieldIndex.SceneGraphEmitDepthLimit:
                         this.SceneGraphEmitDepthLimit = (Exception?)obj;
                         break;
+                    case EffectShader_FieldIndex.Unknown3:
+                        this.Unknown3 = (Exception?)obj;
+                        break;
                     case EffectShader_FieldIndex.DATADataTypeState:
                         this.DATADataTypeState = (Exception?)obj;
                         break;
@@ -3313,6 +3371,7 @@ namespace Mutagen.Bethesda.Skyrim
                 if (FillTextureScaleU != null) return true;
                 if (FillTextureScaleV != null) return true;
                 if (SceneGraphEmitDepthLimit != null) return true;
+                if (Unknown3 != null) return true;
                 if (DATADataTypeState != null) return true;
                 return false;
             }
@@ -3659,6 +3718,9 @@ namespace Mutagen.Bethesda.Skyrim
                     sb.AppendItem(SceneGraphEmitDepthLimit, "SceneGraphEmitDepthLimit");
                 }
                 {
+                    sb.AppendItem(Unknown3, "Unknown3");
+                }
+                {
                     sb.AppendItem(DATADataTypeState, "DATADataTypeState");
                 }
             }
@@ -3775,6 +3837,7 @@ namespace Mutagen.Bethesda.Skyrim
                 ret.FillTextureScaleU = this.FillTextureScaleU.Combine(rhs.FillTextureScaleU);
                 ret.FillTextureScaleV = this.FillTextureScaleV.Combine(rhs.FillTextureScaleV);
                 ret.SceneGraphEmitDepthLimit = this.SceneGraphEmitDepthLimit.Combine(rhs.SceneGraphEmitDepthLimit);
+                ret.Unknown3 = this.Unknown3.Combine(rhs.Unknown3);
                 ret.DATADataTypeState = this.DATADataTypeState.Combine(rhs.DATADataTypeState);
                 return ret;
             }
@@ -3904,6 +3967,7 @@ namespace Mutagen.Bethesda.Skyrim
             public bool FillTextureScaleU;
             public bool FillTextureScaleV;
             public bool SceneGraphEmitDepthLimit;
+            public bool Unknown3;
             public bool DATADataTypeState;
             #endregion
 
@@ -4019,6 +4083,7 @@ namespace Mutagen.Bethesda.Skyrim
                 this.FillTextureScaleU = defaultOn;
                 this.FillTextureScaleV = defaultOn;
                 this.SceneGraphEmitDepthLimit = defaultOn;
+                this.Unknown3 = defaultOn;
                 this.DATADataTypeState = defaultOn;
             }
 
@@ -4133,6 +4198,7 @@ namespace Mutagen.Bethesda.Skyrim
                 ret.Add((FillTextureScaleU, null));
                 ret.Add((FillTextureScaleV, null));
                 ret.Add((SceneGraphEmitDepthLimit, null));
+                ret.Add((Unknown3, null));
                 ret.Add((DATADataTypeState, null));
             }
 
@@ -4220,11 +4286,12 @@ namespace Mutagen.Bethesda.Skyrim
         private EffectShader.DATADataType DATADataTypeStatePassed()
         {
             var passed = default(EffectShader.DATADataType);
-            if (this.SceneGraphEmitDepthLimit != default)
+            if (this.SceneGraphEmitDepthLimit != default
+                || this.Unknown3.Span.ContainsAnyExcept((byte)0))
             {
                 passed = EffectShader.DATADataType.Break0 | EffectShader.DATADataType.Break1 | EffectShader.DATADataType.Break2 | EffectShader.DATADataType.Break3;
             }
-            else if (this.ColorScale != default
+            else if (this.ColorScale != ColorScaleDefault
                 || this.BirthPositionOffset != default
                 || this.BirthPositionOffsetRangePlusMinus != default
                 || this.ParticleAnimatedStartFrame != default
@@ -4234,9 +4301,8 @@ namespace Mutagen.Bethesda.Skyrim
                 || this.ParticleAnimatedLoopStartVariation != default
                 || this.ParticleAnimatedFrameCount != default
                 || this.ParticleAnimatedFrameCountVariation != default
-                || this.Flags != default
-                || this.FillTextureScaleU != default
-                || this.FillTextureScaleV != default)
+                || this.FillTextureScaleU != FillTextureScaleUDefault
+                || this.FillTextureScaleV != FillTextureScaleVDefault)
             {
                 passed = EffectShader.DATADataType.Break0 | EffectShader.DATADataType.Break1 | EffectShader.DATADataType.Break2;
             }
@@ -4452,7 +4518,8 @@ namespace Mutagen.Bethesda.Skyrim
         new EffectShader.Flag Flags { get; set; }
         new Single FillTextureScaleU { get; set; }
         new Single FillTextureScaleV { get; set; }
-        new UInt32 SceneGraphEmitDepthLimit { get; set; }
+        new UInt16 SceneGraphEmitDepthLimit { get; set; }
+        new MemorySlice<Byte> Unknown3 { get; set; }
         new EffectShader.DATADataType DATADataTypeState { get; set; }
     }
 
@@ -4578,7 +4645,8 @@ namespace Mutagen.Bethesda.Skyrim
         EffectShader.Flag Flags { get; }
         Single FillTextureScaleU { get; }
         Single FillTextureScaleV { get; }
-        UInt32 SceneGraphEmitDepthLimit { get; }
+        UInt16 SceneGraphEmitDepthLimit { get; }
+        ReadOnlyMemorySlice<Byte> Unknown3 { get; }
         EffectShader.DATADataType DATADataTypeState { get; }
 
     }
@@ -4865,7 +4933,8 @@ namespace Mutagen.Bethesda.Skyrim
         FillTextureScaleU = 113,
         FillTextureScaleV = 114,
         SceneGraphEmitDepthLimit = 115,
-        DATADataTypeState = 116,
+        Unknown3 = 116,
+        DATADataTypeState = 117,
     }
     #endregion
 
@@ -4876,9 +4945,9 @@ namespace Mutagen.Bethesda.Skyrim
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Skyrim.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 107;
+        public const ushort AdditionalFieldCount = 108;
 
-        public const ushort FieldCount = 117;
+        public const ushort FieldCount = 118;
 
         public static readonly Type MaskType = typeof(EffectShader.Mask<>);
 
@@ -4980,16 +5049,16 @@ namespace Mutagen.Bethesda.Skyrim
             item.FillAlphaPulseFrequency = default(Single);
             item.FillTextureAnimationSpeedU = default(Single);
             item.FillTextureAnimationSpeedV = default(Single);
-            item.EdgeEffectFallOff = default(Single);
+            item.EdgeEffectFallOff = EffectShader.EdgeEffectFallOffDefault;
             item.EdgeEffectColor = default(Color);
             item.EdgeEffectAlphaFadeInTime = default(Single);
             item.EdgeEffectFullAlphaTime = default(Single);
             item.EdgeEffectAlphaFadeOutTime = default(Single);
             item.EdgeEffectPersistentAlphaRatio = default(Single);
             item.EdgeEffectAlphaPulseAmplitude = default(Single);
-            item.EdgeEffectAlphaPulseFrequency = default(Single);
-            item.FillFullAlphaRatio = default(Single);
-            item.EdgeEffectFullAlphaRatio = default(Single);
+            item.EdgeEffectAlphaPulseFrequency = EffectShader.EdgeEffectAlphaPulseFrequencyDefault;
+            item.FillFullAlphaRatio = EffectShader.FillFullAlphaRatioDefault;
+            item.EdgeEffectFullAlphaRatio = EffectShader.EdgeEffectFullAlphaRatioDefault;
             item.MembraneDestBlendMode = EffectShader.MembraneDestBlendModeDefault;
             item.ParticleSourceBlendMode = EffectShader.ParticleSourceBlendModeDefault;
             item.ParticleBlendOperation = EffectShader.ParticleBlendOperationDefault;
@@ -4998,9 +5067,9 @@ namespace Mutagen.Bethesda.Skyrim
             item.ParticleBirthRampUpTime = default(Single);
             item.ParticleFullBirthTime = default(Single);
             item.ParticleBirthRampDownTime = default(Single);
-            item.ParticleFullBirthRatio = default(Single);
+            item.ParticleFullBirthRatio = EffectShader.ParticleFullBirthRatioDefault;
             item.ParticlePeristentCount = default(Single);
-            item.ParticleLifetime = default(Single);
+            item.ParticleLifetime = EffectShader.ParticleLifetimeDefault;
             item.ParticleLifetimePlusMinus = default(Single);
             item.ParticleInitialSpeedAlongNormal = default(Single);
             item.ParticleAccelerationAlongNormal = default(Single);
@@ -5010,19 +5079,19 @@ namespace Mutagen.Bethesda.Skyrim
             item.ParticleAcceleration1 = default(Single);
             item.ParticleAcceleration2 = default(Single);
             item.ParticleAcceleration3 = default(Single);
-            item.ParticleScaleKey1 = default(Single);
-            item.ParticleScaleKey2 = default(Single);
+            item.ParticleScaleKey1 = EffectShader.ParticleScaleKey1Default;
+            item.ParticleScaleKey2 = EffectShader.ParticleScaleKey2Default;
             item.ParticleScaleKey1Time = default(Single);
-            item.ParticleScaleKey2Time = default(Single);
+            item.ParticleScaleKey2Time = EffectShader.ParticleScaleKey2TimeDefault;
             item.ColorKey1 = default(Color);
             item.ColorKey2 = default(Color);
             item.ColorKey3 = default(Color);
             item.ColorKey1Alpha = default(Single);
-            item.ColorKey2Alpha = default(Single);
+            item.ColorKey2Alpha = EffectShader.ColorKey2AlphaDefault;
             item.ColorKey3Alpha = default(Single);
             item.ColorKey1Time = default(Single);
-            item.ColorKey2Time = default(Single);
-            item.ColorKey3Time = default(Single);
+            item.ColorKey2Time = EffectShader.ColorKey2TimeDefault;
+            item.ColorKey3Time = EffectShader.ColorKey3TimeDefault;
             item.ParticleInitialSpeedAlongNormalPlusMinus = default(Single);
             item.ParticleInitialRotationDegree = default(Single);
             item.ParticleInitialRotationDegreePlusMinus = default(Single);
@@ -5030,20 +5099,20 @@ namespace Mutagen.Bethesda.Skyrim
             item.ParticleRotationSpeedDegreePerSecPlusMinus = default(Single);
             item.AddonModels.Clear();
             item.HolesStartTime = default(Single);
-            item.HolesEndTime = default(Single);
-            item.HolesStartValue = default(Single);
+            item.HolesEndTime = EffectShader.HolesEndTimeDefault;
+            item.HolesStartValue = EffectShader.HolesStartValueDefault;
             item.HolesEndValue = default(Single);
             item.EdgeWidth = default(Single);
             item.EdgeColor = default(Color);
             item.ExplosionWindSpeed = default(Single);
-            item.TextureCountU = default(UInt32);
-            item.TextureCountV = default(UInt32);
-            item.AddonModelsFadeInTime = default(Single);
-            item.AddonModelsFadeOutTime = default(Single);
-            item.AddonModelsScaleStart = default(Single);
-            item.AddonModelsScaleEnd = default(Single);
-            item.AddonModelsScaleInTime = default(Single);
-            item.AddonModelsScaleOutTime = default(Single);
+            item.TextureCountU = EffectShader.TextureCountUDefault;
+            item.TextureCountV = EffectShader.TextureCountVDefault;
+            item.AddonModelsFadeInTime = EffectShader.AddonModelsFadeInTimeDefault;
+            item.AddonModelsFadeOutTime = EffectShader.AddonModelsFadeOutTimeDefault;
+            item.AddonModelsScaleStart = EffectShader.AddonModelsScaleStartDefault;
+            item.AddonModelsScaleEnd = EffectShader.AddonModelsScaleEndDefault;
+            item.AddonModelsScaleInTime = EffectShader.AddonModelsScaleInTimeDefault;
+            item.AddonModelsScaleOutTime = EffectShader.AddonModelsScaleOutTimeDefault;
             item.AmbientSound.Clear();
             item.FillColorKey2 = default(Color);
             item.FillColorKey3 = default(Color);
@@ -5053,7 +5122,7 @@ namespace Mutagen.Bethesda.Skyrim
             item.FillColorKey1Time = default(Single);
             item.FillColorKey2Time = default(Single);
             item.FillColorKey3Time = default(Single);
-            item.ColorScale = default(Single);
+            item.ColorScale = EffectShader.ColorScaleDefault;
             item.BirthPositionOffset = default(Single);
             item.BirthPositionOffsetRangePlusMinus = default(Single);
             item.ParticleAnimatedStartFrame = default(UInt32);
@@ -5064,9 +5133,10 @@ namespace Mutagen.Bethesda.Skyrim
             item.ParticleAnimatedFrameCount = default(UInt32);
             item.ParticleAnimatedFrameCountVariation = default(UInt32);
             item.Flags = default(EffectShader.Flag);
-            item.FillTextureScaleU = default(Single);
-            item.FillTextureScaleV = default(Single);
-            item.SceneGraphEmitDepthLimit = default(UInt32);
+            item.FillTextureScaleU = EffectShader.FillTextureScaleUDefault;
+            item.FillTextureScaleV = EffectShader.FillTextureScaleVDefault;
+            item.SceneGraphEmitDepthLimit = default(UInt16);
+            item.Unknown3 = new byte[2];
             item.DATADataTypeState = default(EffectShader.DATADataType);
             base.Clear(item);
         }
@@ -5306,6 +5376,7 @@ namespace Mutagen.Bethesda.Skyrim
             ret.FillTextureScaleU = item.FillTextureScaleU.EqualsWithin(rhs.FillTextureScaleU);
             ret.FillTextureScaleV = item.FillTextureScaleV.EqualsWithin(rhs.FillTextureScaleV);
             ret.SceneGraphEmitDepthLimit = item.SceneGraphEmitDepthLimit == rhs.SceneGraphEmitDepthLimit;
+            ret.Unknown3 = MemoryExtensions.SequenceEqual(item.Unknown3.Span, rhs.Unknown3.Span);
             ret.DATADataTypeState = item.DATADataTypeState == rhs.DATADataTypeState;
             base.FillEqualsMask(item, rhs, ret, include);
         }
@@ -5784,6 +5855,10 @@ namespace Mutagen.Bethesda.Skyrim
             if (printMask?.SceneGraphEmitDepthLimit ?? true)
             {
                 sb.AppendItem(item.SceneGraphEmitDepthLimit, "SceneGraphEmitDepthLimit");
+            }
+            if (printMask?.Unknown3 ?? true)
+            {
+                sb.AppendLine($"Unknown3 => {SpanExt.ToHexString(item.Unknown3)}");
             }
             if (printMask?.DATADataTypeState ?? true)
             {
@@ -6275,6 +6350,10 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 if (lhs.SceneGraphEmitDepthLimit != rhs.SceneGraphEmitDepthLimit) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)EffectShader_FieldIndex.Unknown3) ?? true))
+            {
+                if (!MemoryExtensions.SequenceEqual(lhs.Unknown3.Span, rhs.Unknown3.Span)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)EffectShader_FieldIndex.DATADataTypeState) ?? true))
             {
                 if (lhs.DATADataTypeState != rhs.DATADataTypeState) return false;
@@ -6428,6 +6507,7 @@ namespace Mutagen.Bethesda.Skyrim
             hash.Add(item.FillTextureScaleU);
             hash.Add(item.FillTextureScaleV);
             hash.Add(item.SceneGraphEmitDepthLimit);
+            hash.AddBytes(item.Unknown3);
             hash.Add(item.DATADataTypeState);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
@@ -7012,6 +7092,10 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 item.SceneGraphEmitDepthLimit = rhs.SceneGraphEmitDepthLimit;
             }
+            if ((copyMask?.GetShouldTranslate((int)EffectShader_FieldIndex.Unknown3) ?? true))
+            {
+                item.Unknown3 = rhs.Unknown3.ToArray();
+            }
             if ((copyMask?.GetShouldTranslate((int)EffectShader_FieldIndex.DATADataTypeState) ?? true))
             {
                 item.DATADataTypeState = rhs.DATADataTypeState;
@@ -7241,7 +7325,9 @@ namespace Mutagen.Bethesda.Skyrim
                 binaryType: StringBinaryType.NullTerminate);
             using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.DATA)))
             {
-                writer.Write(item.Unknown);
+                EffectShaderBinaryWriteTranslation.WriteBinaryUnknown(
+                    writer: writer,
+                    item: item);
                 ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.Unknown2);
@@ -7526,10 +7612,9 @@ namespace Mutagen.Bethesda.Skyrim
                             writer.Write(item.ParticleAnimatedLoopStartVariation);
                             writer.Write(item.ParticleAnimatedFrameCount);
                             writer.Write(item.ParticleAnimatedFrameCountVariation);
-                            EnumBinaryTranslation<EffectShader.Flag, MutagenFrame, MutagenWriter>.Instance.Write(
-                                writer,
-                                item.Flags,
-                                length: 4);
+                            EffectShaderBinaryWriteTranslation.WriteBinaryFlags(
+                                writer: writer,
+                                item: item);
                             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                                 writer: writer,
                                 item: item.FillTextureScaleU);
@@ -7539,11 +7624,40 @@ namespace Mutagen.Bethesda.Skyrim
                             if (!item.DATADataTypeState.HasFlag(EffectShader.DATADataType.Break3))
                             {
                                 writer.Write(item.SceneGraphEmitDepthLimit);
+                                ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                                    writer: writer,
+                                    item: item.Unknown3);
                             }
                         }
                     }
                 }
             }
+        }
+
+        public static partial void WriteBinaryUnknownCustom(
+            MutagenWriter writer,
+            IEffectShaderGetter item);
+
+        public static void WriteBinaryUnknown(
+            MutagenWriter writer,
+            IEffectShaderGetter item)
+        {
+            WriteBinaryUnknownCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryFlagsCustom(
+            MutagenWriter writer,
+            IEffectShaderGetter item);
+
+        public static void WriteBinaryFlags(
+            MutagenWriter writer,
+            IEffectShaderGetter item)
+        {
+            WriteBinaryFlagsCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -7665,9 +7779,10 @@ namespace Mutagen.Bethesda.Skyrim
                 {
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
-                    if (dataFrame.Remaining < 1) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown");
-                    item.Unknown = dataFrame.ReadUInt8();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "Unknown");
+                    EffectShaderBinaryCreateTranslation.FillBinaryUnknownCustom(
+                        frame: dataFrame,
+                        item: item);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown2");
                     item.Unknown2 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame.SpawnWithLength(3));
@@ -7994,6 +8109,9 @@ namespace Mutagen.Bethesda.Skyrim
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
+                        item.ColorScale = EffectShader.ColorScaleDefault;
+                        item.FillTextureScaleU = EffectShader.FillTextureScaleUDefault;
+                        item.FillTextureScaleV = EffectShader.FillTextureScaleVDefault;
                         item.DATADataTypeState |= EffectShader.DATADataType.Break0;
                         item.DATADataTypeState |= EffectShader.DATADataType.Break1;
                         item.DATADataTypeState |= EffectShader.DATADataType.Break2;
@@ -8006,6 +8124,9 @@ namespace Mutagen.Bethesda.Skyrim
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
+                        item.ColorScale = EffectShader.ColorScaleDefault;
+                        item.FillTextureScaleU = EffectShader.FillTextureScaleUDefault;
+                        item.FillTextureScaleV = EffectShader.FillTextureScaleVDefault;
                         item.DATADataTypeState |= EffectShader.DATADataType.Break1;
                         item.DATADataTypeState |= EffectShader.DATADataType.Break2;
                         item.DATADataTypeState |= EffectShader.DATADataType.Break3;
@@ -8045,6 +8166,9 @@ namespace Mutagen.Bethesda.Skyrim
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
+                        item.ColorScale = EffectShader.ColorScaleDefault;
+                        item.FillTextureScaleU = EffectShader.FillTextureScaleUDefault;
+                        item.FillTextureScaleV = EffectShader.FillTextureScaleVDefault;
                         item.DATADataTypeState |= EffectShader.DATADataType.Break2;
                         item.DATADataTypeState |= EffectShader.DATADataType.Break3;
                         return (int)EffectShader_FieldIndex.FillColorKey3Time;
@@ -8089,11 +8213,10 @@ namespace Mutagen.Bethesda.Skyrim
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ParticleAnimatedFrameCountVariation");
                     item.ParticleAnimatedFrameCountVariation = dataFrame.ReadUInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Flags");
-                    item.Flags = EnumBinaryTranslation<EffectShader.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: dataFrame,
-                        length: 4);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "Flags");
+                    EffectShaderBinaryCreateTranslation.FillBinaryFlagsCustom(
+                        frame: dataFrame,
+                        item: item);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FillTextureScaleU");
@@ -8108,11 +8231,14 @@ namespace Mutagen.Bethesda.Skyrim
                         item.DATADataTypeState |= EffectShader.DATADataType.Break3;
                         return (int)EffectShader_FieldIndex.FillTextureScaleV;
                     }
-                    if (dataFrame.Remaining < 4) return null;
+                    if (dataFrame.Remaining < 2) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SceneGraphEmitDepthLimit");
-                    item.SceneGraphEmitDepthLimit = dataFrame.ReadUInt32();
+                    item.SceneGraphEmitDepthLimit = dataFrame.ReadUInt16();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    return (int)EffectShader_FieldIndex.SceneGraphEmitDepthLimit;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown3");
+                    item.Unknown3 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame.SpawnWithLength(2));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    return (int)EffectShader_FieldIndex.Unknown3;
                 }
                 default:
                     return SkyrimMajorRecordBinaryCreateTranslation.FillBinaryRecordTypes(
@@ -8125,6 +8251,14 @@ namespace Mutagen.Bethesda.Skyrim
                         translationParams: translationParams.WithNoConverter());
             }
         }
+
+        public static partial void FillBinaryUnknownCustom(
+            MutagenFrame frame,
+            IEffectShaderInternal item);
+
+        public static partial void FillBinaryFlagsCustom(
+            MutagenFrame frame,
+            IEffectShaderInternal item);
 
     }
 
@@ -8198,8 +8332,8 @@ namespace Mutagen.Bethesda.Skyrim
         public EffectShader.DATADataType DATADataTypeState { get; private set; }
         #region Unknown
         private int _UnknownLocation => _DATALocation!.Value.Min;
-        private bool _Unknown_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _UnknownLocation + 1 >= 1;
-        public Byte Unknown => _Unknown_IsSet ? _recordData.Span[_UnknownLocation] : default(Byte);
+        public partial Byte GetUnknownCustom();
+        public Byte Unknown => GetUnknownCustom();
         #endregion
         #region Unknown2
         private int _Unknown2Location => _DATALocation!.Value.Min + 0x1;
@@ -8269,7 +8403,7 @@ namespace Mutagen.Bethesda.Skyrim
         #region EdgeEffectFallOff
         private int _EdgeEffectFallOffLocation => _DATALocation!.Value.Min + 0x34;
         private bool _EdgeEffectFallOff_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _EdgeEffectFallOffLocation + 1 >= 4;
-        public Single EdgeEffectFallOff => _EdgeEffectFallOff_IsSet ? _recordData.Slice(_EdgeEffectFallOffLocation, 4).Float() : default(Single);
+        public Single EdgeEffectFallOff => _EdgeEffectFallOff_IsSet ? _recordData.Slice(_EdgeEffectFallOffLocation, 4).Float() : EffectShader.EdgeEffectFallOffDefault;
         #endregion
         #region EdgeEffectColor
         private int _EdgeEffectColorLocation => _DATALocation!.Value.Min + 0x38;
@@ -8304,17 +8438,17 @@ namespace Mutagen.Bethesda.Skyrim
         #region EdgeEffectAlphaPulseFrequency
         private int _EdgeEffectAlphaPulseFrequencyLocation => _DATALocation!.Value.Min + 0x50;
         private bool _EdgeEffectAlphaPulseFrequency_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _EdgeEffectAlphaPulseFrequencyLocation + 1 >= 4;
-        public Single EdgeEffectAlphaPulseFrequency => _EdgeEffectAlphaPulseFrequency_IsSet ? _recordData.Slice(_EdgeEffectAlphaPulseFrequencyLocation, 4).Float() : default(Single);
+        public Single EdgeEffectAlphaPulseFrequency => _EdgeEffectAlphaPulseFrequency_IsSet ? _recordData.Slice(_EdgeEffectAlphaPulseFrequencyLocation, 4).Float() : EffectShader.EdgeEffectAlphaPulseFrequencyDefault;
         #endregion
         #region FillFullAlphaRatio
         private int _FillFullAlphaRatioLocation => _DATALocation!.Value.Min + 0x54;
         private bool _FillFullAlphaRatio_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _FillFullAlphaRatioLocation + 1 >= 4;
-        public Single FillFullAlphaRatio => _FillFullAlphaRatio_IsSet ? _recordData.Slice(_FillFullAlphaRatioLocation, 4).Float() : default(Single);
+        public Single FillFullAlphaRatio => _FillFullAlphaRatio_IsSet ? _recordData.Slice(_FillFullAlphaRatioLocation, 4).Float() : EffectShader.FillFullAlphaRatioDefault;
         #endregion
         #region EdgeEffectFullAlphaRatio
         private int _EdgeEffectFullAlphaRatioLocation => _DATALocation!.Value.Min + 0x58;
         private bool _EdgeEffectFullAlphaRatio_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _EdgeEffectFullAlphaRatioLocation + 1 >= 4;
-        public Single EdgeEffectFullAlphaRatio => _EdgeEffectFullAlphaRatio_IsSet ? _recordData.Slice(_EdgeEffectFullAlphaRatioLocation, 4).Float() : default(Single);
+        public Single EdgeEffectFullAlphaRatio => _EdgeEffectFullAlphaRatio_IsSet ? _recordData.Slice(_EdgeEffectFullAlphaRatioLocation, 4).Float() : EffectShader.EdgeEffectFullAlphaRatioDefault;
         #endregion
         #region MembraneDestBlendMode
         private int _MembraneDestBlendModeLocation => _DATALocation!.Value.Min + 0x5C;
@@ -8359,7 +8493,7 @@ namespace Mutagen.Bethesda.Skyrim
         #region ParticleFullBirthRatio
         private int _ParticleFullBirthRatioLocation => _DATALocation!.Value.Min + 0x7C;
         private bool _ParticleFullBirthRatio_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ParticleFullBirthRatioLocation + 1 >= 4;
-        public Single ParticleFullBirthRatio => _ParticleFullBirthRatio_IsSet ? _recordData.Slice(_ParticleFullBirthRatioLocation, 4).Float() : default(Single);
+        public Single ParticleFullBirthRatio => _ParticleFullBirthRatio_IsSet ? _recordData.Slice(_ParticleFullBirthRatioLocation, 4).Float() : EffectShader.ParticleFullBirthRatioDefault;
         #endregion
         #region ParticlePeristentCount
         private int _ParticlePeristentCountLocation => _DATALocation!.Value.Min + 0x80;
@@ -8369,7 +8503,7 @@ namespace Mutagen.Bethesda.Skyrim
         #region ParticleLifetime
         private int _ParticleLifetimeLocation => _DATALocation!.Value.Min + 0x84;
         private bool _ParticleLifetime_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ParticleLifetimeLocation + 1 >= 4;
-        public Single ParticleLifetime => _ParticleLifetime_IsSet ? _recordData.Slice(_ParticleLifetimeLocation, 4).Float() : default(Single);
+        public Single ParticleLifetime => _ParticleLifetime_IsSet ? _recordData.Slice(_ParticleLifetimeLocation, 4).Float() : EffectShader.ParticleLifetimeDefault;
         #endregion
         #region ParticleLifetimePlusMinus
         private int _ParticleLifetimePlusMinusLocation => _DATALocation!.Value.Min + 0x88;
@@ -8419,12 +8553,12 @@ namespace Mutagen.Bethesda.Skyrim
         #region ParticleScaleKey1
         private int _ParticleScaleKey1Location => _DATALocation!.Value.Min + 0xAC;
         private bool _ParticleScaleKey1_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ParticleScaleKey1Location + 1 >= 4;
-        public Single ParticleScaleKey1 => _ParticleScaleKey1_IsSet ? _recordData.Slice(_ParticleScaleKey1Location, 4).Float() : default(Single);
+        public Single ParticleScaleKey1 => _ParticleScaleKey1_IsSet ? _recordData.Slice(_ParticleScaleKey1Location, 4).Float() : EffectShader.ParticleScaleKey1Default;
         #endregion
         #region ParticleScaleKey2
         private int _ParticleScaleKey2Location => _DATALocation!.Value.Min + 0xB0;
         private bool _ParticleScaleKey2_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ParticleScaleKey2Location + 1 >= 4;
-        public Single ParticleScaleKey2 => _ParticleScaleKey2_IsSet ? _recordData.Slice(_ParticleScaleKey2Location, 4).Float() : default(Single);
+        public Single ParticleScaleKey2 => _ParticleScaleKey2_IsSet ? _recordData.Slice(_ParticleScaleKey2Location, 4).Float() : EffectShader.ParticleScaleKey2Default;
         #endregion
         #region ParticleScaleKey1Time
         private int _ParticleScaleKey1TimeLocation => _DATALocation!.Value.Min + 0xB4;
@@ -8434,7 +8568,7 @@ namespace Mutagen.Bethesda.Skyrim
         #region ParticleScaleKey2Time
         private int _ParticleScaleKey2TimeLocation => _DATALocation!.Value.Min + 0xB8;
         private bool _ParticleScaleKey2Time_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ParticleScaleKey2TimeLocation + 1 >= 4;
-        public Single ParticleScaleKey2Time => _ParticleScaleKey2Time_IsSet ? _recordData.Slice(_ParticleScaleKey2TimeLocation, 4).Float() : default(Single);
+        public Single ParticleScaleKey2Time => _ParticleScaleKey2Time_IsSet ? _recordData.Slice(_ParticleScaleKey2TimeLocation, 4).Float() : EffectShader.ParticleScaleKey2TimeDefault;
         #endregion
         #region ColorKey1
         private int _ColorKey1Location => _DATALocation!.Value.Min + 0xBC;
@@ -8459,7 +8593,7 @@ namespace Mutagen.Bethesda.Skyrim
         #region ColorKey2Alpha
         private int _ColorKey2AlphaLocation => _DATALocation!.Value.Min + 0xCC;
         private bool _ColorKey2Alpha_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ColorKey2AlphaLocation + 1 >= 4;
-        public Single ColorKey2Alpha => _ColorKey2Alpha_IsSet ? _recordData.Slice(_ColorKey2AlphaLocation, 4).Float() : default(Single);
+        public Single ColorKey2Alpha => _ColorKey2Alpha_IsSet ? _recordData.Slice(_ColorKey2AlphaLocation, 4).Float() : EffectShader.ColorKey2AlphaDefault;
         #endregion
         #region ColorKey3Alpha
         private int _ColorKey3AlphaLocation => _DATALocation!.Value.Min + 0xD0;
@@ -8474,12 +8608,12 @@ namespace Mutagen.Bethesda.Skyrim
         #region ColorKey2Time
         private int _ColorKey2TimeLocation => _DATALocation!.Value.Min + 0xD8;
         private bool _ColorKey2Time_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ColorKey2TimeLocation + 1 >= 4;
-        public Single ColorKey2Time => _ColorKey2Time_IsSet ? _recordData.Slice(_ColorKey2TimeLocation, 4).Float() : default(Single);
+        public Single ColorKey2Time => _ColorKey2Time_IsSet ? _recordData.Slice(_ColorKey2TimeLocation, 4).Float() : EffectShader.ColorKey2TimeDefault;
         #endregion
         #region ColorKey3Time
         private int _ColorKey3TimeLocation => _DATALocation!.Value.Min + 0xDC;
         private bool _ColorKey3Time_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ColorKey3TimeLocation + 1 >= 4;
-        public Single ColorKey3Time => _ColorKey3Time_IsSet ? _recordData.Slice(_ColorKey3TimeLocation, 4).Float() : default(Single);
+        public Single ColorKey3Time => _ColorKey3Time_IsSet ? _recordData.Slice(_ColorKey3TimeLocation, 4).Float() : EffectShader.ColorKey3TimeDefault;
         #endregion
         #region ParticleInitialSpeedAlongNormalPlusMinus
         private int _ParticleInitialSpeedAlongNormalPlusMinusLocation => _DATALocation!.Value.Min + 0xE0;
@@ -8519,12 +8653,12 @@ namespace Mutagen.Bethesda.Skyrim
         #region HolesEndTime
         private int _HolesEndTimeLocation => _DATALocation!.Value.Min + 0xFC;
         private bool _HolesEndTime_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _HolesEndTimeLocation + 1 >= 4;
-        public Single HolesEndTime => _HolesEndTime_IsSet ? _recordData.Slice(_HolesEndTimeLocation, 4).Float() : default(Single);
+        public Single HolesEndTime => _HolesEndTime_IsSet ? _recordData.Slice(_HolesEndTimeLocation, 4).Float() : EffectShader.HolesEndTimeDefault;
         #endregion
         #region HolesStartValue
         private int _HolesStartValueLocation => _DATALocation!.Value.Min + 0x100;
         private bool _HolesStartValue_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _HolesStartValueLocation + 1 >= 4;
-        public Single HolesStartValue => _HolesStartValue_IsSet ? _recordData.Slice(_HolesStartValueLocation, 4).Float() : default(Single);
+        public Single HolesStartValue => _HolesStartValue_IsSet ? _recordData.Slice(_HolesStartValueLocation, 4).Float() : EffectShader.HolesStartValueDefault;
         #endregion
         #region HolesEndValue
         private int _HolesEndValueLocation => _DATALocation!.Value.Min + 0x104;
@@ -8549,42 +8683,42 @@ namespace Mutagen.Bethesda.Skyrim
         #region TextureCountU
         private int _TextureCountULocation => _DATALocation!.Value.Min + 0x114;
         private bool _TextureCountU_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _TextureCountULocation + 1 >= 4;
-        public UInt32 TextureCountU => _TextureCountU_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_TextureCountULocation, 4)) : default(UInt32);
+        public UInt32 TextureCountU => _TextureCountU_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_TextureCountULocation, 4)) : EffectShader.TextureCountUDefault;
         #endregion
         #region TextureCountV
         private int _TextureCountVLocation => _DATALocation!.Value.Min + 0x118;
         private bool _TextureCountV_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _TextureCountVLocation + 1 >= 4;
-        public UInt32 TextureCountV => _TextureCountV_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_TextureCountVLocation, 4)) : default(UInt32);
+        public UInt32 TextureCountV => _TextureCountV_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_TextureCountVLocation, 4)) : EffectShader.TextureCountVDefault;
         #endregion
         #region AddonModelsFadeInTime
         private int _AddonModelsFadeInTimeLocation => _DATALocation!.Value.Min + 0x11C;
         private bool _AddonModelsFadeInTime_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _AddonModelsFadeInTimeLocation + 1 >= 4;
-        public Single AddonModelsFadeInTime => _AddonModelsFadeInTime_IsSet ? _recordData.Slice(_AddonModelsFadeInTimeLocation, 4).Float() : default(Single);
+        public Single AddonModelsFadeInTime => _AddonModelsFadeInTime_IsSet ? _recordData.Slice(_AddonModelsFadeInTimeLocation, 4).Float() : EffectShader.AddonModelsFadeInTimeDefault;
         #endregion
         #region AddonModelsFadeOutTime
         private int _AddonModelsFadeOutTimeLocation => _DATALocation!.Value.Min + 0x120;
         private bool _AddonModelsFadeOutTime_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _AddonModelsFadeOutTimeLocation + 1 >= 4;
-        public Single AddonModelsFadeOutTime => _AddonModelsFadeOutTime_IsSet ? _recordData.Slice(_AddonModelsFadeOutTimeLocation, 4).Float() : default(Single);
+        public Single AddonModelsFadeOutTime => _AddonModelsFadeOutTime_IsSet ? _recordData.Slice(_AddonModelsFadeOutTimeLocation, 4).Float() : EffectShader.AddonModelsFadeOutTimeDefault;
         #endregion
         #region AddonModelsScaleStart
         private int _AddonModelsScaleStartLocation => _DATALocation!.Value.Min + 0x124;
         private bool _AddonModelsScaleStart_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _AddonModelsScaleStartLocation + 1 >= 4;
-        public Single AddonModelsScaleStart => _AddonModelsScaleStart_IsSet ? _recordData.Slice(_AddonModelsScaleStartLocation, 4).Float() : default(Single);
+        public Single AddonModelsScaleStart => _AddonModelsScaleStart_IsSet ? _recordData.Slice(_AddonModelsScaleStartLocation, 4).Float() : EffectShader.AddonModelsScaleStartDefault;
         #endregion
         #region AddonModelsScaleEnd
         private int _AddonModelsScaleEndLocation => _DATALocation!.Value.Min + 0x128;
         private bool _AddonModelsScaleEnd_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _AddonModelsScaleEndLocation + 1 >= 4;
-        public Single AddonModelsScaleEnd => _AddonModelsScaleEnd_IsSet ? _recordData.Slice(_AddonModelsScaleEndLocation, 4).Float() : default(Single);
+        public Single AddonModelsScaleEnd => _AddonModelsScaleEnd_IsSet ? _recordData.Slice(_AddonModelsScaleEndLocation, 4).Float() : EffectShader.AddonModelsScaleEndDefault;
         #endregion
         #region AddonModelsScaleInTime
         private int _AddonModelsScaleInTimeLocation => _DATALocation!.Value.Min + 0x12C;
         private bool _AddonModelsScaleInTime_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _AddonModelsScaleInTimeLocation + 1 >= 4;
-        public Single AddonModelsScaleInTime => _AddonModelsScaleInTime_IsSet ? _recordData.Slice(_AddonModelsScaleInTimeLocation, 4).Float() : default(Single);
+        public Single AddonModelsScaleInTime => _AddonModelsScaleInTime_IsSet ? _recordData.Slice(_AddonModelsScaleInTimeLocation, 4).Float() : EffectShader.AddonModelsScaleInTimeDefault;
         #endregion
         #region AddonModelsScaleOutTime
         private int _AddonModelsScaleOutTimeLocation => _DATALocation!.Value.Min + 0x130;
         private bool _AddonModelsScaleOutTime_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _AddonModelsScaleOutTimeLocation + 1 >= 4;
-        public Single AddonModelsScaleOutTime => _AddonModelsScaleOutTime_IsSet ? _recordData.Slice(_AddonModelsScaleOutTimeLocation, 4).Float() : default(Single);
+        public Single AddonModelsScaleOutTime => _AddonModelsScaleOutTime_IsSet ? _recordData.Slice(_AddonModelsScaleOutTimeLocation, 4).Float() : EffectShader.AddonModelsScaleOutTimeDefault;
         #endregion
         #region AmbientSound
         private int _AmbientSoundLocation => _DATALocation!.Value.Min + 0x134;
@@ -8634,7 +8768,7 @@ namespace Mutagen.Bethesda.Skyrim
         #region ColorScale
         private int _ColorScaleLocation => _DATALocation!.Value.Min + 0x158;
         private bool _ColorScale_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(EffectShader.DATADataType.Break2) && _DATALocation!.Value.Max - _ColorScaleLocation + 1 >= 4;
-        public Single ColorScale => _ColorScale_IsSet ? _recordData.Slice(_ColorScaleLocation, 4).Float() : default(Single);
+        public Single ColorScale => _ColorScale_IsSet ? _recordData.Slice(_ColorScaleLocation, 4).Float() : EffectShader.ColorScaleDefault;
         #endregion
         #region BirthPositionOffset
         private int _BirthPositionOffsetLocation => _DATALocation!.Value.Min + 0x15C;
@@ -8683,23 +8817,28 @@ namespace Mutagen.Bethesda.Skyrim
         #endregion
         #region Flags
         private int _FlagsLocation => _DATALocation!.Value.Min + 0x180;
-        private bool _Flags_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(EffectShader.DATADataType.Break2) && _DATALocation!.Value.Max - _FlagsLocation + 1 >= 4;
-        public EffectShader.Flag Flags => _Flags_IsSet ? (EffectShader.Flag)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_FlagsLocation, 0x4)) : default(EffectShader.Flag);
+        public partial EffectShader.Flag GetFlagsCustom();
+        public EffectShader.Flag Flags => GetFlagsCustom();
         #endregion
         #region FillTextureScaleU
         private int _FillTextureScaleULocation => _DATALocation!.Value.Min + 0x184;
         private bool _FillTextureScaleU_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(EffectShader.DATADataType.Break2) && _DATALocation!.Value.Max - _FillTextureScaleULocation + 1 >= 4;
-        public Single FillTextureScaleU => _FillTextureScaleU_IsSet ? _recordData.Slice(_FillTextureScaleULocation, 4).Float() : default(Single);
+        public Single FillTextureScaleU => _FillTextureScaleU_IsSet ? _recordData.Slice(_FillTextureScaleULocation, 4).Float() : EffectShader.FillTextureScaleUDefault;
         #endregion
         #region FillTextureScaleV
         private int _FillTextureScaleVLocation => _DATALocation!.Value.Min + 0x188;
         private bool _FillTextureScaleV_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(EffectShader.DATADataType.Break2) && _DATALocation!.Value.Max - _FillTextureScaleVLocation + 1 >= 4;
-        public Single FillTextureScaleV => _FillTextureScaleV_IsSet ? _recordData.Slice(_FillTextureScaleVLocation, 4).Float() : default(Single);
+        public Single FillTextureScaleV => _FillTextureScaleV_IsSet ? _recordData.Slice(_FillTextureScaleVLocation, 4).Float() : EffectShader.FillTextureScaleVDefault;
         #endregion
         #region SceneGraphEmitDepthLimit
         private int _SceneGraphEmitDepthLimitLocation => _DATALocation!.Value.Min + 0x18C;
-        private bool _SceneGraphEmitDepthLimit_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(EffectShader.DATADataType.Break3) && _DATALocation!.Value.Max - _SceneGraphEmitDepthLimitLocation + 1 >= 4;
-        public UInt32 SceneGraphEmitDepthLimit => _SceneGraphEmitDepthLimit_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_SceneGraphEmitDepthLimitLocation, 4)) : default(UInt32);
+        private bool _SceneGraphEmitDepthLimit_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(EffectShader.DATADataType.Break3) && _DATALocation!.Value.Max - _SceneGraphEmitDepthLimitLocation + 1 >= 2;
+        public UInt16 SceneGraphEmitDepthLimit => _SceneGraphEmitDepthLimit_IsSet ? BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Slice(_SceneGraphEmitDepthLimitLocation, 2)) : default(UInt16);
+        #endregion
+        #region Unknown3
+        private int _Unknown3Location => _DATALocation!.Value.Min + 0x18E;
+        private bool _Unknown3_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(EffectShader.DATADataType.Break3);
+        public ReadOnlyMemorySlice<Byte> Unknown3 => _Unknown3_IsSet ? _recordData.Span.Slice(_Unknown3Location, 2).ToArray() : UtilityTranslation.Zeros.Slice(0, 2);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -8815,7 +8954,7 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         this.DATADataTypeState |= EffectShader.DATADataType.Break3;
                     }
-                    return (int)EffectShader_FieldIndex.SceneGraphEmitDepthLimit;
+                    return (int)EffectShader_FieldIndex.Unknown3;
                 }
                 default:
                     return base.FillRecordType(

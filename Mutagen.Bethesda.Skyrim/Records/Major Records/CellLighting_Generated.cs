@@ -81,7 +81,8 @@ namespace Mutagen.Bethesda.Skyrim
         public Single FogClipDistance { get; set; } = default(Single);
         #endregion
         #region FogPower
-        public Single FogPower { get; set; } = default(Single);
+        public static readonly Single FogPowerDefault = 1;
+        public Single FogPower { get; set; } = FogPowerDefault;
         #endregion
         #region AmbientColors
         public AmbientColors AmbientColors { get; set; } = new AmbientColors();
@@ -92,7 +93,8 @@ namespace Mutagen.Bethesda.Skyrim
         public Color FogFarColor { get; set; } = default(Color);
         #endregion
         #region FogMax
-        public Single FogMax { get; set; } = default(Single);
+        public static readonly Single FogMaxDefault = 1;
+        public Single FogMax { get; set; } = FogMaxDefault;
         #endregion
         #region LightFadeBegin
         public Single LightFadeBegin { get; set; } = default(Single);
@@ -908,7 +910,7 @@ namespace Mutagen.Bethesda.Skyrim
         {
             var passed = default(CellLighting.VersioningBreaks);
             if (this.FogFarColor.ToArgb() != 0
-                || this.FogMax != default
+                || this.FogMax != FogMaxDefault
                 || this.LightFadeBegin != default
                 || this.LightFadeEnd != default
                 || this.Inherits != default)
@@ -1311,10 +1313,10 @@ namespace Mutagen.Bethesda.Skyrim
             item.DirectionalRotationZ = default(Int32);
             item.DirectionalFade = default(Single);
             item.FogClipDistance = default(Single);
-            item.FogPower = default(Single);
+            item.FogPower = CellLighting.FogPowerDefault;
             item.AmbientColors.Clear();
             item.FogFarColor = default(Color);
-            item.FogMax = default(Single);
+            item.FogMax = CellLighting.FogMaxDefault;
             item.LightFadeBegin = default(Single);
             item.LightFadeEnd = default(Single);
             item.Inherits = default(CellLighting.Inherit);
@@ -2069,7 +2071,7 @@ namespace Mutagen.Bethesda.Skyrim
         public Single FogPower => _structData.Slice(0x24, 0x4).Float();
         public IAmbientColorsGetter AmbientColors => AmbientColorsBinaryOverlay.AmbientColorsFactory(_structData.Slice(0x28).Slice(0, _structData.Length - 0x28), _package, default(TypedParseParams));
         public Color FogFarColor => _structData.Length <= 0x48 ? default(Color) : _structData.Slice(0x48, 0x4).ReadColor(ColorBinaryType.Alpha);
-        public Single FogMax => _structData.Length <= 0x4C ? default(Single) : _structData.Slice(0x4C, 0x4).Float();
+        public Single FogMax => _structData.Length <= 0x4C ? CellLighting.FogMaxDefault : _structData.Slice(0x4C, 0x4).Float();
         public Single LightFadeBegin => _structData.Length <= 0x50 ? default(Single) : _structData.Slice(0x50, 0x4).Float();
         public Single LightFadeEnd => _structData.Length <= 0x54 ? default(Single) : _structData.Slice(0x54, 0x4).Float();
         public CellLighting.Inherit Inherits => _structData.Span.Length <= 0x58 ? default(CellLighting.Inherit) : (CellLighting.Inherit)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x58, 0x4));

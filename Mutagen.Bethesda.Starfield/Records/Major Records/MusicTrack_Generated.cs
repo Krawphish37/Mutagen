@@ -77,7 +77,8 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #endregion
         #region Type
-        public MusicTrack.TypeEnum Type { get; set; } = default(MusicTrack.TypeEnum);
+        public static readonly MusicTrack.TypeEnum TypeDefault = MusicTrack.TypeEnum.SingleTrack;
+        public MusicTrack.TypeEnum Type { get; set; } = TypeDefault;
         #endregion
         #region Duration
         public Single? Duration { get; set; }
@@ -1368,7 +1369,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.VirtualMachineAdapter = null;
-            item.Type = default(MusicTrack.TypeEnum);
+            item.Type = MusicTrack.TypeDefault;
             item.Duration = default;
             item.FadeOut = default;
             item.MTSH = null;
@@ -2584,7 +2585,7 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
         #region Type
         private int? _TypeLocation;
-        public MusicTrack.TypeEnum Type => EnumBinaryTranslation<MusicTrack.TypeEnum, MutagenFrame, MutagenWriter>.Instance.ParseRecord(_TypeLocation, _recordData, _package, 4);
+        public MusicTrack.TypeEnum Type => _TypeLocation.HasValue ? EnumBinaryTranslation<MusicTrack.TypeEnum, MutagenFrame, MutagenWriter>.Instance.ParseRecord(_TypeLocation, _recordData, _package, 4) : MusicTrack.TypeDefault;
         #endregion
         #region Duration
         private int? _DurationLocation;

@@ -60,7 +60,8 @@ namespace Mutagen.Bethesda.Fallout4
         public SByte PercentFrequencyVariance { get; set; } = default(SByte);
         #endregion
         #region Priority
-        public Byte Priority { get; set; } = default(Byte);
+        public static readonly Byte PriorityDefault = 128;
+        public Byte Priority { get; set; } = PriorityDefault;
         #endregion
         #region Variance
         public Byte Variance { get; set; } = default(Byte);
@@ -782,7 +783,7 @@ namespace Mutagen.Bethesda.Fallout4
             ClearPartial();
             item.PercentFrequencyShift = default(SByte);
             item.PercentFrequencyVariance = default(SByte);
-            item.Priority = default(Byte);
+            item.Priority = SoundDescriptorStandardData.PriorityDefault;
             item.Variance = default(Byte);
             item.StaticAttenuation = default(Single);
             base.Clear(item);

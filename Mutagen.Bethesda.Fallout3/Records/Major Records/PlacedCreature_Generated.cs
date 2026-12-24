@@ -3126,7 +3126,7 @@ namespace Mutagen.Bethesda.Fallout3
                 header: translationParams.ConvertToCustom(RecordTypes.XEZN));
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IRagdollDataGetter>.Instance.Write(
                 writer: writer,
-                items: item.RagdollData,
+                items: item.RagdollData.NoneIfEmpty(),
                 recordType: translationParams.ConvertToCustom(RecordTypes.XRGD),
                 transl: (MutagenWriter subWriter, IRagdollDataGetter subItem, TypedWriteParams conv) =>
                 {

@@ -57,6 +57,11 @@ namespace Mutagen.Bethesda.Skyrim
         #region ResetHours
         public Single ResetHours { get; set; } = default(Single);
         #endregion
+        #region Unknown
+        public UInt16? Unknown { get; set; }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        UInt16? IDialogResponseFlagsGetter.Unknown => this.Unknown;
+        #endregion
 
         #region To String
 
@@ -98,14 +103,17 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 this.Flags = initialValue;
                 this.ResetHours = initialValue;
+                this.Unknown = initialValue;
             }
 
             public Mask(
                 TItem Flags,
-                TItem ResetHours)
+                TItem ResetHours,
+                TItem Unknown)
             {
                 this.Flags = Flags;
                 this.ResetHours = ResetHours;
+                this.Unknown = Unknown;
             }
 
             #pragma warning disable CS8618
@@ -119,6 +127,7 @@ namespace Mutagen.Bethesda.Skyrim
             #region Members
             public TItem Flags;
             public TItem ResetHours;
+            public TItem Unknown;
             #endregion
 
             #region Equals
@@ -133,6 +142,7 @@ namespace Mutagen.Bethesda.Skyrim
                 if (rhs == null) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
                 if (!object.Equals(this.ResetHours, rhs.ResetHours)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -140,6 +150,7 @@ namespace Mutagen.Bethesda.Skyrim
                 var hash = new HashCode();
                 hash.Add(this.Flags);
                 hash.Add(this.ResetHours);
+                hash.Add(this.Unknown);
                 return hash.ToHashCode();
             }
 
@@ -150,6 +161,7 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 if (!eval(this.Flags)) return false;
                 if (!eval(this.ResetHours)) return false;
+                if (!eval(this.Unknown)) return false;
                 return true;
             }
             #endregion
@@ -159,6 +171,7 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 if (eval(this.Flags)) return true;
                 if (eval(this.ResetHours)) return true;
+                if (eval(this.Unknown)) return true;
                 return false;
             }
             #endregion
@@ -175,6 +188,7 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 obj.Flags = eval(this.Flags);
                 obj.ResetHours = eval(this.ResetHours);
+                obj.Unknown = eval(this.Unknown);
             }
             #endregion
 
@@ -200,6 +214,10 @@ namespace Mutagen.Bethesda.Skyrim
                     if (printMask?.ResetHours ?? true)
                     {
                         sb.AppendItem(ResetHours, "ResetHours");
+                    }
+                    if (printMask?.Unknown ?? true)
+                    {
+                        sb.AppendItem(Unknown, "Unknown");
                     }
                 }
             }
@@ -227,6 +245,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             public Exception? Flags;
             public Exception? ResetHours;
+            public Exception? Unknown;
             #endregion
 
             #region IErrorMask
@@ -239,6 +258,8 @@ namespace Mutagen.Bethesda.Skyrim
                         return Flags;
                     case DialogResponseFlags_FieldIndex.ResetHours:
                         return ResetHours;
+                    case DialogResponseFlags_FieldIndex.Unknown:
+                        return Unknown;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -254,6 +275,9 @@ namespace Mutagen.Bethesda.Skyrim
                         break;
                     case DialogResponseFlags_FieldIndex.ResetHours:
                         this.ResetHours = ex;
+                        break;
+                    case DialogResponseFlags_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -271,6 +295,9 @@ namespace Mutagen.Bethesda.Skyrim
                     case DialogResponseFlags_FieldIndex.ResetHours:
                         this.ResetHours = (Exception?)obj;
                         break;
+                    case DialogResponseFlags_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
+                        break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -281,6 +308,7 @@ namespace Mutagen.Bethesda.Skyrim
                 if (Overall != null) return true;
                 if (Flags != null) return true;
                 if (ResetHours != null) return true;
+                if (Unknown != null) return true;
                 return false;
             }
             #endregion
@@ -312,6 +340,9 @@ namespace Mutagen.Bethesda.Skyrim
                 {
                     sb.AppendItem(ResetHours, "ResetHours");
                 }
+                {
+                    sb.AppendItem(Unknown, "Unknown");
+                }
             }
             #endregion
 
@@ -322,6 +353,7 @@ namespace Mutagen.Bethesda.Skyrim
                 var ret = new ErrorMask();
                 ret.Flags = this.Flags.Combine(rhs.Flags);
                 ret.ResetHours = this.ResetHours.Combine(rhs.ResetHours);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -347,6 +379,7 @@ namespace Mutagen.Bethesda.Skyrim
             public bool OnOverall;
             public bool Flags;
             public bool ResetHours;
+            public bool Unknown;
             #endregion
 
             #region Ctors
@@ -358,6 +391,7 @@ namespace Mutagen.Bethesda.Skyrim
                 this.OnOverall = onOverall;
                 this.Flags = defaultOn;
                 this.ResetHours = defaultOn;
+                this.Unknown = defaultOn;
             }
 
             #endregion
@@ -375,6 +409,7 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 ret.Add((Flags, null));
                 ret.Add((ResetHours, null));
+                ret.Add((Unknown, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -449,6 +484,7 @@ namespace Mutagen.Bethesda.Skyrim
     {
         new DialogResponses.Flag Flags { get; set; }
         new Single ResetHours { get; set; }
+        new UInt16? Unknown { get; set; }
     }
 
     public partial interface IDialogResponseFlagsGetter :
@@ -465,6 +501,7 @@ namespace Mutagen.Bethesda.Skyrim
         static ILoquiRegistration StaticRegistration => DialogResponseFlags_Registration.Instance;
         DialogResponses.Flag Flags { get; }
         Single ResetHours { get; }
+        UInt16? Unknown { get; }
 
     }
 
@@ -636,6 +673,7 @@ namespace Mutagen.Bethesda.Skyrim
     {
         Flags = 0,
         ResetHours = 1,
+        Unknown = 2,
     }
     #endregion
 
@@ -646,9 +684,9 @@ namespace Mutagen.Bethesda.Skyrim
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Skyrim.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 2;
+        public const ushort AdditionalFieldCount = 3;
 
-        public const ushort FieldCount = 2;
+        public const ushort FieldCount = 3;
 
         public static readonly Type MaskType = typeof(DialogResponseFlags.Mask<>);
 
@@ -723,6 +761,7 @@ namespace Mutagen.Bethesda.Skyrim
             ClearPartial();
             item.Flags = default(DialogResponses.Flag);
             item.ResetHours = default(Single);
+            item.Unknown = default;
         }
         
         #region Mutagen
@@ -778,6 +817,7 @@ namespace Mutagen.Bethesda.Skyrim
         {
             ret.Flags = item.Flags == rhs.Flags;
             ret.ResetHours = item.ResetHours.EqualsWithin(rhs.ResetHours);
+            ret.Unknown = item.Unknown == rhs.Unknown;
         }
         
         public string Print(
@@ -830,6 +870,11 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 sb.AppendItem(item.ResetHours, "ResetHours");
             }
+            if ((printMask?.Unknown ?? true)
+                && item.Unknown is {} UnknownItem)
+            {
+                sb.AppendItem(UnknownItem, "Unknown");
+            }
         }
         
         #region Equals and Hash
@@ -847,6 +892,10 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 if (!lhs.ResetHours.EqualsWithin(rhs.ResetHours)) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)DialogResponseFlags_FieldIndex.Unknown) ?? true))
+            {
+                if (lhs.Unknown != rhs.Unknown) return false;
+            }
             return true;
         }
         
@@ -855,6 +904,10 @@ namespace Mutagen.Bethesda.Skyrim
             var hash = new HashCode();
             hash.Add(item.Flags);
             hash.Add(item.ResetHours);
+            if (item.Unknown is {} Unknownitem)
+            {
+                hash.Add(Unknownitem);
+            }
             return hash.ToHashCode();
         }
         
@@ -894,6 +947,10 @@ namespace Mutagen.Bethesda.Skyrim
             if ((copyMask?.GetShouldTranslate((int)DialogResponseFlags_FieldIndex.ResetHours) ?? true))
             {
                 item.ResetHours = rhs.ResetHours;
+            }
+            if ((copyMask?.GetShouldTranslate((int)DialogResponseFlags_FieldIndex.Unknown) ?? true))
+            {
+                item.Unknown = rhs.Unknown;
             }
             DeepCopyInCustom(
                 item: item,

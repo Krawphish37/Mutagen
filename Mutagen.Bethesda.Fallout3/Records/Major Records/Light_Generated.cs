@@ -175,7 +175,8 @@ namespace Mutagen.Bethesda.Fallout3
         public Single FalloffExponent { get; set; } = default(Single);
         #endregion
         #region FOV
-        public Single FOV { get; set; } = default(Single);
+        public static readonly Single FOVDefault = 90f;
+        public Single FOV { get; set; } = FOVDefault;
         #endregion
         #region Value
         public UInt32 Value { get; set; } = default(UInt32);
@@ -184,7 +185,8 @@ namespace Mutagen.Bethesda.Fallout3
         public Single Weight { get; set; } = default(Single);
         #endregion
         #region FadeValue
-        public Single FadeValue { get; set; } = default(Single);
+        public static readonly Single FadeValueDefault = 1f;
+        public Single FadeValue { get; set; } = FadeValueDefault;
         #endregion
         #region Sound
         private readonly IFormLinkNullable<ISoundGetter> _Sound = new FormLinkNullable<ISoundGetter>();
@@ -1539,10 +1541,10 @@ namespace Mutagen.Bethesda.Fallout3
             item.Color = default(Color);
             item.Flags = default(Light.LightFlag);
             item.FalloffExponent = default(Single);
-            item.FOV = default(Single);
+            item.FOV = Light.FOVDefault;
             item.Value = default(UInt32);
             item.Weight = default(Single);
-            item.FadeValue = default(Single);
+            item.FadeValue = Light.FadeValueDefault;
             item.Sound.Clear();
             base.Clear(item);
         }
@@ -2871,7 +2873,7 @@ namespace Mutagen.Bethesda.Fallout3
         #region FOV
         private int _FOVLocation => _DATALocation!.Value.Min + 0x14;
         private bool _FOV_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _FOVLocation + 1 >= 4;
-        public Single FOV => _FOV_IsSet ? _recordData.Slice(_FOVLocation, 4).Float() : default(Single);
+        public Single FOV => _FOV_IsSet ? _recordData.Slice(_FOVLocation, 4).Float() : Light.FOVDefault;
         #endregion
         #region Value
         private int _ValueLocation => _DATALocation!.Value.Min + 0x18;
@@ -2885,7 +2887,7 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
         #region FadeValue
         private int? _FadeValueLocation;
-        public Single FadeValue => _FadeValueLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _FadeValueLocation.Value, _package.MetaData.Constants).Float() : default(Single);
+        public Single FadeValue => _FadeValueLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _FadeValueLocation.Value, _package.MetaData.Constants).Float() : Light.FadeValueDefault;
         #endregion
         #region Sound
         private int? _SoundLocation;

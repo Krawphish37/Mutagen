@@ -184,16 +184,10 @@ namespace Mutagen.Bethesda.Fallout4
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkNullableGetter<ISceneGetter> IDialogResponsesGetter.StartScene => this.StartScene;
         #endregion
-        #region INTV
+        #region StartScenePhaseIndex
+        public UInt32? StartScenePhaseIndex { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _INTV;
-        public MemorySlice<Byte>? INTV
-        {
-            get => this._INTV;
-            set => this._INTV = value;
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? IDialogResponsesGetter.INTV => this.INTV;
+        UInt32? IDialogResponsesGetter.StartScenePhaseIndex => this.StartScenePhaseIndex;
         #endregion
         #region ForcedAlias
         public Int32? ForcedAlias { get; set; }
@@ -288,7 +282,7 @@ namespace Mutagen.Bethesda.Fallout4
                 this.Prompt = initialValue;
                 this.Speaker = initialValue;
                 this.StartScene = initialValue;
-                this.INTV = initialValue;
+                this.StartScenePhaseIndex = initialValue;
                 this.ForcedAlias = initialValue;
                 this.AudioOutputOverride = initialValue;
                 this.GreetDistance = initialValue;
@@ -322,7 +316,7 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem Prompt,
                 TItem Speaker,
                 TItem StartScene,
-                TItem INTV,
+                TItem StartScenePhaseIndex,
                 TItem ForcedAlias,
                 TItem AudioOutputOverride,
                 TItem GreetDistance,
@@ -355,7 +349,7 @@ namespace Mutagen.Bethesda.Fallout4
                 this.Prompt = Prompt;
                 this.Speaker = Speaker;
                 this.StartScene = StartScene;
-                this.INTV = INTV;
+                this.StartScenePhaseIndex = StartScenePhaseIndex;
                 this.ForcedAlias = ForcedAlias;
                 this.AudioOutputOverride = AudioOutputOverride;
                 this.GreetDistance = GreetDistance;
@@ -387,7 +381,7 @@ namespace Mutagen.Bethesda.Fallout4
             public TItem Prompt;
             public TItem Speaker;
             public TItem StartScene;
-            public TItem INTV;
+            public TItem StartScenePhaseIndex;
             public TItem ForcedAlias;
             public TItem AudioOutputOverride;
             public TItem GreetDistance;
@@ -421,7 +415,7 @@ namespace Mutagen.Bethesda.Fallout4
                 if (!object.Equals(this.Prompt, rhs.Prompt)) return false;
                 if (!object.Equals(this.Speaker, rhs.Speaker)) return false;
                 if (!object.Equals(this.StartScene, rhs.StartScene)) return false;
-                if (!object.Equals(this.INTV, rhs.INTV)) return false;
+                if (!object.Equals(this.StartScenePhaseIndex, rhs.StartScenePhaseIndex)) return false;
                 if (!object.Equals(this.ForcedAlias, rhs.ForcedAlias)) return false;
                 if (!object.Equals(this.AudioOutputOverride, rhs.AudioOutputOverride)) return false;
                 if (!object.Equals(this.GreetDistance, rhs.GreetDistance)) return false;
@@ -447,7 +441,7 @@ namespace Mutagen.Bethesda.Fallout4
                 hash.Add(this.Prompt);
                 hash.Add(this.Speaker);
                 hash.Add(this.StartScene);
-                hash.Add(this.INTV);
+                hash.Add(this.StartScenePhaseIndex);
                 hash.Add(this.ForcedAlias);
                 hash.Add(this.AudioOutputOverride);
                 hash.Add(this.GreetDistance);
@@ -508,7 +502,7 @@ namespace Mutagen.Bethesda.Fallout4
                 if (!eval(this.Prompt)) return false;
                 if (!eval(this.Speaker)) return false;
                 if (!eval(this.StartScene)) return false;
-                if (!eval(this.INTV)) return false;
+                if (!eval(this.StartScenePhaseIndex)) return false;
                 if (!eval(this.ForcedAlias)) return false;
                 if (!eval(this.AudioOutputOverride)) return false;
                 if (!eval(this.GreetDistance)) return false;
@@ -571,7 +565,7 @@ namespace Mutagen.Bethesda.Fallout4
                 if (eval(this.Prompt)) return true;
                 if (eval(this.Speaker)) return true;
                 if (eval(this.StartScene)) return true;
-                if (eval(this.INTV)) return true;
+                if (eval(this.StartScenePhaseIndex)) return true;
                 if (eval(this.ForcedAlias)) return true;
                 if (eval(this.AudioOutputOverride)) return true;
                 if (eval(this.GreetDistance)) return true;
@@ -639,7 +633,7 @@ namespace Mutagen.Bethesda.Fallout4
                 obj.Prompt = eval(this.Prompt);
                 obj.Speaker = eval(this.Speaker);
                 obj.StartScene = eval(this.StartScene);
-                obj.INTV = eval(this.INTV);
+                obj.StartScenePhaseIndex = eval(this.StartScenePhaseIndex);
                 obj.ForcedAlias = eval(this.ForcedAlias);
                 obj.AudioOutputOverride = eval(this.AudioOutputOverride);
                 obj.GreetDistance = eval(this.GreetDistance);
@@ -744,9 +738,9 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         sb.AppendItem(StartScene, "StartScene");
                     }
-                    if (printMask?.INTV ?? true)
+                    if (printMask?.StartScenePhaseIndex ?? true)
                     {
-                        sb.AppendItem(INTV, "INTV");
+                        sb.AppendItem(StartScenePhaseIndex, "StartScenePhaseIndex");
                     }
                     if (printMask?.ForcedAlias ?? true)
                     {
@@ -803,7 +797,7 @@ namespace Mutagen.Bethesda.Fallout4
             public Exception? Prompt;
             public Exception? Speaker;
             public Exception? StartScene;
-            public Exception? INTV;
+            public Exception? StartScenePhaseIndex;
             public Exception? ForcedAlias;
             public Exception? AudioOutputOverride;
             public Exception? GreetDistance;
@@ -844,8 +838,8 @@ namespace Mutagen.Bethesda.Fallout4
                         return Speaker;
                     case DialogResponses_FieldIndex.StartScene:
                         return StartScene;
-                    case DialogResponses_FieldIndex.INTV:
-                        return INTV;
+                    case DialogResponses_FieldIndex.StartScenePhaseIndex:
+                        return StartScenePhaseIndex;
                     case DialogResponses_FieldIndex.ForcedAlias:
                         return ForcedAlias;
                     case DialogResponses_FieldIndex.AudioOutputOverride:
@@ -908,8 +902,8 @@ namespace Mutagen.Bethesda.Fallout4
                     case DialogResponses_FieldIndex.StartScene:
                         this.StartScene = ex;
                         break;
-                    case DialogResponses_FieldIndex.INTV:
-                        this.INTV = ex;
+                    case DialogResponses_FieldIndex.StartScenePhaseIndex:
+                        this.StartScenePhaseIndex = ex;
                         break;
                     case DialogResponses_FieldIndex.ForcedAlias:
                         this.ForcedAlias = ex;
@@ -982,8 +976,8 @@ namespace Mutagen.Bethesda.Fallout4
                     case DialogResponses_FieldIndex.StartScene:
                         this.StartScene = (Exception?)obj;
                         break;
-                    case DialogResponses_FieldIndex.INTV:
-                        this.INTV = (Exception?)obj;
+                    case DialogResponses_FieldIndex.StartScenePhaseIndex:
+                        this.StartScenePhaseIndex = (Exception?)obj;
                         break;
                     case DialogResponses_FieldIndex.ForcedAlias:
                         this.ForcedAlias = (Exception?)obj;
@@ -1030,7 +1024,7 @@ namespace Mutagen.Bethesda.Fallout4
                 if (Prompt != null) return true;
                 if (Speaker != null) return true;
                 if (StartScene != null) return true;
-                if (INTV != null) return true;
+                if (StartScenePhaseIndex != null) return true;
                 if (ForcedAlias != null) return true;
                 if (AudioOutputOverride != null) return true;
                 if (GreetDistance != null) return true;
@@ -1128,7 +1122,7 @@ namespace Mutagen.Bethesda.Fallout4
                     sb.AppendItem(StartScene, "StartScene");
                 }
                 {
-                    sb.AppendItem(INTV, "INTV");
+                    sb.AppendItem(StartScenePhaseIndex, "StartScenePhaseIndex");
                 }
                 {
                     sb.AppendItem(ForcedAlias, "ForcedAlias");
@@ -1172,7 +1166,7 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Prompt = this.Prompt.Combine(rhs.Prompt);
                 ret.Speaker = this.Speaker.Combine(rhs.Speaker);
                 ret.StartScene = this.StartScene.Combine(rhs.StartScene);
-                ret.INTV = this.INTV.Combine(rhs.INTV);
+                ret.StartScenePhaseIndex = this.StartScenePhaseIndex.Combine(rhs.StartScenePhaseIndex);
                 ret.ForcedAlias = this.ForcedAlias.Combine(rhs.ForcedAlias);
                 ret.AudioOutputOverride = this.AudioOutputOverride.Combine(rhs.AudioOutputOverride);
                 ret.GreetDistance = this.GreetDistance.Combine(rhs.GreetDistance);
@@ -1215,7 +1209,7 @@ namespace Mutagen.Bethesda.Fallout4
             public bool Prompt;
             public bool Speaker;
             public bool StartScene;
-            public bool INTV;
+            public bool StartScenePhaseIndex;
             public bool ForcedAlias;
             public bool AudioOutputOverride;
             public bool GreetDistance;
@@ -1240,7 +1234,7 @@ namespace Mutagen.Bethesda.Fallout4
                 this.Prompt = defaultOn;
                 this.Speaker = defaultOn;
                 this.StartScene = defaultOn;
-                this.INTV = defaultOn;
+                this.StartScenePhaseIndex = defaultOn;
                 this.ForcedAlias = defaultOn;
                 this.AudioOutputOverride = defaultOn;
                 this.GreetDistance = defaultOn;
@@ -1267,7 +1261,7 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((Prompt, null));
                 ret.Add((Speaker, null));
                 ret.Add((StartScene, null));
-                ret.Add((INTV, null));
+                ret.Add((StartScenePhaseIndex, null));
                 ret.Add((ForcedAlias, null));
                 ret.Add((AudioOutputOverride, null));
                 ret.Add((GreetDistance, null));
@@ -1444,7 +1438,7 @@ namespace Mutagen.Bethesda.Fallout4
         new TranslatedString? Prompt { get; set; }
         new IFormLinkNullable<INpcGetter> Speaker { get; set; }
         new IFormLinkNullable<ISceneGetter> StartScene { get; set; }
-        new MemorySlice<Byte>? INTV { get; set; }
+        new UInt32? StartScenePhaseIndex { get; set; }
         new Int32? ForcedAlias { get; set; }
         new IFormLinkNullable<ISoundOutputModelGetter> AudioOutputOverride { get; set; }
         new UInt32? GreetDistance { get; set; }
@@ -1493,7 +1487,7 @@ namespace Mutagen.Bethesda.Fallout4
         ITranslatedStringGetter? Prompt { get; }
         IFormLinkNullableGetter<INpcGetter> Speaker { get; }
         IFormLinkNullableGetter<ISceneGetter> StartScene { get; }
-        ReadOnlyMemorySlice<Byte>? INTV { get; }
+        UInt32? StartScenePhaseIndex { get; }
         Int32? ForcedAlias { get; }
         IFormLinkNullableGetter<ISoundOutputModelGetter> AudioOutputOverride { get; }
         UInt32? GreetDistance { get; }
@@ -1697,7 +1691,7 @@ namespace Mutagen.Bethesda.Fallout4
         Prompt = 19,
         Speaker = 20,
         StartScene = 21,
-        INTV = 22,
+        StartScenePhaseIndex = 22,
         ForcedAlias = 23,
         AudioOutputOverride = 24,
         GreetDistance = 25,
@@ -1841,7 +1835,7 @@ namespace Mutagen.Bethesda.Fallout4
             item.Prompt = default;
             item.Speaker.Clear();
             item.StartScene.Clear();
-            item.INTV = default;
+            item.StartScenePhaseIndex = default;
             item.ForcedAlias = default;
             item.AudioOutputOverride.Clear();
             item.GreetDistance = default;
@@ -1971,7 +1965,7 @@ namespace Mutagen.Bethesda.Fallout4
             ret.Prompt = object.Equals(item.Prompt, rhs.Prompt);
             ret.Speaker = item.Speaker.Equals(rhs.Speaker);
             ret.StartScene = item.StartScene.Equals(rhs.StartScene);
-            ret.INTV = MemorySliceExt.SequenceEqual(item.INTV, rhs.INTV);
+            ret.StartScenePhaseIndex = item.StartScenePhaseIndex == rhs.StartScenePhaseIndex;
             ret.ForcedAlias = item.ForcedAlias == rhs.ForcedAlias;
             ret.AudioOutputOverride = item.AudioOutputOverride.Equals(rhs.AudioOutputOverride);
             ret.GreetDistance = item.GreetDistance == rhs.GreetDistance;
@@ -2105,10 +2099,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 sb.AppendItem(item.StartScene.FormKeyNullable, "StartScene");
             }
-            if ((printMask?.INTV ?? true)
-                && item.INTV is {} INTVItem)
+            if ((printMask?.StartScenePhaseIndex ?? true)
+                && item.StartScenePhaseIndex is {} StartScenePhaseIndexItem)
             {
-                sb.AppendLine($"INTV => {SpanExt.ToHexString(INTVItem)}");
+                sb.AppendItem(StartScenePhaseIndexItem, "StartScenePhaseIndex");
             }
             if ((printMask?.ForcedAlias ?? true)
                 && item.ForcedAlias is {} ForcedAliasItem)
@@ -2266,9 +2260,9 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 if (!lhs.StartScene.Equals(rhs.StartScene)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)DialogResponses_FieldIndex.INTV) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)DialogResponses_FieldIndex.StartScenePhaseIndex) ?? true))
             {
-                if (!MemorySliceExt.SequenceEqual(lhs.INTV, rhs.INTV)) return false;
+                if (lhs.StartScenePhaseIndex != rhs.StartScenePhaseIndex) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)DialogResponses_FieldIndex.ForcedAlias) ?? true))
             {
@@ -2364,9 +2358,9 @@ namespace Mutagen.Bethesda.Fallout4
             }
             hash.Add(item.Speaker);
             hash.Add(item.StartScene);
-            if (item.INTV is {} INTVItem)
+            if (item.StartScenePhaseIndex is {} StartScenePhaseIndexitem)
             {
-                hash.AddBytes(INTVItem);
+                hash.Add(StartScenePhaseIndexitem);
             }
             if (item.ForcedAlias is {} ForcedAliasitem)
             {
@@ -2699,16 +2693,9 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.StartScene.SetTo(rhs.StartScene.FormKeyNullable);
             }
-            if ((copyMask?.GetShouldTranslate((int)DialogResponses_FieldIndex.INTV) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)DialogResponses_FieldIndex.StartScenePhaseIndex) ?? true))
             {
-                if(rhs.INTV is {} INTVrhs)
-                {
-                    item.INTV = INTVrhs.ToArray();
-                }
-                else
-                {
-                    item.INTV = default;
-                }
+                item.StartScenePhaseIndex = rhs.StartScenePhaseIndex;
             }
             if ((copyMask?.GetShouldTranslate((int)DialogResponses_FieldIndex.ForcedAlias) ?? true))
             {
@@ -2960,13 +2947,9 @@ namespace Mutagen.Bethesda.Fallout4
                     writer: writer,
                     translationParams: translationParams.With(RecordTypes.XXXX));
             }
-            if (item.Flags is {} FlagsItem)
-            {
-                ((DialogResponseFlagsBinaryWriteTranslation)((IBinaryItem)FlagsItem).BinaryWriteTranslator).Write(
-                    item: FlagsItem,
-                    writer: writer,
-                    translationParams: translationParams);
-            }
+            DialogResponsesBinaryWriteTranslation.WriteBinaryFlags(
+                writer: writer,
+                item: item);
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
                 item: item.Topic,
@@ -3024,9 +3007,9 @@ namespace Mutagen.Bethesda.Fallout4
                 writer: writer,
                 item: item.StartScene,
                 header: translationParams.ConvertToCustom(RecordTypes.TSCE));
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
-                item: item.INTV,
+                item: item.StartScenePhaseIndex,
                 header: translationParams.ConvertToCustom(RecordTypes.INTV));
             Int32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
@@ -3066,6 +3049,19 @@ namespace Mutagen.Bethesda.Fallout4
                 item.SubtitlePriority,
                 length: 4,
                 header: translationParams.ConvertToCustom(RecordTypes.INAM));
+        }
+
+        public static partial void WriteBinaryFlagsCustom(
+            MutagenWriter writer,
+            IDialogResponsesGetter item);
+
+        public static void WriteBinaryFlags(
+            MutagenWriter writer,
+            IDialogResponsesGetter item)
+        {
+            WriteBinaryFlagsCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -3145,8 +3141,11 @@ namespace Mutagen.Bethesda.Fallout4
                 }
                 case RecordTypeInts.ENAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flags");
-                    item.Flags = Mutagen.Bethesda.Fallout4.DialogResponseFlags.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Flags");
+                    DialogResponsesBinaryCreateTranslation.FillBinaryFlagsCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)DialogResponses_FieldIndex.Flags;
                 }
@@ -3248,11 +3247,11 @@ namespace Mutagen.Bethesda.Fallout4
                 }
                 case RecordTypeInts.INTV:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "INTV");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "StartScenePhaseIndex");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.INTV = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    item.StartScenePhaseIndex = frame.ReadUInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)DialogResponses_FieldIndex.INTV;
+                    return (int)DialogResponses_FieldIndex.StartScenePhaseIndex;
                 }
                 case RecordTypeInts.ALFA:
                 {
@@ -3340,6 +3339,11 @@ namespace Mutagen.Bethesda.Fallout4
                         translationParams: translationParams.WithNoConverter());
             }
         }
+
+        public static partial void FillBinaryFlagsCustom(
+            MutagenFrame frame,
+            IDialogResponsesInternal item,
+            PreviousParse lastParsed);
 
     }
 
@@ -3433,9 +3437,9 @@ namespace Mutagen.Bethesda.Fallout4
         private int? _StartSceneLocation;
         public IFormLinkNullableGetter<ISceneGetter> StartScene => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ISceneGetter>(_package, _recordData, _StartSceneLocation);
         #endregion
-        #region INTV
-        private int? _INTVLocation;
-        public ReadOnlyMemorySlice<Byte>? INTV => _INTVLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _INTVLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
+        #region StartScenePhaseIndex
+        private int? _StartScenePhaseIndexLocation;
+        public UInt32? StartScenePhaseIndex => _StartScenePhaseIndexLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _StartScenePhaseIndexLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
         #endregion
         #region ForcedAlias
         private int? _ForcedAliasLocation;
@@ -3619,8 +3623,8 @@ namespace Mutagen.Bethesda.Fallout4
                 }
                 case RecordTypeInts.INTV:
                 {
-                    _INTVLocation = (stream.Position - offset);
-                    return (int)DialogResponses_FieldIndex.INTV;
+                    _StartScenePhaseIndexLocation = (stream.Position - offset);
+                    return (int)DialogResponses_FieldIndex.StartScenePhaseIndex;
                 }
                 case RecordTypeInts.ALFA:
                 {

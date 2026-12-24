@@ -83,7 +83,8 @@ namespace Mutagen.Bethesda.Skyrim
         public Single FogClipDistance { get; set; } = default(Single);
         #endregion
         #region FogPower
-        public Single FogPower { get; set; } = default(Single);
+        public static readonly Single FogPowerDefault = 1;
+        public Single FogPower { get; set; } = FogPowerDefault;
         #endregion
         #region AmbientColors
         public AmbientColors AmbientColors { get; set; } = new AmbientColors();
@@ -104,8 +105,9 @@ namespace Mutagen.Bethesda.Skyrim
         }
         #endregion
         #region FogMax
+        public static readonly Single FogMaxDefault = 1;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _FogMax;
+        private Single _FogMax = FogMaxDefault;
         public Single FogMax
         {
             get => this._FogMax;
@@ -1047,14 +1049,6 @@ namespace Mutagen.Bethesda.Skyrim
         private LightingTemplate.DATADataType DATADataTypeStatePassed()
         {
             var passed = default(LightingTemplate.DATADataType);
-            if (this.FogFarColor.ToArgb() != 0
-                || this.FogMax != default
-                || this.LightFadeStartDistance != default
-                || this.LightFadeEndDistance != default
-                || this.Unknown != default)
-            {
-                passed = LightingTemplate.DATADataType.Break0;
-            }
             return passed;
         }
         #endregion
@@ -1491,10 +1485,10 @@ namespace Mutagen.Bethesda.Skyrim
             item.DirectionalRotationZ = default(Int32);
             item.DirectionalFade = default(Single);
             item.FogClipDistance = default(Single);
-            item.FogPower = default(Single);
+            item.FogPower = LightingTemplate.FogPowerDefault;
             item.AmbientColors.Clear();
             item.FogFarColor = default(Color);
-            item.FogMax = default(Single);
+            item.FogMax = LightingTemplate.FogMaxDefault;
             item.LightFadeStartDistance = default(Single);
             item.LightFadeEndDistance = default(Single);
             item.Unknown = default(Int32);
@@ -2382,26 +2376,26 @@ namespace Mutagen.Bethesda.Skyrim
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.FogPower);
-                var AmbientColorsItem = item.AmbientColors;
-                AmbientColorsBinaryWriteTranslation.WriteEmbedded(
-                    item: AmbientColorsItem,
+                LightingTemplateBinaryWriteTranslation.WriteBinaryAmbientColors(
                     writer: writer,
-                    whole: !item.DATADataTypeState.HasFlag(LightingTemplate.DATADataType.Break0));
+                    item: item);
                 if (!item.DATADataTypeState.HasFlag(LightingTemplate.DATADataType.Break0))
                 {
-                    ColorBinaryTranslation.Instance.Write(
+                    LightingTemplateBinaryWriteTranslation.WriteBinaryFogFarColor(
                         writer: writer,
-                        item: item.FogFarColor);
-                    FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                        item: item);
+                    LightingTemplateBinaryWriteTranslation.WriteBinaryFogMax(
                         writer: writer,
-                        item: item.FogMax);
-                    FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                        item: item);
+                    LightingTemplateBinaryWriteTranslation.WriteBinaryLightFadeStartDistance(
                         writer: writer,
-                        item: item.LightFadeStartDistance);
-                    FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                        item: item);
+                    LightingTemplateBinaryWriteTranslation.WriteBinaryLightFadeEndDistance(
                         writer: writer,
-                        item: item.LightFadeEndDistance);
-                    writer.Write(item.Unknown);
+                        item: item);
+                    LightingTemplateBinaryWriteTranslation.WriteBinaryUnknown(
+                        writer: writer,
+                        item: item);
                 }
             }
             if (item.DirectionalAmbientColors is {} DirectionalAmbientColorsItem)
@@ -2414,6 +2408,84 @@ namespace Mutagen.Bethesda.Skyrim
                         translationParams: translationParams);
                 }
             }
+        }
+
+        public static partial void WriteBinaryAmbientColorsCustom(
+            MutagenWriter writer,
+            ILightingTemplateGetter item);
+
+        public static void WriteBinaryAmbientColors(
+            MutagenWriter writer,
+            ILightingTemplateGetter item)
+        {
+            WriteBinaryAmbientColorsCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryFogFarColorCustom(
+            MutagenWriter writer,
+            ILightingTemplateGetter item);
+
+        public static void WriteBinaryFogFarColor(
+            MutagenWriter writer,
+            ILightingTemplateGetter item)
+        {
+            WriteBinaryFogFarColorCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryFogMaxCustom(
+            MutagenWriter writer,
+            ILightingTemplateGetter item);
+
+        public static void WriteBinaryFogMax(
+            MutagenWriter writer,
+            ILightingTemplateGetter item)
+        {
+            WriteBinaryFogMaxCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryLightFadeStartDistanceCustom(
+            MutagenWriter writer,
+            ILightingTemplateGetter item);
+
+        public static void WriteBinaryLightFadeStartDistance(
+            MutagenWriter writer,
+            ILightingTemplateGetter item)
+        {
+            WriteBinaryLightFadeStartDistanceCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryLightFadeEndDistanceCustom(
+            MutagenWriter writer,
+            ILightingTemplateGetter item);
+
+        public static void WriteBinaryLightFadeEndDistance(
+            MutagenWriter writer,
+            ILightingTemplateGetter item)
+        {
+            WriteBinaryLightFadeEndDistanceCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryUnknownCustom(
+            MutagenWriter writer,
+            ILightingTemplateGetter item);
+
+        public static void WriteBinaryUnknown(
+            MutagenWriter writer,
+            ILightingTemplateGetter item)
+        {
+            WriteBinaryUnknownCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -2535,34 +2607,40 @@ namespace Mutagen.Bethesda.Skyrim
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FogPower");
                     item.FogPower = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Complete) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "AmbientColors");
-                    item.AmbientColors = Mutagen.Bethesda.Skyrim.AmbientColors.CreateFromBinary(frame: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "AmbientColors");
+                    LightingTemplateBinaryCreateTranslation.FillBinaryAmbientColorsCustom(
+                        frame: dataFrame,
+                        item: item);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
                         item.DATADataTypeState |= LightingTemplate.DATADataType.Break0;
                         return (int)LightingTemplate_FieldIndex.AmbientColors;
                     }
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FogFarColor");
-                    item.FogFarColor = dataFrame.ReadColor(ColorBinaryType.Alpha);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "FogFarColor");
+                    LightingTemplateBinaryCreateTranslation.FillBinaryFogFarColorCustom(
+                        frame: dataFrame,
+                        item: item);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FogMax");
-                    item.FogMax = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "FogMax");
+                    LightingTemplateBinaryCreateTranslation.FillBinaryFogMaxCustom(
+                        frame: dataFrame,
+                        item: item);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "LightFadeStartDistance");
-                    item.LightFadeStartDistance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "LightFadeStartDistance");
+                    LightingTemplateBinaryCreateTranslation.FillBinaryLightFadeStartDistanceCustom(
+                        frame: dataFrame,
+                        item: item);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "LightFadeEndDistance");
-                    item.LightFadeEndDistance = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "LightFadeEndDistance");
+                    LightingTemplateBinaryCreateTranslation.FillBinaryLightFadeEndDistanceCustom(
+                        frame: dataFrame,
+                        item: item);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unknown");
-                    item.Unknown = dataFrame.ReadInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "Unknown");
+                    LightingTemplateBinaryCreateTranslation.FillBinaryUnknownCustom(
+                        frame: dataFrame,
+                        item: item);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     return (int)LightingTemplate_FieldIndex.Unknown;
                 }
@@ -2585,6 +2663,30 @@ namespace Mutagen.Bethesda.Skyrim
                         translationParams: translationParams.WithNoConverter());
             }
         }
+
+        public static partial void FillBinaryAmbientColorsCustom(
+            MutagenFrame frame,
+            ILightingTemplateInternal item);
+
+        public static partial void FillBinaryFogFarColorCustom(
+            MutagenFrame frame,
+            ILightingTemplateInternal item);
+
+        public static partial void FillBinaryFogMaxCustom(
+            MutagenFrame frame,
+            ILightingTemplateInternal item);
+
+        public static partial void FillBinaryLightFadeStartDistanceCustom(
+            MutagenFrame frame,
+            ILightingTemplateInternal item);
+
+        public static partial void FillBinaryLightFadeEndDistanceCustom(
+            MutagenFrame frame,
+            ILightingTemplateInternal item);
+
+        public static partial void FillBinaryUnknownCustom(
+            MutagenFrame frame,
+            ILightingTemplateInternal item);
 
     }
 
@@ -2682,38 +2784,37 @@ namespace Mutagen.Bethesda.Skyrim
         #region FogPower
         private int _FogPowerLocation => _DATALocation!.Value.Min + 0x24;
         private bool _FogPower_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _FogPowerLocation + 1 >= 4;
-        public Single FogPower => _FogPower_IsSet ? _recordData.Slice(_FogPowerLocation, 4).Float() : default(Single);
+        public Single FogPower => _FogPower_IsSet ? _recordData.Slice(_FogPowerLocation, 4).Float() : LightingTemplate.FogPowerDefault;
         #endregion
         #region AmbientColors
         private int _AmbientColorsLocation => _DATALocation!.Value.Min + 0x28;
-        private bool _AmbientColors_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _AmbientColorsLocation + 1 >= 1;
-        private IAmbientColorsGetter? _AmbientColors => _AmbientColors_IsSet ? AmbientColorsBinaryOverlay.AmbientColorsFactory(_recordData.Slice(_AmbientColorsLocation).Slice(0, _DATALocation!.Value.Width - 40), _package) : default;
-        public IAmbientColorsGetter AmbientColors => _AmbientColors ?? new AmbientColors();
+        public partial IAmbientColorsGetter GetAmbientColorsCustom();
+        public IAmbientColorsGetter AmbientColors => GetAmbientColorsCustom();
         #endregion
         #region FogFarColor
         private int _FogFarColorLocation => _DATALocation!.Value.Min + 0x48;
-        private bool _FogFarColor_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(LightingTemplate.DATADataType.Break0) && _DATALocation!.Value.Max - _FogFarColorLocation + 1 >= 4;
-        public Color FogFarColor => _FogFarColor_IsSet ? _recordData.Slice(_FogFarColorLocation, 4).ReadColor(ColorBinaryType.Alpha) : default(Color);
+        public partial Color GetFogFarColorCustom();
+        public Color FogFarColor => GetFogFarColorCustom();
         #endregion
         #region FogMax
         private int _FogMaxLocation => _DATALocation!.Value.Min + 0x4C;
-        private bool _FogMax_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(LightingTemplate.DATADataType.Break0) && _DATALocation!.Value.Max - _FogMaxLocation + 1 >= 4;
-        public Single FogMax => _FogMax_IsSet ? _recordData.Slice(_FogMaxLocation, 4).Float() : default(Single);
+        public partial Single GetFogMaxCustom();
+        public Single FogMax => GetFogMaxCustom();
         #endregion
         #region LightFadeStartDistance
         private int _LightFadeStartDistanceLocation => _DATALocation!.Value.Min + 0x50;
-        private bool _LightFadeStartDistance_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(LightingTemplate.DATADataType.Break0) && _DATALocation!.Value.Max - _LightFadeStartDistanceLocation + 1 >= 4;
-        public Single LightFadeStartDistance => _LightFadeStartDistance_IsSet ? _recordData.Slice(_LightFadeStartDistanceLocation, 4).Float() : default(Single);
+        public partial Single GetLightFadeStartDistanceCustom();
+        public Single LightFadeStartDistance => GetLightFadeStartDistanceCustom();
         #endregion
         #region LightFadeEndDistance
         private int _LightFadeEndDistanceLocation => _DATALocation!.Value.Min + 0x54;
-        private bool _LightFadeEndDistance_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(LightingTemplate.DATADataType.Break0) && _DATALocation!.Value.Max - _LightFadeEndDistanceLocation + 1 >= 4;
-        public Single LightFadeEndDistance => _LightFadeEndDistance_IsSet ? _recordData.Slice(_LightFadeEndDistanceLocation, 4).Float() : default(Single);
+        public partial Single GetLightFadeEndDistanceCustom();
+        public Single LightFadeEndDistance => GetLightFadeEndDistanceCustom();
         #endregion
         #region Unknown
         private int _UnknownLocation => _DATALocation!.Value.Min + 0x58;
-        private bool _Unknown_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(LightingTemplate.DATADataType.Break0) && _DATALocation!.Value.Max - _UnknownLocation + 1 >= 4;
-        public Int32 Unknown => _Unknown_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_UnknownLocation, 4)) : default(Int32);
+        public partial Int32 GetUnknownCustom();
+        public Int32 Unknown => GetUnknownCustom();
         #endregion
         public IAmbientColorsGetter? DirectionalAmbientColors { get; private set; }
         partial void CustomFactoryEnd(

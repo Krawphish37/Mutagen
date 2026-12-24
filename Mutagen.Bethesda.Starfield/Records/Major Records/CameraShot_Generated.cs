@@ -155,7 +155,8 @@ namespace Mutagen.Bethesda.Starfield
         public Single TimeMultiplierTarget { get; set; } = default(Single);
         #endregion
         #region TimeMultiplierGlobal
-        public Single TimeMultiplierGlobal { get; set; } = default(Single);
+        public static readonly Single TimeMultiplierGlobalDefault = 1f;
+        public Single TimeMultiplierGlobal { get; set; } = TimeMultiplierGlobalDefault;
         #endregion
         #region MaxTime
         public Single MaxTime { get; set; } = default(Single);
@@ -1779,7 +1780,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Flags = default(CameraShot.Flag);
             item.TimeMultiplierPlayer = default(Single);
             item.TimeMultiplierTarget = default(Single);
-            item.TimeMultiplierGlobal = default(Single);
+            item.TimeMultiplierGlobal = CameraShot.TimeMultiplierGlobalDefault;
             item.MaxTime = default(Single);
             item.MinTime = default(Single);
             item.TargetPercentBetweenActors = default(Single);
@@ -3285,7 +3286,7 @@ namespace Mutagen.Bethesda.Starfield
         #region TimeMultiplierGlobal
         private int _TimeMultiplierGlobalLocation => _DATALocation!.Value.Min + 0x18;
         private bool _TimeMultiplierGlobal_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _TimeMultiplierGlobalLocation + 1 >= 4;
-        public Single TimeMultiplierGlobal => _TimeMultiplierGlobal_IsSet ? _recordData.Slice(_TimeMultiplierGlobalLocation, 4).Float() : default(Single);
+        public Single TimeMultiplierGlobal => _TimeMultiplierGlobal_IsSet ? _recordData.Slice(_TimeMultiplierGlobalLocation, 4).Float() : CameraShot.TimeMultiplierGlobalDefault;
         #endregion
         #region MaxTime
         private int _MaxTimeLocation => _DATALocation!.Value.Min + 0x1C;

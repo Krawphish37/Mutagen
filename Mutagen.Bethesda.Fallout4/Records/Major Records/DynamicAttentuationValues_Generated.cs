@@ -58,10 +58,12 @@ namespace Mutagen.Bethesda.Fallout4
         public Single FadeInDistanceEnd { get; set; } = default(Single);
         #endregion
         #region FadeOutDistanceStart
-        public Single FadeOutDistanceStart { get; set; } = default(Single);
+        public static readonly Single FadeOutDistanceStartDefault = 700f;
+        public Single FadeOutDistanceStart { get; set; } = FadeOutDistanceStartDefault;
         #endregion
         #region FadeOutDistanceEnd
-        public Single FadeOutDistanceEnd { get; set; } = default(Single);
+        public static readonly Single FadeOutDistanceEndDefault = 4000f;
+        public Single FadeOutDistanceEnd { get; set; } = FadeOutDistanceEndDefault;
         #endregion
         #region FadeInCurveValue1
         public Byte FadeInCurveValue1 { get; set; } = default(Byte);
@@ -1083,8 +1085,8 @@ namespace Mutagen.Bethesda.Fallout4
             ClearPartial();
             item.FadeInDistanceStart = default(Single);
             item.FadeInDistanceEnd = default(Single);
-            item.FadeOutDistanceStart = default(Single);
-            item.FadeOutDistanceEnd = default(Single);
+            item.FadeOutDistanceStart = DynamicAttentuationValues.FadeOutDistanceStartDefault;
+            item.FadeOutDistanceEnd = DynamicAttentuationValues.FadeOutDistanceEndDefault;
             item.FadeInCurveValue1 = default(Byte);
             item.FadeInCurveValue2 = default(Byte);
             item.FadeInCurveValue3 = default(Byte);

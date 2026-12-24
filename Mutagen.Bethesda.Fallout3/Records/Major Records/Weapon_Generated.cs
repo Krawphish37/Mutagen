@@ -672,8 +672,9 @@ namespace Mutagen.Bethesda.Fallout3
         public Single LimbDamageMult { get; set; } = default(Single);
         #endregion
         #region ResistType
+        public static readonly Int32 ResistTypeDefault = -1;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Int32 _ResistType;
+        private Int32 _ResistType = ResistTypeDefault;
         public Int32 ResistType
         {
             get => this._ResistType;
@@ -699,8 +700,9 @@ namespace Mutagen.Bethesda.Fallout3
         }
         #endregion
         #region SemiAutomaticFireDelayMin
+        public static readonly Single SemiAutomaticFireDelayMinDefault = 0.1f;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _SemiAutomaticFireDelayMin;
+        private Single _SemiAutomaticFireDelayMin = SemiAutomaticFireDelayMinDefault;
         public Single SemiAutomaticFireDelayMin
         {
             get => this._SemiAutomaticFireDelayMin;
@@ -713,8 +715,9 @@ namespace Mutagen.Bethesda.Fallout3
         }
         #endregion
         #region SemiAutomaticFireDelayMax
+        public static readonly Single SemiAutomaticFireDelayMaxDefault = 0.5f;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _SemiAutomaticFireDelayMax;
+        private Single _SemiAutomaticFireDelayMax = SemiAutomaticFireDelayMaxDefault;
         public Single SemiAutomaticFireDelayMax
         {
             get => this._SemiAutomaticFireDelayMax;
@@ -5212,7 +5215,7 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 passed = Weapon.DNAMDataType.Break0 | Weapon.DNAMDataType.Break1 | Weapon.DNAMDataType.Break2 | Weapon.DNAMDataType.Break3 | Weapon.DNAMDataType.Break4;
             }
-            else if (this.PowerAttackAnimationOverride != PowerAttackAnimationOverrideDefault
+            else if ((this.PowerAttackAnimationOverride != PowerAttackAnimationOverrideDefault && this.PowerAttackAnimationOverride != default(Weapon.PowerAttackAnim))
                 || this.StrengthReq != default)
             {
                 passed = Weapon.DNAMDataType.Break0 | Weapon.DNAMDataType.Break1 | Weapon.DNAMDataType.Break2 | Weapon.DNAMDataType.Break3;
@@ -5228,12 +5231,12 @@ namespace Mutagen.Bethesda.Fallout3
                 passed = Weapon.DNAMDataType.Break0 | Weapon.DNAMDataType.Break1 | Weapon.DNAMDataType.Break2;
             }
             else if (this.SightUsage != default
-                || this.SemiAutomaticFireDelayMin != default
-                || this.SemiAutomaticFireDelayMax != default)
+                || this.SemiAutomaticFireDelayMin != SemiAutomaticFireDelayMinDefault
+                || this.SemiAutomaticFireDelayMax != SemiAutomaticFireDelayMaxDefault)
             {
                 passed = Weapon.DNAMDataType.Break0 | Weapon.DNAMDataType.Break1;
             }
-            else if (this.ResistType != default)
+            else if (this.ResistType != ResistTypeDefault)
             {
                 passed = Weapon.DNAMDataType.Break0;
             }
@@ -6234,10 +6237,10 @@ namespace Mutagen.Bethesda.Fallout3
             item.RumblePattern = default(Weapon.WeaponRumblePattern);
             item.RumbleWavelength = default(Single);
             item.LimbDamageMult = default(Single);
-            item.ResistType = default(Int32);
+            item.ResistType = Weapon.ResistTypeDefault;
             item.SightUsage = default(Single);
-            item.SemiAutomaticFireDelayMin = default(Single);
-            item.SemiAutomaticFireDelayMax = default(Single);
+            item.SemiAutomaticFireDelayMin = Weapon.SemiAutomaticFireDelayMinDefault;
+            item.SemiAutomaticFireDelayMax = Weapon.SemiAutomaticFireDelayMaxDefault;
             item.DnamUnknownFloat = default(Single);
             item.EffectMod1 = default(Weapon.ModEffect);
             item.EffectMod2 = default(Weapon.ModEffect);
@@ -9482,7 +9485,7 @@ namespace Mutagen.Bethesda.Fallout3
                                 || item.ValueAMod1 != default
                                 || item.ValueAMod2 != default
                                 || item.ValueAMod3 != default
-                                || item.PowerAttackAnimationOverride != Weapon.PowerAttackAnimationOverrideDefault
+                                || item.PowerAttackAnimationOverride != Weapon.PowerAttackAnimationOverrideDefault && item.PowerAttackAnimationOverride != default(Weapon.PowerAttackAnim)
                                 || item.StrengthReq != default
                                 || item.DnamUnknown1 != default
                                 || item.ReloadAnimationMod != default
@@ -10550,7 +10553,10 @@ namespace Mutagen.Bethesda.Fallout3
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
-                        item.PowerAttackAnimationOverride = Weapon.PowerAttackAnimationOverrideDefault;
+                        item.ResistType = Weapon.ResistTypeDefault;
+                        item.SemiAutomaticFireDelayMin = Weapon.SemiAutomaticFireDelayMinDefault;
+                        item.SemiAutomaticFireDelayMax = Weapon.SemiAutomaticFireDelayMaxDefault;
+                        item.PowerAttackAnimationOverride = default(Weapon.PowerAttackAnim);
                         item.DNAMDataTypeState |= Weapon.DNAMDataType.Break0;
                         item.DNAMDataTypeState |= Weapon.DNAMDataType.Break1;
                         item.DNAMDataTypeState |= Weapon.DNAMDataType.Break2;
@@ -10567,7 +10573,9 @@ namespace Mutagen.Bethesda.Fallout3
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
-                        item.PowerAttackAnimationOverride = Weapon.PowerAttackAnimationOverrideDefault;
+                        item.SemiAutomaticFireDelayMin = Weapon.SemiAutomaticFireDelayMinDefault;
+                        item.SemiAutomaticFireDelayMax = Weapon.SemiAutomaticFireDelayMaxDefault;
+                        item.PowerAttackAnimationOverride = default(Weapon.PowerAttackAnim);
                         item.DNAMDataTypeState |= Weapon.DNAMDataType.Break1;
                         item.DNAMDataTypeState |= Weapon.DNAMDataType.Break2;
                         item.DNAMDataTypeState |= Weapon.DNAMDataType.Break3;
@@ -10591,7 +10599,7 @@ namespace Mutagen.Bethesda.Fallout3
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
-                        item.PowerAttackAnimationOverride = Weapon.PowerAttackAnimationOverrideDefault;
+                        item.PowerAttackAnimationOverride = default(Weapon.PowerAttackAnim);
                         item.DNAMDataTypeState |= Weapon.DNAMDataType.Break2;
                         item.DNAMDataTypeState |= Weapon.DNAMDataType.Break3;
                         item.DNAMDataTypeState |= Weapon.DNAMDataType.Break4;
@@ -10636,7 +10644,7 @@ namespace Mutagen.Bethesda.Fallout3
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
-                        item.PowerAttackAnimationOverride = Weapon.PowerAttackAnimationOverrideDefault;
+                        item.PowerAttackAnimationOverride = default(Weapon.PowerAttackAnim);
                         item.DNAMDataTypeState |= Weapon.DNAMDataType.Break3;
                         item.DNAMDataTypeState |= Weapon.DNAMDataType.Break4;
                         item.DNAMDataTypeState |= Weapon.DNAMDataType.Break5;
@@ -11259,7 +11267,7 @@ namespace Mutagen.Bethesda.Fallout3
         #region ResistType
         private int _ResistTypeLocation => _DNAMLocation!.Value.Min + 0x78;
         private bool _ResistType_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break0) && _DNAMLocation!.Value.Max - _ResistTypeLocation + 1 >= 4;
-        public Int32 ResistType => _ResistType_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_ResistTypeLocation, 4)) : default(Int32);
+        public Int32 ResistType => _ResistType_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_ResistTypeLocation, 4)) : Weapon.ResistTypeDefault;
         #endregion
         #region SightUsage
         private int _SightUsageLocation => _DNAMLocation!.Value.Min + 0x7C;
@@ -11269,12 +11277,12 @@ namespace Mutagen.Bethesda.Fallout3
         #region SemiAutomaticFireDelayMin
         private int _SemiAutomaticFireDelayMinLocation => _DNAMLocation!.Value.Min + 0x80;
         private bool _SemiAutomaticFireDelayMin_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break1) && _DNAMLocation!.Value.Max - _SemiAutomaticFireDelayMinLocation + 1 >= 4;
-        public Single SemiAutomaticFireDelayMin => _SemiAutomaticFireDelayMin_IsSet ? _recordData.Slice(_SemiAutomaticFireDelayMinLocation, 4).Float() : default(Single);
+        public Single SemiAutomaticFireDelayMin => _SemiAutomaticFireDelayMin_IsSet ? _recordData.Slice(_SemiAutomaticFireDelayMinLocation, 4).Float() : Weapon.SemiAutomaticFireDelayMinDefault;
         #endregion
         #region SemiAutomaticFireDelayMax
         private int _SemiAutomaticFireDelayMaxLocation => _DNAMLocation!.Value.Min + 0x84;
         private bool _SemiAutomaticFireDelayMax_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break1) && _DNAMLocation!.Value.Max - _SemiAutomaticFireDelayMaxLocation + 1 >= 4;
-        public Single SemiAutomaticFireDelayMax => _SemiAutomaticFireDelayMax_IsSet ? _recordData.Slice(_SemiAutomaticFireDelayMaxLocation, 4).Float() : default(Single);
+        public Single SemiAutomaticFireDelayMax => _SemiAutomaticFireDelayMax_IsSet ? _recordData.Slice(_SemiAutomaticFireDelayMaxLocation, 4).Float() : Weapon.SemiAutomaticFireDelayMaxDefault;
         #endregion
         #region DnamUnknownFloat
         private int _DnamUnknownFloatLocation => _DNAMLocation!.Value.Min + 0x88;
@@ -11314,7 +11322,7 @@ namespace Mutagen.Bethesda.Fallout3
         #region PowerAttackAnimationOverride
         private int _PowerAttackAnimationOverrideLocation => _DNAMLocation!.Value.Min + 0xA4;
         private bool _PowerAttackAnimationOverride_IsSet => _DNAMLocation.HasValue && !DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break3) && _DNAMLocation!.Value.Max - _PowerAttackAnimationOverrideLocation + 1 >= 4;
-        public Weapon.PowerAttackAnim PowerAttackAnimationOverride => _PowerAttackAnimationOverride_IsSet ? (Weapon.PowerAttackAnim)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_PowerAttackAnimationOverrideLocation, 0x4)) : Weapon.PowerAttackAnimationOverrideDefault;
+        public Weapon.PowerAttackAnim PowerAttackAnimationOverride => _PowerAttackAnimationOverride_IsSet ? (Weapon.PowerAttackAnim)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_PowerAttackAnimationOverrideLocation, 0x4)) : _DNAMLocation.HasValue ? default(Weapon.PowerAttackAnim) : Weapon.PowerAttackAnimationOverrideDefault;
         #endregion
         #region StrengthReq
         private int _StrengthReqLocation => _DNAMLocation!.Value.Min + 0xA8;

@@ -3447,7 +3447,7 @@ namespace Mutagen.Bethesda.Oblivion
                     parent: curContext,
                     getOrAddAsOverride: (m, r) =>
                     {
-                        var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                        var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                         var ret = parent.Persistent.FirstOrDefault(x => x.FormKey == r.FormKey);
                         if (ret != null) return ret;
                         ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
@@ -3457,7 +3457,7 @@ namespace Mutagen.Bethesda.Oblivion
                     duplicateInto: (m, r, e, f) =>
                     {
                         var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                        getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
+                        getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
                         return dup;
                     });
             }
@@ -3469,7 +3469,7 @@ namespace Mutagen.Bethesda.Oblivion
                     parent: curContext,
                     getOrAddAsOverride: (m, r) =>
                     {
-                        var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                        var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                         var ret = parent.Temporary.FirstOrDefault(x => x.FormKey == r.FormKey);
                         if (ret != null) return ret;
                         ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
@@ -3479,7 +3479,7 @@ namespace Mutagen.Bethesda.Oblivion
                     duplicateInto: (m, r, e, f) =>
                     {
                         var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                        getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
+                        getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
                         return dup;
                     });
             }
@@ -3491,7 +3491,7 @@ namespace Mutagen.Bethesda.Oblivion
                     parent: curContext,
                     getOrAddAsOverride: (m, r) =>
                     {
-                        var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                        var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                         var ret = parent.VisibleWhenDistant.FirstOrDefault(x => x.FormKey == r.FormKey);
                         if (ret != null) return ret;
                         ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
@@ -3501,7 +3501,7 @@ namespace Mutagen.Bethesda.Oblivion
                     duplicateInto: (m, r, e, f) =>
                     {
                         var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                        getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).VisibleWhenDistant.Add(dup);
+                        getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).VisibleWhenDistant.Add(dup);
                         return dup;
                     });
             }
@@ -3514,7 +3514,7 @@ namespace Mutagen.Bethesda.Oblivion
                         parent: curContext,
                         getOrAddAsOverride: (m, r) =>
                         {
-                            var baseRec = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                            var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                             if (baseRec.Landscape != null) return baseRec.Landscape;
                             var copy = r.DeepCopy(ModContextExt.LandscapeCopyMask);
                             baseRec.Landscape = copy;
@@ -3522,7 +3522,7 @@ namespace Mutagen.Bethesda.Oblivion
                         },
                         duplicateInto: (m, r, e, f) =>
                         {
-                            var baseRec = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                            var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                             var dupRec = r.Duplicate(f ?? m.GetNextFormKey(e), ModContextExt.LandscapeCopyMask);
                             baseRec.Landscape = dupRec;
                             return dupRec;
@@ -3538,7 +3538,7 @@ namespace Mutagen.Bethesda.Oblivion
                         parent: curContext,
                         getOrAddAsOverride: (m, r) =>
                         {
-                            var baseRec = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                            var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                             if (baseRec.PathGrid != null) return baseRec.PathGrid;
                             var copy = r.DeepCopy(ModContextExt.PathGridCopyMask);
                             baseRec.PathGrid = copy;
@@ -3546,7 +3546,7 @@ namespace Mutagen.Bethesda.Oblivion
                         },
                         duplicateInto: (m, r, e, f) =>
                         {
-                            var baseRec = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                            var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                             var dupRec = r.Duplicate(f ?? m.GetNextFormKey(e), ModContextExt.PathGridCopyMask);
                             baseRec.PathGrid = dupRec;
                             return dupRec;
@@ -3612,7 +3612,7 @@ namespace Mutagen.Bethesda.Oblivion
                             parent: curContext,
                             getOrAddAsOverride: (m, r) =>
                             {
-                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                 var ret = parent.Persistent.FirstOrDefault(x => x.FormKey == r.FormKey);
                                 if (ret != null) return ret;
                                 ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
@@ -3622,7 +3622,7 @@ namespace Mutagen.Bethesda.Oblivion
                             duplicateInto: (m, r, e, f) =>
                             {
                                 var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
+                                getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
                                 return dup;
                             });
                     }
@@ -3634,7 +3634,7 @@ namespace Mutagen.Bethesda.Oblivion
                             parent: curContext,
                             getOrAddAsOverride: (m, r) =>
                             {
-                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                 var ret = parent.Temporary.FirstOrDefault(x => x.FormKey == r.FormKey);
                                 if (ret != null) return ret;
                                 ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
@@ -3644,7 +3644,7 @@ namespace Mutagen.Bethesda.Oblivion
                             duplicateInto: (m, r, e, f) =>
                             {
                                 var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
+                                getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
                                 return dup;
                             });
                     }
@@ -3656,7 +3656,7 @@ namespace Mutagen.Bethesda.Oblivion
                             parent: curContext,
                             getOrAddAsOverride: (m, r) =>
                             {
-                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                 var ret = parent.VisibleWhenDistant.FirstOrDefault(x => x.FormKey == r.FormKey);
                                 if (ret != null) return ret;
                                 ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
@@ -3666,7 +3666,7 @@ namespace Mutagen.Bethesda.Oblivion
                             duplicateInto: (m, r, e, f) =>
                             {
                                 var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).VisibleWhenDistant.Add(dup);
+                                getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).VisibleWhenDistant.Add(dup);
                                 return dup;
                             });
                     }
@@ -3684,7 +3684,7 @@ namespace Mutagen.Bethesda.Oblivion
                                 parent: curContext,
                                 getOrAddAsOverride: (m, r) =>
                                 {
-                                    var baseRec = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                    var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                     if (baseRec.Landscape != null) return baseRec.Landscape;
                                     var copy = r.DeepCopy(ModContextExt.LandscapeCopyMask);
                                     baseRec.Landscape = copy;
@@ -3692,7 +3692,7 @@ namespace Mutagen.Bethesda.Oblivion
                                 },
                                 duplicateInto: (m, r, e, f) =>
                                 {
-                                    var baseRec = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                    var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                     var dupRec = r.Duplicate(f ?? m.GetNextFormKey(e), ModContextExt.LandscapeCopyMask);
                                     baseRec.Landscape = dupRec;
                                     return dupRec;
@@ -3707,7 +3707,7 @@ namespace Mutagen.Bethesda.Oblivion
                             parent: curContext,
                             getOrAddAsOverride: (m, r) =>
                             {
-                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                 var ret = parent.Persistent.FirstOrDefault(x => x.FormKey == r.FormKey);
                                 if (ret != null) return ret;
                                 ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
@@ -3717,7 +3717,7 @@ namespace Mutagen.Bethesda.Oblivion
                             duplicateInto: (m, r, e, f) =>
                             {
                                 var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
+                                getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
                                 return dup;
                             });
                     }
@@ -3729,7 +3729,7 @@ namespace Mutagen.Bethesda.Oblivion
                             parent: curContext,
                             getOrAddAsOverride: (m, r) =>
                             {
-                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                 var ret = parent.Temporary.FirstOrDefault(x => x.FormKey == r.FormKey);
                                 if (ret != null) return ret;
                                 ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
@@ -3739,7 +3739,7 @@ namespace Mutagen.Bethesda.Oblivion
                             duplicateInto: (m, r, e, f) =>
                             {
                                 var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
+                                getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
                                 return dup;
                             });
                     }
@@ -3751,7 +3751,7 @@ namespace Mutagen.Bethesda.Oblivion
                             parent: curContext,
                             getOrAddAsOverride: (m, r) =>
                             {
-                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                 var ret = parent.VisibleWhenDistant.FirstOrDefault(x => x.FormKey == r.FormKey);
                                 if (ret != null) return ret;
                                 ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
@@ -3761,7 +3761,7 @@ namespace Mutagen.Bethesda.Oblivion
                             duplicateInto: (m, r, e, f) =>
                             {
                                 var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).VisibleWhenDistant.Add(dup);
+                                getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).VisibleWhenDistant.Add(dup);
                                 return dup;
                             });
                     }
@@ -3779,7 +3779,7 @@ namespace Mutagen.Bethesda.Oblivion
                                 parent: curContext,
                                 getOrAddAsOverride: (m, r) =>
                                 {
-                                    var baseRec = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                    var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                     if (baseRec.PathGrid != null) return baseRec.PathGrid;
                                     var copy = r.DeepCopy(ModContextExt.PathGridCopyMask);
                                     baseRec.PathGrid = copy;
@@ -3787,7 +3787,7 @@ namespace Mutagen.Bethesda.Oblivion
                                 },
                                 duplicateInto: (m, r, e, f) =>
                                 {
-                                    var baseRec = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                    var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                     var dupRec = r.Duplicate(f ?? m.GetNextFormKey(e), ModContextExt.PathGridCopyMask);
                                     baseRec.PathGrid = dupRec;
                                     return dupRec;
@@ -3807,7 +3807,7 @@ namespace Mutagen.Bethesda.Oblivion
                             parent: curContext,
                             getOrAddAsOverride: (m, r) =>
                             {
-                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                 var ret = parent.Persistent.FirstOrDefault(x => x.FormKey == r.FormKey);
                                 if (ret != null) return ret;
                                 ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
@@ -3817,7 +3817,7 @@ namespace Mutagen.Bethesda.Oblivion
                             duplicateInto: (m, r, e, f) =>
                             {
                                 var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
+                                getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
                                 return dup;
                             });
                     }
@@ -3829,7 +3829,7 @@ namespace Mutagen.Bethesda.Oblivion
                             parent: curContext,
                             getOrAddAsOverride: (m, r) =>
                             {
-                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                 var ret = parent.Temporary.FirstOrDefault(x => x.FormKey == r.FormKey);
                                 if (ret != null) return ret;
                                 ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
@@ -3839,7 +3839,7 @@ namespace Mutagen.Bethesda.Oblivion
                             duplicateInto: (m, r, e, f) =>
                             {
                                 var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
+                                getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
                                 return dup;
                             });
                     }
@@ -3851,7 +3851,7 @@ namespace Mutagen.Bethesda.Oblivion
                             parent: curContext,
                             getOrAddAsOverride: (m, r) =>
                             {
-                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                 var ret = parent.VisibleWhenDistant.FirstOrDefault(x => x.FormKey == r.FormKey);
                                 if (ret != null) return ret;
                                 ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
@@ -3861,7 +3861,7 @@ namespace Mutagen.Bethesda.Oblivion
                             duplicateInto: (m, r, e, f) =>
                             {
                                 var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).VisibleWhenDistant.Add(dup);
+                                getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).VisibleWhenDistant.Add(dup);
                                 return dup;
                             });
                     }
@@ -3878,7 +3878,7 @@ namespace Mutagen.Bethesda.Oblivion
                             parent: curContext,
                             getOrAddAsOverride: (m, r) =>
                             {
-                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                 var ret = parent.Persistent.FirstOrDefault(x => x.FormKey == r.FormKey);
                                 if (ret != null) return ret;
                                 ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
@@ -3888,7 +3888,7 @@ namespace Mutagen.Bethesda.Oblivion
                             duplicateInto: (m, r, e, f) =>
                             {
                                 var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
+                                getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
                                 return dup;
                             });
                     }
@@ -3900,7 +3900,7 @@ namespace Mutagen.Bethesda.Oblivion
                             parent: curContext,
                             getOrAddAsOverride: (m, r) =>
                             {
-                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                 var ret = parent.Temporary.FirstOrDefault(x => x.FormKey == r.FormKey);
                                 if (ret != null) return ret;
                                 ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
@@ -3910,7 +3910,7 @@ namespace Mutagen.Bethesda.Oblivion
                             duplicateInto: (m, r, e, f) =>
                             {
                                 var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
+                                getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
                                 return dup;
                             });
                     }
@@ -3922,7 +3922,7 @@ namespace Mutagen.Bethesda.Oblivion
                             parent: curContext,
                             getOrAddAsOverride: (m, r) =>
                             {
-                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                 var ret = parent.VisibleWhenDistant.FirstOrDefault(x => x.FormKey == r.FormKey);
                                 if (ret != null) return ret;
                                 ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
@@ -3932,7 +3932,7 @@ namespace Mutagen.Bethesda.Oblivion
                             duplicateInto: (m, r, e, f) =>
                             {
                                 var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).VisibleWhenDistant.Add(dup);
+                                getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).VisibleWhenDistant.Add(dup);
                                 return dup;
                             });
                     }
@@ -3949,7 +3949,7 @@ namespace Mutagen.Bethesda.Oblivion
                             parent: curContext,
                             getOrAddAsOverride: (m, r) =>
                             {
-                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                 var ret = parent.Persistent.FirstOrDefault(x => x.FormKey == r.FormKey);
                                 if (ret != null) return ret;
                                 ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
@@ -3959,7 +3959,7 @@ namespace Mutagen.Bethesda.Oblivion
                             duplicateInto: (m, r, e, f) =>
                             {
                                 var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
+                                getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).Persistent.Add(dup);
                                 return dup;
                             });
                     }
@@ -3971,7 +3971,7 @@ namespace Mutagen.Bethesda.Oblivion
                             parent: curContext,
                             getOrAddAsOverride: (m, r) =>
                             {
-                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                 var ret = parent.Temporary.FirstOrDefault(x => x.FormKey == r.FormKey);
                                 if (ret != null) return ret;
                                 ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
@@ -3981,7 +3981,7 @@ namespace Mutagen.Bethesda.Oblivion
                             duplicateInto: (m, r, e, f) =>
                             {
                                 var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
+                                getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).Temporary.Add(dup);
                                 return dup;
                             });
                     }
@@ -3993,7 +3993,7 @@ namespace Mutagen.Bethesda.Oblivion
                             parent: curContext,
                             getOrAddAsOverride: (m, r) =>
                             {
-                                var parent = getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey));
+                                var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey));
                                 var ret = parent.VisibleWhenDistant.FirstOrDefault(x => x.FormKey == r.FormKey);
                                 if (ret != null) return ret;
                                 ret = (IPlaced)((IPlacedGetter)r).DeepCopy();
@@ -4003,7 +4003,7 @@ namespace Mutagen.Bethesda.Oblivion
                             duplicateInto: (m, r, e, f) =>
                             {
                                 var dup = (IPlaced)((IPlacedGetter)r).Duplicate(f ?? m.GetNextFormKey(e));
-                                getOrAddAsOverride(m, linkCache.Resolve<ICellGetter>(obj.FormKey)).VisibleWhenDistant.Add(dup);
+                                getOrAddAsOverride(m, linkCache.ResolveWhole<ICellGetter>(obj.FormKey)).VisibleWhenDistant.Add(dup);
                                 return dup;
                             });
                     }

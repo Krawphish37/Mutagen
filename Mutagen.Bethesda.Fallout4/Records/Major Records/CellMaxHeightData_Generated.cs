@@ -1134,6 +1134,7 @@ namespace Mutagen.Bethesda.Fallout4
             Mutagen.Bethesda.Plugins.Binary.Translations.Array2dBinaryTranslation<Byte>.Instance.Write(
                 writer: writer,
                 items: item.HeightMap,
+                columnsFirst: true,
                 transl: ByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write);
         }
 
@@ -1183,6 +1184,7 @@ namespace Mutagen.Bethesda.Fallout4
                 Mutagen.Bethesda.Plugins.Binary.Translations.Array2dBinaryTranslation<Byte>.Instance.Parse(
                     reader: frame,
                     size: CellMaxHeightData.HeightMapFixedSize,
+                    columnsFirst: true,
                     transl: ByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
@@ -1257,7 +1259,8 @@ namespace Mutagen.Bethesda.Fallout4
             package: _package,
             itemLength: 1,
             size: CellMaxHeightData.HeightMapFixedSize,
-            getter: (s, p) => s[0]);
+            getter: (s, p) => s[0],
+            columnsFirst: true);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,

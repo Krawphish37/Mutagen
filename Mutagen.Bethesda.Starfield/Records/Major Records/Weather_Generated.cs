@@ -332,7 +332,8 @@ namespace Mutagen.Bethesda.Starfield
         public Percent ThunderLightningEndFadeOut { get; set; } = default(Percent);
         #endregion
         #region ThunderLightningFrequency
-        public Percent ThunderLightningFrequency { get; set; } = default(Percent);
+        public static readonly Percent ThunderLightningFrequencyDefault = Percent.One;
+        public Percent ThunderLightningFrequency { get; set; } = ThunderLightningFrequencyDefault;
         #endregion
         #region Flags
         public Weather.Flag Flags { get; set; } = default(Weather.Flag);
@@ -4219,7 +4220,7 @@ namespace Mutagen.Bethesda.Starfield
             item.PrecipitationEndFadeOut = default(Percent);
             item.ThunderLightningBeginFadeIn = default(Percent);
             item.ThunderLightningEndFadeOut = default(Percent);
-            item.ThunderLightningFrequency = default(Percent);
+            item.ThunderLightningFrequency = Weather.ThunderLightningFrequencyDefault;
             item.Flags = default(Weather.Flag);
             item.LightningColor = default(Color);
             item.VisualEffectBegin = default(Percent);
@@ -8038,7 +8039,7 @@ namespace Mutagen.Bethesda.Starfield
         #region ThunderLightningFrequency
         private int _ThunderLightningFrequencyLocation => _DATALocation!.Value.Min + 0xA;
         private bool _ThunderLightningFrequency_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ThunderLightningFrequencyLocation + 1 >= 1;
-        public Percent ThunderLightningFrequency => _ThunderLightningFrequency_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_ThunderLightningFrequencyLocation, 1), FloatIntegerType.Byte) : default(Percent);
+        public Percent ThunderLightningFrequency => _ThunderLightningFrequency_IsSet ? PercentBinaryTranslation.GetPercent(_recordData.Slice(_ThunderLightningFrequencyLocation, 1), FloatIntegerType.Byte) : Weather.ThunderLightningFrequencyDefault;
         #endregion
         #region Flags
         private int _FlagsLocation => _DATALocation!.Value.Min + 0xB;

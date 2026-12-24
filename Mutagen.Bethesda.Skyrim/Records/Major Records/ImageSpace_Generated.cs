@@ -54,17 +54,6 @@ namespace Mutagen.Bethesda.Skyrim
         partial void CustomCtor();
         #endregion
 
-        #region ENAM
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        protected MemorySlice<Byte>? _ENAM;
-        public MemorySlice<Byte>? ENAM
-        {
-            get => this._ENAM;
-            set => this._ENAM = value;
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte>? IImageSpaceGetter.ENAM => this.ENAM;
-        #endregion
         #region Hdr
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         private ImageSpaceHdr? _Hdr;
@@ -134,7 +123,6 @@ namespace Mutagen.Bethesda.Skyrim
             public Mask(TItem initialValue)
             : base(initialValue)
             {
-                this.ENAM = initialValue;
                 this.Hdr = new MaskItem<TItem, ImageSpaceHdr.Mask<TItem>?>(initialValue, new ImageSpaceHdr.Mask<TItem>(initialValue));
                 this.Cinematic = new MaskItem<TItem, ImageSpaceCinematic.Mask<TItem>?>(initialValue, new ImageSpaceCinematic.Mask<TItem>(initialValue));
                 this.Tint = new MaskItem<TItem, ImageSpaceTint.Mask<TItem>?>(initialValue, new ImageSpaceTint.Mask<TItem>(initialValue));
@@ -152,7 +140,6 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem FormVersion,
                 TItem Version2,
                 TItem SkyrimMajorRecordFlags,
-                TItem ENAM,
                 TItem Hdr,
                 TItem Cinematic,
                 TItem Tint,
@@ -169,7 +156,6 @@ namespace Mutagen.Bethesda.Skyrim
                 Version2: Version2,
                 SkyrimMajorRecordFlags: SkyrimMajorRecordFlags)
             {
-                this.ENAM = ENAM;
                 this.Hdr = new MaskItem<TItem, ImageSpaceHdr.Mask<TItem>?>(Hdr, new ImageSpaceHdr.Mask<TItem>(Hdr));
                 this.Cinematic = new MaskItem<TItem, ImageSpaceCinematic.Mask<TItem>?>(Cinematic, new ImageSpaceCinematic.Mask<TItem>(Cinematic));
                 this.Tint = new MaskItem<TItem, ImageSpaceTint.Mask<TItem>?>(Tint, new ImageSpaceTint.Mask<TItem>(Tint));
@@ -185,7 +171,6 @@ namespace Mutagen.Bethesda.Skyrim
             #endregion
 
             #region Members
-            public TItem ENAM;
             public MaskItem<TItem, ImageSpaceHdr.Mask<TItem>?>? Hdr { get; set; }
             public MaskItem<TItem, ImageSpaceCinematic.Mask<TItem>?>? Cinematic { get; set; }
             public MaskItem<TItem, ImageSpaceTint.Mask<TItem>?>? Tint { get; set; }
@@ -203,7 +188,6 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
-                if (!object.Equals(this.ENAM, rhs.ENAM)) return false;
                 if (!object.Equals(this.Hdr, rhs.Hdr)) return false;
                 if (!object.Equals(this.Cinematic, rhs.Cinematic)) return false;
                 if (!object.Equals(this.Tint, rhs.Tint)) return false;
@@ -213,7 +197,6 @@ namespace Mutagen.Bethesda.Skyrim
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.ENAM);
                 hash.Add(this.Hdr);
                 hash.Add(this.Cinematic);
                 hash.Add(this.Tint);
@@ -228,7 +211,6 @@ namespace Mutagen.Bethesda.Skyrim
             public override bool All(Func<TItem, bool> eval)
             {
                 if (!base.All(eval)) return false;
-                if (!eval(this.ENAM)) return false;
                 if (Hdr != null)
                 {
                     if (!eval(this.Hdr.Overall)) return false;
@@ -257,7 +239,6 @@ namespace Mutagen.Bethesda.Skyrim
             public override bool Any(Func<TItem, bool> eval)
             {
                 if (base.Any(eval)) return true;
-                if (eval(this.ENAM)) return true;
                 if (Hdr != null)
                 {
                     if (eval(this.Hdr.Overall)) return true;
@@ -293,7 +274,6 @@ namespace Mutagen.Bethesda.Skyrim
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 base.Translate_InternalFill(obj, eval);
-                obj.ENAM = eval(this.ENAM);
                 obj.Hdr = this.Hdr == null ? null : new MaskItem<R, ImageSpaceHdr.Mask<R>?>(eval(this.Hdr.Overall), this.Hdr.Specific?.Translate(eval));
                 obj.Cinematic = this.Cinematic == null ? null : new MaskItem<R, ImageSpaceCinematic.Mask<R>?>(eval(this.Cinematic.Overall), this.Cinematic.Specific?.Translate(eval));
                 obj.Tint = this.Tint == null ? null : new MaskItem<R, ImageSpaceTint.Mask<R>?>(eval(this.Tint.Overall), this.Tint.Specific?.Translate(eval));
@@ -316,10 +296,6 @@ namespace Mutagen.Bethesda.Skyrim
                 sb.AppendLine($"{nameof(ImageSpace.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.ENAM ?? true)
-                    {
-                        sb.AppendItem(ENAM, "ENAM");
-                    }
                     if (printMask?.Hdr?.Overall ?? true)
                     {
                         Hdr?.Print(sb);
@@ -347,7 +323,6 @@ namespace Mutagen.Bethesda.Skyrim
             IErrorMask<ErrorMask>
         {
             #region Members
-            public Exception? ENAM;
             public MaskItem<Exception?, ImageSpaceHdr.ErrorMask?>? Hdr;
             public MaskItem<Exception?, ImageSpaceCinematic.ErrorMask?>? Cinematic;
             public MaskItem<Exception?, ImageSpaceTint.ErrorMask?>? Tint;
@@ -360,8 +335,6 @@ namespace Mutagen.Bethesda.Skyrim
                 ImageSpace_FieldIndex enu = (ImageSpace_FieldIndex)index;
                 switch (enu)
                 {
-                    case ImageSpace_FieldIndex.ENAM:
-                        return ENAM;
                     case ImageSpace_FieldIndex.Hdr:
                         return Hdr;
                     case ImageSpace_FieldIndex.Cinematic:
@@ -380,9 +353,6 @@ namespace Mutagen.Bethesda.Skyrim
                 ImageSpace_FieldIndex enu = (ImageSpace_FieldIndex)index;
                 switch (enu)
                 {
-                    case ImageSpace_FieldIndex.ENAM:
-                        this.ENAM = ex;
-                        break;
                     case ImageSpace_FieldIndex.Hdr:
                         this.Hdr = new MaskItem<Exception?, ImageSpaceHdr.ErrorMask?>(ex, null);
                         break;
@@ -406,9 +376,6 @@ namespace Mutagen.Bethesda.Skyrim
                 ImageSpace_FieldIndex enu = (ImageSpace_FieldIndex)index;
                 switch (enu)
                 {
-                    case ImageSpace_FieldIndex.ENAM:
-                        this.ENAM = (Exception?)obj;
-                        break;
                     case ImageSpace_FieldIndex.Hdr:
                         this.Hdr = (MaskItem<Exception?, ImageSpaceHdr.ErrorMask?>?)obj;
                         break;
@@ -430,7 +397,6 @@ namespace Mutagen.Bethesda.Skyrim
             public override bool IsInError()
             {
                 if (Overall != null) return true;
-                if (ENAM != null) return true;
                 if (Hdr != null) return true;
                 if (Cinematic != null) return true;
                 if (Tint != null) return true;
@@ -461,9 +427,6 @@ namespace Mutagen.Bethesda.Skyrim
             protected override void PrintFillInternal(StructuredStringBuilder sb)
             {
                 base.PrintFillInternal(sb);
-                {
-                    sb.AppendItem(ENAM, "ENAM");
-                }
                 Hdr?.Print(sb);
                 Cinematic?.Print(sb);
                 Tint?.Print(sb);
@@ -476,7 +439,6 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.ENAM = this.ENAM.Combine(rhs.ENAM);
                 ret.Hdr = this.Hdr.Combine(rhs.Hdr, (l, r) => l.Combine(r));
                 ret.Cinematic = this.Cinematic.Combine(rhs.Cinematic, (l, r) => l.Combine(r));
                 ret.Tint = this.Tint.Combine(rhs.Tint, (l, r) => l.Combine(r));
@@ -503,7 +465,6 @@ namespace Mutagen.Bethesda.Skyrim
             ITranslationMask
         {
             #region Members
-            public bool ENAM;
             public ImageSpaceHdr.TranslationMask? Hdr;
             public ImageSpaceCinematic.TranslationMask? Cinematic;
             public ImageSpaceTint.TranslationMask? Tint;
@@ -516,7 +477,6 @@ namespace Mutagen.Bethesda.Skyrim
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
-                this.ENAM = defaultOn;
             }
 
             #endregion
@@ -524,7 +484,6 @@ namespace Mutagen.Bethesda.Skyrim
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((ENAM, null));
                 ret.Add((Hdr != null ? Hdr.OnOverall : DefaultOn, Hdr?.GetCrystal()));
                 ret.Add((Cinematic != null ? Cinematic.OnOverall : DefaultOn, Cinematic?.GetCrystal()));
                 ret.Add((Tint != null ? Tint.OnOverall : DefaultOn, Tint?.GetCrystal()));
@@ -673,7 +632,6 @@ namespace Mutagen.Bethesda.Skyrim
         ILoquiObjectSetter<IImageSpaceInternal>,
         ISkyrimMajorRecordInternal
     {
-        new MemorySlice<Byte>? ENAM { get; set; }
         new ImageSpaceHdr? Hdr { get; set; }
         new ImageSpaceCinematic? Cinematic { get; set; }
         new ImageSpaceTint? Tint { get; set; }
@@ -695,7 +653,6 @@ namespace Mutagen.Bethesda.Skyrim
         IMapsToGetter<IImageSpaceGetter>
     {
         static new ILoquiRegistration StaticRegistration => ImageSpace_Registration.Instance;
-        ReadOnlyMemorySlice<Byte>? ENAM { get; }
         IImageSpaceHdrGetter? Hdr { get; }
         IImageSpaceCinematicGetter? Cinematic { get; }
         IImageSpaceTintGetter? Tint { get; }
@@ -879,11 +836,10 @@ namespace Mutagen.Bethesda.Skyrim
         FormVersion = 7,
         Version2 = 8,
         SkyrimMajorRecordFlags = 9,
-        ENAM = 10,
-        Hdr = 11,
-        Cinematic = 12,
-        Tint = 13,
-        DepthOfField = 14,
+        Hdr = 10,
+        Cinematic = 11,
+        Tint = 12,
+        DepthOfField = 13,
     }
     #endregion
 
@@ -894,9 +850,9 @@ namespace Mutagen.Bethesda.Skyrim
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Skyrim.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 5;
+        public const ushort AdditionalFieldCount = 4;
 
-        public const ushort FieldCount = 15;
+        public const ushort FieldCount = 14;
 
         public static readonly Type MaskType = typeof(ImageSpace.Mask<>);
 
@@ -978,7 +934,6 @@ namespace Mutagen.Bethesda.Skyrim
         public void Clear(IImageSpaceInternal item)
         {
             ClearPartial();
-            item.ENAM = default;
             item.Hdr = null;
             item.Cinematic = null;
             item.Tint = null;
@@ -1067,7 +1022,6 @@ namespace Mutagen.Bethesda.Skyrim
             ImageSpace.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.ENAM = MemorySliceExt.SequenceEqual(item.ENAM, rhs.ENAM);
             ret.Hdr = EqualsMaskHelper.EqualsHelper(
                 item.Hdr,
                 rhs.Hdr,
@@ -1137,11 +1091,6 @@ namespace Mutagen.Bethesda.Skyrim
                 item: item,
                 sb: sb,
                 printMask: printMask);
-            if ((printMask?.ENAM ?? true)
-                && item.ENAM is {} ENAMItem)
-            {
-                sb.AppendLine($"ENAM => {SpanExt.ToHexString(ENAMItem)}");
-            }
             if ((printMask?.Hdr?.Overall ?? true)
                 && item.Hdr is {} HdrItem)
             {
@@ -1224,10 +1173,6 @@ namespace Mutagen.Bethesda.Skyrim
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
             if (!base.Equals((ISkyrimMajorRecordGetter)lhs, (ISkyrimMajorRecordGetter)rhs, equalsMask)) return false;
-            if ((equalsMask?.GetShouldTranslate((int)ImageSpace_FieldIndex.ENAM) ?? true))
-            {
-                if (!MemorySliceExt.SequenceEqual(lhs.ENAM, rhs.ENAM)) return false;
-            }
             if ((equalsMask?.GetShouldTranslate((int)ImageSpace_FieldIndex.Hdr) ?? true))
             {
                 if (EqualsMaskHelper.RefEquality(lhs.Hdr, rhs.Hdr, out var lhsHdr, out var rhsHdr, out var isHdrEqual))
@@ -1288,10 +1233,6 @@ namespace Mutagen.Bethesda.Skyrim
         public virtual int GetHashCode(IImageSpaceGetter item)
         {
             var hash = new HashCode();
-            if (item.ENAM is {} ENAMItem)
-            {
-                hash.AddBytes(ENAMItem);
-            }
             if (item.Hdr is {} Hdritem)
             {
                 hash.Add(Hdritem);
@@ -1433,17 +1374,6 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask,
                 copyMask,
                 deepCopy: deepCopy);
-            if ((copyMask?.GetShouldTranslate((int)ImageSpace_FieldIndex.ENAM) ?? true))
-            {
-                if(rhs.ENAM is {} ENAMrhs)
-                {
-                    item.ENAM = ENAMrhs.ToArray();
-                }
-                else
-                {
-                    item.ENAM = default;
-                }
-            }
             if ((copyMask?.GetShouldTranslate((int)ImageSpace_FieldIndex.Hdr) ?? true))
             {
                 errorMask?.PushIndex((int)ImageSpace_FieldIndex.Hdr);
@@ -1737,31 +1667,18 @@ namespace Mutagen.Bethesda.Skyrim
                 item: item,
                 writer: writer,
                 translationParams: translationParams);
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            ImageSpaceBinaryWriteTranslation.WriteBinaryOlderForm(
                 writer: writer,
-                item: item.ENAM,
-                header: translationParams.ConvertToCustom(RecordTypes.ENAM));
-            if (item.Hdr is {} HdrItem)
-            {
-                ((ImageSpaceHdrBinaryWriteTranslation)((IBinaryItem)HdrItem).BinaryWriteTranslator).Write(
-                    item: HdrItem,
-                    writer: writer,
-                    translationParams: translationParams);
-            }
-            if (item.Cinematic is {} CinematicItem)
-            {
-                ((ImageSpaceCinematicBinaryWriteTranslation)((IBinaryItem)CinematicItem).BinaryWriteTranslator).Write(
-                    item: CinematicItem,
-                    writer: writer,
-                    translationParams: translationParams);
-            }
-            if (item.Tint is {} TintItem)
-            {
-                ((ImageSpaceTintBinaryWriteTranslation)((IBinaryItem)TintItem).BinaryWriteTranslator).Write(
-                    item: TintItem,
-                    writer: writer,
-                    translationParams: translationParams);
-            }
+                item: item);
+            ImageSpaceBinaryWriteTranslation.WriteBinaryHdr(
+                writer: writer,
+                item: item);
+            ImageSpaceBinaryWriteTranslation.WriteBinaryCinematic(
+                writer: writer,
+                item: item);
+            ImageSpaceBinaryWriteTranslation.WriteBinaryTint(
+                writer: writer,
+                item: item);
             if (item.DepthOfField is {} DepthOfFieldItem)
             {
                 ((ImageSpaceDepthOfFieldBinaryWriteTranslation)((IBinaryItem)DepthOfFieldItem).BinaryWriteTranslator).Write(
@@ -1769,6 +1686,58 @@ namespace Mutagen.Bethesda.Skyrim
                     writer: writer,
                     translationParams: translationParams);
             }
+        }
+
+        public static partial void WriteBinaryOlderFormCustom(
+            MutagenWriter writer,
+            IImageSpaceGetter item);
+
+        public static void WriteBinaryOlderForm(
+            MutagenWriter writer,
+            IImageSpaceGetter item)
+        {
+            WriteBinaryOlderFormCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryHdrCustom(
+            MutagenWriter writer,
+            IImageSpaceGetter item);
+
+        public static void WriteBinaryHdr(
+            MutagenWriter writer,
+            IImageSpaceGetter item)
+        {
+            WriteBinaryHdrCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryCinematicCustom(
+            MutagenWriter writer,
+            IImageSpaceGetter item);
+
+        public static void WriteBinaryCinematic(
+            MutagenWriter writer,
+            IImageSpaceGetter item)
+        {
+            WriteBinaryCinematicCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryTintCustom(
+            MutagenWriter writer,
+            IImageSpaceGetter item);
+
+        public static void WriteBinaryTint(
+            MutagenWriter writer,
+            IImageSpaceGetter item)
+        {
+            WriteBinaryTintCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -1839,30 +1808,40 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 case RecordTypeInts.ENAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ENAM");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.ENAM = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "OlderForm");
+                    return ImageSpaceBinaryCreateTranslation.FillBinaryOlderFormCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)ImageSpace_FieldIndex.ENAM;
                 }
                 case RecordTypeInts.HNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Hdr");
-                    item.Hdr = Mutagen.Bethesda.Skyrim.ImageSpaceHdr.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Hdr");
+                    ImageSpaceBinaryCreateTranslation.FillBinaryHdrCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpace_FieldIndex.Hdr;
                 }
                 case RecordTypeInts.CNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Cinematic");
-                    item.Cinematic = Mutagen.Bethesda.Skyrim.ImageSpaceCinematic.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Cinematic");
+                    ImageSpaceBinaryCreateTranslation.FillBinaryCinematicCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpace_FieldIndex.Cinematic;
                 }
                 case RecordTypeInts.TNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Tint");
-                    item.Tint = Mutagen.Bethesda.Skyrim.ImageSpaceTint.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Tint");
+                    ImageSpaceBinaryCreateTranslation.FillBinaryTintCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)ImageSpace_FieldIndex.Tint;
                 }
@@ -1884,6 +1863,26 @@ namespace Mutagen.Bethesda.Skyrim
                         translationParams: translationParams.WithNoConverter());
             }
         }
+
+        public static partial ParseResult FillBinaryOlderFormCustom(
+            MutagenFrame frame,
+            IImageSpaceInternal item,
+            PreviousParse lastParsed);
+
+        public static partial void FillBinaryHdrCustom(
+            MutagenFrame frame,
+            IImageSpaceInternal item,
+            PreviousParse lastParsed);
+
+        public static partial void FillBinaryCinematicCustom(
+            MutagenFrame frame,
+            IImageSpaceInternal item,
+            PreviousParse lastParsed);
+
+        public static partial void FillBinaryTintCustom(
+            MutagenFrame frame,
+            IImageSpaceInternal item,
+            PreviousParse lastParsed);
 
     }
 
@@ -1931,21 +1930,35 @@ namespace Mutagen.Bethesda.Skyrim
         protected override Type LinkType => typeof(IImageSpaceGetter);
 
 
-        #region ENAM
-        private int? _ENAMLocation;
-        public ReadOnlyMemorySlice<Byte>? ENAM => _ENAMLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _ENAMLocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
+        #region OlderForm
+        public partial ParseResult OlderFormCustomParse(
+            OverlayStream stream,
+            int offset,
+            PreviousParse lastParsed);
         #endregion
         #region Hdr
-        private RangeInt32? _HdrLocation;
-        public IImageSpaceHdrGetter? Hdr => _HdrLocation.HasValue ? ImageSpaceHdrBinaryOverlay.ImageSpaceHdrFactory(_recordData.Slice(_HdrLocation!.Value.Min), _package) : default;
+        partial void HdrCustomParse(
+            OverlayStream stream,
+            int finalPos,
+            int offset);
+        public partial IImageSpaceHdrGetter? GetHdrCustom();
+        public IImageSpaceHdrGetter? Hdr => GetHdrCustom();
         #endregion
         #region Cinematic
-        private RangeInt32? _CinematicLocation;
-        public IImageSpaceCinematicGetter? Cinematic => _CinematicLocation.HasValue ? ImageSpaceCinematicBinaryOverlay.ImageSpaceCinematicFactory(_recordData.Slice(_CinematicLocation!.Value.Min), _package) : default;
+        partial void CinematicCustomParse(
+            OverlayStream stream,
+            int finalPos,
+            int offset);
+        public partial IImageSpaceCinematicGetter? GetCinematicCustom();
+        public IImageSpaceCinematicGetter? Cinematic => GetCinematicCustom();
         #endregion
         #region Tint
-        private RangeInt32? _TintLocation;
-        public IImageSpaceTintGetter? Tint => _TintLocation.HasValue ? ImageSpaceTintBinaryOverlay.ImageSpaceTintFactory(_recordData.Slice(_TintLocation!.Value.Min), _package) : default;
+        partial void TintCustomParse(
+            OverlayStream stream,
+            int finalPos,
+            int offset);
+        public partial IImageSpaceTintGetter? GetTintCustom();
+        public IImageSpaceTintGetter? Tint => GetTintCustom();
         #endregion
         #region DepthOfField
         private RangeInt32? _DepthOfFieldLocation;
@@ -2022,22 +2035,33 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 case RecordTypeInts.ENAM:
                 {
-                    _ENAMLocation = (stream.Position - offset);
-                    return (int)ImageSpace_FieldIndex.ENAM;
+                    return OlderFormCustomParse(
+                        stream,
+                        offset,
+                        lastParsed: lastParsed);
                 }
                 case RecordTypeInts.HNAM:
                 {
-                    _HdrLocation = new RangeInt32((stream.Position - offset), finalPos - offset);
+                    HdrCustomParse(
+                        stream,
+                        finalPos,
+                        offset);
                     return (int)ImageSpace_FieldIndex.Hdr;
                 }
                 case RecordTypeInts.CNAM:
                 {
-                    _CinematicLocation = new RangeInt32((stream.Position - offset), finalPos - offset);
+                    CinematicCustomParse(
+                        stream,
+                        finalPos,
+                        offset);
                     return (int)ImageSpace_FieldIndex.Cinematic;
                 }
                 case RecordTypeInts.TNAM:
                 {
-                    _TintLocation = new RangeInt32((stream.Position - offset), finalPos - offset);
+                    TintCustomParse(
+                        stream,
+                        finalPos,
+                        offset);
                     return (int)ImageSpace_FieldIndex.Tint;
                 }
                 case RecordTypeInts.DNAM:

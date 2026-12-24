@@ -81,7 +81,8 @@ namespace Mutagen.Bethesda.Fallout4
         public Single FogClipDistance { get; set; } = default(Single);
         #endregion
         #region FogPower
-        public Single FogPower { get; set; } = default(Single);
+        public static readonly Single FogPowerDefault = 1f;
+        public Single FogPower { get; set; } = FogPowerDefault;
         #endregion
         #region AmbientColors
         public AmbientColors AmbientColors { get; set; } = new AmbientColors();
@@ -92,7 +93,8 @@ namespace Mutagen.Bethesda.Fallout4
         public Color FogFarColor { get; set; } = default(Color);
         #endregion
         #region FogMax
-        public Single FogMax { get; set; } = default(Single);
+        public static readonly Single FogMaxDefault = 1f;
+        public Single FogMax { get; set; } = FogMaxDefault;
         #endregion
         #region LightFadeBegin
         public Single LightFadeBegin { get; set; } = default(Single);
@@ -107,7 +109,8 @@ namespace Mutagen.Bethesda.Fallout4
         public Single NearHeightMid { get; set; } = default(Single);
         #endregion
         #region NearHeightRange
-        public Single NearHeightRange { get; set; } = default(Single);
+        public static readonly Single NearHeightRangeDefault = 10000;
+        public Single NearHeightRange { get; set; } = NearHeightRangeDefault;
         #endregion
         #region ForColorHighNear
         public Color ForColorHighNear { get; set; } = default(Color);
@@ -116,25 +119,31 @@ namespace Mutagen.Bethesda.Fallout4
         public Color ForColorHighFar { get; set; } = default(Color);
         #endregion
         #region HighDensityScale
-        public Single HighDensityScale { get; set; } = default(Single);
+        public static readonly Single HighDensityScaleDefault = 1;
+        public Single HighDensityScale { get; set; } = HighDensityScaleDefault;
         #endregion
         #region FogNearScale
-        public Single FogNearScale { get; set; } = default(Single);
+        public static readonly Single FogNearScaleDefault = 1;
+        public Single FogNearScale { get; set; } = FogNearScaleDefault;
         #endregion
         #region FogFarScale
-        public Single FogFarScale { get; set; } = default(Single);
+        public static readonly Single FogFarScaleDefault = 1;
+        public Single FogFarScale { get; set; } = FogFarScaleDefault;
         #endregion
         #region FogHighNearScale
-        public Single FogHighNearScale { get; set; } = default(Single);
+        public static readonly Single FogHighNearScaleDefault = 1;
+        public Single FogHighNearScale { get; set; } = FogHighNearScaleDefault;
         #endregion
         #region FogHighFarScale
-        public Single FogHighFarScale { get; set; } = default(Single);
+        public static readonly Single FogHighFarScaleDefault = 1;
+        public Single FogHighFarScale { get; set; } = FogHighFarScaleDefault;
         #endregion
         #region FarHeightMid
         public Single FarHeightMid { get; set; } = default(Single);
         #endregion
         #region FarHeightRange
-        public Single FarHeightRange { get; set; } = default(Single);
+        public static readonly Single FarHeightRangeDefault = 10000;
+        public Single FarHeightRange { get; set; } = FarHeightRangeDefault;
         #endregion
 
         #region To String
@@ -1273,22 +1282,22 @@ namespace Mutagen.Bethesda.Fallout4
         {
             var passed = default(CellLighting.VersioningBreaks);
             if (this.FarHeightMid != default
-                || this.FarHeightRange != default)
+                || this.FarHeightRange != FarHeightRangeDefault)
             {
                 passed = CellLighting.VersioningBreaks.Break0 | CellLighting.VersioningBreaks.Break1 | CellLighting.VersioningBreaks.Break2;
             }
-            else if (this.FogNearScale != default
-                || this.FogFarScale != default
-                || this.FogHighNearScale != default
-                || this.FogHighFarScale != default)
+            else if (this.FogNearScale != FogNearScaleDefault
+                || this.FogFarScale != FogFarScaleDefault
+                || this.FogHighNearScale != FogHighNearScaleDefault
+                || this.FogHighFarScale != FogHighFarScaleDefault)
             {
                 passed = CellLighting.VersioningBreaks.Break0 | CellLighting.VersioningBreaks.Break1;
             }
             else if (this.NearHeightMid != default
-                || this.NearHeightRange != default
+                || this.NearHeightRange != NearHeightRangeDefault
                 || this.ForColorHighNear.ToArgb() != 0
                 || this.ForColorHighFar.ToArgb() != 0
-                || this.HighDensityScale != default)
+                || this.HighDensityScale != HighDensityScaleDefault)
             {
                 passed = CellLighting.VersioningBreaks.Break0;
             }
@@ -1721,24 +1730,24 @@ namespace Mutagen.Bethesda.Fallout4
             item.DirectionalRotationZ = default(Int32);
             item.DirectionalFade = default(Single);
             item.FogClipDistance = default(Single);
-            item.FogPower = default(Single);
+            item.FogPower = CellLighting.FogPowerDefault;
             item.AmbientColors.Clear();
             item.FogFarColor = default(Color);
-            item.FogMax = default(Single);
+            item.FogMax = CellLighting.FogMaxDefault;
             item.LightFadeBegin = default(Single);
             item.LightFadeEnd = default(Single);
             item.Inherits = default(CellLighting.Inherit);
             item.NearHeightMid = default(Single);
-            item.NearHeightRange = default(Single);
+            item.NearHeightRange = CellLighting.NearHeightRangeDefault;
             item.ForColorHighNear = default(Color);
             item.ForColorHighFar = default(Color);
-            item.HighDensityScale = default(Single);
-            item.FogNearScale = default(Single);
-            item.FogFarScale = default(Single);
-            item.FogHighNearScale = default(Single);
-            item.FogHighFarScale = default(Single);
+            item.HighDensityScale = CellLighting.HighDensityScaleDefault;
+            item.FogNearScale = CellLighting.FogNearScaleDefault;
+            item.FogFarScale = CellLighting.FogFarScaleDefault;
+            item.FogHighNearScale = CellLighting.FogHighNearScaleDefault;
+            item.FogHighFarScale = CellLighting.FogHighFarScaleDefault;
             item.FarHeightMid = default(Single);
-            item.FarHeightRange = default(Single);
+            item.FarHeightRange = CellLighting.FarHeightRangeDefault;
         }
         
         #region Mutagen
@@ -2730,16 +2739,16 @@ namespace Mutagen.Bethesda.Fallout4
         public Single LightFadeEnd => _structData.Slice(0x54, 0x4).Float();
         public CellLighting.Inherit Inherits => (CellLighting.Inherit)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x58, 0x4));
         public Single NearHeightMid => _structData.Length <= 0x5C ? default(Single) : _structData.Slice(0x5C, 0x4).Float();
-        public Single NearHeightRange => _structData.Length <= 0x60 ? default(Single) : _structData.Slice(0x60, 0x4).Float();
+        public Single NearHeightRange => _structData.Length <= 0x60 ? CellLighting.NearHeightRangeDefault : _structData.Slice(0x60, 0x4).Float();
         public Color ForColorHighNear => _structData.Length <= 0x64 ? default(Color) : _structData.Slice(0x64, 0x4).ReadColor(ColorBinaryType.Alpha);
         public Color ForColorHighFar => _structData.Length <= 0x68 ? default(Color) : _structData.Slice(0x68, 0x4).ReadColor(ColorBinaryType.Alpha);
-        public Single HighDensityScale => _structData.Length <= 0x6C ? default(Single) : _structData.Slice(0x6C, 0x4).Float();
-        public Single FogNearScale => _structData.Length <= 0x70 ? default(Single) : _structData.Slice(0x70, 0x4).Float();
-        public Single FogFarScale => _structData.Length <= 0x74 ? default(Single) : _structData.Slice(0x74, 0x4).Float();
-        public Single FogHighNearScale => _structData.Length <= 0x78 ? default(Single) : _structData.Slice(0x78, 0x4).Float();
-        public Single FogHighFarScale => _structData.Length <= 0x7C ? default(Single) : _structData.Slice(0x7C, 0x4).Float();
+        public Single HighDensityScale => _structData.Length <= 0x6C ? CellLighting.HighDensityScaleDefault : _structData.Slice(0x6C, 0x4).Float();
+        public Single FogNearScale => _structData.Length <= 0x70 ? CellLighting.FogNearScaleDefault : _structData.Slice(0x70, 0x4).Float();
+        public Single FogFarScale => _structData.Length <= 0x74 ? CellLighting.FogFarScaleDefault : _structData.Slice(0x74, 0x4).Float();
+        public Single FogHighNearScale => _structData.Length <= 0x78 ? CellLighting.FogHighNearScaleDefault : _structData.Slice(0x78, 0x4).Float();
+        public Single FogHighFarScale => _structData.Length <= 0x7C ? CellLighting.FogHighFarScaleDefault : _structData.Slice(0x7C, 0x4).Float();
         public Single FarHeightMid => _structData.Length <= 0x80 ? default(Single) : _structData.Slice(0x80, 0x4).Float();
-        public Single FarHeightRange => _structData.Length <= 0x84 ? default(Single) : _structData.Slice(0x84, 0x4).Float();
+        public Single FarHeightRange => _structData.Length <= 0x84 ? CellLighting.FarHeightRangeDefault : _structData.Slice(0x84, 0x4).Float();
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

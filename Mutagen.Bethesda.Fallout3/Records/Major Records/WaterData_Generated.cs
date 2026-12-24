@@ -86,13 +86,16 @@ namespace Mutagen.Bethesda.Fallout3
         public Single FogAboveWaterDistanceFarPlane { get; set; } = default(Single);
         #endregion
         #region ShallowColor
-        public Color ShallowColor { get; set; } = default(Color);
+        public static readonly Color ShallowColorDefault = Color.FromArgb(0, 0, 128, 128);
+        public Color ShallowColor { get; set; } = ShallowColorDefault;
         #endregion
         #region DeepColor
-        public Color DeepColor { get; set; } = default(Color);
+        public static readonly Color DeepColorDefault = Color.FromArgb(0, 0, 0, 25);
+        public Color DeepColor { get; set; } = DeepColorDefault;
         #endregion
         #region ReflectionColor
-        public Color ReflectionColor { get; set; } = default(Color);
+        public static readonly Color ReflectionColorDefault = Color.FromArgb(0, 255, 255, 255);
+        public Color ReflectionColor { get; set; } = ReflectionColorDefault;
         #endregion
         #region Unused6
         public UInt32 Unused6 { get; set; } = default(UInt32);
@@ -2545,9 +2548,9 @@ namespace Mutagen.Bethesda.Fallout3
             item.Unused5 = default(UInt32);
             item.FogAboveWaterDistanceNearPlane = default(Single);
             item.FogAboveWaterDistanceFarPlane = default(Single);
-            item.ShallowColor = default(Color);
-            item.DeepColor = default(Color);
-            item.ReflectionColor = default(Color);
+            item.ShallowColor = WaterData.ShallowColorDefault;
+            item.DeepColor = WaterData.DeepColorDefault;
+            item.ReflectionColor = WaterData.ReflectionColorDefault;
             item.Unused6 = default(UInt32);
             item.RainSimulatorForce = WaterData.RainSimulatorForceDefault;
             item.RainSimulatorVelocity = WaterData.RainSimulatorVelocityDefault;

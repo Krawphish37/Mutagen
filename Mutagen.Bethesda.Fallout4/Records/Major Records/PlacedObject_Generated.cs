@@ -324,8 +324,8 @@ namespace Mutagen.Bethesda.Fallout4
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkNullableGetter<IPlacedObjectGetter> IPlacedObjectGetter.AcousticRestriction => this.AcousticRestriction;
         #endregion
-        #region IsActivationPoint
-        public Boolean IsActivationPoint { get; set; } = default(Boolean);
+        #region IsAttachPoint
+        public Boolean IsAttachPoint { get; set; } = default(Boolean);
         #endregion
         #region AmmoCount
         public UInt32? AmmoCount { get; set; }
@@ -490,16 +490,6 @@ namespace Mutagen.Bethesda.Fallout4
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkNullableGetter<ILocationGetter> IPlacedObjectGetter.LocationReference => this.LocationReference;
-        #endregion
-        #region LocationRefType
-        private readonly IFormLinkNullable<ILocationReferenceTypeGetter> _LocationRefType = new FormLinkNullable<ILocationReferenceTypeGetter>();
-        public IFormLinkNullable<ILocationReferenceTypeGetter> LocationRefType
-        {
-            get => _LocationRefType;
-            set => _LocationRefType.SetTo(value);
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkNullableGetter<ILocationReferenceTypeGetter> IPlacedObjectGetter.LocationRefType => this.LocationRefType;
         #endregion
         #region LocationRefTypes
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -781,7 +771,7 @@ namespace Mutagen.Bethesda.Fallout4
                 this.XWCN = initialValue;
                 this.WaterVelocity = new MaskItem<TItem, WaterVelocity.Mask<TItem>?>(initialValue, new WaterVelocity.Mask<TItem>(initialValue));
                 this.AcousticRestriction = initialValue;
-                this.IsActivationPoint = initialValue;
+                this.IsAttachPoint = initialValue;
                 this.AmmoCount = initialValue;
                 this.IsLinkedRefTransient = initialValue;
                 this.Layer = initialValue;
@@ -800,7 +790,6 @@ namespace Mutagen.Bethesda.Fallout4
                 this.EncounterZone = initialValue;
                 this.NavigationDoorLink = new MaskItem<TItem, NavigationDoorLink.Mask<TItem>?>(initialValue, new NavigationDoorLink.Mask<TItem>(initialValue));
                 this.LocationReference = initialValue;
-                this.LocationRefType = initialValue;
                 this.LocationRefTypes = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.IsIgnoredBySandbox = initialValue;
                 this.Ownership = new MaskItem<TItem, Ownership.Mask<TItem>?>(initialValue, new Ownership.Mask<TItem>(initialValue));
@@ -867,7 +856,7 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem XWCN,
                 TItem WaterVelocity,
                 TItem AcousticRestriction,
-                TItem IsActivationPoint,
+                TItem IsAttachPoint,
                 TItem AmmoCount,
                 TItem IsLinkedRefTransient,
                 TItem Layer,
@@ -886,7 +875,6 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem EncounterZone,
                 TItem NavigationDoorLink,
                 TItem LocationReference,
-                TItem LocationRefType,
                 TItem LocationRefTypes,
                 TItem IsIgnoredBySandbox,
                 TItem Ownership,
@@ -952,7 +940,7 @@ namespace Mutagen.Bethesda.Fallout4
                 this.XWCN = XWCN;
                 this.WaterVelocity = new MaskItem<TItem, WaterVelocity.Mask<TItem>?>(WaterVelocity, new WaterVelocity.Mask<TItem>(WaterVelocity));
                 this.AcousticRestriction = AcousticRestriction;
-                this.IsActivationPoint = IsActivationPoint;
+                this.IsAttachPoint = IsAttachPoint;
                 this.AmmoCount = AmmoCount;
                 this.IsLinkedRefTransient = IsLinkedRefTransient;
                 this.Layer = Layer;
@@ -971,7 +959,6 @@ namespace Mutagen.Bethesda.Fallout4
                 this.EncounterZone = EncounterZone;
                 this.NavigationDoorLink = new MaskItem<TItem, NavigationDoorLink.Mask<TItem>?>(NavigationDoorLink, new NavigationDoorLink.Mask<TItem>(NavigationDoorLink));
                 this.LocationReference = LocationReference;
-                this.LocationRefType = LocationRefType;
                 this.LocationRefTypes = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(LocationRefTypes, []);
                 this.IsIgnoredBySandbox = IsIgnoredBySandbox;
                 this.Ownership = new MaskItem<TItem, Ownership.Mask<TItem>?>(Ownership, new Ownership.Mask<TItem>(Ownership));
@@ -1036,7 +1023,7 @@ namespace Mutagen.Bethesda.Fallout4
             public TItem XWCN;
             public MaskItem<TItem, WaterVelocity.Mask<TItem>?>? WaterVelocity { get; set; }
             public TItem AcousticRestriction;
-            public TItem IsActivationPoint;
+            public TItem IsAttachPoint;
             public TItem AmmoCount;
             public TItem IsLinkedRefTransient;
             public TItem Layer;
@@ -1055,7 +1042,6 @@ namespace Mutagen.Bethesda.Fallout4
             public TItem EncounterZone;
             public MaskItem<TItem, NavigationDoorLink.Mask<TItem>?>? NavigationDoorLink { get; set; }
             public TItem LocationReference;
-            public TItem LocationRefType;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? LocationRefTypes;
             public TItem IsIgnoredBySandbox;
             public MaskItem<TItem, Ownership.Mask<TItem>?>? Ownership { get; set; }
@@ -1122,7 +1108,7 @@ namespace Mutagen.Bethesda.Fallout4
                 if (!object.Equals(this.XWCN, rhs.XWCN)) return false;
                 if (!object.Equals(this.WaterVelocity, rhs.WaterVelocity)) return false;
                 if (!object.Equals(this.AcousticRestriction, rhs.AcousticRestriction)) return false;
-                if (!object.Equals(this.IsActivationPoint, rhs.IsActivationPoint)) return false;
+                if (!object.Equals(this.IsAttachPoint, rhs.IsAttachPoint)) return false;
                 if (!object.Equals(this.AmmoCount, rhs.AmmoCount)) return false;
                 if (!object.Equals(this.IsLinkedRefTransient, rhs.IsLinkedRefTransient)) return false;
                 if (!object.Equals(this.Layer, rhs.Layer)) return false;
@@ -1141,7 +1127,6 @@ namespace Mutagen.Bethesda.Fallout4
                 if (!object.Equals(this.EncounterZone, rhs.EncounterZone)) return false;
                 if (!object.Equals(this.NavigationDoorLink, rhs.NavigationDoorLink)) return false;
                 if (!object.Equals(this.LocationReference, rhs.LocationReference)) return false;
-                if (!object.Equals(this.LocationRefType, rhs.LocationRefType)) return false;
                 if (!object.Equals(this.LocationRefTypes, rhs.LocationRefTypes)) return false;
                 if (!object.Equals(this.IsIgnoredBySandbox, rhs.IsIgnoredBySandbox)) return false;
                 if (!object.Equals(this.Ownership, rhs.Ownership)) return false;
@@ -1200,7 +1185,7 @@ namespace Mutagen.Bethesda.Fallout4
                 hash.Add(this.XWCN);
                 hash.Add(this.WaterVelocity);
                 hash.Add(this.AcousticRestriction);
-                hash.Add(this.IsActivationPoint);
+                hash.Add(this.IsAttachPoint);
                 hash.Add(this.AmmoCount);
                 hash.Add(this.IsLinkedRefTransient);
                 hash.Add(this.Layer);
@@ -1219,7 +1204,6 @@ namespace Mutagen.Bethesda.Fallout4
                 hash.Add(this.EncounterZone);
                 hash.Add(this.NavigationDoorLink);
                 hash.Add(this.LocationReference);
-                hash.Add(this.LocationRefType);
                 hash.Add(this.LocationRefTypes);
                 hash.Add(this.IsIgnoredBySandbox);
                 hash.Add(this.Ownership);
@@ -1357,7 +1341,7 @@ namespace Mutagen.Bethesda.Fallout4
                     if (this.WaterVelocity.Specific != null && !this.WaterVelocity.Specific.All(eval)) return false;
                 }
                 if (!eval(this.AcousticRestriction)) return false;
-                if (!eval(this.IsActivationPoint)) return false;
+                if (!eval(this.IsAttachPoint)) return false;
                 if (!eval(this.AmmoCount)) return false;
                 if (!eval(this.IsLinkedRefTransient)) return false;
                 if (!eval(this.Layer)) return false;
@@ -1400,7 +1384,6 @@ namespace Mutagen.Bethesda.Fallout4
                     if (this.NavigationDoorLink.Specific != null && !this.NavigationDoorLink.Specific.All(eval)) return false;
                 }
                 if (!eval(this.LocationReference)) return false;
-                if (!eval(this.LocationRefType)) return false;
                 if (this.LocationRefTypes != null)
                 {
                     if (!eval(this.LocationRefTypes.Overall)) return false;
@@ -1605,7 +1588,7 @@ namespace Mutagen.Bethesda.Fallout4
                     if (this.WaterVelocity.Specific != null && this.WaterVelocity.Specific.Any(eval)) return true;
                 }
                 if (eval(this.AcousticRestriction)) return true;
-                if (eval(this.IsActivationPoint)) return true;
+                if (eval(this.IsAttachPoint)) return true;
                 if (eval(this.AmmoCount)) return true;
                 if (eval(this.IsLinkedRefTransient)) return true;
                 if (eval(this.Layer)) return true;
@@ -1648,7 +1631,6 @@ namespace Mutagen.Bethesda.Fallout4
                     if (this.NavigationDoorLink.Specific != null && this.NavigationDoorLink.Specific.Any(eval)) return true;
                 }
                 if (eval(this.LocationReference)) return true;
-                if (eval(this.LocationRefType)) return true;
                 if (this.LocationRefTypes != null)
                 {
                     if (eval(this.LocationRefTypes.Overall)) return true;
@@ -1840,7 +1822,7 @@ namespace Mutagen.Bethesda.Fallout4
                 obj.XWCN = eval(this.XWCN);
                 obj.WaterVelocity = this.WaterVelocity == null ? null : new MaskItem<R, WaterVelocity.Mask<R>?>(eval(this.WaterVelocity.Overall), this.WaterVelocity.Specific?.Translate(eval));
                 obj.AcousticRestriction = eval(this.AcousticRestriction);
-                obj.IsActivationPoint = eval(this.IsActivationPoint);
+                obj.IsAttachPoint = eval(this.IsAttachPoint);
                 obj.AmmoCount = eval(this.AmmoCount);
                 obj.IsLinkedRefTransient = eval(this.IsLinkedRefTransient);
                 obj.Layer = eval(this.Layer);
@@ -1859,7 +1841,6 @@ namespace Mutagen.Bethesda.Fallout4
                 obj.EncounterZone = eval(this.EncounterZone);
                 obj.NavigationDoorLink = this.NavigationDoorLink == null ? null : new MaskItem<R, NavigationDoorLink.Mask<R>?>(eval(this.NavigationDoorLink.Overall), this.NavigationDoorLink.Specific?.Translate(eval));
                 obj.LocationReference = eval(this.LocationReference);
-                obj.LocationRefType = eval(this.LocationRefType);
                 if (LocationRefTypes != null)
                 {
                     obj.LocationRefTypes = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.LocationRefTypes.Overall), []);
@@ -2141,9 +2122,9 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         sb.AppendItem(AcousticRestriction, "AcousticRestriction");
                     }
-                    if (printMask?.IsActivationPoint ?? true)
+                    if (printMask?.IsAttachPoint ?? true)
                     {
-                        sb.AppendItem(IsActivationPoint, "IsActivationPoint");
+                        sb.AppendItem(IsAttachPoint, "IsAttachPoint");
                     }
                     if (printMask?.AmmoCount ?? true)
                     {
@@ -2216,10 +2197,6 @@ namespace Mutagen.Bethesda.Fallout4
                     if (printMask?.LocationReference ?? true)
                     {
                         sb.AppendItem(LocationReference, "LocationReference");
-                    }
-                    if (printMask?.LocationRefType ?? true)
-                    {
-                        sb.AppendItem(LocationRefType, "LocationRefType");
                     }
                     if ((printMask?.LocationRefTypes?.Overall ?? true)
                         && LocationRefTypes is {} LocationRefTypesItem)
@@ -2445,7 +2422,7 @@ namespace Mutagen.Bethesda.Fallout4
             public Exception? XWCN;
             public MaskItem<Exception?, WaterVelocity.ErrorMask?>? WaterVelocity;
             public Exception? AcousticRestriction;
-            public Exception? IsActivationPoint;
+            public Exception? IsAttachPoint;
             public Exception? AmmoCount;
             public Exception? IsLinkedRefTransient;
             public Exception? Layer;
@@ -2464,7 +2441,6 @@ namespace Mutagen.Bethesda.Fallout4
             public Exception? EncounterZone;
             public MaskItem<Exception?, NavigationDoorLink.ErrorMask?>? NavigationDoorLink;
             public Exception? LocationReference;
-            public Exception? LocationRefType;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? LocationRefTypes;
             public Exception? IsIgnoredBySandbox;
             public MaskItem<Exception?, Ownership.ErrorMask?>? Ownership;
@@ -2552,8 +2528,8 @@ namespace Mutagen.Bethesda.Fallout4
                         return WaterVelocity;
                     case PlacedObject_FieldIndex.AcousticRestriction:
                         return AcousticRestriction;
-                    case PlacedObject_FieldIndex.IsActivationPoint:
-                        return IsActivationPoint;
+                    case PlacedObject_FieldIndex.IsAttachPoint:
+                        return IsAttachPoint;
                     case PlacedObject_FieldIndex.AmmoCount:
                         return AmmoCount;
                     case PlacedObject_FieldIndex.IsLinkedRefTransient:
@@ -2590,8 +2566,6 @@ namespace Mutagen.Bethesda.Fallout4
                         return NavigationDoorLink;
                     case PlacedObject_FieldIndex.LocationReference:
                         return LocationReference;
-                    case PlacedObject_FieldIndex.LocationRefType:
-                        return LocationRefType;
                     case PlacedObject_FieldIndex.LocationRefTypes:
                         return LocationRefTypes;
                     case PlacedObject_FieldIndex.IsIgnoredBySandbox:
@@ -2734,8 +2708,8 @@ namespace Mutagen.Bethesda.Fallout4
                     case PlacedObject_FieldIndex.AcousticRestriction:
                         this.AcousticRestriction = ex;
                         break;
-                    case PlacedObject_FieldIndex.IsActivationPoint:
-                        this.IsActivationPoint = ex;
+                    case PlacedObject_FieldIndex.IsAttachPoint:
+                        this.IsAttachPoint = ex;
                         break;
                     case PlacedObject_FieldIndex.AmmoCount:
                         this.AmmoCount = ex;
@@ -2790,9 +2764,6 @@ namespace Mutagen.Bethesda.Fallout4
                         break;
                     case PlacedObject_FieldIndex.LocationReference:
                         this.LocationReference = ex;
-                        break;
-                    case PlacedObject_FieldIndex.LocationRefType:
-                        this.LocationRefType = ex;
                         break;
                     case PlacedObject_FieldIndex.LocationRefTypes:
                         this.LocationRefTypes = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
@@ -2964,8 +2935,8 @@ namespace Mutagen.Bethesda.Fallout4
                     case PlacedObject_FieldIndex.AcousticRestriction:
                         this.AcousticRestriction = (Exception?)obj;
                         break;
-                    case PlacedObject_FieldIndex.IsActivationPoint:
-                        this.IsActivationPoint = (Exception?)obj;
+                    case PlacedObject_FieldIndex.IsAttachPoint:
+                        this.IsAttachPoint = (Exception?)obj;
                         break;
                     case PlacedObject_FieldIndex.AmmoCount:
                         this.AmmoCount = (Exception?)obj;
@@ -3020,9 +2991,6 @@ namespace Mutagen.Bethesda.Fallout4
                         break;
                     case PlacedObject_FieldIndex.LocationReference:
                         this.LocationReference = (Exception?)obj;
-                        break;
-                    case PlacedObject_FieldIndex.LocationRefType:
-                        this.LocationRefType = (Exception?)obj;
                         break;
                     case PlacedObject_FieldIndex.LocationRefTypes:
                         this.LocationRefTypes = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
@@ -3140,7 +3108,7 @@ namespace Mutagen.Bethesda.Fallout4
                 if (XWCN != null) return true;
                 if (WaterVelocity != null) return true;
                 if (AcousticRestriction != null) return true;
-                if (IsActivationPoint != null) return true;
+                if (IsAttachPoint != null) return true;
                 if (AmmoCount != null) return true;
                 if (IsLinkedRefTransient != null) return true;
                 if (Layer != null) return true;
@@ -3159,7 +3127,6 @@ namespace Mutagen.Bethesda.Fallout4
                 if (EncounterZone != null) return true;
                 if (NavigationDoorLink != null) return true;
                 if (LocationReference != null) return true;
-                if (LocationRefType != null) return true;
                 if (LocationRefTypes != null) return true;
                 if (IsIgnoredBySandbox != null) return true;
                 if (Ownership != null) return true;
@@ -3340,7 +3307,7 @@ namespace Mutagen.Bethesda.Fallout4
                     sb.AppendItem(AcousticRestriction, "AcousticRestriction");
                 }
                 {
-                    sb.AppendItem(IsActivationPoint, "IsActivationPoint");
+                    sb.AppendItem(IsAttachPoint, "IsAttachPoint");
                 }
                 {
                     sb.AppendItem(AmmoCount, "AmmoCount");
@@ -3383,9 +3350,6 @@ namespace Mutagen.Bethesda.Fallout4
                 NavigationDoorLink?.Print(sb);
                 {
                     sb.AppendItem(LocationReference, "LocationReference");
-                }
-                {
-                    sb.AppendItem(LocationRefType, "LocationRefType");
                 }
                 if (LocationRefTypes is {} LocationRefTypesItem)
                 {
@@ -3573,7 +3537,7 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.XWCN = this.XWCN.Combine(rhs.XWCN);
                 ret.WaterVelocity = this.WaterVelocity.Combine(rhs.WaterVelocity, (l, r) => l.Combine(r));
                 ret.AcousticRestriction = this.AcousticRestriction.Combine(rhs.AcousticRestriction);
-                ret.IsActivationPoint = this.IsActivationPoint.Combine(rhs.IsActivationPoint);
+                ret.IsAttachPoint = this.IsAttachPoint.Combine(rhs.IsAttachPoint);
                 ret.AmmoCount = this.AmmoCount.Combine(rhs.AmmoCount);
                 ret.IsLinkedRefTransient = this.IsLinkedRefTransient.Combine(rhs.IsLinkedRefTransient);
                 ret.Layer = this.Layer.Combine(rhs.Layer);
@@ -3592,7 +3556,6 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.EncounterZone = this.EncounterZone.Combine(rhs.EncounterZone);
                 ret.NavigationDoorLink = this.NavigationDoorLink.Combine(rhs.NavigationDoorLink, (l, r) => l.Combine(r));
                 ret.LocationReference = this.LocationReference.Combine(rhs.LocationReference);
-                ret.LocationRefType = this.LocationRefType.Combine(rhs.LocationRefType);
                 ret.LocationRefTypes = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.LocationRefTypes?.Overall, rhs.LocationRefTypes?.Overall), Noggog.ExceptionExt.Combine(this.LocationRefTypes?.Specific, rhs.LocationRefTypes?.Specific));
                 ret.IsIgnoredBySandbox = this.IsIgnoredBySandbox.Combine(rhs.IsIgnoredBySandbox);
                 ret.Ownership = this.Ownership.Combine(rhs.Ownership, (l, r) => l.Combine(r));
@@ -3668,7 +3631,7 @@ namespace Mutagen.Bethesda.Fallout4
             public bool XWCN;
             public WaterVelocity.TranslationMask? WaterVelocity;
             public bool AcousticRestriction;
-            public bool IsActivationPoint;
+            public bool IsAttachPoint;
             public bool AmmoCount;
             public bool IsLinkedRefTransient;
             public bool Layer;
@@ -3687,7 +3650,6 @@ namespace Mutagen.Bethesda.Fallout4
             public bool EncounterZone;
             public NavigationDoorLink.TranslationMask? NavigationDoorLink;
             public bool LocationReference;
-            public bool LocationRefType;
             public bool LocationRefTypes;
             public bool IsIgnoredBySandbox;
             public Ownership.TranslationMask? Ownership;
@@ -3739,7 +3701,7 @@ namespace Mutagen.Bethesda.Fallout4
                 this.MultiBoundReference = defaultOn;
                 this.XWCN = defaultOn;
                 this.AcousticRestriction = defaultOn;
-                this.IsActivationPoint = defaultOn;
+                this.IsAttachPoint = defaultOn;
                 this.AmmoCount = defaultOn;
                 this.IsLinkedRefTransient = defaultOn;
                 this.Layer = defaultOn;
@@ -3752,7 +3714,6 @@ namespace Mutagen.Bethesda.Fallout4
                 this.CollisionLayer = defaultOn;
                 this.EncounterZone = defaultOn;
                 this.LocationReference = defaultOn;
-                this.LocationRefType = defaultOn;
                 this.LocationRefTypes = defaultOn;
                 this.IsIgnoredBySandbox = defaultOn;
                 this.FactionRank = defaultOn;
@@ -3806,7 +3767,7 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((XWCN, null));
                 ret.Add((WaterVelocity != null ? WaterVelocity.OnOverall : DefaultOn, WaterVelocity?.GetCrystal()));
                 ret.Add((AcousticRestriction, null));
-                ret.Add((IsActivationPoint, null));
+                ret.Add((IsAttachPoint, null));
                 ret.Add((AmmoCount, null));
                 ret.Add((IsLinkedRefTransient, null));
                 ret.Add((Layer, null));
@@ -3825,7 +3786,6 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((EncounterZone, null));
                 ret.Add((NavigationDoorLink != null ? NavigationDoorLink.OnOverall : DefaultOn, NavigationDoorLink?.GetCrystal()));
                 ret.Add((LocationReference, null));
-                ret.Add((LocationRefType, null));
                 ret.Add((LocationRefTypes, null));
                 ret.Add((IsIgnoredBySandbox, null));
                 ret.Add((Ownership != null ? Ownership.OnOverall : DefaultOn, Ownership?.GetCrystal()));
@@ -4038,7 +3998,7 @@ namespace Mutagen.Bethesda.Fallout4
         new MemorySlice<Byte>? XWCN { get; set; }
         new WaterVelocity? WaterVelocity { get; set; }
         new IFormLinkNullable<IPlacedObjectGetter> AcousticRestriction { get; set; }
-        new Boolean IsActivationPoint { get; set; }
+        new Boolean IsAttachPoint { get; set; }
         new UInt32? AmmoCount { get; set; }
         new Boolean IsLinkedRefTransient { get; set; }
         new IFormLinkNullable<ILayerGetter> Layer { get; set; }
@@ -4057,7 +4017,6 @@ namespace Mutagen.Bethesda.Fallout4
         new IFormLinkNullable<IEncounterZoneGetter> EncounterZone { get; set; }
         new NavigationDoorLink? NavigationDoorLink { get; set; }
         new IFormLinkNullable<ILocationGetter> LocationReference { get; set; }
-        new IFormLinkNullable<ILocationReferenceTypeGetter> LocationRefType { get; set; }
         new ExtendedList<IFormLinkGetter<ILocationReferenceTypeGetter>>? LocationRefTypes { get; set; }
         new Boolean IsIgnoredBySandbox { get; set; }
         new Ownership? Ownership { get; set; }
@@ -4143,7 +4102,7 @@ namespace Mutagen.Bethesda.Fallout4
         ReadOnlyMemorySlice<Byte>? XWCN { get; }
         IWaterVelocityGetter? WaterVelocity { get; }
         IFormLinkNullableGetter<IPlacedObjectGetter> AcousticRestriction { get; }
-        Boolean IsActivationPoint { get; }
+        Boolean IsAttachPoint { get; }
         UInt32? AmmoCount { get; }
         Boolean IsLinkedRefTransient { get; }
         IFormLinkNullableGetter<ILayerGetter> Layer { get; }
@@ -4162,7 +4121,6 @@ namespace Mutagen.Bethesda.Fallout4
         IFormLinkNullableGetter<IEncounterZoneGetter> EncounterZone { get; }
         INavigationDoorLinkGetter? NavigationDoorLink { get; }
         IFormLinkNullableGetter<ILocationGetter> LocationReference { get; }
-        IFormLinkNullableGetter<ILocationReferenceTypeGetter> LocationRefType { get; }
         IReadOnlyList<IFormLinkGetter<ILocationReferenceTypeGetter>>? LocationRefTypes { get; }
         Boolean IsIgnoredBySandbox { get; }
         IOwnershipGetter? Ownership { get; }
@@ -4395,7 +4353,7 @@ namespace Mutagen.Bethesda.Fallout4
         XWCN = 33,
         WaterVelocity = 34,
         AcousticRestriction = 35,
-        IsActivationPoint = 36,
+        IsAttachPoint = 36,
         AmmoCount = 37,
         IsLinkedRefTransient = 38,
         Layer = 39,
@@ -4414,34 +4372,33 @@ namespace Mutagen.Bethesda.Fallout4
         EncounterZone = 52,
         NavigationDoorLink = 53,
         LocationReference = 54,
-        LocationRefType = 55,
-        LocationRefTypes = 56,
-        IsIgnoredBySandbox = 57,
-        Ownership = 58,
-        FactionRank = 59,
-        ItemCount = 60,
-        HealthPercent = 61,
-        EnableParent = 62,
-        LinkedReferences = 63,
-        Patrol = 64,
-        Action = 65,
-        HeadTrackingWeight = 66,
-        FavorCost = 67,
-        OpenByDefault = 68,
-        MapMarker = 69,
-        AttachRef = 70,
-        SplineConnections = 71,
-        PowerGrids = 72,
-        XCVR = 73,
-        XCVL = 74,
-        CurrentZoneReference = 75,
-        CurrentZoneCell = 76,
-        XCZA = 77,
-        Scale = 78,
-        DistantLodData = 79,
-        Position = 80,
-        Rotation = 81,
-        Comments = 82,
+        LocationRefTypes = 55,
+        IsIgnoredBySandbox = 56,
+        Ownership = 57,
+        FactionRank = 58,
+        ItemCount = 59,
+        HealthPercent = 60,
+        EnableParent = 61,
+        LinkedReferences = 62,
+        Patrol = 63,
+        Action = 64,
+        HeadTrackingWeight = 65,
+        FavorCost = 66,
+        OpenByDefault = 67,
+        MapMarker = 68,
+        AttachRef = 69,
+        SplineConnections = 70,
+        PowerGrids = 71,
+        XCVR = 72,
+        XCVL = 73,
+        CurrentZoneReference = 74,
+        CurrentZoneCell = 75,
+        XCZA = 76,
+        Scale = 77,
+        DistantLodData = 78,
+        Position = 79,
+        Rotation = 80,
+        Comments = 81,
     }
     #endregion
 
@@ -4452,9 +4409,9 @@ namespace Mutagen.Bethesda.Fallout4
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Fallout4.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 73;
+        public const ushort AdditionalFieldCount = 72;
 
-        public const ushort FieldCount = 83;
+        public const ushort FieldCount = 82;
 
         public static readonly Type MaskType = typeof(PlacedObject.Mask<>);
 
@@ -4630,7 +4587,7 @@ namespace Mutagen.Bethesda.Fallout4
             item.XWCN = default;
             item.WaterVelocity = null;
             item.AcousticRestriction.Clear();
-            item.IsActivationPoint = default(Boolean);
+            item.IsAttachPoint = default(Boolean);
             item.AmmoCount = default;
             item.IsLinkedRefTransient = default(Boolean);
             item.Layer.Clear();
@@ -4649,7 +4606,6 @@ namespace Mutagen.Bethesda.Fallout4
             item.EncounterZone.Clear();
             item.NavigationDoorLink = null;
             item.LocationReference.Clear();
-            item.LocationRefType.Clear();
             item.LocationRefTypes = null;
             item.IsIgnoredBySandbox = default(Boolean);
             item.Ownership = null;
@@ -4717,7 +4673,6 @@ namespace Mutagen.Bethesda.Fallout4
             obj.EncounterZone.Relink(mapping);
             obj.NavigationDoorLink?.RemapLinks(mapping);
             obj.LocationReference.Relink(mapping);
-            obj.LocationRefType.Relink(mapping);
             obj.LocationRefTypes?.RemapLinks(mapping);
             obj.Ownership?.RemapLinks(mapping);
             obj.EnableParent?.RemapLinks(mapping);
@@ -4865,7 +4820,7 @@ namespace Mutagen.Bethesda.Fallout4
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
             ret.AcousticRestriction = item.AcousticRestriction.Equals(rhs.AcousticRestriction);
-            ret.IsActivationPoint = item.IsActivationPoint == rhs.IsActivationPoint;
+            ret.IsAttachPoint = item.IsAttachPoint == rhs.IsAttachPoint;
             ret.AmmoCount = item.AmmoCount == rhs.AmmoCount;
             ret.IsLinkedRefTransient = item.IsLinkedRefTransient == rhs.IsLinkedRefTransient;
             ret.Layer = item.Layer.Equals(rhs.Layer);
@@ -4908,7 +4863,6 @@ namespace Mutagen.Bethesda.Fallout4
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
             ret.LocationReference = item.LocationReference.Equals(rhs.LocationReference);
-            ret.LocationRefType = item.LocationRefType.Equals(rhs.LocationRefType);
             ret.LocationRefTypes = item.LocationRefTypes.CollectionEqualsHelper(
                 rhs.LocationRefTypes,
                 (l, r) => object.Equals(l, r),
@@ -5176,9 +5130,9 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 sb.AppendItem(item.AcousticRestriction.FormKeyNullable, "AcousticRestriction");
             }
-            if (printMask?.IsActivationPoint ?? true)
+            if (printMask?.IsAttachPoint ?? true)
             {
-                sb.AppendItem(item.IsActivationPoint, "IsActivationPoint");
+                sb.AppendItem(item.IsAttachPoint, "IsAttachPoint");
             }
             if ((printMask?.AmmoCount ?? true)
                 && item.AmmoCount is {} AmmoCountItem)
@@ -5260,10 +5214,6 @@ namespace Mutagen.Bethesda.Fallout4
             if (printMask?.LocationReference ?? true)
             {
                 sb.AppendItem(item.LocationReference.FormKeyNullable, "LocationReference");
-            }
-            if (printMask?.LocationRefType ?? true)
-            {
-                sb.AppendItem(item.LocationRefType.FormKeyNullable, "LocationRefType");
             }
             if ((printMask?.LocationRefTypes?.Overall ?? true)
                 && item.LocationRefTypes is {} LocationRefTypesItem)
@@ -5638,9 +5588,9 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 if (!lhs.AcousticRestriction.Equals(rhs.AcousticRestriction)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.IsActivationPoint) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.IsAttachPoint) ?? true))
             {
-                if (lhs.IsActivationPoint != rhs.IsActivationPoint) return false;
+                if (lhs.IsAttachPoint != rhs.IsAttachPoint) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.AmmoCount) ?? true))
             {
@@ -5737,10 +5687,6 @@ namespace Mutagen.Bethesda.Fallout4
             if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.LocationReference) ?? true))
             {
                 if (!lhs.LocationReference.Equals(rhs.LocationReference)) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.LocationRefType) ?? true))
-            {
-                if (!lhs.LocationRefType.Equals(rhs.LocationRefType)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.LocationRefTypes) ?? true))
             {
@@ -5980,7 +5926,7 @@ namespace Mutagen.Bethesda.Fallout4
                 hash.Add(WaterVelocityitem);
             }
             hash.Add(item.AcousticRestriction);
-            hash.Add(item.IsActivationPoint);
+            hash.Add(item.IsAttachPoint);
             if (item.AmmoCount is {} AmmoCountitem)
             {
                 hash.Add(AmmoCountitem);
@@ -6026,7 +5972,6 @@ namespace Mutagen.Bethesda.Fallout4
                 hash.Add(NavigationDoorLinkitem);
             }
             hash.Add(item.LocationReference);
-            hash.Add(item.LocationRefType);
             if (item.LocationRefTypes is {} LocationRefTypesitem)
             {
                 foreach (var subItem in LocationRefTypesitem)
@@ -6258,10 +6203,6 @@ namespace Mutagen.Bethesda.Fallout4
             if (FormLinkInformation.TryFactory(obj.LocationReference, out var LocationReferenceInfo))
             {
                 yield return LocationReferenceInfo;
-            }
-            if (FormLinkInformation.TryFactory(obj.LocationRefType, out var LocationRefTypeInfo))
-            {
-                yield return LocationRefTypeInfo;
             }
             if (obj.LocationRefTypes is {} LocationRefTypesItem)
             {
@@ -6791,9 +6732,9 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.AcousticRestriction.SetTo(rhs.AcousticRestriction.FormKeyNullable);
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.IsActivationPoint) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.IsAttachPoint) ?? true))
             {
-                item.IsActivationPoint = rhs.IsActivationPoint;
+                item.IsAttachPoint = rhs.IsAttachPoint;
             }
             if ((copyMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.AmmoCount) ?? true))
             {
@@ -6998,10 +6939,6 @@ namespace Mutagen.Bethesda.Fallout4
             if ((copyMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.LocationReference) ?? true))
             {
                 item.LocationReference.SetTo(rhs.LocationReference.FormKeyNullable);
-            }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.LocationRefType) ?? true))
-            {
-                item.LocationRefType.SetTo(rhs.LocationRefType.FormKeyNullable);
             }
             if ((copyMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.LocationRefTypes) ?? true))
             {
@@ -7590,7 +7527,7 @@ namespace Mutagen.Bethesda.Fallout4
                 header: translationParams.ConvertToCustom(RecordTypes.XMBP));
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IRagdollDataGetter>.Instance.Write(
                 writer: writer,
-                items: item.RagdollData,
+                items: item.RagdollData.NoneIfEmpty(),
                 recordType: translationParams.ConvertToCustom(RecordTypes.XRGD),
                 transl: (MutagenWriter subWriter, IRagdollDataGetter subItem, TypedWriteParams conv) =>
                 {
@@ -7651,10 +7588,9 @@ namespace Mutagen.Bethesda.Fallout4
                 writer: writer,
                 item: item.MultiBoundReference,
                 header: translationParams.ConvertToCustom(RecordTypes.XMBR));
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            PlacedObjectBinaryWriteTranslation.WriteBinaryXWCN(
                 writer: writer,
-                item: item.XWCN,
-                header: translationParams.ConvertToCustom(RecordTypes.XWCN));
+                item: item);
             if (item.WaterVelocity is {} WaterVelocityItem)
             {
                 ((WaterVelocityBinaryWriteTranslation)((IBinaryItem)WaterVelocityItem).BinaryWriteTranslator).Write(
@@ -7668,7 +7604,7 @@ namespace Mutagen.Bethesda.Fallout4
                 header: translationParams.ConvertToCustom(RecordTypes.XASP));
             BooleanBinaryTranslation<MutagenFrame>.Instance.WriteAsMarker(
                 writer: writer,
-                item: item.IsActivationPoint,
+                item: item.IsAttachPoint,
                 header: translationParams.ConvertToCustom(RecordTypes.XATP));
             UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
@@ -7761,10 +7697,6 @@ namespace Mutagen.Bethesda.Fallout4
                 writer: writer,
                 item: item.LocationReference,
                 header: translationParams.ConvertToCustom(RecordTypes.XLRL));
-            FormLinkBinaryTranslation.Instance.WriteNullable(
-                writer: writer,
-                item: item.LocationRefType,
-                header: translationParams.ConvertToCustom(RecordTypes.XLIB));
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<ILocationReferenceTypeGetter>>.Instance.Write(
                 writer: writer,
                 items: item.LocationRefTypes,
@@ -7929,6 +7861,19 @@ namespace Mutagen.Bethesda.Fallout4
             IPlacedObjectGetter item)
         {
             WriteBinaryBoundDataCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryXWCNCustom(
+            MutagenWriter writer,
+            IPlacedObjectGetter item);
+
+        public static void WriteBinaryXWCN(
+            MutagenWriter writer,
+            IPlacedObjectGetter item)
+        {
+            WriteBinaryXWCNCustom(
                 writer: writer,
                 item: item);
         }
@@ -8178,9 +8123,11 @@ namespace Mutagen.Bethesda.Fallout4
                 }
                 case RecordTypeInts.XWCN:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XWCN");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.XWCN = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "XWCN");
+                    PlacedObjectBinaryCreateTranslation.FillBinaryXWCNCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.XWCN;
                 }
@@ -8201,10 +8148,10 @@ namespace Mutagen.Bethesda.Fallout4
                 }
                 case RecordTypeInts.XATP:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "IsActivationPoint");
-                    item.IsActivationPoint = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "IsAttachPoint");
+                    item.IsAttachPoint = true;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)PlacedObject_FieldIndex.IsActivationPoint;
+                    return (int)PlacedObject_FieldIndex.IsAttachPoint;
                 }
                 case RecordTypeInts.XAMC:
                 {
@@ -8285,43 +8232,11 @@ namespace Mutagen.Bethesda.Fallout4
                 }
                 case RecordTypeInts.XLIB:
                 {
-                    if (!lastParsed.ParsedIndex.HasValue
-                        || lastParsed.ParsedIndex.Value <= (int)PlacedObject_FieldIndex.ActivateParents)
-                    {
-                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LeveledItemBaseObject");
-                        frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                        item.LeveledItemBaseObject.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
-                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                        return new ParseResult((int)PlacedObject_FieldIndex.LeveledItemBaseObject, nextRecordType);
-                    }
-                    else if (lastParsed.ParsedIndex.Value <= (int)PlacedObject_FieldIndex.LocationReference)
-                    {
-                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LocationRefType");
-                        frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                        item.LocationRefType.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
-                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                        return new ParseResult((int)PlacedObject_FieldIndex.LocationRefType, nextRecordType);
-                    }
-                    else
-                    {
-                        switch (recordParseCount?.GetOrAdd(nextRecordType) ?? 0)
-                        {
-                            case 0:
-                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LeveledItemBaseObject");
-                                frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                                item.LeveledItemBaseObject.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
-                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                                return new ParseResult((int)PlacedObject_FieldIndex.LeveledItemBaseObject, nextRecordType);
-                            case 1:
-                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LocationRefType");
-                                frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                                item.LocationRefType.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
-                                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                                return new ParseResult((int)PlacedObject_FieldIndex.LocationRefType, nextRecordType);
-                            default:
-                                throw new NotImplementedException();
-                        }
-                    }
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LeveledItemBaseObject");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.LeveledItemBaseObject.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)PlacedObject_FieldIndex.LeveledItemBaseObject;
                 }
                 case RecordTypeInts.XLCM:
                 {
@@ -8642,6 +8557,11 @@ namespace Mutagen.Bethesda.Fallout4
             IPlacedObjectInternal item,
             PreviousParse lastParsed);
 
+        public static partial void FillBinaryXWCNCustom(
+            MutagenFrame frame,
+            IPlacedObjectInternal item,
+            PreviousParse lastParsed);
+
     }
 
 }
@@ -8770,9 +8690,9 @@ namespace Mutagen.Bethesda.Fallout4
         private int? _AcousticRestrictionLocation;
         public IFormLinkNullableGetter<IPlacedObjectGetter> AcousticRestriction => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IPlacedObjectGetter>(_package, _recordData, _AcousticRestrictionLocation);
         #endregion
-        #region IsActivationPoint
-        private int? _IsActivationPointLocation;
-        public Boolean IsActivationPoint => _IsActivationPointLocation.HasValue ? true : default(Boolean);
+        #region IsAttachPoint
+        private int? _IsAttachPointLocation;
+        public Boolean IsAttachPoint => _IsAttachPointLocation.HasValue ? true : default(Boolean);
         #endregion
         #region AmmoCount
         private int? _AmmoCountLocation;
@@ -8842,10 +8762,6 @@ namespace Mutagen.Bethesda.Fallout4
         #region LocationReference
         private int? _LocationReferenceLocation;
         public IFormLinkNullableGetter<ILocationGetter> LocationReference => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ILocationGetter>(_package, _recordData, _LocationReferenceLocation);
-        #endregion
-        #region LocationRefType
-        private int? _LocationRefTypeLocation;
-        public IFormLinkNullableGetter<ILocationReferenceTypeGetter> LocationRefType => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ILocationReferenceTypeGetter>(_package, _recordData, _LocationRefTypeLocation);
         #endregion
         public IReadOnlyList<IFormLinkGetter<ILocationReferenceTypeGetter>>? LocationRefTypes { get; private set; }
         #region IsIgnoredBySandbox
@@ -9154,8 +9070,8 @@ namespace Mutagen.Bethesda.Fallout4
                 }
                 case RecordTypeInts.XATP:
                 {
-                    _IsActivationPointLocation = (stream.Position - offset);
-                    return (int)PlacedObject_FieldIndex.IsActivationPoint;
+                    _IsAttachPointLocation = (stream.Position - offset);
+                    return (int)PlacedObject_FieldIndex.IsAttachPoint;
                 }
                 case RecordTypeInts.XAMC:
                 {
@@ -9212,35 +9128,8 @@ namespace Mutagen.Bethesda.Fallout4
                 }
                 case RecordTypeInts.XLIB:
                 {
-                    if (!lastParsed.ParsedIndex.HasValue
-                        || lastParsed.ParsedIndex.Value <= (int)PlacedObject_FieldIndex.ActivateParents)
-                    {
-                        _LeveledItemBaseObjectLocation = (stream.Position - offset);
-                        return new ParseResult((int)PlacedObject_FieldIndex.LeveledItemBaseObject, type);
-                    }
-                    else if (lastParsed.ParsedIndex.Value <= (int)PlacedObject_FieldIndex.LocationReference)
-                    {
-                        _LocationRefTypeLocation = (stream.Position - offset);
-                        return new ParseResult((int)PlacedObject_FieldIndex.LocationRefType, type);
-                    }
-                    else
-                    {
-                        switch (recordParseCount?.GetOrAdd(type) ?? 0)
-                        {
-                            case 0:
-                            {
-                                _LeveledItemBaseObjectLocation = (stream.Position - offset);
-                                return new ParseResult((int)PlacedObject_FieldIndex.LeveledItemBaseObject, type);
-                            }
-                            case 1:
-                            {
-                                _LocationRefTypeLocation = (stream.Position - offset);
-                                return new ParseResult((int)PlacedObject_FieldIndex.LocationRefType, type);
-                            }
-                            default:
-                                throw new NotImplementedException();
-                        }
-                    }
+                    _LeveledItemBaseObjectLocation = (stream.Position - offset);
+                    return (int)PlacedObject_FieldIndex.LeveledItemBaseObject;
                 }
                 case RecordTypeInts.XLCM:
                 {

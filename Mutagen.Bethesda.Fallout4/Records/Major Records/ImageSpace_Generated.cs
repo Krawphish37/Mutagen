@@ -60,40 +60,52 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
 
         #region HdrEyeAdaptSpeed
-        public Single HdrEyeAdaptSpeed { get; set; } = default(Single);
+        public static readonly Single HdrEyeAdaptSpeedDefault = 3f;
+        public Single HdrEyeAdaptSpeed { get; set; } = HdrEyeAdaptSpeedDefault;
         #endregion
         #region HdrTonemapE
-        public Single HdrTonemapE { get; set; } = default(Single);
+        public static readonly Single HdrTonemapEDefault = 7f;
+        public Single HdrTonemapE { get; set; } = HdrTonemapEDefault;
         #endregion
         #region HdrBloomThreshold
-        public Single HdrBloomThreshold { get; set; } = default(Single);
+        public static readonly Single HdrBloomThresholdDefault = 0.6f;
+        public Single HdrBloomThreshold { get; set; } = HdrBloomThresholdDefault;
         #endregion
         #region HdrBloomScale
-        public Single HdrBloomScale { get; set; } = default(Single);
+        public static readonly Single HdrBloomScaleDefault = 0.5f;
+        public Single HdrBloomScale { get; set; } = HdrBloomScaleDefault;
         #endregion
         #region HdrAutoExposureMax
-        public Single HdrAutoExposureMax { get; set; } = default(Single);
+        public static readonly Single HdrAutoExposureMaxDefault = 0.15f;
+        public Single HdrAutoExposureMax { get; set; } = HdrAutoExposureMaxDefault;
         #endregion
         #region HdrAutoExposureMin
-        public Single HdrAutoExposureMin { get; set; } = default(Single);
+        public static readonly Single HdrAutoExposureMinDefault = 0.15f;
+        public Single HdrAutoExposureMin { get; set; } = HdrAutoExposureMinDefault;
         #endregion
         #region HdrSunlightScale
-        public Single HdrSunlightScale { get; set; } = default(Single);
+        public static readonly Single HdrSunlightScaleDefault = 1.8f;
+        public Single HdrSunlightScale { get; set; } = HdrSunlightScaleDefault;
         #endregion
         #region HdrSkyScale
-        public Single HdrSkyScale { get; set; } = default(Single);
+        public static readonly Single HdrSkyScaleDefault = 1.5f;
+        public Single HdrSkyScale { get; set; } = HdrSkyScaleDefault;
         #endregion
         #region HdrMiddleGray
-        public Single HdrMiddleGray { get; set; } = default(Single);
+        public static readonly Single HdrMiddleGrayDefault = 3f;
+        public Single HdrMiddleGray { get; set; } = HdrMiddleGrayDefault;
         #endregion
         #region CinematicSaturation
-        public Single CinematicSaturation { get; set; } = default(Single);
+        public static readonly Single CinematicSaturationDefault = 0.9f;
+        public Single CinematicSaturation { get; set; } = CinematicSaturationDefault;
         #endregion
         #region CinematicBrightness
-        public Single CinematicBrightness { get; set; } = default(Single);
+        public static readonly Single CinematicBrightnessDefault = 1.5f;
+        public Single CinematicBrightness { get; set; } = CinematicBrightnessDefault;
         #endregion
         #region CinematicContrast
-        public Single CinematicContrast { get; set; } = default(Single);
+        public static readonly Single CinematicContrastDefault = 1.1f;
+        public Single CinematicContrast { get; set; } = CinematicContrastDefault;
         #endregion
         #region TintAmount
         public Single TintAmount { get; set; } = default(Single);
@@ -1662,18 +1674,18 @@ namespace Mutagen.Bethesda.Fallout4
         public void Clear(IImageSpaceInternal item)
         {
             ClearPartial();
-            item.HdrEyeAdaptSpeed = default(Single);
-            item.HdrTonemapE = default(Single);
-            item.HdrBloomThreshold = default(Single);
-            item.HdrBloomScale = default(Single);
-            item.HdrAutoExposureMax = default(Single);
-            item.HdrAutoExposureMin = default(Single);
-            item.HdrSunlightScale = default(Single);
-            item.HdrSkyScale = default(Single);
-            item.HdrMiddleGray = default(Single);
-            item.CinematicSaturation = default(Single);
-            item.CinematicBrightness = default(Single);
-            item.CinematicContrast = default(Single);
+            item.HdrEyeAdaptSpeed = ImageSpace.HdrEyeAdaptSpeedDefault;
+            item.HdrTonemapE = ImageSpace.HdrTonemapEDefault;
+            item.HdrBloomThreshold = ImageSpace.HdrBloomThresholdDefault;
+            item.HdrBloomScale = ImageSpace.HdrBloomScaleDefault;
+            item.HdrAutoExposureMax = ImageSpace.HdrAutoExposureMaxDefault;
+            item.HdrAutoExposureMin = ImageSpace.HdrAutoExposureMinDefault;
+            item.HdrSunlightScale = ImageSpace.HdrSunlightScaleDefault;
+            item.HdrSkyScale = ImageSpace.HdrSkyScaleDefault;
+            item.HdrMiddleGray = ImageSpace.HdrMiddleGrayDefault;
+            item.CinematicSaturation = ImageSpace.CinematicSaturationDefault;
+            item.CinematicBrightness = ImageSpace.CinematicBrightnessDefault;
+            item.CinematicContrast = ImageSpace.CinematicContrastDefault;
             item.TintAmount = default(Single);
             item.TintColor = default(Color);
             item.DepthOfFieldStrength = default(Single);
@@ -3046,63 +3058,63 @@ namespace Mutagen.Bethesda.Fallout4
         #region HdrEyeAdaptSpeed
         private int _HdrEyeAdaptSpeedLocation => _HNAMLocation!.Value.Min;
         private bool _HdrEyeAdaptSpeed_IsSet => _HNAMLocation.HasValue && _HNAMLocation!.Value.Max - _HdrEyeAdaptSpeedLocation + 1 >= 4;
-        public Single HdrEyeAdaptSpeed => _HdrEyeAdaptSpeed_IsSet ? _recordData.Slice(_HdrEyeAdaptSpeedLocation, 4).Float() : default(Single);
+        public Single HdrEyeAdaptSpeed => _HdrEyeAdaptSpeed_IsSet ? _recordData.Slice(_HdrEyeAdaptSpeedLocation, 4).Float() : ImageSpace.HdrEyeAdaptSpeedDefault;
         #endregion
         #region HdrTonemapE
         private int _HdrTonemapELocation => _HNAMLocation!.Value.Min + 0x4;
         private bool _HdrTonemapE_IsSet => _HNAMLocation.HasValue && _HNAMLocation!.Value.Max - _HdrTonemapELocation + 1 >= 4;
-        public Single HdrTonemapE => _HdrTonemapE_IsSet ? _recordData.Slice(_HdrTonemapELocation, 4).Float() : default(Single);
+        public Single HdrTonemapE => _HdrTonemapE_IsSet ? _recordData.Slice(_HdrTonemapELocation, 4).Float() : ImageSpace.HdrTonemapEDefault;
         #endregion
         #region HdrBloomThreshold
         private int _HdrBloomThresholdLocation => _HNAMLocation!.Value.Min + 0x8;
         private bool _HdrBloomThreshold_IsSet => _HNAMLocation.HasValue && _HNAMLocation!.Value.Max - _HdrBloomThresholdLocation + 1 >= 4;
-        public Single HdrBloomThreshold => _HdrBloomThreshold_IsSet ? _recordData.Slice(_HdrBloomThresholdLocation, 4).Float() : default(Single);
+        public Single HdrBloomThreshold => _HdrBloomThreshold_IsSet ? _recordData.Slice(_HdrBloomThresholdLocation, 4).Float() : ImageSpace.HdrBloomThresholdDefault;
         #endregion
         #region HdrBloomScale
         private int _HdrBloomScaleLocation => _HNAMLocation!.Value.Min + 0xC;
         private bool _HdrBloomScale_IsSet => _HNAMLocation.HasValue && _HNAMLocation!.Value.Max - _HdrBloomScaleLocation + 1 >= 4;
-        public Single HdrBloomScale => _HdrBloomScale_IsSet ? _recordData.Slice(_HdrBloomScaleLocation, 4).Float() : default(Single);
+        public Single HdrBloomScale => _HdrBloomScale_IsSet ? _recordData.Slice(_HdrBloomScaleLocation, 4).Float() : ImageSpace.HdrBloomScaleDefault;
         #endregion
         #region HdrAutoExposureMax
         private int _HdrAutoExposureMaxLocation => _HNAMLocation!.Value.Min + 0x10;
         private bool _HdrAutoExposureMax_IsSet => _HNAMLocation.HasValue && _HNAMLocation!.Value.Max - _HdrAutoExposureMaxLocation + 1 >= 4;
-        public Single HdrAutoExposureMax => _HdrAutoExposureMax_IsSet ? _recordData.Slice(_HdrAutoExposureMaxLocation, 4).Float() : default(Single);
+        public Single HdrAutoExposureMax => _HdrAutoExposureMax_IsSet ? _recordData.Slice(_HdrAutoExposureMaxLocation, 4).Float() : ImageSpace.HdrAutoExposureMaxDefault;
         #endregion
         #region HdrAutoExposureMin
         private int _HdrAutoExposureMinLocation => _HNAMLocation!.Value.Min + 0x14;
         private bool _HdrAutoExposureMin_IsSet => _HNAMLocation.HasValue && _HNAMLocation!.Value.Max - _HdrAutoExposureMinLocation + 1 >= 4;
-        public Single HdrAutoExposureMin => _HdrAutoExposureMin_IsSet ? _recordData.Slice(_HdrAutoExposureMinLocation, 4).Float() : default(Single);
+        public Single HdrAutoExposureMin => _HdrAutoExposureMin_IsSet ? _recordData.Slice(_HdrAutoExposureMinLocation, 4).Float() : ImageSpace.HdrAutoExposureMinDefault;
         #endregion
         #region HdrSunlightScale
         private int _HdrSunlightScaleLocation => _HNAMLocation!.Value.Min + 0x18;
         private bool _HdrSunlightScale_IsSet => _HNAMLocation.HasValue && _HNAMLocation!.Value.Max - _HdrSunlightScaleLocation + 1 >= 4;
-        public Single HdrSunlightScale => _HdrSunlightScale_IsSet ? _recordData.Slice(_HdrSunlightScaleLocation, 4).Float() : default(Single);
+        public Single HdrSunlightScale => _HdrSunlightScale_IsSet ? _recordData.Slice(_HdrSunlightScaleLocation, 4).Float() : ImageSpace.HdrSunlightScaleDefault;
         #endregion
         #region HdrSkyScale
         private int _HdrSkyScaleLocation => _HNAMLocation!.Value.Min + 0x1C;
         private bool _HdrSkyScale_IsSet => _HNAMLocation.HasValue && _HNAMLocation!.Value.Max - _HdrSkyScaleLocation + 1 >= 4;
-        public Single HdrSkyScale => _HdrSkyScale_IsSet ? _recordData.Slice(_HdrSkyScaleLocation, 4).Float() : default(Single);
+        public Single HdrSkyScale => _HdrSkyScale_IsSet ? _recordData.Slice(_HdrSkyScaleLocation, 4).Float() : ImageSpace.HdrSkyScaleDefault;
         #endregion
         #region HdrMiddleGray
         private int _HdrMiddleGrayLocation => _HNAMLocation!.Value.Min + 0x20;
         private bool _HdrMiddleGray_IsSet => _HNAMLocation.HasValue && _HNAMLocation!.Value.Max - _HdrMiddleGrayLocation + 1 >= 4;
-        public Single HdrMiddleGray => _HdrMiddleGray_IsSet ? _recordData.Slice(_HdrMiddleGrayLocation, 4).Float() : default(Single);
+        public Single HdrMiddleGray => _HdrMiddleGray_IsSet ? _recordData.Slice(_HdrMiddleGrayLocation, 4).Float() : ImageSpace.HdrMiddleGrayDefault;
         #endregion
         private RangeInt32? _CNAMLocation;
         #region CinematicSaturation
         private int _CinematicSaturationLocation => _CNAMLocation!.Value.Min;
         private bool _CinematicSaturation_IsSet => _CNAMLocation.HasValue && _CNAMLocation!.Value.Max - _CinematicSaturationLocation + 1 >= 4;
-        public Single CinematicSaturation => _CinematicSaturation_IsSet ? _recordData.Slice(_CinematicSaturationLocation, 4).Float() : default(Single);
+        public Single CinematicSaturation => _CinematicSaturation_IsSet ? _recordData.Slice(_CinematicSaturationLocation, 4).Float() : ImageSpace.CinematicSaturationDefault;
         #endregion
         #region CinematicBrightness
         private int _CinematicBrightnessLocation => _CNAMLocation!.Value.Min + 0x4;
         private bool _CinematicBrightness_IsSet => _CNAMLocation.HasValue && _CNAMLocation!.Value.Max - _CinematicBrightnessLocation + 1 >= 4;
-        public Single CinematicBrightness => _CinematicBrightness_IsSet ? _recordData.Slice(_CinematicBrightnessLocation, 4).Float() : default(Single);
+        public Single CinematicBrightness => _CinematicBrightness_IsSet ? _recordData.Slice(_CinematicBrightnessLocation, 4).Float() : ImageSpace.CinematicBrightnessDefault;
         #endregion
         #region CinematicContrast
         private int _CinematicContrastLocation => _CNAMLocation!.Value.Min + 0x8;
         private bool _CinematicContrast_IsSet => _CNAMLocation.HasValue && _CNAMLocation!.Value.Max - _CinematicContrastLocation + 1 >= 4;
-        public Single CinematicContrast => _CinematicContrast_IsSet ? _recordData.Slice(_CinematicContrastLocation, 4).Float() : default(Single);
+        public Single CinematicContrast => _CinematicContrast_IsSet ? _recordData.Slice(_CinematicContrastLocation, 4).Float() : ImageSpace.CinematicContrastDefault;
         #endregion
         private RangeInt32? _TNAMLocation;
         #region TintAmount

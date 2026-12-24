@@ -83,10 +83,12 @@ namespace Mutagen.Bethesda.Fallout4
         public UInt16 InterruptPercentage { get; set; } = default(UInt16);
         #endregion
         #region CameraTargetAlias
-        public Int32 CameraTargetAlias { get; set; } = default(Int32);
+        public static readonly Int32 CameraTargetAliasDefault = -1;
+        public Int32 CameraTargetAlias { get; set; } = CameraTargetAliasDefault;
         #endregion
         #region CameraLocationAlias
-        public Int32 CameraLocationAlias { get; set; } = default(Int32);
+        public static readonly Int32 CameraLocationAliasDefault = -1;
+        public Int32 CameraLocationAlias { get; set; } = CameraLocationAliasDefault;
         #endregion
         #region Text
         public TranslatedString Text { get; set; } = string.Empty;
@@ -1297,8 +1299,8 @@ namespace Mutagen.Bethesda.Fallout4
             item.Sound.Clear();
             item.Unknown = default(Byte);
             item.InterruptPercentage = default(UInt16);
-            item.CameraTargetAlias = default(Int32);
-            item.CameraLocationAlias = default(Int32);
+            item.CameraTargetAlias = DialogResponse.CameraTargetAliasDefault;
+            item.CameraLocationAlias = DialogResponse.CameraLocationAliasDefault;
             item.Text.Clear();
             item.ScriptNotes = string.Empty;
             item.Edits = string.Empty;
@@ -2177,12 +2179,12 @@ namespace Mutagen.Bethesda.Fallout4
         #region CameraTargetAlias
         private int _CameraTargetAliasLocation => InterruptPercentageEndingPos;
         private bool _CameraTargetAlias_IsSet => _TRDALocation.HasValue && _TRDALocation!.Value.Max - _CameraTargetAliasLocation + 1 >= 4;
-        public Int32 CameraTargetAlias => _CameraTargetAlias_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_CameraTargetAliasLocation, 4)) : default(Int32);
+        public Int32 CameraTargetAlias => _CameraTargetAlias_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_CameraTargetAliasLocation, 4)) : DialogResponse.CameraTargetAliasDefault;
         #endregion
         #region CameraLocationAlias
         private int _CameraLocationAliasLocation => InterruptPercentageEndingPos + 0x4;
         private bool _CameraLocationAlias_IsSet => _TRDALocation.HasValue && _TRDALocation!.Value.Max - _CameraLocationAliasLocation + 1 >= 4;
-        public Int32 CameraLocationAlias => _CameraLocationAlias_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_CameraLocationAliasLocation, 4)) : default(Int32);
+        public Int32 CameraLocationAlias => _CameraLocationAlias_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_CameraLocationAliasLocation, 4)) : DialogResponse.CameraLocationAliasDefault;
         #endregion
         #region Text
         private int? _TextLocation;

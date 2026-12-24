@@ -153,16 +153,19 @@ namespace Mutagen.Bethesda.Fallout3
         public Projectile.Flag Flags { get; set; } = default(Projectile.Flag);
         #endregion
         #region Type
-        public Projectile.TypeEnum Type { get; set; } = default(Projectile.TypeEnum);
+        public static readonly Projectile.TypeEnum TypeDefault = Projectile.TypeEnum.Missile;
+        public Projectile.TypeEnum Type { get; set; } = TypeDefault;
         #endregion
         #region Gravity
         public Single Gravity { get; set; } = default(Single);
         #endregion
         #region Speed
-        public Single Speed { get; set; } = default(Single);
+        public static readonly Single SpeedDefault = 1000;
+        public Single Speed { get; set; } = SpeedDefault;
         #endregion
         #region Range
-        public Single Range { get; set; } = default(Single);
+        public static readonly Single RangeDefault = 10000;
+        public Single Range { get; set; } = RangeDefault;
         #endregion
         #region Light
         private readonly IFormLink<ILightGetter> _Light = new FormLink<ILightGetter>();
@@ -266,8 +269,9 @@ namespace Mutagen.Bethesda.Fallout3
         }
         #endregion
         #region BouncyMult
+        public static readonly Single BouncyMultDefault = 1;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Single _BouncyMult;
+        private Single _BouncyMult = BouncyMultDefault;
         public Single BouncyMult
         {
             get => this._BouncyMult;
@@ -1485,7 +1489,7 @@ namespace Mutagen.Bethesda.Fallout3
         private Projectile.DATADataType DATADataTypeStatePassed()
         {
             var passed = default(Projectile.DATADataType);
-            if (this.BouncyMult != default)
+            if (this.BouncyMult != BouncyMultDefault)
             {
                 passed = Projectile.DATADataType.Break0 | Projectile.DATADataType.Break1;
             }
@@ -2014,10 +2018,10 @@ namespace Mutagen.Bethesda.Fallout3
             item.Model = null;
             item.Destructible = null;
             item.Flags = default(Projectile.Flag);
-            item.Type = default(Projectile.TypeEnum);
+            item.Type = Projectile.TypeDefault;
             item.Gravity = default(Single);
-            item.Speed = default(Single);
-            item.Range = default(Single);
+            item.Speed = Projectile.SpeedDefault;
+            item.Range = Projectile.RangeDefault;
             item.Light.Clear();
             item.MuzzleFlashLight.Clear();
             item.TracerChance = default(Single);
@@ -2032,7 +2036,7 @@ namespace Mutagen.Bethesda.Fallout3
             item.DisableSound.Clear();
             item.DefaultWeaponSource.Clear();
             item.Rotation = default(P3Float);
-            item.BouncyMult = default(Single);
+            item.BouncyMult = Projectile.BouncyMultDefault;
             item.MuzzleFlashModel = string.Empty;
             item.MuzzleFlashModelTextureHashes = default;
             item.SoundLevel = default(SoundLevel);
@@ -3428,6 +3432,7 @@ namespace Mutagen.Bethesda.Fallout3
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
+                        item.BouncyMult = Projectile.BouncyMultDefault;
                         item.DATADataTypeState |= Projectile.DATADataType.Break0;
                         item.DATADataTypeState |= Projectile.DATADataType.Break1;
                         return (int)Projectile_FieldIndex.DefaultWeaponSource;
@@ -3441,6 +3446,7 @@ namespace Mutagen.Bethesda.Fallout3
                     if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Complete)
                     {
+                        item.BouncyMult = Projectile.BouncyMultDefault;
                         item.DATADataTypeState |= Projectile.DATADataType.Break1;
                         return (int)Projectile_FieldIndex.Rotation;
                     }
@@ -3570,7 +3576,7 @@ namespace Mutagen.Bethesda.Fallout3
         #region Type
         private int _TypeLocation => _DATALocation!.Value.Min + 0x2;
         private bool _Type_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _TypeLocation + 1 >= 2;
-        public Projectile.TypeEnum Type => _Type_IsSet ? EnumBinaryTranslation<Projectile.TypeEnum, MutagenFrame, MutagenWriter>.ConvertNarrow(BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Span.Slice(_TypeLocation, 0x2)), 2) : default(Projectile.TypeEnum);
+        public Projectile.TypeEnum Type => _Type_IsSet ? EnumBinaryTranslation<Projectile.TypeEnum, MutagenFrame, MutagenWriter>.ConvertNarrow(BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Span.Slice(_TypeLocation, 0x2)), 2) : Projectile.TypeDefault;
         #endregion
         #region Gravity
         private int _GravityLocation => _DATALocation!.Value.Min + 0x4;
@@ -3580,12 +3586,12 @@ namespace Mutagen.Bethesda.Fallout3
         #region Speed
         private int _SpeedLocation => _DATALocation!.Value.Min + 0x8;
         private bool _Speed_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _SpeedLocation + 1 >= 4;
-        public Single Speed => _Speed_IsSet ? _recordData.Slice(_SpeedLocation, 4).Float() : default(Single);
+        public Single Speed => _Speed_IsSet ? _recordData.Slice(_SpeedLocation, 4).Float() : Projectile.SpeedDefault;
         #endregion
         #region Range
         private int _RangeLocation => _DATALocation!.Value.Min + 0xC;
         private bool _Range_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _RangeLocation + 1 >= 4;
-        public Single Range => _Range_IsSet ? _recordData.Slice(_RangeLocation, 4).Float() : default(Single);
+        public Single Range => _Range_IsSet ? _recordData.Slice(_RangeLocation, 4).Float() : Projectile.RangeDefault;
         #endregion
         #region Light
         private int _LightLocation => _DATALocation!.Value.Min + 0x10;
@@ -3661,7 +3667,7 @@ namespace Mutagen.Bethesda.Fallout3
         #region BouncyMult
         private int _BouncyMultLocation => _DATALocation!.Value.Min + RotationModHeaderVersioningOffset + 0x50;
         private bool _BouncyMult_IsSet => _DATALocation.HasValue && !DATADataTypeState.HasFlag(Projectile.DATADataType.Break1) && _package.MetaData.ModHeaderVersion!.Value >= 1.32f && _DATALocation!.Value.Max - _BouncyMultLocation + 1 >= 4;
-        public Single BouncyMult => _BouncyMult_IsSet ? _recordData.Slice(_BouncyMultLocation, 4).Float() : default(Single);
+        public Single BouncyMult => _BouncyMult_IsSet ? _recordData.Slice(_BouncyMultLocation, 4).Float() : Projectile.BouncyMultDefault;
         int BouncyMultModHeaderVersioningOffset => RotationModHeaderVersioningOffset + (_package.MetaData.ModHeaderVersion!.Value < 1.32f ? -4 : 0);
         #endregion
         #region MuzzleFlashModel

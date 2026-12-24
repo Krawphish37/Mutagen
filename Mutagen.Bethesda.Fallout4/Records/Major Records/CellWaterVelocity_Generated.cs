@@ -51,8 +51,8 @@ namespace Mutagen.Bethesda.Fallout4
         partial void CustomCtor();
         #endregion
 
-        #region Offset
-        public P3Float Offset { get; set; } = default(P3Float);
+        #region LinearVelocity
+        public P3Float LinearVelocity { get; set; } = default(P3Float);
         #endregion
         #region Unknown
         public Int32 Unknown { get; set; } = default(Int32);
@@ -110,19 +110,19 @@ namespace Mutagen.Bethesda.Fallout4
             #region Ctors
             public Mask(TItem initialValue)
             {
-                this.Offset = initialValue;
+                this.LinearVelocity = initialValue;
                 this.Unknown = initialValue;
                 this.Angle = initialValue;
                 this.Unknown2 = initialValue;
             }
 
             public Mask(
-                TItem Offset,
+                TItem LinearVelocity,
                 TItem Unknown,
                 TItem Angle,
                 TItem Unknown2)
             {
-                this.Offset = Offset;
+                this.LinearVelocity = LinearVelocity;
                 this.Unknown = Unknown;
                 this.Angle = Angle;
                 this.Unknown2 = Unknown2;
@@ -137,7 +137,7 @@ namespace Mutagen.Bethesda.Fallout4
             #endregion
 
             #region Members
-            public TItem Offset;
+            public TItem LinearVelocity;
             public TItem Unknown;
             public TItem Angle;
             public TItem Unknown2;
@@ -153,7 +153,7 @@ namespace Mutagen.Bethesda.Fallout4
             public bool Equals(Mask<TItem>? rhs)
             {
                 if (rhs == null) return false;
-                if (!object.Equals(this.Offset, rhs.Offset)) return false;
+                if (!object.Equals(this.LinearVelocity, rhs.LinearVelocity)) return false;
                 if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 if (!object.Equals(this.Angle, rhs.Angle)) return false;
                 if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
@@ -162,7 +162,7 @@ namespace Mutagen.Bethesda.Fallout4
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.Offset);
+                hash.Add(this.LinearVelocity);
                 hash.Add(this.Unknown);
                 hash.Add(this.Angle);
                 hash.Add(this.Unknown2);
@@ -174,7 +174,7 @@ namespace Mutagen.Bethesda.Fallout4
             #region All
             public bool All(Func<TItem, bool> eval)
             {
-                if (!eval(this.Offset)) return false;
+                if (!eval(this.LinearVelocity)) return false;
                 if (!eval(this.Unknown)) return false;
                 if (!eval(this.Angle)) return false;
                 if (!eval(this.Unknown2)) return false;
@@ -185,7 +185,7 @@ namespace Mutagen.Bethesda.Fallout4
             #region Any
             public bool Any(Func<TItem, bool> eval)
             {
-                if (eval(this.Offset)) return true;
+                if (eval(this.LinearVelocity)) return true;
                 if (eval(this.Unknown)) return true;
                 if (eval(this.Angle)) return true;
                 if (eval(this.Unknown2)) return true;
@@ -203,7 +203,7 @@ namespace Mutagen.Bethesda.Fallout4
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
-                obj.Offset = eval(this.Offset);
+                obj.LinearVelocity = eval(this.LinearVelocity);
                 obj.Unknown = eval(this.Unknown);
                 obj.Angle = eval(this.Angle);
                 obj.Unknown2 = eval(this.Unknown2);
@@ -225,9 +225,9 @@ namespace Mutagen.Bethesda.Fallout4
                 sb.AppendLine($"{nameof(CellWaterVelocity.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.Offset ?? true)
+                    if (printMask?.LinearVelocity ?? true)
                     {
-                        sb.AppendItem(Offset, "Offset");
+                        sb.AppendItem(LinearVelocity, "LinearVelocity");
                     }
                     if (printMask?.Unknown ?? true)
                     {
@@ -265,7 +265,7 @@ namespace Mutagen.Bethesda.Fallout4
                     return _warnings;
                 }
             }
-            public Exception? Offset;
+            public Exception? LinearVelocity;
             public Exception? Unknown;
             public Exception? Angle;
             public Exception? Unknown2;
@@ -277,8 +277,8 @@ namespace Mutagen.Bethesda.Fallout4
                 CellWaterVelocity_FieldIndex enu = (CellWaterVelocity_FieldIndex)index;
                 switch (enu)
                 {
-                    case CellWaterVelocity_FieldIndex.Offset:
-                        return Offset;
+                    case CellWaterVelocity_FieldIndex.LinearVelocity:
+                        return LinearVelocity;
                     case CellWaterVelocity_FieldIndex.Unknown:
                         return Unknown;
                     case CellWaterVelocity_FieldIndex.Angle:
@@ -295,8 +295,8 @@ namespace Mutagen.Bethesda.Fallout4
                 CellWaterVelocity_FieldIndex enu = (CellWaterVelocity_FieldIndex)index;
                 switch (enu)
                 {
-                    case CellWaterVelocity_FieldIndex.Offset:
-                        this.Offset = ex;
+                    case CellWaterVelocity_FieldIndex.LinearVelocity:
+                        this.LinearVelocity = ex;
                         break;
                     case CellWaterVelocity_FieldIndex.Unknown:
                         this.Unknown = ex;
@@ -317,8 +317,8 @@ namespace Mutagen.Bethesda.Fallout4
                 CellWaterVelocity_FieldIndex enu = (CellWaterVelocity_FieldIndex)index;
                 switch (enu)
                 {
-                    case CellWaterVelocity_FieldIndex.Offset:
-                        this.Offset = (Exception?)obj;
+                    case CellWaterVelocity_FieldIndex.LinearVelocity:
+                        this.LinearVelocity = (Exception?)obj;
                         break;
                     case CellWaterVelocity_FieldIndex.Unknown:
                         this.Unknown = (Exception?)obj;
@@ -337,7 +337,7 @@ namespace Mutagen.Bethesda.Fallout4
             public bool IsInError()
             {
                 if (Overall != null) return true;
-                if (Offset != null) return true;
+                if (LinearVelocity != null) return true;
                 if (Unknown != null) return true;
                 if (Angle != null) return true;
                 if (Unknown2 != null) return true;
@@ -367,7 +367,7 @@ namespace Mutagen.Bethesda.Fallout4
             protected void PrintFillInternal(StructuredStringBuilder sb)
             {
                 {
-                    sb.AppendItem(Offset, "Offset");
+                    sb.AppendItem(LinearVelocity, "LinearVelocity");
                 }
                 {
                     sb.AppendItem(Unknown, "Unknown");
@@ -386,7 +386,7 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.Offset = this.Offset.Combine(rhs.Offset);
+                ret.LinearVelocity = this.LinearVelocity.Combine(rhs.LinearVelocity);
                 ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 ret.Angle = this.Angle.Combine(rhs.Angle);
                 ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
@@ -413,7 +413,7 @@ namespace Mutagen.Bethesda.Fallout4
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
-            public bool Offset;
+            public bool LinearVelocity;
             public bool Unknown;
             public bool Angle;
             public bool Unknown2;
@@ -426,7 +426,7 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
-                this.Offset = defaultOn;
+                this.LinearVelocity = defaultOn;
                 this.Unknown = defaultOn;
                 this.Angle = defaultOn;
                 this.Unknown2 = defaultOn;
@@ -445,7 +445,7 @@ namespace Mutagen.Bethesda.Fallout4
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((Offset, null));
+                ret.Add((LinearVelocity, null));
                 ret.Add((Unknown, null));
                 ret.Add((Angle, null));
                 ret.Add((Unknown2, null));
@@ -521,7 +521,7 @@ namespace Mutagen.Bethesda.Fallout4
         ICellWaterVelocityGetter,
         ILoquiObjectSetter<ICellWaterVelocity>
     {
-        new P3Float Offset { get; set; }
+        new P3Float LinearVelocity { get; set; }
         new Int32 Unknown { get; set; }
         new P3Float Angle { get; set; }
         new MemorySlice<Byte> Unknown2 { get; set; }
@@ -539,7 +539,7 @@ namespace Mutagen.Bethesda.Fallout4
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => CellWaterVelocity_Registration.Instance;
-        P3Float Offset { get; }
+        P3Float LinearVelocity { get; }
         Int32 Unknown { get; }
         P3Float Angle { get; }
         ReadOnlyMemorySlice<Byte> Unknown2 { get; }
@@ -712,7 +712,7 @@ namespace Mutagen.Bethesda.Fallout4
     #region Field Index
     internal enum CellWaterVelocity_FieldIndex
     {
-        Offset = 0,
+        LinearVelocity = 0,
         Unknown = 1,
         Angle = 2,
         Unknown2 = 3,
@@ -801,7 +801,7 @@ namespace Mutagen.Bethesda.Fallout4
         public void Clear(ICellWaterVelocity item)
         {
             ClearPartial();
-            item.Offset = default(P3Float);
+            item.LinearVelocity = default(P3Float);
             item.Unknown = default(Int32);
             item.Angle = default(P3Float);
             item.Unknown2 = [];
@@ -858,7 +858,7 @@ namespace Mutagen.Bethesda.Fallout4
             CellWaterVelocity.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.Offset = item.Offset.Equals(rhs.Offset);
+            ret.LinearVelocity = item.LinearVelocity.Equals(rhs.LinearVelocity);
             ret.Unknown = item.Unknown == rhs.Unknown;
             ret.Angle = item.Angle.Equals(rhs.Angle);
             ret.Unknown2 = MemoryExtensions.SequenceEqual(item.Unknown2.Span, rhs.Unknown2.Span);
@@ -906,9 +906,9 @@ namespace Mutagen.Bethesda.Fallout4
             StructuredStringBuilder sb,
             CellWaterVelocity.Mask<bool>? printMask = null)
         {
-            if (printMask?.Offset ?? true)
+            if (printMask?.LinearVelocity ?? true)
             {
-                sb.AppendItem(item.Offset, "Offset");
+                sb.AppendItem(item.LinearVelocity, "LinearVelocity");
             }
             if (printMask?.Unknown ?? true)
             {
@@ -931,9 +931,9 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
-            if ((equalsMask?.GetShouldTranslate((int)CellWaterVelocity_FieldIndex.Offset) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)CellWaterVelocity_FieldIndex.LinearVelocity) ?? true))
             {
-                if (!lhs.Offset.Equals(rhs.Offset)) return false;
+                if (!lhs.LinearVelocity.Equals(rhs.LinearVelocity)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)CellWaterVelocity_FieldIndex.Unknown) ?? true))
             {
@@ -953,7 +953,7 @@ namespace Mutagen.Bethesda.Fallout4
         public virtual int GetHashCode(ICellWaterVelocityGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Offset);
+            hash.Add(item.LinearVelocity);
             hash.Add(item.Unknown);
             hash.Add(item.Angle);
             hash.AddBytes(item.Unknown2);
@@ -989,9 +989,9 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            if ((copyMask?.GetShouldTranslate((int)CellWaterVelocity_FieldIndex.Offset) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)CellWaterVelocity_FieldIndex.LinearVelocity) ?? true))
             {
-                item.Offset = rhs.Offset;
+                item.LinearVelocity = rhs.LinearVelocity;
             }
             if ((copyMask?.GetShouldTranslate((int)CellWaterVelocity_FieldIndex.Unknown) ?? true))
             {
@@ -1131,14 +1131,27 @@ namespace Mutagen.Bethesda.Fallout4
         {
             P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Offset);
+                item: item.LinearVelocity);
             writer.Write(item.Unknown);
             P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.Angle);
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            CellWaterVelocityBinaryWriteTranslation.WriteBinaryUnknown2(
                 writer: writer,
-                item: item.Unknown2);
+                item: item);
+        }
+
+        public static partial void WriteBinaryUnknown2Custom(
+            MutagenWriter writer,
+            ICellWaterVelocityGetter item);
+
+        public static void WriteBinaryUnknown2(
+            MutagenWriter writer,
+            ICellWaterVelocityGetter item)
+        {
+            WriteBinaryUnknown2Custom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -1179,8 +1192,8 @@ namespace Mutagen.Bethesda.Fallout4
             ICellWaterVelocity item,
             MutagenFrame frame)
         {
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Offset");
-            item.Offset = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LinearVelocity");
+            item.LinearVelocity = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
             item.Unknown = frame.ReadInt32();
@@ -1188,10 +1201,16 @@ namespace Mutagen.Bethesda.Fallout4
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Angle");
             item.Angle = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown2");
-            item.Unknown2 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Unknown2");
+            CellWaterVelocityBinaryCreateTranslation.FillBinaryUnknown2Custom(
+                frame: frame,
+                item: item);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
+
+        public static partial void FillBinaryUnknown2Custom(
+            MutagenFrame frame,
+            ICellWaterVelocity item);
 
     }
 
@@ -1256,7 +1275,7 @@ namespace Mutagen.Bethesda.Fallout4
                 translationParams: translationParams);
         }
 
-        public P3Float Offset => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x0, 0xC));
+        public P3Float LinearVelocity => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x0, 0xC));
         public Int32 Unknown => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0xC, 0x4));
         public P3Float Angle => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x10, 0xC));
         #region Unknown2

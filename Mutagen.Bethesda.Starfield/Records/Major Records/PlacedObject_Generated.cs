@@ -816,8 +816,8 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         INavigationDoorLinkGetter? IPlacedObjectGetter.NavigationDoorLink => this.NavigationDoorLink;
         #endregion
-        #region IsActivationPoint
-        public Boolean IsActivationPoint { get; set; } = default(Boolean);
+        #region IsAttachPoint
+        public Boolean IsAttachPoint { get; set; } = default(Boolean);
         #endregion
         #region Scale
         public Single? Scale { get; set; }
@@ -941,7 +941,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Traversals = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, TraversalReference.Mask<TItem>?>>?>(initialValue, []);
                 this.NumTraversalFluffBytes = initialValue;
                 this.NavigationDoorLink = new MaskItem<TItem, NavigationDoorLink.Mask<TItem>?>(initialValue, new NavigationDoorLink.Mask<TItem>(initialValue));
-                this.IsActivationPoint = initialValue;
+                this.IsAttachPoint = initialValue;
                 this.Scale = initialValue;
                 this.OpenByDefault = initialValue;
                 this.Position = initialValue;
@@ -1038,7 +1038,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Traversals,
                 TItem NumTraversalFluffBytes,
                 TItem NavigationDoorLink,
-                TItem IsActivationPoint,
+                TItem IsAttachPoint,
                 TItem Scale,
                 TItem OpenByDefault,
                 TItem Position,
@@ -1134,7 +1134,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Traversals = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, TraversalReference.Mask<TItem>?>>?>(Traversals, []);
                 this.NumTraversalFluffBytes = NumTraversalFluffBytes;
                 this.NavigationDoorLink = new MaskItem<TItem, NavigationDoorLink.Mask<TItem>?>(NavigationDoorLink, new NavigationDoorLink.Mask<TItem>(NavigationDoorLink));
-                this.IsActivationPoint = IsActivationPoint;
+                this.IsAttachPoint = IsAttachPoint;
                 this.Scale = Scale;
                 this.OpenByDefault = OpenByDefault;
                 this.Position = Position;
@@ -1229,7 +1229,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, TraversalReference.Mask<TItem>?>>?>? Traversals;
             public TItem NumTraversalFluffBytes;
             public MaskItem<TItem, NavigationDoorLink.Mask<TItem>?>? NavigationDoorLink { get; set; }
-            public TItem IsActivationPoint;
+            public TItem IsAttachPoint;
             public TItem Scale;
             public TItem OpenByDefault;
             public TItem Position;
@@ -1326,7 +1326,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Traversals, rhs.Traversals)) return false;
                 if (!object.Equals(this.NumTraversalFluffBytes, rhs.NumTraversalFluffBytes)) return false;
                 if (!object.Equals(this.NavigationDoorLink, rhs.NavigationDoorLink)) return false;
-                if (!object.Equals(this.IsActivationPoint, rhs.IsActivationPoint)) return false;
+                if (!object.Equals(this.IsAttachPoint, rhs.IsAttachPoint)) return false;
                 if (!object.Equals(this.Scale, rhs.Scale)) return false;
                 if (!object.Equals(this.OpenByDefault, rhs.OpenByDefault)) return false;
                 if (!object.Equals(this.Position, rhs.Position)) return false;
@@ -1415,7 +1415,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Traversals);
                 hash.Add(this.NumTraversalFluffBytes);
                 hash.Add(this.NavigationDoorLink);
-                hash.Add(this.IsActivationPoint);
+                hash.Add(this.IsAttachPoint);
                 hash.Add(this.Scale);
                 hash.Add(this.OpenByDefault);
                 hash.Add(this.Position);
@@ -1757,7 +1757,7 @@ namespace Mutagen.Bethesda.Starfield
                     if (!eval(this.NavigationDoorLink.Overall)) return false;
                     if (this.NavigationDoorLink.Specific != null && !this.NavigationDoorLink.Specific.All(eval)) return false;
                 }
-                if (!eval(this.IsActivationPoint)) return false;
+                if (!eval(this.IsAttachPoint)) return false;
                 if (!eval(this.Scale)) return false;
                 if (!eval(this.OpenByDefault)) return false;
                 if (!eval(this.Position)) return false;
@@ -2097,7 +2097,7 @@ namespace Mutagen.Bethesda.Starfield
                     if (eval(this.NavigationDoorLink.Overall)) return true;
                     if (this.NavigationDoorLink.Specific != null && this.NavigationDoorLink.Specific.Any(eval)) return true;
                 }
-                if (eval(this.IsActivationPoint)) return true;
+                if (eval(this.IsAttachPoint)) return true;
                 if (eval(this.Scale)) return true;
                 if (eval(this.OpenByDefault)) return true;
                 if (eval(this.Position)) return true;
@@ -2375,7 +2375,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 obj.NumTraversalFluffBytes = eval(this.NumTraversalFluffBytes);
                 obj.NavigationDoorLink = this.NavigationDoorLink == null ? null : new MaskItem<R, NavigationDoorLink.Mask<R>?>(eval(this.NavigationDoorLink.Overall), this.NavigationDoorLink.Specific?.Translate(eval));
-                obj.IsActivationPoint = eval(this.IsActivationPoint);
+                obj.IsAttachPoint = eval(this.IsAttachPoint);
                 obj.Scale = eval(this.Scale);
                 obj.OpenByDefault = eval(this.OpenByDefault);
                 obj.Position = eval(this.Position);
@@ -2912,9 +2912,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         NavigationDoorLink?.Print(sb);
                     }
-                    if (printMask?.IsActivationPoint ?? true)
+                    if (printMask?.IsAttachPoint ?? true)
                     {
-                        sb.AppendItem(IsActivationPoint, "IsActivationPoint");
+                        sb.AppendItem(IsAttachPoint, "IsAttachPoint");
                     }
                     if (printMask?.Scale ?? true)
                     {
@@ -3025,7 +3025,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, TraversalReference.ErrorMask?>>?>? Traversals;
             public Exception? NumTraversalFluffBytes;
             public MaskItem<Exception?, NavigationDoorLink.ErrorMask?>? NavigationDoorLink;
-            public Exception? IsActivationPoint;
+            public Exception? IsAttachPoint;
             public Exception? Scale;
             public Exception? OpenByDefault;
             public Exception? Position;
@@ -3195,8 +3195,8 @@ namespace Mutagen.Bethesda.Starfield
                         return NumTraversalFluffBytes;
                     case PlacedObject_FieldIndex.NavigationDoorLink:
                         return NavigationDoorLink;
-                    case PlacedObject_FieldIndex.IsActivationPoint:
-                        return IsActivationPoint;
+                    case PlacedObject_FieldIndex.IsAttachPoint:
+                        return IsAttachPoint;
                     case PlacedObject_FieldIndex.Scale:
                         return Scale;
                     case PlacedObject_FieldIndex.OpenByDefault:
@@ -3451,8 +3451,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PlacedObject_FieldIndex.NavigationDoorLink:
                         this.NavigationDoorLink = new MaskItem<Exception?, NavigationDoorLink.ErrorMask?>(ex, null);
                         break;
-                    case PlacedObject_FieldIndex.IsActivationPoint:
-                        this.IsActivationPoint = ex;
+                    case PlacedObject_FieldIndex.IsAttachPoint:
+                        this.IsAttachPoint = ex;
                         break;
                     case PlacedObject_FieldIndex.Scale:
                         this.Scale = ex;
@@ -3714,8 +3714,8 @@ namespace Mutagen.Bethesda.Starfield
                     case PlacedObject_FieldIndex.NavigationDoorLink:
                         this.NavigationDoorLink = (MaskItem<Exception?, NavigationDoorLink.ErrorMask?>?)obj;
                         break;
-                    case PlacedObject_FieldIndex.IsActivationPoint:
-                        this.IsActivationPoint = (Exception?)obj;
+                    case PlacedObject_FieldIndex.IsAttachPoint:
+                        this.IsAttachPoint = (Exception?)obj;
                         break;
                     case PlacedObject_FieldIndex.Scale:
                         this.Scale = (Exception?)obj;
@@ -3819,7 +3819,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Traversals != null) return true;
                 if (NumTraversalFluffBytes != null) return true;
                 if (NavigationDoorLink != null) return true;
-                if (IsActivationPoint != null) return true;
+                if (IsAttachPoint != null) return true;
                 if (Scale != null) return true;
                 if (OpenByDefault != null) return true;
                 if (Position != null) return true;
@@ -4233,7 +4233,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 NavigationDoorLink?.Print(sb);
                 {
-                    sb.AppendItem(IsActivationPoint, "IsActivationPoint");
+                    sb.AppendItem(IsAttachPoint, "IsAttachPoint");
                 }
                 {
                     sb.AppendItem(Scale, "Scale");
@@ -4336,7 +4336,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Traversals = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, TraversalReference.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Traversals?.Overall, rhs.Traversals?.Overall), Noggog.ExceptionExt.Combine(this.Traversals?.Specific, rhs.Traversals?.Specific));
                 ret.NumTraversalFluffBytes = this.NumTraversalFluffBytes.Combine(rhs.NumTraversalFluffBytes);
                 ret.NavigationDoorLink = this.NavigationDoorLink.Combine(rhs.NavigationDoorLink, (l, r) => l.Combine(r));
-                ret.IsActivationPoint = this.IsActivationPoint.Combine(rhs.IsActivationPoint);
+                ret.IsAttachPoint = this.IsAttachPoint.Combine(rhs.IsAttachPoint);
                 ret.Scale = this.Scale.Combine(rhs.Scale);
                 ret.OpenByDefault = this.OpenByDefault.Combine(rhs.OpenByDefault);
                 ret.Position = this.Position.Combine(rhs.Position);
@@ -4442,7 +4442,7 @@ namespace Mutagen.Bethesda.Starfield
             public TraversalReference.TranslationMask? Traversals;
             public bool NumTraversalFluffBytes;
             public NavigationDoorLink.TranslationMask? NavigationDoorLink;
-            public bool IsActivationPoint;
+            public bool IsAttachPoint;
             public bool Scale;
             public bool OpenByDefault;
             public bool Position;
@@ -4497,7 +4497,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.HealthPercent = defaultOn;
                 this.TimeOfDay = defaultOn;
                 this.NumTraversalFluffBytes = defaultOn;
-                this.IsActivationPoint = defaultOn;
+                this.IsAttachPoint = defaultOn;
                 this.Scale = defaultOn;
                 this.OpenByDefault = defaultOn;
                 this.Position = defaultOn;
@@ -4588,7 +4588,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Traversals == null ? DefaultOn : !Traversals.GetCrystal().CopyNothing, Traversals?.GetCrystal()));
                 ret.Add((NumTraversalFluffBytes, null));
                 ret.Add((NavigationDoorLink != null ? NavigationDoorLink.OnOverall : DefaultOn, NavigationDoorLink?.GetCrystal()));
-                ret.Add((IsActivationPoint, null));
+                ret.Add((IsAttachPoint, null));
                 ret.Add((Scale, null));
                 ret.Add((OpenByDefault, null));
                 ret.Add((Position, null));
@@ -4837,7 +4837,7 @@ namespace Mutagen.Bethesda.Starfield
         new ExtendedList<TraversalReference>? Traversals { get; set; }
         new UInt32 NumTraversalFluffBytes { get; set; }
         new NavigationDoorLink? NavigationDoorLink { get; set; }
-        new Boolean IsActivationPoint { get; set; }
+        new Boolean IsAttachPoint { get; set; }
         new Single? Scale { get; set; }
         new Boolean OpenByDefault { get; set; }
         new P3Float Position { get; set; }
@@ -4955,7 +4955,7 @@ namespace Mutagen.Bethesda.Starfield
         IReadOnlyList<ITraversalReferenceGetter>? Traversals { get; }
         UInt32 NumTraversalFluffBytes { get; }
         INavigationDoorLinkGetter? NavigationDoorLink { get; }
-        Boolean IsActivationPoint { get; }
+        Boolean IsAttachPoint { get; }
         Single? Scale { get; }
         Boolean OpenByDefault { get; }
         P3Float Position { get; }
@@ -5218,7 +5218,7 @@ namespace Mutagen.Bethesda.Starfield
         Traversals = 85,
         NumTraversalFluffBytes = 86,
         NavigationDoorLink = 87,
-        IsActivationPoint = 88,
+        IsAttachPoint = 88,
         Scale = 89,
         OpenByDefault = 90,
         Position = 91,
@@ -5483,7 +5483,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Traversals = null;
             item.NumTraversalFluffBytes = default(UInt32);
             item.NavigationDoorLink = null;
-            item.IsActivationPoint = default(Boolean);
+            item.IsAttachPoint = default(Boolean);
             item.Scale = default;
             item.OpenByDefault = default(Boolean);
             item.Position = default(P3Float);
@@ -5862,7 +5862,7 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.NavigationDoorLink,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.IsActivationPoint = item.IsActivationPoint == rhs.IsActivationPoint;
+            ret.IsAttachPoint = item.IsAttachPoint == rhs.IsAttachPoint;
             ret.Scale = item.Scale.EqualsWithin(rhs.Scale);
             ret.OpenByDefault = item.OpenByDefault == rhs.OpenByDefault;
             ret.Position = item.Position.Equals(rhs.Position);
@@ -6412,9 +6412,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 NavigationDoorLinkItem?.Print(sb, "NavigationDoorLink");
             }
-            if (printMask?.IsActivationPoint ?? true)
+            if (printMask?.IsAttachPoint ?? true)
             {
-                sb.AppendItem(item.IsActivationPoint, "IsActivationPoint");
+                sb.AppendItem(item.IsAttachPoint, "IsAttachPoint");
             }
             if ((printMask?.Scale ?? true)
                 && item.Scale is {} ScaleItem)
@@ -6920,9 +6920,9 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 else if (!isNavigationDoorLinkEqual) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.IsActivationPoint) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.IsAttachPoint) ?? true))
             {
-                if (lhs.IsActivationPoint != rhs.IsActivationPoint) return false;
+                if (lhs.IsAttachPoint != rhs.IsAttachPoint) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.Scale) ?? true))
             {
@@ -7248,7 +7248,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(NavigationDoorLinkitem);
             }
-            hash.Add(item.IsActivationPoint);
+            hash.Add(item.IsAttachPoint);
             if (item.Scale is {} Scaleitem)
             {
                 hash.Add(Scaleitem);
@@ -8824,9 +8824,9 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.IsActivationPoint) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.IsAttachPoint) ?? true))
             {
-                item.IsActivationPoint = rhs.IsActivationPoint;
+                item.IsAttachPoint = rhs.IsAttachPoint;
             }
             if ((copyMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.Scale) ?? true))
             {
@@ -9195,7 +9195,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IRagdollDataGetter>.Instance.Write(
                 writer: writer,
-                items: item.RagdollData,
+                items: item.RagdollData.NoneIfEmpty(),
                 recordType: translationParams.ConvertToCustom(RecordTypes.XRGD),
                 transl: (MutagenWriter subWriter, IRagdollDataGetter subItem, TypedWriteParams conv) =>
                 {
@@ -9524,7 +9524,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             BooleanBinaryTranslation<MutagenFrame>.Instance.WriteAsMarker(
                 writer: writer,
-                item: item.IsActivationPoint,
+                item: item.IsAttachPoint,
                 header: translationParams.ConvertToCustom(RecordTypes.XATP));
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
@@ -10317,10 +10317,10 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.XATP:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "IsActivationPoint");
-                    item.IsActivationPoint = true;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "IsAttachPoint");
+                    item.IsAttachPoint = true;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)PlacedObject_FieldIndex.IsActivationPoint;
+                    return (int)PlacedObject_FieldIndex.IsAttachPoint;
                 }
                 case RecordTypeInts.XSCL:
                 {
@@ -10700,9 +10700,9 @@ namespace Mutagen.Bethesda.Starfield
         private RangeInt32? _NavigationDoorLinkLocation;
         public INavigationDoorLinkGetter? NavigationDoorLink => _NavigationDoorLinkLocation.HasValue ? NavigationDoorLinkBinaryOverlay.NavigationDoorLinkFactory(_recordData.Slice(_NavigationDoorLinkLocation!.Value.Min), _package) : default;
         #endregion
-        #region IsActivationPoint
-        private int? _IsActivationPointLocation;
-        public Boolean IsActivationPoint => _IsActivationPointLocation.HasValue ? true : default(Boolean);
+        #region IsAttachPoint
+        private int? _IsAttachPointLocation;
+        public Boolean IsAttachPoint => _IsAttachPointLocation.HasValue ? true : default(Boolean);
         #endregion
         #region Scale
         private int? _ScaleLocation;
@@ -11302,8 +11302,8 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.XATP:
                 {
-                    _IsActivationPointLocation = (stream.Position - offset);
-                    return (int)PlacedObject_FieldIndex.IsActivationPoint;
+                    _IsAttachPointLocation = (stream.Position - offset);
+                    return (int)PlacedObject_FieldIndex.IsAttachPoint;
                 }
                 case RecordTypeInts.XSCL:
                 {

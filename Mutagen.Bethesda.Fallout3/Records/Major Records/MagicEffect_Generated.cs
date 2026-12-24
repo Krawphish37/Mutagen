@@ -109,10 +109,12 @@ namespace Mutagen.Bethesda.Fallout3
         public Single BaseCost { get; set; } = default(Single);
         #endregion
         #region Unused
-        public Int32 Unused { get; set; } = default(Int32);
+        public static readonly Int32 UnusedDefault = -1;
+        public Int32 Unused { get; set; } = UnusedDefault;
         #endregion
         #region Resistance
-        public ActorValue Resistance { get; set; } = default(ActorValue);
+        public static readonly ActorValue ResistanceDefault = ActorValue.None;
+        public ActorValue Resistance { get; set; } = ResistanceDefault;
         #endregion
         #region CounterEffectCount
         public UInt16 CounterEffectCount { get; set; } = default(UInt16);
@@ -131,7 +133,8 @@ namespace Mutagen.Bethesda.Fallout3
         IFormLinkGetter<ILightGetter> IMagicEffectGetter.Light => this.Light;
         #endregion
         #region ProjectileSpeed
-        public Single ProjectileSpeed { get; set; } = default(Single);
+        public static readonly Single ProjectileSpeedDefault = 1;
+        public Single ProjectileSpeed { get; set; } = ProjectileSpeedDefault;
         #endregion
         #region EffectShader
         private readonly IFormLink<IEffectShaderGetter> _EffectShader = new FormLink<IEffectShaderGetter>();
@@ -1742,12 +1745,12 @@ namespace Mutagen.Bethesda.Fallout3
             item.Model = null;
             item.Flags = default(MagicEffect.MagicFlag);
             item.BaseCost = default(Single);
-            item.Unused = default(Int32);
-            item.Resistance = default(ActorValue);
+            item.Unused = MagicEffect.UnusedDefault;
+            item.Resistance = MagicEffect.ResistanceDefault;
             item.CounterEffectCount = default(UInt16);
             item.Unknown = default(UInt16);
             item.Light.Clear();
-            item.ProjectileSpeed = default(Single);
+            item.ProjectileSpeed = MagicEffect.ProjectileSpeedDefault;
             item.EffectShader.Clear();
             item.ObjectDisplayShader.Clear();
             item.EffectSound.Clear();
@@ -3171,12 +3174,12 @@ namespace Mutagen.Bethesda.Fallout3
         #region Unused
         private int _UnusedLocation => _DATALocation!.Value.Min + 0xC;
         private bool _Unused_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _UnusedLocation + 1 >= 4;
-        public Int32 Unused => _Unused_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_UnusedLocation, 4)) : default(Int32);
+        public Int32 Unused => _Unused_IsSet ? BinaryPrimitives.ReadInt32LittleEndian(_recordData.Slice(_UnusedLocation, 4)) : MagicEffect.UnusedDefault;
         #endregion
         #region Resistance
         private int _ResistanceLocation => _DATALocation!.Value.Min + 0x10;
         private bool _Resistance_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ResistanceLocation + 1 >= 4;
-        public ActorValue Resistance => _Resistance_IsSet ? (ActorValue)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_ResistanceLocation, 0x4)) : default(ActorValue);
+        public ActorValue Resistance => _Resistance_IsSet ? (ActorValue)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_ResistanceLocation, 0x4)) : MagicEffect.ResistanceDefault;
         #endregion
         #region CounterEffectCount
         private int _CounterEffectCountLocation => _DATALocation!.Value.Min + 0x14;
@@ -3196,7 +3199,7 @@ namespace Mutagen.Bethesda.Fallout3
         #region ProjectileSpeed
         private int _ProjectileSpeedLocation => _DATALocation!.Value.Min + 0x1C;
         private bool _ProjectileSpeed_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _ProjectileSpeedLocation + 1 >= 4;
-        public Single ProjectileSpeed => _ProjectileSpeed_IsSet ? _recordData.Slice(_ProjectileSpeedLocation, 4).Float() : default(Single);
+        public Single ProjectileSpeed => _ProjectileSpeed_IsSet ? _recordData.Slice(_ProjectileSpeedLocation, 4).Float() : MagicEffect.ProjectileSpeedDefault;
         #endregion
         #region EffectShader
         private int _EffectShaderLocation => _DATALocation!.Value.Min + 0x20;

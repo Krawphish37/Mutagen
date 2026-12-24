@@ -384,10 +384,8 @@
     <Property name="Width" type="Single" field="Float" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="Height" type="Single" field="Float" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="Position" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="8" length="12" />
-    <Property name="RotationQ1" type="Single" field="Float" nullable="false" binary="Normal" offset="20" length="4" />
-    <Property name="RotationQ2" type="Single" field="Float" nullable="false" binary="Normal" offset="24" length="4" />
-    <Property name="RotationQ3" type="Single" field="Float" nullable="false" binary="Normal" offset="28" length="4" />
-    <Property name="RotationQ4" type="Single" field="Float" nullable="false" binary="Normal" offset="32" length="4" />
+    <Property name="RotationAxis" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="20" length="12" />
+    <Property name="RotationAngle" type="Single" field="Float" nullable="false" binary="Normal" offset="32" length="4" />
   </Object>
   <Object name="CameraPath" baseClass="SkyrimMajorRecord" objType="Record" recordTypes="CPTH">
     <Property name="Conditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="false" binary="Normal" subrecords="CTDA" />
@@ -438,13 +436,13 @@
     <Property name="OcclusionData" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="TVDT" />
     <Property name="MaxHeightData" type="CellMaxHeightData" field="Loqui" nullable="true" binary="Normal" subrecords="MHDT" />
     <Property name="LightingTemplate" type="IFormLink&lt;ILightingTemplateGetter&gt;" field="FormLink" nullable="false" binary="Normal" subrecords="LTMP" />
-    <Property name="LNAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="LNAM" />
+    <Property name="LNAM" type="CellLighting.Inherit" field="Enum" nullable="true" binary="Normal" subrecords="LNAM" />
     <Property name="WaterHeight" type="Single" field="Float" nullable="true" binary="Normal" subrecords="XCLW" />
     <Property name="WaterNoiseTexture" type="String" field="String" nullable="true" binary="Normal" subrecords="XNAM" />
     <Property name="Regions" type="ExtendedList&lt;IFormLinkGetter&lt;IRegionGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="XCLR" />
     <Property name="Location" type="IFormLinkNullable&lt;ILocationGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XLCN" />
-    <Property name="XWCN" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="XWCN" />
-    <Property name="XWCS" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="XWCS" />
+    <Property name="XWCN" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Custom" subrecords="XWCN" reader="XWCN" />
+    <Property name="XWCS" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Custom" subrecords="XWCS" reader="XWCS" />
     <Property name="WaterVelocity" type="CellWaterVelocity" field="Loqui" nullable="true" binary="Normal" subrecords="XWCU" />
     <Property name="Water" type="IFormLinkNullable&lt;IWaterGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XCWT" />
     <Property name="Owner" type="IFormLinkNullable&lt;IOwnerGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XOWN" />
@@ -502,10 +500,10 @@
     <Property name="Parent" type="IFormLink&lt;ICellGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
   </Object>
   <Object name="CellWaterVelocity" objType="Subrecord" recordTypes="XWCU">
-    <Property name="Offset" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="0" length="12" />
+    <Property name="LinearVelocity" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="0" length="12" />
     <Property name="Unknown" type="Int32" field="Int32" nullable="false" binary="Normal" offset="12" length="4" />
     <Property name="Angle" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="16" length="12" />
-    <Property name="Unknown2" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="28" />
+    <Property name="Unknown2" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Custom" offset="28" reader="Unknown2" />
   </Object>
   <Object name="Class" baseClass="SkyrimMajorRecord" objType="Record" recordTypes="CLAS">
     <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FULL" />
@@ -779,11 +777,12 @@
   <Object name="DialogResponseFlags" objType="Subrecord" recordTypes="ENAM">
     <Property name="Flags" type="DialogResponses.Flag" field="Enum" nullable="false" binary="Normal" offset="0" length="2" />
     <Property name="ResetHours" type="Single" field="Float" nullable="false" binary="Normal" offset="2" length="2" />
+    <Property name="Unknown" type="UInt16" field="UInt16" nullable="true" binary="NoGeneration" />
   </Object>
   <Object name="DialogResponses" baseClass="SkyrimMajorRecord" objType="Record" recordTypes="INFO">
     <Property name="VirtualMachineAdapter" type="DialogResponsesAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />
-    <Property name="DATA" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="DATA" />
-    <Property name="Flags" type="DialogResponseFlags" field="Loqui" nullable="true" binary="Normal" subrecords="ENAM" />
+    <Step name="OlderFlags" subrecords="DATA" />
+    <Property name="Flags" type="DialogResponseFlags" field="Loqui" nullable="true" binary="Custom" subrecords="ENAM" reader="Flags" />
     <Property name="Topic" type="IFormLinkNullable&lt;IDialogTopicGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="TPIC" />
     <Property name="PreviousDialog" type="IFormLinkNullable&lt;IDialogResponsesGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="PNAM" />
     <Property name="FavorLevel" type="FavorLevel" field="Enum" nullable="true" binary="Normal" subrecords="CNAM" />
@@ -935,7 +934,7 @@
     <Property name="HolesTexture" type="AssetLink&lt;SkyrimTextureAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="NAM7" />
     <Property name="MembranePaletteTexture" type="AssetLink&lt;SkyrimTextureAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="NAM8" />
     <Property name="ParticlePaletteTexture" type="AssetLink&lt;SkyrimTextureAssetType&gt;" field="AssetLink" nullable="true" binary="Normal" subrecords="NAM9" />
-    <Property name="Unknown" type="Byte" field="UInt8" nullable="false" binary="Normal" data="DATA" offset="0" length="1" />
+    <Property name="Unknown" type="Byte" field="UInt8" nullable="false" binary="Custom" data="DATA" offset="0" length="1" reader="Unknown" />
     <Property name="Unknown2" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" data="DATA" offset="1" length="3" />
     <Property name="MembraneSourceBlendMode" type="EffectShader.BlendMode" field="Enum" nullable="false" binary="Normal" data="DATA" offset="4" length="4" />
     <Property name="MembraneBlendOperation" type="EffectShader.BlendOperation" field="Enum" nullable="false" binary="Normal" data="DATA" offset="8" length="4" />
@@ -1032,10 +1031,11 @@
     <Property name="ParticleAnimatedLoopStartVariation" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="DATA" offset="372" length="4" />
     <Property name="ParticleAnimatedFrameCount" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="DATA" offset="376" length="4" />
     <Property name="ParticleAnimatedFrameCountVariation" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="DATA" offset="380" length="4" />
-    <Property name="Flags" type="EffectShader.Flag" field="Enum" nullable="false" binary="Normal" data="DATA" offset="384" length="4" />
+    <Property name="Flags" type="EffectShader.Flag" field="Enum" nullable="false" binary="Custom" data="DATA" offset="384" length="4" reader="Flags" />
     <Property name="FillTextureScaleU" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="388" length="4" />
     <Property name="FillTextureScaleV" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="392" length="4" />
-    <Property name="SceneGraphEmitDepthLimit" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="DATA" offset="396" length="4" />
+    <Property name="SceneGraphEmitDepthLimit" type="UInt16" field="UInt16" nullable="false" binary="Normal" data="DATA" offset="396" length="2" />
+    <Property name="Unknown3" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" data="DATA" offset="398" length="2" />
     <Property name="DATADataTypeState" type="EffectShader.DATADataType" field="Enum" nullable="false" derived="DataType" from="DATA" />
   </Object>
   <Object name="EffectWasDualCastConditionData" baseClass="ConditionData" objType="Subrecord">
@@ -1052,8 +1052,8 @@
     <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="5" length="3" />
   </Object>
   <Object name="EnableParentReference" objType="Subrecord">
-    <Property name="Actor" type="IFormLink&lt;IPlacedGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="Ref" type="IFormLink&lt;IPlacedGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="Reference" type="IFormLink&lt;IPlacedGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
+    <Property name="EnableParent" type="IFormLink&lt;IPlacedGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="4" length="4" />
     <Property name="SetEnableStateToOppositeOfParent" type="Boolean" field="Bool" nullable="false" binary="Normal" offset="8" length="1" />
     <Property name="Unknown" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="9" length="3" />
   </Object>
@@ -2909,10 +2909,10 @@
     <Property name="MajorFlags" type="IdleMarker.MajorFlag" derived="majorFlag" from="MajorRecordFlagsRaw" />
   </Object>
   <Object name="ImageSpace" baseClass="SkyrimMajorRecord" objType="Record" recordTypes="IMGS">
-    <Property name="ENAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="ENAM" />
-    <Property name="Hdr" type="ImageSpaceHdr" field="Loqui" nullable="true" binary="Normal" subrecords="HNAM" />
-    <Property name="Cinematic" type="ImageSpaceCinematic" field="Loqui" nullable="true" binary="Normal" subrecords="CNAM" />
-    <Property name="Tint" type="ImageSpaceTint" field="Loqui" nullable="true" binary="Normal" subrecords="TNAM" />
+    <Step name="OlderForm" subrecords="ENAM" />
+    <Property name="Hdr" type="ImageSpaceHdr" field="Loqui" nullable="true" binary="Custom" subrecords="HNAM" reader="Hdr" />
+    <Property name="Cinematic" type="ImageSpaceCinematic" field="Loqui" nullable="true" binary="Custom" subrecords="CNAM" reader="Cinematic" />
+    <Property name="Tint" type="ImageSpaceTint" field="Loqui" nullable="true" binary="Custom" subrecords="TNAM" reader="Tint" />
     <Property name="DepthOfField" type="ImageSpaceDepthOfField" field="Loqui" nullable="true" binary="Normal" subrecords="DNAM" />
   </Object>
   <Object name="ImageSpaceAdapter" baseClass="SkyrimMajorRecord" objType="Record" recordTypes="IMAD">
@@ -3017,7 +3017,7 @@
     <Property name="AngleThreshold" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="8" length="4" />
     <Property name="PlacementRadius" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="12" length="4" />
     <Property name="SoundLevel" type="SoundLevel" field="Enum" nullable="false" binary="Normal" data="DATA" offset="16" length="4" />
-    <Property name="NoDecalData" type="Boolean" field="Bool" nullable="false" binary="Normal" data="DATA" offset="20" length="1" />
+    <Property name="NoDecalData" type="Boolean" field="Bool" nullable="false" binary="Custom" data="DATA" offset="20" length="1" reader="NoDecalData" />
     <Property name="Result" type="Impact.ResultType" field="Enum" nullable="false" binary="Normal" data="DATA" offset="21" length="1" />
     <Property name="Unknown" type="Int16" field="Int16" nullable="false" binary="Normal" data="DATA" offset="22" length="2" />
     <Property name="Decal" type="Decal" field="Loqui" nullable="true" binary="Normal" subrecords="DODT" />
@@ -3926,7 +3926,7 @@
     <Property name="FalloffExponent" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="16" length="4" />
     <Property name="FOV" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="20" length="4" />
     <Property name="NearClip" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="24" length="4" />
-    <Property name="FlickerPeriod" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="28" length="4" />
+    <Property name="FlickerFrequency" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="28" length="4" />
     <Property name="FlickerIntensityAmplitude" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="32" length="4" />
     <Property name="FlickerMovementAmplitude" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="36" length="4" />
     <Property name="Value" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="DATA" offset="40" length="4" />
@@ -3956,12 +3956,12 @@
     <Property name="DirectionalFade" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="28" length="4" />
     <Property name="FogClipDistance" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="32" length="4" />
     <Property name="FogPower" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="36" length="4" />
-    <Property name="AmbientColors" type="AmbientColors" field="Loqui" nullable="false" binary="Normal" data="DATA" offset="40" length="32" />
-    <Property name="FogFarColor" type="Color" field="Color" nullable="false" binary="Normal" data="DATA" offset="72" length="4" />
-    <Property name="FogMax" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="76" length="4" />
-    <Property name="LightFadeStartDistance" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="80" length="4" />
-    <Property name="LightFadeEndDistance" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="84" length="4" />
-    <Property name="Unknown" type="Int32" field="Int32" nullable="false" binary="Normal" data="DATA" offset="88" length="4" />
+    <Property name="AmbientColors" type="AmbientColors" field="Loqui" nullable="false" binary="Custom" data="DATA" offset="40" length="32" reader="AmbientColors" />
+    <Property name="FogFarColor" type="Color" field="Color" nullable="false" binary="Custom" data="DATA" offset="72" length="4" reader="FogFarColor" />
+    <Property name="FogMax" type="Single" field="Float" nullable="false" binary="Custom" data="DATA" offset="76" length="4" reader="FogMax" />
+    <Property name="LightFadeStartDistance" type="Single" field="Float" nullable="false" binary="Custom" data="DATA" offset="80" length="4" reader="LightFadeStartDistance" />
+    <Property name="LightFadeEndDistance" type="Single" field="Float" nullable="false" binary="Custom" data="DATA" offset="84" length="4" reader="LightFadeEndDistance" />
+    <Property name="Unknown" type="Int32" field="Int32" nullable="false" binary="Custom" data="DATA" offset="88" length="4" reader="Unknown" />
     <Property name="DirectionalAmbientColors" type="AmbientColors" field="Loqui" nullable="true" binary="Normal" subrecords="DALC" />
     <Property name="DATADataTypeState" type="LightingTemplate.DATADataType" field="Enum" nullable="false" derived="DataType" from="DATA" />
   </Object>
@@ -4871,7 +4871,7 @@
     <Property name="TeleportDestination" type="TeleportDestination" field="Loqui" nullable="true" binary="Normal" subrecords="XTEL" />
     <Property name="TeleportMessageBox" type="IFormLinkNullable&lt;IMessageGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XTNM" />
     <Property name="MultiBoundReference" type="IFormLinkNullable&lt;IPlacedObjectGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XMBR" />
-    <Property name="XWCN" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="XWCN" />
+    <Property name="XWCN" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Custom" subrecords="XWCN" reader="XWCN" />
     <Property name="XWCS" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="XWCS" />
     <Property name="WaterVelocity" type="WaterVelocity" field="Loqui" nullable="true" binary="Normal" subrecords="XWCU" />
     <Property name="XCVL" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="XCVL" />
@@ -4995,7 +4995,7 @@
     <Property name="EventConditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="false" binary="NoGeneration" subrecords="CTDA" />
     <Property name="Stages" type="ExtendedList&lt;QuestStage&gt;" field="List" nullable="false" binary="Normal" subrecords="INDX" />
     <Property name="Objectives" type="ExtendedList&lt;QuestObjective&gt;" field="List" nullable="false" binary="Normal" subrecords="QOBJ" />
-    <Property name="NextAliasID" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="ANAM" />
+    <Property name="NextAliasID" type="UInt32" field="UInt32" nullable="true" binary="Custom" subrecords="ANAM" reader="NextAliasID" />
     <Property name="Aliases" type="ExtendedList&lt;QuestAlias&gt;" field="List" nullable="false" binary="Normal" subrecords="ALST,ALLS" />
     <Property name="Description" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="NNAM" />
   </Object>
@@ -5341,8 +5341,8 @@
   </Object>
   <Object name="SceneActor" objType="Subrecord" recordTypes="ALID">
     <Property name="ID" type="UInt32" field="UInt32" nullable="false" binary="Normal" subrecords="ALID" />
-    <Property name="Flags" type="SceneActor.Flag" field="Enum" nullable="true" binary="Normal" subrecords="LNAM" />
-    <Property name="BehaviorFlags" type="SceneActor.BehaviorFlag" field="Enum" nullable="true" binary="Normal" subrecords="DNAM" />
+    <Property name="Flags" type="SceneActor.Flag" field="Enum" nullable="true" binary="Custom" subrecords="LNAM" reader="Flags" />
+    <Property name="BehaviorFlags" type="SceneActor.BehaviorFlag" field="Enum" nullable="true" binary="Custom" subrecords="DNAM" reader="BehaviorFlags" />
   </Object>
   <Object name="SceneAdapter" baseClass="AVirtualMachineAdapter" objType="Subrecord" recordTypes="VMAD">
     <Property name="ScriptFragments" type="SceneScriptFragments" field="Loqui" nullable="true" binary="Custom" reader="ScriptFragments" />
@@ -5549,9 +5549,9 @@
     <Property name="AlternateSoundFor" type="IFormLinkNullable&lt;ISoundDescriptorGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="SNAM" />
     <Property name="SoundFiles" type="ExtendedList&lt;IAssetLink&lt;SkyrimSoundAssetType&gt;&gt;" field="List" nullable="false" binary="Normal" subrecords="ANAM" />
     <Property name="OutputModel" type="IFormLinkNullable&lt;ISoundOutputModelGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="ONAM" />
-    <Property name="String" type="UInt32" field="UInt32" nullable="true" binary="Normal" subrecords="FNAM" />
+    <Property name="Unknown" type="UInt32" field="UInt32" nullable="true" binary="Custom" subrecords="FNAM" reader="Unknown" />
     <Property name="Conditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="false" binary="Normal" subrecords="CTDA" />
-    <Property name="LoopAndRumble" type="SoundLoopAndRumble" field="Loqui" nullable="true" binary="Normal" subrecords="LNAM" />
+    <Property name="LoopAndRumble" type="SoundLoopAndRumble" field="Loqui" nullable="true" binary="Custom" subrecords="LNAM" reader="LoopAndRumble" />
     <Property name="PercentFrequencyShift" type="SByte" field="Int8" nullable="false" binary="Normal" data="BNAM" offset="0" length="1" />
     <Property name="PercentFrequencyVariance" type="SByte" field="Int8" nullable="false" binary="Normal" data="BNAM" offset="1" length="1" />
     <Property name="Priority" type="Byte" field="UInt8" nullable="false" binary="Normal" data="BNAM" offset="2" length="1" />
@@ -5598,12 +5598,12 @@
     <Property name="ReverbSendPercent" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="3" length="1" />
   </Object>
   <Object name="SoundOutputModel" baseClass="SkyrimMajorRecord" objType="Record" recordTypes="SOPM">
-    <Property name="Data" type="SoundOutputData" field="Loqui" nullable="true" binary="Normal" subrecords="NAM1" />
-    <Property name="FNAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="FNAM" />
+    <Property name="Data" type="SoundOutputData" field="Loqui" nullable="true" binary="Custom" subrecords="NAM1" reader="Data" />
+    <Step name="OlderData" subrecords="FNAM" />
     <Property name="Type" type="SoundOutputModel.TypeEnum" field="Enum" nullable="true" binary="Normal" subrecords="MNAM" />
     <Property name="CNAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="CNAM" />
-    <Property name="SNAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="SNAM" />
-    <Property name="OutputChannels" type="SoundOutputChannels" field="Loqui" nullable="true" binary="Normal" subrecords="ONAM" />
+    <Step name="OlderOutputChannels" subrecords="SNAM" />
+    <Property name="OutputChannels" type="SoundOutputChannels" field="Loqui" nullable="true" binary="Custom" subrecords="ONAM" reader="OutputChannels" />
     <Property name="Attenuation" type="SoundOutputAttenuation" field="Loqui" nullable="true" binary="Normal" subrecords="ANAM" />
   </Object>
   <Object name="SpeedOverrides" objType="Subrecord" recordTypes="SPED">
@@ -5809,12 +5809,12 @@
   </Object>
   <Object name="Water" baseClass="SkyrimMajorRecord" objType="Record" recordTypes="WATR">
     <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FULL" />
-    <Property name="UnusedNoisemaps" type="ExtendedList&lt;String&gt;" field="List" nullable="false" binary="Normal" subrecords="NNAM" />
+    <Property name="OldNoiseTextures" type="ExtendedList&lt;String&gt;" field="List" nullable="false" binary="Normal" subrecords="NNAM" />
     <Property name="Opacity" type="Byte" field="UInt8" nullable="false" binary="Normal" subrecords="ANAM" />
     <Property name="Flags" type="Water.Flag" field="Enum" nullable="true" binary="Normal" subrecords="FNAM" />
     <Property name="MNAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="MNAM" />
     <Property name="Material" type="IFormLinkNullable&lt;IMaterialTypeGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="TNAM" />
-    <Property name="OpenSound" type="IFormLinkNullable&lt;ISoundDescriptorGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="SNAM" />
+    <Property name="Sound" type="IFormLinkNullable&lt;ISoundDescriptorGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="SNAM" />
     <Property name="Spell" type="IFormLinkNullable&lt;ISpellGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XNAM" />
     <Property name="ImageSpace" type="IFormLinkNullable&lt;IImageSpaceGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="INAM" />
     <Property name="DamagePerSecond" type="UInt16" field="UInt16" nullable="true" binary="Normal" subrecords="DATA" />
@@ -5885,7 +5885,7 @@
     <Property name="Type" type="WaterReflection.Flag" field="Enum" nullable="false" binary="Normal" offset="4" length="4" />
   </Object>
   <Object name="WaterVelocity" objType="Subrecord" recordTypes="XWCU">
-    <Property name="Offset" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="0" length="12" />
+    <Property name="LinearVelocity" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="0" length="12" />
     <Property name="Unknown" type="Int32" field="Int32" nullable="false" binary="Normal" offset="12" length="4" />
     <Property name="Angle" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="16" length="12" />
     <Property name="Unknown2" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="28" length="20" />
@@ -5961,14 +5961,9 @@
   <Object name="Weather" baseClass="SkyrimMajorRecord" objType="Record" recordTypes="WTHR">
     <Property name="CloudTextures" type="IAssetLink&lt;SkyrimTextureAssetType&gt;?[]" field="Array" nullable="false" binary="NoGeneration" />
     <Step name="CloudTexturesParse" />
-    <Property name="DNAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="DNAM" />
-    <Property name="CNAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="CNAM" />
-    <Property name="ANAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="ANAM" />
-    <Property name="BNAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="BNAM" />
     <Property name="LNAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="LNAM" />
     <Property name="Precipitation" type="IFormLinkNullable&lt;IShaderParticleGeometryGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="MNAM" />
     <Property name="VisualEffect" type="IFormLink&lt;IVisualEffectGetter&gt;" field="FormLink" nullable="false" binary="Normal" subrecords="NNAM" />
-    <Property name="ONAM" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="ONAM" />
     <Property name="Clouds" type="CloudLayer[]" field="Array" nullable="false" binary="Custom" subrecords="RNAM" reader="Clouds" />
     <Step name="CloudXSpeeds" subrecords="QNAM" />
     <Step name="CloudColors" subrecords="PNAM" />

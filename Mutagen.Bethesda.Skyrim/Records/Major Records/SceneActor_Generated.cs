@@ -1089,16 +1089,38 @@ namespace Mutagen.Bethesda.Skyrim
                 writer: writer,
                 item: item.ID,
                 header: translationParams.ConvertToCustom(RecordTypes.ALID));
-            EnumBinaryTranslation<SceneActor.Flag, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer,
-                item.Flags,
-                length: 4,
-                header: translationParams.ConvertToCustom(RecordTypes.LNAM));
-            EnumBinaryTranslation<SceneActor.BehaviorFlag, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer,
-                item.BehaviorFlags,
-                length: 4,
-                header: translationParams.ConvertToCustom(RecordTypes.DNAM));
+            SceneActorBinaryWriteTranslation.WriteBinaryFlags(
+                writer: writer,
+                item: item);
+            SceneActorBinaryWriteTranslation.WriteBinaryBehaviorFlags(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryFlagsCustom(
+            MutagenWriter writer,
+            ISceneActorGetter item);
+
+        public static void WriteBinaryFlags(
+            MutagenWriter writer,
+            ISceneActorGetter item)
+        {
+            WriteBinaryFlagsCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryBehaviorFlagsCustom(
+            MutagenWriter writer,
+            ISceneActorGetter item);
+
+        public static void WriteBinaryBehaviorFlags(
+            MutagenWriter writer,
+            ISceneActorGetter item)
+        {
+            WriteBinaryBehaviorFlagsCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -1152,21 +1174,21 @@ namespace Mutagen.Bethesda.Skyrim
                 }
                 case RecordTypeInts.LNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flags");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Flags = EnumBinaryTranslation<SceneActor.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: frame,
-                        length: contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Flags");
+                    SceneActorBinaryCreateTranslation.FillBinaryFlagsCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SceneActor_FieldIndex.Flags;
                 }
                 case RecordTypeInts.DNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "BehaviorFlags");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.BehaviorFlags = EnumBinaryTranslation<SceneActor.BehaviorFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: frame,
-                        length: contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "BehaviorFlags");
+                    SceneActorBinaryCreateTranslation.FillBinaryBehaviorFlagsCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SceneActor_FieldIndex.BehaviorFlags;
                 }
@@ -1174,6 +1196,16 @@ namespace Mutagen.Bethesda.Skyrim
                     return ParseResult.Stop;
             }
         }
+
+        public static partial void FillBinaryFlagsCustom(
+            MutagenFrame frame,
+            ISceneActor item,
+            PreviousParse lastParsed);
+
+        public static partial void FillBinaryBehaviorFlagsCustom(
+            MutagenFrame frame,
+            ISceneActor item,
+            PreviousParse lastParsed);
 
     }
 
