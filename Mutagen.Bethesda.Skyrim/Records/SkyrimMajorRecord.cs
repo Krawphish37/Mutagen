@@ -40,3 +40,10 @@ partial class SkyrimMajorRecordBinaryOverlay
         get => (SkyrimMajorRecord.SkyrimMajorRecordFlag)this.MajorRecordFlagsRaw;
     }
 }
+
+partial class SkyrimMajorRecordSetterCommon
+{
+    // Left as it is: like the FormKey, it belongs to the record and not to its content. It says how the record's bytes are laid out,
+    // and in one of form version 0 the writers leave out all that came later
+    private static void FormVersionCustomClear(ISkyrimMajorRecordInternal item) { }
+}

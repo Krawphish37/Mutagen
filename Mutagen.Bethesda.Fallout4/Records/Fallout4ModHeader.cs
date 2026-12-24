@@ -137,3 +137,9 @@ partial class Fallout4ModHeaderBinaryWriteTranslation
             });
     }
 }
+
+partial class Fallout4ModHeaderSetterCommon
+{
+    // Left as it is, as that of every record
+    private static void FormVersionCustomClear(IFallout4ModHeader item) { }
+}

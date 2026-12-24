@@ -175,3 +175,9 @@ partial class StarfieldModHeaderBinaryWriteTranslation
             });
     }
 }
+
+partial class StarfieldModHeaderSetterCommon
+{
+    // Left as it is, as that of every record
+    private static void FormVersionCustomClear(IStarfieldModHeader item) { }
+}

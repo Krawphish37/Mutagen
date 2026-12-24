@@ -40,3 +40,10 @@ partial class StarfieldMajorRecordBinaryOverlay
         get => (StarfieldMajorRecord.StarfieldMajorRecordFlag)this.MajorRecordFlagsRaw;
     }
 }
+
+partial class StarfieldMajorRecordSetterCommon
+{
+    // Left as it is: like the FormKey, it belongs to the record and not to its content. It says how the record's bytes are laid out,
+    // and in one of form version 0 the writers leave out all that came later
+    private static void FormVersionCustomClear(IStarfieldMajorRecordInternal item) { }
+}

@@ -110,3 +110,9 @@ partial class SkyrimModHeaderBinaryWriteTranslation
             });
     }
 }
+
+partial class SkyrimModHeaderSetterCommon
+{
+    // Left as it is, as that of every record
+    private static void FormVersionCustomClear(ISkyrimModHeader item) { }
+}

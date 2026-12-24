@@ -368,8 +368,8 @@
           <xs:attribute name="customClear" type="xs:boolean" use="optional" >
             <xs:annotation>
               <xs:documentation>
-                For a field whose start value the constructor sets by hand (CustomCtor).  Clear() calls [Name]CustomClear, written by hand
-                in the object's setter common class, instead of setting the field to its default
+                For a field whose start value the constructor sets by hand (CustomCtor), or that Clear() leaves as it is.  Clear() calls
+                [Name]CustomClear, written by hand in the object's setter common class, instead of setting the field to its default
               </xs:documentation>
             </xs:annotation>
           </xs:attribute>

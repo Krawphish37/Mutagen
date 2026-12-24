@@ -5,7 +5,7 @@
       <Enum name="Flags" enumName="StarfieldModHeader.HeaderFlag" byteLength="4" layoutSubrecord="header" layoutOffset="8" />
       <UInt32 name="FormID" layoutSubrecord="header" layoutOffset="12" />
       <Int32 name="Version" layoutSubrecord="header" layoutOffset="16" />
-      <UInt16 name="FormVersion" layoutSubrecord="header" layoutOffset="20" />
+      <UInt16 name="FormVersion" layoutSubrecord="header" layoutOffset="20" customClear="true" />
       <UInt16 name="Version2" layoutSubrecord="header" layoutOffset="22" />
       <RefDirect name="Stats" refName="ModStats" nullable="False" />
       <ByteArray name="TypeOffsets" recordType="OFST" />

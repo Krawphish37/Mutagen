@@ -43,3 +43,10 @@ internal partial class Fallout3MajorRecordBinaryOverlay
         get => (Fallout3MajorRecord.Fallout3MajorRecordFlag)this.MajorRecordFlagsRaw;
     }
 }
+
+partial class Fallout3MajorRecordSetterCommon
+{
+    // Left as it is: like the FormKey, it belongs to the record and not to its content. It says how the record's bytes are laid out,
+    // and in one of form version 0 the writers leave out all that came later
+    private static void FormVersionCustomClear(IFallout3MajorRecordInternal item) { }
+}

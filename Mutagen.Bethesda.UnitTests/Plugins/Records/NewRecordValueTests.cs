@@ -127,6 +127,40 @@ public class NewRecordValueTests
     }
 
     [Fact]
+    public void Clear_LeavesTheFormVersion()
+    {
+        var mod = new SK.SkyrimMod(TestConstants.PluginModKey, SK.SkyrimRelease.SkyrimSE);
+        var arrow = mod.Ammunitions.AddNew();
+        var formKey = arrow.FormKey;
+        ((IClearable)arrow).Clear();
+        arrow.FormKey.ShouldBe(formKey);
+        // A record below form version 44 has no weight
+        arrow.Weight = 1;
+        Count(mod, "DATA", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x80, 0x3F).ShouldBe(1);
+        ((IClearable)mod.ModHeader).Clear();
+        mod.ModHeader.FormVersion.ShouldBe((ushort)44);
+
+        var old = new SK.Npc(formKey, SK.SkyrimRelease.SkyrimSE) { FormVersion = 40 };
+        ((IClearable)old).Clear();
+        old.FormVersion.ShouldBe((ushort)40);
+        old.DeepCopyIn(new SK.Npc(formKey, SK.SkyrimRelease.SkyrimSE));
+        old.FormVersion.ShouldBe((ushort)44);
+
+        foreach (var record in new IMajorRecord[]
+                 {
+                     new FO4.Npc(formKey, FO4.Fallout4Release.Fallout4),
+                     new SF.Npc(formKey, SF.StarfieldRelease.Starfield),
+                     new FO3.Npc(formKey, FO3.Fallout3Release.FalloutNV),
+                 })
+        {
+            var version = record.FormVersion;
+            version.ShouldNotBe((ushort)0);
+            ((IClearable)record).Clear();
+            record.FormVersion.ShouldBe(version);
+        }
+    }
+
+    [Fact]
     public void Starfield_NextDataInputIndex_IsWorkedOutWhenNotSet()
     {
         var mod = new SF.StarfieldMod(StarfieldKey, SF.StarfieldRelease.Starfield);
