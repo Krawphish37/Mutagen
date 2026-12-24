@@ -148,7 +148,8 @@ public class OlderFormTests
     [Fact]
     public void SoundLoopInFnam()
     {
-        var bytes = Record("SNDR", 34, ("FNAM", Hex("11000000")), ("BNAM", new byte[6]));
+        var kind = ("CNAM", Hex("0A54EF1E")); // The standard kind; all installed sounds have one
+        var bytes = Record("SNDR", 34, kind, ("FNAM", Hex("11000000")), ("BNAM", new byte[6]));
         foreach (var item in new[]
                  {
                      Deep<ISoundDescriptorGetter>(bytes, f => SoundDescriptor.CreateFromBinary(f)),
@@ -162,11 +163,11 @@ public class OlderFormTests
             var copy = item.DeepCopy();
             Write(copy).ShouldBe(bytes);
             copy.LoopAndRumble!.RumbleValues = 0x20;
-            Write(copy).ShouldBe(Record("SNDR", 34, ("LNAM", Hex("01080020")), ("BNAM", new byte[6])));
+            Write(copy).ShouldBe(Record("SNDR", 34, kind, ("LNAM", Hex("01080020")), ("BNAM", new byte[6])));
             // Every sound above form version 34 holds LNAM
             copy.LoopAndRumble.RumbleValues = 0;
             copy.FormVersion = 44;
-            Write(copy).ShouldBe(Record("SNDR", 44, ("LNAM", Hex("01080000")), ("BNAM", new byte[6])));
+            Write(copy).ShouldBe(Record("SNDR", 44, kind, ("LNAM", Hex("01080000")), ("BNAM", new byte[6])));
         }
     }
 
