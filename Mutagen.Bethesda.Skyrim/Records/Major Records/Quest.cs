@@ -84,6 +84,14 @@ partial class QuestBinaryCreateTranslation
         ConditionBinaryCreateTranslation.FillConditionsList(item.EventConditions, frame);
         return null;
     }
+
+    public static partial void FillBinaryNextAliasIDCustom(MutagenFrame frame, IQuestInternal item, PreviousParse lastParsed)
+    {
+        var nextAliasAt = ValuePositionRecorder.Here(frame);
+        var nextAliasId = frame.ReadSubrecord(RecordTypes.ANAM);
+        item.NextAliasID = nextAliasId.AsUInt32();
+        if (nextAliasAt >= 0) ValuePositionRecorder.At(nameof(item.NextAliasID), nextAliasAt + nextAliasId.HeaderLength, nextAliasId.ContentLength);
+    }
 }
 
 partial class QuestBinaryWriteTranslation
@@ -97,6 +105,23 @@ partial class QuestBinaryWriteTranslation
     {
         using (HeaderExport.Subrecord(writer, RecordTypes.NEXT)) { }
         ConditionBinaryWriteTranslation.WriteConditionsList(item.EventConditions, writer);
+    }
+
+    public static partial void WriteBinaryNextAliasIDCustom(MutagenWriter writer, IQuestGetter item)
+    {
+        var next = item.NextAliasID;
+        var aliases = item.Aliases;
+        if (aliases.Count > 0)
+        {
+            // A counter that can sit above the aliases there are (IDs of deleted ones are not reused), so it is kept unless it would give
+            // out one that is in use: it is above them in every quest of the 80 plugins installed
+            next = Math.Max(next ?? 0, aliases.Max(x => x.ID) + 1);
+        }
+        if (next is not { } value) return;
+        using (HeaderExport.Subrecord(writer, RecordTypes.ANAM))
+        {
+            writer.Write(value);
+        }
     }
 }
 
