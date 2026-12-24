@@ -44,10 +44,11 @@ public class FloatBinaryTranslationTests
     [Fact]
     public void WriteEpsilon()
     {
+        // The smallest float is written as it is held (d369b0eb; official writes it as 0)
         RunTypicalWriteTest((transl, writer) =>
         {
             transl.Write(writer, float.Epsilon);
-        }).ShouldBe(0);
+        }).ShouldBe(float.Epsilon);
     }
     
     [Fact]
