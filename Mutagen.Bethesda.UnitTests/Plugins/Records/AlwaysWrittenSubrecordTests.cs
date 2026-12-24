@@ -1,6 +1,7 @@
 using System.Text;
 using Mutagen.Bethesda.Fallout3;
 using Mutagen.Bethesda.Fallout4;
+using Mutagen.Bethesda.Oblivion;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Plugins.Records;
@@ -14,6 +15,8 @@ using Fallout3Cell = Mutagen.Bethesda.Fallout3.Cell;
 using Fallout3CellBlock = Mutagen.Bethesda.Fallout3.CellBlock;
 using Fallout3CellSubBlock = Mutagen.Bethesda.Fallout3.CellSubBlock;
 using Fallout3MapMarker = Mutagen.Bethesda.Fallout3.MapMarker;
+using Fallout3QuestLogEntry = Mutagen.Bethesda.Fallout3.QuestLogEntry;
+using Fallout3QuestStage = Mutagen.Bethesda.Fallout3.QuestStage;
 using Fallout3PlacedObject = Mutagen.Bethesda.Fallout3.PlacedObject;
 using Fallout3Portal = Mutagen.Bethesda.Fallout3.Portal;
 using Fallout3PackageEvent = Mutagen.Bethesda.Fallout3.PackageEvent;
@@ -25,9 +28,22 @@ using Fallout4Condition = Mutagen.Bethesda.Fallout4.Condition;
 using Fallout4ConditionFloat = Mutagen.Bethesda.Fallout4.ConditionFloat;
 using Fallout4PlacedObject = Mutagen.Bethesda.Fallout4.PlacedObject;
 using Fallout4PackageEvent = Mutagen.Bethesda.Fallout4.PackageEvent;
+using Fallout4QuestLogEntry = Mutagen.Bethesda.Fallout4.QuestLogEntry;
 using Fallout4QuestObjective = Mutagen.Bethesda.Fallout4.QuestObjective;
+using Fallout4QuestStage = Mutagen.Bethesda.Fallout4.QuestStage;
+using OblivionCell = Mutagen.Bethesda.Oblivion.Cell;
+using OblivionCellBlock = Mutagen.Bethesda.Oblivion.CellBlock;
+using OblivionCellSubBlock = Mutagen.Bethesda.Oblivion.CellSubBlock;
+using OblivionQuestStage = Mutagen.Bethesda.Oblivion.QuestStage;
 using SkyrimConditionFloat = Mutagen.Bethesda.Skyrim.ConditionFloat;
+using SkyrimQuestLogEntry = Mutagen.Bethesda.Skyrim.QuestLogEntry;
+using SkyrimQuestStage = Mutagen.Bethesda.Skyrim.QuestStage;
+using StarfieldCell = Mutagen.Bethesda.Starfield.Cell;
+using StarfieldCellBlock = Mutagen.Bethesda.Starfield.CellBlock;
+using StarfieldCellSubBlock = Mutagen.Bethesda.Starfield.CellSubBlock;
 using StarfieldMod = Mutagen.Bethesda.Starfield.StarfieldMod;
+using StarfieldQuestLogEntry = Mutagen.Bethesda.Starfield.QuestLogEntry;
+using StarfieldQuestStage = Mutagen.Bethesda.Starfield.QuestStage;
 using StarfieldRelease = Mutagen.Bethesda.Starfield.StarfieldRelease;
 
 namespace Mutagen.Bethesda.UnitTests.Plugins.Records;
@@ -219,5 +235,85 @@ public class AlwaysWrittenSubrecordTests
         mod.WriteToBinary(stream);
         var written = Encoding.ASCII.GetString(stream.ToArray());
         written.IndexOf("XCZA", StringComparison.Ordinal).ShouldBe(written.IndexOf("XCZC", StringComparison.Ordinal) + 10);
+    }
+
+    private static Fallout4Mod Fallout4WithCell(Action<Fallout4Cell> set)
+    {
+        var mod = new Fallout4Mod(TestConstants.PluginModKey, Fallout4Release.Fallout4);
+        var cell = new Fallout4Cell(mod);
+        set(cell);
+        mod.Cells.Add(new Fallout4CellBlock { SubBlocks = { new Fallout4CellSubBlock { Cells = { cell } } } });
+        return mod;
+    }
+
+    [Theory]
+    [InlineData(0, 1)]
+    // A partial form holds only what it changes, and a deleted cell without a value of its own is its header alone
+    [InlineData(0x4000, 0)]
+    [InlineData(0x20, 0)]
+    public void Fallout4_NewCell_HasFlagsAndLightingTemplate(int recordFlags, int times)
+    {
+        var mod = Fallout4WithCell(c => c.MajorRecordFlagsRaw = recordFlags);
+        Count(mod, "DATA", new byte[2]).ShouldBe(times);
+        Count(mod, "LTMP", new byte[4]).ShouldBe(times);
+    }
+
+    [Theory]
+    [InlineData(0, 1)]
+    [InlineData(0x4000, 0)]
+    [InlineData(0x20, 0)]
+    public void Fallout4_NewWorldspace_HasItsFourParts(int recordFlags, int times)
+    {
+        var mod = new Fallout4Mod(TestConstants.PluginModKey, Fallout4Release.Fallout4);
+        mod.Worldspaces.AddNew().MajorRecordFlagsRaw = recordFlags;
+        Count(mod, "ONAM", new byte[16]).ShouldBe(times);
+        Count(mod, "DATA", new byte[1]).ShouldBe(times);
+        Count(mod, "NAM0", new byte[8]).ShouldBe(times);
+        Count(mod, "NAM9", new byte[8]).ShouldBe(times);
+    }
+
+    [Fact]
+    public void StarfieldAndOblivion_NewCell_HasFlags()
+    {
+        var starfield = new StarfieldMod(TestConstants.PluginModKey, StarfieldRelease.Starfield);
+        starfield.Cells.Add(new StarfieldCellBlock
+        {
+            SubBlocks = { new StarfieldCellSubBlock { Cells = { new StarfieldCell(starfield) } } }
+        });
+        Count(starfield, "DATA", new byte[4]).ShouldBe(1);
+
+        var oblivion = new OblivionMod(TestConstants.PluginModKey, OblivionRelease.Oblivion);
+        oblivion.Cells.Add(new OblivionCellBlock
+        {
+            SubBlocks = { new OblivionCellSubBlock { Cells = { new OblivionCell(oblivion) } } }
+        });
+        Count(oblivion, "DATA", new byte[1]).ShouldBe(1);
+    }
+
+    [Fact]
+    public void QuestLogEntryWithoutFlags_HasItsStart()
+    {
+        var oblivion = new OblivionMod(TestConstants.PluginModKey, OblivionRelease.Oblivion);
+        oblivion.Quests.AddNew().Stages.Add(new OblivionQuestStage { LogEntries = { new LogEntry { Entry = "A" } } });
+        Count(oblivion, "QSDT", 0).ShouldBe(1);
+
+        foreach (var release in new[] { Fallout3Release.Fallout3, Fallout3Release.FalloutNV })
+        {
+            var fallout3 = new Fallout3Mod(TestConstants.PluginModKey, release);
+            fallout3.Quests.AddNew().Stages.Add(new Fallout3QuestStage { LogEntries = { new Fallout3QuestLogEntry { Entry = "A" } } });
+            Count(fallout3, "QSDT", 0).ShouldBe(1);
+        }
+
+        var skyrim = new SkyrimMod(TestConstants.PluginModKey, SkyrimRelease.SkyrimSE);
+        skyrim.Quests.AddNew().Stages.Add(new SkyrimQuestStage { LogEntries = { new SkyrimQuestLogEntry { Entry = "A" } } });
+        Count(skyrim, "QSDT", 0).ShouldBe(1);
+
+        var fallout4 = new Fallout4Mod(TestConstants.PluginModKey, Fallout4Release.Fallout4);
+        fallout4.Quests.AddNew().Stages.Add(new Fallout4QuestStage { LogEntries = { new Fallout4QuestLogEntry { Entry = "A" } } });
+        Count(fallout4, "QSDT", 0).ShouldBe(1);
+
+        var starfield = new StarfieldMod(TestConstants.PluginModKey, StarfieldRelease.Starfield);
+        starfield.Quests.AddNew().Stages.Add(new StarfieldQuestStage { LogEntries = { new StarfieldQuestLogEntry { Entry = "A" } } });
+        Count(starfield, "QSDT", 0).ShouldBe(1);
     }
 }

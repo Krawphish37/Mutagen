@@ -8,6 +8,7 @@ using Mutagen.Bethesda.Plugins.Binary.Parameters;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Plugins.Order;
+using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Starfield;
 using Mutagen.Bethesda.Testing;
@@ -101,6 +102,29 @@ public class WriteOptionsTests
         reimport.ModHeader.MasterReferences.Select(x => x.Master)
             .ShouldEqualEnumerable(Mutagen.Bethesda.Skyrim.Constants.Skyrim, master);
         reimport.Npcs.Single().FormKey.ShouldBe(new FormKey(master, 0x12));
+    }
+
+    /// <summary>
+    /// Fallout 3 and New Vegas load a plugin's archives only when it has a master, so the game's own stays when nothing is used.
+    /// </summary>
+    [Theory]
+    [InlineData(GameRelease.Fallout3, "Fallout3.esm", "Fallout3.esm")]
+    [InlineData(GameRelease.FalloutNV, "FalloutNV.esm", "FalloutNV.esm")]
+    [InlineData(GameRelease.FalloutNV, "DeadMoney.esm", null)]
+    [InlineData(GameRelease.FalloutNV, null, null)]
+    [InlineData(GameRelease.Fallout4, "Fallout4.esm", null)]
+    [InlineData(GameRelease.SkyrimSE, "Skyrim.esm", null)]
+    public void ListedGameMasterThatNothingUses(GameRelease release, string? listed, string? kept)
+    {
+        var mod = ModFactory.Activator(TestConstants.PluginModKey, release);
+        if (listed != null) mod.MasterReferences.Add(new MasterReference { Master = ModKey.FromFileName(listed) });
+        var fileSystem = new MockFileSystem();
+        fileSystem.Directory.CreateDirectory("C:/Folder");
+        var path = new ModPath(Path.Combine("C:/Folder", mod.ModKey.FileName));
+        mod.WriteToBinary(path, BinaryWriteParameters.Default with { FileSystem = fileSystem });
+        using var reimport = ModFactory.ImportGetter(path, release, new BinaryReadParameters { FileSystem = fileSystem });
+        reimport.MasterReferences.Select(x => x.Master.FileName.String)
+            .ShouldEqualEnumerable(kept == null ? [] : [kept]);
     }
 
     /// <summary>
