@@ -1,7 +1,21 @@
+using Mutagen.Bethesda.Fallout3.Internals;
+using Mutagen.Bethesda.Plugins.Binary.Streams;
+using Mutagen.Bethesda.Plugins.Binary.Translations;
+
 namespace Mutagen.Bethesda.Fallout3;
 
 public partial class DialogResponses
 {
+    [Flags]
+    public enum MajorFlag
+    {
+        /// <summary>
+        /// On all 14,269 installed lines whose begin or end script has compiled code (0012D5:DeadMoney.esm), and on no other. By the
+        /// games' code the scripts of a line without it never run, so a save sets it
+        /// </summary>
+        HasResultScript = 0x0000_2000,
+    }
+
     public enum InfoType
     {
         Topic = 0,
@@ -60,5 +74,34 @@ public partial class DialogResponses
         Average = 3,
         Hard = 4,
         VeryHard = 5,
+    }
+}
+
+partial class DialogResponsesBinaryWriteTranslation
+{
+    private static bool HasCode(IScriptFieldsGetter? script) => script?.CompiledScript is { Length: > 0 };
+
+    // The flag is set with a script that has compiled code, and never taken off: left on without one it does no harm
+    internal static partial bool CustomBinaryWrite(MutagenWriter writer, IDialogResponsesGetter item)
+    {
+        if (item.MajorFlags.HasFlag(DialogResponses.MajorFlag.HasResultScript)
+            || !HasCode(item.BeginScript) && !HasCode(item.EndScript)) return false;
+        PluginUtilityTranslation.WriteMajorRecord(
+            writer: writer,
+            item: item,
+            translationParams: default,
+            type: RecordTypes.INFO,
+            writeEmbedded: static (item, writer) =>
+            {
+                // The header's flags come first
+                var flagsAt = writer.Position;
+                Fallout3MajorRecordBinaryWriteTranslation.WriteEmbedded(item, writer);
+                var end = writer.Position;
+                writer.Position = flagsAt;
+                writer.Write(item.MajorRecordFlagsRaw | (int)DialogResponses.MajorFlag.HasResultScript);
+                writer.Position = end;
+            },
+            writeRecordTypes: WriteRecordTypes);
+        return true;
     }
 }

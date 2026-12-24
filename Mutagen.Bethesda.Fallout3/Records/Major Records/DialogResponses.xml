@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="us-ascii"?>
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
-  <Object name="DialogResponses" recordType="INFO" objType="Record" baseClass="Fallout3MajorRecord">
+  <Object name="DialogResponses" recordType="INFO" objType="Record" majorFlag="true" customBinaryWrite="true" baseClass="Fallout3MajorRecord">
     <Fields>
       <RefDirect name="Data" refName="DialogResponsesData" nullable="False" />
       <FormLink name="Quest" recordType="QSTI" refName="Quest" nullable="False" />
