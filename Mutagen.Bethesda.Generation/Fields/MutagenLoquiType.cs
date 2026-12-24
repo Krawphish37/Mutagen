@@ -220,12 +220,20 @@ public class MutagenLoquiType : LoquiType
 
     public override void GenerateClear(StructuredStringBuilder sb, Accessor accessorPrefix)
     {
-        if (DefaultObject == null)
+        if (DefaultObject != null)
+        {
+            sb.AppendLine($"{accessorPrefix} = {DefaultObject};");
+        }
+        else if (!this.Nullable && this.TargetObjectGeneration is { Abstract: true })
+        {
+            // Some of these are null on a new object, until a program picks the class (Data of a new Skyrim Condition), and a part
+            // that isn't there needs no clearing
+            sb.AppendLine($"{accessorPrefix}?.Clear();");
+        }
+        else
         {
             base.GenerateClear(sb, accessorPrefix);
-            return;
         }
-        sb.AppendLine($"{accessorPrefix} = {DefaultObject};");
     }
 
     /// <summary>

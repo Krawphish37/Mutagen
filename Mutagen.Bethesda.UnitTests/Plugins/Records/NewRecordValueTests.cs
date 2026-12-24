@@ -161,6 +161,25 @@ public class NewRecordValueTests
     }
 
     [Fact]
+    public void Clear_OfANewObjectWhosePartIsNull()
+    {
+        foreach (var item in new IClearable[]
+                 {
+                     new SK.ConditionFloat(), new SK.ConditionGlobal(), new SK.NavigationMapInfo(), new FO4.NavigationMapInfo(),
+                     new SF.ConditionFloat(), new SF.ConditionGlobal(), new SF.TerminalMenuItem(), new SF.VolumesComponentItem(),
+                 })
+        {
+            Should.NotThrow(() => item.Clear());
+        }
+
+        // One that is there is cleared
+        var condition = new SK.ConditionFloat { ComparisonValue = 2, Data = new SK.GetIsIDConditionData { RunOnType = SK.Condition.RunOnType.Target } };
+        ((IClearable)condition).Clear();
+        condition.ComparisonValue.ShouldBe(0);
+        condition.Data.ShouldBeOfType<SK.GetIsIDConditionData>().RunOnType.ShouldBe(SK.Condition.RunOnType.Subject);
+    }
+
+    [Fact]
     public void Starfield_NextDataInputIndex_IsWorkedOutWhenNotSet()
     {
         var mod = new SF.StarfieldMod(StarfieldKey, SF.StarfieldRelease.Starfield);
