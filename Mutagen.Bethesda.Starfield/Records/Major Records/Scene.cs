@@ -25,12 +25,12 @@ public partial class Scene
         /// </summary>
         StopQuestOnEnd = 0x0002,
         /// <summary>
-        /// In Fallout 4 it is ShowAllText, on 11,475 of 11,534 scenes. Here it is on 2,915, all but 2 of them with player dialogue.
-        /// The name is xEdit's, and the files fit it but don't prove it. 2,481 of the scenes are <see cref="TopLevel"/> themselves;
-        /// of the other 434, 413 are in a quest with such a scene (95%), against 2,344 of the 3,838 player dialogue scenes with
-        /// neither bit (61%).
+        /// The name is the one of Fallout 4's list, where 11,475 of 11,534 scenes have it. Here it is on 2,915, all but 2 of them with
+        /// player dialogue. xEdit calls it "top level topics on end": 2,481 of the scenes are <see cref="TopLevel"/> themselves; of the
+        /// other 434, 413 are in a quest with such a scene (95%), against 2,344 of the 3,838 player dialogue scenes with neither
+        /// bit (61%). That fits, but doesn't prove it.
         /// </summary>
-        TopLevelTopicsOnEnd = 0x0004,
+        ShowAllText = 0x0004,
         Interruptable = 0x0008,
         PlayerDialogue = 0x0010,
         PreventPlayerExitDialogue = 0x0020,
@@ -42,11 +42,8 @@ public partial class Scene
         TopLevel = 0x2000,
         /// <summary>On 126 scenes, 111 of them named so</summary>
         Hailing = 0x8000,
-        /// <summary>
-        /// The name is xEdit's, and the files fit it but don't prove it: 426 of the 496 scenes with it are named after ships, space or
-        /// hailing, and 528 of the 10,653 others
-        /// </summary>
-        ShipDialogueOnly = 0x1_0000,
+        // 0x10000 has no name: it is on 496 scenes, 426 of them named after ships, space or hailing, as are 528 of the 10,653 others.
+        // xEdit calls it "ship dialogue only", which fits, but the files don't prove it.
     }
 }
 
