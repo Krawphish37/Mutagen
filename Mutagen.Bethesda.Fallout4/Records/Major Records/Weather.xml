@@ -33,7 +33,8 @@
           <RefDirect name="CloudLodAmbientColor" refName="WeatherColor" binaryOverlay="Custom" />
           <RefDirect name="FogFarColor" refName="WeatherColor" binaryOverlay="Custom" />
           <RefDirect name="SkyStaticsColor" refName="WeatherColor" binaryOverlay="Custom" />
-          <RefDirect name="WaterMultiplierColor" refName="WeatherColor" binaryOverlay="Custom" />
+          <!-- White, as the game starts it: with black the water under the weather is black. MoonGlareColor is left at black, which 183 of 233 have by day -->
+          <RefDirect name="WaterMultiplierColor" refName="WeatherColor" binaryOverlay="Custom" default="WeatherColor.White()" />
           <RefDirect name="SunGlareColor" refName="WeatherColor" binaryOverlay="Custom" />
           <RefDirect name="MoonGlareColor" refName="WeatherColor" binaryOverlay="Custom" />
           <Break />

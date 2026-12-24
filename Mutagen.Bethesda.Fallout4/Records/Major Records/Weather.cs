@@ -478,9 +478,9 @@ partial class WeatherBinaryOverlay
     private int ColorsEnd(int count) => (_NAM0Location?.Min ?? 0)
         + count * (WeatherBinaryCreateTranslation.HasFourTimes(FormVersion) ? 16 : 32);
 
-    private IWeatherColorGetter ColorAt(int index)
+    private IWeatherColorGetter ColorAt(int index, Func<WeatherColor>? start = null)
     {
-        if (_NAM0Location is not { } loc || ColorsEnd(index) > loc.Max) return new WeatherColor();
+        if (_NAM0Location is not { } loc || ColorsEnd(index) > loc.Max) return start?.Invoke() ?? new WeatherColor();
         // Never past NAM0's own end
         var left = _recordData.Slice(ColorsEnd(index), loc.Max + 1 - ColorsEnd(index));
         if (!WeatherBinaryCreateTranslation.HasFourTimes(FormVersion) || left.Length < 16)
@@ -512,7 +512,7 @@ partial class WeatherBinaryOverlay
     public partial IWeatherColorGetter GetCloudLodAmbientColorCustom() => ColorAt(11);
     public partial IWeatherColorGetter GetFogFarColorCustom() => ColorAt(12);
     public partial IWeatherColorGetter GetSkyStaticsColorCustom() => ColorAt(13);
-    public partial IWeatherColorGetter GetWaterMultiplierColorCustom() => ColorAt(14);
+    public partial IWeatherColorGetter GetWaterMultiplierColorCustom() => ColorAt(14, WeatherColor.White);
     public partial IWeatherColorGetter GetSunGlareColorCustom() => ColorAt(15);
     public partial IWeatherColorGetter GetMoonGlareColorCustom() => ColorAt(16);
     public partial IWeatherColorGetter GetFogNearHighCustom() => ColorAt(17);
