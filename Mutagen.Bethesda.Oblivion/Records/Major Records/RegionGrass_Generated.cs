@@ -104,14 +104,17 @@ namespace Mutagen.Bethesda.Oblivion
             #region Ctors
             public Mask(TItem initialValue)
             {
+                this.Versioning = initialValue;
                 this.Grass = initialValue;
                 this.Unknown = initialValue;
             }
 
             public Mask(
+                TItem Versioning,
                 TItem Grass,
                 TItem Unknown)
             {
+                this.Versioning = Versioning;
                 this.Grass = Grass;
                 this.Unknown = Unknown;
             }
@@ -125,6 +128,7 @@ namespace Mutagen.Bethesda.Oblivion
             #endregion
 
             #region Members
+            public TItem Versioning;
             public TItem Grass;
             public TItem Unknown;
             #endregion
@@ -139,6 +143,7 @@ namespace Mutagen.Bethesda.Oblivion
             public bool Equals(Mask<TItem>? rhs)
             {
                 if (rhs == null) return false;
+                if (!object.Equals(this.Versioning, rhs.Versioning)) return false;
                 if (!object.Equals(this.Grass, rhs.Grass)) return false;
                 if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 return true;
@@ -146,6 +151,7 @@ namespace Mutagen.Bethesda.Oblivion
             public override int GetHashCode()
             {
                 var hash = new HashCode();
+                hash.Add(this.Versioning);
                 hash.Add(this.Grass);
                 hash.Add(this.Unknown);
                 return hash.ToHashCode();
@@ -156,6 +162,7 @@ namespace Mutagen.Bethesda.Oblivion
             #region All
             public bool All(Func<TItem, bool> eval)
             {
+                if (!eval(this.Versioning)) return false;
                 if (!eval(this.Grass)) return false;
                 if (!eval(this.Unknown)) return false;
                 return true;
@@ -165,6 +172,7 @@ namespace Mutagen.Bethesda.Oblivion
             #region Any
             public bool Any(Func<TItem, bool> eval)
             {
+                if (eval(this.Versioning)) return true;
                 if (eval(this.Grass)) return true;
                 if (eval(this.Unknown)) return true;
                 return false;
@@ -181,6 +189,7 @@ namespace Mutagen.Bethesda.Oblivion
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
+                obj.Versioning = eval(this.Versioning);
                 obj.Grass = eval(this.Grass);
                 obj.Unknown = eval(this.Unknown);
             }
@@ -201,6 +210,10 @@ namespace Mutagen.Bethesda.Oblivion
                 sb.AppendLine($"{nameof(RegionGrass.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
+                    if (printMask?.Versioning ?? true)
+                    {
+                        sb.AppendItem(Versioning, "Versioning");
+                    }
                     if (printMask?.Grass ?? true)
                     {
                         sb.AppendItem(Grass, "Grass");
@@ -233,6 +246,7 @@ namespace Mutagen.Bethesda.Oblivion
                     return _warnings;
                 }
             }
+            public Exception? Versioning;
             public Exception? Grass;
             public Exception? Unknown;
             #endregion
@@ -243,6 +257,8 @@ namespace Mutagen.Bethesda.Oblivion
                 RegionGrass_FieldIndex enu = (RegionGrass_FieldIndex)index;
                 switch (enu)
                 {
+                    case RegionGrass_FieldIndex.Versioning:
+                        return Versioning;
                     case RegionGrass_FieldIndex.Grass:
                         return Grass;
                     case RegionGrass_FieldIndex.Unknown:
@@ -257,6 +273,9 @@ namespace Mutagen.Bethesda.Oblivion
                 RegionGrass_FieldIndex enu = (RegionGrass_FieldIndex)index;
                 switch (enu)
                 {
+                    case RegionGrass_FieldIndex.Versioning:
+                        this.Versioning = ex;
+                        break;
                     case RegionGrass_FieldIndex.Grass:
                         this.Grass = ex;
                         break;
@@ -273,6 +292,9 @@ namespace Mutagen.Bethesda.Oblivion
                 RegionGrass_FieldIndex enu = (RegionGrass_FieldIndex)index;
                 switch (enu)
                 {
+                    case RegionGrass_FieldIndex.Versioning:
+                        this.Versioning = (Exception?)obj;
+                        break;
                     case RegionGrass_FieldIndex.Grass:
                         this.Grass = (Exception?)obj;
                         break;
@@ -287,6 +309,7 @@ namespace Mutagen.Bethesda.Oblivion
             public bool IsInError()
             {
                 if (Overall != null) return true;
+                if (Versioning != null) return true;
                 if (Grass != null) return true;
                 if (Unknown != null) return true;
                 return false;
@@ -315,6 +338,9 @@ namespace Mutagen.Bethesda.Oblivion
             protected void PrintFillInternal(StructuredStringBuilder sb)
             {
                 {
+                    sb.AppendItem(Versioning, "Versioning");
+                }
+                {
                     sb.AppendItem(Grass, "Grass");
                 }
                 {
@@ -328,6 +354,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
+                ret.Versioning = this.Versioning.Combine(rhs.Versioning);
                 ret.Grass = this.Grass.Combine(rhs.Grass);
                 ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 return ret;
@@ -353,6 +380,7 @@ namespace Mutagen.Bethesda.Oblivion
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
+            public bool Versioning;
             public bool Grass;
             public bool Unknown;
             #endregion
@@ -364,6 +392,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
+                this.Versioning = defaultOn;
                 this.Grass = defaultOn;
                 this.Unknown = defaultOn;
             }
@@ -381,6 +410,7 @@ namespace Mutagen.Bethesda.Oblivion
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
+                ret.Add((Versioning, null));
                 ret.Add((Grass, null));
                 ret.Add((Unknown, null));
             }
@@ -394,6 +424,33 @@ namespace Mutagen.Bethesda.Oblivion
         #endregion
 
         #region Mutagen
+        [Flags]
+        public enum VersioningBreaks
+        {
+            Break0 = 1
+        }
+        #region Versioning
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private RegionGrass.VersioningBreaks _Versioning;
+        /// <summary>
+        /// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>
+        /// A break that something has been set behind is never among them.
+        /// </summary>
+        public RegionGrass.VersioningBreaks Versioning
+        {
+            get => this._Versioning == default ? default : this._Versioning & ~this.VersioningPassed();
+            set => this._Versioning = value;
+        }
+        private RegionGrass.VersioningBreaks VersioningPassed()
+        {
+            var passed = default(RegionGrass.VersioningBreaks);
+            if (this.Unknown != default)
+            {
+                passed = RegionGrass.VersioningBreaks.Break0;
+            }
+            return passed;
+        }
+        #endregion
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => RegionGrassCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         public void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => RegionGrassSetterCommon.Instance.RemapLinks(this, mapping);
         #endregion
@@ -461,6 +518,7 @@ namespace Mutagen.Bethesda.Oblivion
         ILoquiObjectSetter<IRegionGrass>,
         IRegionGrassGetter
     {
+        new RegionGrass.VersioningBreaks Versioning { get; set; }
         new IFormLink<IGrassGetter> Grass { get; set; }
         new UInt32 Unknown { get; set; }
     }
@@ -478,6 +536,7 @@ namespace Mutagen.Bethesda.Oblivion
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => RegionGrass_Registration.Instance;
+        RegionGrass.VersioningBreaks Versioning { get; }
         IFormLinkGetter<IGrassGetter> Grass { get; }
         UInt32 Unknown { get; }
 
@@ -649,8 +708,9 @@ namespace Mutagen.Bethesda.Oblivion
     #region Field Index
     internal enum RegionGrass_FieldIndex
     {
-        Grass = 0,
-        Unknown = 1,
+        Versioning = 0,
+        Grass = 1,
+        Unknown = 2,
     }
     #endregion
 
@@ -661,9 +721,9 @@ namespace Mutagen.Bethesda.Oblivion
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Oblivion.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 2;
+        public const ushort AdditionalFieldCount = 3;
 
-        public const ushort FieldCount = 2;
+        public const ushort FieldCount = 3;
 
         public static readonly Type MaskType = typeof(RegionGrass.Mask<>);
 
@@ -729,6 +789,7 @@ namespace Mutagen.Bethesda.Oblivion
         public void Clear(IRegionGrass item)
         {
             ClearPartial();
+            item.Versioning = default(RegionGrass.VersioningBreaks);
             item.Grass.Clear();
             item.Unknown = default(UInt32);
         }
@@ -781,6 +842,7 @@ namespace Mutagen.Bethesda.Oblivion
             RegionGrass.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
+            ret.Versioning = item.Versioning == rhs.Versioning;
             ret.Grass = item.Grass.Equals(rhs.Grass);
             ret.Unknown = item.Unknown == rhs.Unknown;
         }
@@ -827,6 +889,10 @@ namespace Mutagen.Bethesda.Oblivion
             StructuredStringBuilder sb,
             RegionGrass.Mask<bool>? printMask = null)
         {
+            if (printMask?.Versioning ?? true)
+            {
+                sb.AppendItem(item.Versioning, "Versioning");
+            }
             if (printMask?.Grass ?? true)
             {
                 sb.AppendItem(item.Grass.FormKey, "Grass");
@@ -844,6 +910,10 @@ namespace Mutagen.Bethesda.Oblivion
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
+            if ((equalsMask?.GetShouldTranslate((int)RegionGrass_FieldIndex.Versioning) ?? true))
+            {
+                if (lhs.Versioning != rhs.Versioning) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)RegionGrass_FieldIndex.Grass) ?? true))
             {
                 if (!lhs.Grass.Equals(rhs.Grass)) return false;
@@ -858,6 +928,7 @@ namespace Mutagen.Bethesda.Oblivion
         public virtual int GetHashCode(IRegionGrassGetter item)
         {
             var hash = new HashCode();
+            hash.Add(item.Versioning);
             hash.Add(item.Grass);
             hash.Add(item.Unknown);
             return hash.ToHashCode();
@@ -894,6 +965,10 @@ namespace Mutagen.Bethesda.Oblivion
             bool deepCopy)
         {
             if (ReferenceEquals(item, rhs)) return;
+            if ((copyMask?.GetShouldTranslate((int)RegionGrass_FieldIndex.Versioning) ?? true))
+            {
+                item.Versioning = rhs.Versioning;
+            }
             if ((copyMask?.GetShouldTranslate((int)RegionGrass_FieldIndex.Grass) ?? true))
             {
                 item.Grass.SetTo(rhs.Grass.FormKey);
@@ -1002,12 +1077,9 @@ namespace Mutagen.Bethesda.Oblivion
 #region Mutagen
 namespace Mutagen.Bethesda.Oblivion
 {
-    internal partial class RegionGrass_Registration :
-        IBinaryFactory<RegionGrass>,
-        IBinaryOverlayFactory<IRegionGrassGetter>
+    internal partial class RegionGrass_Registration : IBinaryFactory<RegionGrass>
     {
         RegionGrass IBinaryFactory<RegionGrass>.CreateFromBinary(MutagenFrame frame, TypedParseParams translationParams) => RegionGrass.CreateFromBinary(frame, translationParams);
-        IRegionGrassGetter IBinaryOverlayFactory<IRegionGrassGetter>.CreateBinaryOverlay(OverlayStream stream, BinaryOverlayFactoryPackage package, TypedParseParams translationParams) => RegionGrassBinaryOverlay.RegionGrassFactory(stream, package, translationParams);
     }
 }
 
@@ -1024,10 +1096,25 @@ namespace Mutagen.Bethesda.Oblivion
             IRegionGrassGetter item,
             MutagenWriter writer)
         {
+            WriteEmbedded(
+                item: item,
+                writer: writer,
+                whole: false);
+        }
+
+        // whole: past its breaks, whatever they say, as something is written right behind this object
+        internal static void WriteEmbedded(
+            IRegionGrassGetter item,
+            MutagenWriter writer,
+            bool whole)
+        {
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.Grass);
-            writer.Write(item.Unknown);
+            if (whole || !item.Versioning.HasFlag(RegionGrass.VersioningBreaks.Break0))
+            {
+                writer.Write(item.Unknown);
+            }
         }
 
         public void Write(
@@ -1064,6 +1151,11 @@ namespace Mutagen.Bethesda.Oblivion
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Grass");
             item.Grass.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (frame.Complete)
+            {
+                item.Versioning |= RegionGrass.VersioningBreaks.Break0;
+                return;
+            }
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
             item.Unknown = frame.ReadUInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
@@ -1133,8 +1225,9 @@ namespace Mutagen.Bethesda.Oblivion
                 translationParams: translationParams);
         }
 
+        public RegionGrass.VersioningBreaks Versioning { get; private set; }
         public IFormLinkGetter<IGrassGetter> Grass => FormLinkBinaryTranslation.Instance.OverlayFactory<IGrassGetter>(_package, _structData.Span.Slice(0x0, 0x4));
-        public UInt32 Unknown => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x4, 0x4));
+        public UInt32 Unknown => _structData.Length <= 0x4 ? default(UInt32) : BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x4, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
@@ -1154,19 +1247,23 @@ namespace Mutagen.Bethesda.Oblivion
         public static IRegionGrassGetter RegionGrassFactory(
             OverlayStream stream,
             BinaryOverlayFactoryPackage package,
+            int finalPos,
             TypedParseParams translationParams = default)
         {
             stream = ExtractTypelessSubrecordStructMemory(
                 stream: stream,
                 meta: package.MetaData.Constants,
                 translationParams: translationParams,
-                length: 0x8,
+                length: finalPos - stream.Position,
                 memoryPair: out var memoryPair,
                 offset: out var offset);
             var ret = new RegionGrassBinaryOverlay(
                 memoryPair: memoryPair,
                 package: package);
-            stream.Position += 0x8;
+            if (ret._structData.Length <= 0x4)
+            {
+                ret.Versioning |= RegionGrass.VersioningBreaks.Break0;
+            }
             ret.CustomFactoryEnd(
                 stream: stream,
                 finalPos: stream.Length,
@@ -1182,6 +1279,7 @@ namespace Mutagen.Bethesda.Oblivion
             return RegionGrassFactory(
                 stream: new OverlayStream(slice, package),
                 package: package,
+                finalPos: slice.Length,
                 translationParams: translationParams);
         }
 

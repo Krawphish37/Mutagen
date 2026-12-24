@@ -45,7 +45,7 @@
   </Object>
   <Object name="APerkEntryPointEffect" baseClass="APerkEffect" objType="Subrecord" abstract="true" recordTypes="PRKE">
     <Property name="EntryPoint" type="APerkEntryPointEffect.EntryType" field="Enum" nullable="false" binary="Normal" offset="0" length="1" />
-    <Property name="PerkConditionTabCount" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="1" length="1" />
+    <Property name="PerkConditionTabCount" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="1" length="1" classMember="handWritten" />
   </Object>
   <Object name="APlacedTrap" baseClass="SkyrimMajorRecord" objType="Record" abstract="true" recordTypes="VMAD,NAME,XEZN,XOWN,XRNK,XHTW,XFVC,XPWR,XLKR,XAPD,XESP,XEMI,XMBR,XIS2,XLRT,XLRL,XLOD,XSCL,DATA">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />

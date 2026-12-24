@@ -725,7 +725,7 @@ namespace Mutagen.Bethesda.Fallout3
         public void Clear(IPackageLocation item)
         {
             ClearPartial();
-            item.Location.Clear();
+            item.Location?.Clear();
             item.Radius = default(Int32);
         }
         

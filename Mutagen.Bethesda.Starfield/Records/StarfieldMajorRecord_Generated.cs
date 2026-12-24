@@ -370,6 +370,7 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
         }
+        [BaseClassMask]
         public new class TranslationMask :
             MajorRecord.TranslationMask,
             ITranslationMask
@@ -1074,7 +1075,7 @@ namespace Mutagen.Bethesda.Starfield
         public virtual void Clear(IStarfieldMajorRecordInternal item)
         {
             ClearPartial();
-            item.FormVersion = default(UInt16);
+            FormVersionCustomClear(item);
             item.Version2 = default(UInt16);
             item.StarfieldMajorRecordFlags = default(StarfieldMajorRecord.StarfieldMajorRecordFlag);
             base.Clear(item);

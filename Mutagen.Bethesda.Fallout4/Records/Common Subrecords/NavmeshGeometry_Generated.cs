@@ -1864,7 +1864,7 @@ namespace Mutagen.Bethesda.Fallout4
             ClearPartial();
             item.NavmeshVersion = NavmeshGeometry.NavmeshVersionDefault;
             item.CrcHash = NavmeshGeometry.CrcHashDefault;
-            item.Parent.Clear();
+            item.Parent?.Clear();
             item.Vertices.Clear();
             item.Triangles.Clear();
             item.EdgeLinks.Clear();

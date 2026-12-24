@@ -699,7 +699,7 @@ namespace Mutagen.Bethesda.Fallout4
         {
             ClearPartial();
             item.ComparisonValue = default(Single);
-            item.Data.Clear();
+            item.Data?.Clear();
             base.Clear(item);
         }
         

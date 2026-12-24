@@ -54,11 +54,11 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region OuterConeAngleDegrees
-        public Single OuterConeAngleDegrees { get; set; } = default(Single);
-        #endregion
         #region InnerConeAngleDegrees
         public Single InnerConeAngleDegrees { get; set; } = default(Single);
+        #endregion
+        #region OuterConeAngleDegrees
+        public Single OuterConeAngleDegrees { get; set; } = default(Single);
         #endregion
         #region SteeringDegreesPerSec
         public Single SteeringDegreesPerSec { get; set; } = default(Single);
@@ -103,8 +103,8 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(TItem initialValue)
             : base(initialValue)
             {
-                this.OuterConeAngleDegrees = initialValue;
                 this.InnerConeAngleDegrees = initialValue;
+                this.OuterConeAngleDegrees = initialValue;
                 this.SteeringDegreesPerSec = initialValue;
                 this.SnapSteeringMultiplierOuterRing = initialValue;
                 this.SnapSteeringMultiplierInnerRing = initialValue;
@@ -124,8 +124,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem FormVersion,
                 TItem Version2,
                 TItem StarfieldMajorRecordFlags,
-                TItem OuterConeAngleDegrees,
                 TItem InnerConeAngleDegrees,
+                TItem OuterConeAngleDegrees,
                 TItem SteeringDegreesPerSec,
                 TItem SnapSteeringMultiplierOuterRing,
                 TItem SnapSteeringMultiplierInnerRing,
@@ -144,8 +144,8 @@ namespace Mutagen.Bethesda.Starfield
                 Version2: Version2,
                 StarfieldMajorRecordFlags: StarfieldMajorRecordFlags)
             {
-                this.OuterConeAngleDegrees = OuterConeAngleDegrees;
                 this.InnerConeAngleDegrees = InnerConeAngleDegrees;
+                this.OuterConeAngleDegrees = OuterConeAngleDegrees;
                 this.SteeringDegreesPerSec = SteeringDegreesPerSec;
                 this.SnapSteeringMultiplierOuterRing = SnapSteeringMultiplierOuterRing;
                 this.SnapSteeringMultiplierInnerRing = SnapSteeringMultiplierInnerRing;
@@ -163,8 +163,8 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
-            public TItem OuterConeAngleDegrees;
             public TItem InnerConeAngleDegrees;
+            public TItem OuterConeAngleDegrees;
             public TItem SteeringDegreesPerSec;
             public TItem SnapSteeringMultiplierOuterRing;
             public TItem SnapSteeringMultiplierInnerRing;
@@ -184,8 +184,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
-                if (!object.Equals(this.OuterConeAngleDegrees, rhs.OuterConeAngleDegrees)) return false;
                 if (!object.Equals(this.InnerConeAngleDegrees, rhs.InnerConeAngleDegrees)) return false;
+                if (!object.Equals(this.OuterConeAngleDegrees, rhs.OuterConeAngleDegrees)) return false;
                 if (!object.Equals(this.SteeringDegreesPerSec, rhs.SteeringDegreesPerSec)) return false;
                 if (!object.Equals(this.SnapSteeringMultiplierOuterRing, rhs.SnapSteeringMultiplierOuterRing)) return false;
                 if (!object.Equals(this.SnapSteeringMultiplierInnerRing, rhs.SnapSteeringMultiplierInnerRing)) return false;
@@ -197,8 +197,8 @@ namespace Mutagen.Bethesda.Starfield
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.OuterConeAngleDegrees);
                 hash.Add(this.InnerConeAngleDegrees);
+                hash.Add(this.OuterConeAngleDegrees);
                 hash.Add(this.SteeringDegreesPerSec);
                 hash.Add(this.SnapSteeringMultiplierOuterRing);
                 hash.Add(this.SnapSteeringMultiplierInnerRing);
@@ -215,8 +215,8 @@ namespace Mutagen.Bethesda.Starfield
             public override bool All(Func<TItem, bool> eval)
             {
                 if (!base.All(eval)) return false;
-                if (!eval(this.OuterConeAngleDegrees)) return false;
                 if (!eval(this.InnerConeAngleDegrees)) return false;
+                if (!eval(this.OuterConeAngleDegrees)) return false;
                 if (!eval(this.SteeringDegreesPerSec)) return false;
                 if (!eval(this.SnapSteeringMultiplierOuterRing)) return false;
                 if (!eval(this.SnapSteeringMultiplierInnerRing)) return false;
@@ -231,8 +231,8 @@ namespace Mutagen.Bethesda.Starfield
             public override bool Any(Func<TItem, bool> eval)
             {
                 if (base.Any(eval)) return true;
-                if (eval(this.OuterConeAngleDegrees)) return true;
                 if (eval(this.InnerConeAngleDegrees)) return true;
+                if (eval(this.OuterConeAngleDegrees)) return true;
                 if (eval(this.SteeringDegreesPerSec)) return true;
                 if (eval(this.SnapSteeringMultiplierOuterRing)) return true;
                 if (eval(this.SnapSteeringMultiplierInnerRing)) return true;
@@ -254,8 +254,8 @@ namespace Mutagen.Bethesda.Starfield
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 base.Translate_InternalFill(obj, eval);
-                obj.OuterConeAngleDegrees = eval(this.OuterConeAngleDegrees);
                 obj.InnerConeAngleDegrees = eval(this.InnerConeAngleDegrees);
+                obj.OuterConeAngleDegrees = eval(this.OuterConeAngleDegrees);
                 obj.SteeringDegreesPerSec = eval(this.SteeringDegreesPerSec);
                 obj.SnapSteeringMultiplierOuterRing = eval(this.SnapSteeringMultiplierOuterRing);
                 obj.SnapSteeringMultiplierInnerRing = eval(this.SnapSteeringMultiplierInnerRing);
@@ -280,13 +280,13 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(MeleeAimAssistModel.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.OuterConeAngleDegrees ?? true)
-                    {
-                        sb.AppendItem(OuterConeAngleDegrees, "OuterConeAngleDegrees");
-                    }
                     if (printMask?.InnerConeAngleDegrees ?? true)
                     {
                         sb.AppendItem(InnerConeAngleDegrees, "InnerConeAngleDegrees");
+                    }
+                    if (printMask?.OuterConeAngleDegrees ?? true)
+                    {
+                        sb.AppendItem(OuterConeAngleDegrees, "OuterConeAngleDegrees");
                     }
                     if (printMask?.SteeringDegreesPerSec ?? true)
                     {
@@ -323,8 +323,8 @@ namespace Mutagen.Bethesda.Starfield
             IErrorMask<ErrorMask>
         {
             #region Members
-            public Exception? OuterConeAngleDegrees;
             public Exception? InnerConeAngleDegrees;
+            public Exception? OuterConeAngleDegrees;
             public Exception? SteeringDegreesPerSec;
             public Exception? SnapSteeringMultiplierOuterRing;
             public Exception? SnapSteeringMultiplierInnerRing;
@@ -339,10 +339,10 @@ namespace Mutagen.Bethesda.Starfield
                 MeleeAimAssistModel_FieldIndex enu = (MeleeAimAssistModel_FieldIndex)index;
                 switch (enu)
                 {
-                    case MeleeAimAssistModel_FieldIndex.OuterConeAngleDegrees:
-                        return OuterConeAngleDegrees;
                     case MeleeAimAssistModel_FieldIndex.InnerConeAngleDegrees:
                         return InnerConeAngleDegrees;
+                    case MeleeAimAssistModel_FieldIndex.OuterConeAngleDegrees:
+                        return OuterConeAngleDegrees;
                     case MeleeAimAssistModel_FieldIndex.SteeringDegreesPerSec:
                         return SteeringDegreesPerSec;
                     case MeleeAimAssistModel_FieldIndex.SnapSteeringMultiplierOuterRing:
@@ -365,11 +365,11 @@ namespace Mutagen.Bethesda.Starfield
                 MeleeAimAssistModel_FieldIndex enu = (MeleeAimAssistModel_FieldIndex)index;
                 switch (enu)
                 {
-                    case MeleeAimAssistModel_FieldIndex.OuterConeAngleDegrees:
-                        this.OuterConeAngleDegrees = ex;
-                        break;
                     case MeleeAimAssistModel_FieldIndex.InnerConeAngleDegrees:
                         this.InnerConeAngleDegrees = ex;
+                        break;
+                    case MeleeAimAssistModel_FieldIndex.OuterConeAngleDegrees:
+                        this.OuterConeAngleDegrees = ex;
                         break;
                     case MeleeAimAssistModel_FieldIndex.SteeringDegreesPerSec:
                         this.SteeringDegreesPerSec = ex;
@@ -400,11 +400,11 @@ namespace Mutagen.Bethesda.Starfield
                 MeleeAimAssistModel_FieldIndex enu = (MeleeAimAssistModel_FieldIndex)index;
                 switch (enu)
                 {
-                    case MeleeAimAssistModel_FieldIndex.OuterConeAngleDegrees:
-                        this.OuterConeAngleDegrees = (Exception?)obj;
-                        break;
                     case MeleeAimAssistModel_FieldIndex.InnerConeAngleDegrees:
                         this.InnerConeAngleDegrees = (Exception?)obj;
+                        break;
+                    case MeleeAimAssistModel_FieldIndex.OuterConeAngleDegrees:
+                        this.OuterConeAngleDegrees = (Exception?)obj;
                         break;
                     case MeleeAimAssistModel_FieldIndex.SteeringDegreesPerSec:
                         this.SteeringDegreesPerSec = (Exception?)obj;
@@ -433,8 +433,8 @@ namespace Mutagen.Bethesda.Starfield
             public override bool IsInError()
             {
                 if (Overall != null) return true;
-                if (OuterConeAngleDegrees != null) return true;
                 if (InnerConeAngleDegrees != null) return true;
+                if (OuterConeAngleDegrees != null) return true;
                 if (SteeringDegreesPerSec != null) return true;
                 if (SnapSteeringMultiplierOuterRing != null) return true;
                 if (SnapSteeringMultiplierInnerRing != null) return true;
@@ -468,10 +468,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.PrintFillInternal(sb);
                 {
-                    sb.AppendItem(OuterConeAngleDegrees, "OuterConeAngleDegrees");
+                    sb.AppendItem(InnerConeAngleDegrees, "InnerConeAngleDegrees");
                 }
                 {
-                    sb.AppendItem(InnerConeAngleDegrees, "InnerConeAngleDegrees");
+                    sb.AppendItem(OuterConeAngleDegrees, "OuterConeAngleDegrees");
                 }
                 {
                     sb.AppendItem(SteeringDegreesPerSec, "SteeringDegreesPerSec");
@@ -499,8 +499,8 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.OuterConeAngleDegrees = this.OuterConeAngleDegrees.Combine(rhs.OuterConeAngleDegrees);
                 ret.InnerConeAngleDegrees = this.InnerConeAngleDegrees.Combine(rhs.InnerConeAngleDegrees);
+                ret.OuterConeAngleDegrees = this.OuterConeAngleDegrees.Combine(rhs.OuterConeAngleDegrees);
                 ret.SteeringDegreesPerSec = this.SteeringDegreesPerSec.Combine(rhs.SteeringDegreesPerSec);
                 ret.SnapSteeringMultiplierOuterRing = this.SnapSteeringMultiplierOuterRing.Combine(rhs.SnapSteeringMultiplierOuterRing);
                 ret.SnapSteeringMultiplierInnerRing = this.SnapSteeringMultiplierInnerRing.Combine(rhs.SnapSteeringMultiplierInnerRing);
@@ -529,8 +529,8 @@ namespace Mutagen.Bethesda.Starfield
             ITranslationMask
         {
             #region Members
-            public bool OuterConeAngleDegrees;
             public bool InnerConeAngleDegrees;
+            public bool OuterConeAngleDegrees;
             public bool SteeringDegreesPerSec;
             public bool SnapSteeringMultiplierOuterRing;
             public bool SnapSteeringMultiplierInnerRing;
@@ -545,8 +545,8 @@ namespace Mutagen.Bethesda.Starfield
                 bool onOverall = true)
                 : base(defaultOn, onOverall)
             {
-                this.OuterConeAngleDegrees = defaultOn;
                 this.InnerConeAngleDegrees = defaultOn;
+                this.OuterConeAngleDegrees = defaultOn;
                 this.SteeringDegreesPerSec = defaultOn;
                 this.SnapSteeringMultiplierOuterRing = defaultOn;
                 this.SnapSteeringMultiplierInnerRing = defaultOn;
@@ -560,8 +560,8 @@ namespace Mutagen.Bethesda.Starfield
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((OuterConeAngleDegrees, null));
                 ret.Add((InnerConeAngleDegrees, null));
+                ret.Add((OuterConeAngleDegrees, null));
                 ret.Add((SteeringDegreesPerSec, null));
                 ret.Add((SnapSteeringMultiplierOuterRing, null));
                 ret.Add((SnapSteeringMultiplierInnerRing, null));
@@ -712,8 +712,8 @@ namespace Mutagen.Bethesda.Starfield
         IMeleeAimAssistModelGetter,
         IStarfieldMajorRecordInternal
     {
-        new Single OuterConeAngleDegrees { get; set; }
         new Single InnerConeAngleDegrees { get; set; }
+        new Single OuterConeAngleDegrees { get; set; }
         new Single SteeringDegreesPerSec { get; set; }
         new Single SnapSteeringMultiplierOuterRing { get; set; }
         new Single SnapSteeringMultiplierInnerRing { get; set; }
@@ -737,8 +737,8 @@ namespace Mutagen.Bethesda.Starfield
         IMapsToGetter<IMeleeAimAssistModelGetter>
     {
         static new ILoquiRegistration StaticRegistration => MeleeAimAssistModel_Registration.Instance;
-        Single OuterConeAngleDegrees { get; }
         Single InnerConeAngleDegrees { get; }
+        Single OuterConeAngleDegrees { get; }
         Single SteeringDegreesPerSec { get; }
         Single SnapSteeringMultiplierOuterRing { get; }
         Single SnapSteeringMultiplierInnerRing { get; }
@@ -924,8 +924,8 @@ namespace Mutagen.Bethesda.Starfield
         FormVersion = 7,
         Version2 = 8,
         StarfieldMajorRecordFlags = 9,
-        OuterConeAngleDegrees = 10,
-        InnerConeAngleDegrees = 11,
+        InnerConeAngleDegrees = 10,
+        OuterConeAngleDegrees = 11,
         SteeringDegreesPerSec = 12,
         SnapSteeringMultiplierOuterRing = 13,
         SnapSteeringMultiplierInnerRing = 14,
@@ -1022,8 +1022,8 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IMeleeAimAssistModelInternal item)
         {
             ClearPartial();
-            item.OuterConeAngleDegrees = default(Single);
             item.InnerConeAngleDegrees = default(Single);
+            item.OuterConeAngleDegrees = default(Single);
             item.SteeringDegreesPerSec = default(Single);
             item.SnapSteeringMultiplierOuterRing = default(Single);
             item.SnapSteeringMultiplierInnerRing = default(Single);
@@ -1114,8 +1114,8 @@ namespace Mutagen.Bethesda.Starfield
             MeleeAimAssistModel.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.OuterConeAngleDegrees = item.OuterConeAngleDegrees.EqualsWithin(rhs.OuterConeAngleDegrees);
             ret.InnerConeAngleDegrees = item.InnerConeAngleDegrees.EqualsWithin(rhs.InnerConeAngleDegrees);
+            ret.OuterConeAngleDegrees = item.OuterConeAngleDegrees.EqualsWithin(rhs.OuterConeAngleDegrees);
             ret.SteeringDegreesPerSec = item.SteeringDegreesPerSec.EqualsWithin(rhs.SteeringDegreesPerSec);
             ret.SnapSteeringMultiplierOuterRing = item.SnapSteeringMultiplierOuterRing.EqualsWithin(rhs.SnapSteeringMultiplierOuterRing);
             ret.SnapSteeringMultiplierInnerRing = item.SnapSteeringMultiplierInnerRing.EqualsWithin(rhs.SnapSteeringMultiplierInnerRing);
@@ -1171,13 +1171,13 @@ namespace Mutagen.Bethesda.Starfield
                 item: item,
                 sb: sb,
                 printMask: printMask);
-            if (printMask?.OuterConeAngleDegrees ?? true)
-            {
-                sb.AppendItem(item.OuterConeAngleDegrees, "OuterConeAngleDegrees");
-            }
             if (printMask?.InnerConeAngleDegrees ?? true)
             {
                 sb.AppendItem(item.InnerConeAngleDegrees, "InnerConeAngleDegrees");
+            }
+            if (printMask?.OuterConeAngleDegrees ?? true)
+            {
+                sb.AppendItem(item.OuterConeAngleDegrees, "OuterConeAngleDegrees");
             }
             if (printMask?.SteeringDegreesPerSec ?? true)
             {
@@ -1265,13 +1265,13 @@ namespace Mutagen.Bethesda.Starfield
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
             if (!base.Equals((IStarfieldMajorRecordGetter)lhs, (IStarfieldMajorRecordGetter)rhs, equalsMask)) return false;
-            if ((equalsMask?.GetShouldTranslate((int)MeleeAimAssistModel_FieldIndex.OuterConeAngleDegrees) ?? true))
-            {
-                if (!lhs.OuterConeAngleDegrees.EqualsWithin(rhs.OuterConeAngleDegrees)) return false;
-            }
             if ((equalsMask?.GetShouldTranslate((int)MeleeAimAssistModel_FieldIndex.InnerConeAngleDegrees) ?? true))
             {
                 if (!lhs.InnerConeAngleDegrees.EqualsWithin(rhs.InnerConeAngleDegrees)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)MeleeAimAssistModel_FieldIndex.OuterConeAngleDegrees) ?? true))
+            {
+                if (!lhs.OuterConeAngleDegrees.EqualsWithin(rhs.OuterConeAngleDegrees)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)MeleeAimAssistModel_FieldIndex.SteeringDegreesPerSec) ?? true))
             {
@@ -1325,8 +1325,8 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(IMeleeAimAssistModelGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.OuterConeAngleDegrees);
             hash.Add(item.InnerConeAngleDegrees);
+            hash.Add(item.OuterConeAngleDegrees);
             hash.Add(item.SteeringDegreesPerSec);
             hash.Add(item.SnapSteeringMultiplierOuterRing);
             hash.Add(item.SnapSteeringMultiplierInnerRing);
@@ -1483,13 +1483,13 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask,
                 copyMask,
                 deepCopy: deepCopy);
-            if ((copyMask?.GetShouldTranslate((int)MeleeAimAssistModel_FieldIndex.OuterConeAngleDegrees) ?? true))
-            {
-                item.OuterConeAngleDegrees = rhs.OuterConeAngleDegrees;
-            }
             if ((copyMask?.GetShouldTranslate((int)MeleeAimAssistModel_FieldIndex.InnerConeAngleDegrees) ?? true))
             {
                 item.InnerConeAngleDegrees = rhs.InnerConeAngleDegrees;
+            }
+            if ((copyMask?.GetShouldTranslate((int)MeleeAimAssistModel_FieldIndex.OuterConeAngleDegrees) ?? true))
+            {
+                item.OuterConeAngleDegrees = rhs.OuterConeAngleDegrees;
             }
             if ((copyMask?.GetShouldTranslate((int)MeleeAimAssistModel_FieldIndex.SteeringDegreesPerSec) ?? true))
             {
@@ -1708,10 +1708,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.OuterConeAngleDegrees);
+                    item: item.InnerConeAngleDegrees);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
-                    item: item.InnerConeAngleDegrees);
+                    item: item.OuterConeAngleDegrees);
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.SteeringDegreesPerSec);
@@ -1802,12 +1802,12 @@ namespace Mutagen.Bethesda.Starfield
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
                     if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "OuterConeAngleDegrees");
-                    item.OuterConeAngleDegrees = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "InnerConeAngleDegrees");
                     item.InnerConeAngleDegrees = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
+                    if (dataFrame.Remaining < 4) return null;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "OuterConeAngleDegrees");
+                    item.OuterConeAngleDegrees = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "SteeringDegreesPerSec");
@@ -1894,15 +1894,15 @@ namespace Mutagen.Bethesda.Starfield
 
 
         private RangeInt32? _SNAMLocation;
-        #region OuterConeAngleDegrees
-        private int _OuterConeAngleDegreesLocation => _SNAMLocation!.Value.Min;
-        private bool _OuterConeAngleDegrees_IsSet => _SNAMLocation.HasValue && _SNAMLocation!.Value.Max - _OuterConeAngleDegreesLocation + 1 >= 4;
-        public Single OuterConeAngleDegrees => _OuterConeAngleDegrees_IsSet ? _recordData.Slice(_OuterConeAngleDegreesLocation, 4).Float() : default(Single);
-        #endregion
         #region InnerConeAngleDegrees
-        private int _InnerConeAngleDegreesLocation => _SNAMLocation!.Value.Min + 0x4;
+        private int _InnerConeAngleDegreesLocation => _SNAMLocation!.Value.Min;
         private bool _InnerConeAngleDegrees_IsSet => _SNAMLocation.HasValue && _SNAMLocation!.Value.Max - _InnerConeAngleDegreesLocation + 1 >= 4;
         public Single InnerConeAngleDegrees => _InnerConeAngleDegrees_IsSet ? _recordData.Slice(_InnerConeAngleDegreesLocation, 4).Float() : default(Single);
+        #endregion
+        #region OuterConeAngleDegrees
+        private int _OuterConeAngleDegreesLocation => _SNAMLocation!.Value.Min + 0x4;
+        private bool _OuterConeAngleDegrees_IsSet => _SNAMLocation.HasValue && _SNAMLocation!.Value.Max - _OuterConeAngleDegreesLocation + 1 >= 4;
+        public Single OuterConeAngleDegrees => _OuterConeAngleDegrees_IsSet ? _recordData.Slice(_OuterConeAngleDegreesLocation, 4).Float() : default(Single);
         #endregion
         #region SteeringDegreesPerSec
         private int _SteeringDegreesPerSecLocation => _SNAMLocation!.Value.Min + 0x8;

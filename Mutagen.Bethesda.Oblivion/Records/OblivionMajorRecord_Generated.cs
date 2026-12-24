@@ -310,6 +310,7 @@ namespace Mutagen.Bethesda.Oblivion
             #endregion
 
         }
+        [BaseClassMask]
         public new class TranslationMask :
             MajorRecord.TranslationMask,
             ITranslationMask

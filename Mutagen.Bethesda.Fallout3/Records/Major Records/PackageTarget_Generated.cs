@@ -822,7 +822,7 @@ namespace Mutagen.Bethesda.Fallout3
         {
             ClearPartial();
             item.Versioning = default(PackageTarget.VersioningBreaks);
-            item.Target.Clear();
+            item.Target?.Clear();
             item.CountOrDistance = default(Int32);
             item.Unknown = default(Single);
         }

@@ -1052,7 +1052,7 @@ namespace Mutagen.Bethesda.Skyrim
             item.Flags = default(NpcConfiguration.Flag);
             item.MagickaOffset = default(Int16);
             item.StaminaOffset = default(Int16);
-            item.Level.Clear();
+            item.Level?.Clear();
             item.CalcMinLevel = default(Int16);
             item.CalcMaxLevel = default(Int16);
             item.SpeedMultiplier = NpcConfiguration.SpeedMultiplierDefault;

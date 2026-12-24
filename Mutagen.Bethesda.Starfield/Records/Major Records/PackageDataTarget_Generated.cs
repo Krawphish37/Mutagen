@@ -824,7 +824,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.Type = default(PackageDataTarget.Types);
-            item.Target.Clear();
+            item.Target?.Clear();
             item.Conditions.Clear();
             base.Clear(item);
         }

@@ -10001,7 +10001,7 @@ namespace Mutagen.Bethesda.Fallout4
         {
             get
             {
-                if (!_Height_IsSet) return new GenderedItem<Single>(default(Single), default(Single));
+                if (!_Height_IsSet) return Race.StartHeight;
                 var data = _recordData.Slice(_HeightLocation);
                 return new GenderedItem<Single>(
                     data.Float(),
@@ -10016,7 +10016,7 @@ namespace Mutagen.Bethesda.Fallout4
         {
             get
             {
-                if (!_DefaultWeight_IsSet) return new GenderedItem<IRaceWeightGetter>(new RaceWeight(), new RaceWeight());
+                if (!_DefaultWeight_IsSet) return Race.StartWeight;
                 var data = _recordData.Slice(_DefaultWeightLocation);
                 return new GenderedItem<IRaceWeightGetter>(
                     RaceWeightBinaryOverlay.RaceWeightFactory(data, _package),
@@ -10048,7 +10048,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region Unknown
         private int _UnknownLocation => _DATALocation!.Value.Min + DefaultWeightVersioningOffset + 0x30;
         private bool _Unknown_IsSet => _DATALocation.HasValue;
-        public ReadOnlyMemorySlice<Byte> Unknown => _Unknown_IsSet ? _recordData.Span.Slice(_UnknownLocation, 8).ToArray() : UtilityTranslation.Zeros.Slice(0, 8);
+        public ReadOnlyMemorySlice<Byte> Unknown => _Unknown_IsSet ? _recordData.Span.Slice(_UnknownLocation, 8).ToArray() : Race.NoHeadAndHairSlots;
         #endregion
         #region InjuredHealthPercent
         private int _InjuredHealthPercentLocation => _DATALocation!.Value.Min + DefaultWeightVersioningOffset + 0x38;

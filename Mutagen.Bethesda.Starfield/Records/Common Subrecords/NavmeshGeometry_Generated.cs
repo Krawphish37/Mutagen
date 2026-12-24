@@ -1915,7 +1915,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Versioning = default(NavmeshGeometry.VersioningBreaks);
             item.NavmeshVersion = NavmeshGeometry.NavmeshVersionDefault;
             item.CrcHash = NavmeshGeometry.CrcHashDefault;
-            item.Parent.Clear();
+            item.Parent?.Clear();
             item.Vertices.Clear();
             item.Triangles.Clear();
             item.EdgeLinks.Clear();

@@ -319,6 +319,7 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
         }
+        [BaseClassMask]
         public new class TranslationMask :
             StarfieldMajorRecord.TranslationMask,
             ITranslationMask

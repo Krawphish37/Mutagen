@@ -1287,7 +1287,7 @@ namespace Mutagen.Bethesda.Skyrim
             item.LinkedDoors.Clear();
             item.Island = null;
             item.Unknown2 = NavigationMapInfo.Unknown2Default;
-            item.Parent.Clear();
+            item.Parent?.Clear();
         }
         
         #region Mutagen

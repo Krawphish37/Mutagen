@@ -370,6 +370,7 @@ namespace Mutagen.Bethesda.Fallout4
             #endregion
 
         }
+        [BaseClassMask]
         public new class TranslationMask :
             MajorRecord.TranslationMask,
             ITranslationMask
@@ -1074,7 +1075,7 @@ namespace Mutagen.Bethesda.Fallout4
         public virtual void Clear(IFallout4MajorRecordInternal item)
         {
             ClearPartial();
-            item.FormVersion = default(UInt16);
+            FormVersionCustomClear(item);
             item.Version2 = default(UInt16);
             item.Fallout4MajorRecordFlags = default(Fallout4MajorRecord.Fallout4MajorRecordFlag);
             base.Clear(item);

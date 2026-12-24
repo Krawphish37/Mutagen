@@ -973,7 +973,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Unknown1 = default(Single);
             item.Unknown2 = default(Single);
             item.Unknown3 = default(Single);
-            item.Ender.Clear();
+            item.Ender?.Clear();
         }
         
         #region Mutagen

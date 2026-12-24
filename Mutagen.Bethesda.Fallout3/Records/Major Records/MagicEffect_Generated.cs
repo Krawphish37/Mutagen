@@ -1759,7 +1759,7 @@ namespace Mutagen.Bethesda.Fallout3
             item.AreaSound.Clear();
             item.ConstantEffectEnchantmentFactor = default(Single);
             item.ConstantEffectBarterFactor = default(Single);
-            item.Archetype.Clear();
+            item.Archetype?.Clear();
             item.CounterEffects = null;
             base.Clear(item);
         }

@@ -822,7 +822,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.Versioning = default(LocationTargetRadius.VersioningBreaks);
-            item.Target.Clear();
+            item.Target?.Clear();
             item.Radius = default(Single);
             item.CollectionIndex = default(UInt32);
         }

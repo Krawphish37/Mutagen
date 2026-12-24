@@ -58,7 +58,7 @@
   </Object>
   <Object name="APerkEntryPointEffect" baseClass="APerkEffect" objType="Subrecord" abstract="true" recordTypes="PRKE">
     <Property name="EntryPoint" type="APerkEntryPointEffect.EntryType" field="Enum" nullable="false" binary="Normal" offset="0" length="1" />
-    <Property name="PerkConditionTabCount" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="1" length="1" />
+    <Property name="PerkConditionTabCount" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="1" length="1" classMember="handWritten" />
   </Object>
   <Object name="APlacedTrap" baseClass="Fallout4MajorRecord" objType="Record" abstract="true" recordTypes="VMAD,NAME,XRGD,XEZN,XHTW,XFVC,XPWR,XLKR,XAPD,XASP,XATP,XAMC,XLKT,XLYR,XMSP,XRFG,XCVR,XESP,XOWN,XRNK,XEMI,XMBR,XIS2,XLRT,XLRL,XSCL,XLOD,DATA">
     <Property name="VirtualMachineAdapter" type="VirtualMachineAdapter" field="Loqui" nullable="true" binary="Normal" subrecords="VMAD" />

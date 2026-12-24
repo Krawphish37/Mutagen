@@ -205,7 +205,7 @@ namespace Mutagen.Bethesda.Fallout4
         IWeatherColorGetter IWeatherGetter.WaterMultiplierColor => WaterMultiplierColor;
         #endregion
         #region SunGlareColor
-        public WeatherColor SunGlareColor { get; set; } = new WeatherColor();
+        public WeatherColor SunGlareColor { get; set; } = WeatherColor.White();
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IWeatherColorGetter IWeatherGetter.SunGlareColor => SunGlareColor;
         #endregion
@@ -3898,7 +3898,7 @@ namespace Mutagen.Bethesda.Fallout4
                 || !this.FogFarColor.Equals(new WeatherColor { Versioning = this.FogFarColor.Versioning }, equalsMask: new WeatherColor.TranslationMask(true) { EarlySunrise = this.FormVersion >= 110, LateSunrise = this.FormVersion >= 110, EarlySunset = this.FormVersion >= 110, LateSunset = this.FormVersion >= 110 })
                 || !this.SkyStaticsColor.Equals(new WeatherColor { Versioning = this.SkyStaticsColor.Versioning }, equalsMask: new WeatherColor.TranslationMask(true) { EarlySunrise = this.FormVersion >= 110, LateSunrise = this.FormVersion >= 110, EarlySunset = this.FormVersion >= 110, LateSunset = this.FormVersion >= 110 })
                 || !this.WaterMultiplierColor.Equals(WeatherColor.White(), equalsMask: new WeatherColor.TranslationMask(true) { Versioning = false, EarlySunrise = this.FormVersion >= 110, LateSunrise = this.FormVersion >= 110, EarlySunset = this.FormVersion >= 110, LateSunset = this.FormVersion >= 110 })
-                || !this.SunGlareColor.Equals(new WeatherColor { Versioning = this.SunGlareColor.Versioning }, equalsMask: new WeatherColor.TranslationMask(true) { EarlySunrise = this.FormVersion >= 110, LateSunrise = this.FormVersion >= 110, EarlySunset = this.FormVersion >= 110, LateSunset = this.FormVersion >= 110 })
+                || !this.SunGlareColor.Equals(WeatherColor.White(), equalsMask: new WeatherColor.TranslationMask(true) { Versioning = false, EarlySunrise = this.FormVersion >= 110, LateSunrise = this.FormVersion >= 110, EarlySunset = this.FormVersion >= 110, LateSunset = this.FormVersion >= 110 })
                 || !this.MoonGlareColor.Equals(new WeatherColor { Versioning = this.MoonGlareColor.Versioning }, equalsMask: new WeatherColor.TranslationMask(true) { EarlySunrise = this.FormVersion >= 110, LateSunrise = this.FormVersion >= 110, EarlySunset = this.FormVersion >= 110, LateSunset = this.FormVersion >= 110 }))
             {
                 passed = Weather.NAM0DataType.Break0;
@@ -4672,7 +4672,7 @@ namespace Mutagen.Bethesda.Fallout4
             item.FogFarColor.Clear();
             item.SkyStaticsColor.Clear();
             item.WaterMultiplierColor = WeatherColor.White();
-            item.SunGlareColor.Clear();
+            item.SunGlareColor = WeatherColor.White();
             item.MoonGlareColor.Clear();
             item.FogNearHigh.Clear();
             item.FogFarHigh.Clear();
@@ -8034,6 +8034,7 @@ namespace Mutagen.Bethesda.Fallout4
                     if (dataFrame.Complete)
                     {
                         item.WaterMultiplierColor = WeatherColor.White();
+                        item.SunGlareColor = WeatherColor.White();
                         item.NAM0DataTypeState |= Weather.NAM0DataType.Break0;
                         item.NAM0DataTypeState |= Weather.NAM0DataType.Break1;
                         return (int)Weather_FieldIndex.HorizonColor;

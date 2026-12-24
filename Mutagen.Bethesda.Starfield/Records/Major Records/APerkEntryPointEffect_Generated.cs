@@ -60,9 +60,6 @@ namespace Mutagen.Bethesda.Starfield
         #region EntryPoint
         public APerkEntryPointEffect.EntryType EntryPoint { get; set; } = default(APerkEntryPointEffect.EntryType);
         #endregion
-        #region PerkConditionTabCount
-        public Byte PerkConditionTabCount { get; set; } = default(Byte);
-        #endregion
         #region PerkEntryID
         public UInt16? PerkEntryID { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -381,6 +378,7 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
         }
+        [BaseClassMask]
         public new class TranslationMask :
             APerkEffect.TranslationMask,
             ITranslationMask
@@ -723,7 +721,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.EntryPoint = default(APerkEntryPointEffect.EntryType);
-            item.PerkConditionTabCount = default(Byte);
+            PerkConditionTabCountCustomClear(item);
             item.PerkEntryID = default;
             base.Clear(item);
         }

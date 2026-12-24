@@ -6069,7 +6069,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Components.Clear();
             item.Flags = default(Npc.Flag);
             item.XpValueOffset = default(Int16);
-            item.Level.Clear();
+            item.Level?.Clear();
             item.CalcMinLevel = default(Int16);
             item.CalcMaxLevel = default(Int16);
             item.DispositionBase = default(Int16);

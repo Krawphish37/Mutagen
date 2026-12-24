@@ -528,6 +528,7 @@ namespace Mutagen.Bethesda.Skyrim
             #endregion
 
         }
+        [BaseClassMask]
         public class TranslationMask : ITranslationMask
         {
             #region Members
@@ -560,7 +561,7 @@ namespace Mutagen.Bethesda.Skyrim
                 if (_crystal != null) return _crystal;
                 var ret = new List<(bool On, TranslationCrystal? SubCrystal)>();
                 GetCrystal(ret);
-                _crystal = new TranslationCrystal(ret.ToArray());
+                _crystal = BaseClassMask.GetCrystal(this, DefaultOn, ret);
                 return _crystal;
             }
 

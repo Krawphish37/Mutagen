@@ -822,7 +822,7 @@ namespace Mutagen.Bethesda.Fallout4
         {
             ClearPartial();
             item.Versioning = default(LocationTargetRadius.VersioningBreaks);
-            item.Target.Clear();
+            item.Target?.Clear();
             item.Radius = default(UInt32);
             item.CollectionIndex = default(UInt32);
         }

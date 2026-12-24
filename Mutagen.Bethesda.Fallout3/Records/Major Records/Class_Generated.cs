@@ -2398,7 +2398,7 @@ namespace Mutagen.Bethesda.Fallout3
         #region TagSkills
         private int _TagSkillsLocation => _DATALocation!.Value.Min;
         private bool _TagSkills_IsSet => _DATALocation.HasValue;
-        private readonly static ReadOnlyMemorySlice<ActorValue> _defaultTagSkills = ArrayExt.Create(4, default(ActorValue));
+        private readonly static ReadOnlyMemorySlice<ActorValue> _defaultTagSkills = Class.StartTagSkills();
         public ReadOnlyMemorySlice<ActorValue> TagSkills => _TagSkills_IsSet ? BinaryOverlayArrayHelper.EnumSliceFromFixedSize<ActorValue>(_recordData.Slice(_TagSkillsLocation), amount: 4, enumLength: 4) : _defaultTagSkills;
         #endregion
         #region Flags

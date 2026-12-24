@@ -5467,7 +5467,7 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
         #region HairColor
         private int? _HairColorLocation;
-        public Color HairColor => _HairColorLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _HairColorLocation.Value, _package.MetaData.Constants).ReadColor(ColorBinaryType.Alpha) : default(Color);
+        public Color HairColor => _HairColorLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _HairColorLocation.Value, _package.MetaData.Constants).ReadColor(ColorBinaryType.Alpha) : Npc.StartHairColor;
         #endregion
         #region CombatStyle
         private int? _CombatStyleLocation;

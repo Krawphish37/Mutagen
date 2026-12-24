@@ -1451,7 +1451,7 @@ namespace Mutagen.Bethesda.Skyrim
             ClearPartial();
             item.NavmeshVersion = NavigationMeshData.NavmeshVersionDefault;
             item.CrcHash = NavigationMeshData.CrcHashDefault;
-            item.Parent.Clear();
+            item.Parent?.Clear();
             item.Vertices.Clear();
             item.Triangles.Clear();
             item.EdgeLinks.Clear();

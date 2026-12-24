@@ -1170,7 +1170,9 @@
     <Property name="Priority" type="Byte" field="UInt8" nullable="false" binary="NoGeneration" />
   </Object>
   <Object name="RegionGrass" objType="Subrecord">
+    <Property name="Versioning" type="RegionGrass.VersioningBreaks" field="Enum" nullable="false" derived="Break" />
     <Property name="Grass" type="IFormLink&lt;IGrassGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
+    <Break />
     <Property name="Unknown" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="4" length="4" />
   </Object>
   <Object name="RegionGrasses" baseClass="RegionData" objType="Subrecord" recordTypes="RDAT">

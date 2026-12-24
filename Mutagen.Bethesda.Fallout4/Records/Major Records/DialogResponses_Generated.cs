@@ -3283,6 +3283,8 @@ namespace Mutagen.Bethesda.Fallout4
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)DialogResponses_FieldIndex.StartScene;
                 }
+                case RecordTypeInts.INTV when contentLength != 4:
+                    goto default;
                 case RecordTypeInts.INTV:
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "StartScenePhaseIndex");
@@ -3659,6 +3661,8 @@ namespace Mutagen.Bethesda.Fallout4
                     _StartSceneLocation = (stream.Position - offset);
                     return (int)DialogResponses_FieldIndex.StartScene;
                 }
+                case RecordTypeInts.INTV when stream.GetSubrecordHeader().ContentLength != 4:
+                    goto default;
                 case RecordTypeInts.INTV:
                 {
                     _StartScenePhaseIndexLocation = (stream.Position - offset);

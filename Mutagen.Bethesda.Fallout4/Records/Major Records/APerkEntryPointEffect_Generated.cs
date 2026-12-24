@@ -60,9 +60,6 @@ namespace Mutagen.Bethesda.Fallout4
         #region EntryPoint
         public APerkEntryPointEffect.EntryType EntryPoint { get; set; } = default(APerkEntryPointEffect.EntryType);
         #endregion
-        #region PerkConditionTabCount
-        public Byte PerkConditionTabCount { get; set; } = default(Byte);
-        #endregion
 
         #region To String
 
@@ -355,6 +352,7 @@ namespace Mutagen.Bethesda.Fallout4
             #endregion
 
         }
+        [BaseClassMask]
         public new class TranslationMask :
             APerkEffect.TranslationMask,
             ITranslationMask
@@ -689,7 +687,7 @@ namespace Mutagen.Bethesda.Fallout4
         {
             ClearPartial();
             item.EntryPoint = default(APerkEntryPointEffect.EntryType);
-            item.PerkConditionTabCount = default(Byte);
+            PerkConditionTabCountCustomClear(item);
             base.Clear(item);
         }
         

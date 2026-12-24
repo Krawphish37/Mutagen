@@ -3108,7 +3108,7 @@ namespace Mutagen.Bethesda.Starfield
             item.ThirdActorValue.Clear();
             item.ScriptEffectAIDelayTime = default(Single);
             item.ScriptEffectAIScore = default(Single);
-            item.Archetype.Clear();
+            item.Archetype?.Clear();
             item.SpellmakingArea = default(Single);
             item.SpellmakingCastingTime = default(Single);
             item.BaseCost = default(Single);

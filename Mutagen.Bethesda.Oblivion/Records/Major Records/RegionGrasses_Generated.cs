@@ -1175,10 +1175,10 @@ namespace Mutagen.Bethesda.Oblivion
                 transl: (MutagenWriter subWriter, IRegionGrassGetter subItem, TypedWriteParams conv) =>
                 {
                     var Item = subItem;
-                    ((RegionGrassBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
+                    RegionGrassBinaryWriteTranslation.WriteEmbedded(
                         item: Item,
                         writer: subWriter,
-                        translationParams: conv);
+                        whole: item.Grasses is { Count: > 1 });
                 });
         }
 

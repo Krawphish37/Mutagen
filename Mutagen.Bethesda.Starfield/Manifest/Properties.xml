@@ -61,7 +61,7 @@
   </Object>
   <Object name="APerkEntryPointEffect" baseClass="APerkEffect" objType="Subrecord" abstract="true" recordTypes="PRKE" enteredBy="PerkRank.Effects">
     <Property name="EntryPoint" type="APerkEntryPointEffect.EntryType" field="Enum" nullable="false" binary="Normal" filledBy="PerkRank.Effects" />
-    <Property name="PerkConditionTabCount" type="Byte" field="UInt8" nullable="false" binary="Normal" filledBy="PerkRank.Effects" />
+    <Property name="PerkConditionTabCount" type="Byte" field="UInt8" nullable="false" binary="Normal" filledBy="PerkRank.Effects" classMember="handWritten" />
     <Property name="PerkEntryID" type="UInt16" field="UInt16" nullable="true" binary="Normal" subrecords="EPFB" filledBy="PerkRank.Effects" />
   </Object>
   <Object name="APlacedTrap" baseClass="StarfieldMajorRecord" objType="Record" abstract="true" recordTypes="VMAD,BFCB,NAME,XEMI,XRGD,XRFG,XPCS,XIS2,XRNK,XLKR,XLKT,XOWN,XEZN,XLYR,XHTW,XLRT,XESP,XATP,XSCL,DATA">
@@ -6476,8 +6476,8 @@
     <Property name="ModelData" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="FLLD" />
   </Object>
   <Object name="MeleeAimAssistModel" baseClass="StarfieldMajorRecord" objType="Record" recordTypes="MAAM">
-    <Property name="OuterConeAngleDegrees" type="Single" field="Float" nullable="false" binary="Normal" data="SNAM" offset="0" length="4" />
-    <Property name="InnerConeAngleDegrees" type="Single" field="Float" nullable="false" binary="Normal" data="SNAM" offset="4" length="4" />
+    <Property name="InnerConeAngleDegrees" type="Single" field="Float" nullable="false" binary="Normal" data="SNAM" offset="0" length="4" />
+    <Property name="OuterConeAngleDegrees" type="Single" field="Float" nullable="false" binary="Normal" data="SNAM" offset="4" length="4" />
     <Property name="SteeringDegreesPerSec" type="Single" field="Float" nullable="false" binary="Normal" data="SNAM" offset="8" length="4" />
     <Property name="SnapSteeringMultiplierOuterRing" type="Single" field="Float" nullable="false" binary="Normal" data="SNAM" offset="12" length="4" />
     <Property name="SnapSteeringMultiplierInnerRing" type="Single" field="Float" nullable="false" binary="Normal" data="SNAM" offset="16" length="4" />

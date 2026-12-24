@@ -370,6 +370,7 @@ namespace Mutagen.Bethesda.Skyrim
             #endregion
 
         }
+        [BaseClassMask]
         public new class TranslationMask :
             MajorRecord.TranslationMask,
             ITranslationMask
@@ -1074,7 +1075,7 @@ namespace Mutagen.Bethesda.Skyrim
         public virtual void Clear(ISkyrimMajorRecordInternal item)
         {
             ClearPartial();
-            item.FormVersion = default(UInt16);
+            FormVersionCustomClear(item);
             item.Version2 = default(UInt16);
             item.SkyrimMajorRecordFlags = default(SkyrimMajorRecord.SkyrimMajorRecordFlag);
             base.Clear(item);

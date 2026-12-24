@@ -706,7 +706,7 @@ namespace Mutagen.Bethesda.Fallout4
         {
             ClearPartial();
             item.ComparisonValue.Clear();
-            item.Data.Clear();
+            item.Data?.Clear();
             base.Clear(item);
         }
         

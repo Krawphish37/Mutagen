@@ -708,7 +708,7 @@ namespace Mutagen.Bethesda.Fallout4
         {
             ClearPartial();
             item.Type = default(PackageDataTarget.Types);
-            item.Target.Clear();
+            item.Target?.Clear();
             base.Clear(item);
         }
         

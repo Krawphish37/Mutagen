@@ -1333,7 +1333,7 @@ namespace Mutagen.Bethesda.Fallout3
             item.Flags = default(Fallout3ModHeader.HeaderFlag);
             item.FormID = default(UInt32);
             item.Version = default(Int32);
-            item.FormVersion = default(UInt16);
+            FormVersionCustomClear(item);
             item.Version2 = default(UInt16);
             item.Stats.Clear();
             item.TypeOffsets = default;

@@ -725,7 +725,7 @@ namespace Mutagen.Bethesda.Skyrim
         public void Clear(ILocationTargetRadius item)
         {
             ClearPartial();
-            item.Target.Clear();
+            item.Target?.Clear();
             item.Radius = default(UInt32);
         }
         

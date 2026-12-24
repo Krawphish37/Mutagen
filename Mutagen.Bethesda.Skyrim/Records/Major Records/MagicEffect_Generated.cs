@@ -2898,7 +2898,7 @@ namespace Mutagen.Bethesda.Skyrim
             item.TaperCurve = default(Single);
             item.TaperDuration = default(Single);
             item.SecondActorValueWeight = default(Single);
-            item.Archetype.Clear();
+            item.Archetype?.Clear();
             item.Projectile.Clear();
             item.Explosion.Clear();
             item.CastType = default(CastType);

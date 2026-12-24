@@ -281,6 +281,7 @@ namespace Mutagen.Bethesda.Fallout3
             #endregion
 
         }
+        [BaseClassMask]
         public new class TranslationMask :
             Fallout3MajorRecord.TranslationMask,
             ITranslationMask

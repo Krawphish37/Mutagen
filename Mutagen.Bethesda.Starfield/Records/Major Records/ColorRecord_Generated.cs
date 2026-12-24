@@ -1022,7 +1022,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.VirtualMachineAdapter = null;
-            item.Data.Clear();
+            item.Data?.Clear();
             item.Flags = default(ColorRecord.Flag);
             item.Conditions.Clear();
             base.Clear(item);

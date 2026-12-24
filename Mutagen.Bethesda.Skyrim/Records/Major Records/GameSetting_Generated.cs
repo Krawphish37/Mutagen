@@ -281,6 +281,7 @@ namespace Mutagen.Bethesda.Skyrim
             #endregion
 
         }
+        [BaseClassMask]
         public new class TranslationMask :
             SkyrimMajorRecord.TranslationMask,
             ITranslationMask

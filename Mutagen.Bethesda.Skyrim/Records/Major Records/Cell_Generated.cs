@@ -5645,6 +5645,8 @@ namespace Mutagen.Bethesda.Skyrim
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Cell_FieldIndex.LightingTemplate;
                 }
+                case RecordTypeInts.LNAM when contentLength != 4:
+                    goto default;
                 case RecordTypeInts.LNAM:
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LNAM");
@@ -6117,6 +6119,8 @@ namespace Mutagen.Bethesda.Skyrim
                     _LightingTemplateLocation = (stream.Position - offset);
                     return (int)Cell_FieldIndex.LightingTemplate;
                 }
+                case RecordTypeInts.LNAM when stream.GetSubrecordHeader().ContentLength != 4:
+                    goto default;
                 case RecordTypeInts.LNAM:
                 {
                     _LNAMLocation = (stream.Position - offset);

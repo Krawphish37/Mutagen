@@ -733,7 +733,7 @@ namespace Mutagen.Bethesda.Fallout3
         public void Clear(IExtraData item)
         {
             ClearPartial();
-            item.Owner.Clear();
+            item.Owner?.Clear();
             item.ItemCondition = ExtraData.ItemConditionDefault;
         }
         

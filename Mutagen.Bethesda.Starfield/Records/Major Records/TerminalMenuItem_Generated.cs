@@ -1112,7 +1112,7 @@ namespace Mutagen.Bethesda.Starfield
             item.UnusedISET2 = new byte[3];
             item.ID = default(UInt16);
             item.Lock = null;
-            item.Target.Clear();
+            item.Target?.Clear();
             item.Conditions.Clear();
         }
         
