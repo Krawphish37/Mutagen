@@ -10,7 +10,7 @@ These records hold several tables that describe the same thing twice. Mutagen wr
 
 ## Navmeshes
 
-- The grid holds the triangles that touch each square of the ground, and the game finds the triangle under a point with it. A program that adds, moves or removes triangles has to make the grid again: `GridSize` x `GridSize` lists, row by row from the lowest Y, each row from the lowest X. (Skyrim: `NavmeshGrid` holds the same lists as bytes, each a 4-byte count and the 2-byte numbers.) Fallout 4's and Starfield's writers refuse a number of lists that doesn't fit `GridSize`. Fallout 3 and New Vegas make a new grid themselves when `Divisor` is 0.
+- The grid holds the triangles that touch each square of the ground, and the game finds the triangle under a point with it. A program that adds, moves or removes triangles has to make the grid again: `GridSize` x `GridSize` lists, row by row from the lowest Y, each row from the lowest X. (Skyrim: `NavmeshGrid` holds the same lists as bytes, each a 4-byte count and the 2-byte numbers.) Fallout 4's writer refuses more lists than that, and writes fewer as they are, because a file can hold fewer. Starfield's refuses both. Fallout 3 and New Vegas make a new grid themselves when `Divisor` is 0.
 - `EdgeLink_0_1` and its two neighbors hold the number of the neighboring triangle, or, with the edge's flag, the number of an entry of `EdgeLinks`. -1 is no neighbor, and a new triangle starts with that. Two edges can't share an entry of `EdgeLinks`.
 - `CoverTriangleMappings`: `TriangleEdge` is the triangle's number x 4 + the edge (0 to 2), `Cover` is the place in the `Cover` list.
 

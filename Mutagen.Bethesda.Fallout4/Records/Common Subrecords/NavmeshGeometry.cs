@@ -78,10 +78,10 @@ partial class NavmeshGeometryBinaryWriteTranslation
 {
     public static partial void WriteBinaryGridArraysCustom(MutagenWriter writer, INavmeshGeometryGetter item)
     {
-        // The file holds no count of the arrays: the game takes GridSize x GridSize of them, and misreads what follows when
-        // there are fewer or more. (With Unknown behind them they are what a file held)
+        // The file holds no count of the arrays: a reader takes GridSize x GridSize of them, and any more as what follows. So more
+        // never come from a file, and are refused. Fewer do, from a subrecord that ends early, and are saved as they were read
         var arrays = (ulong)item.GridSize * item.GridSize;
-        if ((ulong)item.GridArrays.Count != arrays && item.Unknown.Length == 0)
+        if ((ulong)item.GridArrays.Count > arrays)
         {
             throw new ArgumentException(
                 $"{nameof(item.GridArrays)} has {item.GridArrays.Count} arrays, but {nameof(item.GridSize)} {item.GridSize} takes {arrays} ({item.GridSize} x {item.GridSize})");
