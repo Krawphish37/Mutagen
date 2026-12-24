@@ -295,6 +295,7 @@ internal sealed class ModHeaderWriteLogic
             modKeysList = readUnder.Where(modKeysList.Contains).Concat(modKeysList.Where(m => !readUnder.Contains(m))).ToList();
         }
         PutGameMasterFirst(modKeysList);
+        if (modKeysList.Count == 0 && KeptGameMaster(mod) is { } kept) modKeysList.Add(kept);
         return SpellMasters(mod, modKeysList);
     }
 
@@ -780,6 +781,20 @@ internal sealed class ModHeaderWriteLogic
         if (!firstHasLowId && !missing) return;
         if (!masters.Remove(gameMaster) && IsFullList(masters)) return;
         masters.Insert(0, gameMaster);
+    }
+
+    /// <summary>
+    /// Fallout 3 and New Vegas load a plugin's archives ("Name*.bsa") only when it has a master. One that only brings an archive,
+    /// or records that use nothing of the game, lists the game's own master for this alone: the last one on the list isn't taken off.
+    /// </summary>
+    private ModKey? KeptGameMaster(IModGetter mod)
+    {
+        // Not where the caller gave the master list
+        if (_category != GameCategory.Fallout3 || _params.MastersListContent != MastersListContentOption.Iterate) return null;
+        // Not _gameMaster, which NoCheckIfLowerRangeDisallowed turns off: this has nothing to do with low FormIDs
+        var gameMaster = Implicits.Get(mod.GameRelease).BaseMasters[0];
+        if (gameMaster == _modKey || mod.MasterReferences.All(m => m.Master != gameMaster)) return null;
+        return gameMaster;
     }
 
     // Whether a master has a place among the Full ones, as all have but in Starfield. There not if its size isn't known

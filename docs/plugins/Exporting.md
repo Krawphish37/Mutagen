@@ -57,6 +57,8 @@ By default, the exporting process will loop over all records in the mod to deter
 
 The game's own master (`Skyrim.esm`, `Fallout4.esm`...) is added too, or moved to the front, when the first plugin on the list would otherwise be another one with FormIDs below 0x800 in use.  Skyrim SE, Fallout 4, Starfield, Fallout 3 and New Vegas take such a FormID with index 0 for one of the game's own records, whichever mod is listed first.  An explicit master list and `NoCheckIfLowerRangeDisallowed` turn this off.
 
+Fallout 3 and New Vegas load a plugin's archives only if it has a master.  So when nothing in the mod uses a master, but its header lists the game's own (`Fallout3.esm`, `FalloutNV.esm`), that one stays on the list.
+
 #### Masters List ordering
 By default, the load order will drive the order of the masters.  
 
