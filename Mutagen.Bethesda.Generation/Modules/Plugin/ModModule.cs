@@ -677,7 +677,19 @@ public class ModModule : GenerationModule
         }
         using (sb.CurlyBrace())
         {
-            sb.AppendLine("uint count = (uint)item.EnumerateMajorRecords().Count();");
+            sb.AppendLine("return (uint)item.EnumerateMajorRecords().Count() + GetGroupCount(item);");
+        }
+        sb.AppendLine();
+
+        // Apart, for a save that has counted the records already
+        using (var args = sb.Function(
+                   $"public uint {nameof(IModGroupCount.GetGroupCount)}"))
+        {
+            args.Add($"{obj.Interface(getter: true, internalInterface: false)} item");
+        }
+        using (sb.CurlyBrace())
+        {
+            sb.AppendLine("uint count = 0;");
             foreach (var field in obj.IterateFields())
             {
                 if (field is not LoquiType loqui) continue;

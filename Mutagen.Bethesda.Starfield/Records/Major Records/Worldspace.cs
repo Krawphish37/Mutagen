@@ -265,10 +265,6 @@ partial class WorldspaceBinaryWriteTranslation
         return CellPlaceTables.Fill(
             world,
             children,
-            item.SubCells
-                .SelectMany(block => block.Items)
-                .SelectMany(subBlock => subBlock.Items)
-                .Select(cell => cell.Grid?.Point),
             constants,
             unitsPerCell: WorldspaceBinaryCreateTranslation.BoundsUnitsPerCell);
     }

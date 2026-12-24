@@ -195,3 +195,11 @@ public interface IMod : IModGetter, IMajorRecordEnumerable, IFormKeyAllocator, I
 public interface IModDisposeGetter : IModGetter, IDisposable
 {
 }
+
+/// <summary>
+/// Implemented by the games' mods: the number of their groups alone, which <see cref="IModGetter.GetRecordCount"/> counts with the records
+/// </summary>
+internal interface IModGroupCount
+{
+    uint GetGroupCount();
+}

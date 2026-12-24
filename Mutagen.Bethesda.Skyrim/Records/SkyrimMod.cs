@@ -281,6 +281,16 @@ partial class SkyrimModSetterCommon
     }
 }
 
+public partial class SkyrimMod : IModGroupCount
+{
+    uint IModGroupCount.GetGroupCount() => SkyrimModCommon.Instance.GetGroupCount(this);
+}
+
+partial class SkyrimModBinaryOverlay : IModGroupCount
+{
+    uint IModGroupCount.GetGroupCount() => SkyrimModCommon.Instance.GetGroupCount(this);
+}
+
 partial class SkyrimModCommon
 {
     public static partial IEnumerable<IAssetLinkGetter> GetInferredAssetLinks(ISkyrimModGetter obj, Type? assetType)
@@ -544,7 +554,7 @@ partial class SkyrimModCommon
         {
             Parallel.ForEach(items, parallelWriteParameters.ParallelOptions, (cell, state, counter) =>
             {
-                MemoryTributary trib = new MemoryTributary();
+                var trib = new CellPlaceTables.CellStream(cell.Grid?.Point);
                 cell.WriteToBinary(new MutagenWriter(
                     trib,
                     bundle with {},

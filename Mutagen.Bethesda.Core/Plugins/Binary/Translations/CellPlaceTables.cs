@@ -24,6 +24,14 @@ internal static class CellPlaceTables
     private static readonly RecordType _max = new("NAM9");
 
     /// <summary>
+    /// What a cell of a block is written to, with the cell's place in the grid: an overlay makes the cell anew each time it is asked for
+    /// </summary>
+    public sealed class CellStream(P2Int? grid) : MemoryTributary
+    {
+        public P2Int? Grid { get; } = grid;
+    }
+
+    /// <summary>
     /// Fills the tables that a finished worldspace record holds. Without exterior cells they are all zeros, as long as
     /// they were. If there are some and the tables can't tell their places, the record is given without them (the game
     /// then looks through the groups): when a table's length isn't that of the grid, two cells have one place in it, or a
@@ -33,15 +41,14 @@ internal static class CellPlaceTables
     /// <param name="children">
     /// Its children group in the pieces it was written in: the group's header with all that stands before the blocks,
     /// then the blocks, each made of a header and its sub-blocks, each of these made of a header and its cells
+    /// (<see cref="CellStream"/>)
     /// </param>
-    /// <param name="grids">The place in the grid of each cell of the blocks, in the same order</param>
     /// <param name="constants">Constants of the game</param>
     /// <param name="unitsPerCell">What a cell measures in NAM0 and NAM9</param>
     /// <returns>The record to write in front of the children</returns>
     public static Stream Fill(
         Stream world,
         IReadOnlyList<Stream?> children,
-        IEnumerable<P2Int?> grids,
         GameConstants constants,
         float unitsPerCell)
     {
@@ -75,7 +82,7 @@ internal static class CellPlaceTables
 
         if (tables.Count == 0) return world;
 
-        var cells = Cells(record.Length, children, constants).Zip(grids, (cell, grid) => (cell.Place, cell.Size, Grid: grid)).ToArray();
+        var cells = Cells(record.Length, children, constants).ToArray();
         return cells.Length == 0 || TryFill(record, tables, cells, min, max)
             ? new MemoryStream(record)
             : Without(record, tables);
@@ -117,7 +124,7 @@ internal static class CellPlaceTables
     private static double Bound(float units, float unitsPerCell) => Math.Abs(units) == float.MaxValue ? 0 : Math.Round(units / unitsPerCell);
 
     // Each cell of the blocks: how far behind the start of the worldspace it begins, and its size as CLSZ counts it
-    private static IEnumerable<(long Place, long Size)> Cells(long worldLength, IReadOnlyList<Stream?> children, GameConstants constants)
+    private static IEnumerable<(long Place, long Size, P2Int? Grid)> Cells(long worldLength, IReadOnlyList<Stream?> children, GameConstants constants)
     {
         var place = worldLength + (children.FirstOrDefault()?.Length ?? 0);
         foreach (var block in children.Skip(1).OfType<CompositeReadStream>())
@@ -128,7 +135,7 @@ internal static class CellPlaceTables
                 place += subBlock.Parts[0].Length;
                 foreach (var cell in subBlock.Parts.Skip(1))
                 {
-                    yield return (place, Size(cell, constants));
+                    yield return (place, Size(cell, constants), ((CellStream)cell).Grid);
                     place += cell.Length;
                 }
             }

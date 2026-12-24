@@ -249,6 +249,16 @@ internal partial class OblivionModBinaryOverlay
             OblivionMod.OblivionWriteBuilderInstantiator.Instance);
 }
 
+public partial class OblivionMod : IModGroupCount
+{
+    uint IModGroupCount.GetGroupCount() => OblivionModCommon.Instance.GetGroupCount(this);
+}
+
+partial class OblivionModBinaryOverlay : IModGroupCount
+{
+    uint IModGroupCount.GetGroupCount() => OblivionModCommon.Instance.GetGroupCount(this);
+}
+
 partial class OblivionModCommon
 {
     public static void WriteCellsParallel(
@@ -490,7 +500,7 @@ partial class OblivionModCommon
         {
             Parallel.ForEach(items, parallelWriteParameters.ParallelOptions, (cell, state, counter) =>
             {
-                MemoryTributary trib = new MemoryTributary();
+                var trib = new CellPlaceTables.CellStream(cell.Grid ?? default);
                 cell.WriteToBinary(new MutagenWriter(trib, bundle with {}, dispose: false));
                 streams[(int)counter + 1] = trib;
             });

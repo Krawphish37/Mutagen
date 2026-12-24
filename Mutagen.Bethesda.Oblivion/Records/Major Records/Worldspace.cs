@@ -78,10 +78,6 @@ partial class WorldspaceBinaryWriteTranslation
             world,
             children,
             // A cell without XCLC stands at 0, 0: 30 worldspaces of Oblivion.esm hold one, and their tables have it there
-            item.SubCells
-                .SelectMany(block => block.Items)
-                .SelectMany(subBlock => subBlock.Items)
-                .Select(cell => (P2Int?)(cell.Grid ?? default)),
             constants,
             unitsPerCell: 4096);
     }

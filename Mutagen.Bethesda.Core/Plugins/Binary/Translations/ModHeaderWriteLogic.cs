@@ -401,9 +401,11 @@ internal sealed class ModHeaderWriteLogic
     {
         if (_params.RecordCount != RecordCountOption.NoCheck)
         {
-            // Can't use raw count, as more gets considered in this tally. A blank stand-in counts there as a record of the
-            // mod, but isn't written (Fallout 4's DLCRobot.esm has two)
-            modHeader.NumRecords = mod.GetRecordCount() - _blankStandIns;
+            // Can't use raw count, as the groups count too. A blank stand-in counts as a record of the mod, but isn't written
+            // (Fallout 4's DLCRobot.esm has two). The records have been counted on the way here, and an overlay would make each of
+            // them anew to count them once more
+            var count = mod is IModGroupCount groups ? _numRecords + groups.GetGroupCount() : mod.GetRecordCount();
+            modHeader.NumRecords = count - _blankStandIns;
         }
     }
 

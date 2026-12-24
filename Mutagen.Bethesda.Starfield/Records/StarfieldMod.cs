@@ -276,6 +276,16 @@ partial class StarfieldModSetterCommon
 
 }
 
+public partial class StarfieldMod : IModGroupCount
+{
+    uint IModGroupCount.GetGroupCount() => StarfieldModCommon.Instance.GetGroupCount(this);
+}
+
+partial class StarfieldModBinaryOverlay : IModGroupCount
+{
+    uint IModGroupCount.GetGroupCount() => StarfieldModCommon.Instance.GetGroupCount(this);
+}
+
 partial class StarfieldModCommon
 {
     public static partial IEnumerable<IAssetLinkGetter> GetInferredAssetLinks(IStarfieldModGetter obj, Type? assetType)
@@ -530,7 +540,7 @@ partial class StarfieldModCommon
         {
             Parallel.ForEach(items, parallelWriteParameters.ParallelOptions, (cell, state, counter) =>
             {
-                MemoryTributary trib = new MemoryTributary();
+                var trib = new CellPlaceTables.CellStream(cell.Grid?.Point);
                 cell.WriteToBinary(new MutagenWriter(
                     trib,
                     bundle with {},

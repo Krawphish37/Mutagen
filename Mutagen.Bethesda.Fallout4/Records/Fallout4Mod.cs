@@ -259,6 +259,16 @@ internal partial class Fallout4ModBinaryOverlay
     IMod IModGetter.DeepCopy() => this.DeepCopy();
 }
 
+public partial class Fallout4Mod : IModGroupCount
+{
+    uint IModGroupCount.GetGroupCount() => Fallout4ModCommon.Instance.GetGroupCount(this);
+}
+
+partial class Fallout4ModBinaryOverlay : IModGroupCount
+{
+    uint IModGroupCount.GetGroupCount() => Fallout4ModCommon.Instance.GetGroupCount(this);
+}
+
 partial class Fallout4ModCommon
 {
     public static void WriteCellsParallel(
@@ -508,7 +518,7 @@ partial class Fallout4ModCommon
         {
             Parallel.ForEach(items, parallelWriteParameters.ParallelOptions, (cell, state, counter) =>
             {
-                MemoryTributary trib = new MemoryTributary();
+                var trib = new CellPlaceTables.CellStream(cell.Grid?.Point);
                 cell.WriteToBinary(new MutagenWriter(
                     trib,
                     bundle with {},

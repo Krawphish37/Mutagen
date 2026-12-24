@@ -236,6 +236,16 @@ internal partial class Fallout3ModBinaryOverlay
             Fallout3Mod.Fallout3WriteBuilderInstantiator.Instance);
 }
 
+public partial class Fallout3Mod : IModGroupCount
+{
+    uint IModGroupCount.GetGroupCount() => Fallout3ModCommon.Instance.GetGroupCount(this);
+}
+
+partial class Fallout3ModBinaryOverlay : IModGroupCount
+{
+    uint IModGroupCount.GetGroupCount() => Fallout3ModCommon.Instance.GetGroupCount(this);
+}
+
 partial class Fallout3ModCommon
 {
     public static void WriteCellsParallel(
@@ -475,7 +485,7 @@ partial class Fallout3ModCommon
         {
             Parallel.ForEach(items, parallelWriteParameters.ParallelOptions, (cell, state, counter) =>
             {
-                MemoryTributary trib = new MemoryTributary();
+                var trib = new CellPlaceTables.CellStream(cell.Grid is { } grid ? new P2Int(grid.GridX, grid.GridY) : null);
                 cell.WriteToBinary(new MutagenWriter(trib, bundle with {}, dispose: false));
                 streams[(int)counter + 1] = trib;
             });
