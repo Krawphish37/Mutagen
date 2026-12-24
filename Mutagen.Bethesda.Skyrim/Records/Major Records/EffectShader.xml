@@ -9,7 +9,8 @@
       <AssetLink name="ParticlePaletteTexture" recordType="NAM9" assetType="SkyrimTexture" />
       <Data>
         <Fields>
-          <!-- By hand, as Flags: on the shaders that end before Flags this byte is the flags (see EffectShader.cs) -->
+          <!-- By hand: on the shaders that end before Flags this byte is the flags, and Flags is filled from it (see
+               EffectShader.cs) -->
           <UInt8 name="Unknown" binary="Custom" byteLength="1" />
           <ByteArray name="Unknown2" byteLength="3" nullable="False" />
           <Enum name="MembraneSourceBlendMode" enumName="EffectShader.BlendMode" default="BlendMode.SourceAlpha" />

@@ -241,9 +241,12 @@ public class OlderFormTests
                  })
         {
             item.Flags.ShouldBe(EffectShader.Flag.NoParticleShader);
-            item.Unknown.ShouldBe((byte)0);
+            item.Unknown.ShouldBe((byte)8);
             Write(item).ShouldBe(bytes);
-            Write(item.DeepCopy()).ShouldBe(bytes);
+            var copy = item.DeepCopy();
+            Write(copy).ShouldBe(bytes);
+            copy.ColorScale = 2;
+            Deep(Write(copy), f => EffectShader.CreateFromBinary(f)).Flags.ShouldBe(EffectShader.Flag.NoParticleShader);
         }
     }
 }

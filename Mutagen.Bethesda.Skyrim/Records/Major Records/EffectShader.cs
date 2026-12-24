@@ -62,8 +62,8 @@ public partial class EffectShader
 
 // The 9 oldest shaders of Skyrim.esm (form version 19 to 25, a DATA of 308 to 344 bytes) end before Flags. Their flags
 // are DATA's first byte, the same bits as Flags' lowest: NoParticleShader is set in it on exactly the three that name no
-// particle texture (0001C858, 0004C6CE, 0004D6B4). It is read into Flags and written back from there. A shader that
-// holds Flags has other bits in that byte, which stay Unknown.
+// particle texture (0001C858, 0004C6CE, 0004D6B4). Flags is filled from it. The byte itself is Unknown, as on every shader,
+// and is written from there. When DATA grows because something behind its end was set, Flags goes along in its own place.
 partial class EffectShaderBinaryCreateTranslation
 {
     internal const int FlagsLocation = 0x180;
@@ -73,14 +73,8 @@ partial class EffectShaderBinaryCreateTranslation
         if (frame.Complete) return;
         var endsBeforeFlags = frame.Remaining <= FlagsLocation;
         var value = frame.ReadUInt8();
-        if (endsBeforeFlags)
-        {
-            item.Flags = (EffectShader.Flag)value;
-        }
-        else
-        {
-            item.Unknown = value;
-        }
+        item.Unknown = value;
+        if (endsBeforeFlags) item.Flags = (EffectShader.Flag)value;
     }
 
     public static partial void FillBinaryFlagsCustom(MutagenFrame frame, IEffectShaderInternal item)
@@ -94,8 +88,7 @@ partial class EffectShaderBinaryWriteTranslation
 {
     public static partial void WriteBinaryUnknownCustom(MutagenWriter writer, IEffectShaderGetter item)
     {
-        // Setting Flags takes the break away, so DATA is then written with Flags in its own place
-        writer.Write(item.DATADataTypeState.HasFlag(EffectShader.DATADataType.Break2) ? (byte)item.Flags : item.Unknown);
+        writer.Write(item.Unknown);
     }
 
     public static partial void WriteBinaryFlagsCustom(MutagenWriter writer, IEffectShaderGetter item)
@@ -110,7 +103,7 @@ partial class EffectShaderBinaryOverlay
 
     public partial byte GetUnknownCustom()
     {
-        return _DATALocation.HasValue && !EndsBeforeFlags ? _recordData.Span[_UnknownLocation] : default;
+        return _DATALocation is { Width: > 0 } ? _recordData.Span[_UnknownLocation] : default;
     }
 
     public partial EffectShader.Flag GetFlagsCustom()
