@@ -64,8 +64,9 @@
       <Break />
       <FormLink name="Keyword" refName="Keyword" />
       <Break />
-      <Enum name="EntryTypes" byteLength="1" enumName="Furniture.EntryParameterType" />
-      <ByteArray name="Unknown" byteLength="3" nullable="False" />
+      <!-- Whether a marker has these goes by the record's form version, not by its marks (Furniture.cs) -->
+      <Enum name="EntryTypes" byteLength="1" enumName="Furniture.EntryParameterType" opensBreak="false" />
+      <ByteArray name="Unknown" byteLength="3" nullable="False" opensBreak="false" />
     </Fields>
   </Object>
   <Object name="FurnitureMarkerEntryPoints" objType="Subrecord" recordType="FNPR">

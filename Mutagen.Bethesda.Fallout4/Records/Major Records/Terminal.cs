@@ -80,7 +80,7 @@ partial class TerminalBinaryCreateTranslation
         {
             while (item.MarkerParameters.Count <= index)
             {
-                item.MarkerParameters.Add(new FurnitureMarkerParameters());
+                item.MarkerParameters.Add(FurnitureMarkerParameters.Blank());
             }
             marker = item.MarkerParameters[^1];
         }
@@ -165,7 +165,7 @@ partial class TerminalBinaryOverlay
         {
             while (this._markers.Count <= index)
             {
-                this._markers.Add(new FurnitureMarkerParameters());
+                this._markers.Add(FurnitureMarkerParameters.Blank());
             }
             marker = this._markers[^1];
         }

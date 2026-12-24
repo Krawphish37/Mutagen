@@ -148,7 +148,7 @@ partial class FurnitureBinaryCreateTranslation
         {
             while (item.MarkerParameters.Count <= index)
             {
-                item.MarkerParameters.Add(new FurnitureMarkerParameters());
+                item.MarkerParameters.Add(FurnitureMarkerParameters.Blank());
             }
             marker = item.MarkerParameters[^1];
         }
@@ -200,6 +200,8 @@ partial class FurnitureBinaryCreateTranslation
         {
             var marker = getter(i++);
             marker.CopyInFromBinary(old && stream.Remaining >= OldMarkerLength ? stream.SpawnWithLength(OldMarkerLength) : stream, default);
+            // The game's own value for what these lack
+            if (old) marker.EnterFromEverySide();
         }
     }
 }
@@ -292,10 +294,11 @@ partial class FurnitureBinaryWriteTranslation
         }
     }
 
-    // Offset, rotation and keyword, 20 bytes: a marker that ends at its second break
+    // Offset, rotation and keyword, 20 bytes: a marker that ends at its second break. The game takes it as one that is
+    // entered from every side, so one that says so, or says nothing, loses nothing
     private static void WriteOldMarker(MutagenWriter writer, IFurnitureMarkerParametersGetter marker, int index, ushort formVersion)
     {
-        if (marker.EntryTypes != default || HasUnknown(marker))
+        if ((marker.EntryTypes != default || HasUnknown(marker)) && !FurnitureMarkerParameters.HasEveryEntryType(marker))
         {
             throw new ArgumentException(
                 $"MarkerParameters[{index}] has {(marker.EntryTypes != default ? nameof(marker.EntryTypes) : nameof(marker.Unknown))} set, "

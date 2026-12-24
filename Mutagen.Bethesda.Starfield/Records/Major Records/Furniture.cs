@@ -75,3 +75,16 @@ partial class Furniture
         Lean = 4,
     }
 }
+
+public partial class FurnitureMarkerParameters
+{
+    // Every bit: in from every side and out to every side, as on nearly all of the 1,990 markers of furniture and terminals.
+    // None holds 0 for either, which lets nobody in or out with an animation
+    partial void CustomCtor()
+    {
+        this.EntryTypes = (Furniture.EntryParameterType)0xFF;
+        this.EntryTypesUnknown = new byte[] { 0xFF, 0xFF, 0xFF };
+        this.ExitTypes = (Furniture.EntryParameterType)0xFF;
+        this.ExitTypesUnknown = new byte[] { 0xFF, 0xFF, 0xFF };
+    }
+}
