@@ -9754,7 +9754,7 @@ namespace Mutagen.Bethesda.Starfield
                 });
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IObjectTemplateGetter<ActorInstanceNamingRules.Target>>.Instance.WriteWithCounter(
                 writer: writer,
-                items: item.ObjectTemplates,
+                items: item.ObjectTemplates.NoneIfEmpty(),
                 counterType: RecordTypes.OBTE,
                 counterLength: 4,
                 transl: (MutagenWriter subWriter, IObjectTemplateGetter<ActorInstanceNamingRules.Target> subItem, TypedWriteParams conv) =>

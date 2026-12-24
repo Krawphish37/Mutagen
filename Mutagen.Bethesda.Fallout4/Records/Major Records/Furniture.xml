@@ -38,7 +38,8 @@
       <List name="AttachParentSlots" recordType="APPR">
         <FormLink refName="Keyword" />
       </List>
-      <List name="ObjectTemplates" counterRecType="OBTE" allowNoCounter="false" endMarker="STOP">
+      <!-- No file has OBTE with a count of 0. The game steps over the subrecord behind such a one, as STOP isn't there without a template -->
+      <List name="ObjectTemplates" counterRecType="OBTE" allowNoCounter="false" endMarker="STOP" nothingIfEmpty="true">
         <Ref>
           <Direct refName="ObjectTemplate">
             <GenericSpecification Definition="Furniture.Property" TypeToSpecify="T" />

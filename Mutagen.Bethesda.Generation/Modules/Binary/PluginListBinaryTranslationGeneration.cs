@@ -39,6 +39,7 @@ public class PluginListBinaryTranslationGeneration : BinaryTranslationGeneration
     public const string ItemStartMarker = "ItemStartMarker";
     public const string ItemEndMarker = "ItemEndMarker";
     public const string MinimumCount = "MinimumCount";
+    public const string NothingIfEmpty = "NothingIfEmpty";
 
     public override async Task<int?> ExpectedLength(ObjectGeneration objGen, TypeGeneration typeGen)
     {
@@ -60,6 +61,7 @@ public class PluginListBinaryTranslationGeneration : BinaryTranslationGeneration
         listType.CustomData[ItemStartMarker] = node.GetAttribute("itemMarkerType", null);
         listType.CustomData[ItemEndMarker] = node.GetAttribute("itemEndMarkerType", null);
         listType.CustomData[MinimumCount] = node.GetAttribute("minimumCount", default(int));
+        listType.CustomData[NothingIfEmpty] = node.GetAttribute("nothingIfEmpty", false);
         var asyncItem = node.GetAttribute<bool>("asyncItems", false);
         if (asyncItem && listType.SubTypeGeneration is LoquiType loqui)
         {
@@ -183,6 +185,11 @@ public class PluginListBinaryTranslationGeneration : BinaryTranslationGeneration
                     throw new NotImplementedException("minimumCount is for a list of links that are the content of one subrecord");
                 }
                 items = $"{items}.{nameof(ListBinaryTranslationExt.FilledUpTo)}({minimum})";
+            }
+            if (list.CustomData.TryGetValue(NothingIfEmpty, out var nothingIfEmpty)
+                && nothingIfEmpty is true)
+            {
+                items = $"{items}.{nameof(ListBinaryTranslationExt.NoneIfEmpty)}()";
             }
             args.Add($"items: {EmptyPlaceGenerationHelper.GetWriteAccessor(typeGen, items, empty: "[]", none: "null")}");
             switch (listBinaryType)

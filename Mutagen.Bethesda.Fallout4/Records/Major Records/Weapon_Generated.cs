@@ -6558,7 +6558,7 @@ namespace Mutagen.Bethesda.Fallout4
                 });
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IObjectTemplateGetter<Weapon.Property>>.Instance.WriteWithCounter(
                 writer: writer,
-                items: item.ObjectTemplates,
+                items: item.ObjectTemplates.NoneIfEmpty(),
                 counterType: RecordTypes.OBTE,
                 counterLength: 4,
                 endMarker: RecordTypes.STOP,

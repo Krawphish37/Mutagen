@@ -12,7 +12,8 @@
       <List name="ObjectTemplateInstanceData" >
         <String recordType="STRV"/>
       </List>
-      <List name="ObjectTemplates" counterRecType="OBTE" >
+      <!-- No file has OBTE with a count of 0 -->
+      <List name="ObjectTemplates" counterRecType="OBTE" nothingIfEmpty="true" >
         <Ref>
           <Direct refName="ObjectTemplate">
             <GenericSpecification Definition="AObjectModification.NoneProperty" TypeToSpecify="T" />

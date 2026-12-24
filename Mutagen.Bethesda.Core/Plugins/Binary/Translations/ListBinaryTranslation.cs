@@ -1567,6 +1567,15 @@ internal static class ListBinaryTranslationExt
             .Concat(Enumerable.Repeat(FormLinkGetter<T>.Null, minimumCount - links.Count))
             .ToArray();
     }
+
+    /// <summary>
+    /// The list as it is written where the games' files have none that is empty (nothingIfEmpty in the XML): an empty one is no list,
+    /// so that its counter isn't written either
+    /// </summary>
+    public static IReadOnlyList<T>? NoneIfEmpty<T>(this IReadOnlyList<T>? items)
+    {
+        return items is { Count: 0 } ? null : items;
+    }
 }
  
 internal sealed class PluginListAsyncBinaryTranslation<T> 

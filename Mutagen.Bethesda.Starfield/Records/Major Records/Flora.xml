@@ -27,7 +27,8 @@
       <List name="AttachParentSlots" recordType="APPR">
         <FormLink refName="Keyword" />
       </List>
-      <List name="ObjectTemplates" counterRecType="OBTE" allowNoCounter="false" >
+      <!-- No file has OBTE with a count of 0 -->
+      <List name="ObjectTemplates" counterRecType="OBTE" allowNoCounter="false" nothingIfEmpty="true" >
         <Ref>
           <Direct refName="ObjectTemplate">
             <GenericSpecification Definition="AObjectModification.NoneProperty" TypeToSpecify="T" />

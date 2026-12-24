@@ -623,6 +623,13 @@
               </xs:documentation>
             </xs:annotation>
           </xs:attribute>
+          <xs:attribute name="nothingIfEmpty" type="xs:boolean" >
+            <xs:annotation>
+              <xs:documentation>
+                Whether an empty list is written as none: without its counter and end marker
+              </xs:documentation>
+            </xs:annotation>
+          </xs:attribute>
           <xs:attribute name="minimumCount" type="xs:int" >
             <xs:annotation>
               <xs:documentation>
@@ -692,6 +699,13 @@
             <xs:annotation>
               <xs:documentation>
                 Whether to write the end marker, even if list is empty
+              </xs:documentation>
+            </xs:annotation>
+          </xs:attribute>
+          <xs:attribute name="nothingIfEmpty" type="xs:boolean" >
+            <xs:annotation>
+              <xs:documentation>
+                Whether an empty list is written as none: without its counter and end marker
               </xs:documentation>
             </xs:annotation>
           </xs:attribute>
