@@ -44,7 +44,8 @@ public partial class Weather
         Cloudy = 0x002,
         Rainy = 0x004,
         Snow = 0x008,
-        SkyStaticsAlwaysVisible = 0x010,
+        // By which weathers have it: all 19 with it have an aurora, 42 of the 160 without it; two of the 19 have no sky statics (105941:Skyrim.esm)
+        AuroraAlwaysVisible = 0x010,
         SkyStaticsFollowsSunPosition = 0x020,
     }
 }

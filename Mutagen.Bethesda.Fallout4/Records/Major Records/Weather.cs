@@ -21,7 +21,8 @@ public partial class Weather
         Cloudy = 0x002,
         Rainy = 0x004,
         Snow = 0x008,
-        SkyStaticsAlwaysVisible = 0x010,
+        // By which weathers have it: 26 of the 31 with it have an aurora, 3 of the 202 without it. Sky statics are on 150 without it
+        AuroraAlwaysVisible = 0x010,
         SkyStaticsFollowsSunPosition = 0x020,
         RainOcclusion = 0x040,
         HudRainEffects = 0x080,
