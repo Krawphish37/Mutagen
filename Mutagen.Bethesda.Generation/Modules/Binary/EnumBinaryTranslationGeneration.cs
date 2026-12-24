@@ -259,12 +259,7 @@ public class EnumBinaryTranslationGeneration : BinaryTranslationGeneration
         }
         else if (data.HasTrigger)
         {
-            if (data.RecordType.HasValue && eType is { HasDefault: true, Nullable: false })
-            {
-                // Without the subrecord the value a new object starts with, as in the full read
-                sb.AppendLine($"public {eType.TypeName(getter: true)} {eType.Name} => _{typeGen.Name}Location.HasValue ? {getType} : {typeGen.ValueWhenAbsent()};");
-            }
-            else if (typeGen.CanBeNullable(getter: true))
+            if (typeGen.CanBeNullable(getter: true))
             {
                 var parse = $"{NamespacePrefix}{GetTranslatorInstance(typeGen, getter: true)}.Parse{(data.RecordType.HasValue ? "Record" : null)}{(nullable ? "Nullable" : null)}(_{typeGen.Name}Location, _recordData, _package, {eType.ByteLength})";
                 // As the full read, which starts from a new object: a missing subrecord gives the start value, where the field has one
