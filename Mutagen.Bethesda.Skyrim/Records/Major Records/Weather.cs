@@ -237,6 +237,17 @@ partial class WeatherBinaryWriteTranslation
                 writer.Write(tex.GivenPath, StringBinaryType.NullTerminate, writer.MetaData.Encodings.NonTranslated);
             }
         }
+
+        // The number of cloud layers with values of their own. Without it Fallout 4, which has the same subrecord, takes 3 and gives layer 3
+        // and up the speed, color and alpha of layer 0. All 179 weathers of the installed plugins hold it. 29, as in 00015E:Skyrim.esm: every
+        // layer that can have a texture
+        if (!item.LNAM.HasValue && !PresentFields.IsSparse(item))
+        {
+            using (HeaderExport.Subrecord(writer, RecordTypes.LNAM))
+            {
+                writer.Write((uint)cloudTex.Count);
+            }
+        }
     }
 
     public static partial void WriteBinaryCloudsCustom(MutagenWriter writer, IWeatherGetter item)
@@ -325,7 +336,8 @@ partial class WeatherBinaryWriteTranslation
                     var alpha = alphas[i];
                     if (alpha == null)
                     {
-                        writer.WriteZeros(16);
+                        // As in a new WeatherAlpha, and as Fallout 4 starts one: with 0 the layer can't be seen
+                        for (int time = 0; time < 4; time++) writer.Write(1f);
                     }
                     else
                     {

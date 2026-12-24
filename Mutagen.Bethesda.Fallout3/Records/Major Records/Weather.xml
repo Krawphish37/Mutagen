@@ -18,7 +18,7 @@
       <String name="CloudTextureLayer2" recordType="ANAM" />
       <String name="CloudTextureLayer3" recordType="BNAM" />
       <RefDirect name="Model" refName="Model" />
-      <UInt32 name="LNAM" recordType="LNAM" nullable="False" />
+      <UInt32 name="LNAM" recordType="LNAM" nullable="False" default="4" />
       <RefDirect name="CloudSpeeds" refName="WeatherCloudSpeeds" />
       <RefDirect name="CloudLayerColors" refName="WeatherCloudLayerColors" binary="Custom" />
       <RefDirect name="Colors" refName="WeatherColors" binary="Custom" />

@@ -284,7 +284,8 @@ partial class WeatherBinaryWriteTranslation
                     var alpha = alphas[i];
                     if (alpha == null)
                     {
-                        writer.WriteZeros(32);
+                        // As in a new WeatherAlpha, and as Fallout 4 starts one: with 0 the layer can't be seen
+                        for (int time = 0; time < 8; time++) writer.Write(1f);
                     }
                     else
                     {
