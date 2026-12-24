@@ -4,8 +4,9 @@
           recordType="LAND">
     <Fields>
       <Enum name="Flags" enumName="Landscape.Flag" recordType="DATA" byteLength="4" />
+      <!-- Signed: read so, every normal of every plugin has the length 127, on hills too -->
       <Array2d name="VertexNormals" recordType="VNML" fixedWidth="33" fixedHeight="33">
-        <P3UInt8 />
+        <P3Int8 />
       </Array2d>
       <RefDirect name="VertexHeightMap" refName="LandscapeVertexHeightMap" />
       <Array2d name="VertexColors" recordType="VCLR" fixedWidth="33" fixedHeight="33">
