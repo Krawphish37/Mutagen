@@ -30,10 +30,13 @@ public partial class Explosion
 /// The two older forms of an explosion's DATA in Skyrim.esm.
 ///
 /// Up to form version 28 (6 records: 0002298C, 000247BE, 0004C6CF, 00078C57, 0007EA04, 000877F9; 40 or 44 bytes) DATA
-/// is in Fallout 3's order: Force, Damage, Radius, Light, Sound1, Flags, ISRadius, ImpactDataSet, Sound2, then one
-/// or two more values. Read in today's order, Force's decimal became Light's link. The links prove the order
-/// (000877F9's eighth value is the impact data set 00026113, 0002298C's fifth is the sound 0001C23C). The one or two
-/// values at the end have no proven meaning (0, 1 or 2, then 0): they are Unknown (4 or 8 bytes).
+/// is in Fallout 3's order: Force, Damage, Radius, Light, Sound1, Flags, ISRadius, ImpactDataSet, Sound2, SoundLevel.
+/// Read in today's order, Force's decimal became Light's link. The links prove the order (000877F9's eighth value is
+/// the impact data set 00026113, 0002298C's fifth is the sound 0001C23C), and the sound level is proven by the later
+/// records that were made after these: fakeForceBall1024 (00078C57) holds 1, and so do its three copies of the same
+/// force and radius (0010FC11, 0002865E and 0002BFA5 of Dragonborn.esm); fakeForceBallTiny (0007EA04) holds 2, as
+/// fakeForceBallNudge (000C800D) does. The 44 bytes of form versions 27 and 28 have one value more, 0 in all three
+/// records, whose meaning isn't known. What stands behind the sound level is Unknown: that value, or nothing (0 bytes).
 ///
 /// Form version 30 (1 record: 000A036F, 48 bytes) is today's order without VerticalOffsetMult: its eleventh value
 /// is 0x141, a flags value and no decimal a person would enter.
@@ -68,19 +71,18 @@ internal static class ExplosionStoredData
     }
 
     /// <summary>
-    /// Whether DATA is written in the old form: the record holds an old form's Unknown (4 or 8 bytes), its form version
-    /// is 28 or before (where a DATA of 40 or 44 bytes is read as the old form), and none of the fields the old form has
-    /// no place for is set (PlacedObject, SpawnProjectile, VerticalOffsetMult, SoundLevel). Today's form has no place
+    /// Whether DATA is written in the old form: the record holds an old form's Unknown (0 or 4 bytes; null is none), its
+    /// form version is 28 or before (where a DATA of 40 or 44 bytes is read as the old form), and none of the fields the
+    /// old form has no place for is set (PlacedObject, SpawnProjectile, VerticalOffsetMult). Today's form has no place
     /// for Unknown, so it is written only this way.
     /// </summary>
     internal static bool WritesOldForm(IExplosionGetter item)
     {
-        return item.Unknown is { Length: 4 or 8 }
+        return item.Unknown is { Length: 0 or 4 }
             && item.FormVersion <= 28
             && item.PlacedObject.IsNull
             && item.SpawnProjectile.IsNull
-            && BitConverter.SingleToInt32Bits(item.VerticalOffsetMult) == 0
-            && item.SoundLevel == default;
+            && BitConverter.SingleToInt32Bits(item.VerticalOffsetMult) == 0;
     }
 
     /// <summary>
@@ -127,6 +129,8 @@ partial class ExplosionBinaryCreateTranslation
 
     private static Explosion.Flag Flags(MutagenFrame frame) => EnumBinaryTranslation<Explosion.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame, length: 4);
 
+    private static SoundLevel SoundLevel(MutagenFrame frame) => EnumBinaryTranslation<SoundLevel, MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame, length: 4);
+
     // An older form is read whole in Light's reader, but its last bytes past 40 are left for the tail fields' readers
     // to step over, so the generated code marks the breaks from DATA's length, as the overlay does (40 bytes: Break0
     // to Break2; 44: Break1 and Break2; 48: Break2). Set by Light's reader, which runs first for every DATA.
@@ -162,7 +166,8 @@ partial class ExplosionBinaryCreateTranslation
                 item.ISRadius = Float(frame);
                 item.ImpactDataSet.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                 item.Sound2.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
-                // The one or two values after these: Unknown
+                item.SoundLevel = SoundLevel(frame);
+                // The one value more of the 44 bytes, or nothing
                 item.Unknown = frame.ReadBytes(checked((int)frame.Remaining));
                 LeaveTail(frame, start, length);
                 return;
@@ -178,7 +183,7 @@ partial class ExplosionBinaryCreateTranslation
                 item.Radius = Float(frame);
                 item.ISRadius = Float(frame);
                 item.Flags = Flags(frame);
-                item.SoundLevel = EnumBinaryTranslation<SoundLevel, MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame, length: 4);
+                item.SoundLevel = SoundLevel(frame);
                 LeaveTail(frame, start, length);
                 return;
         }
@@ -262,7 +267,7 @@ partial class ExplosionBinaryCreateTranslation
     public static partial void FillBinarySoundLevelCustom(MutagenFrame frame, IExplosionInternal item)
     {
         if (StepOverOlderForm(frame)) return;
-        if (frame.Remaining >= 4) item.SoundLevel = EnumBinaryTranslation<SoundLevel, MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame, length: 4);
+        if (frame.Remaining >= 4) item.SoundLevel = SoundLevel(frame);
     }
 }
 
@@ -297,6 +302,7 @@ partial class ExplosionBinaryWriteTranslation
         Float(writer, item.ISRadius);
         Link(writer, item.ImpactDataSet);
         Link(writer, item.Sound2);
+        SoundLevel(writer, item);
         writer.Write(item.Unknown!.Value.Span);
     }
 
@@ -454,15 +460,15 @@ partial class ExplosionBinaryOverlay
     public partial Single GetRadiusCustom() => FloatAt(0x20, 0x8);
     public partial Single GetISRadiusCustom() => FloatAt(0x24, 0x18);
 
-    // The old form's one or two values after Sound2 (from byte 36)
+    // What the old form has behind SoundLevel: one value (44 bytes) or nothing (40)
     public ReadOnlyMemorySlice<byte>? Unknown
     {
         get
         {
             if (DataForm != ExplosionStoredData.Form.Old || !_DATALocation.HasValue) return null;
-            var start = _DATALocation.Value.Min + 36;
+            var start = _DATALocation.Value.Min + 40;
             var length = _DATALocation.Value.Max - start + 1;
-            return length > 0 ? _recordData.Slice(start, length) : (ReadOnlyMemorySlice<byte>?)null;
+            return _recordData.Slice(start, length);
         }
     }
 
@@ -480,7 +486,7 @@ partial class ExplosionBinaryOverlay
 
     public partial SoundLevel GetSoundLevelCustom()
     {
-        var at = Place(0x30, -1, 0x2C, Explosion.DATADataType.Break2);
+        var at = Place(0x30, 0x24, 0x2C, Explosion.DATADataType.Break2);
         return at < 0 ? default : (SoundLevel)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(at, 0x4));
     }
 }
