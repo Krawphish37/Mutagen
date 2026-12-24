@@ -118,7 +118,8 @@
   <Object name="CreatureSoundItem" objType="Subrecord">
     <Fields>
       <FormLink name="Sound" recordType="CSDI" refName="Sound" nullable="False" />
-      <UInt8 name="Chance" recordType="CSDC" nullable="False" />
+      <!-- In percent. The game plays a sound of chance 0 never; none of the 1,048 installed ones has it, 847 have 100 -->
+      <UInt8 name="Chance" recordType="CSDC" nullable="False" default="100" />
     </Fields>
   </Object>
 </Loqui>
