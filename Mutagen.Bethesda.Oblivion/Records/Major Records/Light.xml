@@ -18,8 +18,8 @@
       <UInt32 name="Radius" />
       <Color name="Color" binaryType="Alpha" />
       <Enum name="Flags" enumName="Light.LightFlag" byteLength="4" />
-      <Float name="FalloffExponent" default="1" binary="Custom" byteLength="4" />
-      <Float name="FOV" default="90" binary="Custom" byteLength="4" />
+      <Float name="FalloffExponent" default="1" />
+      <Float name="FOV" default="90" />
       <Break />
       <UInt32 name="Value" />
       <Float name="Weight" />
