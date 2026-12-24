@@ -35,7 +35,10 @@
     <Fields>
       <FormLink name="Texture" refName="LandscapeTexture" />
       <Enum name="Quadrant" enumName="Quadrant" byteLength="1" />
-      <UInt8 name="Unused" /><UInt16 name="LayerNumber" /></Fields>
+      <UInt8 name="Unused" />
+      <!-- -1 on every base layer (BTXT) of every plugin: none. The other layers count from 0 -->
+      <Int16 name="LayerNumber" />
+    </Fields>
   </Object>
   <Object name="LandscapeVertexHeightMap" recordType="VHGT" objType="Subrecord">
     <Fields>
