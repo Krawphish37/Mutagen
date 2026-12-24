@@ -2,10 +2,11 @@
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
   <Object name="ImageSpace" objType="Record" recordType="IMGS" baseClass="SkyrimMajorRecord">
     <Fields>
-      <ByteArray name="ENAM" recordType="ENAM" />
-      <RefDirect name="Hdr" refName="ImageSpaceHdr" />
-      <RefDirect name="Cinematic" refName="ImageSpaceCinematic" />
-      <RefDirect name="Tint" refName="ImageSpaceTint" />
+      <!-- Hdr, Cinematic and Tint in one piece, on the 2 oldest records (see ImageSpace.cs) -->
+      <CustomLogic name="OlderForm" recordType="ENAM" />
+      <RefDirect name="Hdr" refName="ImageSpaceHdr" binary="Custom" />
+      <RefDirect name="Cinematic" refName="ImageSpaceCinematic" binary="Custom" />
+      <RefDirect name="Tint" refName="ImageSpaceTint" binary="Custom" />
       <RefDirect name="DepthOfField" refName="ImageSpaceDepthOfField" />
     </Fields>
   </Object>
