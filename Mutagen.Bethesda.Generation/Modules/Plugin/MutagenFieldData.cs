@@ -51,7 +51,8 @@ public class MutagenFieldData
     public bool IsAfterBreak;
     /// <summary>
     /// Whether a value of this field, which stands behind a break, opens it (see <see cref="BreakMarks"/>). Off in xml
-    /// (opensBreak="false") for a field that is written whatever the breaks say
+    /// (opensBreak="false") for a field that is written whatever the breaks say. Its setter takes the marks away all the
+    /// same, and the class can count it in ...PassedByHand
     /// </summary>
     public bool OpensBreak = true;
     /// <summary>

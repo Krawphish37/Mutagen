@@ -31,9 +31,10 @@
           <Break />
           <Float name="Exponent" default="2" />
           <Float name="GodRaysNearClip" default="10" />
-          <UInt32 name="Value" binaryOverlay="Custom" byteLength="4" />
+          <!-- Read from the old form, neither is set behind its end: Light.cs says when the weight counts -->
+          <UInt32 name="Value" binaryOverlay="Custom" byteLength="4" opensBreak="false" />
           <Break />
-          <Float name="Weight" binaryOverlay="Custom" byteLength="4" />
+          <Float name="Weight" binaryOverlay="Custom" byteLength="4" opensBreak="false" />
         </Fields>
       </Data>
       <Float name="FadeValue" recordType="FNAM" nullable="False" />

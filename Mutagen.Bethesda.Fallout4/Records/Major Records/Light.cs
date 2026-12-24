@@ -1,6 +1,7 @@
 using Mutagen.Bethesda.Binary;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
+using Mutagen.Bethesda.Plugins.Binary.Translations;
 using Noggog;
 using System.Buffers.Binary;
 
@@ -34,6 +35,13 @@ public partial class Light
         NoRimLighting = 0x0008_0000,
         AmbientOnly = 0x0010_0000
     }
+
+    // A value and a weight that were read from the end of the old form (see below) leave it as it is. Once another field has
+    // opened the light, the weight has to go along, past the second break
+    partial void DATADataTypeStatePassedByHand(ref DATADataType passed)
+    {
+        if (Weight != 0 && !(_DATADataTypeState & ~passed).HasFlag(DATADataType.Break0)) passed |= DATADataType.Break1;
+    }
 }
 
 // The DATA of a light made up to form version 98 may be Skyrim's, 48 bytes: value and weight stand in its last 8, where today's
@@ -46,21 +54,28 @@ partial class LightBinaryCreateTranslation
 
     public static partial void FillBinaryConstantCustom(MutagenFrame frame, ILightInternal item)
     {
-        if (frame.Remaining == OldEndLength)
-        {
-            item.Value = frame.ReadUInt32();
-            item.Weight = frame.ReadFloat();
-        }
-        else
+        if (frame.Remaining < 4) return;
+        var at = ValuePositionRecorder.Here(frame);
+        if (frame.Remaining > OldEndLength)
         {
             item.Constant = frame.ReadFloat();
+            ValuePositionRecorder.Value(frame, nameof(item.Constant), at);
+            return;
         }
+        item.Value = frame.ReadUInt32();
+        ValuePositionRecorder.Value(frame, nameof(item.Value), at);
+        if (frame.Remaining < 4) return;
+        at = ValuePositionRecorder.Here(frame);
+        item.Weight = frame.ReadFloat();
+        ValuePositionRecorder.Value(frame, nameof(item.Weight), at);
     }
 
     public static partial void FillBinaryScalarCustom(MutagenFrame frame, ILightInternal item)
     {
-        if (frame.Complete) return;
+        if (frame.Remaining < 4) return;
+        var at = ValuePositionRecorder.Here(frame);
         item.Scalar = frame.ReadFloat();
+        ValuePositionRecorder.Value(frame, nameof(item.Scalar), at);
     }
 }
 

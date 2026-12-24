@@ -230,6 +230,7 @@
               <xs:documentation>
                 For a field behind a Break. A value there normally takes away the mark that the file's data ended at the
                 break, so that the value is written. false: it doesn't, because the field is written whatever the breaks say.
+                Where it still counts in some cases, the class says so in the partial method ...PassedByHand.
               </xs:documentation>
             </xs:annotation>
           </xs:attribute>

@@ -77,8 +77,9 @@ public static class BreakMarks
         IReadOnlyList<FieldBehindBreaks> fields,
         string? initial = null)
     {
-        // What a hand-written step reads can't be seen from here: the class can say so in a partial method
-        var byHand = fields.Any(f => f.HandRead);
+        // What a hand-written step reads can't be seen from here, nor when a field that doesn't count by itself does: the
+        // class can say so in a partial method
+        var byHand = fields.Any(f => f.HandRead || !f.Field.GetFieldData().OpensBreak);
         using var region = sb.Region(propertyName, appendExtraLine: false);
         sb.AppendLine("[DebuggerBrowsable(DebuggerBrowsableState.Never)]");
         if (initial != null)
