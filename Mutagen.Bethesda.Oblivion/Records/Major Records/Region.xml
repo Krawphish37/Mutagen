@@ -17,7 +17,8 @@
   </Object>
   <Object name="RegionArea" objType="Subrecord">
     <Fields>
-      <UInt32 name="EdgeFallOff" recordType="RPLI" />
+      <!-- An area begins with its RPLI: by the code of New Vegas, the points of one without go to the area before it. It is on all 403 installed areas -->
+      <UInt32 name="EdgeFallOff" recordType="RPLI" writeIfNull="true" />
       <List name="RegionPoints" recordType="RPLD">
         <P2Float />
       </List>

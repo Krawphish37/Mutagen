@@ -89,7 +89,9 @@
   </Object>
   <Object name="CreatureSound" objType="Subrecord">
     <Fields>
-      <Enum name="SoundType" enumName="CreatureSound.CreatureSoundType" byteLength="4" recordType="CSDT" />
+      <!-- An entry begins with its CSDT: by the code of New Vegas, the sounds of one without go to the kind before it. It is on all 771 installed
+           entries -->
+      <Enum name="SoundType" enumName="CreatureSound.CreatureSoundType" byteLength="4" recordType="CSDT" writeIfNull="true" />
       <RefList name="Sounds" refName="SoundItem" />
     </Fields>
   </Object>

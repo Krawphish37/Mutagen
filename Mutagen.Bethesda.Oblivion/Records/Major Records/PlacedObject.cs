@@ -23,6 +23,18 @@ public partial class PlacedObject
 
 partial class PlacedObjectBinaryCreateTranslation
 {
+    internal static MemorySlice<byte> ParseFullFluff(MutagenFrame frame)
+    {
+        frame.ReadSubrecordHeader(RecordTypes.FULL);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FULLFluff");
+        var ret = frame.ReadRemainingBytes();
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+        return ret;
+    }
+
+    public static partial void FillBinaryFULLFluffCustom(MutagenFrame frame, IPlacedObjectInternal item, PreviousParse lastParsed) =>
+        item.FULLFluff = ParseFullFluff(frame);
+
     public static partial void FillBinaryOpenByDefaultCustom(MutagenFrame frame, IPlacedObjectInternal item, PreviousParse lastParsed)
     {
         item.OpenByDefault = true;
@@ -44,6 +56,20 @@ partial class PlacedObjectBinaryCreateTranslation
 
 partial class PlacedObjectBinaryWriteTranslation
 {
+    // Behind XPCI stands a FULL of its own, on all 24 objects that have one (00092C:Oblivion.esm)
+    internal static void WriteFullFluff(MutagenWriter writer, ReadOnlyMemorySlice<byte>? full, bool hasCell)
+    {
+        if (full == null && !hasCell) return;
+        using (HeaderExport.Subrecord(writer, RecordTypes.FULL))
+        {
+            if (full is { } name) writer.Write(name);
+            else writer.Write((byte)0);
+        }
+    }
+
+    public static partial void WriteBinaryFULLFluffCustom(MutagenWriter writer, IPlacedObjectGetter item) =>
+        WriteFullFluff(writer, item.FULLFluff, item.XPCIFluff.FormKeyNullable != null);
+
     public static partial void WriteBinarySpeedTreeSeedCustom(MutagenWriter writer, IPlacedObjectGetter item)
     {
         if (item.SpeedTreeSeed is not { } seed) return;

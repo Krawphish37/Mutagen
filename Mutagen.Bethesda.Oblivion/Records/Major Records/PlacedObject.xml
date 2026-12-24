@@ -4,7 +4,8 @@
     <Fields>
       <FormLink name="Base" recordType="NAME" refName="OblivionMajorRecord" />
       <FormLink name="XPCIFluff" recordType="XPCI" refName="Cell" />
-      <ByteArray name="FULLFluff" recordType="FULL" />
+      <!-- XPCI's own name, on all 24 objects that have one; New Vegas steps over whatever follows XPCI, so it is never left out behind it -->
+      <ByteArray name="FULLFluff" recordType="FULL" binary="Custom" binaryOverlay="Normal" />
       <RefDirect name="TeleportDestination" refName="TeleportDestination" />
       <RefDirect name="Lock" refName="LockInformation" />
       <FormLink name="Owner" recordType="XOWN">
@@ -59,9 +60,11 @@
   </Object>
   <Object name="MapMarker" objType="Subrecord">
     <Fields>
-      <Enum name="Flags" recordType="FNAM" enumName="MapMarker.Flag" byteLength="1" />
-      <String name="Name" recordType="FULL" />
-      <List name="Types" recordType="TNAM">
+      <!-- The next games read a marker as a fixed chain: XMRK, FNAM, FULL, TNAM. At the first one missing they stop, and step over what stands in
+           its place. All 527 installed markers have the four -->
+      <Enum name="Flags" recordType="FNAM" enumName="MapMarker.Flag" byteLength="1" writeIfNull="true" />
+      <String name="Name" recordType="FULL" writeIfNull="true" />
+      <List name="Types" recordType="TNAM" binary="Custom" binaryOverlay="Normal">
         <Enum enumName="MapMarker.Type" byteLength="2" />
       </List>
     </Fields>

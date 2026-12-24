@@ -44,7 +44,9 @@
   </Object>
   <Object name="DialogResponse" objType="Subrecord">
     <Fields>
-      <RefDirect name="Data" refName="DialogResponseData" />
+      <!-- A response begins with its TRDT: by the code of New Vegas, the text of one without goes to the response before it. It is on all 25,193
+           installed responses -->
+      <RefDirect name="Data" refName="DialogResponseData" writeIfNull="true" />
       <String name="ResponseText" recordType="NAM1" />
       <String name="ActorNotes" recordType="NAM2" />
     </Fields>

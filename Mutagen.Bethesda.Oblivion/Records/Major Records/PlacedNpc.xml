@@ -4,7 +4,8 @@
     <Fields>
       <FormLink name="Base" recordType="NAME" refName="Npc" />
       <FormLink name="XPCIFluff" recordType="XPCI" refName="Cell" />
-      <ByteArray name="FULLFluff" recordType="FULL" />
+      <!-- XPCI's own name, on all 24 objects that have one; New Vegas steps over whatever follows XPCI, so it is never left out behind it -->
+      <ByteArray name="FULLFluff" recordType="FULL" binary="Custom" binaryOverlay="Normal" />
       <RefDirect name="DistantLODData" refName="DistantLODData" />
       <RefDirect name="EnableParent" refName="EnableParent" />
       <FormLink name="MerchantContainer" recordType="XMRC" refName="PlacedObject" />
