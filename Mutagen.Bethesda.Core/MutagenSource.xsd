@@ -373,6 +373,32 @@
               </xs:documentation>
             </xs:annotation>
           </xs:attribute>
+          <xs:attribute name="checkLength" type="xs:boolean" use="optional" >
+            <xs:annotation>
+              <xs:documentation>
+                For a ByteArray with a byteLength in a data subrecord: where the data ends in front of the bytes or inside them, both readers
+                leave them at their start value, as they do for every other kind of field.  Without it they refuse such a record.  Needed behind
+                a field that is read by hand, or that was split, where official's one field had that check
+              </xs:documentation>
+            </xs:annotation>
+          </xs:attribute>
+          <xs:attribute name="keepOtherLengths" type="xs:boolean" use="optional" >
+            <xs:annotation>
+              <xs:documentation>
+                For a field with a subrecord of its own that was a ByteArray in official and has a type now: a subrecord of another length than
+                the type's is kept as an unread one and saved as it was, where the record would be refused
+              </xs:documentation>
+            </xs:annotation>
+          </xs:attribute>
+          <xs:attribute name="startValue" type="xs:string" use="optional" >
+            <xs:annotation>
+              <xs:documentation>
+                For a field whose start value the constructor sets by hand, of a record or of its data subrecord (C#, a static member:
+                "Npc.StartHairColor"): what the overlay gives when the record doesn't hold the subrecord, as the full read, which starts from
+                a new object.  Goes with customClear
+              </xs:documentation>
+            </xs:annotation>
+          </xs:attribute>
           <xs:attribute name="writeAs" type="xs:string" use="optional" >
             <xs:annotation>
               <xs:documentation>

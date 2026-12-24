@@ -66,7 +66,7 @@ public class PluginArrayBinaryTranslationGeneration : PluginListBinaryTranslatio
             {
                 // Location can only be computed if the data subrecord was present
                 DataBinaryTranslationGeneration.GenerateWrapperExtraMembers(sb, dataType, objGen, typeGen, passedLengthAccessor);
-                sb.AppendLine($"private readonly static {arr.ListTypeName(getter: true, internalInterface: true)} _default{typeGen.Name} = ArrayExt.Create({arr.FixedSize}, {arr.SubTypeGeneration.GetDefault(getter: false)});");
+                sb.AppendLine($"private readonly static {arr.ListTypeName(getter: true, internalInterface: true)} _default{typeGen.Name} = {data.StartValue ?? $"ArrayExt.Create({arr.FixedSize}, {arr.SubTypeGeneration.GetDefault(getter: false)})"};");
                 sb.AppendLine($"public {arr.ListTypeName(getter: true, internalInterface: true)} {typeGen.Name} => _{typeGen.Name}_IsSet ? {nameof(BinaryOverlayArrayHelper)}.{nameof(BinaryOverlayArrayHelper.EnumSliceFromFixedSize)}<{arr.SubTypeGeneration.TypeName(getter: true)}>({recordDataAccessor}.Slice(_{typeGen.Name}Location), amount: {arr.FixedSize.Value}, enumLength: {e.ByteLength}) : _default{typeGen.Name};");
             }
             else if (arr.SubTypeGeneration is EnumType e2)

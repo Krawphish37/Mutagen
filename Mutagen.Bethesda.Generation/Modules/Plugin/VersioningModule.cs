@@ -123,6 +123,9 @@ public class VersioningModule : GenerationModule
         data.OpensBreak = node.GetAttribute("opensBreak", defaultVal: true);
         data.OpensNextBreak = node.GetAttribute("opensNextBreak", defaultVal: false);
         data.ValueWhenCutOff = node.GetAttribute("valueWhenCutOff");
+        data.StartValue = node.GetAttribute("startValue");
+        data.ChecksLength = node.GetAttribute("checkLength", defaultVal: false);
+        data.KeepsOtherLengths = node.GetAttribute("keepOtherLengths", defaultVal: false);
         data.Versioning.AddRange(node.Elements(XName.Get("Versioning", LoquiGenerator.Namespace))
             .Select(versioning =>
                 (Version: versioning.GetAttribute<ushort>("formVersion", throwException: true),

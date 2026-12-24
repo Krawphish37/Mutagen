@@ -925,6 +925,7 @@ public class PluginTranslationModule : BinaryTranslationModule
 
                             var doubledToProcess = GetDoubledToProcess(gen, doubleUsages);
                             var nonDoubledKeys = gen.Key.Where(x => !doubleUsages.ContainsKey(x)).ToArray();
+                            await GenerateOtherLengthsArm(sb, obj, gen, "contentLength");
 
                             foreach (var recordTypeVersioning in gen.Value.GetFieldData().RecordTypeVersioning.EmptyIfNull())
                             {
@@ -1489,6 +1490,32 @@ public class PluginTranslationModule : BinaryTranslationModule
         _ => field.CustomData.TryGetValue("Flip", out var flip) && flip is true,
     };
 
+    /// <summary>
+    /// A field that was bytes in official, of any length, and has a type of a set length now: a subrecord of another length is kept as an
+    /// unread one, and isn't refused
+    /// </summary>
+    private async Task GenerateOtherLengthsArm(
+        StructuredStringBuilder sb,
+        ObjectGeneration obj,
+        KeyValuePair<IEnumerable<RecordType>, TypeGeneration> gen,
+        string lengthAccessor)
+    {
+        if (!gen.Value.GetFieldData().KeepsOtherLengths) return;
+        if (!TryGetTypeGeneration(gen.Value.GetType(), out var generator)
+            || await generator.ExpectedLength(obj, gen.Value) is not { } length)
+        {
+            throw new ArgumentException($"{obj.Name}.{gen.Value.Name}: keepOtherLengths is for a field of a set length");
+        }
+        foreach (var trigger in gen.Key)
+        {
+            sb.AppendLine($"case RecordTypeInts.{trigger.CheckedType} when {lengthAccessor} != {length}:");
+            using (sb.IncreaseDepth())
+            {
+                sb.AppendLine("goto default;");
+            }
+        }
+    }
+
     private async Task GenerateFillSnippetRead(ObjectGeneration obj, StructuredStringBuilder sb, TypeGeneration field, BinaryTranslationGeneration generator, string frameAccessor)
     {
         var fieldData = field.GetFieldData();
@@ -1567,7 +1594,7 @@ public class PluginTranslationModule : BinaryTranslationModule
                 var expLen = await subGenerator.ExpectedLength(obj, subField.Field);
                 if (expLen.HasValue
                     && subField.Field.GetFieldData().Binary == BinaryGenerationType.Normal
-                    && subField.Field is not ByteArrayType)
+                    && (subField.Field is not ByteArrayType || subField.Field.GetFieldData().ChecksLength))
                 {
                     // A field that the record's form version doesn't have ends nothing: the break behind it may be the end
                     // (MOVT of version 105 with its first 15 decimals: the two old ones behind them aren't expected)
@@ -1872,6 +1899,7 @@ public class PluginTranslationModule : BinaryTranslationModule
 
                             var doubledToProcess = GetDoubledToProcess(gen, doubleUsages);
                             var nonDoubledKeys = gen.Key.Where(x => !doubleUsages.ContainsKey(x)).ToArray();
+                            await GenerateOtherLengthsArm(sb, obj, gen, "stream.GetSubrecordHeader().ContentLength");
 
                             foreach (var recordTypeVersioning in gen.Value.GetFieldData().RecordTypeVersioning.EmptyIfNull())
                             {

@@ -268,8 +268,10 @@ public class ByteArrayBinaryTranslationGeneration : PrimitiveBinaryTranslationGe
             }
             else
             {
-                DataBinaryTranslationGeneration.GenerateWrapperExtraMembers(sb, dataType, objGen, typeGen, passedLengthAccessor);
-                var expLen = (await this.ExpectedLength(objGen, typeGen))?.ToString();
+                var length = await this.ExpectedLength(objGen, typeGen);
+                DataBinaryTranslationGeneration.GenerateWrapperExtraMembers(sb, dataType, objGen, typeGen, passedLengthAccessor,
+                    expectedLength: data.ChecksLength ? length : null);
+                var expLen = length?.ToString();
                 if (expLen == null)
                 {
                     expLen = $"_{dataType.GetFieldData().RecordType}Location!.Value.Max - _{typeGen.Name}Location + 1";
@@ -281,10 +283,11 @@ public class ByteArrayBinaryTranslationGeneration : PrimitiveBinaryTranslationGe
 
     /// <summary>
     /// Value an overlay returns for a byte array that is not present in the binary.
-    /// Matches the default of the mutable class, which is a zeroed array of the declared length.
+    /// Matches the default of the mutable class, which is a zeroed array of the declared length, or what its constructor sets.
     /// </summary>
     private static string GetWrapperNotSetValue(TypeGeneration typeGen)
     {
+        if (typeGen.GetFieldData().StartValue is { } startValue) return startValue;
         if (typeGen.Nullable) return "default(ReadOnlyMemorySlice<byte>?)";
         if (typeGen is ByteArrayType { Length: > 0 } bType) return GetZeros(bType.Length.Value);
         return "ReadOnlyMemorySlice<byte>.Empty";

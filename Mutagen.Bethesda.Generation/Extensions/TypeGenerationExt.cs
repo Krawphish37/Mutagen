@@ -14,6 +14,7 @@ public static class TypeGenerationExt
 
     public static string ValueWhenAbsent(this TypeGeneration typeGen)
     {
+        if (typeGen.GetFieldData().StartValue is { } startValue) return startValue;
         return typeGen is TypicalTypeGeneration { HasDefault: true, Nullable: false } typical
             ? $"{typeGen.ObjectGen.ObjectName}.{typical.DefaultValueMemberName}"
             : typeGen.GetDefault(getter: true);

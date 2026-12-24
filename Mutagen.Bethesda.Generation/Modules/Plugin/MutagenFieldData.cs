@@ -71,6 +71,21 @@ public class MutagenFieldData
     /// </summary>
     public string? ValueWhenCutOff;
     /// <summary>
+    /// For bytes in a data subrecord: whether the data may end in front of them or inside them, as for every other kind of field. The
+    /// readers check no length for bytes otherwise. In xml checkLength="true"
+    /// </summary>
+    public bool ChecksLength;
+    /// <summary>
+    /// For a field with a subrecord of its own that official has as bytes of any length: one of another length than the field's is kept
+    /// as an unread subrecord. In xml keepOtherLengths="true"
+    /// </summary>
+    public bool KeepsOtherLengths;
+    /// <summary>
+    /// The member of the class that gives the value a new object starts with, where its constructor sets it by hand and there is
+    /// no default for it: what the overlay has for a field that the record doesn't hold. Set in xml, startValue
+    /// </summary>
+    public string? StartValue;
+    /// <summary>
     /// For an object that is part of a longer one: when it is written whole, past its own breaks (see <see cref="BreakMarks"/>).
     /// Null: it goes by its own
     /// </summary>

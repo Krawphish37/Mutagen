@@ -495,8 +495,9 @@ public class GenderedTypeBinaryTranslationGeneration : BinaryTranslationGenerati
                     sb.AppendLine("get");
                     using (sb.CurlyBrace())
                     {
-                        sb.AppendLine(
-                            $"if (!_{typeGen.Name}_IsSet) return new GenderedItem<{gendered.SubTypeGeneration.TypeName(getter: true, needsCovariance: true)}>({gendered.SubTypeGeneration.GetDefault(getter: true)}, {gendered.SubTypeGeneration.GetDefault(getter: true)});");
+                        var notSet = data.StartValue
+                            ?? $"new GenderedItem<{gendered.SubTypeGeneration.TypeName(getter: true, needsCovariance: true)}>({gendered.SubTypeGeneration.GetDefault(getter: true)}, {gendered.SubTypeGeneration.GetDefault(getter: true)})";
+                        sb.AppendLine($"if (!_{typeGen.Name}_IsSet) return {notSet};");
                         sb.AppendLine($"var data = {recordDataAccessor}.Slice(_{typeGen.Name}Location);");
                         using (var args = sb.Call(
                                    $"return new GenderedItem<{gendered.SubTypeGeneration.TypeName(getter: true, needsCovariance: true)}>"))
