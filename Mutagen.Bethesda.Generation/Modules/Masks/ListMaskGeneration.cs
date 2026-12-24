@@ -6,7 +6,7 @@ namespace Mutagen.Bethesda.Generation;
 
 /// <summary>
 /// Loqui's masks of lists, with two mends: Any looks at each entry (GitHub issue #786), and a list whose entries have
-/// no fields of their own can be switched on
+/// no fields of their own can be switched on. The mask of the entries is marked as one
 /// </summary>
 public class ListMaskGeneration : ContainerMaskFieldGeneration
 {
@@ -41,7 +41,7 @@ public class ListMaskGeneration : ContainerMaskFieldGeneration
         {
             return base.GenerateForTranslationMaskCrystalization(field);
         }
-        return GetEntriesCrystal(field.Name, loqui);
+        return EntriesMask.Mark(field, GetEntriesCrystal(field.Name, loqui));
     }
 
     /// <summary>
@@ -77,6 +77,6 @@ public class DictMaskGeneration : DictMaskFieldGeneration
         {
             return base.GenerateForTranslationMaskCrystalization(field);
         }
-        return ListMaskGeneration.GetEntriesCrystal(field.Name, loqui);
+        return EntriesMask.Mark(field, ListMaskGeneration.GetEntriesCrystal(field.Name, loqui));
     }
 }

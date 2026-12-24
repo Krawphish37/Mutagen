@@ -82,7 +82,7 @@ What a submask leaves off is left untouched as well.  After `npc.DeepCopyIn(npc2
 - If the two hold objects of different classes (the `Data` of a Skyrim `Condition`), `npc` gets one of `npc2`'s class, and the fields that both classes have and the submask leaves off stay.
 
 #### Lists
-A list is copied as a whole.  Its entries have nothing that says which one of them belongs to which entry of the other list, so a submask for them only says whether the list is copied, not which of the entries' fields are.
+A list is copied as a whole.  Its entries have nothing that says which one of them belongs to which entry of the other list, so a submask for them only says whether the list is copied, not which of the entries' fields are.  A list that is on counts as copied in full, also when its submask has fields off.
 
 The exceptions are collections with a fixed place for each entry, such as the cloud layers of a `Weather` or the `BipedObjects` of a Fallout 4 `Race`.  There, `DeepCopyIn` copies the fields that are on from the entry in the same place, and leaves the others untouched.
 

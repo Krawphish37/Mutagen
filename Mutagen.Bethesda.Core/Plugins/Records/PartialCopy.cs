@@ -27,10 +27,18 @@ internal static class PartialCopy
     {
         foreach (var (on, sub) in mask.Crystal)
         {
-            if (!on || sub != null && !TakesAll(sub)) return false;
+            if (!on || sub is not (null or EntriesCrystal) && !TakesAll(sub)) return false;
         }
         return true;
     }
+
+    /// <summary>
+    /// The mask of a list's entries: it only says whether the list is copied, since the entries are taken as they are.
+    /// So a field that it has off isn't one that the copy leaves off
+    /// </summary>
+    public static TranslationCrystal OfEntries(this TranslationCrystal mask) => new EntriesCrystal(mask);
+
+    private sealed class EntriesCrystal(TranslationCrystal mask) : TranslationCrystal(mask.Crystal);
 
     /// <summary>
     /// Whether two objects are of the same class; one read from a file is of the class it stands for.

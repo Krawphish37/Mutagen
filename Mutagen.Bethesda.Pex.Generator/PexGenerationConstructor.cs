@@ -1,5 +1,6 @@
 using Loqui;
 using Loqui.Generation;
+using Mutagen.Bethesda.Generation;
 using Mutagen.Bethesda.Generation.Fields;
 using Mutagen.Bethesda.Generation.Generator;
 
@@ -16,6 +17,7 @@ public class PexGenerationConstructor : IGenerationConstructor
         };
         gen.AddTypicalTypeAssociations();
         gen.Add(gen.MaskModule);
+        gen.MaskModule.AddTypeAssociation<Loqui.Generation.ListType>(new ListMaskGeneration());
         gen.ReplaceTypeAssociation<Loqui.Generation.ListType, MutagenListType>();
         gen.ReplaceTypeAssociation<Loqui.Generation.ArrayType, MutagenArrayType>();
         gen.ReplaceTypeAssociation<Loqui.Generation.LoquiType, MutagenLoquiType>();

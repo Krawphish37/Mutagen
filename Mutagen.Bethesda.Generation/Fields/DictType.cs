@@ -23,15 +23,18 @@ public class DictType : Loqui.Generation.DictType
         }
     }
 
+    /// <summary>
+    /// Whether there is an item for each member of an enum. Those have their place, unlike a list's: a copy with a mask that leaves off
+    /// some of the items' fields leaves those as they are
+    /// </summary>
+    public bool IsCopiedByPlace => Mode == DictMode.KeyValue && KeyTypeGen is Loqui.Generation.EnumType && ValueTypeGen is LoquiType;
+
     public override void GenerateForCopy(StructuredStringBuilder sb, Accessor accessor, Accessor rhs, Accessor copyMaskAccessor, bool protectedMembers, bool deepCopy)
     {
         if (deepCopy
-            && Mode == DictMode.KeyValue
-            && KeyTypeGen is Loqui.Generation.EnumType
+            && this.IsCopiedByPlace
             && ValueTypeGen is LoquiType value)
         {
-            // An item for each member of an enum has its place, unlike a list's: with a mask that leaves off some of the items' fields,
-            // those stay as they are
             var mask = $"{this.Name}Mask";
             sb.AppendLine($"if (!deepCopy && {copyMaskAccessor}.{nameof(PartialCopy.TakesPart)}({this.IndexEnumInt}, out var {mask}))");
             using (sb.CurlyBrace())

@@ -7,6 +7,11 @@ namespace Mutagen.Bethesda.Generation.Fields;
 
 public class MutagenArrayType : ArrayType
 {
+    /// <summary>
+    /// Whether each item has its place, unlike a list's: a copy with a mask that leaves off some of the items' fields leaves those as they are
+    /// </summary>
+    public bool IsCopiedByPlace => this.FixedSize.HasValue && !this.Nullable && this.SubTypeGeneration is LoquiType;
+
     public override void GenerateForHash(StructuredStringBuilder sb, Accessor accessor, string hashResultAccessor)
     {
         MutagenListType.GenerateForContainerHash(this, sb, accessor, hashResultAccessor);
@@ -14,12 +19,8 @@ public class MutagenArrayType : ArrayType
 
     public override void GenerateForCopy(StructuredStringBuilder sb, Accessor accessor, Accessor rhs, Accessor copyMaskAccessor, bool protectedMembers, bool deepCopy)
     {
-        if (deepCopy
-            && this.FixedSize.HasValue
-            && !this.Nullable
-            && this.SubTypeGeneration is LoquiType)
+        if (deepCopy && this.IsCopiedByPlace)
         {
-            // Each item has its place, unlike a list's: with a mask that leaves off some of the items' fields, those stay as they are
             var mask = $"{this.Name}Mask";
             sb.AppendLine($"if (!deepCopy && {copyMaskAccessor}.{nameof(PartialCopy.TakesPart)}({this.IndexEnumInt}, out var {mask}))");
             using (sb.CurlyBrace())
