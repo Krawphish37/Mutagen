@@ -82,6 +82,41 @@ public class NewRecordValueTests
     }
 
     [Fact]
+    public void Starfield_PerkConditionTabCount_IsWrittenAsItIs()
+    {
+        // An installed plugin has effects with 0 (27BAFD in StarWarsGenesisOverridePatch.esm: entry point 1)
+        var mod = new SF.StarfieldMod(StarfieldKey, SF.StarfieldRelease.Starfield);
+        var effect = new SF.PerkEntryPointModifyValue
+        {
+            EntryPoint = SF.APerkEntryPointEffect.EntryType.ModMyCriticalHitChance,
+            Modification = SF.PerkEntryPointModifyValue.ModificationType.Add,
+            Value = 2,
+        };
+        var rank = new SF.PerkRank();
+        rank.Effects.Add(effect);
+        mod.Perks.AddNew().Ranks.Add(rank);
+        var function = (byte)SF.APerkEntryPointEffect.FunctionType.AddValue;
+        Count(mod, "DATA", 1, function, 0).ShouldBe(1);
+        effect.PerkConditionTabCount = 3;
+        Count(mod, "DATA", 1, function, 3).ShouldBe(1);
+    }
+
+    [Fact]
+    public void Skyrim_FurnitureKinds_GoWithTheMarkersAsTheyAreWritten()
+    {
+        var mod = new SK.SkyrimMod(TestConstants.PluginModKey, SK.SkyrimRelease.SkyrimSE);
+        // Without entry points and in front of one that has them it is written as a sitting marker
+        mod.Furniture.AddNew().Markers = new ExtendedList<SK.FurnitureMarker>
+        {
+            new() { Enabled = true },
+            new() { Enabled = true, EntryPoints = new SK.EntryPoints { Type = SK.Furniture.AnimationType.Lay, Points = SK.Furniture.Entry.Front } },
+        };
+        Count(mod, "FNPR", 1, 0, 0, 0).ShouldBe(1);
+        Count(mod, "FNPR", 2, 0, 1, 0).ShouldBe(1);
+        Count(mod, "MNAM", 3, 0, 0, 0xC0).ShouldBe(1);
+    }
+
+    [Fact]
     public void Fallout4_ActorValueOfAnOldRecord_IsWrittenAsItsNumberAndReadAsALink()
     {
         // RightHand (013F42:Fallout4.esm) holds B3; 0002BC + B3 is RightAttackCondition
