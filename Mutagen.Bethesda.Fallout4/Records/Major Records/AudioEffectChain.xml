@@ -7,7 +7,8 @@
   </Object>
   <Object name="AAudioEffect" objType="Subrecord" abstract="true">
     <Fields>
-      <Bool name="Enabled" byteLength="4" />
+      <!-- The game drops an effect that hasn't 1 here, as all 117 effects of the installed files have -->
+      <Bool name="Enabled" byteLength="4" default="true" />
     </Fields>
   </Object>
   <Object name="OverdriveAudioEffect" baseClass="AAudioEffect" objType="Subrecord">
