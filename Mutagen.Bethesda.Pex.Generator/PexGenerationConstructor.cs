@@ -14,6 +14,7 @@ public class PexGenerationConstructor : IGenerationConstructor
         {
             NullableDefault = false,
             ToStringDefault = false,
+            MaskModule = new MutagenMaskModule(),
         };
         gen.AddTypicalTypeAssociations();
         gen.Add(gen.MaskModule);

@@ -62,6 +62,8 @@ When creating a mask, you can either give it `defaultOn: true` where all the fie
     };
     ```
 
+A mask can also be the one of a base class, for objects that can be of several classes.  It has no members for the fields that only the object's own class has, so those go by `defaultOn`: `new SkyrimMajorRecord.TranslationMask(defaultOn: false) { EditorID = true }` copies or compares nothing but the EditorID, of any record.
+
 ### Subobjects
 When a record has subobjects, the subobject field is itself a Translation mask letting you set members within that subobject
 ```cs

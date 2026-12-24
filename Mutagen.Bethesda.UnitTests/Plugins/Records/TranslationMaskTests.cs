@@ -263,6 +263,38 @@ public class TranslationMaskTests
     }
 
     [Fact]
+    public void WhatTheMaskOfABaseClassDoesNotNameGoesByItsDefault()
+    {
+        var npc = new Npc(TestConstants.Form1, SkyrimRelease.SkyrimSE) { EditorID = "Npc", Height = 3 };
+        npc.Race.SetTo(Reference);
+
+        var off = (Npc)npc.DeepCopy(new SkyrimMajorRecord.TranslationMask(defaultOn: false) { EditorID = true });
+        off.EditorID.ShouldBe("Npc");
+        off.Race.IsNull.ShouldBeTrue();
+        off.Height.ShouldBe(new Npc(TestConstants.Form1, SkyrimRelease.SkyrimSE).Height);
+
+        var on = (Npc)npc.DeepCopy(new SkyrimMajorRecord.TranslationMask(defaultOn: true) { EditorID = false });
+        on.EditorID.ShouldBeNull();
+        on.Race.FormKey.ShouldBe(Reference);
+        on.Height.ShouldBe(3);
+
+        var other = new Npc(TestConstants.Form2, SkyrimRelease.SkyrimSE) { EditorID = "Npc" };
+        ((ISkyrimMajorRecordGetter)npc).Equals(other, new SkyrimMajorRecord.TranslationMask(defaultOn: false) { EditorID = true }).ShouldBeTrue();
+        ((ISkyrimMajorRecordGetter)npc).Equals(other, new SkyrimMajorRecord.TranslationMask(defaultOn: true) { FormKey = false }).ShouldBeFalse();
+    }
+
+    [Fact]
+    public void TheMaskOfABaseClassReachesEveryField()
+    {
+        // The masks of base classes are filled up to this number
+        typeof(Npc).Assembly.GetTypes().Concat(typeof(SF.Npc).Assembly.GetTypes())
+            .Where(t => t.IsEnum && t.Name.EndsWith("_FieldIndex"))
+            .SelectMany(t => Enum.GetValues(t).Cast<object>())
+            .Max(Convert.ToInt32)
+            .ShouldBeLessThan(BaseClassMask.FieldLimit);
+    }
+
+    [Fact]
     public void CopyInOfAPartOfAnotherClassKeepsWhatBothClassesHave()
     {
         var target = new ConditionFloat() { Data = new GetIsIDConditionData() { RunOnType = Condition.RunOnType.Target } };

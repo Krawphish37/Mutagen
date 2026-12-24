@@ -34,6 +34,7 @@ public class RecordGeneratorProvider : IGenerationConstructor
         {
             NullableDefault = true,
             ToStringDefault = false,
+            MaskModule = new MutagenMaskModule(),
         };
         gen.AddTypicalTypeAssociations();
         gen.Add(gen.MaskModule);
