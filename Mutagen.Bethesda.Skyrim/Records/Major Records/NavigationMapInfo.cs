@@ -82,6 +82,11 @@ partial class NavigationMapInfoBinaryWriteTranslation
 
     public static partial void WriteBinaryParentParseLogicCustom(MutagenWriter writer, INavigationMapInfoGetter item)
     {
+        if (item.Parent == null)
+        {
+            throw new ArgumentException(
+                $"{nameof(NavigationMapInfo)}.{nameof(NavigationMapInfo.Parent)} isn't set. A map entry has to name the cell or the worldspace of its navmesh ({item.NavigationMesh.FormKey})");
+        }
         item.Parent.WriteToBinary(writer);
     }
 }

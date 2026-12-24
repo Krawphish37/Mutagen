@@ -8,7 +8,8 @@
   </Object>
   <Object name="AimAssistPosePoint" objType="Subrecord" >
     <Fields>
-      <String name="StartBoneName" recordType="ANAM" />
+      <!-- A point begins with it, on all 22 attach points and 122 connections. Without it a blank connection is counted but not there, and two points can run into one -->
+      <String name="StartBoneName" recordType="ANAM" writeIfNull="true" />
       <String name="EndBoneName" recordType="BNAM" />
       <Float name="Radius" recordType="RADR" />
       <Float name="Weight" recordType="WTMX" />

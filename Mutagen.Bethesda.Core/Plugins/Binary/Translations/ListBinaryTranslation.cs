@@ -351,7 +351,8 @@ internal sealed class ListBinaryTranslation<T> : ListBinaryTranslation<MutagenWr
             reader.Position += reader.MetaData.Constants.SubConstants.HeaderLength; 
             var startingPos = reader.Position; 
             if (ValuePositionRecorder.On) ValuePositionRecorder.Item(reader, ret.Count);
-            if (transl(reader, out var subIitem, translationParams)) 
+            // The markers make the entry: one with nothing between them is a blank one, as the overlay has it
+            if (transl(reader, out var subIitem, translationParams) || subIitem != null) 
             { 
                 ret.Add(subIitem); 
                 if (ValuePositionRecorder.On) ValuePositionRecorder.End(reader);

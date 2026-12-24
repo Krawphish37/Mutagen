@@ -16,7 +16,9 @@ partial class VolumesComponentItemBinaryWriteTranslation
             IVolumesUnknownEnderDoubleGetter _ => 3,
             IVolumesUnknownEnderTrioGetter _ => 5,
             IVolumesUnknownEnderEmptyGetter _ => 11,
-            _ => throw new NotImplementedException()
+            null => throw new ArgumentException(
+                $"{nameof(VolumesComponentItem)}.{nameof(VolumesComponentItem.Ender)} isn't set. It says which kind of volume this is, and with it how many numbers end it"),
+            _ => throw new ArgumentException($"{nameof(VolumesComponentItem)}.{nameof(VolumesComponentItem.Ender)} is of an unknown kind: {item.Ender.GetType()}")
         });
     }
     

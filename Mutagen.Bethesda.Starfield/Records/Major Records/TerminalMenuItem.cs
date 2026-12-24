@@ -103,7 +103,9 @@ partial class TerminalMenuItemBinaryWriteTranslation
                 => TerminalMenuItemBinaryCreateTranslation.TypeOption.ActionReturnToPrevious,
             ITerminalMenuItemSubmenuGetter terminalMenuItemSubmenuGetter 
                 => TerminalMenuItemBinaryCreateTranslation.TypeOption.SubmenuTerminalMenu,
-            _ => throw new ArgumentOutOfRangeException()
+            null => throw new ArgumentException(
+                $"{nameof(TerminalMenuItem)}.{nameof(TerminalMenuItem.Target)} isn't set. An item has to say what it does: show a text, open a submenu or a dataslate, go back, return to the desktop or redraw"),
+            _ => throw new ArgumentException($"{nameof(TerminalMenuItem)}.{nameof(TerminalMenuItem.Target)} is of an unknown kind: {item.Target.GetType()}")
         };
         writer.Write((ushort)type);
     }

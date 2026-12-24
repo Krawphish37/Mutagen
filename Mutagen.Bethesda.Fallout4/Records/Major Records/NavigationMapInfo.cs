@@ -85,8 +85,11 @@ partial class NavigationMapInfoBinaryWriteTranslation
                 FormKeyBinaryTranslation.Instance.Write(writer, FormLinkInformation.Null);
                 FormKeyBinaryTranslation.Instance.Write(writer, cellParent.Cell);
                 break;
+            case null:
+                throw new ArgumentException(
+                    $"{nameof(NavigationMapInfo)}.{nameof(NavigationMapInfo.Parent)} isn't set. A map entry has to name the cell or the worldspace of its navmesh ({item.NavigationMesh.FormKey})");
             default:
-                throw new NotImplementedException();
+                throw new ArgumentException($"{nameof(NavigationMapInfo)}.{nameof(NavigationMapInfo.Parent)} is of an unknown kind: {item.Parent.GetType()}");
         }
     }
 }
