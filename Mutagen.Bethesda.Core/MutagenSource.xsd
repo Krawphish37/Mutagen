@@ -317,7 +317,8 @@
             <xs:annotation>
               <xs:documentation>
                 Whether a nullable field is written with a blank value when it is null.  For an entry of a counted list: one that
-                writes nothing is counted but can't be read back
+                writes nothing is counted but can't be read back.  On a record itself (an Enum or a FormLink): not in a partial form
+                or a deleted record, where null says that it doesn't hold the field
               </xs:documentation>
             </xs:annotation>
           </xs:attribute>

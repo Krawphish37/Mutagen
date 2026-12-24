@@ -6214,9 +6214,9 @@ namespace Mutagen.Bethesda.Fallout4
                 header: translationParams.ConvertToCustom(RecordTypes.FULL),
                 binaryType: StringBinaryType.NullTerminate,
                 source: StringsSource.Normal);
-            EnumBinaryTranslation<Cell.Flag, MutagenFrame, MutagenWriter>.Instance.Write(
+            EnumBinaryTranslation<Cell.Flag, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer,
-                item.Flags ?? default,
+                item.Flags ?? PresentFields.ZeroOrNone<Cell.Flag>(item),
                 length: 2,
                 header: translationParams.ConvertToCustom(RecordTypes.DATA));
             UInt16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
@@ -6264,10 +6264,13 @@ namespace Mutagen.Bethesda.Fallout4
                     writer: writer,
                     translationParams: translationParams);
             }
-            FormLinkBinaryTranslation.Instance.Write(
-                writer: writer,
-                item: item.LightingTemplate,
-                header: translationParams.ConvertToCustom(RecordTypes.LTMP));
+            if (item.LightingTemplate.FormKeyNullable != null || !PresentFields.IsSparse(item))
+            {
+                FormLinkBinaryTranslation.Instance.Write(
+                    writer: writer,
+                    item: item.LightingTemplate,
+                    header: translationParams.ConvertToCustom(RecordTypes.LTMP));
+            }
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
                 item: item.WaterHeight,

@@ -272,6 +272,37 @@ public class AlwaysWrittenSubrecordTests
         Count(mod, "NAM9", new byte[8]).ShouldBe(times);
     }
 
+    // There a zero is a value like another one, and no value means that the record doesn't hold the field
+    [Theory]
+    [InlineData(0x4000)]
+    [InlineData(0x20)]
+    public void Fallout4_PartialOrDeletedCell_KeepsZerosAndGetsNone(int recordFlags)
+    {
+        var zeros = Fallout4WithCell(c =>
+        {
+            c.MajorRecordFlagsRaw = recordFlags;
+            c.Flags = 0;
+            c.LightingTemplate.SetTo(FormKey.Null);
+        });
+        Count(zeros, "DATA", new byte[2]).ShouldBe(1);
+        Count(zeros, "LTMP", new byte[4]).ShouldBe(1);
+
+        var copied = Fallout4WithCell(_ => { });
+        var cells = copied.Cells.Records[0].SubBlocks[0].Cells;
+        cells[0] = cells[0].DeepCopy();
+        cells[0].DeepCopyIn(zeros.Cells.Records[0].SubBlocks[0].Cells[0], new Fallout4Cell.TranslationMask(true) { Temporary = false });
+        Count(copied, "DATA", new byte[2]).ShouldBe(1);
+
+        var named = Fallout4WithCell(c =>
+        {
+            c.MajorRecordFlagsRaw = recordFlags;
+            c.EditorID = "A";
+        });
+        Count(named, "EDID", (byte)'A', 0).ShouldBe(1);
+        Count(named, "DATA", new byte[2]).ShouldBe(0);
+        Count(named, "LTMP", new byte[4]).ShouldBe(0);
+    }
+
     [Fact]
     public void StarfieldAndOblivion_NewCell_HasFlags()
     {

@@ -155,6 +155,13 @@ public class FormLinkBinaryTranslationGeneration : PrimitiveBinaryTranslationGen
                 }
                 if (data.HasTrigger || !PreferDirectTranslation)
                 {
+                    // A record itself can also be a partial form or deleted, and then null says that it doesn't hold the field
+                    var ofRecord = data.WriteIfNull && await objGen.IsMajorRecord();
+                    if (ofRecord)
+                    {
+                        sb.AppendLine($"if ({itemAccessor}.FormKeyNullable != null || !PresentFields.IsSparse(item))");
+                    }
+                    using (sb.CurlyBrace(doIt: ofRecord))
                     using (var args = sb.Call(
                                $"{this.NamespacePrefix}{this.Typename(typeGen)}BinaryTranslation.Instance.Write{(typeGen.Nullable && !data.WriteIfNull ? "Nullable" : null)}"))
                     {

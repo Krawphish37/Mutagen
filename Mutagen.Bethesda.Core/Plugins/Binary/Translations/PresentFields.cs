@@ -47,6 +47,19 @@ internal static class PresentFields
     public static bool? Held(IMajorRecordGetter record, RecordType type) => TypesOf(record)?.Types.Contains(type.TypeInt);
 
     /// <summary>
+    /// Whether a record holds only what it changes: a partial form, or a deleted record. A field without a value isn't written there,
+    /// also where every other record has it (writeIfNull)
+    /// </summary>
+    public static bool IsSparse(IMajorRecordGetter record) => record.IsDeleted || record.IsPartialForm();
+
+    /// <summary>What is written for a field of a record that every record has, when it has no value: zero, or nothing (IsSparse)</summary>
+    public static T? ZeroOrNone<T>(IMajorRecordGetter record)
+        where T : struct
+    {
+        return IsSparse(record) ? null : default(T);
+    }
+
+    /// <summary>
     /// A copy of a partial form knows as its original does what the file held, an override made without the child records too
     /// </summary>
     /// <param name="copyMask">The fields that were copied; null for all</param>

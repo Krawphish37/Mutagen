@@ -855,6 +855,8 @@ internal static class PluginUtilityTranslation
             byte[] Written(TMajor record) => Content(record, writer.MetaData, writeRecordTypes, translationParams);
 
             var blank = MajorRecordInstantiator.Activator(item.FormKey, writer.MetaData.Constants.Release, item.Registration.ClassType);
+            // As a partial form: it too writes nothing for a field that can be null. So a zero that was read or set there stays
+            blank.MajorRecordFlagsRaw |= Constants.PartialFormFlag;
             writer.Write(PresentFields.WithoutBlanks(
                 item, Written(item), blank is TMajor made ? Written(made) : [], writer.MetaData.Constants));
         };

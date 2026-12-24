@@ -42,14 +42,16 @@ public class EnumBinaryTranslationGeneration : BinaryTranslationGeneration
     {
         var eType = typeGen as EnumType;
         var data = typeGen.CustomData[Constants.DataKey] as MutagenFieldData;
-        var nullable = typeGen.Nullable && eType.NullableFallbackInt == null && !data.WriteIfNull;
+        // A record itself can also be a partial form or deleted, and then null says that it doesn't hold the field
+        var ofRecord = data.WriteIfNull && await objGen.IsMajorRecord();
+        var nullable = typeGen.Nullable && eType.NullableFallbackInt == null && (!data.WriteIfNull || ofRecord);
         using (var args = sb.Call(
                    $"{NamespacePrefix}{GetTranslatorInstance(typeGen, getter: true)}.Write{(nullable ? "Nullable" : null)}"))
         {
             args.Add(writerAccessor.Access);
             if (eType.NullableFallbackInt == null)
             {
-                args.Add($"{itemAccessor}{(data.WriteIfNull ? " ?? default" : null)}");
+                args.Add($"{itemAccessor}{(ofRecord ? $" ?? PresentFields.ZeroOrNone<{eType.NoNullTypeName}>(item)" : data.WriteIfNull ? " ?? default" : null)}");
             }
             else
             {

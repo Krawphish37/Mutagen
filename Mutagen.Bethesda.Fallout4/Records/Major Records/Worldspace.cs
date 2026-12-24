@@ -181,10 +181,10 @@ partial class WorldspaceBinaryCreateTranslation
 
 partial class WorldspaceBinaryWriteTranslation
 {
-    // ONAM, NAM0 and NAM9 are written without a value too, as zeros: every worldspace that isn't a partial form has them. Of a
-    // partial form, blanks that its file didn't hold are left out where records are written (PresentFields.WithoutBlanks)
+    // ONAM, NAM0 and NAM9 are written without a value too, as zeros: every worldspace has them but a partial form, or a deleted one
     public static partial void WriteBinaryWorldMapOffsetScaleCustom(MutagenWriter writer, IWorldspaceGetter item)
     {
+        if (item.WorldMapOffsetScale == null && item.WorldMapCellOffset == null && PresentFields.IsSparse(item)) return;
         using (HeaderExport.Subrecord(writer, RecordTypes.ONAM))
         {
             writer.Write(item.WorldMapOffsetScale ?? 0f);
@@ -197,7 +197,7 @@ partial class WorldspaceBinaryWriteTranslation
 
     public static partial void WriteBinaryObjectBoundsMinCustom(MutagenWriter writer, IWorldspaceGetter item)
     {
-        var min = item.ObjectBoundsMin ?? default(P2Float);
+        if ((item.ObjectBoundsMin ?? PresentFields.ZeroOrNone<P2Float>(item)) is not { } min) return;
         using (HeaderExport.Subrecord(writer, new RecordType("NAM0")))
         {
             writer.Write(min.X * 4096f);
@@ -207,7 +207,7 @@ partial class WorldspaceBinaryWriteTranslation
 
     public static partial void WriteBinaryObjectBoundsMaxCustom(MutagenWriter writer, IWorldspaceGetter item)
     {
-        var max = item.ObjectBoundsMax ?? default(P2Float);
+        if ((item.ObjectBoundsMax ?? PresentFields.ZeroOrNone<P2Float>(item)) is not { } max) return;
         using (HeaderExport.Subrecord(writer, new RecordType("NAM9")))
         {
             writer.Write(max.X * 4096f);
