@@ -110,10 +110,13 @@ internal sealed class ListBinaryTranslation<T> : ListBinaryTranslation<MutagenWr
                 reader.Position += reader.MetaData.Constants.SubConstants.HeaderLength; 
             } 
             var startingPos = reader.Position; 
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Item(reader, ret.Count);
             if (transl(reader, nextRecord, out var subIitem)) 
             { 
                 ret.Add(subIitem); 
+                if (ValuePositionRecorder.On) ValuePositionRecorder.End(reader);
             } 
+            else if (ValuePositionRecorder.On) ValuePositionRecorder.Drop();
             if (reader.Position == startingPos) 
             { 
                 throw SubrecordException.Enrich( 
@@ -142,10 +145,13 @@ internal sealed class ListBinaryTranslation<T> : ListBinaryTranslation<MutagenWr
                 reader.Position += reader.MetaData.Constants.SubConstants.HeaderLength; 
             } 
             var startingPos = reader.Position; 
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Item(reader, ret.Count);
             if (transl(reader, nextRecord, out var subIitem, translationParams)) 
             { 
                 ret.Add(subIitem); 
+                if (ValuePositionRecorder.On) ValuePositionRecorder.End(reader);
             } 
+            else if (ValuePositionRecorder.On) ValuePositionRecorder.Drop();
             if (reader.Position == startingPos) 
             { 
                 throw SubrecordException.Enrich( 

@@ -253,6 +253,12 @@ internal static class ValuePositionRecorder
     /// <summary>A list, array or dictionary field is read from here on</summary>
     public static void List<TReader>(TReader frame, string name) where TReader : IBinaryReadStream => Push(frame, NodeKind.List, name, -1);
 
+    /// <summary>
+    /// A further run of a list's items is read from here on (Oblivion's quests of a topic, with another subrecord between
+    /// two runs): its items count on from <paramref name="first"/>
+    /// </summary>
+    public static void ListRun<TReader>(TReader frame, string name, int first) where TReader : IBinaryReadStream => Push(frame, NodeKind.List, name, first);
+
     /// <summary>A list is read from here on whose items the reader computes from their bytes (see the Field overload)</summary>
     public static void List<TReader>(TReader frame, string name, bool converted)
         where TReader : IBinaryReadStream
@@ -401,6 +407,21 @@ internal static class ValuePositionRecorder
         n.Dropped = true;
         n.End = n.Start;
         c.Nodes[i] = n;
+    }
+
+    /// <summary>
+    /// For a hand-written reader that filled up bytes that are too short: what was read from <paramref name="end"/> on (with
+    /// the stream's offset) isn't in the record
+    /// </summary>
+    public static void DropBehind(long end)
+    {
+        if (_current is not { } c) return;
+        for (int i = c.Nodes.Count - 1; i >= 0 && c.Nodes[i].Start >= end; i--)
+        {
+            var n = c.Nodes[i];
+            n.Dropped = true;
+            c.Nodes[i] = n;
+        }
     }
 
     /// <summary>The stored count of the list being read: from <paramref name="start"/> (with the stream's offset) to here</summary>

@@ -18,11 +18,13 @@ partial class DialogTopicBinaryCreateTranslation
     // GREETING: 33 QSTI, a QSTR, 261 QSTI). Each run adds to the list; the generated list read would replace it.
     public static partial void FillBinaryQuestsCustom(MutagenFrame frame, IDialogTopicInternal item, PreviousParse lastParsed)
     {
+        if (ValuePositionRecorder.On) ValuePositionRecorder.ListRun(frame, nameof(item.Quests), item.Quests.Count);
         item.Quests.AddRange(
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IQuestGetter>>.Instance.Parse(
                 reader: frame,
                 triggeringRecord: Mutagen.Bethesda.Oblivion.Internals.RecordTypes.QSTI,
                 transl: FormLinkBinaryTranslation.Instance.Parse));
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
     }
 
     public static partial void CustomBinaryEndImport(MutagenFrame frame, IDialogTopicInternal obj)

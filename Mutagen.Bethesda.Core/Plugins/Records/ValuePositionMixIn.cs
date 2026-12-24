@@ -438,7 +438,7 @@ public static class ValuePositionMixIn
             }
             string path = n.Kind switch
             {
-                ValuePositionRecorder.NodeKind.Item => $"{parentPrefix}[{(n.Name ?? n.Index.ToString())}]",
+                ValuePositionRecorder.NodeKind.Item => $"{parentPrefix}[{(n.Name ?? (n.Index + FirstOf(nodes, n.Parent)).ToString())}]",
                 ValuePositionRecorder.NodeKind.Count => parentPrefix,
                 _ => Join(parentPrefix, n.Name!),
             };
@@ -480,6 +480,10 @@ public static class ValuePositionMixIn
         }
         return new Built(bytes, headerLength, compressed, subrecords, positions, unplaced);
     }
+
+    /// <summary>The index in the list of the first item that a run of it holds: 0 but for a further run (<see cref="ValuePositionRecorder.ListRun"/>)</summary>
+    private static int FirstOf(List<ValuePositionRecorder.Node> nodes, int list) =>
+        list >= 0 && nodes[list].Kind == ValuePositionRecorder.NodeKind.List ? Math.Max(0, nodes[list].Index) : 0;
 
     private static bool IsCompressedHeader(ReadOnlySpan<byte> header)
     {
