@@ -145,6 +145,33 @@ public class Api
         Assert.True(Enums.HasFlag(armor.MajorRecordFlagsRaw, Constants.InitiallyDisabled));
     }
 
+    /// <summary>
+    /// With an enable parent the game doesn't go by an object's own flag, so Fallout 4's, Fallout 3's and New Vegas's Disable()
+    /// changes the parent too. The last two share their classes, and only the record's own FormKeys tell which it is for
+    /// </summary>
+    [Fact]
+    public void DisableWithEnableParent()
+    {
+        var fo4 = new Fallout4.PlacedObject(FormKey.Factory("000800:Mine.esp"), Fallout4.Fallout4Release.Fallout4)
+        {
+            EnableParent = new Fallout4.EnableParent { Reference = FormKey.Factory("1342C6:Fallout4.esm").ToLink<Fallout4.IPlacedGetter>() }
+        };
+        Assert.True(fo4.Disable());
+        Assert.Equal(FormKey.Factory("000014:Fallout4.esm"), fo4.EnableParent.Reference.FormKey);
+        Assert.Equal(Fallout4.EnableParent.Flag.SetEnableStateToOppositeOfParent, fo4.EnableParent.Flags);
+
+        foreach (var (own, player) in new[] { ("084238:FalloutNV.esm", "000014:FalloutNV.esm"), ("000800:Zeta.esm", "000014:Fallout3.esm"), ("000800:Mine.esp", null) })
+        {
+            var older = new Fallout3.PlacedObject(FormKey.Factory(own), Fallout3.Fallout3Release.FalloutNV)
+            {
+                EnableParent = new Fallout3.EnableParent { Reference = FormKey.Factory("000801:Mine.esp").ToLink<Fallout3.IPlacedGetter>() }
+            };
+            Assert.Equal(player != null, older.Disable());
+            Assert.Equal(player != null, Enums.HasFlag(older.MajorRecordFlagsRaw, Constants.InitiallyDisabled));
+            Assert.Equal(FormKey.Factory(player ?? "000801:Mine.esp"), older.EnableParent.Reference.FormKey);
+        }
+    }
+
 
     [Fact]
     public static void FormLink()

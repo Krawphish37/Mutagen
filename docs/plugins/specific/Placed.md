@@ -175,12 +175,52 @@ foreach (var placedContext in loadOrder.PriorityOrder.PlacedObject().WinningCont
 
 ## Disabling Placed Records
 
-Mutagen provides an extension method for safely disabling placed records using the standard "undelete and disable" procedure:
+An object with an `EnableParent` takes that parent's state, or the opposite of it, once the game has loaded it. Its own `InitiallyDisabled` flag counts for nothing then. So disabling such an object also takes another enable parent: the player, with "opposite of the parent" set, is always on and keeps the object off.
+
+=== "Skyrim"
+    ```cs
+    IPlaced placed = ...;
+
+    // The standard "undelete and disable" procedure: the flag, the enable parent, and a Z position of -30000
+    placed.Disable(IPlaced.DisableType.SafeDisable);
+
+    // The same without the Z position
+    placed.Disable(IPlaced.DisableType.DisableWithoutZOffset);
+
+    // Only the flag. An object with an enable parent still follows that parent
+    placed.Disable();
+    ```
+=== "Fallout 4, Fallout 3 and New Vegas"
+    ```cs
+    IPlaced placed = ...;
+
+    // The flag, and the enable parent where the object has one. The position stays as it is
+    placed.Disable();
+    ```
+=== "Starfield and Oblivion"
+    ```cs
+    IPlaced placed = ...;
+
+    // Only the flag. Change the enable parent of an object that has one yourself
+    placed.Disable();
+    ```
+
+`Disable` answers `false`, and changes nothing, for a deleted record. In Fallout 3 and New Vegas it also does so for an object with an enable parent when neither the object's `FormKey` nor any of its links names a plugin of one of the two games: they share their classes, and the player's `FormKey` differs.
+
+!!! warning "Taking the Deleted Flag Off"
+    A deleted record often holds no position. When you set `IsDeleted` to `false` on one, give it the position and rotation of the version it overrides, too. Fallout 4 doesn't fall back on them by itself: the object would stand at 0, 0, 0 of its cell.
+
+## Linked References
+
+An entry of `LinkedReferences` is a keyword and the object it links to: the keyword goes into `KeywordOrReference`, the object into `Reference`. For a link without a keyword leave `KeywordOrReference` null and set `Reference` alone. `KeywordOrReference` holds the object itself only in the oldest records of Skyrim, whose entries have no second link.
 
 ```cs
-IPlaced placed = ...;
-
-placed.Disable();
+placedObject.LinkedReferences.Add(new LinkedReferences
+{
+    Reference = target.ToLink<IPlacedGetter>()
+});
 ```
 
-This handles the details of setting the `InitiallyDisabled` flag, adjusting the Z position, and configuring the enable parent to keep the record properly disabled.
+## Linked Rooms
+
+`LinkedRooms` on a room marker (Skyrim, Fallout 4, Fallout 3 and New Vegas) joins several markers into one set. One room of each set is its master, and the others join that one. The mark for it is the value 1 in `Unknown`: in Fallout3.esm each of the 105 sets has exactly one such room, in Fallout4.esm 321 of 323, in Skyrim.esm 633 of 643. Set it on one room of every set you make, since nothing else says which one it is.
