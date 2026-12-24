@@ -134,6 +134,18 @@ public class StoryRecordWritingTests
     }
 
     [Fact]
+    public void Fallout4_CollectionWithoutALargestNumber_HasItsNumberToo()
+    {
+        var mod = new F4.Fallout4Mod(TestConstants.PluginModKey, F4.Fallout4Release.Fallout4);
+        mod.Quests.AddNew().Aliases =
+        [
+            new F4.QuestCollectionAlias { Collection = { new F4.CollectionAlias { AliasID = 1 } } },
+            new F4.QuestReferenceAlias { ID = 1 },
+        ];
+        Count(mod, "ALMI", 0).ShouldBe(1);
+    }
+
+    [Fact]
     public void ButtonActionAndRank_BeginOrEndWithoutAValueToo()
     {
         var fallout3 = new F3.Fallout3Mod(TestConstants.PluginModKey, F3.Fallout3Release.FalloutNV);
