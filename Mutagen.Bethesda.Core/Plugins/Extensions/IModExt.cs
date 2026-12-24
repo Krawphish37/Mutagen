@@ -4,7 +4,6 @@ using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Parameters;
 using Mutagen.Bethesda.Plugins.Exceptions;
-using Mutagen.Bethesda.Plugins.Internals;
 using Mutagen.Bethesda.Plugins.Masters;
 using Mutagen.Bethesda.Plugins.Meta;
 using Mutagen.Bethesda.Plugins.Records;
@@ -154,7 +153,7 @@ public static class IModExt
         // on a condition (Oblivion, Fallout 3, New Vegas) counts by the mod's list, is written as it is, and is read back as a link.
         // Not in Starfield, which has no such numbers and would ask for the size of a master that nothing uses
         var listed = mod.MasterReferences.Where(x => x.Master != oldModKey && x.Master != newModKey).ToArray();
-        var writesListed = listed.Length > 0 && !GameConstants.Get(mod.GameRelease).SeparateMasterLoadOrders;
+        var leading = GameConstants.Get(mod.GameRelease).SeparateMasterLoadOrders ? null : listed.Select(x => x.Master).ToArray();
         Write();
         // A text written in another language than its own is listed too, whole
         var letterLost = report.Texts.Any(x => x.Written.Length > 0 && x.Written != x.Text);
@@ -166,8 +165,7 @@ public static class IModExt
         {
             FileSystem = fileSystem,
             MasterFlagsLookup = masterFlagsLookup,
-            MastersContentCustomOverride = writesListed ? WithListed : null,
-            MastersListOrdering = writesListed ? new MastersListOrderingEnumOption { Option = MastersListOrderingOption.NoCheck } : null,
+            LeadingMasters = leading,
             UnencodableText = UnencodableTextOption.List,
             UnencodableTextReport = report,
             Encodings = encodings,
@@ -177,14 +175,6 @@ public static class IModExt
                 : null,
             TextLanguages = languages
         });
-
-        IReadOnlyCollection<ModKey> WithListed(IReadOnlyCollection<ModKey> used)
-        {
-            var added = used.Where(x => listed.All(l => l.Master != x)).Order(ModKey.AlphabeticalAndMastersFirst);
-            var all = listed.Select(x => x.Master).Concat(added).ToArray();
-            // More than a file can list, but those in use may fit
-            return all.Length <= Constants.PluginMasterLimit ? all : used.Order(ModKey.AlphabeticalAndMastersFirst).ToArray();
-        }
 
         // Rename mod file
         var newModPath = new ModPath(newModKey, fileSystem.Path.Combine(fileSystemRoot, newModKey.FileName.String));
@@ -222,7 +212,7 @@ public static class IModExt
             }
         });
 
-        // Where the file has the masters in use alone, sorted by name, the copy gets its list here
+        // Where the file's list is another (Starfield), the copy gets its own here
         var masters = duplicateInto.ModHeader.MasterReferences;
         var added = masters.Where(x => listed.All(l => l.Master != x.Master));
         masters.SetTo(listed.Select(x => x.DeepCopy()).Concat(added).ToArray());

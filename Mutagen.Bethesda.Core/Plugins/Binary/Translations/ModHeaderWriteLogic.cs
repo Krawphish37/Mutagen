@@ -285,6 +285,11 @@ internal sealed class ModHeaderWriteLogic
             modKeysList = _params.MastersContentCustomOverride(modKeysList).ToList();
             SortMasters(modKeysList);
         }
+        if (_params.LeadingMasters is { } leading)
+        {
+            var led = leading.Concat(modKeysList.Where(m => !leading.Contains(m))).ToList();
+            if (led.Count <= Constants.PluginMasterLimit) modKeysList = led;
+        }
         if (readUnder != null && _params.MastersListOrdering == null)
         {
             modKeysList = readUnder.Where(modKeysList.Contains).Concat(modKeysList.Where(m => !readUnder.Contains(m))).ToList();

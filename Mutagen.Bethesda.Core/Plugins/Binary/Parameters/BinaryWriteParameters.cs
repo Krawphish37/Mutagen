@@ -92,6 +92,12 @@ public sealed record BinaryWriteParameters
 
     /// <summary>Filled by the write with the languages its texts are marked with (IModExt.Duplicate)</summary>
     internal System.Collections.Concurrent.ConcurrentDictionary<Language, byte>? TextLanguages { get; init; }
+
+    /// <summary>
+    /// Masters that the list starts with, used or not, in this order; the others in use stand behind them (IModExt.Duplicate).
+    /// Left aside when the list would be too long for a file
+    /// </summary>
+    internal IReadOnlyList<ModKey>? LeadingMasters { get; init; }
         
     /// <summary>
     /// If writing a localizable mod that has localization off, which language to output as the embedded strings.
