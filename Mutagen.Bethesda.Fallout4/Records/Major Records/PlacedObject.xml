@@ -42,7 +42,7 @@
       <ByteArray name="XWCN" recordType="XWCN" binary="Custom" binaryOverlay="Normal" />
       <RefDirect name="WaterVelocity" refName="WaterVelocity" />
       <FormLink name="AcousticRestriction" refName="PlacedObject" recordType="XASP" />
-      <Bool name="IsActivationPoint" boolAsMarker="XATP" />
+      <Bool name="IsAttachPoint" boolAsMarker="XATP" />
       <UInt32 name="AmmoCount" recordType="XAMC" />
       <Bool name="IsLinkedRefTransient" boolAsMarker="XLKT" />
       <FormLink name="Layer" recordType="XLYR" refName="Layer" />

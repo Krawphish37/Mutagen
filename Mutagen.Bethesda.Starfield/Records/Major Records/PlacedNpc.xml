@@ -38,7 +38,7 @@
       <P3Float name="RagdollBipedRotation" recordType="XRGB" />
       <Percent name="Health" recordType="XHLT" />
       <RefDirect name="EnableParent" refName="EnableParent" />
-      <Bool name="IsActivationPoint" boolAsMarker="XATP" />
+      <Bool name="IsAttachPoint" boolAsMarker="XATP" />
       <Float name="Scale" recordType="XSCL" />
       <Data>
         <Fields>

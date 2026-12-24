@@ -104,7 +104,7 @@
       <RefList name="Traversals" refName="TraversalReference" recordType="XTV2" binary="Custom" fills="Traversals,NumTraversalFluffBytes" />
       <UInt32 name="NumTraversalFluffBytes" binary="NoGeneration" layoutEncoding="trailingZeroCount" layoutSubrecord="XTV2" layoutOffset="after:Traversals" />
       <RefDirect name="NavigationDoorLink" refName="NavigationDoorLink" />
-      <Bool name="IsActivationPoint" boolAsMarker="XATP" />
+      <Bool name="IsAttachPoint" boolAsMarker="XATP" />
       <Float name="Scale" recordType="XSCL" />
       <Bool name="OpenByDefault" boolAsMarker="ONAM" />
       <Data>

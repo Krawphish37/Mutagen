@@ -14,7 +14,7 @@
       <Percent name="Health" recordType="XHLT" />
       <RefList name="LinkedReferences" refName="LinkedReferences" />
       <RefDirect name="ActivateParents" refName="ActivateParents" />
-      <Bool name="IsActivationPoint" boolAsMarker="XATP" />
+      <Bool name="IsAttachPoint" boolAsMarker="XATP" />
       <Bool name="IsLinkedRefTransient" boolAsMarker="XLKT" />
       <FormLink name="ReferenceGroup" recordType="XRFG" refName="ReferenceGroup" />
       <FormLink name="Layer" recordType="XLYR" refName="Layer" />
