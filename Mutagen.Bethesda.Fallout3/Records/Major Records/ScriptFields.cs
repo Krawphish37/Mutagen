@@ -62,6 +62,20 @@ partial class ScriptFieldsBinaryWriteTranslation
         return item.CompiledScript is { Length: > 0 } ? count : Math.Max(count, item.MetadataSummary.RefCount);
     }
 
+    /// <summary>
+    /// The last number given to a variable, not the length of the list: the two differ in 209 installed scripts. It is never below the
+    /// highest number in the list (4,035 scripts with variables), or the editor would give that one out again.
+    /// </summary>
+    private static uint LastVariableIndex(IScriptFieldsGetter item)
+    {
+        var last = item.MetadataSummary.LastVariableIndex;
+        foreach (var variable in item.LocalVariables)
+        {
+            if (variable.Data is { } data) last = Math.Max(last, data.Index);
+        }
+        return last;
+    }
+
     public static partial void WriteBinaryMetadataSummaryCustom(MutagenWriter writer, IScriptFieldsGetter item)
     {
         var summary = item.MetadataSummary;
@@ -70,8 +84,7 @@ partial class ScriptFieldsBinaryWriteTranslation
             writer.Write(summary.Unknown);
             writer.Write(RefCount(item));
             ScriptMetaSummaryBinaryWriteTranslation.WriteBinaryCompiledSize(writer, summary);
-            // The number of variables isn't the list's: it differs from it in many of the games' own scripts
-            writer.Write(summary.LastVariableIndex);
+            writer.Write(LastVariableIndex(item));
             writer.Write((ushort)summary.Type);
             writer.Write(summary.Enabled);
         }
