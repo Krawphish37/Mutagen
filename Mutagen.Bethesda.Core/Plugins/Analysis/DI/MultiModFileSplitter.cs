@@ -276,39 +276,59 @@ public class MultiModFileSplitter : IMultiModFileSplitter
         var stack = new Stack<FormKey>();
         var clusters = new List<HashSet<FormKey>>();
 
-        void StrongConnect(FormKey node)
+        // A stack of its own, not calls of itself: a chain of links can be as long as the mod has records, and a stack that runs
+        // over ends the program (GoodneighborExpanded.esp)
+        var visiting = new Stack<(FormKey Node, IEnumerator<FormKey> Neighbors)>();
+
+        void Visit(FormKey node)
         {
             visitOrderByKey[node] = nextVisitOrder;
             lowLinkByKey[node] = nextVisitOrder;
             nextVisitOrder++;
             stack.Push(node);
             onStack.Add(node);
+            visiting.Push((node, adjacency[node].GetEnumerator()));
+        }
 
-            foreach (var neighbor in adjacency.GetOrAdd(node))
+        void StrongConnect(FormKey start)
+        {
+            Visit(start);
+            while (visiting.TryPeek(out var current))
             {
-                if (!visitOrderByKey.TryGetValue(neighbor, out var neighborVisitOrder))
+                var node = current.Node;
+                if (current.Neighbors.MoveNext())
                 {
-                    StrongConnect(neighbor);
-                    lowLinkByKey[node] = Math.Min(lowLinkByKey[node], lowLinkByKey[neighbor]);
+                    var neighbor = current.Neighbors.Current;
+                    if (!visitOrderByKey.TryGetValue(neighbor, out var neighborVisitOrder))
+                    {
+                        Visit(neighbor);
+                    }
+                    else if (onStack.Contains(neighbor))
+                    {
+                        lowLinkByKey[node] = Math.Min(lowLinkByKey[node], neighborVisitOrder);
+                    }
+                    continue;
                 }
-                else if (onStack.Contains(neighbor))
-                {
-                    lowLinkByKey[node] = Math.Min(lowLinkByKey[node], neighborVisitOrder);
-                }
-            }
 
-            if (lowLinkByKey[node] == visitOrderByKey[node])
-            {
-                var cluster = new HashSet<FormKey>();
-                FormKey popped;
-                do
+                visiting.Pop();
+                if (visiting.TryPeek(out var from))
                 {
-                    popped = stack.Pop();
-                    onStack.Remove(popped);
-                    cluster.Add(popped);
+                    lowLinkByKey[from.Node] = Math.Min(lowLinkByKey[from.Node], lowLinkByKey[node]);
                 }
-                while (!popped.Equals(node));
-                clusters.Add(cluster);
+
+                if (lowLinkByKey[node] == visitOrderByKey[node])
+                {
+                    var cluster = new HashSet<FormKey>();
+                    FormKey popped;
+                    do
+                    {
+                        popped = stack.Pop();
+                        onStack.Remove(popped);
+                        cluster.Add(popped);
+                    }
+                    while (!popped.Equals(node));
+                    clusters.Add(cluster);
+                }
             }
         }
 

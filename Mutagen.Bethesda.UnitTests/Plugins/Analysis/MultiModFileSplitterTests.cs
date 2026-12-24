@@ -836,4 +836,55 @@ public class MultiModFileSplitterTests
             topic.Responses[2].PreviousDialog.FormKey.ShouldBe(topic.Responses[1].FormKey);
         }
     }
+
+    // A stack overflow would end the test run
+    [Fact]
+    public void Split_LongChainOfLinks()
+    {
+        const int Count = 20_000;
+        var inputMod = new SkyrimMod(new ModKey("Input", ModType.Plugin), SkyrimRelease.SkyrimSE);
+        var lists = Enumerable.Range(0, Count).Select(_ => inputMod.FormLists.AddNew()).ToArray();
+        for (var i = 0; i + 1 < Count; i++)
+        {
+            lists[i].Items.Add(lists[i + 1]);
+        }
+        for (var i = 0; i < 4; i++)
+        {
+            inputMod.FormLists.AddNew().Items.Add(new FormKey(new ModKey($"Other_{i}", ModType.Plugin), 0x800));
+        }
+
+        var outputList = new MultiModFileSplitter().Split<ISkyrimMod, ISkyrimModGetter>(inputMod, 3);
+
+        outputList.Count.ShouldBe(2);
+        outputList.Sum(m => m.FormLists.Count).ShouldBe(Count + 4);
+    }
+
+    // Records that link to each other in a ring stay together, and what they link to goes before them
+    [Fact]
+    public void Split_RingsOfLinks_StayTogether()
+    {
+        var inputMod = new SkyrimMod(new ModKey("Input", ModType.Plugin), SkyrimRelease.SkyrimSE);
+        var rings = Enumerable.Range(0, 3)
+            .Select(_ => Enumerable.Range(0, 4).Select(_ => inputMod.FormLists.AddNew()).ToArray())
+            .ToArray();
+        for (var r = 0; r < rings.Length; r++)
+        {
+            for (var i = 0; i < 4; i++)
+            {
+                rings[r][i].Items.Add(rings[r][(i + 1) % 4]);
+            }
+            rings[r][2].Items.Add(new FormKey(new ModKey($"Other_{r}", ModType.Plugin), 0x800));
+            rings[r][3].Items.Add(new FormKey(new ModKey($"Another_{r}", ModType.Plugin), 0x800));
+            if (r > 0) rings[r][1].Items.Add(rings[r - 1][3]);
+        }
+
+        var outputList = new MultiModFileSplitter().Split<ISkyrimMod, ISkyrimModGetter>(inputMod, 3);
+
+        outputList.Count.ShouldBe(3);
+        for (var r = 0; r < rings.Length; r++)
+        {
+            outputList[r].FormLists.Select(x => x.FormKey.ID).ShouldBe(rings[r].Select(x => x.FormKey.ID), ignoreOrder: true);
+            outputList[r].FormLists.ShouldAllBe(x => x.FormKey.ModKey == outputList[r].ModKey);
+        }
+    }
 }
