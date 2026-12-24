@@ -15,6 +15,10 @@ public class BreakBinaryTranslationGeneration : BinaryTranslationGeneration
     {
         var breakType = typeGen as BreakType;
         if (breakType == null) return;
+        if (VersioningModule.NewEndsAt(objGen) != null)
+        {
+            throw new NotImplementedException($"{objGen.Name}: newEndsHere is for an object that is read as one subrecord");
+        }
         sb.AppendLine($"if (dataFrame.Complete)");
         using (sb.CurlyBrace())
         {

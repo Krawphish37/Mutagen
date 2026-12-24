@@ -17,6 +17,12 @@ public class BreakType : TypeGeneration
 
     public int Index;
 
+    /// <summary>
+    /// An object made in code ends here (xml newEndsHere="true"), because the records of the game do: what stands behind
+    /// the break is written once something is set there
+    /// </summary>
+    public bool NewEndsHere;
+
     public BreakType()
     {
         IntegrateField = false;

@@ -148,6 +148,20 @@ public class BreakMarkTests
         weather.NAM0DataTypeState.ShouldBe(default);
     }
 
+    /// <summary>newEndsHere: made in code, and cleared, an object is as short as the records of its game</summary>
+    [Fact]
+    public void NewObjectEndsWhereTheRecordsOfTheGameEnd()
+    {
+        var reflection = new SK.WaterReflection();
+        reflection.Versioning.ShouldBe(SK.WaterReflection.VersioningBreaks.Break0);
+
+        reflection.Type = SK.WaterReflection.Flag.Refraction;
+        reflection.Versioning.ShouldBe(default);
+
+        ((Noggog.IClearable)reflection).Clear();
+        reflection.Versioning.ShouldBe(SK.WaterReflection.VersioningBreaks.Break0);
+    }
+
     [Fact]
     public void OblivionWaterDamageDoesNotCountAndCombatStyleFlagsDo()
     {

@@ -26,6 +26,13 @@ public class VersioningModule : GenerationModule
         return string.Join(" | ", Enumerable.Range(index, Math.Max(1, count - index)).Select(i => $"{objName}.{VersioningEnumName}.Break{i}"));
     }
 
+    /// <summary>The breaks set on an object made in code, null where it goes on to the end</summary>
+    public static string? NewEndsAt(ObjectGeneration obj)
+    {
+        var index = obj.Fields.OfType<BreakType>().ToList().FindIndex(b => b.NewEndsHere);
+        return index == -1 ? null : BreaksFrom(obj, obj.ObjectName, index);
+    }
+
     public override async Task LoadWrapup(ObjectGeneration obj)
     {
         await base.LoadWrapup(obj);
@@ -38,6 +45,11 @@ public class VersioningModule : GenerationModule
             elem.Add(new XAttribute(Loqui.Generation.Constants.NULLABLE, "false"));
             // The property itself is written by BreakMarks
             elem.Add(new XAttribute("generateClassMembers", "false"));
+            // Clear gives what a new object has
+            if (NewEndsAt(obj) is { } start)
+            {
+                elem.Add(new XAttribute("default", start));
+            }
             var gen = await obj.LoadField(elem, requireName: true, add: false);
             if (gen.Failed) throw new ArgumentException();
             gen.Value.SetObjectGeneration(obj, setDefaults: true);
@@ -78,7 +90,8 @@ public class VersioningModule : GenerationModule
             sb,
             enumType: $"{obj.ObjectName}.{VersioningEnumName}",
             propertyName: VersioningFieldName,
-            fields: BreakMarks.FieldsBehindBreaks(obj));
+            fields: BreakMarks.FieldsBehindBreaks(obj),
+            initial: NewEndsAt(obj));
     }
 
     public override async Task PostLoad(ObjectGeneration obj)
@@ -97,6 +110,10 @@ public class VersioningModule : GenerationModule
     public override async Task PostFieldLoad(ObjectGeneration obj, TypeGeneration field, XElement node)
     {
         await base.PostFieldLoad(obj, field, node);
+        if (field is BreakType breakType)
+        {
+            breakType.NewEndsHere = node.GetAttribute("newEndsHere", false);
+        }
         var data = field.GetFieldData();
         var customVersion = node.Elements(XName.Get("CustomVersion", LoquiGenerator.Namespace)).FirstOrDefault();
         if (customVersion != null)

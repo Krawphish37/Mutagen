@@ -65,13 +65,23 @@ public static class BreakMarks
         StructuredStringBuilder sb,
         string enumType,
         string propertyName,
-        IReadOnlyList<FieldBehindBreaks> fields)
+        IReadOnlyList<FieldBehindBreaks> fields,
+        string? initial = null)
     {
         // What a hand-written step reads can't be seen from here: the class can say so in a partial method
         var byHand = fields.Any(f => f.HandRead);
         using var region = sb.Region(propertyName, appendExtraLine: false);
         sb.AppendLine("[DebuggerBrowsable(DebuggerBrowsableState.Never)]");
-        sb.AppendLine($"private {enumType} _{propertyName};");
+        if (initial != null)
+        {
+            sb.AppendLine($"private {enumType} _{propertyName} = {propertyName}Default;");
+            sb.AppendLine("/// <summary>What an object made in code has: the records of the game end there</summary>");
+            sb.AppendLine($"public static readonly {enumType} {propertyName}Default = {initial};");
+        }
+        else
+        {
+            sb.AppendLine($"private {enumType} _{propertyName};");
+        }
         sb.AppendLine("/// <summary>");
         sb.AppendLine("/// Where the data this was read from ended: a break it didn't reach is set, and nothing behind it is written.<br/>");
         sb.AppendLine("/// A break that something has been set behind is never among them.");

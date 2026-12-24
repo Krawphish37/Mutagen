@@ -911,6 +911,14 @@
         </xs:documentation>
       </xs:annotation>
     </xs:attribute>
+    <xs:attribute name="newEndsHere" type="xs:boolean" >
+      <xs:annotation>
+        <xs:documentation>
+          Only for a Break of an object. One made in code ends here, as the game's records do, and goes on only when a field
+          behind the break is set. One that is read keeps the length it was read with.
+        </xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
   </xs:complexType>
 
   <xs:complexType name="ZeroType">

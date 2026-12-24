@@ -3,7 +3,8 @@
   <Object name="WaterReflection" objType="Subrecord" recordType="XPWR">
     <Fields>
       <FormLink name="Water" refName="PlacedObject" />
-      <Break />
+      <!-- All 1,402 in Skyrim's plugins end here; the type belongs to Fallout 3 and New Vegas, whose 9,848 all have it -->
+      <Break newEndsHere="true" />
       <Enum name="Type" enumName="WaterReflection.Flag" byteLength="4" />
     </Fields>
   </Object>

@@ -847,6 +847,10 @@ public class PluginTranslationModule : BinaryTranslationModule
                                 sb.AppendLine($"item.{VersioningModule.VersioningFieldName} |= {VersioningModule.BreaksFrom(obj, obj.Name, breakIndex++)};");
                                 sb.AppendLine("return;");
                             }
+                            if (VersioningModule.NewEndsAt(obj) != null)
+                            {
+                                sb.AppendLine($"item.{VersioningModule.VersioningFieldName} &= ~{obj.Name}.{VersioningModule.VersioningEnumName}.Break{breakIndex - 1};");
+                            }
                             continue;
                         }
                         await GenerateFillSnippet(obj, sb, field, generator, "frame");
