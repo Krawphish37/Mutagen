@@ -68,7 +68,8 @@
       <UInt8 name="PrecipitationEndFadeOut" />
       <UInt8 name="ThunderLightningBeginFadeIn" />
       <UInt8 name="ThunderLightningEndFadeOut" />
-      <UInt8 name="ThunderLightningFrequency" />
+      <!-- The higher, the rarer: 15 to 188 on the storms, 255 on 25 of the 40 weathers and 0 on none. The later games take a random number modulo this one -->
+      <UInt8 name="ThunderLightningFrequency" default="byte.MaxValue" />
       <Enum name="Classification" enumName="Weather.WeatherClassification" byteLength="1" />
       <Color name="LightningColor" binaryType="NoAlpha" />
     </Fields>
