@@ -16,7 +16,7 @@
       <Int32 name="LastModified" />
       <Int32 name="Unknown" />
       <!-- additive: a children group whose cell is missing ends the list, and the cells behind it are added to those before it -->
-      <RefList name="Cells" refName="Cell" binaryOverlay="Custom" additive="true" />
+      <RefList name="Cells" refName="Cell" binaryOverlay="Custom" additive="true" writeAs="CellsToWrite" />
     </Fields>
   </Object>
   <Object name="Cell" recordType="CELL" baseClass="Fallout3MajorRecord" objType="Record" majorFlag="true" customBinaryEnd="Normal">

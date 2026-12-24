@@ -1,5 +1,6 @@
 ﻿using Shouldly;
 using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Binary.Parameters;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Testing;
@@ -68,9 +69,11 @@ public class AddCellTests
 	}
 
 	[Theory]
-	[InlineData(false)]
-	[InlineData(true)]
-	public void InteriorCellWithoutTheFlagIsWrittenWithIt(bool compressed)
+	[InlineData(false, -1)]
+	[InlineData(true, -1)]
+	[InlineData(false, 1)]
+	[InlineData(true, 1)]
+	public void InteriorCellWithoutTheFlagIsWrittenWithIt(bool compressed, int maxDegreeOfParallelism)
 	{
 		var mod = new SkyrimMod(TestConstants.PluginModKey, SkyrimRelease.SkyrimSE);
 		var cell = new Cell(mod) { Flags = Cell.Flag.HasWater, IsCompressed = compressed };
@@ -82,7 +85,11 @@ public class AddCellTests
 		mod.Cells.Add(block);
 
 		using var stream = new MemoryStream();
-		mod.WriteToBinary(stream);
+		// The writer of one thread is another one than that of several
+		mod.WriteToBinary(stream, new BinaryWriteParameters
+		{
+			Parallel = new ParallelWriteParameters { MaxDegreeOfParallelism = maxDegreeOfParallelism },
+		});
 		cell.Flags.ShouldBe(Cell.Flag.HasWater);
 		using var read = SkyrimMod.CreateFromBinaryOverlay(new MemoryStream(stream.ToArray()), SkyrimRelease.SkyrimSE, mod.ModKey);
 		var written = read.EnumerateMajorRecords<ICellGetter>().ShouldHaveSingleItem();

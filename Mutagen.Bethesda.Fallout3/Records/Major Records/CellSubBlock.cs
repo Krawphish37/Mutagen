@@ -21,3 +21,12 @@ partial class CellSubBlockBinaryOverlay
                 package: _package));
     }
 }
+
+partial class CellSubBlockBinaryWriteTranslation
+{
+    /// <summary>
+    /// The cells as they are written, each with the flag of an indoor cell: only indoor cells stand in a sub-block of this class. The writer
+    /// that uses several threads doesn't come through here and calls <see cref="CellGroupExt.WithInteriorFlag"/> itself
+    /// </summary>
+    internal static IEnumerable<ICellGetter> CellsToWrite(ICellSubBlockGetter item) => item.Cells.Select(cell => cell.WithInteriorFlag());
+}

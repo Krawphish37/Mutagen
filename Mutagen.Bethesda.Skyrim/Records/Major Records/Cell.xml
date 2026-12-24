@@ -16,7 +16,7 @@
       <Int32 name="LastModified" />
       <Int32 name="Unknown" />
       <!-- additive: a children group whose cell is missing ends the list, and the cells behind it are added to those before it -->
-      <RefList name="Cells" refName="Cell" binaryOverlay="Custom" additive="true" />
+      <RefList name="Cells" refName="Cell" binaryOverlay="Custom" additive="true" writeAs="CellsToWrite" />
     </Fields>
   </Object>
   <Object name="Cell" objType="Record" baseClass="SkyrimMajorRecord" recordType="CELL" majorFlag="true" partialForm="true" customBinaryEnd="Normal" resolvedAssets="true">
