@@ -251,6 +251,10 @@ public sealed class StringsWriter : IDisposable
 
         foreach (var language in subLists)
         {
+            // The game finds a text by halving the list of IDs again and again, so they have to stand in rising order. They are given
+            // out in that order, but the records are written in parallel, and a text with a higher one can come in first: each of ten
+            // saves of DLCRobot.esm lost 3 to 120 of its 680 descriptions that way ("LOOKUP FAILED!")
+            var texts = language.Value.OrderBy(x => x.Index).ToArray();
             var encoding = EncodingProvider.GetEncoding(_release, language.Key);
             using var writer = new MutagenWriter(
                 FileSystem.FileStream.New(
@@ -258,12 +262,12 @@ public sealed class StringsWriter : IDisposable
                     FileMode.Create, FileAccess.Write),
                 meta: null!);
             // Write count
-            writer.Write(language.Value.Count);
+            writer.Write(texts.Length);
             // Write filler for length later
             writer.WriteZeros(4);
             // Write Directory
             int size = 0;
-            foreach (var item in language.Value)
+            foreach (var item in texts)
             {
                 writer.Write(item.Index);
                 var strLen = encoding.GetByteCount(item.String);
@@ -288,7 +292,7 @@ public sealed class StringsWriter : IDisposable
             writer.Write(size);
             writer.Position = pos;
             // Write strings
-            foreach (var item in language.Value)
+            foreach (var item in texts)
             {
                 switch (source)
                 {

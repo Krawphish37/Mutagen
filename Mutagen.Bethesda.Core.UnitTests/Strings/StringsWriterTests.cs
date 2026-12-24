@@ -33,6 +33,20 @@ public class StringsWriterTests
         AssertStringInFile(sut, Language.French, StringsSource.IL, "Monde", 3);
     }
 
+    /// <summary>The game finds a text by halving the list of IDs at the head of the file, whatever thread its record was written by</summary>
+    [Theory]
+    [MutagenAutoData]
+    public void IdsRiseWhenRegisteredInParallel(StringsWriter sut)
+    {
+        const int count = 20000;
+        Parallel.For(0, count, i => sut.Register(i.ToString(), Language.English, StringsSource.DL));
+        sut.Dispose();
+        var bytes = sut.FileSystem.File.ReadAllBytes(GetStringPath(sut, Language.English, StringsSource.DL));
+        Enumerable.Range(0, count)
+            .Select(i => BitConverter.ToUInt32(bytes, 8 + i * 8))
+            .ShouldBe(Enumerable.Range(1, count).Select(i => (uint)i));
+    }
+
     public void AssertStringInFile(
         StringsWriter sut,
         Language lang, 
