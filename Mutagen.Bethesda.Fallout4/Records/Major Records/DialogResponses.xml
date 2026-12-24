@@ -49,8 +49,8 @@
           <FormLink name="Sound" refName="SoundDescriptor" />
           <UInt8 name="Unknown" />
           <UInt16 name="InterruptPercentage" binaryOverlay="Custom" />
-          <Int32 name="CameraTargetAlias" />
-          <Int32 name="CameraLocationAlias" />
+          <Int32 name="CameraTargetAlias" default="-1" />
+          <Int32 name="CameraLocationAlias" default="-1" />
         </Fields>
       </Data>
       <String name="Text" recordType="NAM1" translated="IL" nullable="False" />
