@@ -57,7 +57,9 @@
   </Object>
   <Object name="NavmeshPathingCell" enteredBy="NavigationMapInfo.TailParse" objType="Subrecord">
     <Fields>
-      <UInt32 name="Unknown1" />
+      <!-- What kind of parent follows, by the CRC-32 of its class name: PathingCell (A5E9A03C), on every entry of every plugin, as in
+           the navmesh itself (CrcHash) -->
+      <UInt32 name="Unknown1" default="0xA5E9A03C" />
       <!-- A world on every live entry; 38 dead ones of Starfield.esm name 01BE4E, now a cell -->
       <FormLink name="ParentWorld" refName="StarfieldMajorRecord" />
       <!-- One of these follows ParentWorld: ParentCell when ParentWorld is null, else Grid. Read and written by
@@ -68,7 +70,9 @@
   </Object>
   <Object name="LinkedDoor" objType="Subrecord">
     <Fields>
-      <UInt32 name="Type" />
+      <!-- What kind of door follows, by the CRC-32 of its class name: PathingDoor (E48B73F3), on every door of every plugin. 0 means no door, and
+           then the game takes the link behind it for something else -->
+      <UInt32 name="Type" default="0xE48B73F3" />
       <FormLink name="Door" refName="PlacedObject" />
     </Fields>
   </Object>

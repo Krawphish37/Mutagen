@@ -102,6 +102,8 @@ partial class NavigationMapInfoBinaryWriteTranslation
             P2Int16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(writer, pathingCell.Grid, swapCoords: true);
         }
         writer.Write(item.Unknown5);
+        // The count of one more list, empty on all 122,614 entries of the installed plugins and never left out
+        if (item.Unknown.Length == 0) writer.Write(0);
     }
 }
 

@@ -22,13 +22,17 @@
       </List>
       <RefList name="LinkedDoors" refName="LinkedDoor" counterLength="4" />
       <RefDirect name="Island" refName="IslandData" nullable="True" binary="Custom" />
-      <Int32 name="Unknown2" />
+      <!-- What kind of parent follows, by the CRC-32 of its class name: PathingCell (A5E9A03C), on every entry of every plugin, as in
+           the navmesh itself (CrcHash). 0 means no parent, and the game throws out an entry without one -->
+      <Int32 name="Unknown2" default="-1511415748" />
       <RefDirect name="Parent" refName="ANavigationMapInfoParent" binary="Custom" />
     </Fields>
   </Object>
   <Object name="LinkedDoor" objType="Subrecord">
     <Fields>
-      <Int32 name="Unknown" />
+      <!-- What kind of door follows, by the CRC-32 of its class name: PathingDoor (E48B73F3), on every door of every plugin. 0 means no door, and
+           then the game takes the link behind it for something else -->
+      <Int32 name="Unknown" default="-460622861" />
       <FormLink name="Door" refName="PlacedObject" />
     </Fields>
   </Object>

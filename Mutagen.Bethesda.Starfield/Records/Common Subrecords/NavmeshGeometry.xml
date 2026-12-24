@@ -62,7 +62,9 @@
   <Object name="DoorTriangle" objType="Subrecord">
     <Fields>
       <Int16 name="TriangleBeforeDoor" />
-      <Int32 name="Unknown" />
+      <!-- What kind of door follows, by the CRC-32 of its class name: PathingDoor (E48B73F3), on every door of every plugin. 0 means no door, and
+           then the game takes the link behind it for something else -->
+      <Int32 name="Unknown" default="-460622861" />
       <FormLink name="Door" refName="PlacedObject" />
     </Fields>
   </Object>
