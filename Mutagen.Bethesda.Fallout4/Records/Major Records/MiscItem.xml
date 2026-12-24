@@ -22,7 +22,8 @@
         </Fields>
       </Data>
       <RefList name="Components" refName="MiscItemComponent" recordType="CVPA" />
-      <List name="ComponentDisplayIndices" recordType="CDIX">
+      <!-- Written with one number for each of Components (MiscItem.cs) -->
+      <List name="ComponentDisplayIndices" recordType="CDIX" binary="Custom" binaryOverlay="Normal">
         <UInt8 />
       </List>
     </Fields>
