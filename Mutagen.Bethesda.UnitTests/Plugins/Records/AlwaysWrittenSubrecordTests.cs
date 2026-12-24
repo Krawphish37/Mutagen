@@ -10,6 +10,8 @@ using Fallout3PackageEvent = Mutagen.Bethesda.Fallout3.PackageEvent;
 using Fallout3QuestObjective = Mutagen.Bethesda.Fallout3.QuestObjective;
 using Fallout4PackageEvent = Mutagen.Bethesda.Fallout4.PackageEvent;
 using Fallout4QuestObjective = Mutagen.Bethesda.Fallout4.QuestObjective;
+using StarfieldMod = Mutagen.Bethesda.Starfield.StarfieldMod;
+using StarfieldRelease = Mutagen.Bethesda.Starfield.StarfieldRelease;
 
 namespace Mutagen.Bethesda.UnitTests.Plugins.Records;
 
@@ -75,5 +77,24 @@ public class AlwaysWrittenSubrecordTests
         weapon.ObjectTemplates.Add(new());
         Count(mod, "OBTE", 1, 0, 0, 0).ShouldBe(1);
         Count(mod, "STOP").ShouldBe(1);
+    }
+
+    [Theory]
+    [InlineData(0, false, 0)]
+    [InlineData(0, true, 1)]
+    [InlineData(1, false, 1)]
+    [InlineData(1, true, 1)]
+    [InlineData(2, false, 1)]
+    public void StarfieldNpc_ObjectTemplatesEndWithOneStop(int templates, bool marker, int stops)
+    {
+        var mod = new StarfieldMod(TestConstants.PluginModKey, StarfieldRelease.Starfield);
+        var npc = mod.Npcs.AddNew();
+        npc.STOPMarker = marker;
+        npc.ObjectTemplates = [];
+        for (int i = 0; i < templates; i++)
+        {
+            npc.ObjectTemplates.Add(new());
+        }
+        Count(mod, "STOP").ShouldBe(stops);
     }
 }

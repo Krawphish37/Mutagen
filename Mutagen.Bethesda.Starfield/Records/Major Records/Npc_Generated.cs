@@ -9767,7 +9767,7 @@ namespace Mutagen.Bethesda.Starfield
                 });
             BooleanBinaryTranslation<MutagenFrame>.Instance.WriteAsMarker(
                 writer: writer,
-                item: item.STOPMarker,
+                item: item.STOPMarker || item.ObjectTemplates is { Count: > 0 },
                 header: translationParams.ConvertToCustom(RecordTypes.STOP));
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,

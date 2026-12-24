@@ -505,6 +505,13 @@
       <xs:complexContent>
         <xs:extension base="Bool">
           <xs:attribute name="boolAsMarker" type="xs:string" />
+          <xs:attribute name="boolAsMarkerWith" type="xs:string" >
+            <xs:annotation>
+              <xs:documentation>
+                The name of a list of the same object: while it has an entry, the marker is written though the Bool is off
+              </xs:documentation>
+            </xs:annotation>
+          </xs:attribute>
           <xs:attribute name="importantByteLength" type="xs:int" >
             <xs:annotation>
               <xs:documentation>

@@ -84,7 +84,9 @@
           </Direct>
         </Ref>
       </List>
-      <Bool name="STOPMarker" boolAsMarker="STOP" />
+      <!-- The end of the templates: the game steps on until it finds it, so without it everything behind them is lost. All 1,769
+           installed actors with templates have it. 6,462 more have it alone, and 3,993 have neither, so it is a field of its own too -->
+      <Bool name="STOPMarker" boolAsMarker="STOP" boolAsMarkerWith="ObjectTemplates" />
       <FormLink name="Class" refName="Class" recordType="CNAM" />
       <String name="Name" recordType="FULL" translated="Normal" />
       <String name="ShortName" recordType="SHRT" translated="Normal" />

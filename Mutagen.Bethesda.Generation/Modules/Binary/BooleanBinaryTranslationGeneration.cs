@@ -119,7 +119,8 @@ public class BooleanBinaryTranslationGeneration : PrimitiveBinaryTranslationGene
                        $"{this.NamespacePrefix}{GetTranslatorInstance(typeGen, getter: true)}.WriteAsMarker"))
             {
                 args.Add($"writer: {writerAccessor}");
-                args.Add($"item: {ItemWriteAccess(typeGen, itemAccessor)}");
+                var with = b.BoolAsMarkerWith == null ? null : $" || item.{b.BoolAsMarkerWith} is {{ Count: > 0 }}";
+                args.Add($"item: {ItemWriteAccess(typeGen, itemAccessor)}{with}");
                 if (data.RecordType.HasValue
                     && data.HandleTrigger)
                 {
