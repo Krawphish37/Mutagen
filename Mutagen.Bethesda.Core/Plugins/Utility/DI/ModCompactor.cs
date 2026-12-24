@@ -179,6 +179,13 @@ public class ModCompactor : IModCompactor
             );
         }
 
+        // An ID that a link names although the mod has no such record goes last: a record that got it would become what the link means
+        var dangling = mod.EnumerateFormLinks()
+            .Select(x => x.FormKey)
+            .Where(x => x.ModKey == mod.ModKey && !originatingRecords.ContainsKey(x))
+            .ToHashSet();
+        var passedOver = new Queue<FormKey>();
+
         var remapped = new Dictionary<FormKey, FormKey>();
         var nextId = Math.Max(
             mod.GetDefaultInitialNextFormID(),
@@ -189,6 +196,10 @@ public class ModCompactor : IModCompactor
             
             do
             {
+                if (nextId > range.Max && passedOver.TryDequeue(out nextFormKey))
+                {
+                    break;
+                }
                 if (nextId > range.Max)
                 {
                     throw new FormIDCompactionOutOfBoundsException(
@@ -198,7 +209,11 @@ public class ModCompactor : IModCompactor
                     );
                 }
                 nextFormKey = new FormKey(mod.ModKey, nextId++);
-            } while (originatingRecords.ContainsKey(nextFormKey));
+                if (dangling.Contains(nextFormKey))
+                {
+                    passedOver.Enqueue(nextFormKey);
+                }
+            } while (originatingRecords.ContainsKey(nextFormKey) || dangling.Contains(nextFormKey));
 
             remapped.Add(rec.Record.FormKey, nextFormKey);
         }
