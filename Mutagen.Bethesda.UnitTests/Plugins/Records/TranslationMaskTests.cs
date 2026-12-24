@@ -6,6 +6,7 @@ using Mutagen.Bethesda.Testing;
 using Noggog;
 using Noggog.Testing.Extensions;
 using Xunit;
+using SF = Mutagen.Bethesda.Starfield;
 
 namespace Mutagen.Bethesda.UnitTests.Plugins.Records;
 
@@ -289,5 +290,82 @@ public class TranslationMaskTests
         });
         target.Clouds[3].Enabled.ShouldBe(true);
         target.Clouds[3].XSpeed.ShouldBe(1);
+    }
+
+    // Data of a new condition is null: it isn't known of which class it will be
+
+    [Fact]
+    public void CopyInOfAPartIntoANewSkyrimCondition()
+    {
+        var source = new ConditionFloat()
+        {
+            Data = new GetIsIDConditionData()
+            {
+                RunOnType = Condition.RunOnType.Target,
+                RunOnTypeIndex = 7,
+            }
+        };
+        var target = new ConditionFloat();
+        target.DeepCopyIn(source, new ConditionFloat.TranslationMask(defaultOn: false)
+        {
+            Data = new ConditionData.TranslationMask(defaultOn: false) { RunOnType = true }
+        });
+        target.Data.ShouldBeOfType<GetIsIDConditionData>();
+        target.Data.RunOnType.ShouldBe(Condition.RunOnType.Target);
+        target.Data.RunOnTypeIndex.ShouldBe(new GetIsIDConditionData().RunOnTypeIndex);
+    }
+
+    [Fact]
+    public void CopyInOfAPartIntoANewStarfieldCondition()
+    {
+        var source = new SF.ConditionFloat()
+        {
+            Data = new SF.GetIsIDConditionData()
+            {
+                RunOnType = SF.Condition.RunOnType.Target,
+                UseAliases = true,
+            }
+        };
+        var target = new SF.ConditionFloat();
+        SF.ConditionMixIn.DeepCopyIn(target, source, new SF.ConditionFloat.TranslationMask(defaultOn: false)
+        {
+            Data = new SF.ConditionData.TranslationMask(defaultOn: false) { RunOnType = true }
+        });
+        target.Data.ShouldBeOfType<SF.GetIsIDConditionData>();
+        target.Data.RunOnType.ShouldBe(SF.Condition.RunOnType.Target);
+        target.Data.UseAliases.ShouldBeFalse();
+    }
+
+    // The entries of a list are taken as they are, so what their mask has off isn't left off
+
+    [Fact]
+    public void CopyInWithAMaskForAListsEntriesTakesTheWholeSubobject()
+    {
+        var target = GetArmor(health: 10, count: 1);
+        target.DeepCopyIn(new Armor(TestConstants.Form2, SkyrimRelease.SkyrimSE), new Armor.TranslationMask(defaultOn: false)
+        {
+            Destructible = new Destructible.TranslationMask(defaultOn: true)
+            {
+                Stages = new DestructionStage.TranslationMask(defaultOn: true) { Model = false }
+            }
+        });
+        target.Destructible.ShouldBeNull();
+    }
+
+    [Fact]
+    public void CopyInWithAMaskForAListsEntriesInAScriptLeavesNoEmptyScripts()
+    {
+        var target = new Armor(TestConstants.Form1, SkyrimRelease.SkyrimSE)
+        {
+            VirtualMachineAdapter = new VirtualMachineAdapter() { Scripts = { new ScriptEntry() { Name = "Script" } } }
+        };
+        target.DeepCopyIn(new Armor(TestConstants.Form2, SkyrimRelease.SkyrimSE), new Armor.TranslationMask(defaultOn: false)
+        {
+            VirtualMachineAdapter = new VirtualMachineAdapter.TranslationMask(defaultOn: true)
+            {
+                Scripts = new ScriptEntry.TranslationMask(defaultOn: true) { Flags = false }
+            }
+        });
+        target.VirtualMachineAdapter.ShouldBeNull();
     }
 }
