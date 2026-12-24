@@ -71,7 +71,7 @@
       <Int32 name="Unknown" />
       <UInt8 name="BaseVATStoHitChance" />
       <Enum name="AttackAnimation" enumName="WeaponData.AttackAnimationType" byteLength="1" default="WeaponData.AttackAnimationType.Default" />
-      <UInt8 name="NumProjectiles" />
+      <UInt8 name="NumProjectiles" default="1" />
       <UInt8 name="EmbeddedWeaponAV" />
       <Float name="RangeMin" />
       <Float name="RangeMax" />

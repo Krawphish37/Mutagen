@@ -24,7 +24,7 @@
           <Float name="Weight" />
         </Fields>
       </Data>
-      <Float name="FadeValue" recordType="FNAM" nullable="False" />
+      <Float name="FadeValue" recordType="FNAM" nullable="False" default="1" />
       <FormLink name="Sound" refName="SoundDescriptor" recordType="SNAM" />
       <FormLink name="Lens" refName="LensFlare" recordType="LNAM" />
     </Fields>

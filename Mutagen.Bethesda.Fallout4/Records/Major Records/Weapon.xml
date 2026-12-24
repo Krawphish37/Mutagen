@@ -50,7 +50,7 @@
           <Float name="ReloadSpeed" />
           <Float name="Reach" />
           <Float name="MinRange" />
-          <Float name="MaxRange" />
+          <Float name="MaxRange" default="2000" />
           <Float name="AttackDelay" />
           <Float name="Unknown" />
           <Float name="DamageOutOfRangeMult" />
@@ -76,7 +76,7 @@
           <UInt8 name="AccuracyBonus" />
           <Float name="AnimationAttackSeconds" />
           <UInt16 name="Unknown2" />
-          <Float name="ActionPointCost" />
+          <Float name="ActionPointCost" default="20" />
           <Float name="FullPowerSeconds" />
           <Float name="MinPowerPerShot" />
           <Enum name="Stagger" enumName="Stagger" byteLength="4" />
@@ -86,7 +86,7 @@
       <RefDirect name="ExtraData" refName="WeaponExtraData" />
       <Data recordType="CRDT">
         <Fields>
-          <Float name="CritDamageMult" />
+          <Float name="CritDamageMult" default="2" />
           <Float name="CritChargeBonus" />
           <FormLink name="CritEffect" refName="Spell" />
         </Fields>

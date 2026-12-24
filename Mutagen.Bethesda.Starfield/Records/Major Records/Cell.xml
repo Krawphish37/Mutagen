@@ -97,7 +97,7 @@
       <Int32 name="DirectionalRotationZ" />
       <Float name="DirectionalFade" />
       <Float name="FogClipDistance" />
-      <Float name="FogPower" />
+      <Float name="FogPower" default="1" />
       <Color name="FogFarColor" binaryType="Alpha" />
       <Float name="FogMax" />
       <Float name="LightFadeBegin" />
@@ -107,7 +107,7 @@
       <Float name="NearHeightRange" />
       <Color name="ForColorHighNear" binaryType="Alpha" />
       <Color name="ForColorHighFar" binaryType="Alpha" />
-      <Float name="HighDensityScale" />
+      <Float name="HighDensityScale" default="1" />
       <Float name="FogNearScale" />
       <Float name="FogFarScale" />
       <Float name="FogHighNearScale" />

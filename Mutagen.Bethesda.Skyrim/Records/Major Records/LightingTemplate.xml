@@ -13,7 +13,7 @@
           <Int32 name="DirectionalRotationZ" />
           <Float name="DirectionalFade" />
           <Float name="FogClipDistance" />
-          <Float name="FogPower" />
+          <Float name="FogPower" default="1" />
           <RefDirect name="AmbientColors" refName="AmbientColors" />
           <Break />
           <Color name="FogFarColor" binaryType="Alpha" />

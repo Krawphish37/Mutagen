@@ -78,7 +78,7 @@
       <RefDirect name="Level" refName="ANpcLevel" binary="Custom" generateClassMembers="false" byteLength="2" />
       <Int16 name="CalcMinLevel" />
       <Int16 name="CalcMaxLevel" />
-      <Int16 name="SpeedMultiplier" />
+      <Int16 name="SpeedMultiplier" default="100" />
       <Int16 name="DispositionBase" />
       <Enum name="TemplateFlags" enumName="NpcConfiguration.TemplateFlag" byteLength="2" />
       <Int16 name="HealthOffset" />

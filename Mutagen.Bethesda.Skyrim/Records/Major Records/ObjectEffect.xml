@@ -11,7 +11,7 @@
           <Enum name="CastType" enumName="CastType" byteLength="4" />
           <Int32 name="EnchantmentAmount" />
           <Enum name="TargetType" enumName="TargetType" byteLength="4" />
-          <Enum name="EnchantType" enumName="ObjectEffect.EnchantTypeEnum" byteLength="4" />
+          <Enum name="EnchantType" enumName="ObjectEffect.EnchantTypeEnum" byteLength="4" default="ObjectEffect.EnchantTypeEnum.Enchantment" />
           <Float name="ChargeTime" />
           <FormLink name="BaseEnchantment" refName="ObjectEffect" />
           <Break />

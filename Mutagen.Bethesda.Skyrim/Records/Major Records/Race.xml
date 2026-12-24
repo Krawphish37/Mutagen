@@ -45,8 +45,8 @@
           </Dict>
           <Float name="BaseCarryWeight" />
           <Float name="BaseMass" />
-          <Float name="AccelerationRate" />
-          <Float name="DecelerationRate" />
+          <Float name="AccelerationRate" default="1" />
+          <Float name="DecelerationRate" default="1" />
           <Enum name="Size" enumName="Size" byteLength="4" />
           <Enum name="HeadBipedObject" enumName="BipedObject" byteLength="4" default="BipedObject.None" />
           <Enum name="HairBipedObject" enumName="BipedObject" byteLength="4" default="BipedObject.None" />

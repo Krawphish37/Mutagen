@@ -9,10 +9,10 @@
       <Data recordType="DATA" nullable="False">
         <Fields>
           <Enum name="Flags" enumName="Projectile.Flag" byteLength="2" />
-          <Enum name="Type" enumName="Projectile.TypeEnum" byteLength="2" />
+          <Enum name="Type" enumName="Projectile.TypeEnum" byteLength="2" default="Projectile.TypeEnum.Missile" />
           <Float name="Gravity" />
-          <Float name="Speed" />
-          <Float name="Range" />
+          <Float name="Speed" default="1000" />
+          <Float name="Range" default="10000" />
           <FormLink name="Light" refName="Light" />
           <FormLink name="MuzzleFlashLight" refName="Light" />
           <Float name="TracerChance" />

@@ -49,10 +49,10 @@
           <Float name="FogDistanceDayFar" />
           <Float name="FogDistanceNightNear" />
           <Float name="FogDistanceNightFar" />
-          <Float name="FogDistanceDayPower" />
-          <Float name="FogDistanceNightPower" />
-          <Float name="FogDistanceDayMax" />
-          <Float name="FogDistanceNightMax" />
+          <Float name="FogDistanceDayPower" default="1" />
+          <Float name="FogDistanceNightPower" default="1" />
+          <Float name="FogDistanceDayMax" default="1" />
+          <Float name="FogDistanceNightMax" default="1" />
         </Fields>
       </Data>
       <Data>

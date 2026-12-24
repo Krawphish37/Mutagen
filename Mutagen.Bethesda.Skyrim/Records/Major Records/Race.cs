@@ -1,5 +1,6 @@
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Exceptions;
+using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
@@ -14,6 +15,13 @@ public partial class Race
 {
     internal static readonly RecordType NAM2 = new("NAM2");
     public bool ExportingExtraNam2 { get; set; }
+
+    // None of the 240 races at hand holds 0 for either
+    partial void CustomCtor()
+    {
+        this.Height = new GenderedItem<float>(1, 1);
+        this.Weight = new GenderedItem<float>(1, 1);
+    }
 
     [Flags]
     public enum MajorFlag
