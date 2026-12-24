@@ -2620,19 +2620,22 @@ partial class ConditionBinaryWriteTranslation
     public static void CustomStringExports(MutagenWriter writer, IConditionDataGetter obj)
     {
         if (obj is not IConditionParametersGetter parameters) return;
-        if (parameters.StringParameter1 is { } param1)
+        // The four functions that take a text; all 7,440 installed conditions with them have it right behind the CTDA. For such a
+        // parameter Fallout 4 takes the very next subrecord, whatever it is: without a text the next condition would be lost. So an
+        // empty one is written where none is set. Not for the older GetQuestVariable, whose 31 conditions have none (02371E:Skyrim.esm)
+        var one = obj.Function is Condition.Function.GetGraphVariableFloat or Condition.Function.GetGraphVariableInt;
+        var two = obj.Function is Condition.Function.GetVMQuestVariable or Condition.Function.GetVMScriptVariable;
+        WriteText(writer, RecordTypes.CIS1, parameters.StringParameter1, taken: one);
+        WriteText(writer, RecordTypes.CIS2, parameters.StringParameter2, taken: two);
+    }
+
+    // null: no text was set
+    private static void WriteText(MutagenWriter writer, RecordType recordType, string? text, bool taken)
+    {
+        if (text == null && !taken) return;
+        using (HeaderExport.Subrecord(writer, recordType))
         {
-            using (HeaderExport.Subrecord(writer, RecordTypes.CIS1))
-            {
-                StringBinaryTranslation.Instance.Write(writer, param1, StringBinaryType.NullTerminate);
-            }
-        }
-        if (parameters.StringParameter2 is { } param2)
-        {
-            using (HeaderExport.Subrecord(writer, RecordTypes.CIS2))
-            {
-                StringBinaryTranslation.Instance.Write(writer, param2, StringBinaryType.NullTerminate);
-            }
+            StringBinaryTranslation.Instance.Write(writer, text ?? string.Empty, StringBinaryType.NullTerminate);
         }
     }
 

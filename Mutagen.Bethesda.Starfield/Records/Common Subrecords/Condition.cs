@@ -2511,20 +2511,21 @@ partial class ConditionBinaryWriteTranslation
     public static void CustomStringExports(MutagenWriter writer, IConditionDataGetter obj)
     {
         if (obj is not IConditionParametersGetter parameters) return;
-        if (parameters.StringParameter1 is { } param1)
-        {
-            using (HeaderExport.Subrecord(writer, RecordTypes.CIS1))
-            {
-                StringBinaryTranslation.Instance.Write(writer, param1, StringBinaryType.NullTerminate);
-            }
-        }
+        // For a parameter that is a text the game takes the very next subrecord, whatever it is: without one the next condition was
+        // lost. So an empty text is written where none is set; all 827 installed conditions with such a function have theirs. None
+        // is added for another function: a counted list loses its last condition for it
+        var paramTypes = Condition.GetParameterTypes(obj.Function);
+        WriteText(writer, RecordTypes.CIS1, parameters.StringParameter1, taken: paramTypes.First == Condition.ParameterType.String);
+        WriteText(writer, RecordTypes.CIS2, parameters.StringParameter2, taken: paramTypes.Second == Condition.ParameterType.String);
+    }
 
-        if (parameters.StringParameter2 is { } param2)
+    // null: no text was set
+    private static void WriteText(MutagenWriter writer, RecordType recordType, string? text, bool taken)
+    {
+        if (text == null && !taken) return;
+        using (HeaderExport.Subrecord(writer, recordType))
         {
-            using (HeaderExport.Subrecord(writer, RecordTypes.CIS2))
-            {
-                StringBinaryTranslation.Instance.Write(writer, param2, StringBinaryType.NullTerminate);
-            }
+            StringBinaryTranslation.Instance.Write(writer, text ?? string.Empty, StringBinaryType.NullTerminate);
         }
     }
 
