@@ -9,7 +9,8 @@
       <AssetLink name="ParticlePaletteTexture" recordType="NAM9" assetType="SkyrimTexture" />
       <Data>
         <Fields>
-          <UInt8 name="Unknown" />
+          <!-- By hand, as Flags: on the shaders that end before Flags this byte is the flags (see EffectShader.cs) -->
+          <UInt8 name="Unknown" binary="Custom" byteLength="1" />
           <ByteArray name="Unknown2" byteLength="3" nullable="False" />
           <Enum name="MembraneSourceBlendMode" enumName="EffectShader.BlendMode" default="BlendMode.SourceAlpha" />
           <Enum name="MembraneBlendOperation" enumName="EffectShader.BlendOperation" default="BlendOperation.Add" />
@@ -111,11 +112,14 @@
           <UInt32 name="ParticleAnimatedLoopStartVariation" />
           <UInt32 name="ParticleAnimatedFrameCount" />
           <UInt32 name="ParticleAnimatedFrameCountVariation" />
-          <Enum name="Flags" enumName="EffectShader.Flag" />
+          <Enum name="Flags" enumName="EffectShader.Flag" binary="Custom" byteLength="4" />
           <Float name="FillTextureScaleU" default="1" />
           <Float name="FillTextureScaleV" default="1" />
           <Break />
-          <UInt32 name="SceneGraphEmitDepthLimit" />
+          <!-- 2 bytes: 27 of the 34 shaders that hold something here have 0 in them and only the 2 bytes behind set
+               (050F02:Skyrim.esm: 00 00 E5 3E), the other 7 hold 5, 6 or 50 and 0 behind -->
+          <UInt16 name="SceneGraphEmitDepthLimit" />
+          <ByteArray name="Unknown3" byteLength="2" nullable="False" />
         </Fields>
       </Data>
     </Fields>
