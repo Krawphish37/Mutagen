@@ -314,7 +314,9 @@ public sealed class TranslatedString : ITranslatedString, IEquatable<TranslatedS
             if (_localization == null)
             {
                 if (language == TargetLanguage
-                    && !UsingLocalizationDictionary)
+                    && !UsingLocalizationDictionary
+                    // Set to null, it is taken out, and that has to be known when another language gets a text (IsTakenOut)
+                    && str != null)
                 {
                     _directString = str;
                     return;

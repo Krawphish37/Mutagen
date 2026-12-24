@@ -1,6 +1,7 @@
 using System.IO.Abstractions;
 using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Parameters;
+using Mutagen.Bethesda.Plugins.Binary.Translations;
 using Mutagen.Bethesda.Plugins.Cache;
 using Mutagen.Bethesda.Plugins.Cache.Internals;
 using Mutagen.Bethesda.Plugins.Masters;
@@ -88,6 +89,9 @@ public sealed class ParsingMeta
 
     public Language TranslatedTargetLanguage { get; set; } = TranslatedString.DefaultLanguage;
 
+    /// <summary>The languages of the single texts, where the file read is IModExt.Duplicate's own</summary>
+    internal TextLanguageMarks? TextLanguageMarks { get; set; }
+
     public bool ThrowOnUnknown { get; set; }
 
     /// <summary>The subrecord types the game's definitions name (<see cref="Mutagen.Bethesda.Plugins.Records.ForeignSubrecords"/>)</summary>
@@ -139,6 +143,7 @@ public sealed class ParsingMeta
     private void Absorb(StringsReadParameters? stringsReadParameters)
     {
         if (stringsReadParameters == null) return;
+        TextLanguageMarks = stringsReadParameters.TextLanguageMarks;
         if (stringsReadParameters.TargetLanguage != null)
         {
             TranslatedTargetLanguage = stringsReadParameters.TargetLanguage.Value;

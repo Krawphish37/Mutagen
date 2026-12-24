@@ -839,6 +839,7 @@
         <Compile Include="Plugins\Binary\Processing\BinaryFileProcessor.cs" />
         <Compile Include="Plugins\Binary\Translations\BinaryStringUtility.cs" />
         <Compile Include="Plugins\Binary\Translations\UnencodableText.cs" />
+        <Compile Include="Plugins\Binary\Translations\TextLanguageMarks.cs" />
         <Compile Include="Plugins\Binary\Overlay\WorldspaceChildrenScan.cs" />
         <Compile Include="Plugins\Binary\Overlay\CellChildrenGroups.cs" />
         <Compile Include="Plugins\Internals\Constants.cs" />

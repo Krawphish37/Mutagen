@@ -128,7 +128,8 @@ public sealed class StringBinaryTranslation
             if (eager)
             {
                 // Default lookup is eager
-                return reader.MetaData.StringsLookup.CreateString(source, key, reader.MetaData.TranslatedTargetLanguage);
+                var language = reader.MetaData.TranslatedTargetLanguage;
+                return reader.MetaData.StringsLookup.CreateString(source, key, reader.MetaData.TextLanguageMarks?.Get(source, key, language) ?? language);
             }
             else
             {
@@ -144,7 +145,7 @@ public sealed class StringBinaryTranslation
         else
         {
             // In the language it was read in, so a write can use that language's encoding (M20)
-            return new TranslatedString(reader.MetaData.TranslatedTargetLanguage, Parse(reader,
+            return Marked(reader.MetaData, Parse(reader,
                 reader.MetaData.Encodings.NonLocalized,
                 stringBinaryType: stringBinaryType,
                 parseWhole: parseWhole));
@@ -180,7 +181,8 @@ public sealed class StringBinaryTranslation
             if (eager)
             {
                 // Default lookup is eager
-                return parsingBundle.StringsLookup.CreateString(source, key, parsingBundle.TranslatedTargetLanguage);
+                var language = parsingBundle.TranslatedTargetLanguage;
+                return parsingBundle.StringsLookup.CreateString(source, key, parsingBundle.TextLanguageMarks?.Get(source, key, language) ?? language);
             }
             else
             {
@@ -195,9 +197,19 @@ public sealed class StringBinaryTranslation
         }
         else
         {
-            return new TranslatedString(parsingBundle.TranslatedTargetLanguage,
+            return Marked(parsingBundle,
                 BinaryStringUtility.ProcessWholeToZString(data, parsingBundle.Encodings.NonLocalized));
         }
+    }
+
+    private static TranslatedString Marked(ParsingMeta meta, string? text)
+    {
+        var language = meta.TranslatedTargetLanguage;
+        if (meta.TextLanguageMarks is { } marks)
+        {
+            text = marks.Take(text, ref language);
+        }
+        return new TranslatedString(language, text);
     }
 
     public string Parse(
@@ -403,7 +415,7 @@ public sealed class StringBinaryTranslation
             }
             writer.MetaData.TextWriting?.CheckLeftOut(item, str);
             writer.Write(
-                str,
+                writer.MetaData.TextWriting?.LanguageMarks?.Put(str, item.TargetLanguage) ?? str,
                 encoding: encoding,
                 binaryType: binaryType);
         }
@@ -412,6 +424,7 @@ public sealed class StringBinaryTranslation
             writer.MetaData.TextWriting?.CheckAll(item, writer.MetaData.StringsWriter, writer.MetaData.Constants.Release);
             var id = writer.MetaData.StringsWriter.RegisterOrKeep(item, source, out var found);
             if (!found) writer.MetaData.TextWriting?.CheckMissing(item);
+            writer.MetaData.TextWriting?.LanguageMarks?.Note(source, id, item.TargetLanguage);
             writer.Write(id);
         }
     }

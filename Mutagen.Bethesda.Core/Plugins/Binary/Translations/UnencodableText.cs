@@ -140,22 +140,23 @@ internal sealed class TextWriteContext
         // A text that was never found was lost before the write: it goes on, as in official, unless the caller said Refuse
         _refuseMissing = param.UnencodableText == UnencodableTextOption.Refuse;
         _languages = param.TextLanguages;
+        LanguageMarks = param.TextLanguageMarks;
     }
+
+    /// <summary>Where the language of each text is kept for the read of the file (IModExt.Duplicate)</summary>
+    public TextLanguageMarks? LanguageMarks { get; }
 
     /// <summary>The language of a text that is written, for a caller that asked for them (IModExt.Duplicate)</summary>
     public void Note(Language language) => _languages?.TryAdd(language, 0);
 
     /// <summary>
     /// Whether a save of the duplicate can hold a text too, where the file written is IModExt.Duplicate's own (true for any other file).
-    /// That one is in UTF-8 and holds every letter, but a Russian text taken for the English one would have the duplicate's save refused.
-    /// Texts in several languages are all read as ones in the default language
+    /// That one is in UTF-8 and holds every letter, but a Russian text taken for the English one would have the duplicate's save refused
     /// </summary>
     public bool DuplicateCanHold(GameRelease release, Language language, string text)
     {
         if (_languages == null) return true;
-        return Fits(language) && (_languages.Count == 1 || Fits(TranslatedString.DefaultLanguage));
-
-        bool Fits(Language l) => CanHold(MutagenEncoding.Default.GetEncoding(release, l), text);
+        return CanHold(MutagenEncoding.Default.GetEncoding(release, language), text);
     }
 
     /// <summary>

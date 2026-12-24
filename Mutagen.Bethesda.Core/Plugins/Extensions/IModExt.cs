@@ -154,15 +154,18 @@ public static class IModExt
         // Not in Starfield, which has no such numbers and would ask for the size of a master that nothing uses
         var listed = mod.MasterReferences.Where(x => x.Master != oldModKey && x.Master != newModKey).ToArray();
         var leading = GameConstants.Get(mod.GameRelease).SeparateMasterLoadOrders ? null : listed.Select(x => x.Master).ToArray();
+        TextLanguageMarks marks = null!;
         Write();
+        // One of the plugin's texts can't be marked before it is known that they have several languages
+        var severalLanguages = languages.Count > 1 && !mod.UsingLocalization;
         // A text written in another language than its own is listed too, whole
         var letterLost = report.Texts.Any(x => x.Written.Length > 0 && x.Written != x.Text);
         if (letterLost) encodings = encodings with { NonTranslated = MutagenEncoding._utf8 };
-        // Whether the texts have several languages, which decides about one written in another (DuplicateCanHold), is known only now
-        if (letterLost || (languages.Count > 1 && report.Texts.Any(x => x.Written.Length > 0))) Write();
+        if (letterLost || severalLanguages) Write(severalLanguages);
 
-        void Write() => mod.WriteToBinary(oldModPath, BinaryWriteParameters.Default with
+        void Write(bool markInPlugin = false) => mod.WriteToBinary(oldModPath, BinaryWriteParameters.Default with
         {
+            TextLanguageMarks = marks = new TextLanguageMarks() { InPlugin = markInPlugin },
             FileSystem = fileSystem,
             MasterFlagsLookup = masterFlagsLookup,
             // The copy's header holds what the mod's does. They are completed when the copy is written
@@ -210,8 +213,9 @@ public static class IModExt
                 EncodingProvider = utf8,
                 NonTranslatedEncodingOverride = encodings.NonTranslated,
                 NonLocalizedEncodingOverride = encodings.NonLocalized,
-                // The language the mod's texts are marked with, where it is one
-                TargetLanguage = languages.Count == 1 ? languages.Keys.Single() : null
+                // The language the mod's texts are marked with, where it is one. Else each has its own
+                TargetLanguage = languages.Count == 1 ? languages.Keys.Single() : null,
+                TextLanguageMarks = marks
             }
         });
 

@@ -39,4 +39,9 @@ public sealed record StringsReadParameters
     /// Overrides what encoding to be used for TranslatedStrings that are not localized
     /// </summary>
     public IMutagenEncoding? NonLocalizedEncodingOverride { get; init; }
+
+    /// <summary>
+    /// The language of each text, kept when the file was written (IModExt.Duplicate)
+    /// </summary>
+    internal Mutagen.Bethesda.Plugins.Binary.Translations.TextLanguageMarks? TextLanguageMarks { get; init; }
 }

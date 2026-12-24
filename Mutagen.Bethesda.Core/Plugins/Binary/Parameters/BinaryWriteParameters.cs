@@ -93,6 +93,9 @@ public sealed record BinaryWriteParameters
     /// <summary>Filled by the write with the languages its texts are marked with (IModExt.Duplicate)</summary>
     internal System.Collections.Concurrent.ConcurrentDictionary<Language, byte>? TextLanguages { get; init; }
 
+    /// <summary>Keeps the language of each text for the read of the written file (IModExt.Duplicate)</summary>
+    internal TextLanguageMarks? TextLanguageMarks { get; init; }
+
     /// <summary>
     /// Masters that the list starts with, used or not, in this order; the others in use stand behind them (IModExt.Duplicate).
     /// Left aside when the list would be too long for a file
