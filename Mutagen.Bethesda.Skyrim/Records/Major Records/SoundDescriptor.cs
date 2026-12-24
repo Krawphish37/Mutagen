@@ -34,6 +34,9 @@ public partial class SoundDescriptor
 /// Both readers give these bits as LoopAndRumble. Form version 34 has sounds of both forms (30 and 13), so up to there
 /// the version can't say which one a sound is written in: FNAM's other bits do, SoundDescriptor.Unknown, which only the
 /// older form has (0 on all 63). All later sounds hold LNAM and are written with it.
+///
+/// A later sound with FNAM and no LNAM isn't in any installed plugin. It has the same values, so that a patch writes them, with LNAM.
+/// The FNAM itself stays an unread subrecord besides: its own plugin gets it back, and an LNAM only when a program changed the values.
 /// </summary>
 internal static class OlderSoundLoop
 {
@@ -51,6 +54,16 @@ internal static class OlderSoundLoop
     };
 
     internal static uint OtherBits(uint switches) => switches & ~(Kind | Loops);
+
+    /// <summary>Whether these values are those of a later sound's FNAM, which goes back into its plugin as an unread subrecord</summary>
+    internal static bool ArePutBack(MutagenWriter writer, ISoundDescriptorGetter item) =>
+        !IsOlder(item.FormVersion)
+        && item.Unknown is { } unknown
+        && writer.MetaData.UnknownSubrecordsPutBack is { } putBack
+        && RecordSpanExtensions.TryFindSubrecord(putBack, writer.MetaData.Constants, RecordTypes.FNAM) is { ContentLength: Length } data
+        && data.AsUInt32() is var switches
+        && OtherBits(switches) == unknown
+        && Read(switches).Equals(item.LoopAndRumble);
 
     /// <summary>
     /// What FNAM is written with, or null when the sound isn't in the older form, or holds something that has no place
@@ -76,18 +89,21 @@ partial class SoundDescriptorBinaryCreateTranslation
     // read is kept as it is
     public static partial void FillBinaryUnknownCustom(MutagenFrame frame, ISoundDescriptorInternal item, PreviousParse lastParsed)
     {
-        if ((item.LoopAndRumble != null || !OlderSoundLoop.IsOlder(item.FormVersion)
-                || frame.GetSubrecordHeader().ContentLength != OlderSoundLoop.Length)
+        if ((item.LoopAndRumble != null || frame.GetSubrecordHeader().ContentLength != OlderSoundLoop.Length)
             && MajorRecordUnknownSubrecords.KeepRepeat(item, frame))
         {
             return;
         }
         if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.LoopAndRumble));
         var at = ValuePositionRecorder.Here(frame);
-        var data = frame.ReadSubrecord();
+        var data = frame.GetSubrecord();
         var switches = data.AsUInt32();
         item.LoopAndRumble = OlderSoundLoop.Read(switches);
         item.Unknown = OlderSoundLoop.OtherBits(switches);
+        if (OlderSoundLoop.IsOlder(item.FormVersion) || !MajorRecordUnknownSubrecords.KeepRepeat(item, frame))
+        {
+            frame.Position += data.TotalLength;
+        }
         if (at >= 0)
         {
             at += data.HeaderLength;
@@ -101,7 +117,12 @@ partial class SoundDescriptorBinaryCreateTranslation
 
     public static partial void FillBinaryLoopAndRumbleCustom(MutagenFrame frame, ISoundDescriptorInternal item, PreviousParse lastParsed)
     {
-        if (item.Unknown != null && MajorRecordUnknownSubrecords.KeepRepeat(item, frame)) return;
+        if (item.Unknown != null)
+        {
+            // On a later sound LNAM is what counts, wherever it stands
+            if (!OlderSoundLoop.IsOlder(item.FormVersion)) item.Unknown = null;
+            else if (MajorRecordUnknownSubrecords.KeepRepeat(item, frame)) return;
+        }
         if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.LoopAndRumble));
         item.LoopAndRumble = SoundLoopAndRumble.CreateFromBinary(frame);
         if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
@@ -121,7 +142,8 @@ partial class SoundDescriptorBinaryWriteTranslation
 
     public static partial void WriteBinaryLoopAndRumbleCustom(MutagenWriter writer, ISoundDescriptorGetter item)
     {
-        if (OlderSoundLoop.ToWrite(item) == null) item.LoopAndRumble?.WriteToBinary(writer);
+        if (OlderSoundLoop.ToWrite(item) != null || OlderSoundLoop.ArePutBack(writer, item)) return;
+        item.LoopAndRumble?.WriteToBinary(writer);
     }
 }
 
@@ -132,18 +154,21 @@ partial class SoundDescriptorBinaryOverlay
 
     partial void UnknownCustomParse(OverlayStream stream, int finalPos, int offset)
     {
-        if (_loopLocation != null || _olderLoopLocation != null || !OlderSoundLoop.IsOlder(FormVersion)
-            || stream.GetSubrecordHeader().ContentLength != OlderSoundLoop.Length)
+        var isRead = _loopLocation == null && _olderLoopLocation == null
+            && stream.GetSubrecordHeader().ContentLength == OlderSoundLoop.Length;
+        if (isRead)
+        {
+            _olderLoopLocation = stream.Position - offset;
+        }
+        if (!isRead || !OlderSoundLoop.IsOlder(FormVersion))
         {
             KeepUnknownSubrecord(stream, offset);
-            return;
         }
-        _olderLoopLocation = stream.Position - offset;
     }
 
     partial void LoopAndRumbleCustomParse(OverlayStream stream, int finalPos, int offset)
     {
-        if (_olderLoopLocation != null)
+        if (_olderLoopLocation != null && OlderSoundLoop.IsOlder(FormVersion))
         {
             KeepUnknownSubrecord(stream, offset);
             return;
@@ -151,7 +176,7 @@ partial class SoundDescriptorBinaryOverlay
         _loopLocation = stream.Position - offset;
     }
 
-    private uint? OlderSwitches => _olderLoopLocation is { } location
+    private uint? OlderSwitches => _loopLocation == null && _olderLoopLocation is { } location
         ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, location, _package.MetaData.Constants))
         : null;
 

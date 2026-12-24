@@ -951,6 +951,7 @@ internal static class PluginUtilityTranslation
                 {
                     unknown = null;
                 }
+                writer.MetaData.UnknownSubrecordsPutBack = unknown;
                 if (item.IsDeleted && unknown == null && IsBlank(item, writer.MetaData, writeRecordTypes, translationParams))
                 {
                     writeRecordTypes = static (_, _, _) => { };
@@ -989,6 +990,7 @@ internal static class PluginUtilityTranslation
                     }
                 }
                 writer.MetaData.FormVersion = null;
+                writer.MetaData.UnknownSubrecordsPutBack = null;
             }
         }
         catch (Exception ex)

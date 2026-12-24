@@ -46,6 +46,9 @@ public partial class DialogResponses
 /// Both readers give it as Flags. Form version 31 has lines of both forms (160 and 91), so up to there the version can't
 /// say which one a line is written in: the first 2 bytes do, DialogResponseFlags.Unknown, which only the older form has.
 /// All later lines hold ENAM: one that is given an older line's flags is written with ENAM, without Unknown.
+///
+/// A later line with DATA and no ENAM isn't in any installed plugin. It has the same values in Flags, so that a patch writes them, with
+/// ENAM. The DATA itself stays an unread subrecord besides: its own plugin gets it back, and an ENAM only when a program changed Flags.
 /// </summary>
 internal static class OlderDialogFlags
 {
@@ -57,6 +60,13 @@ internal static class OlderDialogFlags
 
     /// <summary>The first 2 bytes of the DATA that a line is written with, or null when it is written with ENAM</summary>
     internal static ushort? UnknownToWrite(IDialogResponsesGetter item) => IsOlder(item.FormVersion) ? item.Flags?.Unknown : null;
+
+    /// <summary>Whether these flags are those of a later line's DATA, which goes back into its plugin as an unread subrecord</summary>
+    internal static bool ArePutBack(MutagenWriter writer, IDialogResponseFlagsGetter? flags) =>
+        flags?.Unknown != null
+        && writer.MetaData.UnknownSubrecordsPutBack is { } putBack
+        && RecordSpanExtensions.TryFindSubrecord(putBack, writer.MetaData.Constants, RecordTypes.DATA) is { ContentLength: Length } data
+        && Read(data.Content).Equals(flags);
 
     internal static DialogResponseFlags Read(ReadOnlySpan<byte> data) => new()
     {
@@ -82,16 +92,19 @@ partial class DialogResponsesBinaryCreateTranslation
     // read is kept as it is
     public static partial ParseResult FillBinaryOlderFlagsCustom(MutagenFrame frame, IDialogResponsesInternal item, PreviousParse lastParsed)
     {
-        if ((item.Flags != null || !OlderDialogFlags.IsOlder(item.FormVersion)
-                || frame.GetSubrecordHeader().ContentLength != OlderDialogFlags.Length)
+        if ((item.Flags != null || frame.GetSubrecordHeader().ContentLength != OlderDialogFlags.Length)
             && MajorRecordUnknownSubrecords.KeepRepeat(item, frame))
         {
             return (int)DialogResponses_FieldIndex.Flags;
         }
         if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.Flags));
         var at = ValuePositionRecorder.Here(frame);
-        var data = frame.ReadSubrecord();
+        var data = frame.GetSubrecord();
         item.Flags = OlderDialogFlags.Read(data.Content);
+        if (OlderDialogFlags.IsOlder(item.FormVersion) || !MajorRecordUnknownSubrecords.KeepRepeat(item, frame))
+        {
+            frame.Position += data.TotalLength;
+        }
         if (at >= 0)
         {
             at += data.HeaderLength;
@@ -105,7 +118,8 @@ partial class DialogResponsesBinaryCreateTranslation
 
     public static partial void FillBinaryFlagsCustom(MutagenFrame frame, IDialogResponsesInternal item, PreviousParse lastParsed)
     {
-        if (item.Flags?.Unknown != null && MajorRecordUnknownSubrecords.KeepRepeat(item, frame)) return;
+        // On a later line ENAM is what counts, wherever it stands
+        if (item.Flags?.Unknown != null && OlderDialogFlags.IsOlder(item.FormVersion) && MajorRecordUnknownSubrecords.KeepRepeat(item, frame)) return;
         if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.Flags));
         item.Flags = DialogResponseFlags.CreateFromBinary(frame);
         if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
@@ -135,6 +149,7 @@ partial class DialogResponsesBinaryWriteTranslation
             written.Flags |= DialogResponses.Flag.AudioOutputOverride;
             flags = written;
         }
+        if (OlderDialogFlags.ArePutBack(writer, flags)) return;
         flags?.WriteToBinary(writer);
     }
 }
@@ -146,12 +161,13 @@ partial class DialogResponsesBinaryOverlay
 
     public partial ParseResult OlderFlagsCustomParse(OverlayStream stream, int offset, PreviousParse lastParsed)
     {
-        if (_flagsLocation == null && _olderFlagsLocation == null && OlderDialogFlags.IsOlder(FormVersion)
-            && stream.GetSubrecordHeader().ContentLength == OlderDialogFlags.Length)
+        var isRead = _flagsLocation == null && _olderFlagsLocation == null
+            && stream.GetSubrecordHeader().ContentLength == OlderDialogFlags.Length;
+        if (isRead)
         {
             _olderFlagsLocation = stream.Position - offset;
         }
-        else
+        if (!isRead || !OlderDialogFlags.IsOlder(FormVersion))
         {
             KeepUnknownSubrecord(stream, offset);
         }
@@ -160,7 +176,7 @@ partial class DialogResponsesBinaryOverlay
 
     partial void FlagsCustomParse(OverlayStream stream, int finalPos, int offset)
     {
-        if (_olderFlagsLocation != null)
+        if (_olderFlagsLocation != null && OlderDialogFlags.IsOlder(FormVersion))
         {
             KeepUnknownSubrecord(stream, offset);
             return;
@@ -170,12 +186,12 @@ partial class DialogResponsesBinaryOverlay
 
     public partial IDialogResponseFlagsGetter? GetFlagsCustom()
     {
-        if (_olderFlagsLocation is { } older)
+        if (_flagsLocation is { } location)
         {
-            return OlderDialogFlags.Read(HeaderTranslation.ExtractSubrecordMemory(_recordData, older, _package.MetaData.Constants));
+            return DialogResponseFlagsBinaryOverlay.DialogResponseFlagsFactory(_recordData.Slice(location), _package);
         }
-        return _flagsLocation is { } location
-            ? DialogResponseFlagsBinaryOverlay.DialogResponseFlagsFactory(_recordData.Slice(location), _package)
+        return _olderFlagsLocation is { } older
+            ? OlderDialogFlags.Read(HeaderTranslation.ExtractSubrecordMemory(_recordData, older, _package.MetaData.Constants))
             : null;
     }
 }

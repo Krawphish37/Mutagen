@@ -1,3 +1,4 @@
+using Noggog;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
 using Mutagen.Bethesda.Plugins.Masters;
 using Mutagen.Bethesda.Plugins.Meta;
@@ -76,4 +77,7 @@ public sealed record WritingBundle(GameConstants Constants)
 
     /// <summary>What the mod's write knows about records' unread subrecords (M1)</summary>
     internal UnknownSubrecordsWriteContext? UnknownSubrecords { get; set; }
+
+    /// <summary>The unread subrecords that go back into the record being written, null when it has none or they are left out</summary>
+    internal ReadOnlyMemorySlice<byte>? UnknownSubrecordsPutBack { get; set; }
 }

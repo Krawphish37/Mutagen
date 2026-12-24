@@ -67,6 +67,24 @@ public class OlderFormTests
         return stream.ToArray();
     }
 
+    // As an override in a plugin that has Skyrim.esm as its master: unread subrecords stay behind
+    private static byte[] WriteToAnother(IMajorRecordGetter item)
+    {
+        var stream = new MemoryStream();
+        var masters = new MasterReferenceCollection("Patch.esp", [new MasterReference { Master = SkyrimConstants.Skyrim }]);
+        using (var writer = new MutagenWriter(
+                   stream,
+                   new WritingBundle(GameConstants.SkyrimSE)
+                   {
+                       MasterReferences = masters,
+                       SeparatedMasterPackage = SeparatedMasterPackage.NotSeparate(masters),
+                   }))
+        {
+            item.WriteToBinary(writer);
+        }
+        return stream.ToArray();
+    }
+
     private static readonly byte[] UstengravLargeTest = Hex(
         "06025300 02119300 3C5B4D00 00803B44 00A00C46 00000000 5A000000 0000803F 00000000 3333333F"
         + "33291D00 2A291A00 2F2A1C00 2F271C00 16130C00 5C513800 67BFE000 6666663F");
@@ -168,6 +186,71 @@ public class OlderFormTests
             copy.LoopAndRumble.RumbleValues = 0;
             copy.FormVersion = 44;
             Write(copy).ShouldBe(Record("SNDR", 44, kind, ("LNAM", Hex("01080000")), ("BNAM", new byte[6])));
+        }
+    }
+
+    // No installed record: the older subrecord in a later form version. Its values are there, and the subrecord goes back into its plugin
+    // until a program changes them. Another plugin gets today's
+    [Fact]
+    public void OlderSubrecordsInLaterFormVersions()
+    {
+        var kind = ("CNAM", Hex("0A54EF1E"));
+        var line = Record("INFO", 44, ("DATA", Hex("0700 0200 ABAAAA3C")), ("CNAM", [0]));
+        foreach (var item in new[]
+                 {
+                     Deep<IDialogResponsesGetter>(line, f => DialogResponses.CreateFromBinary(f)),
+                     DialogResponsesBinaryOverlay.DialogResponsesFactory(line, Package()),
+                 })
+        {
+            item.Flags.ShouldNotBeNull().Flags.ShouldBe(DialogResponses.Flag.Random);
+            item.Flags.ResetHours.ShouldBe(0.5f);
+            Write(item).ShouldBe(line);
+            var copy = item.DeepCopy();
+            Write(copy).ShouldBe(line);
+            WriteToAnother(copy).ShouldBe(Record("INFO", 44, ("ENAM", Hex("0200 5505")), ("CNAM", [0])));
+            copy.Flags!.Flags = DialogResponses.Flag.Goodbye;
+            var again = Write(copy);
+            Deep(again, f => DialogResponses.CreateFromBinary(f)).Flags!.Flags.ShouldBe(DialogResponses.Flag.Goodbye);
+            DialogResponsesBinaryOverlay.DialogResponsesFactory(again, Package()).Flags!.Flags.ShouldBe(DialogResponses.Flag.Goodbye);
+        }
+
+        var sound = Record("SNDR", 44, kind, ("FNAM", Hex("11000000")), ("BNAM", new byte[6]));
+        foreach (var item in new[]
+                 {
+                     Deep<ISoundDescriptorGetter>(sound, f => SoundDescriptor.CreateFromBinary(f)),
+                     SoundDescriptorBinaryOverlay.SoundDescriptorFactory(sound, Package()),
+                 })
+        {
+            item.LoopAndRumble.ShouldNotBeNull().Loop.ShouldBe(SoundDescriptor.LoopType.Loop);
+            Write(item).ShouldBe(sound);
+            var copy = item.DeepCopy();
+            Write(copy).ShouldBe(sound);
+            WriteToAnother(copy).ShouldBe(Record("SNDR", 44, kind, ("LNAM", Hex("01080000")), ("BNAM", new byte[6])));
+            copy.LoopAndRumble!.Loop = SoundDescriptor.LoopType.EnvelopeSlow;
+            var again = Write(copy);
+            Deep(again, f => SoundDescriptor.CreateFromBinary(f)).LoopAndRumble!.Loop.ShouldBe(SoundDescriptor.LoopType.EnvelopeSlow);
+            SoundDescriptorBinaryOverlay.SoundDescriptorFactory(again, Package()).LoopAndRumble!.Loop.ShouldBe(SoundDescriptor.LoopType.EnvelopeSlow);
+        }
+    }
+
+    // Both subrecords in one record: in a later form version today's counts, wherever it stands
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void BothSubrecordsInLaterFormVersions(bool olderFirst)
+    {
+        var older = ("DATA", Hex("0700 0200 ABAAAA3C"));
+        var today = ("ENAM", Hex("0100 5505"));
+        var bytes = Record("INFO", 44, olderFirst ? older : today, olderFirst ? today : older, ("CNAM", [0]));
+        foreach (var item in new[]
+                 {
+                     Deep<IDialogResponsesGetter>(bytes, f => DialogResponses.CreateFromBinary(f)),
+                     DialogResponsesBinaryOverlay.DialogResponsesFactory(bytes, Package()),
+                 })
+        {
+            item.Flags.ShouldNotBeNull().Flags.ShouldBe(DialogResponses.Flag.Goodbye);
+            item.Flags.Unknown.ShouldBeNull();
+            Write(item).ShouldBe(bytes);
         }
     }
 
