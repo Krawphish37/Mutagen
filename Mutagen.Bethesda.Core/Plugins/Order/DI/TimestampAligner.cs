@@ -1,5 +1,7 @@
-﻿using System.IO.Abstractions;
+﻿using System.Buffers.Binary;
+using System.IO.Abstractions;
 using Mutagen.Bethesda.Plugins.Exceptions;
+using Mutagen.Bethesda.Plugins.Internals;
 using Noggog;
 using Path = System.IO.Path;
 
@@ -16,7 +18,9 @@ public interface ITimestampAligner
 
     /// <summary>
     /// Constructs a load order from a list of mods and a data folder.
-    /// Load Order is sorted to the order the game will load the mod files: by file's date modified timestamp.
+    /// Load Order is sorted to the order the game will load the mod files: by file's date modified timestamp.<br/>
+    /// Fallout 3 and New Vegas load every file whose header has the Master flag before the others, whatever its name ends with,
+    /// and go by the date within the two groups.
     /// </summary>
     /// <param name="incomingLoadOrder">Mods to include</param>
     /// <param name="dataPath">Path to data folder</param>
@@ -29,8 +33,8 @@ public interface ITimestampAligner
         bool throwOnMissingMods = true);
 
     /// <summary>
-    /// Constructs a load order from a list of mods and a data folder.
-    /// Load Order is sorted to the order the game will load the mod files: by file's date modified timestamp.
+    /// Constructs a load order from a list of mods and their dates: by the dates alone, as no file is looked at. For Fallout 3 and
+    /// New Vegas, which load the files with the Master flag first, give those first in a call of their own.
     /// </summary>
     /// <param name="incomingLoadOrder">Mods and their write timestamps</param>
     /// <returns>Enumerable of modkeys in load order, excluding missing mods</returns>
@@ -38,7 +42,8 @@ public interface ITimestampAligner
     IEnumerable<ModKey> AlignToTimestamps(IEnumerable<(ModKey ModKey, DateTime Write)> incomingLoadOrder);
 
     /// <summary>
-    /// Modifies time stamps of files to match the given ordering
+    /// Modifies time stamps of files to match the given ordering.<br/>
+    /// Fallout 3 and New Vegas load the files with the Master flag first, whatever the dates: they have to stand first in the list
     /// <param name="loadOrder">Order to conform files to</param>
     /// <param name="dataPath">Path to data folder</param>
     /// <param name="throwOnMissingMods">Whether to throw and exception if mods are missing</param>
@@ -86,7 +91,7 @@ public sealed class TimestampAligner : ITimestampAligner
         DirectoryPath dataPath,
         bool throwOnMissingMods = true)
     {
-        var list = new List<(bool Enabled, ModKey ModKey, DateTime Write)>();
+        var list = new List<(bool Enabled, ModKey ModKey, DateTime Write, bool LoadsFirst)>();
         foreach (var key in incomingLoadOrder)
         {
             ModPath modPath = new ModPath(key.ModKey, Path.Combine(dataPath.Path, key.ModKey.FileName));
@@ -95,12 +100,32 @@ public sealed class TimestampAligner : ITimestampAligner
                 if (throwOnMissingMods) throw new MissingModException(modPath);
                 continue;
             }
-            list.Add((key.Enabled, key.ModKey, _FileSystem.File.GetLastWriteTime(modPath.Path.Path)));
+            list.Add((key.Enabled, key.ModKey, _FileSystem.File.GetLastWriteTime(modPath.Path.Path), LoadsBeforePlugins(modPath.Path)));
         }
         var comp = new LoadOrderTimestampComparer(incomingLoadOrder.Select(i => i.ModKey).ToList());
         return list
-            .OrderBy(i => (i.ModKey, i.Write), comp)
+            .OrderByDescending(i => i.LoadsFirst)
+            .ThenBy(i => (i.ModKey, i.Write), comp)
             .Select(i => new LoadOrderListing(i.ModKey, i.Enabled));
+    }
+
+    /// <summary>
+    /// Whether the game loads the file among the masters. Fallout 3 and New Vegas do so by the Master flag of its header and not by its
+    /// name: "Unofficial Patch NVSE Plus.esp" has the flag. By the date alone, a plugin unpacked with an old date stood in front of a
+    /// newer master, and the wrong record was the winning one.
+    /// </summary>
+    private bool LoadsBeforePlugins(FilePath path)
+    {
+        // The header's flags stand at the same place in every game. What tells Oblivion's files, where this rule isn't shown, from
+        // those of the other two: their record header is 24 bytes long and not 20, so the first subrecord comes later
+        const int FlagsOffset = 8;
+        const int HeaderLength = 24;
+        using var stream = _FileSystem.FileStream.New(path.Path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+        Span<byte> start = stackalloc byte[HeaderLength + 4];
+        if (stream.ReadAtLeast(start, start.Length, throwOnEndOfStream: false) < start.Length) return false;
+        return start.StartsWith("TES4"u8)
+            && start[HeaderLength..].SequenceEqual("HEDR"u8)
+            && Enums.HasFlag(BinaryPrimitives.ReadInt32LittleEndian(start[FlagsOffset..]), Constants.MasterFlag);
     }
 
     /// <inheritdoc />

@@ -146,3 +146,9 @@ Logic related to each concept lives in its own class:
 - CreationClubListings
 
 In each you will be able to do tasks related to that specific load order source concept.
+
+## Oblivion, Fallout 3 and New Vegas
+In these games Plugins.txt only says which plugins are on. Their order comes from the files themselves, and the listings you get are sorted that way:
+
+- Fallout 3 and New Vegas load every plugin that has the Master flag in its header first, whatever its file name ends with, and then the others. Each of the two groups goes by the files' dates, oldest first.
+- Oblivion's plugins are sorted by the files' dates alone.

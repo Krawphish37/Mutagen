@@ -105,4 +105,36 @@ public class TimestampAlignerTests
         Assert.Equal(new LoadOrderListing(TestConstants.PluginModKey4, true), results[2]);
         Assert.Equal(new LoadOrderListing(TestConstants.PluginModKey2, true), results[3]);
     }
+
+    // The start of a plugin's header: 24 bytes before the first subrecord in Fallout 3 and New Vegas, 20 in Oblivion
+    private static MockFileData Header(bool master, DateTime write, int headerLength)
+    {
+        var bytes = new byte[headerLength + 4];
+        "TES4"u8.CopyTo(bytes);
+        bytes[8] = master ? (byte)1 : (byte)0;
+        "HEDR"u8.CopyTo(bytes.AsSpan(headerLength));
+        return new MockFileData(bytes) { LastWriteTime = write };
+    }
+
+    /// <summary>Fallout 3 and New Vegas load the files with the Master flag first, whatever their names end with. Oblivion's go by date</summary>
+    [Theory]
+    [InlineData(24, "Early.esp Late.esm Old.esm New.esp")]
+    [InlineData(20, "Old.esm Early.esp New.esp Late.esm")]
+    public void MasterFlagBeforeDate(int headerLength, string expected)
+    {
+        var files = new (string Name, bool Master, int Year)[]
+        {
+            ("New.esp", false, 2012),
+            ("Late.esm", true, 2013),
+            ("Old.esm", false, 2009),
+            ("Early.esp", true, 2010),
+        };
+        var fs = new MockFileSystem(files.ToDictionary(
+            x => Path.Combine(DataFolder, x.Name),
+            x => Header(x.Master, new DateTime(x.Year, 1, 1), headerLength)));
+        var results = new TimestampAligner(fs)
+            .AlignToTimestamps(files.Select(x => new LoadOrderListing(ModKey.FromFileName(x.Name), true)), DataFolder)
+            .Select(x => x.ModKey.FileName.String);
+        Assert.Equal(expected, string.Join(" ", results));
+    }
 }
