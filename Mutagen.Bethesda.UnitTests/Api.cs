@@ -182,9 +182,10 @@ public class Api
             {
                 EnableParent = new Fallout3.EnableParent { Reference = FormKey.Factory("000801:Mine.esp").ToLink<Fallout3.IPlacedGetter>() }
             };
-            Assert.Equal(player != null, older.Disable());
-            Assert.Equal(player != null, Enums.HasFlag(older.MajorRecordFlagsRaw, Constants.InitiallyDisabled));
-            Assert.Equal(FormKey.Factory(player ?? "000801:Mine.esp"), older.EnableParent.Reference.FormKey);
+            Assert.True(older.Disable());
+            Assert.True(Enums.HasFlag(older.MajorRecordFlagsRaw, Constants.InitiallyDisabled));
+            // Without a plugin of either game the parent goes, and the flag counts
+            Assert.Equal(player == null ? (FormKey?)null : FormKey.Factory(player), older.EnableParent?.Reference.FormKey);
         }
     }
 

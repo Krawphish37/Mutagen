@@ -48,22 +48,20 @@ public partial class EnableParent
 
 // An object with an enable parent takes that parent's state, or the opposite of it, when the game has loaded it. Its own flag
 // counts for nothing then (084238:FalloutNV.esm is not marked disabled and isn't there, because its parent 126F4E is), so to
-// disable it takes another parent too
+// disable it takes another parent too, or none
 partial class PlacedObject
 {
     /// <summary>
     /// Sets the Initially Disabled flag, and where there is an enable parent makes it the opposite of the player: with a parent
-    /// the game doesn't go by the flag
+    /// the game doesn't go by the flag. When neither the record's FormKey nor a link of it names a plugin of Fallout 3 or New
+    /// Vegas, whose players have different FormKeys, the enable parent is taken away, and the game goes by the flag
     /// </summary>
-    /// <returns>
-    /// False where nothing was changed: for a deleted record, and for one with an enable parent when neither its FormKey nor a
-    /// link of it names a plugin of Fallout 3 or New Vegas, as the two players' FormKeys differ
-    /// </returns>
+    /// <returns>False for a deleted record, which stays as it is</returns>
     public override bool Disable()
     {
-        if (IsDeleted) return false;
-        if (EnableParent != null && !EnableParent.TrySetToOppositeOfPlayer(this)) return false;
-        return base.Disable();
+        if (!base.Disable()) return false;
+        if (!(EnableParent?.TrySetToOppositeOfPlayer(this) ?? true)) EnableParent = null;
+        return true;
     }
 }
 
@@ -72,9 +70,9 @@ partial class PlacedNpc
     /// <inheritdoc cref="PlacedObject.Disable" />
     public override bool Disable()
     {
-        if (IsDeleted) return false;
-        if (EnableParent != null && !EnableParent.TrySetToOppositeOfPlayer(this)) return false;
-        return base.Disable();
+        if (!base.Disable()) return false;
+        if (!(EnableParent?.TrySetToOppositeOfPlayer(this) ?? true)) EnableParent = null;
+        return true;
     }
 }
 
@@ -83,9 +81,9 @@ partial class PlacedCreature
     /// <inheritdoc cref="PlacedObject.Disable" />
     public override bool Disable()
     {
-        if (IsDeleted) return false;
-        if (EnableParent != null && !EnableParent.TrySetToOppositeOfPlayer(this)) return false;
-        return base.Disable();
+        if (!base.Disable()) return false;
+        if (!(EnableParent?.TrySetToOppositeOfPlayer(this) ?? true)) EnableParent = null;
+        return true;
     }
 }
 
@@ -94,9 +92,9 @@ partial class PlacedGrenade
     /// <inheritdoc cref="PlacedObject.Disable" />
     public override bool Disable()
     {
-        if (IsDeleted) return false;
-        if (EnableParent != null && !EnableParent.TrySetToOppositeOfPlayer(this)) return false;
-        return base.Disable();
+        if (!base.Disable()) return false;
+        if (!(EnableParent?.TrySetToOppositeOfPlayer(this) ?? true)) EnableParent = null;
+        return true;
     }
 }
 
@@ -105,9 +103,9 @@ partial class PlacedMissile
     /// <inheritdoc cref="PlacedObject.Disable" />
     public override bool Disable()
     {
-        if (IsDeleted) return false;
-        if (EnableParent != null && !EnableParent.TrySetToOppositeOfPlayer(this)) return false;
-        return base.Disable();
+        if (!base.Disable()) return false;
+        if (!(EnableParent?.TrySetToOppositeOfPlayer(this) ?? true)) EnableParent = null;
+        return true;
     }
 }
 
@@ -116,8 +114,8 @@ partial class PlacedBeam
     /// <inheritdoc cref="PlacedObject.Disable" />
     public override bool Disable()
     {
-        if (IsDeleted) return false;
-        if (EnableParent != null && !EnableParent.TrySetToOppositeOfPlayer(this)) return false;
-        return base.Disable();
+        if (!base.Disable()) return false;
+        if (!(EnableParent?.TrySetToOppositeOfPlayer(this) ?? true)) EnableParent = null;
+        return true;
     }
 }

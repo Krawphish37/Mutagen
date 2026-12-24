@@ -202,7 +202,7 @@ placed.Disable(IPlaced.DisableType.SafeDisable);
 placed.Disable(IPlaced.DisableType.JustInitiallyDisabled);
 ```
 
-`Disable` answers `false`, and changes nothing, for a deleted record. In Fallout 3 and New Vegas it also does so for an object with an enable parent when neither the object's `FormKey` nor any of its links names a plugin of one of the two games: they share their classes, and the player's `FormKey` differs.
+`Disable` answers `false`, and changes nothing, for a deleted record. Fallout 3 and New Vegas share their classes, but not the player's `FormKey`: when neither the object's `FormKey` nor any of its links names a plugin of one of the two games, the enable parent is taken away instead, so the flag counts.
 
 !!! warning "Taking the Deleted Flag Off"
     A deleted record often holds no position. When you set `IsDeleted` to `false` on one, give it the position and rotation of the version it overrides, too. Fallout 4 doesn't fall back on them by itself: the object would stand at 0, 0, 0 of its cell.
