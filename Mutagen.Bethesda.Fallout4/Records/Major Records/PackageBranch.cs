@@ -19,6 +19,7 @@ public static class ProcedureType
 {
     public static string Acquire => "Acquire";
     public static string Activate => "Activate";
+    public static string Done => "Done";
     public static string Eat => "Eat";
     public static string Escort => "Escort";
     public static string Find => "Find";
@@ -28,17 +29,22 @@ public static class ProcedureType
     public static string FollowTo => "FollowTo";
     public static string ForceGreet => "ForceGreet";
     public static string Guard => "Guard";
+    public static string GuardArea => "GuardArea";
+    public static string Headtrack => "Headtrack";
     public static string HoldPosition => "HoldPosition";
     public static string Hover => "Hover";
     public static string KeepAnEyeOn => "KeepAnEyeOn";
     public static string LockDoors => "LockDoors";
     public static string Orbit => "Orbit";
     public static string Patrol => "Patrol";
+    public static string PlayIdle => "PlayIdle";
+    public static string Range => "Range";
     public static string Sandbox => "Sandbox";
     public static string Say => "Say";
     public static string Shout => "Shout";
     public static string Sit => "Sit";
     public static string Sleep => "Sleep";
+    public static string StayAway => "StayAway";
     public static string Travel => "Travel";
     public static string UnlockDoors => "UnlockDoors";
     public static string UseIdleMarker => "UseIdleMarker";
@@ -52,7 +58,8 @@ public static class BranchType
 {
     public static string Procedure => "Procedure";
     public static string Random => "Random";
-    public static string Sequential => "Sequential";
+    // The game's name for it (002CB0:Fallout4.esm Travel). It makes a branch by its name, and none for one it doesn't know
+    public static string Sequential => "Sequence";
     public static string Simultaneous => "Simultaneous";
     public static string Stacked => "Stacked";
 }
