@@ -11,7 +11,8 @@
   <Object name="NavigationMapInfo" objType="Subrecord" recordType="NVMI">
     <Fields>
       <FormLink name="NavigationMesh" refName="NavigationMesh" />
-      <Int32 name="Unknown" />
+      <!-- Bit 0x20 says that Island is there, and is written so (NavigationMapInfo.cs) -->
+      <Int32 name="Unknown" binary="Custom" binaryOverlay="Normal" />
       <P3Float name="Point" />
       <Float name="UnknownFloat" />
       <List name="MergedTo" counterLength="4">

@@ -10,6 +10,13 @@ namespace Mutagen.Bethesda.Fallout4;
 
 partial class NavigationMapInfoBinaryCreateTranslation
 {
+    public static partial void FillBinaryUnknownCustom(MutagenFrame frame, INavigationMapInfo item)
+    {
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
+        item.Unknown = frame.ReadInt32();
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+    }
+
     public static partial void FillBinaryIslandCustom(MutagenFrame frame, INavigationMapInfo item)
     {
         if (frame.ReadUInt8() > 0)
@@ -42,6 +49,17 @@ partial class NavigationMapInfoBinaryCreateTranslation
 
 partial class NavigationMapInfoBinaryWriteTranslation
 {
+    private const int HasIsland = 0x20;
+
+    /// <summary>
+    /// Bit 0x20 stands on exactly those of the 23,244 installed entries that hold an outline (Island), so it is written as the
+    /// outline is.
+    /// </summary>
+    public static partial void WriteBinaryUnknownCustom(MutagenWriter writer, INavigationMapInfoGetter item)
+    {
+        writer.Write(item.Island != null ? item.Unknown | HasIsland : item.Unknown & ~HasIsland);
+    }
+
     public static partial void WriteBinaryIslandCustom(MutagenWriter writer, INavigationMapInfoGetter item)
     {
         if (item.Island is {} island)
