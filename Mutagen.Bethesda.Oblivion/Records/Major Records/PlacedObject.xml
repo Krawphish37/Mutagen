@@ -52,11 +52,13 @@
       <UInt8 name="LockLevel" />
       <ByteArray name="Unused" byteLength="3" nullable="False" />
       <FormLink name="Key" refName="Key" />
-      <!-- The older form of 16 bytes has a number in front of the flags, which is Unknown2 (LockInformation.cs) -->
+      <!-- At 8 in the form of 12 bytes, as nearly all locks have it. The older form of 16 has another number there, Unknown2, and the flags and
+           what is behind them stand at 12 (LockInformation.cs) -->
       <Enum name="Flags" enumName="LockInformation.Flag" byteLength="1" binary="Custom" />
       <ByteArray name="Unknown" byteLength="3" nullable="False" binary="Custom" />
       <Break />
-      <ByteArray name="Unknown2" binary="Custom" />
+      <!-- Read behind the key, at 8, and not at 12 where its place in this list would put it -->
+      <ByteArray name="Unknown2" binary="Custom" layoutOffset="8" />
     </Fields>
   </Object>
   <Object name="MapMarker" objType="Subrecord">
