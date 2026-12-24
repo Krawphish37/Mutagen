@@ -59,3 +59,23 @@ You can also iterate over Mod Context objects, which give more information and h
        Console.WriteLine($"Processed {context.Record.EditorID}");
     }
     ```
+
+## Partial Forms
+A record can carry the Partial Form flag (`0x4000` in its header; `IsPartialForm()` tells). It holds only some of its fields, and stands for a record of an earlier plugin, so that placed objects or dialogue lines can sit below it. In Fallout 4 and Starfield cells, dialog topics, quests, worldspaces and locations can be partial forms, in Skyrim cells.
+
+When such a record is the winning override, it is **not** what the game uses. By the code of Fallout 4 and Starfield:
+
+| Record | What the game takes from a partial form |
+|---|---|
+| Cell, DialogTopic, Quest | Nothing. The version before it stays as it is |
+| Worldspace | `ObjectBoundsMin` and `ObjectBoundsMax`, and only where they make the area larger |
+| Location | Every field it holds. The entries of its lists of special references and unique NPCs are added to those the game has already |
+
+So to see or change such a cell, topic, quest or worldspace, take the last version of it that isn't a partial form:
+
+``` cs
+var cell = cellLink.ResolveAll(linkCache)
+    .First(c => !c.IsPartialForm());
+```
+
+`MergeOnto` lays the fields that a partial form holds over an earlier version. What it gives shows what the files say. It isn't the record the game has, and **shouldn't be written to a plugin**: the Creation Kit writes zeros into partial cells, so an interior cell merged this way stops being one.

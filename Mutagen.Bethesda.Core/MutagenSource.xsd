@@ -42,7 +42,8 @@
           <xs:attribute name="partialForm" type="xs:boolean">
             <xs:annotation>
               <xs:documentation>
-                Whether record can be a PartialForm
+                Whether record can be a PartialForm (header flag 0x4000): one that stands for an earlier plugin's record.  What the games
+                take from such a record is in PartialFormMixIn.cs
               </xs:documentation>
             </xs:annotation>
           </xs:attribute>

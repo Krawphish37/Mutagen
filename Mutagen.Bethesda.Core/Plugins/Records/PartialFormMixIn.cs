@@ -12,16 +12,25 @@ using Constants = Mutagen.Bethesda.Plugins.Internals.Constants;
 namespace Mutagen.Bethesda.Plugins.Records;
 
 /// <summary>
-/// Partial forms (C58/W7): a record whose header has the Partial Form flag (0x4000) holds only some of its fields. The
-/// game lays the fields it holds over the version of the record before it (in the plugin's masters) and keeps that
-/// version's values for the rest. Only some record types can be partial forms: those marked partialForm="true" in
-/// Mutagen's XML (IsPartialFormable on their registration). In Fallout 4 and Starfield: Cell, DialogTopic, Location, Quest
-/// and Worldspace; in Skyrim: Cell. No other type's records have the flag in any plugin seen.<br/>
+/// Partial forms (C58/W7): a record whose header has the Partial Form flag (0x4000) holds only some of its fields, and stands
+/// for a record that a plugin before it has. Its use is what stands below it: the objects of a cell, the lines of a topic. Only
+/// some record types can be partial forms: those marked partialForm="true" in Mutagen's XML (IsPartialFormable on their
+/// registration). In Fallout 4 and Starfield: Cell, DialogTopic, Location, Quest and Worldspace; in Skyrim: Cell. No other
+/// type's records have the flag in any plugin seen.<br/>
+/// What Fallout 4 and Starfield take from the record itself, by their code:
+/// <list type="bullet">
+/// <item>Cell, DialogTopic, Quest: nothing. The version before it stays as it is, whatever fields the partial form holds;</item>
+/// <item>Worldspace: ObjectBoundsMin and ObjectBoundsMax, and these can only make the area larger. Nothing else;</item>
+/// <item>Location: every field it holds. The entries of its lists of special references and unique NPCs are added to those the
+/// game has already;</item>
+/// <item>the header's flags: from none of them.</item>
+/// </list>
+/// So a value that is set on a partial cell, topic or quest never reaches the game. To change such a record, override the last
+/// version of it that isn't a partial form. (Skyrim's code isn't known.)<br/>
 /// Mutagen reads a partial form as it is written: a field it doesn't hold is absent, or its default. These tell which
-/// fields a record's bytes held, and make the record the game has after a partial form.<br/>
+/// fields a record's bytes held, and lay them over an earlier version to look at (<see cref="MergeOnto"/>).<br/>
 /// A partial form is written with only what it holds, too: a field its bytes didn't have, and that has its default value, is
-/// left out. So a field can't be set to its default on such a record (a Fallout 4 topic's priority to 50). For that, write the
-/// record whole: <see cref="MergeOnto"/>, called on the record as read from its plugin, gives one, without the flag.
+/// left out. So a field can't be set to its default on such a record (a Fallout 4 topic's priority to 50).
 /// </summary>
 public static class PartialFormMixIn
 {
@@ -101,8 +110,15 @@ public static class PartialFormMixIn
     }
 
     /// <summary>
-    /// The record as the game has it after a partial form: the version before it (<paramref name="baseVersion"/>), with
-    /// each field the partial form's bytes hold laid over it. Header values (flags, form version, version control) and
+    /// What the files say of a record, one view of a partial form and the version before it: that version
+    /// (<paramref name="baseVersion"/>), with each field the partial form's bytes hold laid over it.<br/>
+    /// <b>For looking at, not for writing.</b> It isn't the record that the game has: by the code of Fallout 4 and Starfield the
+    /// game takes no field from a partial cell, topic or quest, only wider bounds from a partial worldspace, and adds a partial
+    /// location's lists to those it has, where this puts them in their place (see <see cref="PartialFormMixIn"/>). The Creation
+    /// Kit writes zeros into partial cells, and laid over they win: the cell 001E56:Fallout4.esm (DmndCitySurplus01New) as SS2.esm
+    /// has it, merged and written whole, stops being an interior. For a cell, topic, quest or worldspace to write, override
+    /// the last version of it that isn't a partial form.<br/>
+    /// Header values (flags, form version, version control) and
     /// the records of its child groups (a cell's references, a quest's topics, ...) are the partial form's: they aren't
     /// fields of its subrecords, and child records are records of their own. So is what belongs to the file a worldspace is
     /// in (OffsetData, CellSizeData, LargeReferences): another file's would be wrong. The result's flags lose the Partial Form
