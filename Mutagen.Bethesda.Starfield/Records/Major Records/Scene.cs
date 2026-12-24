@@ -10,17 +10,34 @@ namespace Mutagen.Bethesda.Starfield;
 
 public partial class Scene
 {
+    /// <summary>
+    /// Not Fallout 4's list: "repeat conditions while true" is gone, and what stood behind it stands one place lower. The
+    /// installed scenes (11,149) show it: 0x80 is on the 221 with a Radio action and no other, which is 0x100 in Fallout 4;
+    /// 0x100 on the 1,375 with a speech challenge and no other; 0x10 on 3,258 of the 3,284 with a player dialogue action.
+    /// 1CF19C:Starfield.esm, Vasco's greeting, holds 0x1814. 0x40 and 0x200 are on none.
+    /// </summary>
     [Flags]
     public enum Flag
     {
         BeginOnQuestStart = 0x0001,
-        StopOnQuestEnd = 0x0002,
-        ShowAllText = 0x0004,
-        RepeatConditionsWhileTrue = 0x0008,
-        Interruptable = 0x0010,
-        PreventPlayerExitDialogue = 0x0040,
-        DisableDialogueCamera = 0x0800,
-        NoFollowerIdleChatter = 0x1000,
+        /// <summary>
+        /// The quest stops with the scene, as in Skyrim's list: on 853 scenes, 848 of them the only one of their quest
+        /// </summary>
+        StopQuestOnEnd = 0x0002,
+        /// <summary>On 2,915 scenes; the quest of 2,900 of them has a scene with <see cref="TopLevel"/></summary>
+        TopLevelTopicsOnEnd = 0x0004,
+        Interruptable = 0x0008,
+        PlayerDialogue = 0x0010,
+        PreventPlayerExitDialogue = 0x0020,
+        BroadcastScene = 0x0080,
+        SpeechChallenge = 0x0100,
+        DisableDialogueCamera = 0x0400,
+        NoFollowerIdleChatter = 0x0800,
+        Greeting = 0x1000,
+        TopLevel = 0x2000,
+        /// <summary>On 126 scenes, 111 of them named so</summary>
+        Hailing = 0x8000,
+        ShipDialogueOnly = 0x1_0000,
     }
 }
 
