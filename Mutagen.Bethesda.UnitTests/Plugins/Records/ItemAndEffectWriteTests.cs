@@ -62,6 +62,15 @@ public class ItemAndEffectWriteTests
             Names = [new F4.InstanceNamingRule { Index = 5 }],
         });
         Count(mod, "WNAM", 0).ShouldBe(1);
+
+        var starfield = new Sf.StarfieldMod(TestConstants.PluginModKey, Sf.StarfieldRelease.Starfield);
+        var rules = new Sf.ArmorInstanceNamingRules();
+        rules.Rules.Add(new Sf.InstanceNamingRuleSet<Sf.ArmorInstanceNamingRules.Target>
+        {
+            Names = [new Sf.InstanceNamingRule<Sf.ArmorInstanceNamingRules.Target> { Index = 5 }],
+        });
+        starfield.InstanceNamingRules.AddNew().Rules = rules;
+        Count(starfield, "WNAM", 0).ShouldBe(1);
     }
 
     [Fact]
@@ -136,6 +145,12 @@ public class ItemAndEffectWriteTests
 
         Written(full).ShouldBe(written);
         Written(overlay).ShouldBe(written);
+
+        // Each value's place is where the old form holds it
+        var positions = overlay.Explosions.First().GetValuePositions();
+        positions[nameof(Sk.IExplosionGetter.SoundLevel)].Single().Offset.ShouldBe(36);
+        positions[nameof(Sk.IExplosionGetter.Unknown)].Sum(x => x.Length).ShouldBe(unknown);
+        positions[nameof(Sk.IExplosionGetter.VerticalOffsetMult)].ShouldBeEmpty();
 
         // The old form has no place for a vertical offset
         full.Explosions.First().VerticalOffsetMult = 2;
