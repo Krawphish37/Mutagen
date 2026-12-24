@@ -21,8 +21,8 @@ public static class CellGroupExt
 
 	/// <summary>
 	/// A cell of a mod's indoor cells as it is written: with the flag that says so. A program that puts one in there without it gets it in
-	/// the file, and its cell stays as it is. All 29,817 indoor cells of the installed plugins have it, but for the deleted ones and the partial
-	/// forms, which hold no flags
+	/// the file, and its cell stays as it is. Of the 29,817 indoor cells of the installed plugins every whole one has it. A deleted cell and a
+	/// partial form are left as they are: 45 partial forms of Fallout 4 hold flags without it, 11 more and Starfield's 51 hold none
 	/// </summary>
 	internal static ICellGetter WithInteriorFlag(this ICellGetter cell)
 	{
