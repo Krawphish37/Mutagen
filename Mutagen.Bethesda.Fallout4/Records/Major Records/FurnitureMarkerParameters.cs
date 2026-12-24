@@ -17,9 +17,6 @@ public partial class FurnitureMarkerParameters
         this.Unknown = new byte[] { 0xFF, 0xFF, 0xFF };
     }
 
-    internal static bool HasEveryEntryType(IFurnitureMarkerParametersGetter marker) =>
-        marker.EntryTypes == EveryEntryType && !marker.Unknown.Span.ContainsAnyExcept((byte)0xFF);
-
     /// <summary>One that the flags of a record switch on, before SNAM is read: it holds nothing</summary>
     internal static FurnitureMarkerParameters Blank() => new()
     {

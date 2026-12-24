@@ -298,12 +298,13 @@ partial class FurnitureBinaryWriteTranslation
     // entered from every side, so one that says so, or says nothing, loses nothing
     private static void WriteOldMarker(MutagenWriter writer, IFurnitureMarkerParametersGetter marker, int index, ushort formVersion)
     {
-        if ((marker.EntryTypes != default || HasUnknown(marker)) && !FurnitureMarkerParameters.HasEveryEntryType(marker))
+        var typesFit = marker.EntryTypes is default(Furniture.EntryParameterType) or FurnitureMarkerParameters.EveryEntryType;
+        if (!typesFit || HasUnknown(marker) && marker.Unknown.Span.ContainsAnyExcept((byte)0xFF))
         {
             throw new ArgumentException(
-                $"MarkerParameters[{index}] has {(marker.EntryTypes != default ? nameof(marker.EntryTypes) : nameof(marker.Unknown))} set, "
+                $"MarkerParameters[{index}] has {(typesFit ? nameof(marker.Unknown) : nameof(marker.EntryTypes))} set, "
                 + $"which SNAM holds only from form version {FurnitureBinaryCreateTranslation.MarkerEntryTypesFormVersion} on; the record's is {formVersion}. "
-                + $"Raise the record's {nameof(IFurnitureGetter.FormVersion)}, or leave them blank.");
+                + $"Raise the record's {nameof(IFurnitureGetter.FormVersion)}, or leave them at their start value.");
         }
         var old = marker.DeepCopy();
         old.Versioning = FurnitureMarkerParameters.VersioningBreaks.Break1;
