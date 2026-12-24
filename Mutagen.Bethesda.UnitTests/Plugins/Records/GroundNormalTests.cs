@@ -93,7 +93,7 @@ public class GroundNormalTests
         var wanted = Normals();
         foreach (var mod in new[] { full, overlay })
         {
-            // By their place: the two kinds of array go through their points in different orders
+            // By their place, so that a wrong point is named
             var normals = NormalsOf(mod).ShouldNotBeNull();
             normals.Count().ShouldBe(33 * 33);
             normals.Where(n => !wanted[n.Key].Equals(n.Value)).ShouldBeEmpty();

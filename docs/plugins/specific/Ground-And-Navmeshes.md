@@ -4,7 +4,7 @@ These records hold several tables that describe the same thing twice. Mutagen wr
 
 ## Landscape
 
-- The normals (`VertexNormals`) are signed: each part goes from -127 to 127, and the three together have the length 127. The vertex colors are unsigned.
+- The normals (`VertexNormals`) are signed: each part goes from -127 to 127, and the three together have the length 127. They are `P3Int16` in the code and one signed byte each in the file, so a save refuses a number outside -128 to 127. The vertex colors are unsigned.
 - The record's flags (`Flags`, in Fallout 4 the first byte of `DATA`) say whether it holds normals and heights (0x1), vertex colors (0x2) and texture layers (0x4). The games skip a part whose flag is off, so Mutagen sets the flag of each part that it writes. It takes none off.
 - In Fallout 4 `MPCDs` is ready-made collision, and the game uses it in place of the one it would make from the heights. A program that changes the heights of such a record has to empty the list. The 39 that exist are in `Fallout4.esm`.
 
