@@ -127,10 +127,10 @@
   </Object>
   <Object name="LocationCellEnablePoint" objType="Subrecord">
     <Fields>
-      <FormLink name="Actor">
+      <FormLink name="Reference">
         <Interface>IPlaced</Interface>
       </FormLink>
-      <FormLink name="Ref">
+      <FormLink name="EnableParent">
         <Interface>IPlaced</Interface>
       </FormLink>
       <Bool name="SetEnableStateToOppositeOfParent" byteLength="1" />

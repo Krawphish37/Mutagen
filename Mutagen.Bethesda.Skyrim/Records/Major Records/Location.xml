@@ -97,10 +97,10 @@
   </Object>
   <Object name="EnableParentReference" objType="Subrecord">
     <Fields>
-      <FormLink name="Actor">
+      <FormLink name="Reference">
         <Interface>IPlaced</Interface>
       </FormLink>
-      <FormLink name="Ref">
+      <FormLink name="EnableParent">
         <Interface>IPlaced</Interface>
       </FormLink>
       <!-- The reference's own enable parent flag, not a grid: 301 of 301 agree in Skyrim, 1,053 of 1,053 in Fallout 4 (M99) -->
