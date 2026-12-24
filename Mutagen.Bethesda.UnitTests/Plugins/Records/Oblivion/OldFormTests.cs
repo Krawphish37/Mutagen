@@ -201,6 +201,62 @@ public class OldFormTests
         Sub(Write(mod, First, Second), "INDX").ShouldBe(BitConverter.GetBytes((int)ActorValue.Blade));
     }
 
+    private static IOblivionModGetter Overlay(IModGetter mod) =>
+        OblivionMod.CreateFromBinaryOverlay(new MemoryStream(Write(mod)), OblivionRelease.Oblivion, Plugin);
+
+    // Where a value stands in its subrecord, asked for by the path of its field; empty if it has no place
+    private static string Place(IMajorRecordGetter record, string path) => string.Join(", ", record.GetValuePositions()[path]
+        .Where(p => p.Kind == ValuePositionKind.Value)
+        .Select(p => $"{p.Offset}+{p.Length}"));
+
+    [Theory]
+    [InlineData(WaterData.VersioningBreaks.Break3, "DisplacementSimulatorForce", "72+4")]
+    [InlineData(WaterData.VersioningBreaks.Break3, "Damage", "84+2")]
+    [InlineData(WaterData.VersioningBreaks.Break1 | WaterData.VersioningBreaks.Break2 | WaterData.VersioningBreaks.Break3, "Unknown2", "28+4")]
+    [InlineData(WaterData.VersioningBreaks.Break0, "Damage", "0+2")]
+    [InlineData(default(WaterData.VersioningBreaks), "DisplacementSimulatorForce", "80+4")]
+    public void WaterValues_HaveTheirPlacesUnderData(WaterData.VersioningBreaks form, string field, string place)
+    {
+        var mod = Mod();
+        mod.Waters.AddNew().Data = new WaterData { Versioning = form };
+        Place(Overlay(mod).Waters.Single(), $"Data.{field}").ShouldBe(place);
+    }
+
+    [Theory]
+    [InlineData(4u, "0+1")]
+    [InlineData(984707u, "0+4")]
+    public void SpeedTreeSeed_HasAPlace(uint seed, string place)
+    {
+        var mod = Mod();
+        var cell = new Cell(mod) { Flags = Cell.Flag.IsInteriorCell };
+        cell.Temporary.Add(new PlacedObject(mod) { SpeedTreeSeed = seed });
+        mod.Cells.Add(new CellBlock { SubBlocks = { new CellSubBlock { Cells = { cell } } } });
+        Place(Overlay(mod).EnumerateMajorRecords<IPlacedObjectGetter>().Single(), "SpeedTreeSeed").ShouldBe(place);
+    }
+
+    [Fact]
+    public void NumberOfAnItemThatStandsForASkill_IsNotedAsTheLink()
+    {
+        var mod = Mod();
+        var item = new Miscellaneous(mod) { Data = new MiscellaneousData { Weight = 2 } };
+        item.OblivionMajorRecordFlags = OblivionMajorRecord.OblivionMajorRecordFlag.BorderRegion_ActorValue
+            | OblivionMajorRecord.OblivionMajorRecordFlag.TurnOffFire_ActorValue;
+        item.Data.ActorValueItem.SetTo(item);
+        mod.Miscellaneous.Add(item);
+        var read = Overlay(mod).Miscellaneous.Single();
+        Place(read, "Data.ActorValueItem").ShouldBe("0+4");
+        Place(read, "Data.Value").ShouldBeEmpty();
+
+        // The same flags on an item that has a price
+        item.Data.Value = 500;
+        read = Overlay(mod).Miscellaneous.Single();
+        read.Data!.Value.ShouldBe(500);
+        read.Data!.ActorValueItem.IsNull.ShouldBeTrue();
+        read.DeepCopy().Data!.Value.ShouldBe(500);
+        Place(read, "Data.ActorValueItem").ShouldBeEmpty();
+        Place(read, "Data.Value").ShouldBe("0+4");
+    }
+
     [Fact]
     public void PartsThatBeginAnEntry_AreAlwaysWritten()
     {
