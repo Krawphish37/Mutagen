@@ -6,13 +6,15 @@ public partial class Activator
     public enum MajorFlag
     {
         NeverFades = 0x0000_0002,
-        NonOccluder = 0x0000_0004,
+        // Bit 4, as on statics and doors: gates that can be seen through have it (07CE79:Fallout4.esm). 0x4 is on markers only
+        NonOccluder = 0x0000_0010,
         HeadingMarker = 0x0000_0080,
         MustUpdateAnims = 0x0000_0100,
         HiddenFromLocalMap = 0x0000_0200,
         HeadtrackMarker = 0x0000_0400,
         UsedAsPlatform = 0x0000_0800,
-        PackInUseOnly = 0x0000_1000,
+        // Bit 13, as on statics: on 43 activators, the birds and the Port-A-Diner among them (1439D8:Fallout4.esm). 0x1000 is on none
+        PackInUseOnly = 0x0000_2000,
         HasDistantLod = 0x0000_8000,
         RandomAnimStart = 0x0001_0000,
         Dangerous = 0x0002_0000,

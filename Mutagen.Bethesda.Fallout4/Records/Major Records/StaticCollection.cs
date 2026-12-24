@@ -5,7 +5,8 @@ public partial class StaticCollection
     [Flags]
     public enum MajorFlag
     {
-        NonOccluder = 0x00000004,
+        // Bit 4, as on statics and doors: 88 collections have it, 043AB6:DLCNukaWorld.esm for one, and none has 0x4
+        NonOccluder = 0x00000010,
         HiddenFromLocalMap = 0x00000200,
         Loadscreen = 0x00000400,
         UsedAsPlatform = 0x00000800,
