@@ -51,4 +51,24 @@ public class DuplicateInAsNewRecordTests
         glob2.FormKey.ModKey.ShouldBe(mod.ModKey);
         glob2.Data.ShouldBe(Data);
     }
+
+    [Fact]
+    public void NestedRecordsGetNewFormKeysAndTheirLinksFollow()
+    {
+        var mod = new SkyrimMod(TestConstants.PluginModKey4, SkyrimRelease.SkyrimSE);
+        var topic = mod.DialogTopics.AddNew();
+        var first = new DialogResponses(mod);
+        var second = new DialogResponses(mod);
+        second.PreviousDialog.SetTo(first);
+        topic.Responses.Add(first);
+        topic.Responses.Add(second);
+
+        var copy = mod.DialogTopics.DuplicateInAsNewRecord(topic);
+
+        var formKeys = mod.EnumerateMajorRecords().Select(x => x.FormKey).ToArray();
+        formKeys.Length.ShouldBe(6);
+        formKeys.Distinct().Count().ShouldBe(6);
+        copy.Responses[1].PreviousDialog.FormKey.ShouldBe(copy.Responses[0].FormKey);
+        second.PreviousDialog.FormKey.ShouldBe(first.FormKey);
+    }
 }

@@ -56,6 +56,22 @@ public class ModCompactorTests
     }
     
     [Theory, MutagenContainerAutoData]
+    public void AnIdThatOnlyALinkNamesIsPassedOver(
+        SkyrimMod mod,
+        SkyrimNpc n,
+        IModCompactor sut)
+    {
+        var far = mod.Npcs.AddReturn(
+            new SkyrimNpc(FormKey.Factory($"010000:{mod.ModKey.FileName}"), SkyrimRelease.SkyrimSE));
+        var named = new FormKey(mod.ModKey, n.FormKey.ID + 1);
+        n.Template.SetTo(named);
+        var ret = sut.CompactToSmallMaster(mod);
+        ret.RemappedFormKeys[far.FormKey].ID.ShouldBe(n.FormKey.ID + 2);
+        n.Template.FormKey.ShouldBe(named);
+        mod.Npcs.ContainsKey(named).ShouldBeFalse();
+    }
+
+    [Theory, MutagenContainerAutoData]
     public void FailToCompactRecordToSmallMaster(
         SkyrimMod mod,
         SkyrimNpc n,
