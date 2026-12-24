@@ -51,7 +51,6 @@ partial class NpcCommon
         //Valid race, npc has face gen head flag set and npc doesn't use template face data
         if (npcRace != null
             && (npcRace.Flags & Race.Flag.FaceGenHead) != 0
-            && (obj.Configuration.Flags & NpcConfiguration.Flag.UseTemplate) == 0
             && (obj.Configuration.TemplateFlags & NpcConfiguration.TemplateFlag.Traits) == 0)
         {
             var formID = obj.FormKey.ID.ToString("X8");

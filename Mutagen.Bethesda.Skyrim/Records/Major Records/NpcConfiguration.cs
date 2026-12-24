@@ -24,7 +24,12 @@ public partial class NpcConfiguration
         Unique = 0x0000_0020,
         DoesntAffectStealthMeter = 0x0000_0040,
         //PcLevelMult = 0x0000_0080,
-        UseTemplate = 0x0000_0100,
+        /// <summary>
+        /// The NPC has creature sounds of its own (<see cref="NpcSoundTypes"/>): on all 72 installed NPCs with such sounds and on
+        /// three more, which are sound templates by name (AudioTemplateWolf, 0A85C7:Skyrim.esm). It says nothing about a
+        /// template; what is taken from one is in <see cref="INpcConfigurationGetter.TemplateFlags"/>
+        /// </summary>
+        HasOwnSounds = 0x0000_0100,
         Protected = 0x0000_0800,
         Summonable = 0x0000_4000,
         DoesNotBleed = 0x0001_0000,

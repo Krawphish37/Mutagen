@@ -14,6 +14,11 @@ public partial class Npc
     public enum MajorFlag
     {
         QuestItem = 0x0000_0400,
+        /// <summary>
+        /// Dead from the start. The bit is CantWait on cells only: of the 653 people and creatures of both games with it 496 have a
+        /// base health of 0, of the 9,449 without it 6
+        /// </summary>
+        StartsDead = 0x0008_0000,
     }
 
     [Flags]
