@@ -7,7 +7,7 @@ namespace Mutagen.Bethesda.Plugins.Records;
 /// <summary>
 /// Used by the generated GetEqualsMask functions, in place of Loqui's EqualsMaskHelper:
 /// - for objects held as a base class or an interface: two of different classes are never equal, also where the masks
-///   of both have no field that differs (two condition functions without parameters)
+///   of both have no field that differs (two of Starfield's terminal menu item targets without fields)
 /// - for two dimensional arrays: with OnlyFailures, Loqui calls two equal ones different
 /// </summary>
 public static class MutagenEqualsMaskHelper
