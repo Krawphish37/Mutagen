@@ -2,6 +2,36 @@ namespace Mutagen.Bethesda.Fallout3;
 
 public partial class APerkEntryPointEffect
 {
+    /// <summary>
+    /// The number of condition tabs of an entry point, as the perks of Fallout 3 and New Vegas have it: one number for each. With any
+    /// other number the games never apply the effect.
+    /// 0 for an entry point that none of them uses
+    /// </summary>
+    internal static byte TabCountOf(EntryType entryPoint) => entryPoint switch
+    {
+        EntryType.AdjustBookSkillPoints or EntryType.AdjustDrinkingRadiation or EntryType.AdjustExperiencePoints
+            or EntryType.AdjustGainedSkillPoints or EntryType.GetMaxCarryWeight or EntryType.HasConcentratedFire
+            or EntryType.HasFastTravelAlways or EntryType.HasImprovedDetection or EntryType.HasImprovedItemDetection
+            or EntryType.HasImprovedSpotting or EntryType.HasJuryRigging or EntryType.HasMeltdown or EntryType.HasParalyzingPalm
+            or EntryType.HasUnarmedBackPowerAttack or EntryType.HasUnarmedCounterAttack or EntryType.HasUnarmedForwardPowerAttack
+            or EntryType.HasUnarmedLeftPowerAttack or EntryType.HasUnarmedRightPowerAttack or EntryType.IgnoreBrokenLock
+            or EntryType.IgnoreLockedTerminal or EntryType.IgnoreRunningDuringDetection or EntryType.MissFortune
+            or EntryType.ModifyAddictionChance or EntryType.ModifyHeavyWeaponWeight or EntryType.ModifyItemDamage
+            or EntryType.ModifyLightItems or EntryType.ModifyPositiveChemDuration or EntryType.ModifyRadiationConsumed
+            or EntryType.ModifyRecoveredHealth or EntryType.ModifyRunSpeed or EntryType.MysteriousStranger or EntryType.SeeEnemyHealth
+            or EntryType.VATSHelperChance => 1,
+        EntryType.ActionPointCost or EntryType.ActionPointRegen or EntryType.Activate or EntryType.AddLeveledListOnDeath
+            or EntryType.AdjustExplosionRadius or EntryType.CalculateBuyPrice or EntryType.CalculateGunSpread
+            or EntryType.CalculateMineExplodeChance or EntryType.CalculateWeaponAttackAPCost or EntryType.EquipSpeed
+            or EntryType.KnockdownChance or EntryType.ModifyAttackSpeed or EntryType.ModifyChanceForAmmoItem
+            or EntryType.ModifySpreadWhileMoving or EntryType.ModifyThrowingVelocity or EntryType.ModifyWeaponStrengthReq
+            or EntryType.ReloadSpeed => 2,
+        EntryType.AdjustLimbDamage or EntryType.CalculateMyCriticalHitChance or EntryType.CalculateMyCriticalHitDamage
+            or EntryType.CalculateToHitChance or EntryType.CalculateWeaponDamage or EntryType.ModifyDamageThresholdAttacker
+            or EntryType.ModifyDamageThresholdDefender or EntryType.ModifyEnemyCriticalHitChance or EntryType.PlayerKillAPReward => 3,
+        _ => 0,
+    };
+
     public enum EntryType
     {
         CalculateWeaponDamage = 0,

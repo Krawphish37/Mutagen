@@ -559,7 +559,8 @@ partial class PerkRankBinaryWriteTranslation
                             PerkEntryPointLegendaryGravitational leg => APerkEntryPointEffect.FunctionType.LegendaryGravitational,
                             _ => throw new NotImplementedException()
                         }));
-                        writer.Write(entryPt.PerkConditionTabCount);
+                        // 0 is one that nobody set: no effect of any plugin has it
+                        writer.Write(entryPt.PerkConditionTabCount != 0 ? entryPt.PerkConditionTabCount : APerkEntryPointEffect.TabCountOf(entryPt.EntryPoint));
                         break;
                     default:
                         throw new NotImplementedException();

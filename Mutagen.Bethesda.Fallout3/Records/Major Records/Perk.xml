@@ -16,7 +16,7 @@
     <Fields>
       <Bool name="IsTrait" />
       <UInt8 name="MinLevel" />
-      <UInt8 name="NumRanks" />
+      <UInt8 name="NumRanks" default="1" />
       <Bool name="IsPlayable" />
       <Break />
       <Bool name="IsHidden" />

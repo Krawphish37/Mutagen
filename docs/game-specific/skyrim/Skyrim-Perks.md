@@ -19,4 +19,6 @@ The abstract base class is `APerkEntryPointEffect` which is inherited by:
 - `PerkSelectText`
 - `PerkSetText`
 
-`PerkConditionTabCount` is the number of condition tabs that the effect's `EntryPoint` has, not the number of its `Conditions`. Mutagen doesn't work it out: a new effect has 0, which no effect in `Skyrim.esm` has. Set it to what existing effects of the same `EntryPoint` have (`ModAttackDamage`: 3), and keep each condition's `RunOnTabIndex` below it. With another number the effect may never apply.
+`PerkConditionTabCount` is the number of condition tabs that the effect's `EntryPoint` has, not the number of its `Conditions`. Leave it at 0 and the right number is written: the one that existing effects of the same `EntryPoint` have (`ModAttackDamage`: 3). For an `EntryPoint` that no known plugin uses, 0 stays, and you have to set it. Keep each condition's `RunOnTabIndex` below the number. With another number the effect may never apply.
+
+`PerkEntryPointModifyValues` (set, add, or multiply with two values) is a form that no plugin has, and Fallout 4 does nothing with it. Use `PerkEntryPointModifyValue`.

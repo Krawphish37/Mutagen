@@ -440,7 +440,8 @@ partial class PerkBinaryWriteTranslation
                             PerkEntryPointSetText ltext => APerkEntryPointEffect.FunctionType.SetText,
                             _ => throw new NotImplementedException()
                         }));
-                        writer.Write(entryPt.PerkConditionTabCount);
+                        // 0 is one that nobody set: no effect of any plugin has it
+                        writer.Write(entryPt.PerkConditionTabCount != 0 ? entryPt.PerkConditionTabCount : APerkEntryPointEffect.TabCountOf(entryPt.EntryPoint));
                         break;
                     default:
                         throw new NotImplementedException();
@@ -466,8 +467,11 @@ partial class PerkBinaryWriteTranslation
                     PerkEntryPointSetText _ => APerkEntryPointEffect.ParameterType.LString,
                     _ => throw new NotImplementedException()
                 };
-                if ((effect is not PerkEntryPointModifyValue modValEpft
-                    || modValEpft.Value.HasValue)
+                // Modify Value with no value has none either, unless PerkEntryID, ButtonLabel or Flags follow: by Fallout 4's code
+                // one of these without an EPFT in front makes the game give up the rest of the perk. It then gets the 0 that the
+                // game starts with, as an EPFT of a Modify Value has its EPFD in every plugin
+                var noValue = effect is PerkEntryPointModifyValue { Value: null, PerkEntryID: null, ButtonLabel: null, Flags: null };
+                if (!noValue
                     && paramType != APerkEntryPointEffect.ParameterType.None)
                 {
                     using (HeaderExport.Subrecord(writer, RecordTypes.EPFT))
@@ -480,11 +484,11 @@ partial class PerkBinaryWriteTranslation
                 {
                     case PerkEntryPointModifyValue modVal:
                     {
-                        if (modVal.Value is {} f)
+                        if (!noValue)
                         {
                             using (HeaderExport.Subrecord(writer, RecordTypes.EPFD))
                             {
-                                writer.Write(f);
+                                writer.Write(modVal.Value ?? 0f);
                             }
                         }
                     }

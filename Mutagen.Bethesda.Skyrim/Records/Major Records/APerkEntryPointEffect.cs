@@ -7,6 +7,38 @@ namespace Mutagen.Bethesda.Skyrim;
 /// </summary>
 public partial class APerkEntryPointEffect
 {
+    /// <summary>
+    /// The number of condition tabs of an entry point, as the perks of 36 plugins have it: one number for each. In Fallout 4 an effect with any other number is never applied. Two effects out of 865 have another one
+    /// (0C5BFF and 051B1A:Skyrim.esm).
+    /// 0 for an entry point that none of them uses
+    /// </summary>
+    internal static byte TabCountOf(EntryType entryPoint) => entryPoint switch
+    {
+        EntryType.AdjustBookSkillPoints or EntryType.ApplySneakingSpell or EntryType.MakeLockpicksUnbreakable
+            or EntryType.ModAlchemyEffectiveness or EntryType.ModFallingDamage or EntryType.ModNumAppliedEnchantmentsAllowed
+            or EntryType.ModPercentBlocked or EntryType.ModRecoverArrowChance or EntryType.ModShieldDefectArrowChance
+            or EntryType.ModShoutOk or EntryType.ModSkillUse or EntryType.PurifyAlchemyIngredients or EntryType.SetBooleanGraphVariable
+            or EntryType.SetLockpickStartingArc => 1,
+        (EntryType)48 or EntryType.Activate or EntryType.AllowMountActor or EntryType.ApplyBashingSpell or EntryType.CanDualCastSpell
+            or EntryType.FilterActivation or EntryType.ModArmorRating or EntryType.ModArmorWeight or EntryType.ModBashingDamage
+            or EntryType.ModBowZoom or EntryType.ModBuyPrices or EntryType.ModCommandedActorLimit or EntryType.ModDetectionLight
+            or EntryType.ModDetectionSneakSkill or EntryType.ModIncomingSpellMagnitude or EntryType.ModIncomingStagger
+            or EntryType.ModIngredientsHarvested or EntryType.ModInitialIngredientEffectsLearned or EntryType.ModLockpickSweetSpot
+            or EntryType.ModLockpickingCrimeChance or EntryType.ModLockpickingKeyRewardChance or EntryType.ModPlayerIntimidation
+            or EntryType.ModPlayerMagicSlowdown or EntryType.ModPotionsCreated or EntryType.ModPowerAttackStamina
+            or EntryType.ModSellPrices or EntryType.ModSoulGemRecharge or EntryType.ModSpellCastingSoundEvent or EntryType.ModSpellCost
+            or EntryType.ModSpellRange or EntryType.ModTargetStagger or EntryType.ModTemperingHealth
+            or EntryType.ModWardMagickaAbsorptionPct or EntryType.SetActivateLabel or EntryType.SetSweepAttack => 2,
+        EntryType.ApplyCombatHitSpell or EntryType.ApplyReanimateSpell or EntryType.ApplyWeaponSwingSpell
+            or EntryType.CalculateMyCriticalHitChance or EntryType.CalculateMyCriticalHitDamage or EntryType.CalculateWeaponDamage
+            or EntryType.CanPickpocketEquippedItem or EntryType.ModAttackDamage or EntryType.ModEnchantmentPower
+            or EntryType.ModIncomingDamage or EntryType.ModPickpocketChance or EntryType.ModPoisonDoseCount
+            or EntryType.ModPowerAttackDamage or EntryType.ModSneakAttackMult or EntryType.ModSoulPercentCapturedToWeapon
+            or EntryType.ModSpellDuration or EntryType.ModSpellMagnitude or EntryType.ModTargetDamageResistance
+            or EntryType.ShouldApplyPlacedItem => 3,
+        _ => 0,
+    };
+
     public enum EntryType
     {
         CalculateWeaponDamage = 0,

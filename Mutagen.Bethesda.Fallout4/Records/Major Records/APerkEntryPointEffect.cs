@@ -7,6 +7,56 @@ namespace Mutagen.Bethesda.Fallout4;
 /// </summary>
 partial class APerkEntryPointEffect
 {
+    /// <summary>
+    /// The number of condition tabs of an entry point, as the perks of 112 plugins have it: one number for each. With any other number the game never applies the effect. Two effects out of 2,053 have another one
+    /// (00123A:RaiderOverhaul.esp and its patch).
+    /// 0 for an entry point that none of them uses
+    /// </summary>
+    internal static byte TabCountOf(EntryType entryPoint) => entryPoint switch
+    {
+        EntryType.ApplySneakingSpell or EntryType.GetComponentRadarDistance or EntryType.IgnoreBrokenLock
+            or EntryType.IgnoreRunningDuringDetection or EntryType.ModActorScopeStability or EntryType.ModBreathTimer
+            or EntryType.ModDrawnWeaponWeightSpeedEffect or EntryType.ModExpLocation or EntryType.ModFallingDamage
+            or EntryType.ModHackingGuesses or EntryType.ModIncomingExplosionDamage or EntryType.ModMaxPlaceableMines
+            or EntryType.ModPercentBlocked or EntryType.ModPlayerExplosionScale or EntryType.ModPositiveChemDuration
+            or EntryType.ModRadsforRadHealthMax or EntryType.ModRecoverArrowChance or EntryType.ModRecoveredHealth
+            or EntryType.ModRestoreActionCostValue or EntryType.ModScopeHoldBreathAPDrainMult or EntryType.ModSprintAPDrainRate
+            or EntryType.ModTerminalLockoutTime or EntryType.ModVATSConcentratedFireDamageMult or EntryType.ModVATSCriticalCharge
+            or EntryType.ModVATSCriticalCount or EntryType.ModVATSCriticalFillChanceOnBank or EntryType.ModVATSCriticalFillChanceOnUse
+            or EntryType.ModVATSHitChance or EntryType.ModVATSReloadActionPoints or EntryType.ModVATSShootExplosiveDamageMult
+            or EntryType.SetFatiguetoAPMult or EntryType.SetLockpicksUnbreakable or EntryType.SetMaxCarryWeight
+            or EntryType.SetPlayerGateHacking or EntryType.SetPlayerGateLockpick or EntryType.SetRadsToHealthMult
+            or EntryType.SetRunWhileOverEncumbered or EntryType.SetVATSCriticalFillOnAPReward
+            or EntryType.SetVATSCriticalFillOnStranger or EntryType.ShowGrenadeTrajectory => 1,
+        EntryType.Activate or EntryType.AddLeveledListOnDeath or EntryType.ApplyBashingSpell or EntryType.InvestInVendor
+            or EntryType.ModAddictionChance or EntryType.ModAmmoHealthMult or EntryType.ModArmorRating or EntryType.ModArmorWeight
+            or EntryType.ModAutoHackingChance or EntryType.ModAutoLockpickingChance or EntryType.ModBashCriticalChance
+            or EntryType.ModBashingDamage or EntryType.ModBuyPrices or EntryType.ModCharismaChallengeChance
+            or EntryType.ModCommandedActorLimit or EntryType.ModConeoffireMult or EntryType.ModCriticalChargeMultonRicochet
+            or EntryType.ModDetectionLight or EntryType.ModDetectionMovement or EntryType.ModDetectionSneakSkill
+            or EntryType.ModExpSpeech or EntryType.ModGunRangeMult or EntryType.ModIncomingSpellDuration
+            or EntryType.ModIncomingSpellMagnitude or EntryType.ModIncomingStagger or EntryType.ModKillExperience
+            or EntryType.ModLockpickSweetSpot or EntryType.ModMineExplodeChance or EntryType.ModOutgoingExplosionLimbDamage
+            or EntryType.ModPlayerExplosionDamage or EntryType.ModPowerAttackActionPoints or EntryType.ModScroungerFillAmmoChance
+            or EntryType.ModSellPrices or EntryType.ModVATSBlitzDmgBonusDist or EntryType.ModVATSBlitzMaxDistance
+            or EntryType.ModVATSGunFu2ndTargetDmgMult or EntryType.ModVATSGunFu3rdTargetDmgMult or EntryType.ModVATSHeadShotChance
+            or EntryType.ModVATSPenetrationMinVisibility or EntryType.Modingredientsharvested or EntryType.SetActivateLabel
+            or EntryType.SetCanExplodePants or EntryType.SetSweepAttack or EntryType.SetUndetectable
+            or EntryType.SetVATSBlitzMaxDmgMult or EntryType.SetVATSGunFuNumTargetsForCrits => 2,
+        EntryType.ApplyBloodyMessSpell or EntryType.ApplyCombatHitSpell or EntryType.ModEnemyCriticalHitChance or EntryType.ModExp
+            or EntryType.ModIncomingBatteryDamage or EntryType.ModIncomingLimbDamage or EntryType.ModIncomingWeaponDamage
+            or EntryType.ModMyCriticalHitChance or EntryType.ModMyCriticalHitDamageMult or EntryType.ModOutgoingLimbBashDamage
+            or EntryType.ModOutgoingLimbDamage or EntryType.ModPickpocketChance or EntryType.ModReflectDamageChance
+            or EntryType.ModRicochetChance or EntryType.ModRicochetDamage or EntryType.ModSneakAttackMult or EntryType.ModSpellDuration
+            or EntryType.ModSpellMagnitude or EntryType.ModTargetDamageResistance or EntryType.ModVATSAttackActionPoints
+            or EntryType.ModVATSConcentratedFireChanceBonus or EntryType.ModVATSHoldEmSteadyBonus
+            or EntryType.ModVATSPlayerAPOnKillChance or EntryType.ModWeaponAttackDamage or EntryType.SetForceDecapitate
+            or EntryType.SetPickpocketEquippedItem or EntryType.SetVATSFillCriticalBarOnHit or EntryType.VATSApplyParalyzingPalmSpell => 3,
+        EntryType.ModTypedIncomingSpellMagnitude or EntryType.ModTypedIncomingWeaponDamage or EntryType.ModTypedSpellMagnitude
+            or EntryType.ModTypedWeaponAttackDamage => 4,
+        _ => 0,
+    };
+
     public enum EntryType
     {
         ModBreathTimer = 0,

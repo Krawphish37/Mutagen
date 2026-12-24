@@ -11,7 +11,7 @@
         <Fields>
           <Bool name="Trait" />
           <UInt8 name="Level" />
-          <UInt8 name="NumRanks" />
+          <UInt8 name="NumRanks" default="1" />
           <Bool name="Playable" />
           <Bool name="Hidden" />
         </Fields>
