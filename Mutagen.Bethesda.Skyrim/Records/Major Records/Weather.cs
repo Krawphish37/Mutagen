@@ -50,10 +50,10 @@ public partial class Weather
         /// </summary>
         AuroraAlwaysVisible = 0x010,
         /// <summary>
-        /// The Aurora model follows the sun. Set on one weather only, 02006AEC:Dawnguard.esm, whose model is the eclipse
-        /// around the sun
+        /// Set on one weather only, 02006AEC:Dawnguard.esm (the eclipse), which has an Aurora model as well as sky statics,
+        /// so no file says which of the two follows the sun
         /// </summary>
-        AuroraFollowsSunPosition = 0x020,
+        SkyStaticsFollowsSunPosition = 0x020,
     }
 }
 
