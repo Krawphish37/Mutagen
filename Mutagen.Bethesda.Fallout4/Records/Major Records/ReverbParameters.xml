@@ -4,17 +4,17 @@
     <Fields>
       <Data>
         <Fields>
-          <UInt16 name="DecayMilliseconds" />
-          <UInt16 name="HfReferenceHertz" />
+          <UInt16 name="DecayMilliseconds" default="1250" />
+          <UInt16 name="HfReferenceHertz" default="800" />
           <Int8 name="RoomFilter" />
           <Int8 name="RoomHfFilter" />
           <Int8 name="Reflections" />
           <Int8 name="ReverbAmp" />
-          <Float name="DecayHfRatio" integerType="Byte" divisor="100" />
+          <Float name="DecayHfRatio" integerType="Byte" divisor="100" default="1f" />
           <UInt8 name="ReflectDelayMS" />
           <UInt8 name="ReverbDelayMS" />
-          <UInt8 name="DiffusionPercent" />
-          <UInt8 name="DensityPercent" />
+          <UInt8 name="DiffusionPercent" default="100" />
+          <UInt8 name="DensityPercent" default="100" />
           <UInt8 name="Unknown" />
         </Fields>
       </Data>

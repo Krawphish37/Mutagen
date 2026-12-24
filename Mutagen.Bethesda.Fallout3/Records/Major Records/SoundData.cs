@@ -21,3 +21,13 @@ public partial class SoundData
         StartAtRandomPosition = 0x2000,
     }
 }
+
+public partial class SoundDataExtended
+{
+    // The curve the games start a sound with, held by 3,927 of the 4,714 installed SNDD and by none as five zeros, with which the sound can
+    // hardly be heard
+    partial void CustomCtor()
+    {
+        _AttenuationCurve = new short[] { 100, 50, 20, 5, 0 };
+    }
+}

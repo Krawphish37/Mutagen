@@ -50,10 +50,10 @@
           <Float name="FogDistanceDayFar" />
           <Float name="FogDistanceNightNear" />
           <Float name="FogDistanceNightFar" />
-          <Float name="FogDistanceDayPower" />
-          <Float name="FogDistanceNightPower" />
-          <Float name="FogDistanceDayMax" />
-          <Float name="FogDistanceNightMax" />
+          <Float name="FogDistanceDayPower" default="1f" />
+          <Float name="FogDistanceNightPower" default="1f" />
+          <Float name="FogDistanceDayMax" default="1f" />
+          <Float name="FogDistanceNightMax" default="1f" />
           <Break />
           <Float name="FogDistanceDayNearHeightMid" default="0f" />
           <Float name="FogDistanceDayNearHeightRange" default="10000f" />
@@ -79,7 +79,7 @@
           <Percent name="PrecipitationEndFadeOut" integerType="Byte" />
           <Percent name="ThunderLightningBeginFadeIn" integerType="Byte" />
           <Percent name="ThunderLightningEndFadeOut" integerType="Byte" />
-          <Percent name="ThunderLightningFrequency" integerType="Byte" />
+          <Percent name="ThunderLightningFrequency" integerType="Byte" default="Percent.One" />
           <Enum name="Flags" enumName="Weather.Flag" byteLength="1" />
           <Color name="LightningColor" binaryType="NoAlpha" />
           <Percent name="VisualEffectBegin" integerType="Byte" />

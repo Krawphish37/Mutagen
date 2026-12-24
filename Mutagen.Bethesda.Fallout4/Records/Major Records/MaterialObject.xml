@@ -8,11 +8,11 @@
       </List>
       <Data>
         <Fields>
-          <Float name="FalloffScale" />
-          <Float name="FalloffBias" />
-          <Float name="NoiseUvScale" />
-          <Float name="MaterialUvScale" />
-          <P3Float name="ProjectionVector" />
+          <Float name="FalloffScale" default="0.4f" />
+          <Float name="FalloffBias" default="0.4f" />
+          <Float name="NoiseUvScale" default="512f" />
+          <Float name="MaterialUvScale" default="512f" />
+          <P3Float name="ProjectionVector" default="new P3Float(0, 0, -1)" />
           <Break />
           <Float name="NormalDampener" default="1" />
           <Break />

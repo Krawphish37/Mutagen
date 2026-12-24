@@ -20,8 +20,8 @@
           <Color name="Color" binaryType="Alpha" />
           <Enum name="Flags" enumName="Light.Flag" byteLength="4" />
           <Float name="FalloffExponent" />
-          <Float name="FOV" />
-          <Float name="NearClip" />
+          <Float name="FOV" default="90f" />
+          <Float name="NearClip" default="0.001f" />
           <Float name="FlickerPeriod" />
           <Float name="FlickerIntensityAmplitude" />
           <Float name="FlickerMovementAmplitude" />
@@ -37,7 +37,7 @@
           <Float name="Weight" binaryOverlay="Custom" byteLength="4" opensBreak="false" />
         </Fields>
       </Data>
-      <Float name="FadeValue" recordType="FNAM" nullable="False" />
+      <Float name="FadeValue" recordType="FNAM" nullable="False" default="1f" />
       <AssetLink name="Gobo" recordType="NAM0" assetType="Fallout4Texture" />
       <FormLink name="Lens" refName="LensFlare" recordType="LNAM" />
       <FormLink name="GodRays" refName="GodRays" recordType="WGDR" />

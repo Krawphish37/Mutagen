@@ -12,9 +12,9 @@
           <Float name="FogFar" />
           <Int32 name="DirectionalRotationXY" />
           <Int32 name="DirectionalRotationZ" />
-          <Float name="DirectionalFade" />
+          <Float name="DirectionalFade" default="1f" />
           <Float name="FogClipDistance" />
-          <Float name="FogPower" />
+          <Float name="FogPower" default="1f" />
         </Fields>
       </Data>
     </Fields>

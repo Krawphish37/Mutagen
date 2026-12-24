@@ -2,17 +2,17 @@
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
   <Object name="Decal" objType="Subrecord" recordType="DODT">
     <Fields>
-      <Float name="MinWidth" />
-      <Float name="MaxWidth" />
-      <Float name="MinHeight" />
-      <Float name="MaxHeight" />
-      <Float name="Depth" />
-      <Float name="Shininess" />
-      <Float name="ParallaxScale" />
-      <UInt8 name="ParallaxPasses" max="30" />
+      <Float name="MinWidth" default="8f" />
+      <Float name="MaxWidth" default="32f" />
+      <Float name="MinHeight" default="8f" />
+      <Float name="MaxHeight" default="32f" />
+      <Float name="Depth" default="32f" />
+      <Float name="Shininess" default="4f" />
+      <Float name="ParallaxScale" default="1f" />
+      <UInt8 name="ParallaxPasses" max="30" default="72" />
       <Enum name="Flags" enumName="Decal.Flag" byteLength="1" />
       <UInt16 name="AlphaThreshold" />
-      <Color name="Color" binaryType="Alpha" />
+      <Color name="Color" binaryType="Alpha" default="Color.FromArgb(0, 255, 255, 255)" />
     </Fields>
   </Object>
 </Loqui>

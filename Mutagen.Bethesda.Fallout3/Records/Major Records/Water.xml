@@ -30,9 +30,9 @@
       <UInt32 name="Unused5" />
       <Float name="FogAboveWaterDistanceNearPlane" />
       <Float name="FogAboveWaterDistanceFarPlane" />
-      <Color name="ShallowColor" binaryType="Alpha" />
-      <Color name="DeepColor" binaryType="Alpha" />
-      <Color name="ReflectionColor" binaryType="Alpha" />
+      <Color name="ShallowColor" binaryType="Alpha" default="Color.FromArgb(0, 0, 128, 128)" />
+      <Color name="DeepColor" binaryType="Alpha" default="Color.FromArgb(0, 0, 0, 25)" />
+      <Color name="ReflectionColor" binaryType="Alpha" default="Color.FromArgb(0, 255, 255, 255)" />
       <UInt32 name="Unused6" />
       <Float name="RainSimulatorForce" default="0.1f" />
       <Float name="RainSimulatorVelocity" default="0.6f" />

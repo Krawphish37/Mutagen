@@ -2,7 +2,7 @@
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
   <Object name="MusicTrack" recordType="MUST" objType="Record" baseClass="SkyrimMajorRecord">
     <Fields>
-      <Enum name="Type" recordType="CNAM" enumName="MusicTrack.TypeEnum" byteLength="4" nullable="False" />
+      <Enum name="Type" recordType="CNAM" enumName="MusicTrack.TypeEnum" byteLength="4" nullable="False" default="MusicTrack.TypeEnum.SingleTrack" />
       <Float name="Duration" recordType="FLTV" />
       <Float name="FadeOut" recordType="DNAM" />
       <AssetLink name="TrackFilename" recordType="ANAM" assetType="SkyrimMusic" />

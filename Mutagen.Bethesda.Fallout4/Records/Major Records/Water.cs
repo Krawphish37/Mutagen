@@ -7,6 +7,7 @@ using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
 using Mutagen.Bethesda.Plugins.Exceptions;
 using Noggog;
+using System.Buffers.Binary;
 
 namespace Mutagen.Bethesda.Fallout4;
 
@@ -113,8 +114,20 @@ partial class WaterBinaryOverlay
     private SubrecordFrame? _nam2;
     private SubrecordFrame? _nam3;
     private SubrecordFrame? _nam4;
-    // Without DNAM, the noise layer floats read as zero, matching the full import
-    private static readonly byte[] _noNoiseLayerData = new byte[0x3C];
+    // Without DNAM, the noise layers read as new ones, matching the full import
+    private static readonly byte[] _noNoiseLayerData = NoNoiseLayerData();
+
+    private static byte[] NoNoiseLayerData()
+    {
+        var ret = new byte[0x3C];
+        for (int i = 0; i < 3; i++)
+        {
+            BinaryPrimitives.WriteSingleLittleEndian(ret.AsSpan(0x24 + i * 4), WaterNoiseProperties.UvScaleDefault);
+            BinaryPrimitives.WriteSingleLittleEndian(ret.AsSpan(0x30 + i * 4), WaterNoiseProperties.NoiseFalloffDefault);
+        }
+        return ret;
+    }
+
     private ReadOnlyMemorySlice<byte> _noiseLayerData => _NoiseLayerParsing_IsSet ? _recordData.Slice(_NoiseLayerParsingLocation) : _noNoiseLayerData;
 
     public IWaterNoisePropertiesGetter NoiseLayerOne => new WaterNoisePropertiesBinaryOverlay(_noiseLayerData, _nam2, _package);

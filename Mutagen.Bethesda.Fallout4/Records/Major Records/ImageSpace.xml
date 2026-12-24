@@ -5,23 +5,23 @@
       <CustomLogic name="ENAMParsing" recordType="ENAM" />
       <Data recordType="HNAM">
         <Fields>
-          <Float name="HdrEyeAdaptSpeed" />
-          <Float name="HdrTonemapE" />
-          <Float name="HdrBloomThreshold" />
-          <Float name="HdrBloomScale" />
-          <Float name="HdrAutoExposureMax" />
-          <Float name="HdrAutoExposureMin" />
-          <Float name="HdrSunlightScale" />
-          <Float name="HdrSkyScale" />
-          <Float name="HdrMiddleGray" />
+          <Float name="HdrEyeAdaptSpeed" default="3f" />
+          <Float name="HdrTonemapE" default="7f" />
+          <Float name="HdrBloomThreshold" default="0.6f" />
+          <Float name="HdrBloomScale" default="0.5f" />
+          <Float name="HdrAutoExposureMax" default="0.15f" />
+          <Float name="HdrAutoExposureMin" default="0.15f" />
+          <Float name="HdrSunlightScale" default="1.8f" />
+          <Float name="HdrSkyScale" default="1.5f" />
+          <Float name="HdrMiddleGray" default="3f" />
         </Fields>
         <Versioning formVersion="16" action="Add" />
       </Data>
       <Data recordType="CNAM">
         <Fields>
-          <Float name="CinematicSaturation" />
-          <Float name="CinematicBrightness" />
-          <Float name="CinematicContrast" />
+          <Float name="CinematicSaturation" default="0.9f" />
+          <Float name="CinematicBrightness" default="1.5f" />
+          <Float name="CinematicContrast" default="1.1f" />
         </Fields>
         <Versioning formVersion="16" action="Add" />
       </Data>

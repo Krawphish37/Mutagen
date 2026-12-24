@@ -11,18 +11,18 @@
           <UInt32 name="Width" />
           <UInt32 name="Height" />
           <Float name="Orientation" />
-          <Enum name="Font" enumName="LoadScreenType.LoadScreenItemEnum" byteLength="4" />
-          <Float name="FontColorR" />
-          <Float name="FontColorG" />
-          <Float name="FontColorB" />
-          <Enum name="Alignment" enumName="LoadScreenType.LoadScreenAlignment" byteLength="4" />
+          <Enum name="Font" enumName="LoadScreenType.LoadScreenItemEnum" byteLength="4" default="LoadScreenType.LoadScreenItemEnum.Item7" />
+          <Float name="FontColorR" default="255f" />
+          <Float name="FontColorG" default="255f" />
+          <Float name="FontColorB" default="255f" />
+          <Enum name="Alignment" enumName="LoadScreenType.LoadScreenAlignment" byteLength="4" default="LoadScreenType.LoadScreenAlignment.Left" />
           <ByteArray name="Unknown1" byteLength="20" nullable="False" />
-          <Enum name="Font2" enumName="LoadScreenType.LoadScreenItemEnum" byteLength="4" />
-          <Float name="Font2ColorR" />
-          <Float name="Font2ColorG" />
-          <Float name="Font2ColorB" />
+          <Enum name="Font2" enumName="LoadScreenType.LoadScreenItemEnum" byteLength="4" default="LoadScreenType.LoadScreenItemEnum.Item7" />
+          <Float name="Font2ColorR" default="255f" />
+          <Float name="Font2ColorG" default="255f" />
+          <Float name="Font2ColorB" default="255f" />
           <Int32 name="Unknown2" />
-          <Enum name="Stats" enumName="LoadScreenType.LoadScreenItemEnum" byteLength="4" />
+          <Enum name="Stats" enumName="LoadScreenType.LoadScreenItemEnum" byteLength="4" default="LoadScreenType.LoadScreenItemEnum.Item4" />
         </Fields>
       </Data>
     </Fields>

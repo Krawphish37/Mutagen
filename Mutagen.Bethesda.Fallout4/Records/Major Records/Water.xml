@@ -13,38 +13,38 @@
       <ByteArray name="DATA" recordType="DATA" unknown="true" />
       <Data recordType="DNAM">
         <Fields>
-          <Float name="FogDepthAmount" />
-          <Color name="FogShallowColor" binaryType="Alpha" />
-          <Color name="FogDeepColor" binaryType="Alpha" />
-          <Float name="FogColorShallowRange" />
-          <Float name="FogColorDeepRange" />
+          <Float name="FogDepthAmount" default="8192f" />
+          <Color name="FogShallowColor" binaryType="Alpha" default="Color.FromArgb(0, 0, 128, 128)" />
+          <Color name="FogDeepColor" binaryType="Alpha" default="Color.FromArgb(0, 0, 0, 25)" />
+          <Float name="FogColorShallowRange" default="0.6f" />
+          <Float name="FogColorDeepRange" default="0.3f" />
           <Float name="FogShallowAlpha" />
-          <Float name="FogDeepAlpha" />
-          <Float name="FogAlphaShallowRange" />
-          <Float name="FogAlphaDeepRange" />
-          <Color name="FogUnderwaterColor" binaryType="Alpha" />
-          <Float name="FogUnderwaterAmount" />
+          <Float name="FogDeepAlpha" default="1f" />
+          <Float name="FogAlphaShallowRange" default="1f" />
+          <Float name="FogAlphaDeepRange" default="0.5f" />
+          <Color name="FogUnderwaterColor" binaryType="Alpha" default="Color.FromArgb(0, 0, 128, 128)" />
+          <Float name="FogUnderwaterAmount" default="1f" />
           <Float name="FogUnderwaterNear" />
-          <Float name="FogUnderwaterFar" />
-          <Float name="PhysicalNormalMagnitude" />
-          <Float name="PhysicalShallowNormalFalloff" />
-          <Float name="PhysicalDeepNormalFalloff" />
-          <Float name="PhysicalReflectivityAmount" />
-          <Float name="PhysicalFresnelAmount" />
-          <Float name="PhysicalSurfaceEffectFalloff" />
-          <Float name="PhysicalDisplacementSimulatorForce" />
-          <Float name="PhysicalDisplacementSimulatorVelocity" />
-          <Float name="PhysicalDisplacementSimulatorFalloff" />
-          <Float name="PhysicalDisplacementSimulatorDampener" />
-          <Float name="PhysicalDisplacementSimulatorStartingSize" />
-          <Color name="PhysicalReflectionColor" binaryType="Alpha" />
-          <Float name="SpecularSunSpecularPower" />
-          <Float name="SpecularSunSpecularMagnitude" />
-          <Float name="SpecularSunSparklePower" />
-          <Float name="SpecularSunSparkleMagnitude" />
-          <Float name="SpecularInteriorSpecularRadius" />
-          <Float name="SpecularInteriorSpecularBrightness" />
-          <Float name="SpecularInteriorSpecularPower" />
+          <Float name="FogUnderwaterFar" default="1000f" />
+          <Float name="PhysicalNormalMagnitude" default="0.5f" />
+          <Float name="PhysicalShallowNormalFalloff" default="1f" />
+          <Float name="PhysicalDeepNormalFalloff" default="0.75f" />
+          <Float name="PhysicalReflectivityAmount" default="0.5f" />
+          <Float name="PhysicalFresnelAmount" default="0.025f" />
+          <Float name="PhysicalSurfaceEffectFalloff" default="0.9f" />
+          <Float name="PhysicalDisplacementSimulatorForce" default="0.4f" />
+          <Float name="PhysicalDisplacementSimulatorVelocity" default="0.6f" />
+          <Float name="PhysicalDisplacementSimulatorFalloff" default="0.985f" />
+          <Float name="PhysicalDisplacementSimulatorDampener" default="10f" />
+          <Float name="PhysicalDisplacementSimulatorStartingSize" default="0.05f" />
+          <Color name="PhysicalReflectionColor" binaryType="Alpha" default="Color.FromArgb(0, 255, 255, 255)" />
+          <Float name="SpecularSunSpecularPower" default="50f" />
+          <Float name="SpecularSunSpecularMagnitude" default="1f" />
+          <Float name="SpecularSunSparklePower" default="1f" />
+          <Float name="SpecularSunSparkleMagnitude" default="1f" />
+          <Float name="SpecularInteriorSpecularRadius" default="100000f" />
+          <Float name="SpecularInteriorSpecularBrightness" default="1f" />
+          <Float name="SpecularInteriorSpecularPower" default="100f" />
           <CustomLogic name="NoiseLayerParsing" byteLength="60" />
           <Break />
           <Float name="SiltAmount" />
@@ -73,8 +73,8 @@
       <Float name="WindDirection" binary="NoGeneration" />
       <Float name="WindSpeed" binary="NoGeneration" />
       <Float name="AmplitudeScale" binary="NoGeneration" />
-      <Float name="UvScale" binary="NoGeneration" />
-      <Float name="NoiseFalloff" binary="NoGeneration" />
+      <Float name="UvScale" binary="NoGeneration" default="100f" />
+      <Float name="NoiseFalloff" binary="NoGeneration" default="300f" />
       <AssetLink name="Texture" nullable="True" binary="NoGeneration" assetType="Fallout4Texture" />
     </Fields>
   </Object>

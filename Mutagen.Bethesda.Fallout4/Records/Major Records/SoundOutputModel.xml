@@ -40,8 +40,8 @@
     <Fields>
       <Float name="FadeInDistanceStart" />
       <Float name="FadeInDistanceEnd" />
-      <Float name="FadeOutDistanceStart" />
-      <Float name="FadeOutDistanceEnd" />
+      <Float name="FadeOutDistanceStart" default="700f" />
+      <Float name="FadeOutDistanceEnd" default="4000f" />
       <UInt8 name="FadeInCurveValue1" />
       <UInt8 name="FadeInCurveValue2" />
       <UInt8 name="FadeInCurveValue3" />

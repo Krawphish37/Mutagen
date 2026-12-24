@@ -109,10 +109,10 @@
       <Int32 name="DirectionalRotationZ" />
       <Float name="DirectionalFade" />
       <Float name="FogClipDistance" />
-      <Float name="FogPower" />
+      <Float name="FogPower" default="1f" />
       <RefDirect name="AmbientColors" refName="AmbientColors" />
       <Color name="FogFarColor" binaryType="Alpha" />
-      <Float name="FogMax" />
+      <Float name="FogMax" default="1f" />
       <Float name="LightFadeBegin" />
       <Float name="LightFadeEnd" />
       <Enum name="Inherits" enumName="CellLighting.Inherit" byteLength="4" />

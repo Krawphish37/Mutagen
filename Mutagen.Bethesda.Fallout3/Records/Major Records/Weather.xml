@@ -78,8 +78,8 @@
       <Float name="DayFar" />
       <Float name="NightNear" />
       <Float name="NightFar" />
-      <Float name="DayPower" />
-      <Float name="NightPower" />
+      <Float name="DayPower" default="1f" />
+      <Float name="NightPower" default="1f" />
     </Fields>
   </Object>
   <Object name="WeatherData" objType="Subrecord" recordType="DATA">
@@ -94,7 +94,7 @@
       <UInt8 name="PrecipitationEndFadeOut" />
       <UInt8 name="ThunderLightningBeginFadeIn" />
       <UInt8 name="ThunderLightningEndFadeOut" />
-      <UInt8 name="ThunderLightningFrequency" />
+      <UInt8 name="ThunderLightningFrequency" default="byte.MaxValue" />
       <Enum name="WeatherClassification" enumName="Weather.Classification" byteLength="1" />
       <Color name="LightningColor" binaryType="NoAlpha" />
     </Fields>

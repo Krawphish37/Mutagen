@@ -74,7 +74,7 @@
           <Percent name="PrecipitationEndFadeOut" integerType="Byte" />
           <Percent name="ThunderLightningBeginFadeIn" integerType="Byte" />
           <Percent name="ThunderLightningEndFadeOut" integerType="Byte" />
-          <Percent name="ThunderLightningFrequency" integerType="Byte" />
+          <Percent name="ThunderLightningFrequency" integerType="Byte" default="Percent.One" />
           <Enum name="Flags" enumName="Weather.Flag" byteLength="1" />
           <Color name="LightningColor" binaryType="NoAlpha" />
           <Percent name="VisualEffectBegin" integerType="Byte" />

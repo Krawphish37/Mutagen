@@ -16,12 +16,12 @@
           <Color name="Color" binaryType="Alpha" />
           <Enum name="Flags" enumName="Light.LightFlag" byteLength="4" />
           <Float name="FalloffExponent" />
-          <Float name="FOV" />
+          <Float name="FOV" default="90f" />
           <UInt32 name="Value" />
           <Float name="Weight" />
         </Fields>
       </Data>
-      <Float name="FadeValue" recordType="FNAM" nullable="False" />
+      <Float name="FadeValue" recordType="FNAM" nullable="False" default="1f" />
       <FormLink name="Sound" recordType="SNAM" refName="Sound" />
     </Fields>
     <LinkInterface>IItem</LinkInterface>

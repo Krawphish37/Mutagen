@@ -12,9 +12,9 @@
     <Fields>
       <Enum name="Flags" enumName="EffectShaderData.Flag" byteLength="1" />
       <ByteArray name="Unused1" byteLength="3" nullable="False" />
-      <Enum name="MembraneShaderSourceBlendMode" enumName="EffectShaderData.BlendMode" byteLength="4" />
-      <Enum name="MembraneShaderBlendOperation" enumName="EffectShaderData.BlendOperation" byteLength="4" />
-      <Enum name="MembraneShaderZTestFunction" enumName="EffectShaderData.ZTest" byteLength="4" />
+      <Enum name="MembraneShaderSourceBlendMode" enumName="EffectShaderData.BlendMode" byteLength="4" default="EffectShaderData.BlendMode.SourceAlpha" />
+      <Enum name="MembraneShaderBlendOperation" enumName="EffectShaderData.BlendOperation" byteLength="4" default="EffectShaderData.BlendOperation.Add" />
+      <Enum name="MembraneShaderZTestFunction" enumName="EffectShaderData.ZTest" byteLength="4" default="EffectShaderData.ZTest.EqualTo" />
       <Color name="FillTextureEffectColor" binaryType="Alpha" />
       <Float name="FillTextureEffectAlphaFadeInTime" />
       <Float name="FillTextureEffectFullAlphaTime" />
@@ -24,27 +24,27 @@
       <Float name="FillTextureEffectAlphaPulseFrequency" />
       <Float name="FillTextureEffectTextureAnimationSpeedU" />
       <Float name="FillTextureEffectTextureAnimationSpeedV" />
-      <Float name="EdgeEffectFallOff" />
+      <Float name="EdgeEffectFallOff" default="1f" />
       <Color name="EdgeEffectColor" binaryType="Alpha" />
       <Float name="EdgeEffectAlphaFadeInTime" />
       <Float name="EdgeEffectFullAlphaTime" />
       <Float name="EdgeEffectAlphaFadeOutTime" />
       <Float name="EdgeEffectPersistentAlphaRatio" />
       <Float name="EdgeEffectAlphaPulseAmplitude" />
-      <Float name="EdgeEffectAlphaPulseFrequency" />
+      <Float name="EdgeEffectAlphaPulseFrequency" default="1f" />
       <Float name="FillTextureEffectFullAlphaRatio" />
       <Float name="EdgeEffectFullAlphaRatio" />
-      <Enum name="MembraneShaderDestBlendMode" enumName="EffectShaderData.BlendMode" byteLength="4" />
-      <Enum name="ParticleShaderSourceBlendMode" enumName="EffectShaderData.BlendMode" byteLength="4" />
-      <Enum name="ParticleShaderBlendOperation" enumName="EffectShaderData.BlendOperation" byteLength="4" />
-      <Enum name="ParticleShaderZTestFunction" enumName="EffectShaderData.ZTest" byteLength="4" />
-      <Enum name="ParticleShaderDestBlendMode" enumName="EffectShaderData.BlendMode" byteLength="4" />
+      <Enum name="MembraneShaderDestBlendMode" enumName="EffectShaderData.BlendMode" byteLength="4" default="EffectShaderData.BlendMode.SourceInvertedAlpha" />
+      <Enum name="ParticleShaderSourceBlendMode" enumName="EffectShaderData.BlendMode" byteLength="4" default="EffectShaderData.BlendMode.SourceAlpha" />
+      <Enum name="ParticleShaderBlendOperation" enumName="EffectShaderData.BlendOperation" byteLength="4" default="EffectShaderData.BlendOperation.Add" />
+      <Enum name="ParticleShaderZTestFunction" enumName="EffectShaderData.ZTest" byteLength="4" default="EffectShaderData.ZTest.Normal" />
+      <Enum name="ParticleShaderDestBlendMode" enumName="EffectShaderData.BlendMode" byteLength="4" default="EffectShaderData.BlendMode.SourceInvertedAlpha" />
       <Float name="ParticleShaderParticleBirthRampUpTime" />
       <Float name="ParticleShaderFullParticleBirthTime" />
       <Float name="ParticleShaderParticleBirthRampDownTime" />
-      <Float name="ParticleShaderFullParticleBirthRatio" />
+      <Float name="ParticleShaderFullParticleBirthRatio" default="1f" />
       <Float name="ParticleShaderPersistentParticleBirthRatio" />
-      <Float name="ParticleShaderParticleLifetime" />
+      <Float name="ParticleShaderParticleLifetime" default="1f" />
       <Float name="ParticleShaderParticleLifetimePlusMinus" />
       <Float name="ParticleShaderInitialSpeedAlongNormal" />
       <Float name="ParticleShaderAccelerationAlongNormal" />
@@ -54,19 +54,19 @@
       <Float name="ParticleShaderAcceleration1" />
       <Float name="ParticleShaderAcceleration2" />
       <Float name="ParticleShaderAcceleration3" />
-      <Float name="ParticleShaderScaleKey1" />
-      <Float name="ParticleShaderScaleKey2" />
+      <Float name="ParticleShaderScaleKey1" default="1f" />
+      <Float name="ParticleShaderScaleKey2" default="1f" />
       <Float name="ParticleShaderScaleKey1Time" />
-      <Float name="ParticleShaderScaleKey2Time" />
-      <Color name="ColorKey1Color" binaryType="Alpha" />
-      <Color name="ColorKey2Color" binaryType="Alpha" />
-      <Color name="ColorKey3Color" binaryType="Alpha" />
+      <Float name="ParticleShaderScaleKey2Time" default="1f" />
+      <Color name="ColorKey1Color" binaryType="Alpha" default="Color.FromArgb(0, 255, 255, 255)" />
+      <Color name="ColorKey2Color" binaryType="Alpha" default="Color.FromArgb(0, 255, 255, 255)" />
+      <Color name="ColorKey3Color" binaryType="Alpha" default="Color.FromArgb(0, 255, 255, 255)" />
       <Float name="ColorKey1ColorAlpha" />
       <Float name="ColorKey2ColorAlpha" />
       <Float name="ColorKey3ColorAlpha" />
       <Float name="ColorKey1ColorKeyTime" />
-      <Float name="ColorKey2ColorKeyTime" />
-      <Float name="ColorKey3ColorKeyTime" />
+      <Float name="ColorKey2ColorKeyTime" default="0.5f" />
+      <Float name="ColorKey3ColorKeyTime" default="1f" />
       <Break />
       <Float name="ParticleShaderInitialSpeedAlongNormalVariance" />
       <Float name="ParticleShaderInitialRotation" />

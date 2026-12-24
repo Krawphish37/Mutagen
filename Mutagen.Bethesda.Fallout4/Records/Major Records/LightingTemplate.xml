@@ -13,10 +13,10 @@
           <Int32 name="DirectionalRotationZ" />
           <Float name="DirectionalFade" />
           <Float name="FogClipDistance" />
-          <Float name="FogPower" />
+          <Float name="FogPower" default="1f" />
           <ByteArray name="Unused" byteLength="32" nullable="false" />
           <Color name="FogFarColor" binaryType="Alpha" />
-          <Float name="FogMax" />
+          <Float name="FogMax" default="1f" />
           <Float name="LightFadeStartDistance" />
           <Float name="LightFadeEndDistance" />
           <Int32 name="Unknown" />

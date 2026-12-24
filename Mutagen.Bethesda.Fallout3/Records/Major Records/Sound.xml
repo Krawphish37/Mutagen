@@ -35,7 +35,7 @@
         <Int16 />
       </Array>
       <Int16 name="ReverbAttenuationControl" />
-      <Int32 name="Priority" />
+      <Int32 name="Priority" default="128" />
       <Int32 name="LoopBegin" />
       <Int32 name="LoopEnd" />
     </Fields>
