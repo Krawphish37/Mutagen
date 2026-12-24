@@ -49,13 +49,23 @@ partial class LockInformationBinaryCreateTranslation
         // With the flags (above)
     }
 
-    // Behind the break, so in the long form only
-    public static partial void FillBinaryUnknown2Custom(MutagenFrame frame, ILockInformation item) => ReadFlags(frame, item);
+    // Behind the break. In the long form the flags; in one of another length, which no installed lock has, whatever is left
+    public static partial void FillBinaryUnknown2Custom(MutagenFrame frame, ILockInformation item)
+    {
+        if (item.Unknown2.Length > 0)
+        {
+            ReadFlags(frame, item);
+            return;
+        }
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown2");
+        item.Unknown2 = frame.ReadBytes(checked((int)frame.Remaining));
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+    }
 }
 
 partial class LockInformationBinaryWriteTranslation
 {
-    private static bool IsLong(ILockInformationGetter item) => item.Unknown2.Length > 0;
+    private static bool IsLong(ILockInformationGetter item) => item.Unknown2.Length == 4;
 
     private static void WriteFlags(MutagenWriter writer, ILockInformationGetter item)
     {
@@ -77,16 +87,21 @@ partial class LockInformationBinaryWriteTranslation
     public static partial void WriteBinaryUnknown2Custom(MutagenWriter writer, ILockInformationGetter item)
     {
         if (IsLong(item)) WriteFlags(writer, item);
+        else writer.Write(item.Unknown2);
     }
 }
 
 partial class LockInformationBinaryOverlay
 {
-    private int FlagsAt => _structData.Length > 12 ? 12 : 8;
+    private bool IsLong => _structData.Length == 16;
+
+    private int FlagsAt => IsLong ? 12 : 8;
 
     public partial LockInformation.Flag GetFlagsCustom(int location) => (LockInformation.Flag)_structData.Span[FlagsAt];
 
     public partial ReadOnlyMemorySlice<byte> GetUnknownCustom(int location) => _structData.Slice(FlagsAt + 1, 3);
 
-    public partial ReadOnlyMemorySlice<byte> GetUnknown2Custom(int location) => _structData.Length > 12 ? _structData.Slice(8, 4) : ReadOnlyMemorySlice<byte>.Empty;
+    public partial ReadOnlyMemorySlice<byte> GetUnknown2Custom(int location) => IsLong ? _structData.Slice(8, 4)
+        : _structData.Length > 12 ? _structData.Slice(12)
+        : ReadOnlyMemorySlice<byte>.Empty;
 }

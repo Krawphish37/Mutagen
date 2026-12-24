@@ -79,6 +79,8 @@
   <Object name="RegionGrass" objType="Subrecord">
     <Fields>
       <FormLink name="Grass" refName="Grass" />
+      <!-- The last entry may end here (made: official reads entries of 4 bytes, so also an odd number of them) -->
+      <Break />
       <UInt32 name="Unknown" />
     </Fields>
   </Object>

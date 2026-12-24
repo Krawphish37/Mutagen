@@ -360,6 +360,37 @@ public class OlderFormTests
         }
     }
 
+    // No installed shader: official reads a DATA that ends anywhere, and both its halves of the last number are 0 then
+    [Theory]
+    [InlineData(0)]
+    [InlineData(1)]
+    [InlineData(3)]
+    [InlineData(397)]
+    [InlineData(398)]
+    [InlineData(399)]
+    public void EffectShaderThatEndsInsideItsData(int length)
+    {
+        var data = new byte[length];
+        if (length > 396) data[396] = 5;
+        var bytes = Record("EFSH", 44, ("DATA", data), ("NAM8", Text("A.dds")));
+        var read = new[]
+        {
+            Deep<IEffectShaderGetter>(bytes, f => EffectShader.CreateFromBinary(f)),
+            EffectShaderBinaryOverlay.EffectShaderFactory(bytes, Package()),
+        };
+        foreach (var item in read)
+        {
+            item.SceneGraphEmitDepthLimit.ShouldBe((ushort)(length >= 398 ? 5 : 0));
+            item.Unknown2.ToArray().ShouldBe(new byte[3]);
+            item.Unknown3.ToArray().ShouldBe(new byte[2]);
+            item.MembranePaletteTexture.ShouldNotBeNull();
+        }
+        foreach (var item in read)
+        {
+            Deep(Write(item), f => EffectShader.CreateFromBinary(f)).SceneGraphEmitDepthLimit.ShouldBe(item.SceneGraphEmitDepthLimit);
+        }
+    }
+
     // 0002E1CD: form version 25, 396 bytes, nothing in Flags' place
     [Fact]
     public void EffectShaderWithItsFlagsInTheFirstByte()

@@ -7,6 +7,7 @@ using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
 using Mutagen.Bethesda.Plugins.Masters;
 using Mutagen.Bethesda.Plugins.Records;
+using Mutagen.Bethesda.Translations.Binary;
 
 namespace Mutagen.Bethesda.Oblivion;
 
@@ -41,7 +42,13 @@ partial class SkillRecordBinaryCreateTranslation
 {
     public static partial void FillBinarySkillCustom(MutagenFrame frame, ISkillRecordInternal item, PreviousParse lastParsed)
     {
-        frame.ReadSubrecordHeader(RecordTypes.INDX);
+        var header = frame.ReadSubrecordHeader(RecordTypes.INDX);
+        if (header.ContentLength < 4)
+        {
+            // Made: a number of 1 or 2 bytes, which official reads
+            item.Skill = EnumBinaryTranslation<ActorValue, MutagenFrame, MutagenWriter>.Instance.Parse(frame, header.ContentLength);
+            return;
+        }
         if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, SkillRecord.HoldsItem(frame.GetUInt32()) ? "ActorValueItem" : "Skill");
         var number = frame.ReadUInt32();
         if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
@@ -72,9 +79,17 @@ partial class SkillRecordBinaryOverlay
         _skillLocation = stream.Position - offset;
     }
 
-    private uint? Number => _skillLocation is { } loc
-        ? BinaryPrimitives.ReadUInt32LittleEndian(_package.MetaData.Constants.Subrecord(_recordData.Slice(loc)).Content)
-        : null;
+    private uint? Number
+    {
+        get
+        {
+            if (_skillLocation is not { } loc) return null;
+            var content = _package.MetaData.Constants.Subrecord(_recordData.Slice(loc)).Content;
+            return content.Length < 4
+                ? (uint?)EnumBinaryTranslation<ActorValue, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(loc, _recordData, _package, 4)
+                : BinaryPrimitives.ReadUInt32LittleEndian(content);
+        }
+    }
 
     public ActorValue? Skill => Number is { } n ? SkillRecord.HoldsItem(n) ? ActorValue.None : (ActorValue)n : null;
 

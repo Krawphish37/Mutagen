@@ -2,7 +2,10 @@ using System.Buffers.Binary;
 using System.Text;
 using Mutagen.Bethesda.Oblivion;
 using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Parameters;
+using Mutagen.Bethesda.Plugins.Binary.Streams;
+using Mutagen.Bethesda.Plugins.Meta;
 using Mutagen.Bethesda.Plugins.Order;
 using Mutagen.Bethesda.Plugins.Records;
 using Noggog;
@@ -127,6 +130,43 @@ public class OldFormTests
             data.ScrollXSpeed.ShouldBe(0);
             data.FogDistanceNearPlane.ShouldBe(0);
             data.Damage.ShouldBe((ushort)50);
+        }
+    }
+
+    private static T[] BothRead<T>(string type, string subrecord, byte[] content, Func<MutagenFrame, T> create, Func<ReadOnlyMemorySlice<byte>, BinaryOverlayFactoryPackage, T> overlay)
+    {
+        var bytes = RawRecordBytes.Record(GameConstants.Oblivion, type, (subrecord, content));
+        using var reader = new MutagenBinaryReadStream(new MemoryStream(bytes), RawRecordBytes.Meta(GameConstants.Oblivion));
+        return [create(new MutagenFrame(reader)), overlay(bytes, new BinaryOverlayFactoryPackage(RawRecordBytes.Meta(GameConstants.Oblivion)))];
+    }
+
+    // No installed record is as short as these. Official reads them
+    [Theory]
+    [InlineData(40)]
+    [InlineData(84)]
+    public void WaterWithoutItsDamage(int length)
+    {
+        var content = new byte[length];
+        BitConverter.GetBytes(3f).CopyTo(content, 0);
+        content[^12] = 1;
+        foreach (var water in BothRead<IWaterGetter>("WATR", "DATA", content, f => Water.CreateFromBinary(f), (b, p) => WaterBinaryOverlay.WaterFactory(b, p)))
+        {
+            water.Data!.WindVelocity.ShouldBe(3);
+            water.Data.Damage.ShouldBe((ushort)0);
+            if (length == 40) water.Data.Unknown2.ShouldBe(1);
+            else water.Data.DisplacementSimulatorForce.ShouldNotBe(0);
+        }
+    }
+
+    [Theory]
+    [InlineData(1)]
+    [InlineData(2)]
+    public void SkillNumberOfFewerBytes(int length)
+    {
+        foreach (var skill in BothRead<ISkillRecordGetter>("SKIL", "INDX", [14, .. new byte[length - 1]], f => SkillRecord.CreateFromBinary(f), (b, p) => SkillRecordBinaryOverlay.SkillRecordFactory(b, p)))
+        {
+            skill.Skill.ShouldBe((ActorValue)14);
+            skill.ActorValueItem.IsNull.ShouldBeTrue();
         }
     }
 

@@ -12,7 +12,7 @@
           <!-- By hand: on the shaders up to form version 25 this byte is the flags, and Flags is filled from it (see
                EffectShader.cs) -->
           <UInt8 name="Unknown" binary="Custom" byteLength="1" />
-          <ByteArray name="Unknown2" byteLength="3" nullable="False" />
+          <ByteArray name="Unknown2" byteLength="3" nullable="False" checkLength="true" />
           <Enum name="MembraneSourceBlendMode" enumName="EffectShader.BlendMode" default="BlendMode.SourceAlpha" />
           <Enum name="MembraneBlendOperation" enumName="EffectShader.BlendOperation" default="BlendOperation.Add" />
           <Enum name="MembraneZTest" enumName="EffectShader.ZTest" default="ZTest.Normal" />
@@ -120,7 +120,7 @@
           <!-- 2 bytes: 27 of the 34 shaders that hold something here have 0 in them and only the 2 bytes behind set
                (050F02:Skyrim.esm: 00 00 E5 3E), the other 7 hold 5, 6 or 50 and 0 behind -->
           <UInt16 name="SceneGraphEmitDepthLimit" />
-          <ByteArray name="Unknown3" byteLength="2" nullable="False" />
+          <ByteArray name="Unknown3" byteLength="2" nullable="False" checkLength="true" />
         </Fields>
       </Data>
     </Fields>

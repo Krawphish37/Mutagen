@@ -39,14 +39,17 @@ partial class WaterDataBinaryCreateTranslation
         if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
     }
 
-    // What the form of 86 bytes and the one of 42 have in the place of the later forms' values: 12 bytes, and the damage
+    // What the form of 86 bytes and the one of 42 have in the place of the later forms' values: 12 bytes, and the damage. Without the
+    // damage too (made: official reads 84 and 40 bytes)
     private const int OldFormLength = 14;
+
+    private static bool IsOldForm(MutagenFrame frame) => frame.Remaining is OldFormLength or OldFormLength - 2;
 
     // 86 bytes: behind the rain's force, velocity and falloff those of the displacement, 0.4, 0.6 and 0.985 on both there are (0BE52F and
     // 06DEC7:Oblivion.esm), as in most of the 102 bytes. There is no dampener and no starting size
     public static partial void FillBinaryOddExtraBytesCustom(MutagenFrame frame, IWaterData item)
     {
-        if (frame.Remaining != OldFormLength) return;
+        if (!IsOldForm(frame)) return;
         if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DisplacementSimulatorForce");
         item.DisplacementSimulatorForce = frame.ReadFloat();
         if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
@@ -62,7 +65,7 @@ partial class WaterDataBinaryCreateTranslation
     // 42 bytes: two whole numbers and a color (090DDC and 03AFD4:Oblivion.esm)
     public static partial void FillBinaryBloodCustomLogicCustom(MutagenFrame frame, IWaterData item)
     {
-        if (frame.Remaining != OldFormLength) return;
+        if (!IsOldForm(frame)) return;
         if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown2");
         item.Unknown2 = frame.ReadInt32();
         if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);

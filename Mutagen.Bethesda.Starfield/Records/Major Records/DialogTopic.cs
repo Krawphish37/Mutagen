@@ -9,6 +9,7 @@ using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Plugins.Meta;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Starfield.Internals;
+using Mutagen.Bethesda.Translations.Binary;
 using Noggog;
 
 namespace Mutagen.Bethesda.Starfield;
@@ -469,9 +470,10 @@ partial class DialogTopicBinaryCreateTranslation
     public static partial void FillBinarySubtypeNameCustom(MutagenFrame frame, IDialogTopicInternal item, PreviousParse lastParsed)
     {
         var at = ValuePositionRecorder.Here(frame);
-        var subrecord = frame.ReadSubrecord(RecordTypes.SNAM);
-        item.SubtypeName = (DialogTopic.SubtypeNameEnum)BinaryPrimitives.ReadInt32LittleEndian(subrecord.Content);
-        if (at >= 0) ValuePositionRecorder.At(nameof(item.SubtypeName), at + subrecord.HeaderLength, 4);
+        var header = frame.ReadSubrecordHeader(RecordTypes.SNAM);
+        // By its length, as the overlay does
+        item.SubtypeName = EnumBinaryTranslation<DialogTopic.SubtypeNameEnum, MutagenFrame, MutagenWriter>.Instance.Parse(frame, header.ContentLength);
+        if (at >= 0) ValuePositionRecorder.At(nameof(item.SubtypeName), at + header.HeaderLength, header.ContentLength);
     }
 
     public static partial ParseResult FillBinaryInfoListCountCustom(MutagenFrame frame, IDialogTopicInternal item, PreviousParse lastParsed)

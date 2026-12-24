@@ -7,6 +7,8 @@ partial class RagdollBinaryCreateTranslation
 {
     public static partial void FillBinaryDynamicBoneCountCustom(MutagenFrame frame, IRagdollInternal item)
     {
+        // The generator checks no length for a field that is read by hand
+        if (frame.Remaining < 4) return;
         // Kept to be read; what is written comes from the list, see below
         if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DynamicBoneCount");
         item.DynamicBoneCount = frame.ReadUInt32();
