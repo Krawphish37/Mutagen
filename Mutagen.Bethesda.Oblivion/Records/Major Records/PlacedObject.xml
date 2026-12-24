@@ -52,10 +52,11 @@
       <UInt8 name="LockLevel" />
       <ByteArray name="Unused" byteLength="3" nullable="False" />
       <FormLink name="Key" refName="Key" />
-      <Enum name="Flags" enumName="LockInformation.Flag" byteLength="1" />
-      <ByteArray name="Unknown" byteLength="3" nullable="False" />
+      <!-- The older form of 16 bytes has a number in front of the flags, which is Unknown2 (LockInformation.cs) -->
+      <Enum name="Flags" enumName="LockInformation.Flag" byteLength="1" binary="Custom" />
+      <ByteArray name="Unknown" byteLength="3" nullable="False" binary="Custom" />
       <Break />
-      <ByteArray name="Unknown2" />
+      <ByteArray name="Unknown2" binary="Custom" />
     </Fields>
   </Object>
   <Object name="MapMarker" objType="Subrecord">
