@@ -16,9 +16,14 @@ public partial class Miscellaneous
     /// Whether an item stands for a mod's own actor value: it has both header flags, which no item of the game has, and its value is its own FormID
     /// </summary>
     internal static bool IsActorValue(int flags, FormKey item, int value, IReadOnlySeparatedMasterPackage masters) =>
-        (flags & ActorValueFlags) == ActorValueFlags
-        && SkillRecord.HoldsItem((uint)value)
+        HasActorValueFlags(flags)
+        && IsItem(item, value, masters);
+
+    internal static bool IsItem(FormKey item, int value, IReadOnlySeparatedMasterPackage masters) =>
+        SkillRecord.HoldsItem((uint)value)
         && SkillRecord.Item((uint)value, masters) == item;
+
+    internal static bool HasActorValueFlags(int flags) => (flags & ActorValueFlags) == ActorValueFlags;
 }
 
 partial class MiscellaneousBinaryCreateTranslation
@@ -26,13 +31,11 @@ partial class MiscellaneousBinaryCreateTranslation
     public static partial void FillBinaryDataCustom(MutagenFrame frame, IMiscellaneousInternal item, PreviousParse lastParsed)
     {
         if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Data");
-        var data = MiscellaneousData.CreateFromBinary(frame);
+        var data = new MiscellaneousData();
+        // Only here are the flags and the item's own FormID known. The value's reader (below) keeps the link if the number is that FormID
+        if (Miscellaneous.HasActorValueFlags(item.MajorRecordFlagsRaw)) data.ActorValueItem.FormKey = item.FormKey;
+        data.CopyInFromBinary(frame);
         if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-        if (Miscellaneous.IsActorValue(item.MajorRecordFlagsRaw, item.FormKey, data.Value, frame.MetaData.MasterReferences))
-        {
-            data.Value = 0;
-            data.ActorValueItem.FormKey = item.FormKey;
-        }
         item.Data = data;
     }
 }
@@ -86,9 +89,12 @@ partial class MiscellaneousDataBinaryCreateTranslation
 {
     public static partial void FillBinaryValueCustom(MutagenFrame frame, IMiscellaneousData item)
     {
-        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Value");
-        item.Value = frame.ReadInt32();
+        var isItem = !item.ActorValueItem.IsNull
+            && Miscellaneous.IsItem(item.ActorValueItem.FormKey, frame.GetInt32(), frame.MetaData.MasterReferences);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, isItem ? "ActorValueItem" : "Value");
+        var number = frame.ReadInt32();
         if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+        if (!isItem) item.Value = number;
     }
 }
 
