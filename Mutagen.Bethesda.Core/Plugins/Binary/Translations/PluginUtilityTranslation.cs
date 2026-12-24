@@ -788,6 +788,7 @@ internal static class PluginUtilityTranslation
             }
             using (memStream)
             {
+                if (strings != null) ModHeaderWriteLogic.RaiseNextStringsId(memStream, bundle.Constants, strings);
                 save(memStream);
             }
             strings?.SaveDone();

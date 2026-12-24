@@ -200,6 +200,18 @@ public sealed class StringsWriter : IDisposable
         }
     }
 
+    /// <summary>The first ID above all that the plugin's texts have</summary>
+    internal uint NextFreeId
+    {
+        get
+        {
+            lock (_idLock)
+            {
+                return checked(Math.Max(_index, _kept.Count == 0 ? 0 : _kept.Max()) + 1);
+            }
+        }
+    }
+
     /// <summary>What the writer holds, to go back to</summary>
     internal readonly record struct Mark(uint Index, int Strings, int IlStrings, int DlStrings);
 

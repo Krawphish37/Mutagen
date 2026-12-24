@@ -1,4 +1,6 @@
+using System.Buffers.Binary;
 using Mutagen.Bethesda.Plugins.Analysis.DI;
+using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Plugins.Internals;
@@ -8,6 +10,7 @@ using Mutagen.Bethesda.Plugins.Binary.Parameters;
 using Mutagen.Bethesda.Plugins.Cache;
 using Mutagen.Bethesda.Plugins.Masters;
 using Mutagen.Bethesda.Plugins.Meta;
+using Mutagen.Bethesda.Strings;
 
 namespace Mutagen.Bethesda.Plugins.Binary.Translations;
 
@@ -402,6 +405,33 @@ internal sealed class ModHeaderWriteLogic
             // mod, but isn't written (Fallout 4's DLCRobot.esm has two)
             modHeader.NumRecords = mod.GetRecordCount() - _blankStandIns;
         }
+    }
+
+    private static readonly RecordType _nextStringsId = new("INTV");
+
+    /// <summary>
+    /// The header's INTV is the first strings ID the plugin has not given out: all 80 plugins installed for Skyrim and the Creation Kit's
+    /// for Fallout 4 hold the one behind the highest of their own. A save gives the texts new IDs from 1 on, in the order the records
+    /// are written, so how far they reach is known only behind them. One that is higher stays, and none is added.
+    /// </summary>
+    /// <param name="mod">The finished plugin</param>
+    /// <param name="constants">Constants of the game</param>
+    /// <param name="strings">Where its texts went</param>
+    public static void RaiseNextStringsId(Stream mod, GameConstants constants, StringsWriter strings)
+    {
+        var header = ModHeaderFrame.FromStream(mod, strings.ModKey, constants.Release);
+        foreach (var subrecord in header)
+        {
+            if (subrecord.RecordType != _nextStringsId || subrecord.ContentLength != sizeof(uint)) continue;
+            var next = strings.NextFreeId;
+            if (subrecord.AsUInt32() >= next) break;
+            Span<byte> bytes = stackalloc byte[sizeof(uint)];
+            BinaryPrimitives.WriteUInt32LittleEndian(bytes, next);
+            mod.Position = subrecord.ContentLocation;
+            mod.Write(bytes);
+            break;
+        }
+        mod.Position = 0;
     }
 
     private void SetInteriorCellCount(IModGetter mod, IModHeaderCommon modHeader)
