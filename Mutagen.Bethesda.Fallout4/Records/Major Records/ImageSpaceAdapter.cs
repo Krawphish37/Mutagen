@@ -18,7 +18,7 @@ public partial class ImageSpaceAdapter
         BlurRadiusBit0 = 0x20,
     }
 
-    // The counts of the two vignette lists stand behind the break: a list that is set needs its count (DNAM, VignetteCounts)
+    // The counts of the two vignette lists stand behind the break: a list that is set needs its count (DNAM, VignetteRadiusCount and VignetteStrengthCount)
     partial void DNAMDataTypeStatePassedByHand(ref DNAMDataType passed)
     {
         if (DepthOfFieldVignetteRadius is { Count: > 0 } || DepthOfFieldVignetteStrength is { Count: > 0 }) passed = DNAMDataType.Break0;
@@ -45,12 +45,16 @@ partial class ImageSpaceAdapterBinaryCreateTranslation
         frame.Position += 16;
     }
 
-    public static partial void FillBinaryVignetteCountsCustom(MutagenFrame frame, IImageSpaceAdapterInternal item)
+    public static partial void FillBinaryVignetteRadiusCountCustom(MutagenFrame frame, IImageSpaceAdapterInternal item)
     {
         var start = ValuePositionRecorder.Here(frame);
         item.Unknown = frame.ReadUInt32();
         if (ValuePositionRecorder.On) ValuePositionRecorder.Value(frame, nameof(item.Unknown), start);
-        start = ValuePositionRecorder.Here(frame);
+    }
+
+    public static partial void FillBinaryVignetteStrengthCountCustom(MutagenFrame frame, IImageSpaceAdapterInternal item)
+    {
+        var start = ValuePositionRecorder.Here(frame);
         item.Unknown2 = frame.ReadUInt32();
         if (ValuePositionRecorder.On) ValuePositionRecorder.Value(frame, nameof(item.Unknown2), start);
     }
@@ -127,9 +131,13 @@ partial class ImageSpaceAdapterBinaryWriteTranslation
 
     // The game reads as many keys of NAM5 and NAM6 as these two say, whatever the lists hold. Without a list the number stays as it
     // was read: 0449D1:Fallout4.esm and two others say 2 and 2 and have neither
-    public static partial void WriteBinaryVignetteCountsCustom(MutagenWriter writer, IImageSpaceAdapterGetter item)
+    public static partial void WriteBinaryVignetteRadiusCountCustom(MutagenWriter writer, IImageSpaceAdapterGetter item)
     {
         writer.Write((uint?)item.DepthOfFieldVignetteRadius?.Count ?? item.Unknown);
+    }
+
+    public static partial void WriteBinaryVignetteStrengthCountCustom(MutagenWriter writer, IImageSpaceAdapterGetter item)
+    {
         writer.Write((uint?)item.DepthOfFieldVignetteStrength?.Count ?? item.Unknown2);
     }
 }
@@ -154,12 +162,22 @@ partial class ImageSpaceAdapterBinaryOverlay
         stream.Position += 16;
     }
 
-    partial void VignetteCountsCustomParse(OverlayStream stream, int offset)
+    partial void VignetteRadiusCountCustomParse(OverlayStream stream, int offset)
     {
-        stream.Position += 8;
+        stream.Position += 4;
     }
 
-    public uint Unknown => _VignetteCounts_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_VignetteCountsLocation)) : default;
+    partial void VignetteStrengthCountCustomParse(OverlayStream stream, int offset)
+    {
+        stream.Position += 4;
+    }
 
-    public uint Unknown2 => _VignetteCounts_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_VignetteCountsLocation + 4)) : default;
+    // As the full read: a DNAM that ends in front of a count, or inside it, leaves it at 0
+    public uint Unknown => _VignetteRadiusCount_IsSet && _DNAMLocation!.Value.Max - _VignetteRadiusCountLocation + 1 >= 4
+        ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_VignetteRadiusCountLocation))
+        : default;
+
+    public uint Unknown2 => _VignetteStrengthCount_IsSet && _DNAMLocation!.Value.Max - _VignetteStrengthCountLocation + 1 >= 4
+        ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_VignetteStrengthCountLocation))
+        : default;
 }

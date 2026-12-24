@@ -15,9 +15,10 @@
           <ByteArray name="Unknown4" byteLength="2" nullable="False" />
           <CustomLogic name="Counts3" byteLength="16" />
           <Break />
-          <!-- The numbers of keys of NAM5 and NAM6: Unknown and Unknown2 -->
-          <CustomLogic name="VignetteCounts" byteLength="8" fills="Unknown,Unknown2" />
+          <!-- The numbers of keys of NAM5 and NAM6. Each on its own: a DNAM may end between the two -->
+          <CustomLogic name="VignetteRadiusCount" byteLength="4" fills="Unknown" />
           <UInt32 name="Unknown" binary="NoGeneration" />
+          <CustomLogic name="VignetteStrengthCount" byteLength="4" fills="Unknown2" />
           <UInt32 name="Unknown2" binary="NoGeneration" />
         </Fields>
       </Data>
