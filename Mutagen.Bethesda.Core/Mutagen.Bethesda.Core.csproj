@@ -630,6 +630,7 @@
         <Compile Include="Plugins\Records\RecordTypeInts.cs" />
         <Compile Include="Plugins\Records\RecordTypes.cs" />
         <Compile Include="Plugins\Utility\CategoryToGenericCallHelper.cs" />
+        <Compile Include="Plugins\Utility\DialogLineOrder.cs" />
         <Compile Include="Plugins\Utility\DI\ModCompactor.cs" />
         <Compile Include="Plugins\Utility\HeaderVersionHelper.cs" />
         <Compile Include="Plugins\Utility\ModCompaction.cs" />

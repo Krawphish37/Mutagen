@@ -55,6 +55,7 @@
     <Compile Include="Enums\Specialization.cs" />
     <Compile Include="Enums\Weekday.cs" />
     <Compile Include="Extensions\CellGroupExt.cs" />
+    <Compile Include="Extensions\DialogItemExt.cs" />
     <Compile Include="Extensions\GameSettingGroupMixIn.cs" />
     <Compile Include="Extensions\GlobalGroupMixIn.cs" />
     <Compile Include="Extensions\ModContextExt.cs" />

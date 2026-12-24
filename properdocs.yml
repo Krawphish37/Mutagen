@@ -104,6 +104,7 @@ nav:
     - Globals and GameSettings: plugins/specific/Globals-And-GameSettings.md
     - Keywords: plugins/specific/Keywords.md
     - Placed Objects: plugins/specific/Placed.md
+    - Order of Dialogue Lines: plugins/specific/Dialogue-Order.md
     - ExtraData: plugins/specific/ExtraData.md
     - Oblivion:
       - Oblivion Aspect Interfaces: game-specific/oblivion/Oblivion-Aspect-Interfaces.md

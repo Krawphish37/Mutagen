@@ -34,6 +34,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Constants.cs" />
+    <Compile Include="Extensions\DialogResponsesExt.cs" />
     <Compile Include="Assets\Fallout3TextureAssetType.cs" />
     <Compile Include="Enum\ActorValue.cs" />
     <Compile Include="Enum\GroupTypeEnum.cs" />
