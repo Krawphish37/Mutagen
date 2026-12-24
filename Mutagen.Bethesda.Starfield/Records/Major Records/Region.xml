@@ -22,7 +22,8 @@
     <Fields>
       <CustomLogic name="HeaderLogic" byteLength="8" recordType="RDAT" fills="Flags,Priority" />
       <Enum name="Flags" enumName="RegionData.RegionDataFlag" binary="NoGeneration" layoutSubrecord="RDAT" layoutOffset="4" />
-      <UInt8 name="Priority" binary="NoGeneration" layoutSubrecord="RDAT" layoutOffset="5" />
+      <!-- Fallout 4 starts with 50 (and keeps it where the file says more than 100). The highest of the regions at a place wins, so 0 never does -->
+      <UInt8 name="Priority" binary="NoGeneration" layoutSubrecord="RDAT" layoutOffset="5" default="50" />
     </Fields>
     <HandWritten name="DataType" type="RegionData.RegionDataType" from="class" subrecord="RDAT" offset="0" length="4" note="the class, picked from RDAT 0-3" />
   </Object>

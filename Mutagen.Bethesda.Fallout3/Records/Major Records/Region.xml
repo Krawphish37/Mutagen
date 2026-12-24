@@ -32,7 +32,8 @@
     <Fields>
       <CustomLogic name="HeaderLogic" byteLength="8" recordType="RDAT" />
       <Bool name="Override" byteLength="1" binary="NoGeneration" />
-      <UInt8 name="Priority" binary="NoGeneration" />
+      <!-- The game starts with 50 (and keeps it where the file says more than 100). The highest of the regions at a place wins, so 0 never does -->
+      <UInt8 name="Priority" binary="NoGeneration" default="50" />
     </Fields>
   </Object>
 

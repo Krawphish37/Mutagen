@@ -20,7 +20,7 @@
     <Fields>
       <P3Float name="Position" />
       <P3Float name="Rotation" />
-      <Float name="Scale" />
+      <Float name="Scale" default="1" />
     </Fields>
   </Object>
 </Loqui>

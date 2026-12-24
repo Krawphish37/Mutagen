@@ -38,9 +38,10 @@
   <Object name="NavmeshTriangle" objType="Subrecord">
     <Fields>
       <P3Int16 name="Vertices" />
-      <Int16 name="EdgeLink_0_1" />
-      <Int16 name="EdgeLink_1_2" />
-      <Int16 name="EdgeLink_2_0" />
+      <!-- The neighboring triangle, or with the edge's flag the number of an edge link; -1 where there is none. 0 is the first triangle -->
+      <Int16 name="EdgeLink_0_1" default="-1" />
+      <Int16 name="EdgeLink_1_2" default="-1" />
+      <Int16 name="EdgeLink_2_0" default="-1" />
       <Float name="Height" />
       <UInt8 name="Unknown" />
       <Enum name="Flags" enumName="NavmeshTriangle.Flag" byteLength="2" />
