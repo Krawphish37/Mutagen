@@ -124,3 +124,14 @@ This strategy works well if you might change your mind and not add the copied re
 Some records like Placed Objects and Cells are often nested underneath other records.  This makes it harder to follow the above patterns.  For these you will want to make use of [ModContext](../linkcache/ModContexts.md) concepts.
 
 [:octicons-arrow-right-24: Mod Contexts](../linkcache/ModContexts.md)
+
+### Dialogue Lines of Fallout 3, New Vegas and Oblivion
+In these games a line (`DialogResponses`; `DialogItem` in Oblivion) says its place in its topic itself, by a link to the line in front of it: `PreviousInfo`, in Oblivion `PreviousItem` (PNAM). When a plugin overrides a line, New Vegas and Fallout 3 first take it out of its topic, and put it in again by the override's PNAM:
+
+| PNAM of the override | Place |
+|---|---|
+| A link | Right behind that line |
+| A null link, held (`SetTo(FormKey.Null)`) | First |
+| None (`SetToNull()`) | At the end of its quest's lines in the topic |
+
+The first line whose conditions are true is spoken, so another place can change what is heard. Most lines of the games' own files have no PNAM, and a copy holds what the original holds. So an override that shall keep the line's place needs the link set: to the line in front of it, or to null for the first one. Fallout 4 keeps the place of an override without PNAM.
