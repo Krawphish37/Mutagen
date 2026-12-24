@@ -107,9 +107,11 @@
   </Object>
   <Object name="BodyPartItem" objType="Subrecord">
     <Fields>
-      <Enum name="BodyPartNumber" recordType="INDX" enumName="Race.BodyPart" byteLength="4" />
-      <RefDirect name="Model" refName="Model" />
+      <!-- INDX begins the part. The icon stands before the model here, not behind it as in a head part (Caucasian, 000019 of both
+           games): the other way round the model was read as a part of its own, without a number -->
+      <Enum name="BodyPartNumber" recordType="INDX" enumName="Race.BodyPart" byteLength="4" writeIfNull="true" />
       <RefDirect name="Icons" refName="Icons" />
+      <RefDirect name="Model" refName="Model" />
     </Fields>
   </Object>
   <Object name="FaceGenData" objType="Subrecord" >
