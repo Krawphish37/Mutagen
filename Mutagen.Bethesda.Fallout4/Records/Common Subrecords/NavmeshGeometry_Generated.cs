@@ -168,8 +168,8 @@ namespace Mutagen.Bethesda.Fallout4
         public UInt32 GridSize { get; set; } = default(UInt32);
         public static RangeUInt32 GridSize_Range = new RangeUInt32(UInt32.MinValue, 12);
         #endregion
-        #region GridMaxDistance
-        public P2Float GridMaxDistance { get; set; } = default(P2Float);
+        #region GridCellSize
+        public P2Float GridCellSize { get; set; } = default(P2Float);
         #endregion
         #region GridMin
         public P3Float GridMin { get; set; } = default(P3Float);
@@ -178,9 +178,29 @@ namespace Mutagen.Bethesda.Fallout4
         public P3Float GridMax { get; set; } = default(P3Float);
         #endregion
         #region GridArrays
-        public NavmeshGridArray GridArrays { get; set; } = new NavmeshGridArray();
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        INavmeshGridArrayGetter INavmeshGeometryGetter.GridArrays => GridArrays;
+        private ExtendedList<NavmeshGridArray> _GridArrays = new ExtendedList<NavmeshGridArray>();
+        public ExtendedList<NavmeshGridArray> GridArrays
+        {
+            get => this._GridArrays;
+            init => this._GridArrays = value;
+        }
+        #region Interface Members
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IReadOnlyList<INavmeshGridArrayGetter> INavmeshGeometryGetter.GridArrays => _GridArrays;
+        #endregion
+
+        #endregion
+        #region Unknown
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private MemorySlice<Byte> _Unknown = new byte[0];
+        public MemorySlice<Byte> Unknown
+        {
+            get => _Unknown;
+            set => this._Unknown = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        ReadOnlyMemorySlice<Byte> INavmeshGeometryGetter.Unknown => this.Unknown;
         #endregion
 
         #region To String
@@ -232,10 +252,11 @@ namespace Mutagen.Bethesda.Fallout4
                 this.CoverTriangleMappings = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NavmeshCoverTriangleMap.Mask<TItem>?>>?>(initialValue, []);
                 this.Waypoints = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NavmeshWaypoint.Mask<TItem>?>>?>(initialValue, []);
                 this.GridSize = initialValue;
-                this.GridMaxDistance = initialValue;
+                this.GridCellSize = initialValue;
                 this.GridMin = initialValue;
                 this.GridMax = initialValue;
-                this.GridArrays = new MaskItem<TItem, NavmeshGridArray.Mask<TItem>?>(initialValue, new NavmeshGridArray.Mask<TItem>(initialValue));
+                this.GridArrays = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NavmeshGridArray.Mask<TItem>?>>?>(initialValue, []);
+                this.Unknown = initialValue;
             }
 
             public Mask(
@@ -250,10 +271,11 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem CoverTriangleMappings,
                 TItem Waypoints,
                 TItem GridSize,
-                TItem GridMaxDistance,
+                TItem GridCellSize,
                 TItem GridMin,
                 TItem GridMax,
-                TItem GridArrays)
+                TItem GridArrays,
+                TItem Unknown)
             {
                 this.NavmeshVersion = NavmeshVersion;
                 this.CrcHash = CrcHash;
@@ -266,10 +288,11 @@ namespace Mutagen.Bethesda.Fallout4
                 this.CoverTriangleMappings = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NavmeshCoverTriangleMap.Mask<TItem>?>>?>(CoverTriangleMappings, []);
                 this.Waypoints = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NavmeshWaypoint.Mask<TItem>?>>?>(Waypoints, []);
                 this.GridSize = GridSize;
-                this.GridMaxDistance = GridMaxDistance;
+                this.GridCellSize = GridCellSize;
                 this.GridMin = GridMin;
                 this.GridMax = GridMax;
-                this.GridArrays = new MaskItem<TItem, NavmeshGridArray.Mask<TItem>?>(GridArrays, new NavmeshGridArray.Mask<TItem>(GridArrays));
+                this.GridArrays = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NavmeshGridArray.Mask<TItem>?>>?>(GridArrays, []);
+                this.Unknown = Unknown;
             }
 
             #pragma warning disable CS8618
@@ -292,10 +315,11 @@ namespace Mutagen.Bethesda.Fallout4
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NavmeshCoverTriangleMap.Mask<TItem>?>>?>? CoverTriangleMappings;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NavmeshWaypoint.Mask<TItem>?>>?>? Waypoints;
             public TItem GridSize;
-            public TItem GridMaxDistance;
+            public TItem GridCellSize;
             public TItem GridMin;
             public TItem GridMax;
-            public MaskItem<TItem, NavmeshGridArray.Mask<TItem>?>? GridArrays { get; set; }
+            public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NavmeshGridArray.Mask<TItem>?>>?>? GridArrays;
+            public TItem Unknown;
             #endregion
 
             #region Equals
@@ -319,10 +343,11 @@ namespace Mutagen.Bethesda.Fallout4
                 if (!object.Equals(this.CoverTriangleMappings, rhs.CoverTriangleMappings)) return false;
                 if (!object.Equals(this.Waypoints, rhs.Waypoints)) return false;
                 if (!object.Equals(this.GridSize, rhs.GridSize)) return false;
-                if (!object.Equals(this.GridMaxDistance, rhs.GridMaxDistance)) return false;
+                if (!object.Equals(this.GridCellSize, rhs.GridCellSize)) return false;
                 if (!object.Equals(this.GridMin, rhs.GridMin)) return false;
                 if (!object.Equals(this.GridMax, rhs.GridMax)) return false;
                 if (!object.Equals(this.GridArrays, rhs.GridArrays)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -339,10 +364,11 @@ namespace Mutagen.Bethesda.Fallout4
                 hash.Add(this.CoverTriangleMappings);
                 hash.Add(this.Waypoints);
                 hash.Add(this.GridSize);
-                hash.Add(this.GridMaxDistance);
+                hash.Add(this.GridCellSize);
                 hash.Add(this.GridMin);
                 hash.Add(this.GridMax);
                 hash.Add(this.GridArrays);
+                hash.Add(this.Unknown);
                 return hash.ToHashCode();
             }
 
@@ -442,14 +468,22 @@ namespace Mutagen.Bethesda.Fallout4
                     }
                 }
                 if (!eval(this.GridSize)) return false;
-                if (!eval(this.GridMaxDistance)) return false;
+                if (!eval(this.GridCellSize)) return false;
                 if (!eval(this.GridMin)) return false;
                 if (!eval(this.GridMax)) return false;
-                if (GridArrays != null)
+                if (this.GridArrays != null)
                 {
                     if (!eval(this.GridArrays.Overall)) return false;
-                    if (this.GridArrays.Specific != null && !this.GridArrays.Specific.All(eval)) return false;
+                    if (this.GridArrays.Specific != null)
+                    {
+                        foreach (var item in this.GridArrays.Specific)
+                        {
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                        }
+                    }
                 }
+                if (!eval(this.Unknown)) return false;
                 return true;
             }
             #endregion
@@ -548,14 +582,22 @@ namespace Mutagen.Bethesda.Fallout4
                     }
                 }
                 if (eval(this.GridSize)) return true;
-                if (eval(this.GridMaxDistance)) return true;
+                if (eval(this.GridCellSize)) return true;
                 if (eval(this.GridMin)) return true;
                 if (eval(this.GridMax)) return true;
-                if (GridArrays != null)
+                if (this.GridArrays != null)
                 {
                     if (eval(this.GridArrays.Overall)) return true;
-                    if (this.GridArrays.Specific != null && this.GridArrays.Specific.Any(eval)) return true;
+                    if (this.GridArrays.Specific != null)
+                    {
+                        foreach (var item in this.GridArrays.Specific)
+                        {
+                            if (!eval(item.Overall)) return false;
+                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                        }
+                    }
                 }
+                if (eval(this.Unknown)) return true;
                 return false;
             }
             #endregion
@@ -678,10 +720,25 @@ namespace Mutagen.Bethesda.Fallout4
                     }
                 }
                 obj.GridSize = eval(this.GridSize);
-                obj.GridMaxDistance = eval(this.GridMaxDistance);
+                obj.GridCellSize = eval(this.GridCellSize);
                 obj.GridMin = eval(this.GridMin);
                 obj.GridMax = eval(this.GridMax);
-                obj.GridArrays = this.GridArrays == null ? null : new MaskItem<R, NavmeshGridArray.Mask<R>?>(eval(this.GridArrays.Overall), this.GridArrays.Specific?.Translate(eval));
+                if (GridArrays != null)
+                {
+                    obj.GridArrays = new MaskItem<R, IEnumerable<MaskItemIndexed<R, NavmeshGridArray.Mask<R>?>>?>(eval(this.GridArrays.Overall), []);
+                    if (GridArrays.Specific != null)
+                    {
+                        var l = new List<MaskItemIndexed<R, NavmeshGridArray.Mask<R>?>>();
+                        obj.GridArrays.Specific = l;
+                        foreach (var item in GridArrays.Specific)
+                        {
+                            MaskItemIndexed<R, NavmeshGridArray.Mask<R>?>? mask = item == null ? null : new MaskItemIndexed<R, NavmeshGridArray.Mask<R>?>(item.Index, eval(item.Overall), item.Specific?.Translate(eval));
+                            if (mask == null) continue;
+                            l.Add(mask);
+                        }
+                    }
+                }
+                obj.Unknown = eval(this.Unknown);
             }
             #endregion
 
@@ -851,9 +908,9 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         sb.AppendItem(GridSize, "GridSize");
                     }
-                    if (printMask?.GridMaxDistance ?? true)
+                    if (printMask?.GridCellSize ?? true)
                     {
-                        sb.AppendItem(GridMaxDistance, "GridMaxDistance");
+                        sb.AppendItem(GridCellSize, "GridCellSize");
                     }
                     if (printMask?.GridMin ?? true)
                     {
@@ -863,9 +920,28 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         sb.AppendItem(GridMax, "GridMax");
                     }
-                    if (printMask?.GridArrays?.Overall ?? true)
+                    if ((printMask?.GridArrays?.Overall ?? true)
+                        && GridArrays is {} GridArraysItem)
                     {
-                        GridArrays?.Print(sb);
+                        sb.AppendLine("GridArrays =>");
+                        using (sb.Brace())
+                        {
+                            sb.AppendItem(GridArraysItem.Overall);
+                            if (GridArraysItem.Specific != null)
+                            {
+                                foreach (var subItem in GridArraysItem.Specific)
+                                {
+                                    using (sb.Brace())
+                                    {
+                                        subItem?.Print(sb);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    if (printMask?.Unknown ?? true)
+                    {
+                        sb.AppendItem(Unknown, "Unknown");
                     }
                 }
             }
@@ -902,10 +978,11 @@ namespace Mutagen.Bethesda.Fallout4
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NavmeshCoverTriangleMap.ErrorMask?>>?>? CoverTriangleMappings;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NavmeshWaypoint.ErrorMask?>>?>? Waypoints;
             public Exception? GridSize;
-            public Exception? GridMaxDistance;
+            public Exception? GridCellSize;
             public Exception? GridMin;
             public Exception? GridMax;
-            public MaskItem<Exception?, NavmeshGridArray.ErrorMask?>? GridArrays;
+            public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NavmeshGridArray.ErrorMask?>>?>? GridArrays;
+            public Exception? Unknown;
             #endregion
 
             #region IErrorMask
@@ -936,14 +1013,16 @@ namespace Mutagen.Bethesda.Fallout4
                         return Waypoints;
                     case NavmeshGeometry_FieldIndex.GridSize:
                         return GridSize;
-                    case NavmeshGeometry_FieldIndex.GridMaxDistance:
-                        return GridMaxDistance;
+                    case NavmeshGeometry_FieldIndex.GridCellSize:
+                        return GridCellSize;
                     case NavmeshGeometry_FieldIndex.GridMin:
                         return GridMin;
                     case NavmeshGeometry_FieldIndex.GridMax:
                         return GridMax;
                     case NavmeshGeometry_FieldIndex.GridArrays:
                         return GridArrays;
+                    case NavmeshGeometry_FieldIndex.Unknown:
+                        return Unknown;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -987,8 +1066,8 @@ namespace Mutagen.Bethesda.Fallout4
                     case NavmeshGeometry_FieldIndex.GridSize:
                         this.GridSize = ex;
                         break;
-                    case NavmeshGeometry_FieldIndex.GridMaxDistance:
-                        this.GridMaxDistance = ex;
+                    case NavmeshGeometry_FieldIndex.GridCellSize:
+                        this.GridCellSize = ex;
                         break;
                     case NavmeshGeometry_FieldIndex.GridMin:
                         this.GridMin = ex;
@@ -997,7 +1076,10 @@ namespace Mutagen.Bethesda.Fallout4
                         this.GridMax = ex;
                         break;
                     case NavmeshGeometry_FieldIndex.GridArrays:
-                        this.GridArrays = new MaskItem<Exception?, NavmeshGridArray.ErrorMask?>(ex, null);
+                        this.GridArrays = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NavmeshGridArray.ErrorMask?>>?>(ex, null);
+                        break;
+                    case NavmeshGeometry_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -1042,8 +1124,8 @@ namespace Mutagen.Bethesda.Fallout4
                     case NavmeshGeometry_FieldIndex.GridSize:
                         this.GridSize = (Exception?)obj;
                         break;
-                    case NavmeshGeometry_FieldIndex.GridMaxDistance:
-                        this.GridMaxDistance = (Exception?)obj;
+                    case NavmeshGeometry_FieldIndex.GridCellSize:
+                        this.GridCellSize = (Exception?)obj;
                         break;
                     case NavmeshGeometry_FieldIndex.GridMin:
                         this.GridMin = (Exception?)obj;
@@ -1052,7 +1134,10 @@ namespace Mutagen.Bethesda.Fallout4
                         this.GridMax = (Exception?)obj;
                         break;
                     case NavmeshGeometry_FieldIndex.GridArrays:
-                        this.GridArrays = (MaskItem<Exception?, NavmeshGridArray.ErrorMask?>?)obj;
+                        this.GridArrays = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NavmeshGridArray.ErrorMask?>>?>)obj;
+                        break;
+                    case NavmeshGeometry_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -1073,10 +1158,11 @@ namespace Mutagen.Bethesda.Fallout4
                 if (CoverTriangleMappings != null) return true;
                 if (Waypoints != null) return true;
                 if (GridSize != null) return true;
-                if (GridMaxDistance != null) return true;
+                if (GridCellSize != null) return true;
                 if (GridMin != null) return true;
                 if (GridMax != null) return true;
                 if (GridArrays != null) return true;
+                if (Unknown != null) return true;
                 return false;
             }
             #endregion
@@ -1241,7 +1327,7 @@ namespace Mutagen.Bethesda.Fallout4
                     sb.AppendItem(GridSize, "GridSize");
                 }
                 {
-                    sb.AppendItem(GridMaxDistance, "GridMaxDistance");
+                    sb.AppendItem(GridCellSize, "GridCellSize");
                 }
                 {
                     sb.AppendItem(GridMin, "GridMin");
@@ -1249,7 +1335,27 @@ namespace Mutagen.Bethesda.Fallout4
                 {
                     sb.AppendItem(GridMax, "GridMax");
                 }
-                GridArrays?.Print(sb);
+                if (GridArrays is {} GridArraysItem)
+                {
+                    sb.AppendLine("GridArrays =>");
+                    using (sb.Brace())
+                    {
+                        sb.AppendItem(GridArraysItem.Overall);
+                        if (GridArraysItem.Specific != null)
+                        {
+                            foreach (var subItem in GridArraysItem.Specific)
+                            {
+                                using (sb.Brace())
+                                {
+                                    subItem?.Print(sb);
+                                }
+                            }
+                        }
+                    }
+                }
+                {
+                    sb.AppendItem(Unknown, "Unknown");
+                }
             }
             #endregion
 
@@ -1269,10 +1375,11 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.CoverTriangleMappings = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NavmeshCoverTriangleMap.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.CoverTriangleMappings?.Overall, rhs.CoverTriangleMappings?.Overall), Noggog.ExceptionExt.Combine(this.CoverTriangleMappings?.Specific, rhs.CoverTriangleMappings?.Specific));
                 ret.Waypoints = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NavmeshWaypoint.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Waypoints?.Overall, rhs.Waypoints?.Overall), Noggog.ExceptionExt.Combine(this.Waypoints?.Specific, rhs.Waypoints?.Specific));
                 ret.GridSize = this.GridSize.Combine(rhs.GridSize);
-                ret.GridMaxDistance = this.GridMaxDistance.Combine(rhs.GridMaxDistance);
+                ret.GridCellSize = this.GridCellSize.Combine(rhs.GridCellSize);
                 ret.GridMin = this.GridMin.Combine(rhs.GridMin);
                 ret.GridMax = this.GridMax.Combine(rhs.GridMax);
-                ret.GridArrays = this.GridArrays.Combine(rhs.GridArrays, (l, r) => l.Combine(r));
+                ret.GridArrays = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NavmeshGridArray.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.GridArrays?.Overall, rhs.GridArrays?.Overall), Noggog.ExceptionExt.Combine(this.GridArrays?.Specific, rhs.GridArrays?.Specific));
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -1307,10 +1414,11 @@ namespace Mutagen.Bethesda.Fallout4
             public NavmeshCoverTriangleMap.TranslationMask? CoverTriangleMappings;
             public NavmeshWaypoint.TranslationMask? Waypoints;
             public bool GridSize;
-            public bool GridMaxDistance;
+            public bool GridCellSize;
             public bool GridMin;
             public bool GridMax;
             public NavmeshGridArray.TranslationMask? GridArrays;
+            public bool Unknown;
             #endregion
 
             #region Ctors
@@ -1324,9 +1432,10 @@ namespace Mutagen.Bethesda.Fallout4
                 this.CrcHash = defaultOn;
                 this.Vertices = defaultOn;
                 this.GridSize = defaultOn;
-                this.GridMaxDistance = defaultOn;
+                this.GridCellSize = defaultOn;
                 this.GridMin = defaultOn;
                 this.GridMax = defaultOn;
+                this.Unknown = defaultOn;
             }
 
             #endregion
@@ -1353,10 +1462,11 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((CoverTriangleMappings == null ? DefaultOn : !CoverTriangleMappings.GetCrystal().CopyNothing, CoverTriangleMappings?.GetCrystal()));
                 ret.Add((Waypoints == null ? DefaultOn : !Waypoints.GetCrystal().CopyNothing, Waypoints?.GetCrystal()));
                 ret.Add((GridSize, null));
-                ret.Add((GridMaxDistance, null));
+                ret.Add((GridCellSize, null));
                 ret.Add((GridMin, null));
                 ret.Add((GridMax, null));
-                ret.Add((GridArrays != null ? GridArrays.OnOverall : DefaultOn, GridArrays?.GetCrystal()));
+                ret.Add((GridArrays == null ? DefaultOn : !GridArrays.GetCrystal().CopyNothing, GridArrays?.GetCrystal()));
+                ret.Add((Unknown, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1446,10 +1556,11 @@ namespace Mutagen.Bethesda.Fallout4
         new ExtendedList<NavmeshCoverTriangleMap> CoverTriangleMappings { get; }
         new ExtendedList<NavmeshWaypoint> Waypoints { get; }
         new UInt32 GridSize { get; set; }
-        new P2Float GridMaxDistance { get; set; }
+        new P2Float GridCellSize { get; set; }
         new P3Float GridMin { get; set; }
         new P3Float GridMax { get; set; }
-        new NavmeshGridArray GridArrays { get; set; }
+        new ExtendedList<NavmeshGridArray> GridArrays { get; }
+        new MemorySlice<Byte> Unknown { get; set; }
     }
 
     public partial interface INavmeshGeometryGetter :
@@ -1476,10 +1587,11 @@ namespace Mutagen.Bethesda.Fallout4
         IReadOnlyList<INavmeshCoverTriangleMapGetter> CoverTriangleMappings { get; }
         IReadOnlyList<INavmeshWaypointGetter> Waypoints { get; }
         UInt32 GridSize { get; }
-        P2Float GridMaxDistance { get; }
+        P2Float GridCellSize { get; }
         P3Float GridMin { get; }
         P3Float GridMax { get; }
-        INavmeshGridArrayGetter GridArrays { get; }
+        IReadOnlyList<INavmeshGridArrayGetter> GridArrays { get; }
+        ReadOnlyMemorySlice<Byte> Unknown { get; }
 
     }
 
@@ -1660,10 +1772,11 @@ namespace Mutagen.Bethesda.Fallout4
         CoverTriangleMappings = 8,
         Waypoints = 9,
         GridSize = 10,
-        GridMaxDistance = 11,
+        GridCellSize = 11,
         GridMin = 12,
         GridMax = 13,
         GridArrays = 14,
+        Unknown = 15,
     }
     #endregion
 
@@ -1674,9 +1787,9 @@ namespace Mutagen.Bethesda.Fallout4
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Fallout4.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 15;
+        public const ushort AdditionalFieldCount = 16;
 
-        public const ushort FieldCount = 15;
+        public const ushort FieldCount = 16;
 
         public static readonly Type MaskType = typeof(NavmeshGeometry.Mask<>);
 
@@ -1760,10 +1873,11 @@ namespace Mutagen.Bethesda.Fallout4
             item.CoverTriangleMappings.Clear();
             item.Waypoints.Clear();
             item.GridSize = default(UInt32);
-            item.GridMaxDistance = default(P2Float);
+            item.GridCellSize = default(P2Float);
             item.GridMin = default(P3Float);
             item.GridMax = default(P3Float);
             item.GridArrays.Clear();
+            item.Unknown = [];
         }
         
         #region Mutagen
@@ -1852,10 +1966,14 @@ namespace Mutagen.Bethesda.Fallout4
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
             ret.GridSize = item.GridSize == rhs.GridSize;
-            ret.GridMaxDistance = item.GridMaxDistance.Equals(rhs.GridMaxDistance);
+            ret.GridCellSize = item.GridCellSize.Equals(rhs.GridCellSize);
             ret.GridMin = item.GridMin.Equals(rhs.GridMin);
             ret.GridMax = item.GridMax.Equals(rhs.GridMax);
-            ret.GridArrays = MaskItemExt.Factory(item.GridArrays.GetEqualsMask(rhs.GridArrays, include), include);
+            ret.GridArrays = item.GridArrays.CollectionEqualsHelper(
+                rhs.GridArrays,
+                (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
+                include);
+            ret.Unknown = MemoryExtensions.SequenceEqual(item.Unknown.Span, rhs.Unknown.Span);
         }
         
         public string Print(
@@ -2014,9 +2132,9 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 sb.AppendItem(item.GridSize, "GridSize");
             }
-            if (printMask?.GridMaxDistance ?? true)
+            if (printMask?.GridCellSize ?? true)
             {
-                sb.AppendItem(item.GridMaxDistance, "GridMaxDistance");
+                sb.AppendItem(item.GridCellSize, "GridCellSize");
             }
             if (printMask?.GridMin ?? true)
             {
@@ -2028,7 +2146,21 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if (printMask?.GridArrays?.Overall ?? true)
             {
-                item.GridArrays?.Print(sb, "GridArrays");
+                sb.AppendLine("GridArrays =>");
+                using (sb.Brace())
+                {
+                    foreach (var subItem in item.GridArrays)
+                    {
+                        using (sb.Brace())
+                        {
+                            subItem?.Print(sb, "Item");
+                        }
+                    }
+                }
+            }
+            if (printMask?.Unknown ?? true)
+            {
+                sb.AppendLine($"Unknown => {SpanExt.ToHexString(item.Unknown)}");
             }
         }
         
@@ -2087,9 +2219,9 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 if (lhs.GridSize != rhs.GridSize) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NavmeshGeometry_FieldIndex.GridMaxDistance) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NavmeshGeometry_FieldIndex.GridCellSize) ?? true))
             {
-                if (!lhs.GridMaxDistance.Equals(rhs.GridMaxDistance)) return false;
+                if (!lhs.GridCellSize.Equals(rhs.GridCellSize)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)NavmeshGeometry_FieldIndex.GridMin) ?? true))
             {
@@ -2101,11 +2233,11 @@ namespace Mutagen.Bethesda.Fallout4
             }
             if ((equalsMask?.GetShouldTranslate((int)NavmeshGeometry_FieldIndex.GridArrays) ?? true))
             {
-                if (EqualsMaskHelper.RefEquality(lhs.GridArrays, rhs.GridArrays, out var lhsGridArrays, out var rhsGridArrays, out var isGridArraysEqual))
-                {
-                    if (!((NavmeshGridArrayCommon)((INavmeshGridArrayGetter)lhsGridArrays).CommonInstance()!).Equals(lhsGridArrays, rhsGridArrays, equalsMask?.GetSubCrystal((int)NavmeshGeometry_FieldIndex.GridArrays))) return false;
-                }
-                else if (!isGridArraysEqual) return false;
+                if (!lhs.GridArrays.SequenceEqual(rhs.GridArrays, (l, r) => ((NavmeshGridArrayCommon)((INavmeshGridArrayGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)NavmeshGeometry_FieldIndex.GridArrays)))) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)NavmeshGeometry_FieldIndex.Unknown) ?? true))
+            {
+                if (!MemoryExtensions.SequenceEqual(lhs.Unknown.Span, rhs.Unknown.Span)) return false;
             }
             return true;
         }
@@ -2145,10 +2277,14 @@ namespace Mutagen.Bethesda.Fallout4
                 hash.Add(subItem);
             }
             hash.Add(item.GridSize);
-            hash.Add(item.GridMaxDistance);
+            hash.Add(item.GridCellSize);
             hash.Add(item.GridMin);
             hash.Add(item.GridMax);
-            hash.Add(item.GridArrays);
+            foreach (var subItem in item.GridArrays)
+            {
+                hash.Add(subItem);
+            }
+            hash.AddBytes(item.Unknown);
             return hash.ToHashCode();
         }
         
@@ -2391,9 +2527,9 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.GridSize = rhs.GridSize;
             }
-            if ((copyMask?.GetShouldTranslate((int)NavmeshGeometry_FieldIndex.GridMaxDistance) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NavmeshGeometry_FieldIndex.GridCellSize) ?? true))
             {
-                item.GridMaxDistance = rhs.GridMaxDistance;
+                item.GridCellSize = rhs.GridCellSize;
             }
             if ((copyMask?.GetShouldTranslate((int)NavmeshGeometry_FieldIndex.GridMin) ?? true))
             {
@@ -2408,12 +2544,14 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)NavmeshGeometry_FieldIndex.GridArrays);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)NavmeshGeometry_FieldIndex.GridArrays) ?? true))
-                    {
-                        item.GridArrays = rhs.GridArrays.DeepCopy(
-                            copyMask: copyMask?.GetSubCrystal((int)NavmeshGeometry_FieldIndex.GridArrays),
-                            errorMask: errorMask);
-                    }
+                    item.GridArrays.SetTo(
+                        rhs.GridArrays
+                        .Select(r =>
+                        {
+                            return r.DeepCopy(
+                                errorMask: errorMask,
+                                default(TranslationCrystal));
+                        }));
                 }
                 catch (Exception ex)
                 when (errorMask != null)
@@ -2424,6 +2562,10 @@ namespace Mutagen.Bethesda.Fallout4
                 {
                     errorMask?.PopIndex();
                 }
+            }
+            if ((copyMask?.GetShouldTranslate((int)NavmeshGeometry_FieldIndex.Unknown) ?? true))
+            {
+                item.Unknown = rhs.Unknown.ToArray();
             }
             DeepCopyInCustom(
                 item: item,
@@ -2634,17 +2776,19 @@ namespace Mutagen.Bethesda.Fallout4
             writer.Write(item.GridSize);
             P2FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.GridMaxDistance);
+                item: item.GridCellSize);
             P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.GridMin);
             P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.GridMax);
-            var GridArraysItem = item.GridArrays;
-            ((NavmeshGridArrayBinaryWriteTranslation)((IBinaryItem)GridArraysItem).BinaryWriteTranslator).Write(
-                item: GridArraysItem,
-                writer: writer);
+            NavmeshGeometryBinaryWriteTranslation.WriteBinaryGridArrays(
+                writer: writer,
+                item: item);
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.Unknown);
         }
 
         public static partial void WriteBinaryParentCustom(
@@ -2656,6 +2800,19 @@ namespace Mutagen.Bethesda.Fallout4
             INavmeshGeometryGetter item)
         {
             WriteBinaryParentCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryGridArraysCustom(
+            MutagenWriter writer,
+            INavmeshGeometryGetter item);
+
+        public static void WriteBinaryGridArrays(
+            MutagenWriter writer,
+            INavmeshGeometryGetter item)
+        {
+            WriteBinaryGridArraysCustom(
                 writer: writer,
                 item: item);
         }
@@ -2761,8 +2918,8 @@ namespace Mutagen.Bethesda.Fallout4
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GridSize");
             item.GridSize = frame.ReadUInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GridMaxDistance");
-            item.GridMaxDistance = P2FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GridCellSize");
+            item.GridCellSize = P2FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GridMin");
             item.GridMin = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
@@ -2770,12 +2927,21 @@ namespace Mutagen.Bethesda.Fallout4
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GridMax");
             item.GridMax = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GridArrays");
-            item.GridArrays = Mutagen.Bethesda.Fallout4.NavmeshGridArray.CreateFromBinary(frame: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "GridArrays");
+            NavmeshGeometryBinaryCreateTranslation.FillBinaryGridArraysCustom(
+                frame: frame,
+                item: item);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
+            item.Unknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
         public static partial void FillBinaryParentCustom(
+            MutagenFrame frame,
+            INavmeshGeometry item);
+
+        public static partial void FillBinaryGridArraysCustom(
             MutagenFrame frame,
             INavmeshGeometry item);
 
@@ -2878,12 +3044,16 @@ namespace Mutagen.Bethesda.Fallout4
         protected int WaypointsEndingPos;
         #endregion
         public UInt32 GridSize => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(WaypointsEndingPos, 0x4));
-        public P2Float GridMaxDistance => P2FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(WaypointsEndingPos + 0x4, 0x8));
+        public P2Float GridCellSize => P2FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(WaypointsEndingPos + 0x4, 0x8));
         public P3Float GridMin => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(WaypointsEndingPos + 0xC, 0xC));
         public P3Float GridMax => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(WaypointsEndingPos + 0x18, 0xC));
         #region GridArrays
-        public INavmeshGridArrayGetter GridArrays => NavmeshGridArrayBinaryOverlay.NavmeshGridArrayFactory(_structData.Slice(WaypointsEndingPos + 0x24), _package, default(TypedParseParams));
         protected int GridArraysEndingPos;
+        partial void CustomGridArraysEndPos();
+        #endregion
+        #region Unknown
+        public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Slice(GridArraysEndingPos).ToArray();
+        protected int UnknownEndingPos;
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -2912,6 +3082,7 @@ namespace Mutagen.Bethesda.Fallout4
             ret.CoverEndingPos = ret.DoorTrianglesEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.DoorTrianglesEndingPos)) * 8 + 4;
             ret.CoverTriangleMappingsEndingPos = ret.CoverEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.CoverEndingPos)) * 4 + 4;
             ret.WaypointsEndingPos = ret.CoverTriangleMappingsEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.CoverTriangleMappingsEndingPos)) * 18 + 4;
+            ret.CustomGridArraysEndPos();
         }
 
         public static INavmeshGeometryGetter NavmeshGeometryFactory(

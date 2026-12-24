@@ -83,7 +83,8 @@ namespace Mutagen.Bethesda.Oblivion
         public Byte ThunderLightningEndFadeOut { get; set; } = default(Byte);
         #endregion
         #region ThunderLightningFrequency
-        public Byte ThunderLightningFrequency { get; set; } = default(Byte);
+        public static readonly Byte ThunderLightningFrequencyDefault = byte.MaxValue;
+        public Byte ThunderLightningFrequency { get; set; } = ThunderLightningFrequencyDefault;
         #endregion
         #region Classification
         public Weather.WeatherClassification Classification { get; set; } = default(Weather.WeatherClassification);
@@ -1128,7 +1129,7 @@ namespace Mutagen.Bethesda.Oblivion
             item.PrecipitationEndFadeOut = default(Byte);
             item.ThunderLightningBeginFadeIn = default(Byte);
             item.ThunderLightningEndFadeOut = default(Byte);
-            item.ThunderLightningFrequency = default(Byte);
+            item.ThunderLightningFrequency = WeatherData.ThunderLightningFrequencyDefault;
             item.Classification = default(Weather.WeatherClassification);
             item.LightningColor = default(Color);
         }

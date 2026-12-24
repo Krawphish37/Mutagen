@@ -1141,9 +1141,9 @@ namespace Mutagen.Bethesda.Oblivion
             MutagenWriter writer,
             TypedWriteParams translationParams)
         {
-            UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+            UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.EdgeFallOff,
+                item: item.EdgeFallOff ?? default,
                 header: translationParams.ConvertToCustom(RecordTypes.RPLI));
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<P2Float>.Instance.Write(
                 writer: writer,

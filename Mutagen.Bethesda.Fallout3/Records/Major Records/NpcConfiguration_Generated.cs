@@ -61,7 +61,8 @@ namespace Mutagen.Bethesda.Fallout3
         public UInt16 BarterGold { get; set; } = default(UInt16);
         #endregion
         #region Level
-        public UInt16 Level { get; set; } = default(UInt16);
+        public static readonly UInt16 LevelDefault = 1;
+        public UInt16 Level { get; set; } = LevelDefault;
         #endregion
         #region CalcMin
         public UInt16 CalcMin { get; set; } = default(UInt16);
@@ -70,13 +71,15 @@ namespace Mutagen.Bethesda.Fallout3
         public UInt16 CalcMax { get; set; } = default(UInt16);
         #endregion
         #region SpeedMultiplier
-        public UInt16 SpeedMultiplier { get; set; } = default(UInt16);
+        public static readonly UInt16 SpeedMultiplierDefault = 100;
+        public UInt16 SpeedMultiplier { get; set; } = SpeedMultiplierDefault;
         #endregion
         #region Karma
         public Single Karma { get; set; } = default(Single);
         #endregion
         #region DispositionBase
-        public Int16 DispositionBase { get; set; } = default(Int16);
+        public static readonly Int16 DispositionBaseDefault = 35;
+        public Int16 DispositionBase { get; set; } = DispositionBaseDefault;
         #endregion
         #region TemplateFlags
         public Npc.TemplateFlag TemplateFlags { get; set; } = default(Npc.TemplateFlag);
@@ -1012,12 +1015,12 @@ namespace Mutagen.Bethesda.Fallout3
             item.Flags = default(Npc.NpcFlag);
             item.Fatigue = default(UInt16);
             item.BarterGold = default(UInt16);
-            item.Level = default(UInt16);
+            item.Level = NpcConfiguration.LevelDefault;
             item.CalcMin = default(UInt16);
             item.CalcMax = default(UInt16);
-            item.SpeedMultiplier = default(UInt16);
+            item.SpeedMultiplier = NpcConfiguration.SpeedMultiplierDefault;
             item.Karma = default(Single);
-            item.DispositionBase = default(Int16);
+            item.DispositionBase = NpcConfiguration.DispositionBaseDefault;
             item.TemplateFlags = default(Npc.TemplateFlag);
         }
         

@@ -3845,11 +3845,9 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if (writer.MetaData.ModHeaderVersion!.Value >= 1.32f)
             {
-                BooleanBinaryTranslation<MutagenFrame>.Instance.WriteNullable(
+                ArmorBinaryWriteTranslation.WriteBinaryOverridesAnimationSounds(
                     writer: writer,
-                    item: item.OverridesAnimationSounds,
-                    header: translationParams.ConvertToCustom(RecordTypes.BNAM),
-                    byteLength: 4);
+                    item: item);
             }
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IArmorAnimationSoundGetter>.Instance.Write(
                 writer: writer,
@@ -3869,6 +3867,19 @@ namespace Mutagen.Bethesda.Fallout3
                     item: item.AnimationSoundsTemplate,
                     header: translationParams.ConvertToCustom(RecordTypes.TNAM));
             }
+        }
+
+        public static partial void WriteBinaryOverridesAnimationSoundsCustom(
+            MutagenWriter writer,
+            IArmorGetter item);
+
+        public static void WriteBinaryOverridesAnimationSounds(
+            MutagenWriter writer,
+            IArmorGetter item)
+        {
+            WriteBinaryOverridesAnimationSoundsCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -4267,13 +4278,13 @@ namespace Mutagen.Bethesda.Fallout3
                 }
                 case RecordTypeInts.BNAM:
                 {
-                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.Field(frame, "OverridesAnimationSounds");
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.HandRead(frame, "OverridesAnimationSounds");
                     if (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)
                     {
-                        frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                        item.OverridesAnimationSounds = BooleanBinaryTranslation<MutagenFrame>.Instance.Parse(
-                            reader: frame.SpawnWithLength(contentLength),
-                            byteLength: 4);
+                        ArmorBinaryCreateTranslation.FillBinaryOverridesAnimationSoundsCustom(
+                            frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                            item: item,
+                            lastParsed: lastParsed);
                     }
                     if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.End(frame);
                     return (int)Armor_FieldIndex.OverridesAnimationSounds;
@@ -4312,6 +4323,11 @@ namespace Mutagen.Bethesda.Fallout3
                         translationParams: translationParams.WithNoConverter());
             }
         }
+
+        public static partial void FillBinaryOverridesAnimationSoundsCustom(
+            MutagenFrame frame,
+            IArmorInternal item,
+            PreviousParse lastParsed);
 
     }
 

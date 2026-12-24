@@ -55,40 +55,51 @@ namespace Mutagen.Bethesda.Fallout3
         public Creature.CreatureType Type { get; set; } = default(Creature.CreatureType);
         #endregion
         #region CombatSkill
-        public Byte CombatSkill { get; set; } = default(Byte);
+        public static readonly Byte CombatSkillDefault = 50;
+        public Byte CombatSkill { get; set; } = CombatSkillDefault;
         #endregion
         #region MagicSkill
-        public Byte MagicSkill { get; set; } = default(Byte);
+        public static readonly Byte MagicSkillDefault = 50;
+        public Byte MagicSkill { get; set; } = MagicSkillDefault;
         #endregion
         #region StealthSkill
-        public Byte StealthSkill { get; set; } = default(Byte);
+        public static readonly Byte StealthSkillDefault = 50;
+        public Byte StealthSkill { get; set; } = StealthSkillDefault;
         #endregion
         #region Health
-        public Int32 Health { get; set; } = default(Int32);
+        public static readonly Int32 HealthDefault = 50;
+        public Int32 Health { get; set; } = HealthDefault;
         #endregion
         #region Damage
         public Int16 Damage { get; set; } = default(Int16);
         #endregion
         #region Strength
-        public Byte Strength { get; set; } = default(Byte);
+        public static readonly Byte StrengthDefault = 5;
+        public Byte Strength { get; set; } = StrengthDefault;
         #endregion
         #region Perception
-        public Byte Perception { get; set; } = default(Byte);
+        public static readonly Byte PerceptionDefault = 5;
+        public Byte Perception { get; set; } = PerceptionDefault;
         #endregion
         #region Endurance
-        public Byte Endurance { get; set; } = default(Byte);
+        public static readonly Byte EnduranceDefault = 5;
+        public Byte Endurance { get; set; } = EnduranceDefault;
         #endregion
         #region Charisma
-        public Byte Charisma { get; set; } = default(Byte);
+        public static readonly Byte CharismaDefault = 5;
+        public Byte Charisma { get; set; } = CharismaDefault;
         #endregion
         #region Intelligence
-        public Byte Intelligence { get; set; } = default(Byte);
+        public static readonly Byte IntelligenceDefault = 5;
+        public Byte Intelligence { get; set; } = IntelligenceDefault;
         #endregion
         #region Agility
-        public Byte Agility { get; set; } = default(Byte);
+        public static readonly Byte AgilityDefault = 5;
+        public Byte Agility { get; set; } = AgilityDefault;
         #endregion
         #region Luck
-        public Byte Luck { get; set; } = default(Byte);
+        public static readonly Byte LuckDefault = 5;
+        public Byte Luck { get; set; } = LuckDefault;
         #endregion
 
         #region To String
@@ -1118,18 +1129,18 @@ namespace Mutagen.Bethesda.Fallout3
         {
             ClearPartial();
             item.Type = default(Creature.CreatureType);
-            item.CombatSkill = default(Byte);
-            item.MagicSkill = default(Byte);
-            item.StealthSkill = default(Byte);
-            item.Health = default(Int32);
+            item.CombatSkill = CreatureData.CombatSkillDefault;
+            item.MagicSkill = CreatureData.MagicSkillDefault;
+            item.StealthSkill = CreatureData.StealthSkillDefault;
+            item.Health = CreatureData.HealthDefault;
             item.Damage = default(Int16);
-            item.Strength = default(Byte);
-            item.Perception = default(Byte);
-            item.Endurance = default(Byte);
-            item.Charisma = default(Byte);
-            item.Intelligence = default(Byte);
-            item.Agility = default(Byte);
-            item.Luck = default(Byte);
+            item.Strength = CreatureData.StrengthDefault;
+            item.Perception = CreatureData.PerceptionDefault;
+            item.Endurance = CreatureData.EnduranceDefault;
+            item.Charisma = CreatureData.CharismaDefault;
+            item.Intelligence = CreatureData.IntelligenceDefault;
+            item.Agility = CreatureData.AgilityDefault;
+            item.Luck = CreatureData.LuckDefault;
         }
         
         #region Mutagen

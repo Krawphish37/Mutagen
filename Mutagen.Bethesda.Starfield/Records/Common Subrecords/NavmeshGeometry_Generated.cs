@@ -168,8 +168,8 @@ namespace Mutagen.Bethesda.Starfield
         public UInt32 GridSize { get; set; } = default(UInt32);
         public static RangeUInt32 GridSize_Range = new RangeUInt32(UInt32.MinValue, 12);
         #endregion
-        #region GridMaxDistance
-        public P2Float GridMaxDistance { get; set; } = default(P2Float);
+        #region GridCellSize
+        public P2Float GridCellSize { get; set; } = default(P2Float);
         #endregion
         #region GridMin
         public P3Float GridMin { get; set; } = default(P3Float);
@@ -245,7 +245,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.CoverTriangleMappings = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NavmeshCoverTriangleMap.Mask<TItem>?>>?>(initialValue, []);
                 this.Waypoints = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NavmeshWaypoint.Mask<TItem>?>>?>(initialValue, []);
                 this.GridSize = initialValue;
-                this.GridMaxDistance = initialValue;
+                this.GridCellSize = initialValue;
                 this.GridMin = initialValue;
                 this.GridMax = initialValue;
                 this.GridArrays = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NavmeshGridArray.Mask<TItem>?>>?>(initialValue, []);
@@ -265,7 +265,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem CoverTriangleMappings,
                 TItem Waypoints,
                 TItem GridSize,
-                TItem GridMaxDistance,
+                TItem GridCellSize,
                 TItem GridMin,
                 TItem GridMax,
                 TItem GridArrays,
@@ -283,7 +283,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.CoverTriangleMappings = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NavmeshCoverTriangleMap.Mask<TItem>?>>?>(CoverTriangleMappings, []);
                 this.Waypoints = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NavmeshWaypoint.Mask<TItem>?>>?>(Waypoints, []);
                 this.GridSize = GridSize;
-                this.GridMaxDistance = GridMaxDistance;
+                this.GridCellSize = GridCellSize;
                 this.GridMin = GridMin;
                 this.GridMax = GridMax;
                 this.GridArrays = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NavmeshGridArray.Mask<TItem>?>>?>(GridArrays, []);
@@ -311,7 +311,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NavmeshCoverTriangleMap.Mask<TItem>?>>?>? CoverTriangleMappings;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NavmeshWaypoint.Mask<TItem>?>>?>? Waypoints;
             public TItem GridSize;
-            public TItem GridMaxDistance;
+            public TItem GridCellSize;
             public TItem GridMin;
             public TItem GridMax;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NavmeshGridArray.Mask<TItem>?>>?>? GridArrays;
@@ -340,7 +340,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.CoverTriangleMappings, rhs.CoverTriangleMappings)) return false;
                 if (!object.Equals(this.Waypoints, rhs.Waypoints)) return false;
                 if (!object.Equals(this.GridSize, rhs.GridSize)) return false;
-                if (!object.Equals(this.GridMaxDistance, rhs.GridMaxDistance)) return false;
+                if (!object.Equals(this.GridCellSize, rhs.GridCellSize)) return false;
                 if (!object.Equals(this.GridMin, rhs.GridMin)) return false;
                 if (!object.Equals(this.GridMax, rhs.GridMax)) return false;
                 if (!object.Equals(this.GridArrays, rhs.GridArrays)) return false;
@@ -362,7 +362,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.CoverTriangleMappings);
                 hash.Add(this.Waypoints);
                 hash.Add(this.GridSize);
-                hash.Add(this.GridMaxDistance);
+                hash.Add(this.GridCellSize);
                 hash.Add(this.GridMin);
                 hash.Add(this.GridMax);
                 hash.Add(this.GridArrays);
@@ -468,7 +468,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 if (!eval(this.GridSize)) return false;
-                if (!eval(this.GridMaxDistance)) return false;
+                if (!eval(this.GridCellSize)) return false;
                 if (!eval(this.GridMin)) return false;
                 if (!eval(this.GridMax)) return false;
                 if (this.GridArrays != null)
@@ -584,7 +584,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 if (eval(this.GridSize)) return true;
-                if (eval(this.GridMaxDistance)) return true;
+                if (eval(this.GridCellSize)) return true;
                 if (eval(this.GridMin)) return true;
                 if (eval(this.GridMax)) return true;
                 if (this.GridArrays != null)
@@ -724,7 +724,7 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
                 obj.GridSize = eval(this.GridSize);
-                obj.GridMaxDistance = eval(this.GridMaxDistance);
+                obj.GridCellSize = eval(this.GridCellSize);
                 obj.GridMin = eval(this.GridMin);
                 obj.GridMax = eval(this.GridMax);
                 if (GridArrays != null)
@@ -914,9 +914,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(GridSize, "GridSize");
                     }
-                    if (printMask?.GridMaxDistance ?? true)
+                    if (printMask?.GridCellSize ?? true)
                     {
-                        sb.AppendItem(GridMaxDistance, "GridMaxDistance");
+                        sb.AppendItem(GridCellSize, "GridCellSize");
                     }
                     if (printMask?.GridMin ?? true)
                     {
@@ -985,7 +985,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NavmeshCoverTriangleMap.ErrorMask?>>?>? CoverTriangleMappings;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NavmeshWaypoint.ErrorMask?>>?>? Waypoints;
             public Exception? GridSize;
-            public Exception? GridMaxDistance;
+            public Exception? GridCellSize;
             public Exception? GridMin;
             public Exception? GridMax;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NavmeshGridArray.ErrorMask?>>?>? GridArrays;
@@ -1022,8 +1022,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Waypoints;
                     case NavmeshGeometry_FieldIndex.GridSize:
                         return GridSize;
-                    case NavmeshGeometry_FieldIndex.GridMaxDistance:
-                        return GridMaxDistance;
+                    case NavmeshGeometry_FieldIndex.GridCellSize:
+                        return GridCellSize;
                     case NavmeshGeometry_FieldIndex.GridMin:
                         return GridMin;
                     case NavmeshGeometry_FieldIndex.GridMax:
@@ -1078,8 +1078,8 @@ namespace Mutagen.Bethesda.Starfield
                     case NavmeshGeometry_FieldIndex.GridSize:
                         this.GridSize = ex;
                         break;
-                    case NavmeshGeometry_FieldIndex.GridMaxDistance:
-                        this.GridMaxDistance = ex;
+                    case NavmeshGeometry_FieldIndex.GridCellSize:
+                        this.GridCellSize = ex;
                         break;
                     case NavmeshGeometry_FieldIndex.GridMin:
                         this.GridMin = ex;
@@ -1139,8 +1139,8 @@ namespace Mutagen.Bethesda.Starfield
                     case NavmeshGeometry_FieldIndex.GridSize:
                         this.GridSize = (Exception?)obj;
                         break;
-                    case NavmeshGeometry_FieldIndex.GridMaxDistance:
-                        this.GridMaxDistance = (Exception?)obj;
+                    case NavmeshGeometry_FieldIndex.GridCellSize:
+                        this.GridCellSize = (Exception?)obj;
                         break;
                     case NavmeshGeometry_FieldIndex.GridMin:
                         this.GridMin = (Exception?)obj;
@@ -1174,7 +1174,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (CoverTriangleMappings != null) return true;
                 if (Waypoints != null) return true;
                 if (GridSize != null) return true;
-                if (GridMaxDistance != null) return true;
+                if (GridCellSize != null) return true;
                 if (GridMin != null) return true;
                 if (GridMax != null) return true;
                 if (GridArrays != null) return true;
@@ -1344,7 +1344,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(GridSize, "GridSize");
                 }
                 {
-                    sb.AppendItem(GridMaxDistance, "GridMaxDistance");
+                    sb.AppendItem(GridCellSize, "GridCellSize");
                 }
                 {
                     sb.AppendItem(GridMin, "GridMin");
@@ -1393,7 +1393,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.CoverTriangleMappings = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NavmeshCoverTriangleMap.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.CoverTriangleMappings?.Overall, rhs.CoverTriangleMappings?.Overall), Noggog.ExceptionExt.Combine(this.CoverTriangleMappings?.Specific, rhs.CoverTriangleMappings?.Specific));
                 ret.Waypoints = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NavmeshWaypoint.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Waypoints?.Overall, rhs.Waypoints?.Overall), Noggog.ExceptionExt.Combine(this.Waypoints?.Specific, rhs.Waypoints?.Specific));
                 ret.GridSize = this.GridSize.Combine(rhs.GridSize);
-                ret.GridMaxDistance = this.GridMaxDistance.Combine(rhs.GridMaxDistance);
+                ret.GridCellSize = this.GridCellSize.Combine(rhs.GridCellSize);
                 ret.GridMin = this.GridMin.Combine(rhs.GridMin);
                 ret.GridMax = this.GridMax.Combine(rhs.GridMax);
                 ret.GridArrays = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NavmeshGridArray.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.GridArrays?.Overall, rhs.GridArrays?.Overall), Noggog.ExceptionExt.Combine(this.GridArrays?.Specific, rhs.GridArrays?.Specific));
@@ -1433,7 +1433,7 @@ namespace Mutagen.Bethesda.Starfield
             public NavmeshCoverTriangleMap.TranslationMask? CoverTriangleMappings;
             public NavmeshWaypoint.TranslationMask? Waypoints;
             public bool GridSize;
-            public bool GridMaxDistance;
+            public bool GridCellSize;
             public bool GridMin;
             public bool GridMax;
             public NavmeshGridArray.TranslationMask? GridArrays;
@@ -1451,7 +1451,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.NavmeshVersion = defaultOn;
                 this.CrcHash = defaultOn;
                 this.GridSize = defaultOn;
-                this.GridMaxDistance = defaultOn;
+                this.GridCellSize = defaultOn;
                 this.GridMin = defaultOn;
                 this.GridMax = defaultOn;
                 this.Unknown3 = defaultOn;
@@ -1482,7 +1482,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((CoverTriangleMappings == null ? DefaultOn : !CoverTriangleMappings.GetCrystal().CopyNothing, CoverTriangleMappings?.GetCrystal()));
                 ret.Add((Waypoints == null ? DefaultOn : !Waypoints.GetCrystal().CopyNothing, Waypoints?.GetCrystal()));
                 ret.Add((GridSize, null));
-                ret.Add((GridMaxDistance, null));
+                ret.Add((GridCellSize, null));
                 ret.Add((GridMin, null));
                 ret.Add((GridMax, null));
                 ret.Add((GridArrays == null ? DefaultOn : !GridArrays.GetCrystal().CopyNothing, GridArrays?.GetCrystal()));
@@ -1604,7 +1604,7 @@ namespace Mutagen.Bethesda.Starfield
         new ExtendedList<NavmeshCoverTriangleMap> CoverTriangleMappings { get; }
         new ExtendedList<NavmeshWaypoint> Waypoints { get; }
         new UInt32 GridSize { get; set; }
-        new P2Float GridMaxDistance { get; set; }
+        new P2Float GridCellSize { get; set; }
         new P3Float GridMin { get; set; }
         new P3Float GridMax { get; set; }
         new ExtendedList<NavmeshGridArray> GridArrays { get; }
@@ -1636,7 +1636,7 @@ namespace Mutagen.Bethesda.Starfield
         IReadOnlyList<INavmeshCoverTriangleMapGetter> CoverTriangleMappings { get; }
         IReadOnlyList<INavmeshWaypointGetter> Waypoints { get; }
         UInt32 GridSize { get; }
-        P2Float GridMaxDistance { get; }
+        P2Float GridCellSize { get; }
         P3Float GridMin { get; }
         P3Float GridMax { get; }
         IReadOnlyList<INavmeshGridArrayGetter> GridArrays { get; }
@@ -1822,7 +1822,7 @@ namespace Mutagen.Bethesda.Starfield
         CoverTriangleMappings = 9,
         Waypoints = 10,
         GridSize = 11,
-        GridMaxDistance = 12,
+        GridCellSize = 12,
         GridMin = 13,
         GridMax = 14,
         GridArrays = 15,
@@ -1924,7 +1924,7 @@ namespace Mutagen.Bethesda.Starfield
             item.CoverTriangleMappings.Clear();
             item.Waypoints.Clear();
             item.GridSize = default(UInt32);
-            item.GridMaxDistance = default(P2Float);
+            item.GridCellSize = default(P2Float);
             item.GridMin = default(P3Float);
             item.GridMax = default(P3Float);
             item.GridArrays.Clear();
@@ -2018,7 +2018,7 @@ namespace Mutagen.Bethesda.Starfield
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
             ret.GridSize = item.GridSize == rhs.GridSize;
-            ret.GridMaxDistance = item.GridMaxDistance.Equals(rhs.GridMaxDistance);
+            ret.GridCellSize = item.GridCellSize.Equals(rhs.GridCellSize);
             ret.GridMin = item.GridMin.Equals(rhs.GridMin);
             ret.GridMax = item.GridMax.Equals(rhs.GridMax);
             ret.GridArrays = item.GridArrays.CollectionEqualsHelper(
@@ -2188,9 +2188,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.GridSize, "GridSize");
             }
-            if (printMask?.GridMaxDistance ?? true)
+            if (printMask?.GridCellSize ?? true)
             {
-                sb.AppendItem(item.GridMaxDistance, "GridMaxDistance");
+                sb.AppendItem(item.GridCellSize, "GridCellSize");
             }
             if (printMask?.GridMin ?? true)
             {
@@ -2279,9 +2279,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (lhs.GridSize != rhs.GridSize) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NavmeshGeometry_FieldIndex.GridMaxDistance) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NavmeshGeometry_FieldIndex.GridCellSize) ?? true))
             {
-                if (!lhs.GridMaxDistance.Equals(rhs.GridMaxDistance)) return false;
+                if (!lhs.GridCellSize.Equals(rhs.GridCellSize)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)NavmeshGeometry_FieldIndex.GridMin) ?? true))
             {
@@ -2338,7 +2338,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(subItem);
             }
             hash.Add(item.GridSize);
-            hash.Add(item.GridMaxDistance);
+            hash.Add(item.GridCellSize);
             hash.Add(item.GridMin);
             hash.Add(item.GridMax);
             foreach (var subItem in item.GridArrays)
@@ -2599,9 +2599,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.GridSize = rhs.GridSize;
             }
-            if ((copyMask?.GetShouldTranslate((int)NavmeshGeometry_FieldIndex.GridMaxDistance) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NavmeshGeometry_FieldIndex.GridCellSize) ?? true))
             {
-                item.GridMaxDistance = rhs.GridMaxDistance;
+                item.GridCellSize = rhs.GridCellSize;
             }
             if ((copyMask?.GetShouldTranslate((int)NavmeshGeometry_FieldIndex.GridMin) ?? true))
             {
@@ -2855,7 +2855,7 @@ namespace Mutagen.Bethesda.Starfield
             writer.Write(item.GridSize);
             P2FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.GridMaxDistance);
+                item: item.GridCellSize);
             P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.GridMin);
@@ -2998,8 +2998,8 @@ namespace Mutagen.Bethesda.Starfield
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GridSize");
             item.GridSize = frame.ReadUInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GridMaxDistance");
-            item.GridMaxDistance = P2FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GridCellSize");
+            item.GridCellSize = P2FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GridMin");
             item.GridMin = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
@@ -3139,7 +3139,7 @@ namespace Mutagen.Bethesda.Starfield
         protected int WaypointsEndingPos;
         #endregion
         public UInt32 GridSize => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(WaypointsEndingPos, 0x4));
-        public P2Float GridMaxDistance => P2FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(WaypointsEndingPos + 0x4, 0x8));
+        public P2Float GridCellSize => P2FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(WaypointsEndingPos + 0x4, 0x8));
         public P3Float GridMin => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(WaypointsEndingPos + 0xC, 0xC));
         public P3Float GridMax => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(WaypointsEndingPos + 0x18, 0xC));
         #region GridArrays

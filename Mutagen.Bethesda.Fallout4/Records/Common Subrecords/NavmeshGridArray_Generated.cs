@@ -1059,6 +1059,7 @@ namespace Mutagen.Bethesda.Fallout4
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Int16>.Instance.Write(
                 writer: writer,
                 items: item.GridCell,
+                countLengthLength: 4,
                 transl: Int16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write);
         }
 
@@ -1096,6 +1097,7 @@ namespace Mutagen.Bethesda.Fallout4
             if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "GridCell");
             item.GridCell.SetTo(
                 Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Int16>.Instance.Parse(
+                    amount: ValuePositionRecorder.Counted(frame, checked((int)frame.ReadUInt32()), 4),
                     reader: frame,
                     transl: Int16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
@@ -1165,7 +1167,7 @@ namespace Mutagen.Bethesda.Fallout4
         }
 
         #region GridCell
-        public IReadOnlyList<Int16> GridCell => BinaryOverlayList.FactoryByStartIndex<Int16>(_structData, _package, 2, (s, p) => BinaryPrimitives.ReadInt16LittleEndian(s));
+        public IReadOnlyList<Int16> GridCell => BinaryOverlayList.FactoryByCountLength<Int16>(_structData, _package, 2, countLength: 4, (s, p) => BinaryPrimitives.ReadInt16LittleEndian(s));
         protected int GridCellEndingPos;
         #endregion
         partial void CustomFactoryEnd(
@@ -1188,7 +1190,7 @@ namespace Mutagen.Bethesda.Fallout4
             NavmeshGridArrayBinaryOverlay ret,
             BinaryOverlayFactoryPackage package)
         {
-            ret.GridCellEndingPos = ret._structData.Length;
+            ret.GridCellEndingPos = BinaryPrimitives.ReadInt32LittleEndian(ret._structData) * 2 + 4;
         }
 
         public static INavmeshGridArrayGetter NavmeshGridArrayFactory(

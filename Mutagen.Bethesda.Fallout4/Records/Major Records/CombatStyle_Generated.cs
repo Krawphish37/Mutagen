@@ -55,7 +55,8 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
 
         #region OffensiveMult
-        public Single OffensiveMult { get; set; } = default(Single);
+        public static readonly Single OffensiveMultDefault = 0.5f;
+        public Single OffensiveMult { get; set; } = OffensiveMultDefault;
         #endregion
         #region DefensiveMult
         public Single DefensiveMult { get; set; } = default(Single);
@@ -64,22 +65,28 @@ namespace Mutagen.Bethesda.Fallout4
         public Single GroupOffensiveMult { get; set; } = default(Single);
         #endregion
         #region EquipmentScoreMultMelee
-        public Single EquipmentScoreMultMelee { get; set; } = default(Single);
+        public static readonly Single EquipmentScoreMultMeleeDefault = 1;
+        public Single EquipmentScoreMultMelee { get; set; } = EquipmentScoreMultMeleeDefault;
         #endregion
         #region EquipmentScoreMultMagic
-        public Single EquipmentScoreMultMagic { get; set; } = default(Single);
+        public static readonly Single EquipmentScoreMultMagicDefault = 1;
+        public Single EquipmentScoreMultMagic { get; set; } = EquipmentScoreMultMagicDefault;
         #endregion
         #region EquipmentScoreMultRanged
-        public Single EquipmentScoreMultRanged { get; set; } = default(Single);
+        public static readonly Single EquipmentScoreMultRangedDefault = 1;
+        public Single EquipmentScoreMultRanged { get; set; } = EquipmentScoreMultRangedDefault;
         #endregion
         #region EquipmentScoreMultShout
-        public Single EquipmentScoreMultShout { get; set; } = default(Single);
+        public static readonly Single EquipmentScoreMultShoutDefault = 1;
+        public Single EquipmentScoreMultShout { get; set; } = EquipmentScoreMultShoutDefault;
         #endregion
         #region EquipmentScoreMultUnarmed
-        public Single EquipmentScoreMultUnarmed { get; set; } = default(Single);
+        public static readonly Single EquipmentScoreMultUnarmedDefault = 1;
+        public Single EquipmentScoreMultUnarmed { get; set; } = EquipmentScoreMultUnarmedDefault;
         #endregion
         #region EquipmentScoreMultStaff
-        public Single EquipmentScoreMultStaff { get; set; } = default(Single);
+        public static readonly Single EquipmentScoreMultStaffDefault = 1;
+        public Single EquipmentScoreMultStaff { get; set; } = EquipmentScoreMultStaffDefault;
         #endregion
         #region AvoidThreatChance
         public Single AvoidThreatChance { get; set; } = default(Single);
@@ -102,31 +109,40 @@ namespace Mutagen.Bethesda.Fallout4
         ReadOnlyMemorySlice<Byte>? ICombatStyleGetter.CSMD => this.CSMD;
         #endregion
         #region MeleeAttackStaggeredMult
-        public Single MeleeAttackStaggeredMult { get; set; } = default(Single);
+        public static readonly Single MeleeAttackStaggeredMultDefault = 1;
+        public Single MeleeAttackStaggeredMult { get; set; } = MeleeAttackStaggeredMultDefault;
         #endregion
         #region MeleePowerAttackStaggeredMult
-        public Single MeleePowerAttackStaggeredMult { get; set; } = default(Single);
+        public static readonly Single MeleePowerAttackStaggeredMultDefault = 1;
+        public Single MeleePowerAttackStaggeredMult { get; set; } = MeleePowerAttackStaggeredMultDefault;
         #endregion
         #region MeleePowerAttackBlockingMult
-        public Single MeleePowerAttackBlockingMult { get; set; } = default(Single);
+        public static readonly Single MeleePowerAttackBlockingMultDefault = 1;
+        public Single MeleePowerAttackBlockingMult { get; set; } = MeleePowerAttackBlockingMultDefault;
         #endregion
         #region MeleeBashMult
-        public Single MeleeBashMult { get; set; } = default(Single);
+        public static readonly Single MeleeBashMultDefault = 1;
+        public Single MeleeBashMult { get; set; } = MeleeBashMultDefault;
         #endregion
         #region MeleeBashRecoilMult
-        public Single MeleeBashRecoilMult { get; set; } = default(Single);
+        public static readonly Single MeleeBashRecoilMultDefault = 1;
+        public Single MeleeBashRecoilMult { get; set; } = MeleeBashRecoilMultDefault;
         #endregion
         #region MeleeBashAttackMult
-        public Single MeleeBashAttackMult { get; set; } = default(Single);
+        public static readonly Single MeleeBashAttackMultDefault = 1;
+        public Single MeleeBashAttackMult { get; set; } = MeleeBashAttackMultDefault;
         #endregion
         #region MeleeBashPowerAttackMult
-        public Single MeleeBashPowerAttackMult { get; set; } = default(Single);
+        public static readonly Single MeleeBashPowerAttackMultDefault = 1;
+        public Single MeleeBashPowerAttackMult { get; set; } = MeleeBashPowerAttackMultDefault;
         #endregion
         #region MeleeSpecialAttackMult
-        public Single MeleeSpecialAttackMult { get; set; } = default(Single);
+        public static readonly Single MeleeSpecialAttackMultDefault = 0.1f;
+        public Single MeleeSpecialAttackMult { get; set; } = MeleeSpecialAttackMultDefault;
         #endregion
         #region MeleeBlockWhenStaggeredMult
-        public Single MeleeBlockWhenStaggeredMult { get; set; } = default(Single);
+        public static readonly Single MeleeBlockWhenStaggeredMultDefault = 1;
+        public Single MeleeBlockWhenStaggeredMult { get; set; } = MeleeBlockWhenStaggeredMultDefault;
         #endregion
         #region MeleeAttackWhenStaggeredMult
         public static readonly Single MeleeAttackWhenStaggeredMultDefault = 1;
@@ -148,16 +164,19 @@ namespace Mutagen.Bethesda.Fallout4
         Single? ICombatStyleGetter.RangedAccuracyMult => this.RangedAccuracyMult;
         #endregion
         #region CloseRangeDuelingCircleMult
-        public Single CloseRangeDuelingCircleMult { get; set; } = default(Single);
+        public static readonly Single CloseRangeDuelingCircleMultDefault = 0.2f;
+        public Single CloseRangeDuelingCircleMult { get; set; } = CloseRangeDuelingCircleMultDefault;
         #endregion
         #region CloseRangeDuelingFallbackMult
         public Single CloseRangeDuelingFallbackMult { get; set; } = default(Single);
         #endregion
         #region CloseRangeFlankDistance
-        public Single CloseRangeFlankDistance { get; set; } = default(Single);
+        public static readonly Single CloseRangeFlankDistanceDefault = 0.2f;
+        public Single CloseRangeFlankDistance { get; set; } = CloseRangeFlankDistanceDefault;
         #endregion
         #region CloseRangeFlankingStalkTime
-        public Single CloseRangeFlankingStalkTime { get; set; } = default(Single);
+        public static readonly Single CloseRangeFlankingStalkTimeDefault = 0.2f;
+        public Single CloseRangeFlankingStalkTime { get; set; } = CloseRangeFlankingStalkTimeDefault;
         #endregion
         #region CloseRangeChargeDistance
         public Single CloseRangeChargeDistance { get; set; } = default(Single);
@@ -178,13 +197,15 @@ namespace Mutagen.Bethesda.Fallout4
         public UInt32 CloseRangeChargingThrowMaxTargets { get; set; } = default(UInt32);
         #endregion
         #region CloseRangeFlankingVariance
-        public Single CloseRangeFlankingVariance { get; set; } = default(Single);
+        public static readonly Single CloseRangeFlankingVarianceDefault = 0.5f;
+        public Single CloseRangeFlankingVariance { get; set; } = CloseRangeFlankingVarianceDefault;
         #endregion
         #region LongRangeStrafeMult
         public Single LongRangeStrafeMult { get; set; } = default(Single);
         #endregion
         #region LongRangeAdjustRangeMult
-        public Single LongRangeAdjustRangeMult { get; set; } = default(Single);
+        public static readonly Single LongRangeAdjustRangeMultDefault = 0.5f;
+        public Single LongRangeAdjustRangeMult { get; set; } = LongRangeAdjustRangeMultDefault;
         #endregion
         #region LongRangeCrouchMult
         public Single LongRangeCrouchMult { get; set; } = default(Single);
@@ -224,28 +245,36 @@ namespace Mutagen.Bethesda.Fallout4
         Single? ICombatStyleGetter.CoverSearchDistanceMult => this.CoverSearchDistanceMult;
         #endregion
         #region HoverChance
-        public Single HoverChance { get; set; } = default(Single);
+        public static readonly Single HoverChanceDefault = 0.5f;
+        public Single HoverChance { get; set; } = HoverChanceDefault;
         #endregion
         #region DiveBombChance
-        public Single DiveBombChance { get; set; } = default(Single);
+        public static readonly Single DiveBombChanceDefault = 1;
+        public Single DiveBombChance { get; set; } = DiveBombChanceDefault;
         #endregion
         #region GroundAttackChance
-        public Single GroundAttackChance { get; set; } = default(Single);
+        public static readonly Single GroundAttackChanceDefault = 0.5f;
+        public Single GroundAttackChance { get; set; } = GroundAttackChanceDefault;
         #endregion
         #region HoverTime
-        public Single HoverTime { get; set; } = default(Single);
+        public static readonly Single HoverTimeDefault = 0.5f;
+        public Single HoverTime { get; set; } = HoverTimeDefault;
         #endregion
         #region GroundAttackTime
-        public Single GroundAttackTime { get; set; } = default(Single);
+        public static readonly Single GroundAttackTimeDefault = 0.5f;
+        public Single GroundAttackTime { get; set; } = GroundAttackTimeDefault;
         #endregion
         #region PerchAttackChance
-        public Single PerchAttackChance { get; set; } = default(Single);
+        public static readonly Single PerchAttackChanceDefault = 0.5f;
+        public Single PerchAttackChance { get; set; } = PerchAttackChanceDefault;
         #endregion
         #region PerchAttackTime
-        public Single PerchAttackTime { get; set; } = default(Single);
+        public static readonly Single PerchAttackTimeDefault = 0.5f;
+        public Single PerchAttackTime { get; set; } = PerchAttackTimeDefault;
         #endregion
         #region FlyingAttackChance
-        public Single FlyingAttackChance { get; set; } = default(Single);
+        public static readonly Single FlyingAttackChanceDefault = 0.75f;
+        public Single FlyingAttackChance { get; set; } = FlyingAttackChanceDefault;
         #endregion
         #region Flags
         public CombatStyle.Flag? Flags { get; set; }
@@ -2728,55 +2757,55 @@ namespace Mutagen.Bethesda.Fallout4
         public void Clear(ICombatStyleInternal item)
         {
             ClearPartial();
-            item.OffensiveMult = default(Single);
+            item.OffensiveMult = CombatStyle.OffensiveMultDefault;
             item.DefensiveMult = default(Single);
             item.GroupOffensiveMult = default(Single);
-            item.EquipmentScoreMultMelee = default(Single);
-            item.EquipmentScoreMultMagic = default(Single);
-            item.EquipmentScoreMultRanged = default(Single);
-            item.EquipmentScoreMultShout = default(Single);
-            item.EquipmentScoreMultUnarmed = default(Single);
-            item.EquipmentScoreMultStaff = default(Single);
+            item.EquipmentScoreMultMelee = CombatStyle.EquipmentScoreMultMeleeDefault;
+            item.EquipmentScoreMultMagic = CombatStyle.EquipmentScoreMultMagicDefault;
+            item.EquipmentScoreMultRanged = CombatStyle.EquipmentScoreMultRangedDefault;
+            item.EquipmentScoreMultShout = CombatStyle.EquipmentScoreMultShoutDefault;
+            item.EquipmentScoreMultUnarmed = CombatStyle.EquipmentScoreMultUnarmedDefault;
+            item.EquipmentScoreMultStaff = CombatStyle.EquipmentScoreMultStaffDefault;
             item.AvoidThreatChance = default(Single);
             item.DodgeThreadChance = default(Single);
             item.EvadeThreatChance = default(Single);
             item.CSMD = default;
-            item.MeleeAttackStaggeredMult = default(Single);
-            item.MeleePowerAttackStaggeredMult = default(Single);
-            item.MeleePowerAttackBlockingMult = default(Single);
-            item.MeleeBashMult = default(Single);
-            item.MeleeBashRecoilMult = default(Single);
-            item.MeleeBashAttackMult = default(Single);
-            item.MeleeBashPowerAttackMult = default(Single);
-            item.MeleeSpecialAttackMult = default(Single);
-            item.MeleeBlockWhenStaggeredMult = default(Single);
+            item.MeleeAttackStaggeredMult = CombatStyle.MeleeAttackStaggeredMultDefault;
+            item.MeleePowerAttackStaggeredMult = CombatStyle.MeleePowerAttackStaggeredMultDefault;
+            item.MeleePowerAttackBlockingMult = CombatStyle.MeleePowerAttackBlockingMultDefault;
+            item.MeleeBashMult = CombatStyle.MeleeBashMultDefault;
+            item.MeleeBashRecoilMult = CombatStyle.MeleeBashRecoilMultDefault;
+            item.MeleeBashAttackMult = CombatStyle.MeleeBashAttackMultDefault;
+            item.MeleeBashPowerAttackMult = CombatStyle.MeleeBashPowerAttackMultDefault;
+            item.MeleeSpecialAttackMult = CombatStyle.MeleeSpecialAttackMultDefault;
+            item.MeleeBlockWhenStaggeredMult = CombatStyle.MeleeBlockWhenStaggeredMultDefault;
             item.MeleeAttackWhenStaggeredMult = CombatStyle.MeleeAttackWhenStaggeredMultDefault;
             item.RangedAccuracyMult = default;
-            item.CloseRangeDuelingCircleMult = default(Single);
+            item.CloseRangeDuelingCircleMult = CombatStyle.CloseRangeDuelingCircleMultDefault;
             item.CloseRangeDuelingFallbackMult = default(Single);
-            item.CloseRangeFlankDistance = default(Single);
-            item.CloseRangeFlankingStalkTime = default(Single);
+            item.CloseRangeFlankDistance = CombatStyle.CloseRangeFlankDistanceDefault;
+            item.CloseRangeFlankingStalkTime = CombatStyle.CloseRangeFlankingStalkTimeDefault;
             item.CloseRangeChargeDistance = default(Single);
             item.CloseRangeChargingThrowProbability = default(Single);
             item.CloseRangeChargingSprintFastProbability = default(Single);
             item.CloseRangeChargingSideswipeProbability = default(Single);
             item.CloseRangeChargingDisengageProbability = default(Single);
             item.CloseRangeChargingThrowMaxTargets = default(UInt32);
-            item.CloseRangeFlankingVariance = default(Single);
+            item.CloseRangeFlankingVariance = CombatStyle.CloseRangeFlankingVarianceDefault;
             item.LongRangeStrafeMult = default(Single);
-            item.LongRangeAdjustRangeMult = default(Single);
+            item.LongRangeAdjustRangeMult = CombatStyle.LongRangeAdjustRangeMultDefault;
             item.LongRangeCrouchMult = default(Single);
             item.LongRangeWaitMult = CombatStyle.LongRangeWaitMultDefault;
             item.LongRangeRangeMult = CombatStyle.LongRangeRangeMultDefault;
             item.CoverSearchDistanceMult = default;
-            item.HoverChance = default(Single);
-            item.DiveBombChance = default(Single);
-            item.GroundAttackChance = default(Single);
-            item.HoverTime = default(Single);
-            item.GroundAttackTime = default(Single);
-            item.PerchAttackChance = default(Single);
-            item.PerchAttackTime = default(Single);
-            item.FlyingAttackChance = default(Single);
+            item.HoverChance = CombatStyle.HoverChanceDefault;
+            item.DiveBombChance = CombatStyle.DiveBombChanceDefault;
+            item.GroundAttackChance = CombatStyle.GroundAttackChanceDefault;
+            item.HoverTime = CombatStyle.HoverTimeDefault;
+            item.GroundAttackTime = CombatStyle.GroundAttackTimeDefault;
+            item.PerchAttackChance = CombatStyle.PerchAttackChanceDefault;
+            item.PerchAttackTime = CombatStyle.PerchAttackTimeDefault;
+            item.FlyingAttackChance = CombatStyle.FlyingAttackChanceDefault;
             item.Flags = default;
             item.CSMEDataTypeState = default(CombatStyle.CSMEDataType);
             item.CSLRDataTypeState = default(CombatStyle.CSLRDataType);
@@ -4662,7 +4691,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region OffensiveMult
         private int _OffensiveMultLocation => _CSGDLocation!.Value.Min;
         private bool _OffensiveMult_IsSet => _CSGDLocation.HasValue && _CSGDLocation!.Value.Max - _OffensiveMultLocation + 1 >= 4;
-        public Single OffensiveMult => _OffensiveMult_IsSet ? _recordData.Slice(_OffensiveMultLocation, 4).Float() : default(Single);
+        public Single OffensiveMult => _OffensiveMult_IsSet ? _recordData.Slice(_OffensiveMultLocation, 4).Float() : CombatStyle.OffensiveMultDefault;
         #endregion
         #region DefensiveMult
         private int _DefensiveMultLocation => _CSGDLocation!.Value.Min + 0x4;
@@ -4677,32 +4706,32 @@ namespace Mutagen.Bethesda.Fallout4
         #region EquipmentScoreMultMelee
         private int _EquipmentScoreMultMeleeLocation => _CSGDLocation!.Value.Min + 0xC;
         private bool _EquipmentScoreMultMelee_IsSet => _CSGDLocation.HasValue && _CSGDLocation!.Value.Max - _EquipmentScoreMultMeleeLocation + 1 >= 4;
-        public Single EquipmentScoreMultMelee => _EquipmentScoreMultMelee_IsSet ? _recordData.Slice(_EquipmentScoreMultMeleeLocation, 4).Float() : default(Single);
+        public Single EquipmentScoreMultMelee => _EquipmentScoreMultMelee_IsSet ? _recordData.Slice(_EquipmentScoreMultMeleeLocation, 4).Float() : CombatStyle.EquipmentScoreMultMeleeDefault;
         #endregion
         #region EquipmentScoreMultMagic
         private int _EquipmentScoreMultMagicLocation => _CSGDLocation!.Value.Min + 0x10;
         private bool _EquipmentScoreMultMagic_IsSet => _CSGDLocation.HasValue && _CSGDLocation!.Value.Max - _EquipmentScoreMultMagicLocation + 1 >= 4;
-        public Single EquipmentScoreMultMagic => _EquipmentScoreMultMagic_IsSet ? _recordData.Slice(_EquipmentScoreMultMagicLocation, 4).Float() : default(Single);
+        public Single EquipmentScoreMultMagic => _EquipmentScoreMultMagic_IsSet ? _recordData.Slice(_EquipmentScoreMultMagicLocation, 4).Float() : CombatStyle.EquipmentScoreMultMagicDefault;
         #endregion
         #region EquipmentScoreMultRanged
         private int _EquipmentScoreMultRangedLocation => _CSGDLocation!.Value.Min + 0x14;
         private bool _EquipmentScoreMultRanged_IsSet => _CSGDLocation.HasValue && _CSGDLocation!.Value.Max - _EquipmentScoreMultRangedLocation + 1 >= 4;
-        public Single EquipmentScoreMultRanged => _EquipmentScoreMultRanged_IsSet ? _recordData.Slice(_EquipmentScoreMultRangedLocation, 4).Float() : default(Single);
+        public Single EquipmentScoreMultRanged => _EquipmentScoreMultRanged_IsSet ? _recordData.Slice(_EquipmentScoreMultRangedLocation, 4).Float() : CombatStyle.EquipmentScoreMultRangedDefault;
         #endregion
         #region EquipmentScoreMultShout
         private int _EquipmentScoreMultShoutLocation => _CSGDLocation!.Value.Min + 0x18;
         private bool _EquipmentScoreMultShout_IsSet => _CSGDLocation.HasValue && _CSGDLocation!.Value.Max - _EquipmentScoreMultShoutLocation + 1 >= 4;
-        public Single EquipmentScoreMultShout => _EquipmentScoreMultShout_IsSet ? _recordData.Slice(_EquipmentScoreMultShoutLocation, 4).Float() : default(Single);
+        public Single EquipmentScoreMultShout => _EquipmentScoreMultShout_IsSet ? _recordData.Slice(_EquipmentScoreMultShoutLocation, 4).Float() : CombatStyle.EquipmentScoreMultShoutDefault;
         #endregion
         #region EquipmentScoreMultUnarmed
         private int _EquipmentScoreMultUnarmedLocation => _CSGDLocation!.Value.Min + 0x1C;
         private bool _EquipmentScoreMultUnarmed_IsSet => _CSGDLocation.HasValue && _CSGDLocation!.Value.Max - _EquipmentScoreMultUnarmedLocation + 1 >= 4;
-        public Single EquipmentScoreMultUnarmed => _EquipmentScoreMultUnarmed_IsSet ? _recordData.Slice(_EquipmentScoreMultUnarmedLocation, 4).Float() : default(Single);
+        public Single EquipmentScoreMultUnarmed => _EquipmentScoreMultUnarmed_IsSet ? _recordData.Slice(_EquipmentScoreMultUnarmedLocation, 4).Float() : CombatStyle.EquipmentScoreMultUnarmedDefault;
         #endregion
         #region EquipmentScoreMultStaff
         private int _EquipmentScoreMultStaffLocation => _CSGDLocation!.Value.Min + 0x20;
         private bool _EquipmentScoreMultStaff_IsSet => _CSGDLocation.HasValue && _CSGDLocation!.Value.Max - _EquipmentScoreMultStaffLocation + 1 >= 4;
-        public Single EquipmentScoreMultStaff => _EquipmentScoreMultStaff_IsSet ? _recordData.Slice(_EquipmentScoreMultStaffLocation, 4).Float() : default(Single);
+        public Single EquipmentScoreMultStaff => _EquipmentScoreMultStaff_IsSet ? _recordData.Slice(_EquipmentScoreMultStaffLocation, 4).Float() : CombatStyle.EquipmentScoreMultStaffDefault;
         #endregion
         #region AvoidThreatChance
         private int _AvoidThreatChanceLocation => _CSGDLocation!.Value.Min + 0x24;
@@ -4728,47 +4757,47 @@ namespace Mutagen.Bethesda.Fallout4
         #region MeleeAttackStaggeredMult
         private int _MeleeAttackStaggeredMultLocation => _CSMELocation!.Value.Min;
         private bool _MeleeAttackStaggeredMult_IsSet => _CSMELocation.HasValue && _CSMELocation!.Value.Max - _MeleeAttackStaggeredMultLocation + 1 >= 4;
-        public Single MeleeAttackStaggeredMult => _MeleeAttackStaggeredMult_IsSet ? _recordData.Slice(_MeleeAttackStaggeredMultLocation, 4).Float() : default(Single);
+        public Single MeleeAttackStaggeredMult => _MeleeAttackStaggeredMult_IsSet ? _recordData.Slice(_MeleeAttackStaggeredMultLocation, 4).Float() : CombatStyle.MeleeAttackStaggeredMultDefault;
         #endregion
         #region MeleePowerAttackStaggeredMult
         private int _MeleePowerAttackStaggeredMultLocation => _CSMELocation!.Value.Min + 0x4;
         private bool _MeleePowerAttackStaggeredMult_IsSet => _CSMELocation.HasValue && _CSMELocation!.Value.Max - _MeleePowerAttackStaggeredMultLocation + 1 >= 4;
-        public Single MeleePowerAttackStaggeredMult => _MeleePowerAttackStaggeredMult_IsSet ? _recordData.Slice(_MeleePowerAttackStaggeredMultLocation, 4).Float() : default(Single);
+        public Single MeleePowerAttackStaggeredMult => _MeleePowerAttackStaggeredMult_IsSet ? _recordData.Slice(_MeleePowerAttackStaggeredMultLocation, 4).Float() : CombatStyle.MeleePowerAttackStaggeredMultDefault;
         #endregion
         #region MeleePowerAttackBlockingMult
         private int _MeleePowerAttackBlockingMultLocation => _CSMELocation!.Value.Min + 0x8;
         private bool _MeleePowerAttackBlockingMult_IsSet => _CSMELocation.HasValue && _CSMELocation!.Value.Max - _MeleePowerAttackBlockingMultLocation + 1 >= 4;
-        public Single MeleePowerAttackBlockingMult => _MeleePowerAttackBlockingMult_IsSet ? _recordData.Slice(_MeleePowerAttackBlockingMultLocation, 4).Float() : default(Single);
+        public Single MeleePowerAttackBlockingMult => _MeleePowerAttackBlockingMult_IsSet ? _recordData.Slice(_MeleePowerAttackBlockingMultLocation, 4).Float() : CombatStyle.MeleePowerAttackBlockingMultDefault;
         #endregion
         #region MeleeBashMult
         private int _MeleeBashMultLocation => _CSMELocation!.Value.Min + 0xC;
         private bool _MeleeBashMult_IsSet => _CSMELocation.HasValue && _CSMELocation!.Value.Max - _MeleeBashMultLocation + 1 >= 4;
-        public Single MeleeBashMult => _MeleeBashMult_IsSet ? _recordData.Slice(_MeleeBashMultLocation, 4).Float() : default(Single);
+        public Single MeleeBashMult => _MeleeBashMult_IsSet ? _recordData.Slice(_MeleeBashMultLocation, 4).Float() : CombatStyle.MeleeBashMultDefault;
         #endregion
         #region MeleeBashRecoilMult
         private int _MeleeBashRecoilMultLocation => _CSMELocation!.Value.Min + 0x10;
         private bool _MeleeBashRecoilMult_IsSet => _CSMELocation.HasValue && _CSMELocation!.Value.Max - _MeleeBashRecoilMultLocation + 1 >= 4;
-        public Single MeleeBashRecoilMult => _MeleeBashRecoilMult_IsSet ? _recordData.Slice(_MeleeBashRecoilMultLocation, 4).Float() : default(Single);
+        public Single MeleeBashRecoilMult => _MeleeBashRecoilMult_IsSet ? _recordData.Slice(_MeleeBashRecoilMultLocation, 4).Float() : CombatStyle.MeleeBashRecoilMultDefault;
         #endregion
         #region MeleeBashAttackMult
         private int _MeleeBashAttackMultLocation => _CSMELocation!.Value.Min + 0x14;
         private bool _MeleeBashAttackMult_IsSet => _CSMELocation.HasValue && _CSMELocation!.Value.Max - _MeleeBashAttackMultLocation + 1 >= 4;
-        public Single MeleeBashAttackMult => _MeleeBashAttackMult_IsSet ? _recordData.Slice(_MeleeBashAttackMultLocation, 4).Float() : default(Single);
+        public Single MeleeBashAttackMult => _MeleeBashAttackMult_IsSet ? _recordData.Slice(_MeleeBashAttackMultLocation, 4).Float() : CombatStyle.MeleeBashAttackMultDefault;
         #endregion
         #region MeleeBashPowerAttackMult
         private int _MeleeBashPowerAttackMultLocation => _CSMELocation!.Value.Min + 0x18;
         private bool _MeleeBashPowerAttackMult_IsSet => _CSMELocation.HasValue && _CSMELocation!.Value.Max - _MeleeBashPowerAttackMultLocation + 1 >= 4;
-        public Single MeleeBashPowerAttackMult => _MeleeBashPowerAttackMult_IsSet ? _recordData.Slice(_MeleeBashPowerAttackMultLocation, 4).Float() : default(Single);
+        public Single MeleeBashPowerAttackMult => _MeleeBashPowerAttackMult_IsSet ? _recordData.Slice(_MeleeBashPowerAttackMultLocation, 4).Float() : CombatStyle.MeleeBashPowerAttackMultDefault;
         #endregion
         #region MeleeSpecialAttackMult
         private int _MeleeSpecialAttackMultLocation => _CSMELocation!.Value.Min + 0x1C;
         private bool _MeleeSpecialAttackMult_IsSet => _CSMELocation.HasValue && _CSMELocation!.Value.Max - _MeleeSpecialAttackMultLocation + 1 >= 4;
-        public Single MeleeSpecialAttackMult => _MeleeSpecialAttackMult_IsSet ? _recordData.Slice(_MeleeSpecialAttackMultLocation, 4).Float() : default(Single);
+        public Single MeleeSpecialAttackMult => _MeleeSpecialAttackMult_IsSet ? _recordData.Slice(_MeleeSpecialAttackMultLocation, 4).Float() : CombatStyle.MeleeSpecialAttackMultDefault;
         #endregion
         #region MeleeBlockWhenStaggeredMult
         private int _MeleeBlockWhenStaggeredMultLocation => _CSMELocation!.Value.Min + 0x20;
         private bool _MeleeBlockWhenStaggeredMult_IsSet => _CSMELocation.HasValue && _CSMELocation!.Value.Max - _MeleeBlockWhenStaggeredMultLocation + 1 >= 4;
-        public Single MeleeBlockWhenStaggeredMult => _MeleeBlockWhenStaggeredMult_IsSet ? _recordData.Slice(_MeleeBlockWhenStaggeredMultLocation, 4).Float() : default(Single);
+        public Single MeleeBlockWhenStaggeredMult => _MeleeBlockWhenStaggeredMult_IsSet ? _recordData.Slice(_MeleeBlockWhenStaggeredMultLocation, 4).Float() : CombatStyle.MeleeBlockWhenStaggeredMultDefault;
         #endregion
         #region MeleeAttackWhenStaggeredMult
         private int _MeleeAttackWhenStaggeredMultLocation => _CSMELocation!.Value.Min + 0x24;
@@ -4783,7 +4812,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region CloseRangeDuelingCircleMult
         private int _CloseRangeDuelingCircleMultLocation => _CSCRLocation!.Value.Min;
         private bool _CloseRangeDuelingCircleMult_IsSet => _CSCRLocation.HasValue && _CSCRLocation!.Value.Max - _CloseRangeDuelingCircleMultLocation + 1 >= 4;
-        public Single CloseRangeDuelingCircleMult => _CloseRangeDuelingCircleMult_IsSet ? _recordData.Slice(_CloseRangeDuelingCircleMultLocation, 4).Float() : default(Single);
+        public Single CloseRangeDuelingCircleMult => _CloseRangeDuelingCircleMult_IsSet ? _recordData.Slice(_CloseRangeDuelingCircleMultLocation, 4).Float() : CombatStyle.CloseRangeDuelingCircleMultDefault;
         #endregion
         #region CloseRangeDuelingFallbackMult
         private int _CloseRangeDuelingFallbackMultLocation => _CSCRLocation!.Value.Min + 0x4;
@@ -4793,12 +4822,12 @@ namespace Mutagen.Bethesda.Fallout4
         #region CloseRangeFlankDistance
         private int _CloseRangeFlankDistanceLocation => _CSCRLocation!.Value.Min + 0x8;
         private bool _CloseRangeFlankDistance_IsSet => _CSCRLocation.HasValue && _CSCRLocation!.Value.Max - _CloseRangeFlankDistanceLocation + 1 >= 4;
-        public Single CloseRangeFlankDistance => _CloseRangeFlankDistance_IsSet ? _recordData.Slice(_CloseRangeFlankDistanceLocation, 4).Float() : default(Single);
+        public Single CloseRangeFlankDistance => _CloseRangeFlankDistance_IsSet ? _recordData.Slice(_CloseRangeFlankDistanceLocation, 4).Float() : CombatStyle.CloseRangeFlankDistanceDefault;
         #endregion
         #region CloseRangeFlankingStalkTime
         private int _CloseRangeFlankingStalkTimeLocation => _CSCRLocation!.Value.Min + 0xC;
         private bool _CloseRangeFlankingStalkTime_IsSet => _CSCRLocation.HasValue && _CSCRLocation!.Value.Max - _CloseRangeFlankingStalkTimeLocation + 1 >= 4;
-        public Single CloseRangeFlankingStalkTime => _CloseRangeFlankingStalkTime_IsSet ? _recordData.Slice(_CloseRangeFlankingStalkTimeLocation, 4).Float() : default(Single);
+        public Single CloseRangeFlankingStalkTime => _CloseRangeFlankingStalkTime_IsSet ? _recordData.Slice(_CloseRangeFlankingStalkTimeLocation, 4).Float() : CombatStyle.CloseRangeFlankingStalkTimeDefault;
         #endregion
         #region CloseRangeChargeDistance
         private int _CloseRangeChargeDistanceLocation => _CSCRLocation!.Value.Min + 0x10;
@@ -4833,7 +4862,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region CloseRangeFlankingVariance
         private int _CloseRangeFlankingVarianceLocation => _CSCRLocation!.Value.Min + 0x28;
         private bool _CloseRangeFlankingVariance_IsSet => _CSCRLocation.HasValue && _CSCRLocation!.Value.Max - _CloseRangeFlankingVarianceLocation + 1 >= 4;
-        public Single CloseRangeFlankingVariance => _CloseRangeFlankingVariance_IsSet ? _recordData.Slice(_CloseRangeFlankingVarianceLocation, 4).Float() : default(Single);
+        public Single CloseRangeFlankingVariance => _CloseRangeFlankingVariance_IsSet ? _recordData.Slice(_CloseRangeFlankingVarianceLocation, 4).Float() : CombatStyle.CloseRangeFlankingVarianceDefault;
         #endregion
         private RangeInt32? _CSLRLocation;
         public CombatStyle.CSLRDataType CSLRDataTypeState { get; private set; }
@@ -4845,7 +4874,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region LongRangeAdjustRangeMult
         private int _LongRangeAdjustRangeMultLocation => _CSLRLocation!.Value.Min + 0x4;
         private bool _LongRangeAdjustRangeMult_IsSet => _CSLRLocation.HasValue && _CSLRLocation!.Value.Max - _LongRangeAdjustRangeMultLocation + 1 >= 4;
-        public Single LongRangeAdjustRangeMult => _LongRangeAdjustRangeMult_IsSet ? _recordData.Slice(_LongRangeAdjustRangeMultLocation, 4).Float() : default(Single);
+        public Single LongRangeAdjustRangeMult => _LongRangeAdjustRangeMult_IsSet ? _recordData.Slice(_LongRangeAdjustRangeMultLocation, 4).Float() : CombatStyle.LongRangeAdjustRangeMultDefault;
         #endregion
         #region LongRangeCrouchMult
         private int _LongRangeCrouchMultLocation => _CSLRLocation!.Value.Min + 0x8;
@@ -4870,42 +4899,42 @@ namespace Mutagen.Bethesda.Fallout4
         #region HoverChance
         private int _HoverChanceLocation => _CSFLLocation!.Value.Min;
         private bool _HoverChance_IsSet => _CSFLLocation.HasValue && _CSFLLocation!.Value.Max - _HoverChanceLocation + 1 >= 4;
-        public Single HoverChance => _HoverChance_IsSet ? _recordData.Slice(_HoverChanceLocation, 4).Float() : default(Single);
+        public Single HoverChance => _HoverChance_IsSet ? _recordData.Slice(_HoverChanceLocation, 4).Float() : CombatStyle.HoverChanceDefault;
         #endregion
         #region DiveBombChance
         private int _DiveBombChanceLocation => _CSFLLocation!.Value.Min + 0x4;
         private bool _DiveBombChance_IsSet => _CSFLLocation.HasValue && _CSFLLocation!.Value.Max - _DiveBombChanceLocation + 1 >= 4;
-        public Single DiveBombChance => _DiveBombChance_IsSet ? _recordData.Slice(_DiveBombChanceLocation, 4).Float() : default(Single);
+        public Single DiveBombChance => _DiveBombChance_IsSet ? _recordData.Slice(_DiveBombChanceLocation, 4).Float() : CombatStyle.DiveBombChanceDefault;
         #endregion
         #region GroundAttackChance
         private int _GroundAttackChanceLocation => _CSFLLocation!.Value.Min + 0x8;
         private bool _GroundAttackChance_IsSet => _CSFLLocation.HasValue && _CSFLLocation!.Value.Max - _GroundAttackChanceLocation + 1 >= 4;
-        public Single GroundAttackChance => _GroundAttackChance_IsSet ? _recordData.Slice(_GroundAttackChanceLocation, 4).Float() : default(Single);
+        public Single GroundAttackChance => _GroundAttackChance_IsSet ? _recordData.Slice(_GroundAttackChanceLocation, 4).Float() : CombatStyle.GroundAttackChanceDefault;
         #endregion
         #region HoverTime
         private int _HoverTimeLocation => _CSFLLocation!.Value.Min + 0xC;
         private bool _HoverTime_IsSet => _CSFLLocation.HasValue && _CSFLLocation!.Value.Max - _HoverTimeLocation + 1 >= 4;
-        public Single HoverTime => _HoverTime_IsSet ? _recordData.Slice(_HoverTimeLocation, 4).Float() : default(Single);
+        public Single HoverTime => _HoverTime_IsSet ? _recordData.Slice(_HoverTimeLocation, 4).Float() : CombatStyle.HoverTimeDefault;
         #endregion
         #region GroundAttackTime
         private int _GroundAttackTimeLocation => _CSFLLocation!.Value.Min + 0x10;
         private bool _GroundAttackTime_IsSet => _CSFLLocation.HasValue && _CSFLLocation!.Value.Max - _GroundAttackTimeLocation + 1 >= 4;
-        public Single GroundAttackTime => _GroundAttackTime_IsSet ? _recordData.Slice(_GroundAttackTimeLocation, 4).Float() : default(Single);
+        public Single GroundAttackTime => _GroundAttackTime_IsSet ? _recordData.Slice(_GroundAttackTimeLocation, 4).Float() : CombatStyle.GroundAttackTimeDefault;
         #endregion
         #region PerchAttackChance
         private int _PerchAttackChanceLocation => _CSFLLocation!.Value.Min + 0x14;
         private bool _PerchAttackChance_IsSet => _CSFLLocation.HasValue && _CSFLLocation!.Value.Max - _PerchAttackChanceLocation + 1 >= 4;
-        public Single PerchAttackChance => _PerchAttackChance_IsSet ? _recordData.Slice(_PerchAttackChanceLocation, 4).Float() : default(Single);
+        public Single PerchAttackChance => _PerchAttackChance_IsSet ? _recordData.Slice(_PerchAttackChanceLocation, 4).Float() : CombatStyle.PerchAttackChanceDefault;
         #endregion
         #region PerchAttackTime
         private int _PerchAttackTimeLocation => _CSFLLocation!.Value.Min + 0x18;
         private bool _PerchAttackTime_IsSet => _CSFLLocation.HasValue && _CSFLLocation!.Value.Max - _PerchAttackTimeLocation + 1 >= 4;
-        public Single PerchAttackTime => _PerchAttackTime_IsSet ? _recordData.Slice(_PerchAttackTimeLocation, 4).Float() : default(Single);
+        public Single PerchAttackTime => _PerchAttackTime_IsSet ? _recordData.Slice(_PerchAttackTimeLocation, 4).Float() : CombatStyle.PerchAttackTimeDefault;
         #endregion
         #region FlyingAttackChance
         private int _FlyingAttackChanceLocation => _CSFLLocation!.Value.Min + 0x1C;
         private bool _FlyingAttackChance_IsSet => _CSFLLocation.HasValue && _CSFLLocation!.Value.Max - _FlyingAttackChanceLocation + 1 >= 4;
-        public Single FlyingAttackChance => _FlyingAttackChance_IsSet ? _recordData.Slice(_FlyingAttackChanceLocation, 4).Float() : default(Single);
+        public Single FlyingAttackChance => _FlyingAttackChance_IsSet ? _recordData.Slice(_FlyingAttackChanceLocation, 4).Float() : CombatStyle.FlyingAttackChanceDefault;
         #endregion
         #region Flags
         private int? _FlagsLocation;

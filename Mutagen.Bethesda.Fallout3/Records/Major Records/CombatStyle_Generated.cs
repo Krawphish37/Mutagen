@@ -75,31 +75,37 @@ namespace Mutagen.Bethesda.Fallout3
         public Single StandardManeuverDecisionDodgeLRTimerMin { get; set; } = default(Single);
         #endregion
         #region StandardManeuverDecisionDodgeLRTimerMax
-        public Single StandardManeuverDecisionDodgeLRTimerMax { get; set; } = default(Single);
+        public static readonly Single StandardManeuverDecisionDodgeLRTimerMaxDefault = 1.5f;
+        public Single StandardManeuverDecisionDodgeLRTimerMax { get; set; } = StandardManeuverDecisionDodgeLRTimerMaxDefault;
         #endregion
         #region StandardManeuverDecisionDodgeForwardTimerMin
-        public Single StandardManeuverDecisionDodgeForwardTimerMin { get; set; } = default(Single);
+        public static readonly Single StandardManeuverDecisionDodgeForwardTimerMinDefault = 0.5f;
+        public Single StandardManeuverDecisionDodgeForwardTimerMin { get; set; } = StandardManeuverDecisionDodgeForwardTimerMinDefault;
         #endregion
         #region StandardManeuverDecisionDodgeForwardTimerMax
-        public Single StandardManeuverDecisionDodgeForwardTimerMax { get; set; } = default(Single);
+        public static readonly Single StandardManeuverDecisionDodgeForwardTimerMaxDefault = 1;
+        public Single StandardManeuverDecisionDodgeForwardTimerMax { get; set; } = StandardManeuverDecisionDodgeForwardTimerMaxDefault;
         #endregion
         #region StandardManeuverDecisionDodgeBackTimerMin
         public Single StandardManeuverDecisionDodgeBackTimerMin { get; set; } = default(Single);
         #endregion
         #region StandardManeuverDecisionDodgeBackTimerMax
-        public Single StandardManeuverDecisionDodgeBackTimerMax { get; set; } = default(Single);
+        public static readonly Single StandardManeuverDecisionDodgeBackTimerMaxDefault = 0.75f;
+        public Single StandardManeuverDecisionDodgeBackTimerMax { get; set; } = StandardManeuverDecisionDodgeBackTimerMaxDefault;
         #endregion
         #region StandardManeuverDecisionIdleTimerMin
         public Single StandardManeuverDecisionIdleTimerMin { get; set; } = default(Single);
         #endregion
         #region StandardManeuverDecisionIdleTimerMax
-        public Single StandardManeuverDecisionIdleTimerMax { get; set; } = default(Single);
+        public static readonly Single StandardManeuverDecisionIdleTimerMaxDefault = 1.5f;
+        public Single StandardManeuverDecisionIdleTimerMax { get; set; } = StandardManeuverDecisionIdleTimerMaxDefault;
         #endregion
         #region StandardMeleeDecisionBlockChance
         public Byte StandardMeleeDecisionBlockChance { get; set; } = default(Byte);
         #endregion
         #region StandardMeleeDecisionAttackChance
-        public Byte StandardMeleeDecisionAttackChance { get; set; } = default(Byte);
+        public static readonly Byte StandardMeleeDecisionAttackChanceDefault = 40;
+        public Byte StandardMeleeDecisionAttackChance { get; set; } = StandardMeleeDecisionAttackChanceDefault;
         #endregion
         #region StandardUnused2
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -113,13 +119,16 @@ namespace Mutagen.Bethesda.Fallout3
         ReadOnlyMemorySlice<Byte> ICombatStyleGetter.StandardUnused2 => this.StandardUnused2;
         #endregion
         #region StandardMeleeDecisionRecoilStaggerBonusToAttack
-        public Single StandardMeleeDecisionRecoilStaggerBonusToAttack { get; set; } = default(Single);
+        public static readonly Single StandardMeleeDecisionRecoilStaggerBonusToAttackDefault = 5;
+        public Single StandardMeleeDecisionRecoilStaggerBonusToAttack { get; set; } = StandardMeleeDecisionRecoilStaggerBonusToAttackDefault;
         #endregion
         #region StandardMeleeDecisionUnconsciousBonusToAttack
-        public Single StandardMeleeDecisionUnconsciousBonusToAttack { get; set; } = default(Single);
+        public static readonly Single StandardMeleeDecisionUnconsciousBonusToAttackDefault = 5;
+        public Single StandardMeleeDecisionUnconsciousBonusToAttack { get; set; } = StandardMeleeDecisionUnconsciousBonusToAttackDefault;
         #endregion
         #region StandardMeleeDecisionHandToHandBonusToAttack
-        public Single StandardMeleeDecisionHandToHandBonusToAttack { get; set; } = default(Single);
+        public static readonly Single StandardMeleeDecisionHandToHandBonusToAttackDefault = 5;
+        public Single StandardMeleeDecisionHandToHandBonusToAttack { get; set; } = StandardMeleeDecisionHandToHandBonusToAttackDefault;
         #endregion
         #region StandardMeleeDecisionPowerAttackChance
         public Byte StandardMeleeDecisionPowerAttackChance { get; set; } = default(Byte);
@@ -136,10 +145,12 @@ namespace Mutagen.Bethesda.Fallout3
         ReadOnlyMemorySlice<Byte> ICombatStyleGetter.StandardUnused3 => this.StandardUnused3;
         #endregion
         #region StandardMeleeDecisionRecoilStaggerBonusToPowerAttack
-        public Single StandardMeleeDecisionRecoilStaggerBonusToPowerAttack { get; set; } = default(Single);
+        public static readonly Single StandardMeleeDecisionRecoilStaggerBonusToPowerAttackDefault = 5;
+        public Single StandardMeleeDecisionRecoilStaggerBonusToPowerAttack { get; set; } = StandardMeleeDecisionRecoilStaggerBonusToPowerAttackDefault;
         #endregion
         #region StandardMeleeDecisionUnconsciousBonusToPowerAttack
-        public Single StandardMeleeDecisionUnconsciousBonusToPowerAttack { get; set; } = default(Single);
+        public static readonly Single StandardMeleeDecisionUnconsciousBonusToPowerAttackDefault = 5;
+        public Single StandardMeleeDecisionUnconsciousBonusToPowerAttack { get; set; } = StandardMeleeDecisionUnconsciousBonusToPowerAttackDefault;
         #endregion
         #region StandardMeleeDecisionPowerAttackNormal
         public Byte StandardMeleeDecisionPowerAttackNormal { get; set; } = default(Byte);
@@ -168,13 +179,16 @@ namespace Mutagen.Bethesda.Fallout3
         ReadOnlyMemorySlice<Byte> ICombatStyleGetter.StandardUnused4 => this.StandardUnused4;
         #endregion
         #region StandardMeleeDecisionHoldTimerMin
-        public Single StandardMeleeDecisionHoldTimerMin { get; set; } = default(Single);
+        public static readonly Single StandardMeleeDecisionHoldTimerMinDefault = 0.5f;
+        public Single StandardMeleeDecisionHoldTimerMin { get; set; } = StandardMeleeDecisionHoldTimerMinDefault;
         #endregion
         #region StandardMeleeDecisionHoldTimerMax
-        public Single StandardMeleeDecisionHoldTimerMax { get; set; } = default(Single);
+        public static readonly Single StandardMeleeDecisionHoldTimerMaxDefault = 1.5f;
+        public Single StandardMeleeDecisionHoldTimerMax { get; set; } = StandardMeleeDecisionHoldTimerMaxDefault;
         #endregion
         #region StandardFlags
-        public CombatStyle.Flag StandardFlags { get; set; } = default(CombatStyle.Flag);
+        public static readonly CombatStyle.Flag StandardFlagsDefault = CombatStyle.Flag.ChooseAttackUsingChance | CombatStyle.Flag.IgnoreDamagingGroup | CombatStyle.Flag.IgnoreDamagingSpectators | CombatStyle.Flag.CannotUseStealthboy;
+        public CombatStyle.Flag StandardFlags { get; set; } = StandardFlagsDefault;
         #endregion
         #region StandardUnused5
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -208,70 +222,86 @@ namespace Mutagen.Bethesda.Fallout3
         public Single StandardMeleeDecisionRushingAttackDistanceMult { get; set; } = default(Single);
         #endregion
         #region AdvancedDodgeFatigueModMult
-        public Single AdvancedDodgeFatigueModMult { get; set; } = default(Single);
+        public static readonly Single AdvancedDodgeFatigueModMultDefault = -20;
+        public Single AdvancedDodgeFatigueModMult { get; set; } = AdvancedDodgeFatigueModMultDefault;
         #endregion
         #region AdvancedDodgeFatigueModBase
         public Single AdvancedDodgeFatigueModBase { get; set; } = default(Single);
         #endregion
         #region AdvancedEncumbSpeedModBase
-        public Single AdvancedEncumbSpeedModBase { get; set; } = default(Single);
+        public static readonly Single AdvancedEncumbSpeedModBaseDefault = -110;
+        public Single AdvancedEncumbSpeedModBase { get; set; } = AdvancedEncumbSpeedModBaseDefault;
         #endregion
         #region AdvancedEncumbSpeedModMult
-        public Single AdvancedEncumbSpeedModMult { get; set; } = default(Single);
+        public static readonly Single AdvancedEncumbSpeedModMultDefault = 1;
+        public Single AdvancedEncumbSpeedModMult { get; set; } = AdvancedEncumbSpeedModMultDefault;
         #endregion
         #region AdvancedDodgeWhileUnderAttackMult
-        public Single AdvancedDodgeWhileUnderAttackMult { get; set; } = default(Single);
+        public static readonly Single AdvancedDodgeWhileUnderAttackMultDefault = 1;
+        public Single AdvancedDodgeWhileUnderAttackMult { get; set; } = AdvancedDodgeWhileUnderAttackMultDefault;
         #endregion
         #region AdvancedDodgeNotUnderAttackMult
         public Single AdvancedDodgeNotUnderAttackMult { get; set; } = default(Single);
         #endregion
         #region AdvancedDodgeBackWhileUnderAttackMult
-        public Single AdvancedDodgeBackWhileUnderAttackMult { get; set; } = default(Single);
+        public static readonly Single AdvancedDodgeBackWhileUnderAttackMultDefault = 1;
+        public Single AdvancedDodgeBackWhileUnderAttackMult { get; set; } = AdvancedDodgeBackWhileUnderAttackMultDefault;
         #endregion
         #region AdvancedDodgeBackNotUnderAttackMult
         public Single AdvancedDodgeBackNotUnderAttackMult { get; set; } = default(Single);
         #endregion
         #region AdvancedDodgeForwardWhileAttackingMult
-        public Single AdvancedDodgeForwardWhileAttackingMult { get; set; } = default(Single);
+        public static readonly Single AdvancedDodgeForwardWhileAttackingMultDefault = 1;
+        public Single AdvancedDodgeForwardWhileAttackingMult { get; set; } = AdvancedDodgeForwardWhileAttackingMultDefault;
         #endregion
         #region AdvancedDodgeForwardNotAttackingMult
         public Single AdvancedDodgeForwardNotAttackingMult { get; set; } = default(Single);
         #endregion
         #region AdvancedBlockSkillModifierMult
-        public Single AdvancedBlockSkillModifierMult { get; set; } = default(Single);
+        public static readonly Single AdvancedBlockSkillModifierMultDefault = 20;
+        public Single AdvancedBlockSkillModifierMult { get; set; } = AdvancedBlockSkillModifierMultDefault;
         #endregion
         #region AdvancedBlockSkillModifierBase
         public Single AdvancedBlockSkillModifierBase { get; set; } = default(Single);
         #endregion
         #region AdvancedBlockWhileUnderAttackMult
-        public Single AdvancedBlockWhileUnderAttackMult { get; set; } = default(Single);
+        public static readonly Single AdvancedBlockWhileUnderAttackMultDefault = 2;
+        public Single AdvancedBlockWhileUnderAttackMult { get; set; } = AdvancedBlockWhileUnderAttackMultDefault;
         #endregion
         #region AdvancedBlockNotUnderAttackMult
-        public Single AdvancedBlockNotUnderAttackMult { get; set; } = default(Single);
+        public static readonly Single AdvancedBlockNotUnderAttackMultDefault = 1;
+        public Single AdvancedBlockNotUnderAttackMult { get; set; } = AdvancedBlockNotUnderAttackMultDefault;
         #endregion
         #region AdvancedAttackSkillModifierMult
-        public Single AdvancedAttackSkillModifierMult { get; set; } = default(Single);
+        public static readonly Single AdvancedAttackSkillModifierMultDefault = 20;
+        public Single AdvancedAttackSkillModifierMult { get; set; } = AdvancedAttackSkillModifierMultDefault;
         #endregion
         #region AdvancedAttackSkillModifierBase
         public Single AdvancedAttackSkillModifierBase { get; set; } = default(Single);
         #endregion
         #region AdvancedAttackWhileUnderAttackMult
-        public Single AdvancedAttackWhileUnderAttackMult { get; set; } = default(Single);
+        public static readonly Single AdvancedAttackWhileUnderAttackMultDefault = 0.75f;
+        public Single AdvancedAttackWhileUnderAttackMult { get; set; } = AdvancedAttackWhileUnderAttackMultDefault;
         #endregion
         #region AdvancedAttackNotUnderAttackMult
-        public Single AdvancedAttackNotUnderAttackMult { get; set; } = default(Single);
+        public static readonly Single AdvancedAttackNotUnderAttackMultDefault = 1;
+        public Single AdvancedAttackNotUnderAttackMult { get; set; } = AdvancedAttackNotUnderAttackMultDefault;
         #endregion
         #region AdvancedAttackDuringBlockMult
-        public Single AdvancedAttackDuringBlockMult { get; set; } = default(Single);
+        public static readonly Single AdvancedAttackDuringBlockMultDefault = 0.5f;
+        public Single AdvancedAttackDuringBlockMult { get; set; } = AdvancedAttackDuringBlockMultDefault;
         #endregion
         #region AdvancedPowerAttackFatigueModBase
-        public Single AdvancedPowerAttackFatigueModBase { get; set; } = default(Single);
+        public static readonly Single AdvancedPowerAttackFatigueModBaseDefault = 5;
+        public Single AdvancedPowerAttackFatigueModBase { get; set; } = AdvancedPowerAttackFatigueModBaseDefault;
         #endregion
         #region AdvancedPowerAttackFatigueModMult
-        public Single AdvancedPowerAttackFatigueModMult { get; set; } = default(Single);
+        public static readonly Single AdvancedPowerAttackFatigueModMultDefault = -10;
+        public Single AdvancedPowerAttackFatigueModMult { get; set; } = AdvancedPowerAttackFatigueModMultDefault;
         #endregion
         #region SimpleCoverSearchRadius
-        public Single SimpleCoverSearchRadius { get; set; } = default(Single);
+        public static readonly Single SimpleCoverSearchRadiusDefault = 2048;
+        public Single SimpleCoverSearchRadius { get; set; } = SimpleCoverSearchRadiusDefault;
         #endregion
         #region SimpleTakeCoverChance
         public Single SimpleTakeCoverChance { get; set; } = default(Single);
@@ -280,22 +310,27 @@ namespace Mutagen.Bethesda.Fallout3
         public Single SimpleWaitTimerMin { get; set; } = default(Single);
         #endregion
         #region SimpleWaitTimerMax
-        public Single SimpleWaitTimerMax { get; set; } = default(Single);
+        public static readonly Single SimpleWaitTimerMaxDefault = 2;
+        public Single SimpleWaitTimerMax { get; set; } = SimpleWaitTimerMaxDefault;
         #endregion
         #region SimpleWaitToFireTimerMin
         public Single SimpleWaitToFireTimerMin { get; set; } = default(Single);
         #endregion
         #region SimpleWaitToFireTimerMax
-        public Single SimpleWaitToFireTimerMax { get; set; } = default(Single);
+        public static readonly Single SimpleWaitToFireTimerMaxDefault = 10;
+        public Single SimpleWaitToFireTimerMax { get; set; } = SimpleWaitToFireTimerMaxDefault;
         #endregion
         #region SimpleFireTimerMin
-        public Single SimpleFireTimerMin { get; set; } = default(Single);
+        public static readonly Single SimpleFireTimerMinDefault = 2;
+        public Single SimpleFireTimerMin { get; set; } = SimpleFireTimerMinDefault;
         #endregion
         #region SimpleFireTimerMax
-        public Single SimpleFireTimerMax { get; set; } = default(Single);
+        public static readonly Single SimpleFireTimerMaxDefault = 2;
+        public Single SimpleFireTimerMax { get; set; } = SimpleFireTimerMaxDefault;
         #endregion
         #region SimpleRangedWeaponRangeMultMin
-        public Single SimpleRangedWeaponRangeMultMin { get; set; } = default(Single);
+        public static readonly Single SimpleRangedWeaponRangeMultMinDefault = 1;
+        public Single SimpleRangedWeaponRangeMultMin { get; set; } = SimpleRangedWeaponRangeMultMinDefault;
         #endregion
         #region SimpleUnused
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -312,19 +347,23 @@ namespace Mutagen.Bethesda.Fallout3
         public CombatStyle.WeaponRestriction SimpleWeaponRestrictions { get; set; } = default(CombatStyle.WeaponRestriction);
         #endregion
         #region SimpleRangedWeaponRangeMultMax
-        public Single SimpleRangedWeaponRangeMultMax { get; set; } = default(Single);
+        public static readonly Single SimpleRangedWeaponRangeMultMaxDefault = 1;
+        public Single SimpleRangedWeaponRangeMultMax { get; set; } = SimpleRangedWeaponRangeMultMaxDefault;
         #endregion
         #region SimpleMaxTargetingFov
         public Single SimpleMaxTargetingFov { get; set; } = default(Single);
         #endregion
         #region SimpleCombatRadius
-        public Single SimpleCombatRadius { get; set; } = default(Single);
+        public static readonly Single SimpleCombatRadiusDefault = 10000;
+        public Single SimpleCombatRadius { get; set; } = SimpleCombatRadiusDefault;
         #endregion
         #region SimpleSemiAutoFiringDelayMultMin
-        public Single SimpleSemiAutoFiringDelayMultMin { get; set; } = default(Single);
+        public static readonly Single SimpleSemiAutoFiringDelayMultMinDefault = 1;
+        public Single SimpleSemiAutoFiringDelayMultMin { get; set; } = SimpleSemiAutoFiringDelayMultMinDefault;
         #endregion
         #region SimpleSemiAutoFiringDelayMultMax
-        public Single SimpleSemiAutoFiringDelayMultMax { get; set; } = default(Single);
+        public static readonly Single SimpleSemiAutoFiringDelayMultMaxDefault = 1;
+        public Single SimpleSemiAutoFiringDelayMultMax { get; set; } = SimpleSemiAutoFiringDelayMultMaxDefault;
         #endregion
 
         #region To String
@@ -3388,74 +3427,74 @@ namespace Mutagen.Bethesda.Fallout3
             item.StandardManeuverDecisionLeftRightChance = default(Byte);
             item.StandardUnused1 = new byte[2];
             item.StandardManeuverDecisionDodgeLRTimerMin = default(Single);
-            item.StandardManeuverDecisionDodgeLRTimerMax = default(Single);
-            item.StandardManeuverDecisionDodgeForwardTimerMin = default(Single);
-            item.StandardManeuverDecisionDodgeForwardTimerMax = default(Single);
+            item.StandardManeuverDecisionDodgeLRTimerMax = CombatStyle.StandardManeuverDecisionDodgeLRTimerMaxDefault;
+            item.StandardManeuverDecisionDodgeForwardTimerMin = CombatStyle.StandardManeuverDecisionDodgeForwardTimerMinDefault;
+            item.StandardManeuverDecisionDodgeForwardTimerMax = CombatStyle.StandardManeuverDecisionDodgeForwardTimerMaxDefault;
             item.StandardManeuverDecisionDodgeBackTimerMin = default(Single);
-            item.StandardManeuverDecisionDodgeBackTimerMax = default(Single);
+            item.StandardManeuverDecisionDodgeBackTimerMax = CombatStyle.StandardManeuverDecisionDodgeBackTimerMaxDefault;
             item.StandardManeuverDecisionIdleTimerMin = default(Single);
-            item.StandardManeuverDecisionIdleTimerMax = default(Single);
+            item.StandardManeuverDecisionIdleTimerMax = CombatStyle.StandardManeuverDecisionIdleTimerMaxDefault;
             item.StandardMeleeDecisionBlockChance = default(Byte);
-            item.StandardMeleeDecisionAttackChance = default(Byte);
+            item.StandardMeleeDecisionAttackChance = CombatStyle.StandardMeleeDecisionAttackChanceDefault;
             item.StandardUnused2 = new byte[2];
-            item.StandardMeleeDecisionRecoilStaggerBonusToAttack = default(Single);
-            item.StandardMeleeDecisionUnconsciousBonusToAttack = default(Single);
-            item.StandardMeleeDecisionHandToHandBonusToAttack = default(Single);
+            item.StandardMeleeDecisionRecoilStaggerBonusToAttack = CombatStyle.StandardMeleeDecisionRecoilStaggerBonusToAttackDefault;
+            item.StandardMeleeDecisionUnconsciousBonusToAttack = CombatStyle.StandardMeleeDecisionUnconsciousBonusToAttackDefault;
+            item.StandardMeleeDecisionHandToHandBonusToAttack = CombatStyle.StandardMeleeDecisionHandToHandBonusToAttackDefault;
             item.StandardMeleeDecisionPowerAttackChance = default(Byte);
             item.StandardUnused3 = new byte[3];
-            item.StandardMeleeDecisionRecoilStaggerBonusToPowerAttack = default(Single);
-            item.StandardMeleeDecisionUnconsciousBonusToPowerAttack = default(Single);
+            item.StandardMeleeDecisionRecoilStaggerBonusToPowerAttack = CombatStyle.StandardMeleeDecisionRecoilStaggerBonusToPowerAttackDefault;
+            item.StandardMeleeDecisionUnconsciousBonusToPowerAttack = CombatStyle.StandardMeleeDecisionUnconsciousBonusToPowerAttackDefault;
             item.StandardMeleeDecisionPowerAttackNormal = default(Byte);
             item.StandardMeleeDecisionPowerAttackForward = default(Byte);
             item.StandardMeleeDecisionPowerAttackBack = default(Byte);
             item.StandardMeleeDecisionPowerAttackLeft = default(Byte);
             item.StandardMeleeDecisionPowerAttackRight = default(Byte);
             item.StandardUnused4 = new byte[3];
-            item.StandardMeleeDecisionHoldTimerMin = default(Single);
-            item.StandardMeleeDecisionHoldTimerMax = default(Single);
-            item.StandardFlags = default(CombatStyle.Flag);
+            item.StandardMeleeDecisionHoldTimerMin = CombatStyle.StandardMeleeDecisionHoldTimerMinDefault;
+            item.StandardMeleeDecisionHoldTimerMax = CombatStyle.StandardMeleeDecisionHoldTimerMaxDefault;
+            item.StandardFlags = CombatStyle.StandardFlagsDefault;
             item.StandardUnused5 = new byte[2];
             item.StandardMeleeDecisionAcrobaticDodgeChance = default(Byte);
             item.StandardMeleeDecisionRushingAttackChance = default(Byte);
             item.StandardUnused6 = new byte[2];
             item.StandardMeleeDecisionRushingAttackDistanceMult = default(Single);
-            item.AdvancedDodgeFatigueModMult = default(Single);
+            item.AdvancedDodgeFatigueModMult = CombatStyle.AdvancedDodgeFatigueModMultDefault;
             item.AdvancedDodgeFatigueModBase = default(Single);
-            item.AdvancedEncumbSpeedModBase = default(Single);
-            item.AdvancedEncumbSpeedModMult = default(Single);
-            item.AdvancedDodgeWhileUnderAttackMult = default(Single);
+            item.AdvancedEncumbSpeedModBase = CombatStyle.AdvancedEncumbSpeedModBaseDefault;
+            item.AdvancedEncumbSpeedModMult = CombatStyle.AdvancedEncumbSpeedModMultDefault;
+            item.AdvancedDodgeWhileUnderAttackMult = CombatStyle.AdvancedDodgeWhileUnderAttackMultDefault;
             item.AdvancedDodgeNotUnderAttackMult = default(Single);
-            item.AdvancedDodgeBackWhileUnderAttackMult = default(Single);
+            item.AdvancedDodgeBackWhileUnderAttackMult = CombatStyle.AdvancedDodgeBackWhileUnderAttackMultDefault;
             item.AdvancedDodgeBackNotUnderAttackMult = default(Single);
-            item.AdvancedDodgeForwardWhileAttackingMult = default(Single);
+            item.AdvancedDodgeForwardWhileAttackingMult = CombatStyle.AdvancedDodgeForwardWhileAttackingMultDefault;
             item.AdvancedDodgeForwardNotAttackingMult = default(Single);
-            item.AdvancedBlockSkillModifierMult = default(Single);
+            item.AdvancedBlockSkillModifierMult = CombatStyle.AdvancedBlockSkillModifierMultDefault;
             item.AdvancedBlockSkillModifierBase = default(Single);
-            item.AdvancedBlockWhileUnderAttackMult = default(Single);
-            item.AdvancedBlockNotUnderAttackMult = default(Single);
-            item.AdvancedAttackSkillModifierMult = default(Single);
+            item.AdvancedBlockWhileUnderAttackMult = CombatStyle.AdvancedBlockWhileUnderAttackMultDefault;
+            item.AdvancedBlockNotUnderAttackMult = CombatStyle.AdvancedBlockNotUnderAttackMultDefault;
+            item.AdvancedAttackSkillModifierMult = CombatStyle.AdvancedAttackSkillModifierMultDefault;
             item.AdvancedAttackSkillModifierBase = default(Single);
-            item.AdvancedAttackWhileUnderAttackMult = default(Single);
-            item.AdvancedAttackNotUnderAttackMult = default(Single);
-            item.AdvancedAttackDuringBlockMult = default(Single);
-            item.AdvancedPowerAttackFatigueModBase = default(Single);
-            item.AdvancedPowerAttackFatigueModMult = default(Single);
-            item.SimpleCoverSearchRadius = default(Single);
+            item.AdvancedAttackWhileUnderAttackMult = CombatStyle.AdvancedAttackWhileUnderAttackMultDefault;
+            item.AdvancedAttackNotUnderAttackMult = CombatStyle.AdvancedAttackNotUnderAttackMultDefault;
+            item.AdvancedAttackDuringBlockMult = CombatStyle.AdvancedAttackDuringBlockMultDefault;
+            item.AdvancedPowerAttackFatigueModBase = CombatStyle.AdvancedPowerAttackFatigueModBaseDefault;
+            item.AdvancedPowerAttackFatigueModMult = CombatStyle.AdvancedPowerAttackFatigueModMultDefault;
+            item.SimpleCoverSearchRadius = CombatStyle.SimpleCoverSearchRadiusDefault;
             item.SimpleTakeCoverChance = default(Single);
             item.SimpleWaitTimerMin = default(Single);
-            item.SimpleWaitTimerMax = default(Single);
+            item.SimpleWaitTimerMax = CombatStyle.SimpleWaitTimerMaxDefault;
             item.SimpleWaitToFireTimerMin = default(Single);
-            item.SimpleWaitToFireTimerMax = default(Single);
-            item.SimpleFireTimerMin = default(Single);
-            item.SimpleFireTimerMax = default(Single);
-            item.SimpleRangedWeaponRangeMultMin = default(Single);
+            item.SimpleWaitToFireTimerMax = CombatStyle.SimpleWaitToFireTimerMaxDefault;
+            item.SimpleFireTimerMin = CombatStyle.SimpleFireTimerMinDefault;
+            item.SimpleFireTimerMax = CombatStyle.SimpleFireTimerMaxDefault;
+            item.SimpleRangedWeaponRangeMultMin = CombatStyle.SimpleRangedWeaponRangeMultMinDefault;
             item.SimpleUnused = new byte[4];
             item.SimpleWeaponRestrictions = default(CombatStyle.WeaponRestriction);
-            item.SimpleRangedWeaponRangeMultMax = default(Single);
+            item.SimpleRangedWeaponRangeMultMax = CombatStyle.SimpleRangedWeaponRangeMultMaxDefault;
             item.SimpleMaxTargetingFov = default(Single);
-            item.SimpleCombatRadius = default(Single);
-            item.SimpleSemiAutoFiringDelayMultMin = default(Single);
-            item.SimpleSemiAutoFiringDelayMultMax = default(Single);
+            item.SimpleCombatRadius = CombatStyle.SimpleCombatRadiusDefault;
+            item.SimpleSemiAutoFiringDelayMultMin = CombatStyle.SimpleSemiAutoFiringDelayMultMinDefault;
+            item.SimpleSemiAutoFiringDelayMultMax = CombatStyle.SimpleSemiAutoFiringDelayMultMaxDefault;
             base.Clear(item);
         }
         
@@ -5657,17 +5696,17 @@ namespace Mutagen.Bethesda.Fallout3
         #region StandardManeuverDecisionDodgeLRTimerMax
         private int _StandardManeuverDecisionDodgeLRTimerMaxLocation => _CSTDLocation!.Value.Min + 0x8;
         private bool _StandardManeuverDecisionDodgeLRTimerMax_IsSet => _CSTDLocation.HasValue && _CSTDLocation!.Value.Max - _StandardManeuverDecisionDodgeLRTimerMaxLocation + 1 >= 4;
-        public Single StandardManeuverDecisionDodgeLRTimerMax => _StandardManeuverDecisionDodgeLRTimerMax_IsSet ? _recordData.Slice(_StandardManeuverDecisionDodgeLRTimerMaxLocation, 4).Float() : default(Single);
+        public Single StandardManeuverDecisionDodgeLRTimerMax => _StandardManeuverDecisionDodgeLRTimerMax_IsSet ? _recordData.Slice(_StandardManeuverDecisionDodgeLRTimerMaxLocation, 4).Float() : CombatStyle.StandardManeuverDecisionDodgeLRTimerMaxDefault;
         #endregion
         #region StandardManeuverDecisionDodgeForwardTimerMin
         private int _StandardManeuverDecisionDodgeForwardTimerMinLocation => _CSTDLocation!.Value.Min + 0xC;
         private bool _StandardManeuverDecisionDodgeForwardTimerMin_IsSet => _CSTDLocation.HasValue && _CSTDLocation!.Value.Max - _StandardManeuverDecisionDodgeForwardTimerMinLocation + 1 >= 4;
-        public Single StandardManeuverDecisionDodgeForwardTimerMin => _StandardManeuverDecisionDodgeForwardTimerMin_IsSet ? _recordData.Slice(_StandardManeuverDecisionDodgeForwardTimerMinLocation, 4).Float() : default(Single);
+        public Single StandardManeuverDecisionDodgeForwardTimerMin => _StandardManeuverDecisionDodgeForwardTimerMin_IsSet ? _recordData.Slice(_StandardManeuverDecisionDodgeForwardTimerMinLocation, 4).Float() : CombatStyle.StandardManeuverDecisionDodgeForwardTimerMinDefault;
         #endregion
         #region StandardManeuverDecisionDodgeForwardTimerMax
         private int _StandardManeuverDecisionDodgeForwardTimerMaxLocation => _CSTDLocation!.Value.Min + 0x10;
         private bool _StandardManeuverDecisionDodgeForwardTimerMax_IsSet => _CSTDLocation.HasValue && _CSTDLocation!.Value.Max - _StandardManeuverDecisionDodgeForwardTimerMaxLocation + 1 >= 4;
-        public Single StandardManeuverDecisionDodgeForwardTimerMax => _StandardManeuverDecisionDodgeForwardTimerMax_IsSet ? _recordData.Slice(_StandardManeuverDecisionDodgeForwardTimerMaxLocation, 4).Float() : default(Single);
+        public Single StandardManeuverDecisionDodgeForwardTimerMax => _StandardManeuverDecisionDodgeForwardTimerMax_IsSet ? _recordData.Slice(_StandardManeuverDecisionDodgeForwardTimerMaxLocation, 4).Float() : CombatStyle.StandardManeuverDecisionDodgeForwardTimerMaxDefault;
         #endregion
         #region StandardManeuverDecisionDodgeBackTimerMin
         private int _StandardManeuverDecisionDodgeBackTimerMinLocation => _CSTDLocation!.Value.Min + 0x14;
@@ -5677,7 +5716,7 @@ namespace Mutagen.Bethesda.Fallout3
         #region StandardManeuverDecisionDodgeBackTimerMax
         private int _StandardManeuverDecisionDodgeBackTimerMaxLocation => _CSTDLocation!.Value.Min + 0x18;
         private bool _StandardManeuverDecisionDodgeBackTimerMax_IsSet => _CSTDLocation.HasValue && _CSTDLocation!.Value.Max - _StandardManeuverDecisionDodgeBackTimerMaxLocation + 1 >= 4;
-        public Single StandardManeuverDecisionDodgeBackTimerMax => _StandardManeuverDecisionDodgeBackTimerMax_IsSet ? _recordData.Slice(_StandardManeuverDecisionDodgeBackTimerMaxLocation, 4).Float() : default(Single);
+        public Single StandardManeuverDecisionDodgeBackTimerMax => _StandardManeuverDecisionDodgeBackTimerMax_IsSet ? _recordData.Slice(_StandardManeuverDecisionDodgeBackTimerMaxLocation, 4).Float() : CombatStyle.StandardManeuverDecisionDodgeBackTimerMaxDefault;
         #endregion
         #region StandardManeuverDecisionIdleTimerMin
         private int _StandardManeuverDecisionIdleTimerMinLocation => _CSTDLocation!.Value.Min + 0x1C;
@@ -5687,7 +5726,7 @@ namespace Mutagen.Bethesda.Fallout3
         #region StandardManeuverDecisionIdleTimerMax
         private int _StandardManeuverDecisionIdleTimerMaxLocation => _CSTDLocation!.Value.Min + 0x20;
         private bool _StandardManeuverDecisionIdleTimerMax_IsSet => _CSTDLocation.HasValue && _CSTDLocation!.Value.Max - _StandardManeuverDecisionIdleTimerMaxLocation + 1 >= 4;
-        public Single StandardManeuverDecisionIdleTimerMax => _StandardManeuverDecisionIdleTimerMax_IsSet ? _recordData.Slice(_StandardManeuverDecisionIdleTimerMaxLocation, 4).Float() : default(Single);
+        public Single StandardManeuverDecisionIdleTimerMax => _StandardManeuverDecisionIdleTimerMax_IsSet ? _recordData.Slice(_StandardManeuverDecisionIdleTimerMaxLocation, 4).Float() : CombatStyle.StandardManeuverDecisionIdleTimerMaxDefault;
         #endregion
         #region StandardMeleeDecisionBlockChance
         private int _StandardMeleeDecisionBlockChanceLocation => _CSTDLocation!.Value.Min + 0x24;
@@ -5697,7 +5736,7 @@ namespace Mutagen.Bethesda.Fallout3
         #region StandardMeleeDecisionAttackChance
         private int _StandardMeleeDecisionAttackChanceLocation => _CSTDLocation!.Value.Min + 0x25;
         private bool _StandardMeleeDecisionAttackChance_IsSet => _CSTDLocation.HasValue && _CSTDLocation!.Value.Max - _StandardMeleeDecisionAttackChanceLocation + 1 >= 1;
-        public Byte StandardMeleeDecisionAttackChance => _StandardMeleeDecisionAttackChance_IsSet ? _recordData.Span[_StandardMeleeDecisionAttackChanceLocation] : default(Byte);
+        public Byte StandardMeleeDecisionAttackChance => _StandardMeleeDecisionAttackChance_IsSet ? _recordData.Span[_StandardMeleeDecisionAttackChanceLocation] : CombatStyle.StandardMeleeDecisionAttackChanceDefault;
         #endregion
         #region StandardUnused2
         private int _StandardUnused2Location => _CSTDLocation!.Value.Min + 0x26;
@@ -5707,17 +5746,17 @@ namespace Mutagen.Bethesda.Fallout3
         #region StandardMeleeDecisionRecoilStaggerBonusToAttack
         private int _StandardMeleeDecisionRecoilStaggerBonusToAttackLocation => _CSTDLocation!.Value.Min + 0x28;
         private bool _StandardMeleeDecisionRecoilStaggerBonusToAttack_IsSet => _CSTDLocation.HasValue && _CSTDLocation!.Value.Max - _StandardMeleeDecisionRecoilStaggerBonusToAttackLocation + 1 >= 4;
-        public Single StandardMeleeDecisionRecoilStaggerBonusToAttack => _StandardMeleeDecisionRecoilStaggerBonusToAttack_IsSet ? _recordData.Slice(_StandardMeleeDecisionRecoilStaggerBonusToAttackLocation, 4).Float() : default(Single);
+        public Single StandardMeleeDecisionRecoilStaggerBonusToAttack => _StandardMeleeDecisionRecoilStaggerBonusToAttack_IsSet ? _recordData.Slice(_StandardMeleeDecisionRecoilStaggerBonusToAttackLocation, 4).Float() : CombatStyle.StandardMeleeDecisionRecoilStaggerBonusToAttackDefault;
         #endregion
         #region StandardMeleeDecisionUnconsciousBonusToAttack
         private int _StandardMeleeDecisionUnconsciousBonusToAttackLocation => _CSTDLocation!.Value.Min + 0x2C;
         private bool _StandardMeleeDecisionUnconsciousBonusToAttack_IsSet => _CSTDLocation.HasValue && _CSTDLocation!.Value.Max - _StandardMeleeDecisionUnconsciousBonusToAttackLocation + 1 >= 4;
-        public Single StandardMeleeDecisionUnconsciousBonusToAttack => _StandardMeleeDecisionUnconsciousBonusToAttack_IsSet ? _recordData.Slice(_StandardMeleeDecisionUnconsciousBonusToAttackLocation, 4).Float() : default(Single);
+        public Single StandardMeleeDecisionUnconsciousBonusToAttack => _StandardMeleeDecisionUnconsciousBonusToAttack_IsSet ? _recordData.Slice(_StandardMeleeDecisionUnconsciousBonusToAttackLocation, 4).Float() : CombatStyle.StandardMeleeDecisionUnconsciousBonusToAttackDefault;
         #endregion
         #region StandardMeleeDecisionHandToHandBonusToAttack
         private int _StandardMeleeDecisionHandToHandBonusToAttackLocation => _CSTDLocation!.Value.Min + 0x30;
         private bool _StandardMeleeDecisionHandToHandBonusToAttack_IsSet => _CSTDLocation.HasValue && _CSTDLocation!.Value.Max - _StandardMeleeDecisionHandToHandBonusToAttackLocation + 1 >= 4;
-        public Single StandardMeleeDecisionHandToHandBonusToAttack => _StandardMeleeDecisionHandToHandBonusToAttack_IsSet ? _recordData.Slice(_StandardMeleeDecisionHandToHandBonusToAttackLocation, 4).Float() : default(Single);
+        public Single StandardMeleeDecisionHandToHandBonusToAttack => _StandardMeleeDecisionHandToHandBonusToAttack_IsSet ? _recordData.Slice(_StandardMeleeDecisionHandToHandBonusToAttackLocation, 4).Float() : CombatStyle.StandardMeleeDecisionHandToHandBonusToAttackDefault;
         #endregion
         #region StandardMeleeDecisionPowerAttackChance
         private int _StandardMeleeDecisionPowerAttackChanceLocation => _CSTDLocation!.Value.Min + 0x34;
@@ -5732,12 +5771,12 @@ namespace Mutagen.Bethesda.Fallout3
         #region StandardMeleeDecisionRecoilStaggerBonusToPowerAttack
         private int _StandardMeleeDecisionRecoilStaggerBonusToPowerAttackLocation => _CSTDLocation!.Value.Min + 0x38;
         private bool _StandardMeleeDecisionRecoilStaggerBonusToPowerAttack_IsSet => _CSTDLocation.HasValue && _CSTDLocation!.Value.Max - _StandardMeleeDecisionRecoilStaggerBonusToPowerAttackLocation + 1 >= 4;
-        public Single StandardMeleeDecisionRecoilStaggerBonusToPowerAttack => _StandardMeleeDecisionRecoilStaggerBonusToPowerAttack_IsSet ? _recordData.Slice(_StandardMeleeDecisionRecoilStaggerBonusToPowerAttackLocation, 4).Float() : default(Single);
+        public Single StandardMeleeDecisionRecoilStaggerBonusToPowerAttack => _StandardMeleeDecisionRecoilStaggerBonusToPowerAttack_IsSet ? _recordData.Slice(_StandardMeleeDecisionRecoilStaggerBonusToPowerAttackLocation, 4).Float() : CombatStyle.StandardMeleeDecisionRecoilStaggerBonusToPowerAttackDefault;
         #endregion
         #region StandardMeleeDecisionUnconsciousBonusToPowerAttack
         private int _StandardMeleeDecisionUnconsciousBonusToPowerAttackLocation => _CSTDLocation!.Value.Min + 0x3C;
         private bool _StandardMeleeDecisionUnconsciousBonusToPowerAttack_IsSet => _CSTDLocation.HasValue && _CSTDLocation!.Value.Max - _StandardMeleeDecisionUnconsciousBonusToPowerAttackLocation + 1 >= 4;
-        public Single StandardMeleeDecisionUnconsciousBonusToPowerAttack => _StandardMeleeDecisionUnconsciousBonusToPowerAttack_IsSet ? _recordData.Slice(_StandardMeleeDecisionUnconsciousBonusToPowerAttackLocation, 4).Float() : default(Single);
+        public Single StandardMeleeDecisionUnconsciousBonusToPowerAttack => _StandardMeleeDecisionUnconsciousBonusToPowerAttack_IsSet ? _recordData.Slice(_StandardMeleeDecisionUnconsciousBonusToPowerAttackLocation, 4).Float() : CombatStyle.StandardMeleeDecisionUnconsciousBonusToPowerAttackDefault;
         #endregion
         #region StandardMeleeDecisionPowerAttackNormal
         private int _StandardMeleeDecisionPowerAttackNormalLocation => _CSTDLocation!.Value.Min + 0x40;
@@ -5772,17 +5811,17 @@ namespace Mutagen.Bethesda.Fallout3
         #region StandardMeleeDecisionHoldTimerMin
         private int _StandardMeleeDecisionHoldTimerMinLocation => _CSTDLocation!.Value.Min + 0x48;
         private bool _StandardMeleeDecisionHoldTimerMin_IsSet => _CSTDLocation.HasValue && _CSTDLocation!.Value.Max - _StandardMeleeDecisionHoldTimerMinLocation + 1 >= 4;
-        public Single StandardMeleeDecisionHoldTimerMin => _StandardMeleeDecisionHoldTimerMin_IsSet ? _recordData.Slice(_StandardMeleeDecisionHoldTimerMinLocation, 4).Float() : default(Single);
+        public Single StandardMeleeDecisionHoldTimerMin => _StandardMeleeDecisionHoldTimerMin_IsSet ? _recordData.Slice(_StandardMeleeDecisionHoldTimerMinLocation, 4).Float() : CombatStyle.StandardMeleeDecisionHoldTimerMinDefault;
         #endregion
         #region StandardMeleeDecisionHoldTimerMax
         private int _StandardMeleeDecisionHoldTimerMaxLocation => _CSTDLocation!.Value.Min + 0x4C;
         private bool _StandardMeleeDecisionHoldTimerMax_IsSet => _CSTDLocation.HasValue && _CSTDLocation!.Value.Max - _StandardMeleeDecisionHoldTimerMaxLocation + 1 >= 4;
-        public Single StandardMeleeDecisionHoldTimerMax => _StandardMeleeDecisionHoldTimerMax_IsSet ? _recordData.Slice(_StandardMeleeDecisionHoldTimerMaxLocation, 4).Float() : default(Single);
+        public Single StandardMeleeDecisionHoldTimerMax => _StandardMeleeDecisionHoldTimerMax_IsSet ? _recordData.Slice(_StandardMeleeDecisionHoldTimerMaxLocation, 4).Float() : CombatStyle.StandardMeleeDecisionHoldTimerMaxDefault;
         #endregion
         #region StandardFlags
         private int _StandardFlagsLocation => _CSTDLocation!.Value.Min + 0x50;
         private bool _StandardFlags_IsSet => _CSTDLocation.HasValue && _CSTDLocation!.Value.Max - _StandardFlagsLocation + 1 >= 2;
-        public CombatStyle.Flag StandardFlags => _StandardFlags_IsSet ? EnumBinaryTranslation<CombatStyle.Flag, MutagenFrame, MutagenWriter>.ConvertNarrow(BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Span.Slice(_StandardFlagsLocation, 0x2)), 2) : default(CombatStyle.Flag);
+        public CombatStyle.Flag StandardFlags => _StandardFlags_IsSet ? EnumBinaryTranslation<CombatStyle.Flag, MutagenFrame, MutagenWriter>.ConvertNarrow(BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Span.Slice(_StandardFlagsLocation, 0x2)), 2) : CombatStyle.StandardFlagsDefault;
         #endregion
         #region StandardUnused5
         private int _StandardUnused5Location => _CSTDLocation!.Value.Min + 0x52;
@@ -5813,7 +5852,7 @@ namespace Mutagen.Bethesda.Fallout3
         #region AdvancedDodgeFatigueModMult
         private int _AdvancedDodgeFatigueModMultLocation => _CSADLocation!.Value.Min;
         private bool _AdvancedDodgeFatigueModMult_IsSet => _CSADLocation.HasValue && _CSADLocation!.Value.Max - _AdvancedDodgeFatigueModMultLocation + 1 >= 4;
-        public Single AdvancedDodgeFatigueModMult => _AdvancedDodgeFatigueModMult_IsSet ? _recordData.Slice(_AdvancedDodgeFatigueModMultLocation, 4).Float() : default(Single);
+        public Single AdvancedDodgeFatigueModMult => _AdvancedDodgeFatigueModMult_IsSet ? _recordData.Slice(_AdvancedDodgeFatigueModMultLocation, 4).Float() : CombatStyle.AdvancedDodgeFatigueModMultDefault;
         #endregion
         #region AdvancedDodgeFatigueModBase
         private int _AdvancedDodgeFatigueModBaseLocation => _CSADLocation!.Value.Min + 0x4;
@@ -5823,17 +5862,17 @@ namespace Mutagen.Bethesda.Fallout3
         #region AdvancedEncumbSpeedModBase
         private int _AdvancedEncumbSpeedModBaseLocation => _CSADLocation!.Value.Min + 0x8;
         private bool _AdvancedEncumbSpeedModBase_IsSet => _CSADLocation.HasValue && _CSADLocation!.Value.Max - _AdvancedEncumbSpeedModBaseLocation + 1 >= 4;
-        public Single AdvancedEncumbSpeedModBase => _AdvancedEncumbSpeedModBase_IsSet ? _recordData.Slice(_AdvancedEncumbSpeedModBaseLocation, 4).Float() : default(Single);
+        public Single AdvancedEncumbSpeedModBase => _AdvancedEncumbSpeedModBase_IsSet ? _recordData.Slice(_AdvancedEncumbSpeedModBaseLocation, 4).Float() : CombatStyle.AdvancedEncumbSpeedModBaseDefault;
         #endregion
         #region AdvancedEncumbSpeedModMult
         private int _AdvancedEncumbSpeedModMultLocation => _CSADLocation!.Value.Min + 0xC;
         private bool _AdvancedEncumbSpeedModMult_IsSet => _CSADLocation.HasValue && _CSADLocation!.Value.Max - _AdvancedEncumbSpeedModMultLocation + 1 >= 4;
-        public Single AdvancedEncumbSpeedModMult => _AdvancedEncumbSpeedModMult_IsSet ? _recordData.Slice(_AdvancedEncumbSpeedModMultLocation, 4).Float() : default(Single);
+        public Single AdvancedEncumbSpeedModMult => _AdvancedEncumbSpeedModMult_IsSet ? _recordData.Slice(_AdvancedEncumbSpeedModMultLocation, 4).Float() : CombatStyle.AdvancedEncumbSpeedModMultDefault;
         #endregion
         #region AdvancedDodgeWhileUnderAttackMult
         private int _AdvancedDodgeWhileUnderAttackMultLocation => _CSADLocation!.Value.Min + 0x10;
         private bool _AdvancedDodgeWhileUnderAttackMult_IsSet => _CSADLocation.HasValue && _CSADLocation!.Value.Max - _AdvancedDodgeWhileUnderAttackMultLocation + 1 >= 4;
-        public Single AdvancedDodgeWhileUnderAttackMult => _AdvancedDodgeWhileUnderAttackMult_IsSet ? _recordData.Slice(_AdvancedDodgeWhileUnderAttackMultLocation, 4).Float() : default(Single);
+        public Single AdvancedDodgeWhileUnderAttackMult => _AdvancedDodgeWhileUnderAttackMult_IsSet ? _recordData.Slice(_AdvancedDodgeWhileUnderAttackMultLocation, 4).Float() : CombatStyle.AdvancedDodgeWhileUnderAttackMultDefault;
         #endregion
         #region AdvancedDodgeNotUnderAttackMult
         private int _AdvancedDodgeNotUnderAttackMultLocation => _CSADLocation!.Value.Min + 0x14;
@@ -5843,7 +5882,7 @@ namespace Mutagen.Bethesda.Fallout3
         #region AdvancedDodgeBackWhileUnderAttackMult
         private int _AdvancedDodgeBackWhileUnderAttackMultLocation => _CSADLocation!.Value.Min + 0x18;
         private bool _AdvancedDodgeBackWhileUnderAttackMult_IsSet => _CSADLocation.HasValue && _CSADLocation!.Value.Max - _AdvancedDodgeBackWhileUnderAttackMultLocation + 1 >= 4;
-        public Single AdvancedDodgeBackWhileUnderAttackMult => _AdvancedDodgeBackWhileUnderAttackMult_IsSet ? _recordData.Slice(_AdvancedDodgeBackWhileUnderAttackMultLocation, 4).Float() : default(Single);
+        public Single AdvancedDodgeBackWhileUnderAttackMult => _AdvancedDodgeBackWhileUnderAttackMult_IsSet ? _recordData.Slice(_AdvancedDodgeBackWhileUnderAttackMultLocation, 4).Float() : CombatStyle.AdvancedDodgeBackWhileUnderAttackMultDefault;
         #endregion
         #region AdvancedDodgeBackNotUnderAttackMult
         private int _AdvancedDodgeBackNotUnderAttackMultLocation => _CSADLocation!.Value.Min + 0x1C;
@@ -5853,7 +5892,7 @@ namespace Mutagen.Bethesda.Fallout3
         #region AdvancedDodgeForwardWhileAttackingMult
         private int _AdvancedDodgeForwardWhileAttackingMultLocation => _CSADLocation!.Value.Min + 0x20;
         private bool _AdvancedDodgeForwardWhileAttackingMult_IsSet => _CSADLocation.HasValue && _CSADLocation!.Value.Max - _AdvancedDodgeForwardWhileAttackingMultLocation + 1 >= 4;
-        public Single AdvancedDodgeForwardWhileAttackingMult => _AdvancedDodgeForwardWhileAttackingMult_IsSet ? _recordData.Slice(_AdvancedDodgeForwardWhileAttackingMultLocation, 4).Float() : default(Single);
+        public Single AdvancedDodgeForwardWhileAttackingMult => _AdvancedDodgeForwardWhileAttackingMult_IsSet ? _recordData.Slice(_AdvancedDodgeForwardWhileAttackingMultLocation, 4).Float() : CombatStyle.AdvancedDodgeForwardWhileAttackingMultDefault;
         #endregion
         #region AdvancedDodgeForwardNotAttackingMult
         private int _AdvancedDodgeForwardNotAttackingMultLocation => _CSADLocation!.Value.Min + 0x24;
@@ -5863,7 +5902,7 @@ namespace Mutagen.Bethesda.Fallout3
         #region AdvancedBlockSkillModifierMult
         private int _AdvancedBlockSkillModifierMultLocation => _CSADLocation!.Value.Min + 0x28;
         private bool _AdvancedBlockSkillModifierMult_IsSet => _CSADLocation.HasValue && _CSADLocation!.Value.Max - _AdvancedBlockSkillModifierMultLocation + 1 >= 4;
-        public Single AdvancedBlockSkillModifierMult => _AdvancedBlockSkillModifierMult_IsSet ? _recordData.Slice(_AdvancedBlockSkillModifierMultLocation, 4).Float() : default(Single);
+        public Single AdvancedBlockSkillModifierMult => _AdvancedBlockSkillModifierMult_IsSet ? _recordData.Slice(_AdvancedBlockSkillModifierMultLocation, 4).Float() : CombatStyle.AdvancedBlockSkillModifierMultDefault;
         #endregion
         #region AdvancedBlockSkillModifierBase
         private int _AdvancedBlockSkillModifierBaseLocation => _CSADLocation!.Value.Min + 0x2C;
@@ -5873,17 +5912,17 @@ namespace Mutagen.Bethesda.Fallout3
         #region AdvancedBlockWhileUnderAttackMult
         private int _AdvancedBlockWhileUnderAttackMultLocation => _CSADLocation!.Value.Min + 0x30;
         private bool _AdvancedBlockWhileUnderAttackMult_IsSet => _CSADLocation.HasValue && _CSADLocation!.Value.Max - _AdvancedBlockWhileUnderAttackMultLocation + 1 >= 4;
-        public Single AdvancedBlockWhileUnderAttackMult => _AdvancedBlockWhileUnderAttackMult_IsSet ? _recordData.Slice(_AdvancedBlockWhileUnderAttackMultLocation, 4).Float() : default(Single);
+        public Single AdvancedBlockWhileUnderAttackMult => _AdvancedBlockWhileUnderAttackMult_IsSet ? _recordData.Slice(_AdvancedBlockWhileUnderAttackMultLocation, 4).Float() : CombatStyle.AdvancedBlockWhileUnderAttackMultDefault;
         #endregion
         #region AdvancedBlockNotUnderAttackMult
         private int _AdvancedBlockNotUnderAttackMultLocation => _CSADLocation!.Value.Min + 0x34;
         private bool _AdvancedBlockNotUnderAttackMult_IsSet => _CSADLocation.HasValue && _CSADLocation!.Value.Max - _AdvancedBlockNotUnderAttackMultLocation + 1 >= 4;
-        public Single AdvancedBlockNotUnderAttackMult => _AdvancedBlockNotUnderAttackMult_IsSet ? _recordData.Slice(_AdvancedBlockNotUnderAttackMultLocation, 4).Float() : default(Single);
+        public Single AdvancedBlockNotUnderAttackMult => _AdvancedBlockNotUnderAttackMult_IsSet ? _recordData.Slice(_AdvancedBlockNotUnderAttackMultLocation, 4).Float() : CombatStyle.AdvancedBlockNotUnderAttackMultDefault;
         #endregion
         #region AdvancedAttackSkillModifierMult
         private int _AdvancedAttackSkillModifierMultLocation => _CSADLocation!.Value.Min + 0x38;
         private bool _AdvancedAttackSkillModifierMult_IsSet => _CSADLocation.HasValue && _CSADLocation!.Value.Max - _AdvancedAttackSkillModifierMultLocation + 1 >= 4;
-        public Single AdvancedAttackSkillModifierMult => _AdvancedAttackSkillModifierMult_IsSet ? _recordData.Slice(_AdvancedAttackSkillModifierMultLocation, 4).Float() : default(Single);
+        public Single AdvancedAttackSkillModifierMult => _AdvancedAttackSkillModifierMult_IsSet ? _recordData.Slice(_AdvancedAttackSkillModifierMultLocation, 4).Float() : CombatStyle.AdvancedAttackSkillModifierMultDefault;
         #endregion
         #region AdvancedAttackSkillModifierBase
         private int _AdvancedAttackSkillModifierBaseLocation => _CSADLocation!.Value.Min + 0x3C;
@@ -5893,33 +5932,33 @@ namespace Mutagen.Bethesda.Fallout3
         #region AdvancedAttackWhileUnderAttackMult
         private int _AdvancedAttackWhileUnderAttackMultLocation => _CSADLocation!.Value.Min + 0x40;
         private bool _AdvancedAttackWhileUnderAttackMult_IsSet => _CSADLocation.HasValue && _CSADLocation!.Value.Max - _AdvancedAttackWhileUnderAttackMultLocation + 1 >= 4;
-        public Single AdvancedAttackWhileUnderAttackMult => _AdvancedAttackWhileUnderAttackMult_IsSet ? _recordData.Slice(_AdvancedAttackWhileUnderAttackMultLocation, 4).Float() : default(Single);
+        public Single AdvancedAttackWhileUnderAttackMult => _AdvancedAttackWhileUnderAttackMult_IsSet ? _recordData.Slice(_AdvancedAttackWhileUnderAttackMultLocation, 4).Float() : CombatStyle.AdvancedAttackWhileUnderAttackMultDefault;
         #endregion
         #region AdvancedAttackNotUnderAttackMult
         private int _AdvancedAttackNotUnderAttackMultLocation => _CSADLocation!.Value.Min + 0x44;
         private bool _AdvancedAttackNotUnderAttackMult_IsSet => _CSADLocation.HasValue && _CSADLocation!.Value.Max - _AdvancedAttackNotUnderAttackMultLocation + 1 >= 4;
-        public Single AdvancedAttackNotUnderAttackMult => _AdvancedAttackNotUnderAttackMult_IsSet ? _recordData.Slice(_AdvancedAttackNotUnderAttackMultLocation, 4).Float() : default(Single);
+        public Single AdvancedAttackNotUnderAttackMult => _AdvancedAttackNotUnderAttackMult_IsSet ? _recordData.Slice(_AdvancedAttackNotUnderAttackMultLocation, 4).Float() : CombatStyle.AdvancedAttackNotUnderAttackMultDefault;
         #endregion
         #region AdvancedAttackDuringBlockMult
         private int _AdvancedAttackDuringBlockMultLocation => _CSADLocation!.Value.Min + 0x48;
         private bool _AdvancedAttackDuringBlockMult_IsSet => _CSADLocation.HasValue && _CSADLocation!.Value.Max - _AdvancedAttackDuringBlockMultLocation + 1 >= 4;
-        public Single AdvancedAttackDuringBlockMult => _AdvancedAttackDuringBlockMult_IsSet ? _recordData.Slice(_AdvancedAttackDuringBlockMultLocation, 4).Float() : default(Single);
+        public Single AdvancedAttackDuringBlockMult => _AdvancedAttackDuringBlockMult_IsSet ? _recordData.Slice(_AdvancedAttackDuringBlockMultLocation, 4).Float() : CombatStyle.AdvancedAttackDuringBlockMultDefault;
         #endregion
         #region AdvancedPowerAttackFatigueModBase
         private int _AdvancedPowerAttackFatigueModBaseLocation => _CSADLocation!.Value.Min + 0x4C;
         private bool _AdvancedPowerAttackFatigueModBase_IsSet => _CSADLocation.HasValue && _CSADLocation!.Value.Max - _AdvancedPowerAttackFatigueModBaseLocation + 1 >= 4;
-        public Single AdvancedPowerAttackFatigueModBase => _AdvancedPowerAttackFatigueModBase_IsSet ? _recordData.Slice(_AdvancedPowerAttackFatigueModBaseLocation, 4).Float() : default(Single);
+        public Single AdvancedPowerAttackFatigueModBase => _AdvancedPowerAttackFatigueModBase_IsSet ? _recordData.Slice(_AdvancedPowerAttackFatigueModBaseLocation, 4).Float() : CombatStyle.AdvancedPowerAttackFatigueModBaseDefault;
         #endregion
         #region AdvancedPowerAttackFatigueModMult
         private int _AdvancedPowerAttackFatigueModMultLocation => _CSADLocation!.Value.Min + 0x50;
         private bool _AdvancedPowerAttackFatigueModMult_IsSet => _CSADLocation.HasValue && _CSADLocation!.Value.Max - _AdvancedPowerAttackFatigueModMultLocation + 1 >= 4;
-        public Single AdvancedPowerAttackFatigueModMult => _AdvancedPowerAttackFatigueModMult_IsSet ? _recordData.Slice(_AdvancedPowerAttackFatigueModMultLocation, 4).Float() : default(Single);
+        public Single AdvancedPowerAttackFatigueModMult => _AdvancedPowerAttackFatigueModMult_IsSet ? _recordData.Slice(_AdvancedPowerAttackFatigueModMultLocation, 4).Float() : CombatStyle.AdvancedPowerAttackFatigueModMultDefault;
         #endregion
         private RangeInt32? _CSSDLocation;
         #region SimpleCoverSearchRadius
         private int _SimpleCoverSearchRadiusLocation => _CSSDLocation!.Value.Min;
         private bool _SimpleCoverSearchRadius_IsSet => _CSSDLocation.HasValue && _CSSDLocation!.Value.Max - _SimpleCoverSearchRadiusLocation + 1 >= 4;
-        public Single SimpleCoverSearchRadius => _SimpleCoverSearchRadius_IsSet ? _recordData.Slice(_SimpleCoverSearchRadiusLocation, 4).Float() : default(Single);
+        public Single SimpleCoverSearchRadius => _SimpleCoverSearchRadius_IsSet ? _recordData.Slice(_SimpleCoverSearchRadiusLocation, 4).Float() : CombatStyle.SimpleCoverSearchRadiusDefault;
         #endregion
         #region SimpleTakeCoverChance
         private int _SimpleTakeCoverChanceLocation => _CSSDLocation!.Value.Min + 0x4;
@@ -5934,7 +5973,7 @@ namespace Mutagen.Bethesda.Fallout3
         #region SimpleWaitTimerMax
         private int _SimpleWaitTimerMaxLocation => _CSSDLocation!.Value.Min + 0xC;
         private bool _SimpleWaitTimerMax_IsSet => _CSSDLocation.HasValue && _CSSDLocation!.Value.Max - _SimpleWaitTimerMaxLocation + 1 >= 4;
-        public Single SimpleWaitTimerMax => _SimpleWaitTimerMax_IsSet ? _recordData.Slice(_SimpleWaitTimerMaxLocation, 4).Float() : default(Single);
+        public Single SimpleWaitTimerMax => _SimpleWaitTimerMax_IsSet ? _recordData.Slice(_SimpleWaitTimerMaxLocation, 4).Float() : CombatStyle.SimpleWaitTimerMaxDefault;
         #endregion
         #region SimpleWaitToFireTimerMin
         private int _SimpleWaitToFireTimerMinLocation => _CSSDLocation!.Value.Min + 0x10;
@@ -5944,22 +5983,22 @@ namespace Mutagen.Bethesda.Fallout3
         #region SimpleWaitToFireTimerMax
         private int _SimpleWaitToFireTimerMaxLocation => _CSSDLocation!.Value.Min + 0x14;
         private bool _SimpleWaitToFireTimerMax_IsSet => _CSSDLocation.HasValue && _CSSDLocation!.Value.Max - _SimpleWaitToFireTimerMaxLocation + 1 >= 4;
-        public Single SimpleWaitToFireTimerMax => _SimpleWaitToFireTimerMax_IsSet ? _recordData.Slice(_SimpleWaitToFireTimerMaxLocation, 4).Float() : default(Single);
+        public Single SimpleWaitToFireTimerMax => _SimpleWaitToFireTimerMax_IsSet ? _recordData.Slice(_SimpleWaitToFireTimerMaxLocation, 4).Float() : CombatStyle.SimpleWaitToFireTimerMaxDefault;
         #endregion
         #region SimpleFireTimerMin
         private int _SimpleFireTimerMinLocation => _CSSDLocation!.Value.Min + 0x18;
         private bool _SimpleFireTimerMin_IsSet => _CSSDLocation.HasValue && _CSSDLocation!.Value.Max - _SimpleFireTimerMinLocation + 1 >= 4;
-        public Single SimpleFireTimerMin => _SimpleFireTimerMin_IsSet ? _recordData.Slice(_SimpleFireTimerMinLocation, 4).Float() : default(Single);
+        public Single SimpleFireTimerMin => _SimpleFireTimerMin_IsSet ? _recordData.Slice(_SimpleFireTimerMinLocation, 4).Float() : CombatStyle.SimpleFireTimerMinDefault;
         #endregion
         #region SimpleFireTimerMax
         private int _SimpleFireTimerMaxLocation => _CSSDLocation!.Value.Min + 0x1C;
         private bool _SimpleFireTimerMax_IsSet => _CSSDLocation.HasValue && _CSSDLocation!.Value.Max - _SimpleFireTimerMaxLocation + 1 >= 4;
-        public Single SimpleFireTimerMax => _SimpleFireTimerMax_IsSet ? _recordData.Slice(_SimpleFireTimerMaxLocation, 4).Float() : default(Single);
+        public Single SimpleFireTimerMax => _SimpleFireTimerMax_IsSet ? _recordData.Slice(_SimpleFireTimerMaxLocation, 4).Float() : CombatStyle.SimpleFireTimerMaxDefault;
         #endregion
         #region SimpleRangedWeaponRangeMultMin
         private int _SimpleRangedWeaponRangeMultMinLocation => _CSSDLocation!.Value.Min + 0x20;
         private bool _SimpleRangedWeaponRangeMultMin_IsSet => _CSSDLocation.HasValue && _CSSDLocation!.Value.Max - _SimpleRangedWeaponRangeMultMinLocation + 1 >= 4;
-        public Single SimpleRangedWeaponRangeMultMin => _SimpleRangedWeaponRangeMultMin_IsSet ? _recordData.Slice(_SimpleRangedWeaponRangeMultMinLocation, 4).Float() : default(Single);
+        public Single SimpleRangedWeaponRangeMultMin => _SimpleRangedWeaponRangeMultMin_IsSet ? _recordData.Slice(_SimpleRangedWeaponRangeMultMinLocation, 4).Float() : CombatStyle.SimpleRangedWeaponRangeMultMinDefault;
         #endregion
         #region SimpleUnused
         private int _SimpleUnusedLocation => _CSSDLocation!.Value.Min + 0x24;
@@ -5974,7 +6013,7 @@ namespace Mutagen.Bethesda.Fallout3
         #region SimpleRangedWeaponRangeMultMax
         private int _SimpleRangedWeaponRangeMultMaxLocation => _CSSDLocation!.Value.Min + 0x2C;
         private bool _SimpleRangedWeaponRangeMultMax_IsSet => _CSSDLocation.HasValue && _CSSDLocation!.Value.Max - _SimpleRangedWeaponRangeMultMaxLocation + 1 >= 4;
-        public Single SimpleRangedWeaponRangeMultMax => _SimpleRangedWeaponRangeMultMax_IsSet ? _recordData.Slice(_SimpleRangedWeaponRangeMultMaxLocation, 4).Float() : default(Single);
+        public Single SimpleRangedWeaponRangeMultMax => _SimpleRangedWeaponRangeMultMax_IsSet ? _recordData.Slice(_SimpleRangedWeaponRangeMultMaxLocation, 4).Float() : CombatStyle.SimpleRangedWeaponRangeMultMaxDefault;
         #endregion
         #region SimpleMaxTargetingFov
         private int _SimpleMaxTargetingFovLocation => _CSSDLocation!.Value.Min + 0x30;
@@ -5984,17 +6023,17 @@ namespace Mutagen.Bethesda.Fallout3
         #region SimpleCombatRadius
         private int _SimpleCombatRadiusLocation => _CSSDLocation!.Value.Min + 0x34;
         private bool _SimpleCombatRadius_IsSet => _CSSDLocation.HasValue && _CSSDLocation!.Value.Max - _SimpleCombatRadiusLocation + 1 >= 4;
-        public Single SimpleCombatRadius => _SimpleCombatRadius_IsSet ? _recordData.Slice(_SimpleCombatRadiusLocation, 4).Float() : default(Single);
+        public Single SimpleCombatRadius => _SimpleCombatRadius_IsSet ? _recordData.Slice(_SimpleCombatRadiusLocation, 4).Float() : CombatStyle.SimpleCombatRadiusDefault;
         #endregion
         #region SimpleSemiAutoFiringDelayMultMin
         private int _SimpleSemiAutoFiringDelayMultMinLocation => _CSSDLocation!.Value.Min + 0x38;
         private bool _SimpleSemiAutoFiringDelayMultMin_IsSet => _CSSDLocation.HasValue && _CSSDLocation!.Value.Max - _SimpleSemiAutoFiringDelayMultMinLocation + 1 >= 4;
-        public Single SimpleSemiAutoFiringDelayMultMin => _SimpleSemiAutoFiringDelayMultMin_IsSet ? _recordData.Slice(_SimpleSemiAutoFiringDelayMultMinLocation, 4).Float() : default(Single);
+        public Single SimpleSemiAutoFiringDelayMultMin => _SimpleSemiAutoFiringDelayMultMin_IsSet ? _recordData.Slice(_SimpleSemiAutoFiringDelayMultMinLocation, 4).Float() : CombatStyle.SimpleSemiAutoFiringDelayMultMinDefault;
         #endregion
         #region SimpleSemiAutoFiringDelayMultMax
         private int _SimpleSemiAutoFiringDelayMultMaxLocation => _CSSDLocation!.Value.Min + 0x3C;
         private bool _SimpleSemiAutoFiringDelayMultMax_IsSet => _CSSDLocation.HasValue && _CSSDLocation!.Value.Max - _SimpleSemiAutoFiringDelayMultMaxLocation + 1 >= 4;
-        public Single SimpleSemiAutoFiringDelayMultMax => _SimpleSemiAutoFiringDelayMultMax_IsSet ? _recordData.Slice(_SimpleSemiAutoFiringDelayMultMaxLocation, 4).Float() : default(Single);
+        public Single SimpleSemiAutoFiringDelayMultMax => _SimpleSemiAutoFiringDelayMultMax_IsSet ? _recordData.Slice(_SimpleSemiAutoFiringDelayMultMaxLocation, 4).Float() : CombatStyle.SimpleSemiAutoFiringDelayMultMaxDefault;
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,

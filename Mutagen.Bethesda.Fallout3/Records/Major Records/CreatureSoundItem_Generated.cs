@@ -63,7 +63,8 @@ namespace Mutagen.Bethesda.Fallout3
         IFormLinkGetter<ISoundGetter> ICreatureSoundItemGetter.Sound => this.Sound;
         #endregion
         #region Chance
-        public Byte Chance { get; set; } = default(Byte);
+        public static readonly Byte ChanceDefault = 100;
+        public Byte Chance { get; set; } = ChanceDefault;
         #endregion
 
         #region To String
@@ -742,7 +743,7 @@ namespace Mutagen.Bethesda.Fallout3
         {
             ClearPartial();
             item.Sound.Clear();
-            item.Chance = default(Byte);
+            item.Chance = CreatureSoundItem.ChanceDefault;
         }
         
         #region Mutagen
@@ -1180,7 +1181,7 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
         #region Chance
         private int? _ChanceLocation;
-        public Byte Chance => _ChanceLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _ChanceLocation.Value, _package.MetaData.Constants)[0] : default(Byte);
+        public Byte Chance => _ChanceLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _ChanceLocation.Value, _package.MetaData.Constants)[0] : CreatureSoundItem.ChanceDefault;
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,

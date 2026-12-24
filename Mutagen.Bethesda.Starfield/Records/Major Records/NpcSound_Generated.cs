@@ -1098,15 +1098,13 @@ namespace Mutagen.Bethesda.Starfield
             MutagenWriter writer,
             TypedWriteParams translationParams)
         {
-            if (item.Sound is {} SoundItem)
+            var SoundItem = item.Sound ?? new SoundReference();
+            using (HeaderExport.Subrecord(writer, RecordTypes.CS3S))
             {
-                using (HeaderExport.Subrecord(writer, RecordTypes.CS3S))
-                {
-                    ((SoundReferenceBinaryWriteTranslation)((IBinaryItem)SoundItem).BinaryWriteTranslator).Write(
-                        item: SoundItem,
-                        writer: writer,
-                        translationParams: translationParams);
-                }
+                ((SoundReferenceBinaryWriteTranslation)((IBinaryItem)SoundItem).BinaryWriteTranslator).Write(
+                    item: SoundItem,
+                    writer: writer,
+                    translationParams: translationParams);
             }
             ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,

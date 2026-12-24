@@ -1188,9 +1188,9 @@
     <Step name="Count" subrecords="XCNT" />
     <Property name="WalkForwardFootsteps" type="ExtendedList&lt;IFormLinkGetter&lt;IFootstepGetter&gt;&gt;" field="List" nullable="false" binary="NoGeneration" />
     <Property name="RunForwardFootsteps" type="ExtendedList&lt;IFormLinkGetter&lt;IFootstepGetter&gt;&gt;" field="List" nullable="false" binary="NoGeneration" />
-    <Property name="WalkForwardAlternateFootsteps" type="ExtendedList&lt;IFormLinkGetter&lt;IFootstepGetter&gt;&gt;" field="List" nullable="false" binary="NoGeneration" />
-    <Property name="RunForwardAlternateFootsteps" type="ExtendedList&lt;IFormLinkGetter&lt;IFootstepGetter&gt;&gt;" field="List" nullable="false" binary="NoGeneration" />
-    <Property name="WalkForwardAlternateFootsteps2" type="ExtendedList&lt;IFormLinkGetter&lt;IFootstepGetter&gt;&gt;" field="List" nullable="false" binary="NoGeneration" />
+    <Property name="SprintFootsteps" type="ExtendedList&lt;IFormLinkGetter&lt;IFootstepGetter&gt;&gt;" field="List" nullable="false" binary="NoGeneration" />
+    <Property name="SneakFootsteps" type="ExtendedList&lt;IFormLinkGetter&lt;IFootstepGetter&gt;&gt;" field="List" nullable="false" binary="NoGeneration" />
+    <Property name="SwimFootsteps" type="ExtendedList&lt;IFormLinkGetter&lt;IFootstepGetter&gt;&gt;" field="List" nullable="false" binary="NoGeneration" />
   </Object>
   <Object name="FormList" baseClass="SkyrimMajorRecord" objType="Record" recordTypes="FLST">
     <Property name="Items" type="ExtendedList&lt;IFormLinkGetter&lt;ISkyrimMajorRecordGetter&gt;&gt;" field="List" nullable="false" binary="Normal" subrecords="LNAM" />
@@ -3812,8 +3812,8 @@
     <Property name="Color" type="Color" field="Color" nullable="true" binary="Normal" subrecords="CNAM" />
   </Object>
   <Object name="Landscape" baseClass="SkyrimMajorRecord" objType="Record" recordTypes="LAND">
-    <Property name="Flags" type="Landscape.Flag" field="Enum" nullable="true" binary="Normal" subrecords="DATA" />
-    <Property name="VertexNormals" type="IArray2d&lt;P3UInt8&gt;" field="Array2d" nullable="true" binary="Normal" subrecords="VNML" />
+    <Property name="Flags" type="Landscape.Flag" field="Enum" nullable="true" binary="Custom" subrecords="DATA" reader="Flags" />
+    <Property name="VertexNormals" type="IArray2d&lt;P3Int8&gt;" field="Array2d" nullable="true" binary="Normal" subrecords="VNML" />
     <Property name="VertexHeightMap" type="LandscapeVertexHeightMap" field="Loqui" nullable="true" binary="Normal" subrecords="VHGT" />
     <Property name="VertexColors" type="IArray2d&lt;P3UInt8&gt;" field="Array2d" nullable="true" binary="Normal" subrecords="VCLR" />
     <Property name="Layers" type="ExtendedList&lt;BaseLayer&gt;" field="List" nullable="false" binary="Normal" subrecords="BTXT,ATXT" />
@@ -4326,11 +4326,11 @@
   </Object>
   <Object name="NavigationMapInfo" objType="Subrecord" recordTypes="NVMI">
     <Property name="NavigationMesh" type="IFormLink&lt;INavigationMeshGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="Unknown" type="Int32" field="Int32" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="Unknown" type="Int32" field="Int32" nullable="false" binary="Custom" offset="4" length="4" reader="Unknown" />
     <Property name="Point" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="8" length="12" />
-    <Property name="PreferredMergesFlag" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="20" length="4" />
-    <Property name="MergedTo" type="ExtendedList&lt;IFormLinkGetter&lt;INavigationMeshGetter&gt;&gt;" field="List" nullable="false" binary="Normal" offset="24" />
-    <Property name="PreferredMerges" type="ExtendedList&lt;IFormLinkGetter&lt;INavigationMeshGetter&gt;&gt;" field="List" nullable="false" binary="Normal" />
+    <Property name="PreferredPercent" type="Single" field="Float" nullable="false" binary="Normal" offset="20" length="4" />
+    <Property name="StandardLinks" type="ExtendedList&lt;IFormLinkGetter&lt;INavigationMeshGetter&gt;&gt;" field="List" nullable="false" binary="Normal" offset="24" />
+    <Property name="PreferredLinks" type="ExtendedList&lt;IFormLinkGetter&lt;INavigationMeshGetter&gt;&gt;" field="List" nullable="false" binary="Normal" />
     <Property name="LinkedDoors" type="ExtendedList&lt;LinkedDoor&gt;" field="List" nullable="false" binary="Normal" />
     <Property name="Island" type="IslandData" field="Loqui" nullable="true" binary="Custom" reader="Island" />
     <Property name="Unknown2" type="Int32" field="Int32" nullable="false" binary="Normal" />
@@ -4363,8 +4363,8 @@
     <Property name="DoorTriangles" type="ExtendedList&lt;DoorTriangle&gt;" field="List" nullable="false" binary="Normal" />
     <Step name="CoverTrianglesLogic" />
     <Property name="NavmeshGridDivisor" type="UInt32" field="UInt32" nullable="false" binary="Normal" />
-    <Property name="MaxDistanceX" type="Single" field="Float" nullable="false" binary="Normal" />
-    <Property name="MaxDistanceY" type="Single" field="Float" nullable="false" binary="Normal" />
+    <Property name="GridCellSizeX" type="Single" field="Float" nullable="false" binary="Normal" />
+    <Property name="GridCellSizeY" type="Single" field="Float" nullable="false" binary="Normal" />
     <Property name="Min" type="P3Float" field="P3Float" nullable="false" binary="Normal" />
     <Property name="Max" type="P3Float" field="P3Float" nullable="false" binary="Normal" />
     <Property name="NavmeshGrid" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Custom" reader="NavmeshGrid" />
@@ -5907,7 +5907,7 @@
     <Property name="Keywords" type="ExtendedList&lt;IFormLinkGetter&lt;IKeywordGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="KSIZ,KWDA" />
     <Property name="Description" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="DESC" />
     <Property name="ScopeModel" type="Model" field="Loqui" nullable="true" binary="Normal" subrecords="MOD3" />
-    <Property name="Unused" type="String" field="String" nullable="true" binary="Normal" subrecords="NNAM" />
+    <Property name="EmbeddedWeaponNode" type="String" field="String" nullable="true" binary="Normal" subrecords="NNAM" />
     <Property name="ImpactDataSet" type="IFormLinkNullable&lt;IImpactDataSetGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="INAM" />
     <Property name="FirstPersonModel" type="IFormLinkNullable&lt;IStaticGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="WNAM" />
     <Property name="AttackSound" type="IFormLinkNullable&lt;ISoundDescriptorGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="SNAM" />

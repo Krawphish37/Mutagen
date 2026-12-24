@@ -61,24 +61,6 @@ namespace Mutagen.Bethesda.Fallout3
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         Race.BodyPart? IBodyPartItemGetter.BodyPartNumber => this.BodyPartNumber;
         #endregion
-        #region Model
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Model? _Model;
-        /// <summary>
-        /// Aspects: IModeled
-        /// </summary>
-        public Model? Model
-        {
-            get => _Model;
-            set => _Model = value;
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IModelGetter? IBodyPartItemGetter.Model => this.Model;
-        #region Aspects
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IModelGetter? IModeledGetter.Model => this.Model;
-        #endregion
-        #endregion
         #region Icons
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         private Icons? _Icons;
@@ -95,6 +77,24 @@ namespace Mutagen.Bethesda.Fallout3
         #region Aspects
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IIconsGetter? IHasIconsGetter.Icons => this.Icons;
+        #endregion
+        #endregion
+        #region Model
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private Model? _Model;
+        /// <summary>
+        /// Aspects: IModeled
+        /// </summary>
+        public Model? Model
+        {
+            get => _Model;
+            set => _Model = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IModelGetter? IBodyPartItemGetter.Model => this.Model;
+        #region Aspects
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IModelGetter? IModeledGetter.Model => this.Model;
         #endregion
         #endregion
 
@@ -137,18 +137,18 @@ namespace Mutagen.Bethesda.Fallout3
             public Mask(TItem initialValue)
             {
                 this.BodyPartNumber = initialValue;
-                this.Model = new MaskItem<TItem, Model.Mask<TItem>?>(initialValue, new Model.Mask<TItem>(initialValue));
                 this.Icons = new MaskItem<TItem, Icons.Mask<TItem>?>(initialValue, new Icons.Mask<TItem>(initialValue));
+                this.Model = new MaskItem<TItem, Model.Mask<TItem>?>(initialValue, new Model.Mask<TItem>(initialValue));
             }
 
             public Mask(
                 TItem BodyPartNumber,
-                TItem Model,
-                TItem Icons)
+                TItem Icons,
+                TItem Model)
             {
                 this.BodyPartNumber = BodyPartNumber;
-                this.Model = new MaskItem<TItem, Model.Mask<TItem>?>(Model, new Model.Mask<TItem>(Model));
                 this.Icons = new MaskItem<TItem, Icons.Mask<TItem>?>(Icons, new Icons.Mask<TItem>(Icons));
+                this.Model = new MaskItem<TItem, Model.Mask<TItem>?>(Model, new Model.Mask<TItem>(Model));
             }
 
             #pragma warning disable CS8618
@@ -161,8 +161,8 @@ namespace Mutagen.Bethesda.Fallout3
 
             #region Members
             public TItem BodyPartNumber;
-            public MaskItem<TItem, Model.Mask<TItem>?>? Model { get; set; }
             public MaskItem<TItem, Icons.Mask<TItem>?>? Icons { get; set; }
+            public MaskItem<TItem, Model.Mask<TItem>?>? Model { get; set; }
             #endregion
 
             #region Equals
@@ -176,16 +176,16 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 if (rhs == null) return false;
                 if (!object.Equals(this.BodyPartNumber, rhs.BodyPartNumber)) return false;
-                if (!object.Equals(this.Model, rhs.Model)) return false;
                 if (!object.Equals(this.Icons, rhs.Icons)) return false;
+                if (!object.Equals(this.Model, rhs.Model)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
                 hash.Add(this.BodyPartNumber);
-                hash.Add(this.Model);
                 hash.Add(this.Icons);
+                hash.Add(this.Model);
                 return hash.ToHashCode();
             }
 
@@ -195,15 +195,15 @@ namespace Mutagen.Bethesda.Fallout3
             public bool All(Func<TItem, bool> eval)
             {
                 if (!eval(this.BodyPartNumber)) return false;
-                if (Model != null)
-                {
-                    if (!eval(this.Model.Overall)) return false;
-                    if (this.Model.Specific != null && !this.Model.Specific.All(eval)) return false;
-                }
                 if (Icons != null)
                 {
                     if (!eval(this.Icons.Overall)) return false;
                     if (this.Icons.Specific != null && !this.Icons.Specific.All(eval)) return false;
+                }
+                if (Model != null)
+                {
+                    if (!eval(this.Model.Overall)) return false;
+                    if (this.Model.Specific != null && !this.Model.Specific.All(eval)) return false;
                 }
                 return true;
             }
@@ -213,15 +213,15 @@ namespace Mutagen.Bethesda.Fallout3
             public bool Any(Func<TItem, bool> eval)
             {
                 if (eval(this.BodyPartNumber)) return true;
-                if (Model != null)
-                {
-                    if (eval(this.Model.Overall)) return true;
-                    if (this.Model.Specific != null && this.Model.Specific.Any(eval)) return true;
-                }
                 if (Icons != null)
                 {
                     if (eval(this.Icons.Overall)) return true;
                     if (this.Icons.Specific != null && this.Icons.Specific.Any(eval)) return true;
+                }
+                if (Model != null)
+                {
+                    if (eval(this.Model.Overall)) return true;
+                    if (this.Model.Specific != null && this.Model.Specific.Any(eval)) return true;
                 }
                 return false;
             }
@@ -238,8 +238,8 @@ namespace Mutagen.Bethesda.Fallout3
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 obj.BodyPartNumber = eval(this.BodyPartNumber);
-                obj.Model = this.Model == null ? null : new MaskItem<R, Model.Mask<R>?>(eval(this.Model.Overall), this.Model.Specific?.Translate(eval));
                 obj.Icons = this.Icons == null ? null : new MaskItem<R, Icons.Mask<R>?>(eval(this.Icons.Overall), this.Icons.Specific?.Translate(eval));
+                obj.Model = this.Model == null ? null : new MaskItem<R, Model.Mask<R>?>(eval(this.Model.Overall), this.Model.Specific?.Translate(eval));
             }
             #endregion
 
@@ -262,13 +262,13 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         sb.AppendItem(BodyPartNumber, "BodyPartNumber");
                     }
-                    if (printMask?.Model?.Overall ?? true)
-                    {
-                        Model?.Print(sb);
-                    }
                     if (printMask?.Icons?.Overall ?? true)
                     {
                         Icons?.Print(sb);
+                    }
+                    if (printMask?.Model?.Overall ?? true)
+                    {
+                        Model?.Print(sb);
                     }
                 }
             }
@@ -295,8 +295,8 @@ namespace Mutagen.Bethesda.Fallout3
                 }
             }
             public Exception? BodyPartNumber;
-            public MaskItem<Exception?, Model.ErrorMask?>? Model;
             public MaskItem<Exception?, Icons.ErrorMask?>? Icons;
+            public MaskItem<Exception?, Model.ErrorMask?>? Model;
             #endregion
 
             #region IErrorMask
@@ -307,10 +307,10 @@ namespace Mutagen.Bethesda.Fallout3
                 {
                     case BodyPartItem_FieldIndex.BodyPartNumber:
                         return BodyPartNumber;
-                    case BodyPartItem_FieldIndex.Model:
-                        return Model;
                     case BodyPartItem_FieldIndex.Icons:
                         return Icons;
+                    case BodyPartItem_FieldIndex.Model:
+                        return Model;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -324,11 +324,11 @@ namespace Mutagen.Bethesda.Fallout3
                     case BodyPartItem_FieldIndex.BodyPartNumber:
                         this.BodyPartNumber = ex;
                         break;
-                    case BodyPartItem_FieldIndex.Model:
-                        this.Model = new MaskItem<Exception?, Model.ErrorMask?>(ex, null);
-                        break;
                     case BodyPartItem_FieldIndex.Icons:
                         this.Icons = new MaskItem<Exception?, Icons.ErrorMask?>(ex, null);
+                        break;
+                    case BodyPartItem_FieldIndex.Model:
+                        this.Model = new MaskItem<Exception?, Model.ErrorMask?>(ex, null);
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -343,11 +343,11 @@ namespace Mutagen.Bethesda.Fallout3
                     case BodyPartItem_FieldIndex.BodyPartNumber:
                         this.BodyPartNumber = (Exception?)obj;
                         break;
-                    case BodyPartItem_FieldIndex.Model:
-                        this.Model = (MaskItem<Exception?, Model.ErrorMask?>?)obj;
-                        break;
                     case BodyPartItem_FieldIndex.Icons:
                         this.Icons = (MaskItem<Exception?, Icons.ErrorMask?>?)obj;
+                        break;
+                    case BodyPartItem_FieldIndex.Model:
+                        this.Model = (MaskItem<Exception?, Model.ErrorMask?>?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -358,8 +358,8 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 if (Overall != null) return true;
                 if (BodyPartNumber != null) return true;
-                if (Model != null) return true;
                 if (Icons != null) return true;
+                if (Model != null) return true;
                 return false;
             }
             #endregion
@@ -388,8 +388,8 @@ namespace Mutagen.Bethesda.Fallout3
                 {
                     sb.AppendItem(BodyPartNumber, "BodyPartNumber");
                 }
-                Model?.Print(sb);
                 Icons?.Print(sb);
+                Model?.Print(sb);
             }
             #endregion
 
@@ -399,8 +399,8 @@ namespace Mutagen.Bethesda.Fallout3
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.BodyPartNumber = this.BodyPartNumber.Combine(rhs.BodyPartNumber);
-                ret.Model = this.Model.Combine(rhs.Model, (l, r) => l.Combine(r));
                 ret.Icons = this.Icons.Combine(rhs.Icons, (l, r) => l.Combine(r));
+                ret.Model = this.Model.Combine(rhs.Model, (l, r) => l.Combine(r));
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -425,8 +425,8 @@ namespace Mutagen.Bethesda.Fallout3
             public readonly bool DefaultOn;
             public bool OnOverall;
             public bool BodyPartNumber;
-            public Model.TranslationMask? Model;
             public Icons.TranslationMask? Icons;
+            public Model.TranslationMask? Model;
             #endregion
 
             #region Ctors
@@ -453,8 +453,8 @@ namespace Mutagen.Bethesda.Fallout3
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((BodyPartNumber, null));
-                ret.Add((Model != null ? Model.OnOverall : DefaultOn, Model?.GetCrystal()));
                 ret.Add((Icons != null ? Icons.OnOverall : DefaultOn, Icons?.GetCrystal()));
+                ret.Add((Model != null ? Model.OnOverall : DefaultOn, Model?.GetCrystal()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -542,13 +542,13 @@ namespace Mutagen.Bethesda.Fallout3
     {
         new Race.BodyPart? BodyPartNumber { get; set; }
         /// <summary>
-        /// Aspects: IModeled
-        /// </summary>
-        new Model? Model { get; set; }
-        /// <summary>
         /// Aspects: IHasIcons
         /// </summary>
         new Icons? Icons { get; set; }
+        /// <summary>
+        /// Aspects: IModeled
+        /// </summary>
+        new Model? Model { get; set; }
     }
 
     public partial interface IBodyPartItemGetter :
@@ -568,17 +568,17 @@ namespace Mutagen.Bethesda.Fallout3
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => BodyPartItem_Registration.Instance;
         Race.BodyPart? BodyPartNumber { get; }
-        #region Model
-        /// <summary>
-        /// Aspects: IModeledGetter
-        /// </summary>
-        IModelGetter? Model { get; }
-        #endregion
         #region Icons
         /// <summary>
         /// Aspects: IHasIconsGetter
         /// </summary>
         IIconsGetter? Icons { get; }
+        #endregion
+        #region Model
+        /// <summary>
+        /// Aspects: IModeledGetter
+        /// </summary>
+        IModelGetter? Model { get; }
         #endregion
 
     }
@@ -750,8 +750,8 @@ namespace Mutagen.Bethesda.Fallout3
     internal enum BodyPartItem_FieldIndex
     {
         BodyPartNumber = 0,
-        Model = 1,
-        Icons = 2,
+        Icons = 1,
+        Model = 2,
     }
     #endregion
 
@@ -795,12 +795,12 @@ namespace Mutagen.Bethesda.Fallout3
         {
             var all = RecordCollection.Factory(
                 RecordTypes.INDX,
+                RecordTypes.ICON,
                 RecordTypes.MODL,
                 RecordTypes.MODB,
                 RecordTypes.MODT,
                 RecordTypes.MODS,
-                RecordTypes.MODD,
-                RecordTypes.ICON);
+                RecordTypes.MODD);
             return new RecordTriggerSpecs(allRecordTypes: all);
         });
         public static readonly Type BinaryWriteTranslation = typeof(BodyPartItemBinaryWriteTranslation);
@@ -844,8 +844,8 @@ namespace Mutagen.Bethesda.Fallout3
         {
             ClearPartial();
             item.BodyPartNumber = default;
-            item.Model = null;
             item.Icons = null;
+            item.Model = null;
         }
         
         #region Mutagen
@@ -918,14 +918,14 @@ namespace Mutagen.Bethesda.Fallout3
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.BodyPartNumber = item.BodyPartNumber == rhs.BodyPartNumber;
-            ret.Model = EqualsMaskHelper.EqualsHelper(
-                item.Model,
-                rhs.Model,
-                (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
-                include);
             ret.Icons = EqualsMaskHelper.EqualsHelper(
                 item.Icons,
                 rhs.Icons,
+                (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
+                include);
+            ret.Model = EqualsMaskHelper.EqualsHelper(
+                item.Model,
+                rhs.Model,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
         }
@@ -977,15 +977,15 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 sb.AppendItem(BodyPartNumberItem, "BodyPartNumber");
             }
-            if ((printMask?.Model?.Overall ?? true)
-                && item.Model is {} ModelItem)
-            {
-                ModelItem?.Print(sb, "Model");
-            }
             if ((printMask?.Icons?.Overall ?? true)
                 && item.Icons is {} IconsItem)
             {
                 IconsItem?.Print(sb, "Icons");
+            }
+            if ((printMask?.Model?.Overall ?? true)
+                && item.Model is {} ModelItem)
+            {
+                ModelItem?.Print(sb, "Model");
             }
         }
         
@@ -1000,14 +1000,6 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 if (lhs.BodyPartNumber != rhs.BodyPartNumber) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)BodyPartItem_FieldIndex.Model) ?? true))
-            {
-                if (EqualsMaskHelper.RefEquality(lhs.Model, rhs.Model, out var lhsModel, out var rhsModel, out var isModelEqual))
-                {
-                    if (!((ModelCommon)((IModelGetter)lhsModel).CommonInstance()!).Equals(lhsModel, rhsModel, equalsMask?.GetSubCrystal((int)BodyPartItem_FieldIndex.Model))) return false;
-                }
-                else if (!isModelEqual) return false;
-            }
             if ((equalsMask?.GetShouldTranslate((int)BodyPartItem_FieldIndex.Icons) ?? true))
             {
                 if (EqualsMaskHelper.RefEquality(lhs.Icons, rhs.Icons, out var lhsIcons, out var rhsIcons, out var isIconsEqual))
@@ -1015,6 +1007,14 @@ namespace Mutagen.Bethesda.Fallout3
                     if (!((IconsCommon)((IIconsGetter)lhsIcons).CommonInstance()!).Equals(lhsIcons, rhsIcons, equalsMask?.GetSubCrystal((int)BodyPartItem_FieldIndex.Icons))) return false;
                 }
                 else if (!isIconsEqual) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)BodyPartItem_FieldIndex.Model) ?? true))
+            {
+                if (EqualsMaskHelper.RefEquality(lhs.Model, rhs.Model, out var lhsModel, out var rhsModel, out var isModelEqual))
+                {
+                    if (!((ModelCommon)((IModelGetter)lhsModel).CommonInstance()!).Equals(lhsModel, rhsModel, equalsMask?.GetSubCrystal((int)BodyPartItem_FieldIndex.Model))) return false;
+                }
+                else if (!isModelEqual) return false;
             }
             return true;
         }
@@ -1026,13 +1026,13 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 hash.Add(BodyPartNumberitem);
             }
-            if (item.Model is {} Modelitem)
-            {
-                hash.Add(Modelitem);
-            }
             if (item.Icons is {} Iconsitem)
             {
                 hash.Add(Iconsitem);
+            }
+            if (item.Model is {} Modelitem)
+            {
+                hash.Add(Modelitem);
             }
             return hash.ToHashCode();
         }
@@ -1089,32 +1089,6 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 item.BodyPartNumber = rhs.BodyPartNumber;
             }
-            if ((copyMask?.GetShouldTranslate((int)BodyPartItem_FieldIndex.Model) ?? true))
-            {
-                errorMask?.PushIndex((int)BodyPartItem_FieldIndex.Model);
-                try
-                {
-                    if(rhs.Model is {} rhsModel)
-                    {
-                        item.Model = rhsModel.DeepCopy(
-                            errorMask: errorMask,
-                            copyMask?.GetSubCrystal((int)BodyPartItem_FieldIndex.Model));
-                    }
-                    else
-                    {
-                        item.Model = default;
-                    }
-                }
-                catch (Exception ex)
-                when (errorMask != null)
-                {
-                    errorMask.ReportException(ex);
-                }
-                finally
-                {
-                    errorMask?.PopIndex();
-                }
-            }
             if ((copyMask?.GetShouldTranslate((int)BodyPartItem_FieldIndex.Icons) ?? true))
             {
                 errorMask?.PushIndex((int)BodyPartItem_FieldIndex.Icons);
@@ -1129,6 +1103,32 @@ namespace Mutagen.Bethesda.Fallout3
                     else
                     {
                         item.Icons = default;
+                    }
+                }
+                catch (Exception ex)
+                when (errorMask != null)
+                {
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
+                }
+            }
+            if ((copyMask?.GetShouldTranslate((int)BodyPartItem_FieldIndex.Model) ?? true))
+            {
+                errorMask?.PushIndex((int)BodyPartItem_FieldIndex.Model);
+                try
+                {
+                    if(rhs.Model is {} rhsModel)
+                    {
+                        item.Model = rhsModel.DeepCopy(
+                            errorMask: errorMask,
+                            copyMask?.GetSubCrystal((int)BodyPartItem_FieldIndex.Model));
+                    }
+                    else
+                    {
+                        item.Model = default;
                     }
                 }
                 catch (Exception ex)
@@ -1264,22 +1264,22 @@ namespace Mutagen.Bethesda.Fallout3
             MutagenWriter writer,
             TypedWriteParams translationParams)
         {
-            EnumBinaryTranslation<Race.BodyPart, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+            EnumBinaryTranslation<Race.BodyPart, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
-                item.BodyPartNumber,
+                item.BodyPartNumber ?? default,
                 length: 4,
                 header: translationParams.ConvertToCustom(RecordTypes.INDX));
-            if (item.Model is {} ModelItem)
-            {
-                ((ModelBinaryWriteTranslation)((IBinaryItem)ModelItem).BinaryWriteTranslator).Write(
-                    item: ModelItem,
-                    writer: writer,
-                    translationParams: translationParams);
-            }
             if (item.Icons is {} IconsItem)
             {
                 ((IconsBinaryWriteTranslation)((IBinaryItem)IconsItem).BinaryWriteTranslator).Write(
                     item: IconsItem,
+                    writer: writer,
+                    translationParams: translationParams);
+            }
+            if (item.Model is {} ModelItem)
+            {
+                ((ModelBinaryWriteTranslation)((IBinaryItem)ModelItem).BinaryWriteTranslator).Write(
+                    item: ModelItem,
                     writer: writer,
                     translationParams: translationParams);
             }
@@ -1336,6 +1336,16 @@ namespace Mutagen.Bethesda.Fallout3
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)BodyPartItem_FieldIndex.BodyPartNumber;
                 }
+                case RecordTypeInts.ICON:
+                {
+                    if (item.Icons != null && lastParsed.ShortCircuit((int)BodyPartItem_FieldIndex.Icons, translationParams)) return ParseResult.Stop;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Icons");
+                    item.Icons = Mutagen.Bethesda.Fallout3.Icons.CreateFromBinary(
+                        frame: frame,
+                        translationParams: translationParams.DoNotShortCircuit());
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return Math.Max(lastParsed.ParsedIndex ?? 0, (int)BodyPartItem_FieldIndex.Icons);
+                }
                 case RecordTypeInts.MODL:
                 case RecordTypeInts.MODB:
                 case RecordTypeInts.MODT:
@@ -1349,16 +1359,6 @@ namespace Mutagen.Bethesda.Fallout3
                         translationParams: translationParams.DoNotShortCircuit());
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)BodyPartItem_FieldIndex.Model;
-                }
-                case RecordTypeInts.ICON:
-                {
-                    if (lastParsed.ShortCircuit((int)BodyPartItem_FieldIndex.Icons, translationParams)) return ParseResult.Stop;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Icons");
-                    item.Icons = Mutagen.Bethesda.Fallout3.Icons.CreateFromBinary(
-                        frame: frame,
-                        translationParams: translationParams.DoNotShortCircuit());
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)BodyPartItem_FieldIndex.Icons;
                 }
                 default:
                     return ParseResult.Stop;
@@ -1434,8 +1434,8 @@ namespace Mutagen.Bethesda.Fallout3
         private int? _BodyPartNumberLocation;
         public Race.BodyPart? BodyPartNumber => EnumBinaryTranslation<Race.BodyPart, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_BodyPartNumberLocation, _recordData, _package, 4);
         #endregion
-        public IModelGetter? Model { get; private set; }
         public IIconsGetter? Icons { get; private set; }
+        public IModelGetter? Model { get; private set; }
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
@@ -1505,6 +1505,15 @@ namespace Mutagen.Bethesda.Fallout3
                     _BodyPartNumberLocation = (stream.Position - offset);
                     return (int)BodyPartItem_FieldIndex.BodyPartNumber;
                 }
+                case RecordTypeInts.ICON:
+                {
+                    if (this.Icons != null && lastParsed.ShortCircuit((int)BodyPartItem_FieldIndex.Icons, translationParams)) return ParseResult.Stop;
+                    this.Icons = IconsBinaryOverlay.IconsFactory(
+                        stream: stream,
+                        package: _package,
+                        translationParams: translationParams.DoNotShortCircuit());
+                    return Math.Max(lastParsed.ParsedIndex ?? 0, (int)BodyPartItem_FieldIndex.Icons);
+                }
                 case RecordTypeInts.MODL:
                 case RecordTypeInts.MODB:
                 case RecordTypeInts.MODT:
@@ -1517,15 +1526,6 @@ namespace Mutagen.Bethesda.Fallout3
                         package: _package,
                         translationParams: translationParams.DoNotShortCircuit());
                     return (int)BodyPartItem_FieldIndex.Model;
-                }
-                case RecordTypeInts.ICON:
-                {
-                    if (lastParsed.ShortCircuit((int)BodyPartItem_FieldIndex.Icons, translationParams)) return ParseResult.Stop;
-                    this.Icons = IconsBinaryOverlay.IconsFactory(
-                        stream: stream,
-                        package: _package,
-                        translationParams: translationParams.DoNotShortCircuit());
-                    return (int)BodyPartItem_FieldIndex.Icons;
                 }
                 default:
                     return ParseResult.Stop;

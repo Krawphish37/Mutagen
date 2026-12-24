@@ -59,7 +59,8 @@ namespace Mutagen.Bethesda.Fallout3
         public Boolean Override { get; set; } = default(Boolean);
         #endregion
         #region Priority
-        public Byte Priority { get; set; } = default(Byte);
+        public static readonly Byte PriorityDefault = 50;
+        public Byte Priority { get; set; } = PriorityDefault;
         #endregion
 
         #region To String
@@ -713,7 +714,7 @@ namespace Mutagen.Bethesda.Fallout3
         {
             ClearPartial();
             item.Override = default(Boolean);
-            item.Priority = default(Byte);
+            item.Priority = RegionData.PriorityDefault;
         }
         
         #region Mutagen

@@ -55,7 +55,8 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
 
         #region Enabled
-        public Boolean Enabled { get; set; } = default(Boolean);
+        public static readonly Boolean EnabledDefault = true;
+        public Boolean Enabled { get; set; } = EnabledDefault;
         #endregion
 
         #region To String
@@ -655,7 +656,7 @@ namespace Mutagen.Bethesda.Fallout4
         public virtual void Clear(IAAudioEffect item)
         {
             ClearPartial();
-            item.Enabled = default(Boolean);
+            item.Enabled = AAudioEffect.EnabledDefault;
         }
         
         #region Mutagen

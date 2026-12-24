@@ -72,31 +72,31 @@ namespace Mutagen.Bethesda.Fallout4
         #region UnknownFloat
         public Single UnknownFloat { get; set; } = default(Single);
         #endregion
-        #region MergedTo
+        #region StandardLinks
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<IFormLinkGetter<INavigationMeshGetter>> _MergedTo = new ExtendedList<IFormLinkGetter<INavigationMeshGetter>>();
-        public ExtendedList<IFormLinkGetter<INavigationMeshGetter>> MergedTo
+        private ExtendedList<IFormLinkGetter<INavigationMeshGetter>> _StandardLinks = new ExtendedList<IFormLinkGetter<INavigationMeshGetter>>();
+        public ExtendedList<IFormLinkGetter<INavigationMeshGetter>> StandardLinks
         {
-            get => this._MergedTo;
-            init => this._MergedTo = value;
+            get => this._StandardLinks;
+            init => this._StandardLinks = value;
         }
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<IFormLinkGetter<INavigationMeshGetter>> INavigationMapInfoGetter.MergedTo => _MergedTo;
+        IReadOnlyList<IFormLinkGetter<INavigationMeshGetter>> INavigationMapInfoGetter.StandardLinks => _StandardLinks;
         #endregion
 
         #endregion
-        #region PreferredMerges
+        #region PreferredLinks
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<IFormLinkGetter<INavigationMeshGetter>> _PreferredMerges = new ExtendedList<IFormLinkGetter<INavigationMeshGetter>>();
-        public ExtendedList<IFormLinkGetter<INavigationMeshGetter>> PreferredMerges
+        private ExtendedList<IFormLinkGetter<INavigationMeshGetter>> _PreferredLinks = new ExtendedList<IFormLinkGetter<INavigationMeshGetter>>();
+        public ExtendedList<IFormLinkGetter<INavigationMeshGetter>> PreferredLinks
         {
-            get => this._PreferredMerges;
-            init => this._PreferredMerges = value;
+            get => this._PreferredLinks;
+            init => this._PreferredLinks = value;
         }
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<IFormLinkGetter<INavigationMeshGetter>> INavigationMapInfoGetter.PreferredMerges => _PreferredMerges;
+        IReadOnlyList<IFormLinkGetter<INavigationMeshGetter>> INavigationMapInfoGetter.PreferredLinks => _PreferredLinks;
         #endregion
 
         #endregion
@@ -126,7 +126,8 @@ namespace Mutagen.Bethesda.Fallout4
         IIslandDataGetter? INavigationMapInfoGetter.Island => this.Island;
         #endregion
         #region Unknown2
-        public Int32 Unknown2 { get; set; } = default(Int32);
+        public static readonly Int32 Unknown2Default = -1511415748;
+        public Int32 Unknown2 { get; set; } = Unknown2Default;
         #endregion
         #region Parent
         public ANavigationMapInfoParent Parent { get; set; } = default!;
@@ -176,8 +177,8 @@ namespace Mutagen.Bethesda.Fallout4
                 this.Unknown = initialValue;
                 this.Point = initialValue;
                 this.UnknownFloat = initialValue;
-                this.MergedTo = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
-                this.PreferredMerges = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
+                this.StandardLinks = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
+                this.PreferredLinks = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.LinkedDoors = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LinkedDoor.Mask<TItem>?>>?>(initialValue, []);
                 this.Island = new MaskItem<TItem, IslandData.Mask<TItem>?>(initialValue, new IslandData.Mask<TItem>(initialValue));
                 this.Unknown2 = initialValue;
@@ -189,8 +190,8 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem Unknown,
                 TItem Point,
                 TItem UnknownFloat,
-                TItem MergedTo,
-                TItem PreferredMerges,
+                TItem StandardLinks,
+                TItem PreferredLinks,
                 TItem LinkedDoors,
                 TItem Island,
                 TItem Unknown2,
@@ -200,8 +201,8 @@ namespace Mutagen.Bethesda.Fallout4
                 this.Unknown = Unknown;
                 this.Point = Point;
                 this.UnknownFloat = UnknownFloat;
-                this.MergedTo = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(MergedTo, []);
-                this.PreferredMerges = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(PreferredMerges, []);
+                this.StandardLinks = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(StandardLinks, []);
+                this.PreferredLinks = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(PreferredLinks, []);
                 this.LinkedDoors = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LinkedDoor.Mask<TItem>?>>?>(LinkedDoors, []);
                 this.Island = new MaskItem<TItem, IslandData.Mask<TItem>?>(Island, new IslandData.Mask<TItem>(Island));
                 this.Unknown2 = Unknown2;
@@ -221,8 +222,8 @@ namespace Mutagen.Bethesda.Fallout4
             public TItem Unknown;
             public TItem Point;
             public TItem UnknownFloat;
-            public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? MergedTo;
-            public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? PreferredMerges;
+            public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? StandardLinks;
+            public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? PreferredLinks;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, LinkedDoor.Mask<TItem>?>>?>? LinkedDoors;
             public MaskItem<TItem, IslandData.Mask<TItem>?>? Island { get; set; }
             public TItem Unknown2;
@@ -243,8 +244,8 @@ namespace Mutagen.Bethesda.Fallout4
                 if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 if (!object.Equals(this.Point, rhs.Point)) return false;
                 if (!object.Equals(this.UnknownFloat, rhs.UnknownFloat)) return false;
-                if (!object.Equals(this.MergedTo, rhs.MergedTo)) return false;
-                if (!object.Equals(this.PreferredMerges, rhs.PreferredMerges)) return false;
+                if (!object.Equals(this.StandardLinks, rhs.StandardLinks)) return false;
+                if (!object.Equals(this.PreferredLinks, rhs.PreferredLinks)) return false;
                 if (!object.Equals(this.LinkedDoors, rhs.LinkedDoors)) return false;
                 if (!object.Equals(this.Island, rhs.Island)) return false;
                 if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
@@ -258,8 +259,8 @@ namespace Mutagen.Bethesda.Fallout4
                 hash.Add(this.Unknown);
                 hash.Add(this.Point);
                 hash.Add(this.UnknownFloat);
-                hash.Add(this.MergedTo);
-                hash.Add(this.PreferredMerges);
+                hash.Add(this.StandardLinks);
+                hash.Add(this.PreferredLinks);
                 hash.Add(this.LinkedDoors);
                 hash.Add(this.Island);
                 hash.Add(this.Unknown2);
@@ -276,23 +277,23 @@ namespace Mutagen.Bethesda.Fallout4
                 if (!eval(this.Unknown)) return false;
                 if (!eval(this.Point)) return false;
                 if (!eval(this.UnknownFloat)) return false;
-                if (this.MergedTo != null)
+                if (this.StandardLinks != null)
                 {
-                    if (!eval(this.MergedTo.Overall)) return false;
-                    if (this.MergedTo.Specific != null)
+                    if (!eval(this.StandardLinks.Overall)) return false;
+                    if (this.StandardLinks.Specific != null)
                     {
-                        foreach (var item in this.MergedTo.Specific)
+                        foreach (var item in this.StandardLinks.Specific)
                         {
                             if (!eval(item.Value)) return false;
                         }
                     }
                 }
-                if (this.PreferredMerges != null)
+                if (this.PreferredLinks != null)
                 {
-                    if (!eval(this.PreferredMerges.Overall)) return false;
-                    if (this.PreferredMerges.Specific != null)
+                    if (!eval(this.PreferredLinks.Overall)) return false;
+                    if (this.PreferredLinks.Specific != null)
                     {
-                        foreach (var item in this.PreferredMerges.Specific)
+                        foreach (var item in this.PreferredLinks.Specific)
                         {
                             if (!eval(item.Value)) return false;
                         }
@@ -332,23 +333,23 @@ namespace Mutagen.Bethesda.Fallout4
                 if (eval(this.Unknown)) return true;
                 if (eval(this.Point)) return true;
                 if (eval(this.UnknownFloat)) return true;
-                if (this.MergedTo != null)
+                if (this.StandardLinks != null)
                 {
-                    if (eval(this.MergedTo.Overall)) return true;
-                    if (this.MergedTo.Specific != null)
+                    if (eval(this.StandardLinks.Overall)) return true;
+                    if (this.StandardLinks.Specific != null)
                     {
-                        foreach (var item in this.MergedTo.Specific)
+                        foreach (var item in this.StandardLinks.Specific)
                         {
                             if (!eval(item.Value)) return false;
                         }
                     }
                 }
-                if (this.PreferredMerges != null)
+                if (this.PreferredLinks != null)
                 {
-                    if (eval(this.PreferredMerges.Overall)) return true;
-                    if (this.PreferredMerges.Specific != null)
+                    if (eval(this.PreferredLinks.Overall)) return true;
+                    if (this.PreferredLinks.Specific != null)
                     {
-                        foreach (var item in this.PreferredMerges.Specific)
+                        foreach (var item in this.PreferredLinks.Specific)
                         {
                             if (!eval(item.Value)) return false;
                         }
@@ -395,28 +396,28 @@ namespace Mutagen.Bethesda.Fallout4
                 obj.Unknown = eval(this.Unknown);
                 obj.Point = eval(this.Point);
                 obj.UnknownFloat = eval(this.UnknownFloat);
-                if (MergedTo != null)
+                if (StandardLinks != null)
                 {
-                    obj.MergedTo = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.MergedTo.Overall), []);
-                    if (MergedTo.Specific != null)
+                    obj.StandardLinks = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.StandardLinks.Overall), []);
+                    if (StandardLinks.Specific != null)
                     {
                         var l = new List<(int Index, R Item)>();
-                        obj.MergedTo.Specific = l;
-                        foreach (var item in MergedTo.Specific)
+                        obj.StandardLinks.Specific = l;
+                        foreach (var item in StandardLinks.Specific)
                         {
                             R mask = eval(item.Value);
                             l.Add((item.Index, mask));
                         }
                     }
                 }
-                if (PreferredMerges != null)
+                if (PreferredLinks != null)
                 {
-                    obj.PreferredMerges = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.PreferredMerges.Overall), []);
-                    if (PreferredMerges.Specific != null)
+                    obj.PreferredLinks = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.PreferredLinks.Overall), []);
+                    if (PreferredLinks.Specific != null)
                     {
                         var l = new List<(int Index, R Item)>();
-                        obj.PreferredMerges.Specific = l;
-                        foreach (var item in PreferredMerges.Specific)
+                        obj.PreferredLinks.Specific = l;
+                        foreach (var item in PreferredLinks.Specific)
                         {
                             R mask = eval(item.Value);
                             l.Add((item.Index, mask));
@@ -475,16 +476,16 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         sb.AppendItem(UnknownFloat, "UnknownFloat");
                     }
-                    if ((printMask?.MergedTo?.Overall ?? true)
-                        && MergedTo is {} MergedToItem)
+                    if ((printMask?.StandardLinks?.Overall ?? true)
+                        && StandardLinks is {} StandardLinksItem)
                     {
-                        sb.AppendLine("MergedTo =>");
+                        sb.AppendLine("StandardLinks =>");
                         using (sb.Brace())
                         {
-                            sb.AppendItem(MergedToItem.Overall);
-                            if (MergedToItem.Specific != null)
+                            sb.AppendItem(StandardLinksItem.Overall);
+                            if (StandardLinksItem.Specific != null)
                             {
-                                foreach (var subItem in MergedToItem.Specific)
+                                foreach (var subItem in StandardLinksItem.Specific)
                                 {
                                     using (sb.Brace())
                                     {
@@ -496,16 +497,16 @@ namespace Mutagen.Bethesda.Fallout4
                             }
                         }
                     }
-                    if ((printMask?.PreferredMerges?.Overall ?? true)
-                        && PreferredMerges is {} PreferredMergesItem)
+                    if ((printMask?.PreferredLinks?.Overall ?? true)
+                        && PreferredLinks is {} PreferredLinksItem)
                     {
-                        sb.AppendLine("PreferredMerges =>");
+                        sb.AppendLine("PreferredLinks =>");
                         using (sb.Brace())
                         {
-                            sb.AppendItem(PreferredMergesItem.Overall);
-                            if (PreferredMergesItem.Specific != null)
+                            sb.AppendItem(PreferredLinksItem.Overall);
+                            if (PreferredLinksItem.Specific != null)
                             {
-                                foreach (var subItem in PreferredMergesItem.Specific)
+                                foreach (var subItem in PreferredLinksItem.Specific)
                                 {
                                     using (sb.Brace())
                                     {
@@ -576,8 +577,8 @@ namespace Mutagen.Bethesda.Fallout4
             public Exception? Unknown;
             public Exception? Point;
             public Exception? UnknownFloat;
-            public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? MergedTo;
-            public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? PreferredMerges;
+            public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? StandardLinks;
+            public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? PreferredLinks;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LinkedDoor.ErrorMask?>>?>? LinkedDoors;
             public MaskItem<Exception?, IslandData.ErrorMask?>? Island;
             public Exception? Unknown2;
@@ -598,10 +599,10 @@ namespace Mutagen.Bethesda.Fallout4
                         return Point;
                     case NavigationMapInfo_FieldIndex.UnknownFloat:
                         return UnknownFloat;
-                    case NavigationMapInfo_FieldIndex.MergedTo:
-                        return MergedTo;
-                    case NavigationMapInfo_FieldIndex.PreferredMerges:
-                        return PreferredMerges;
+                    case NavigationMapInfo_FieldIndex.StandardLinks:
+                        return StandardLinks;
+                    case NavigationMapInfo_FieldIndex.PreferredLinks:
+                        return PreferredLinks;
                     case NavigationMapInfo_FieldIndex.LinkedDoors:
                         return LinkedDoors;
                     case NavigationMapInfo_FieldIndex.Island:
@@ -632,11 +633,11 @@ namespace Mutagen.Bethesda.Fallout4
                     case NavigationMapInfo_FieldIndex.UnknownFloat:
                         this.UnknownFloat = ex;
                         break;
-                    case NavigationMapInfo_FieldIndex.MergedTo:
-                        this.MergedTo = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
+                    case NavigationMapInfo_FieldIndex.StandardLinks:
+                        this.StandardLinks = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
                         break;
-                    case NavigationMapInfo_FieldIndex.PreferredMerges:
-                        this.PreferredMerges = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
+                    case NavigationMapInfo_FieldIndex.PreferredLinks:
+                        this.PreferredLinks = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
                         break;
                     case NavigationMapInfo_FieldIndex.LinkedDoors:
                         this.LinkedDoors = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LinkedDoor.ErrorMask?>>?>(ex, null);
@@ -672,11 +673,11 @@ namespace Mutagen.Bethesda.Fallout4
                     case NavigationMapInfo_FieldIndex.UnknownFloat:
                         this.UnknownFloat = (Exception?)obj;
                         break;
-                    case NavigationMapInfo_FieldIndex.MergedTo:
-                        this.MergedTo = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
+                    case NavigationMapInfo_FieldIndex.StandardLinks:
+                        this.StandardLinks = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
                         break;
-                    case NavigationMapInfo_FieldIndex.PreferredMerges:
-                        this.PreferredMerges = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
+                    case NavigationMapInfo_FieldIndex.PreferredLinks:
+                        this.PreferredLinks = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
                         break;
                     case NavigationMapInfo_FieldIndex.LinkedDoors:
                         this.LinkedDoors = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LinkedDoor.ErrorMask?>>?>)obj;
@@ -702,8 +703,8 @@ namespace Mutagen.Bethesda.Fallout4
                 if (Unknown != null) return true;
                 if (Point != null) return true;
                 if (UnknownFloat != null) return true;
-                if (MergedTo != null) return true;
-                if (PreferredMerges != null) return true;
+                if (StandardLinks != null) return true;
+                if (PreferredLinks != null) return true;
                 if (LinkedDoors != null) return true;
                 if (Island != null) return true;
                 if (Unknown2 != null) return true;
@@ -745,15 +746,15 @@ namespace Mutagen.Bethesda.Fallout4
                 {
                     sb.AppendItem(UnknownFloat, "UnknownFloat");
                 }
-                if (MergedTo is {} MergedToItem)
+                if (StandardLinks is {} StandardLinksItem)
                 {
-                    sb.AppendLine("MergedTo =>");
+                    sb.AppendLine("StandardLinks =>");
                     using (sb.Brace())
                     {
-                        sb.AppendItem(MergedToItem.Overall);
-                        if (MergedToItem.Specific != null)
+                        sb.AppendItem(StandardLinksItem.Overall);
+                        if (StandardLinksItem.Specific != null)
                         {
-                            foreach (var subItem in MergedToItem.Specific)
+                            foreach (var subItem in StandardLinksItem.Specific)
                             {
                                 using (sb.Brace())
                                 {
@@ -765,15 +766,15 @@ namespace Mutagen.Bethesda.Fallout4
                         }
                     }
                 }
-                if (PreferredMerges is {} PreferredMergesItem)
+                if (PreferredLinks is {} PreferredLinksItem)
                 {
-                    sb.AppendLine("PreferredMerges =>");
+                    sb.AppendLine("PreferredLinks =>");
                     using (sb.Brace())
                     {
-                        sb.AppendItem(PreferredMergesItem.Overall);
-                        if (PreferredMergesItem.Specific != null)
+                        sb.AppendItem(PreferredLinksItem.Overall);
+                        if (PreferredLinksItem.Specific != null)
                         {
-                            foreach (var subItem in PreferredMergesItem.Specific)
+                            foreach (var subItem in PreferredLinksItem.Specific)
                             {
                                 using (sb.Brace())
                                 {
@@ -820,8 +821,8 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 ret.Point = this.Point.Combine(rhs.Point);
                 ret.UnknownFloat = this.UnknownFloat.Combine(rhs.UnknownFloat);
-                ret.MergedTo = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.MergedTo?.Overall, rhs.MergedTo?.Overall), Noggog.ExceptionExt.Combine(this.MergedTo?.Specific, rhs.MergedTo?.Specific));
-                ret.PreferredMerges = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.PreferredMerges?.Overall, rhs.PreferredMerges?.Overall), Noggog.ExceptionExt.Combine(this.PreferredMerges?.Specific, rhs.PreferredMerges?.Specific));
+                ret.StandardLinks = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.StandardLinks?.Overall, rhs.StandardLinks?.Overall), Noggog.ExceptionExt.Combine(this.StandardLinks?.Specific, rhs.StandardLinks?.Specific));
+                ret.PreferredLinks = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.PreferredLinks?.Overall, rhs.PreferredLinks?.Overall), Noggog.ExceptionExt.Combine(this.PreferredLinks?.Specific, rhs.PreferredLinks?.Specific));
                 ret.LinkedDoors = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, LinkedDoor.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.LinkedDoors?.Overall, rhs.LinkedDoors?.Overall), Noggog.ExceptionExt.Combine(this.LinkedDoors?.Specific, rhs.LinkedDoors?.Specific));
                 ret.Island = this.Island.Combine(rhs.Island, (l, r) => l.Combine(r));
                 ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
@@ -853,8 +854,8 @@ namespace Mutagen.Bethesda.Fallout4
             public bool Unknown;
             public bool Point;
             public bool UnknownFloat;
-            public bool MergedTo;
-            public bool PreferredMerges;
+            public bool StandardLinks;
+            public bool PreferredLinks;
             public LinkedDoor.TranslationMask? LinkedDoors;
             public IslandData.TranslationMask? Island;
             public bool Unknown2;
@@ -872,8 +873,8 @@ namespace Mutagen.Bethesda.Fallout4
                 this.Unknown = defaultOn;
                 this.Point = defaultOn;
                 this.UnknownFloat = defaultOn;
-                this.MergedTo = defaultOn;
-                this.PreferredMerges = defaultOn;
+                this.StandardLinks = defaultOn;
+                this.PreferredLinks = defaultOn;
                 this.Unknown2 = defaultOn;
             }
 
@@ -894,8 +895,8 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((Unknown, null));
                 ret.Add((Point, null));
                 ret.Add((UnknownFloat, null));
-                ret.Add((MergedTo, null));
-                ret.Add((PreferredMerges, null));
+                ret.Add((StandardLinks, null));
+                ret.Add((PreferredLinks, null));
                 ret.Add((LinkedDoors == null ? DefaultOn : !LinkedDoors.GetCrystal().CopyNothing, LinkedDoors?.GetCrystal()));
                 ret.Add((Island != null ? Island.OnOverall : DefaultOn, Island?.GetCrystal()));
                 ret.Add((Unknown2, null));
@@ -982,8 +983,8 @@ namespace Mutagen.Bethesda.Fallout4
         new Int32 Unknown { get; set; }
         new P3Float Point { get; set; }
         new Single UnknownFloat { get; set; }
-        new ExtendedList<IFormLinkGetter<INavigationMeshGetter>> MergedTo { get; }
-        new ExtendedList<IFormLinkGetter<INavigationMeshGetter>> PreferredMerges { get; }
+        new ExtendedList<IFormLinkGetter<INavigationMeshGetter>> StandardLinks { get; }
+        new ExtendedList<IFormLinkGetter<INavigationMeshGetter>> PreferredLinks { get; }
         new ExtendedList<LinkedDoor> LinkedDoors { get; }
         new IslandData? Island { get; set; }
         new Int32 Unknown2 { get; set; }
@@ -1007,8 +1008,8 @@ namespace Mutagen.Bethesda.Fallout4
         Int32 Unknown { get; }
         P3Float Point { get; }
         Single UnknownFloat { get; }
-        IReadOnlyList<IFormLinkGetter<INavigationMeshGetter>> MergedTo { get; }
-        IReadOnlyList<IFormLinkGetter<INavigationMeshGetter>> PreferredMerges { get; }
+        IReadOnlyList<IFormLinkGetter<INavigationMeshGetter>> StandardLinks { get; }
+        IReadOnlyList<IFormLinkGetter<INavigationMeshGetter>> PreferredLinks { get; }
         IReadOnlyList<ILinkedDoorGetter> LinkedDoors { get; }
         IIslandDataGetter? Island { get; }
         Int32 Unknown2 { get; }
@@ -1186,8 +1187,8 @@ namespace Mutagen.Bethesda.Fallout4
         Unknown = 1,
         Point = 2,
         UnknownFloat = 3,
-        MergedTo = 4,
-        PreferredMerges = 5,
+        StandardLinks = 4,
+        PreferredLinks = 5,
         LinkedDoors = 6,
         Island = 7,
         Unknown2 = 8,
@@ -1281,11 +1282,11 @@ namespace Mutagen.Bethesda.Fallout4
             item.Unknown = default(Int32);
             item.Point = default(P3Float);
             item.UnknownFloat = default(Single);
-            item.MergedTo.Clear();
-            item.PreferredMerges.Clear();
+            item.StandardLinks.Clear();
+            item.PreferredLinks.Clear();
             item.LinkedDoors.Clear();
             item.Island = null;
-            item.Unknown2 = default(Int32);
+            item.Unknown2 = NavigationMapInfo.Unknown2Default;
             item.Parent.Clear();
         }
         
@@ -1293,8 +1294,8 @@ namespace Mutagen.Bethesda.Fallout4
         public void RemapLinks(INavigationMapInfo obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
             obj.NavigationMesh.Relink(mapping);
-            obj.MergedTo.RemapLinks(mapping);
-            obj.PreferredMerges.RemapLinks(mapping);
+            obj.StandardLinks.RemapLinks(mapping);
+            obj.PreferredLinks.RemapLinks(mapping);
             obj.LinkedDoors.RemapLinks(mapping);
             obj.Parent.RemapLinks(mapping);
         }
@@ -1349,12 +1350,12 @@ namespace Mutagen.Bethesda.Fallout4
             ret.Unknown = item.Unknown == rhs.Unknown;
             ret.Point = item.Point.Equals(rhs.Point);
             ret.UnknownFloat = item.UnknownFloat.EqualsWithin(rhs.UnknownFloat);
-            ret.MergedTo = item.MergedTo.CollectionEqualsHelper(
-                rhs.MergedTo,
+            ret.StandardLinks = item.StandardLinks.CollectionEqualsHelper(
+                rhs.StandardLinks,
                 (l, r) => object.Equals(l, r),
                 include);
-            ret.PreferredMerges = item.PreferredMerges.CollectionEqualsHelper(
-                rhs.PreferredMerges,
+            ret.PreferredLinks = item.PreferredLinks.CollectionEqualsHelper(
+                rhs.PreferredLinks,
                 (l, r) => object.Equals(l, r),
                 include);
             ret.LinkedDoors = item.LinkedDoors.CollectionEqualsHelper(
@@ -1428,12 +1429,12 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 sb.AppendItem(item.UnknownFloat, "UnknownFloat");
             }
-            if (printMask?.MergedTo?.Overall ?? true)
+            if (printMask?.StandardLinks?.Overall ?? true)
             {
-                sb.AppendLine("MergedTo =>");
+                sb.AppendLine("StandardLinks =>");
                 using (sb.Brace())
                 {
-                    foreach (var subItem in item.MergedTo)
+                    foreach (var subItem in item.StandardLinks)
                     {
                         using (sb.Brace())
                         {
@@ -1442,12 +1443,12 @@ namespace Mutagen.Bethesda.Fallout4
                     }
                 }
             }
-            if (printMask?.PreferredMerges?.Overall ?? true)
+            if (printMask?.PreferredLinks?.Overall ?? true)
             {
-                sb.AppendLine("PreferredMerges =>");
+                sb.AppendLine("PreferredLinks =>");
                 using (sb.Brace())
                 {
-                    foreach (var subItem in item.PreferredMerges)
+                    foreach (var subItem in item.PreferredLinks)
                     {
                         using (sb.Brace())
                         {
@@ -1508,13 +1509,13 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 if (!lhs.UnknownFloat.EqualsWithin(rhs.UnknownFloat)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.MergedTo) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.StandardLinks) ?? true))
             {
-                if (!lhs.MergedTo.SequenceEqual(rhs.MergedTo, (l, r) => object.Equals(l, r))) return false;
+                if (!lhs.StandardLinks.SequenceEqual(rhs.StandardLinks, (l, r) => object.Equals(l, r))) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.PreferredMerges) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.PreferredLinks) ?? true))
             {
-                if (!lhs.PreferredMerges.SequenceEqual(rhs.PreferredMerges, (l, r) => object.Equals(l, r))) return false;
+                if (!lhs.PreferredLinks.SequenceEqual(rhs.PreferredLinks, (l, r) => object.Equals(l, r))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.LinkedDoors) ?? true))
             {
@@ -1550,11 +1551,11 @@ namespace Mutagen.Bethesda.Fallout4
             hash.Add(item.Unknown);
             hash.Add(item.Point);
             hash.Add(item.UnknownFloat);
-            foreach (var subItem in item.MergedTo)
+            foreach (var subItem in item.StandardLinks)
             {
                 hash.Add(subItem);
             }
-            foreach (var subItem in item.PreferredMerges)
+            foreach (var subItem in item.PreferredLinks)
             {
                 hash.Add(subItem);
             }
@@ -1583,11 +1584,11 @@ namespace Mutagen.Bethesda.Fallout4
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(INavigationMapInfoGetter obj, bool iterateNestedRecords = true)
         {
             yield return FormLinkInformation.Factory(obj.NavigationMesh);
-            foreach (var item in obj.MergedTo)
+            foreach (var item in obj.StandardLinks)
             {
                 yield return FormLinkInformation.Factory(item);
             }
-            foreach (var item in obj.PreferredMerges)
+            foreach (var item in obj.PreferredLinks)
             {
                 yield return FormLinkInformation.Factory(item);
             }
@@ -1636,13 +1637,13 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.UnknownFloat = rhs.UnknownFloat;
             }
-            if ((copyMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.MergedTo) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.StandardLinks) ?? true))
             {
-                errorMask?.PushIndex((int)NavigationMapInfo_FieldIndex.MergedTo);
+                errorMask?.PushIndex((int)NavigationMapInfo_FieldIndex.StandardLinks);
                 try
                 {
-                    item.MergedTo.SetTo(
-                        rhs.MergedTo
+                    item.StandardLinks.SetTo(
+                        rhs.StandardLinks
                             .Select(b => (IFormLinkGetter<INavigationMeshGetter>)new FormLink<INavigationMeshGetter>(b.FormKey)));
                 }
                 catch (Exception ex)
@@ -1655,13 +1656,13 @@ namespace Mutagen.Bethesda.Fallout4
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.PreferredMerges) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.PreferredLinks) ?? true))
             {
-                errorMask?.PushIndex((int)NavigationMapInfo_FieldIndex.PreferredMerges);
+                errorMask?.PushIndex((int)NavigationMapInfo_FieldIndex.PreferredLinks);
                 try
                 {
-                    item.PreferredMerges.SetTo(
-                        rhs.PreferredMerges
+                    item.PreferredLinks.SetTo(
+                        rhs.PreferredLinks
                             .Select(b => (IFormLinkGetter<INavigationMeshGetter>)new FormLink<INavigationMeshGetter>(b.FormKey)));
                 }
                 catch (Exception ex)
@@ -1877,7 +1878,9 @@ namespace Mutagen.Bethesda.Fallout4
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.NavigationMesh);
-            writer.Write(item.Unknown);
+            NavigationMapInfoBinaryWriteTranslation.WriteBinaryUnknown(
+                writer: writer,
+                item: item);
             P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.Point);
@@ -1886,7 +1889,7 @@ namespace Mutagen.Bethesda.Fallout4
                 item: item.UnknownFloat);
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<INavigationMeshGetter>>.Instance.Write(
                 writer: writer,
-                items: item.MergedTo,
+                items: item.StandardLinks,
                 countLengthLength: 4,
                 transl: (MutagenWriter subWriter, IFormLinkGetter<INavigationMeshGetter> subItem, TypedWriteParams conv) =>
                 {
@@ -1896,7 +1899,7 @@ namespace Mutagen.Bethesda.Fallout4
                 });
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<INavigationMeshGetter>>.Instance.Write(
                 writer: writer,
-                items: item.PreferredMerges,
+                items: item.PreferredLinks,
                 countLengthLength: 4,
                 transl: (MutagenWriter subWriter, IFormLinkGetter<INavigationMeshGetter> subItem, TypedWriteParams conv) =>
                 {
@@ -1921,6 +1924,19 @@ namespace Mutagen.Bethesda.Fallout4
                 item: item);
             writer.Write(item.Unknown2);
             NavigationMapInfoBinaryWriteTranslation.WriteBinaryParent(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryUnknownCustom(
+            MutagenWriter writer,
+            INavigationMapInfoGetter item);
+
+        public static void WriteBinaryUnknown(
+            MutagenWriter writer,
+            INavigationMapInfoGetter item)
+        {
+            WriteBinaryUnknownCustom(
                 writer: writer,
                 item: item);
         }
@@ -1992,8 +2008,10 @@ namespace Mutagen.Bethesda.Fallout4
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NavigationMesh");
             item.NavigationMesh.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
-            item.Unknown = frame.ReadInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Unknown");
+            NavigationMapInfoBinaryCreateTranslation.FillBinaryUnknownCustom(
+                frame: frame,
+                item: item);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Point");
             item.Point = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
@@ -2001,15 +2019,15 @@ namespace Mutagen.Bethesda.Fallout4
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownFloat");
             item.UnknownFloat = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "MergedTo");
-            item.MergedTo.SetTo(
+            if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "StandardLinks");
+            item.StandardLinks.SetTo(
                 Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<INavigationMeshGetter>>.Instance.Parse(
                     amount: ValuePositionRecorder.Counted(frame, checked((int)frame.ReadUInt32()), 4),
                     reader: frame,
                     transl: FormLinkBinaryTranslation.Instance.Parse));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "PreferredMerges");
-            item.PreferredMerges.SetTo(
+            if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "PreferredLinks");
+            item.PreferredLinks.SetTo(
                 Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<INavigationMeshGetter>>.Instance.Parse(
                     amount: ValuePositionRecorder.Counted(frame, checked((int)frame.ReadUInt32()), 4),
                     reader: frame,
@@ -2037,6 +2055,10 @@ namespace Mutagen.Bethesda.Fallout4
                 item: item);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
+
+        public static partial void FillBinaryUnknownCustom(
+            MutagenFrame frame,
+            INavigationMapInfo item);
 
         public static partial void FillBinaryIslandCustom(
             MutagenFrame frame,
@@ -2114,16 +2136,16 @@ namespace Mutagen.Bethesda.Fallout4
         public Int32 Unknown => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x4, 0x4));
         public P3Float Point => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x8, 0xC));
         public Single UnknownFloat => _structData.Slice(0x14, 0x4).Float();
-        #region MergedTo
-        public IReadOnlyList<IFormLinkGetter<INavigationMeshGetter>> MergedTo => BinaryOverlayList.FactoryByCountLength<IFormLinkGetter<INavigationMeshGetter>>(_structData.Slice(0x18), _package, 4, countLength: 4, (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<INavigationMeshGetter>(p, s));
-        protected int MergedToEndingPos;
+        #region StandardLinks
+        public IReadOnlyList<IFormLinkGetter<INavigationMeshGetter>> StandardLinks => BinaryOverlayList.FactoryByCountLength<IFormLinkGetter<INavigationMeshGetter>>(_structData.Slice(0x18), _package, 4, countLength: 4, (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<INavigationMeshGetter>(p, s));
+        protected int StandardLinksEndingPos;
         #endregion
-        #region PreferredMerges
-        public IReadOnlyList<IFormLinkGetter<INavigationMeshGetter>> PreferredMerges => BinaryOverlayList.FactoryByCountLength<IFormLinkGetter<INavigationMeshGetter>>(_structData.Slice(MergedToEndingPos), _package, 4, countLength: 4, (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<INavigationMeshGetter>(p, s));
-        protected int PreferredMergesEndingPos;
+        #region PreferredLinks
+        public IReadOnlyList<IFormLinkGetter<INavigationMeshGetter>> PreferredLinks => BinaryOverlayList.FactoryByCountLength<IFormLinkGetter<INavigationMeshGetter>>(_structData.Slice(StandardLinksEndingPos), _package, 4, countLength: 4, (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<INavigationMeshGetter>(p, s));
+        protected int PreferredLinksEndingPos;
         #endregion
         #region LinkedDoors
-        public IReadOnlyList<ILinkedDoorGetter> LinkedDoors => BinaryOverlayList.FactoryByCountLength<ILinkedDoorGetter>(_structData.Slice(PreferredMergesEndingPos), _package, 8, countLength: 4, (s, p) => LinkedDoorBinaryOverlay.LinkedDoorFactory(s, p));
+        public IReadOnlyList<ILinkedDoorGetter> LinkedDoors => BinaryOverlayList.FactoryByCountLength<ILinkedDoorGetter>(_structData.Slice(PreferredLinksEndingPos), _package, 8, countLength: 4, (s, p) => LinkedDoorBinaryOverlay.LinkedDoorFactory(s, p));
         protected int LinkedDoorsEndingPos;
         #endregion
         #region Island
@@ -2159,9 +2181,9 @@ namespace Mutagen.Bethesda.Fallout4
             NavigationMapInfoBinaryOverlay ret,
             BinaryOverlayFactoryPackage package)
         {
-            ret.MergedToEndingPos = 0x18 + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(0x18)) * 4 + 4;
-            ret.PreferredMergesEndingPos = ret.MergedToEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.MergedToEndingPos)) * 4 + 4;
-            ret.LinkedDoorsEndingPos = ret.PreferredMergesEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.PreferredMergesEndingPos)) * 8 + 4;
+            ret.StandardLinksEndingPos = 0x18 + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(0x18)) * 4 + 4;
+            ret.PreferredLinksEndingPos = ret.StandardLinksEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.StandardLinksEndingPos)) * 4 + 4;
+            ret.LinkedDoorsEndingPos = ret.PreferredLinksEndingPos + BinaryPrimitives.ReadInt32LittleEndian(ret._structData.Slice(ret.PreferredLinksEndingPos)) * 8 + 4;
             ret.CustomIslandEndPos();
             ret.CustomParentEndPos();
         }

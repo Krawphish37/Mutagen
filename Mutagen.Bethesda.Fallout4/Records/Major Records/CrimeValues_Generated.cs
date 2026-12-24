@@ -52,10 +52,12 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
 
         #region Arrest
-        public Boolean Arrest { get; set; } = default(Boolean);
+        public static readonly Boolean ArrestDefault = true;
+        public Boolean Arrest { get; set; } = ArrestDefault;
         #endregion
         #region AttackOnSight
-        public Boolean AttackOnSight { get; set; } = default(Boolean);
+        public static readonly Boolean AttackOnSightDefault = true;
+        public Boolean AttackOnSight { get; set; } = AttackOnSightDefault;
         #endregion
         #region Murder
         public UInt16 Murder { get; set; } = default(UInt16);
@@ -1079,8 +1081,8 @@ namespace Mutagen.Bethesda.Fallout4
         {
             ClearPartial();
             item.Versioning = default(CrimeValues.VersioningBreaks);
-            item.Arrest = default(Boolean);
-            item.AttackOnSight = default(Boolean);
+            item.Arrest = CrimeValues.ArrestDefault;
+            item.AttackOnSight = CrimeValues.AttackOnSightDefault;
             item.Murder = default(UInt16);
             item.Assault = default(UInt16);
             item.Trespass = default(UInt16);

@@ -1041,13 +1041,13 @@ namespace Mutagen.Bethesda.Skyrim
             MutagenWriter writer,
             TypedWriteParams translationParams)
         {
-            FormLinkBinaryTranslation.Instance.WriteNullable(
+            FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.Sound,
                 header: translationParams.ConvertToCustom(RecordTypes.CSDI));
-            ByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+            ByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.SoundChance,
+                item: item.SoundChance ?? 100,
                 header: translationParams.ConvertToCustom(RecordTypes.CSDC));
         }
 

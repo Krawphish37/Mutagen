@@ -51,11 +51,11 @@ namespace Mutagen.Bethesda.Fallout4
         partial void CustomCtor();
         #endregion
 
-        #region Cover
-        public UInt16 Cover { get; set; } = default(UInt16);
+        #region TriangleEdge
+        public UInt16 TriangleEdge { get; set; } = default(UInt16);
         #endregion
-        #region Triangle
-        public UInt16 Triangle { get; set; } = default(UInt16);
+        #region CoverIndex
+        public UInt16 CoverIndex { get; set; } = default(UInt16);
         #endregion
 
         #region To String
@@ -96,16 +96,16 @@ namespace Mutagen.Bethesda.Fallout4
             #region Ctors
             public Mask(TItem initialValue)
             {
-                this.Cover = initialValue;
-                this.Triangle = initialValue;
+                this.TriangleEdge = initialValue;
+                this.CoverIndex = initialValue;
             }
 
             public Mask(
-                TItem Cover,
-                TItem Triangle)
+                TItem TriangleEdge,
+                TItem CoverIndex)
             {
-                this.Cover = Cover;
-                this.Triangle = Triangle;
+                this.TriangleEdge = TriangleEdge;
+                this.CoverIndex = CoverIndex;
             }
 
             #pragma warning disable CS8618
@@ -117,8 +117,8 @@ namespace Mutagen.Bethesda.Fallout4
             #endregion
 
             #region Members
-            public TItem Cover;
-            public TItem Triangle;
+            public TItem TriangleEdge;
+            public TItem CoverIndex;
             #endregion
 
             #region Equals
@@ -131,15 +131,15 @@ namespace Mutagen.Bethesda.Fallout4
             public bool Equals(Mask<TItem>? rhs)
             {
                 if (rhs == null) return false;
-                if (!object.Equals(this.Cover, rhs.Cover)) return false;
-                if (!object.Equals(this.Triangle, rhs.Triangle)) return false;
+                if (!object.Equals(this.TriangleEdge, rhs.TriangleEdge)) return false;
+                if (!object.Equals(this.CoverIndex, rhs.CoverIndex)) return false;
                 return true;
             }
             public override int GetHashCode()
             {
                 var hash = new HashCode();
-                hash.Add(this.Cover);
-                hash.Add(this.Triangle);
+                hash.Add(this.TriangleEdge);
+                hash.Add(this.CoverIndex);
                 return hash.ToHashCode();
             }
 
@@ -148,8 +148,8 @@ namespace Mutagen.Bethesda.Fallout4
             #region All
             public bool All(Func<TItem, bool> eval)
             {
-                if (!eval(this.Cover)) return false;
-                if (!eval(this.Triangle)) return false;
+                if (!eval(this.TriangleEdge)) return false;
+                if (!eval(this.CoverIndex)) return false;
                 return true;
             }
             #endregion
@@ -157,8 +157,8 @@ namespace Mutagen.Bethesda.Fallout4
             #region Any
             public bool Any(Func<TItem, bool> eval)
             {
-                if (eval(this.Cover)) return true;
-                if (eval(this.Triangle)) return true;
+                if (eval(this.TriangleEdge)) return true;
+                if (eval(this.CoverIndex)) return true;
                 return false;
             }
             #endregion
@@ -173,8 +173,8 @@ namespace Mutagen.Bethesda.Fallout4
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
-                obj.Cover = eval(this.Cover);
-                obj.Triangle = eval(this.Triangle);
+                obj.TriangleEdge = eval(this.TriangleEdge);
+                obj.CoverIndex = eval(this.CoverIndex);
             }
             #endregion
 
@@ -193,13 +193,13 @@ namespace Mutagen.Bethesda.Fallout4
                 sb.AppendLine($"{nameof(NavmeshCoverTriangleMap.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
-                    if (printMask?.Cover ?? true)
+                    if (printMask?.TriangleEdge ?? true)
                     {
-                        sb.AppendItem(Cover, "Cover");
+                        sb.AppendItem(TriangleEdge, "TriangleEdge");
                     }
-                    if (printMask?.Triangle ?? true)
+                    if (printMask?.CoverIndex ?? true)
                     {
-                        sb.AppendItem(Triangle, "Triangle");
+                        sb.AppendItem(CoverIndex, "CoverIndex");
                     }
                 }
             }
@@ -225,8 +225,8 @@ namespace Mutagen.Bethesda.Fallout4
                     return _warnings;
                 }
             }
-            public Exception? Cover;
-            public Exception? Triangle;
+            public Exception? TriangleEdge;
+            public Exception? CoverIndex;
             #endregion
 
             #region IErrorMask
@@ -235,10 +235,10 @@ namespace Mutagen.Bethesda.Fallout4
                 NavmeshCoverTriangleMap_FieldIndex enu = (NavmeshCoverTriangleMap_FieldIndex)index;
                 switch (enu)
                 {
-                    case NavmeshCoverTriangleMap_FieldIndex.Cover:
-                        return Cover;
-                    case NavmeshCoverTriangleMap_FieldIndex.Triangle:
-                        return Triangle;
+                    case NavmeshCoverTriangleMap_FieldIndex.TriangleEdge:
+                        return TriangleEdge;
+                    case NavmeshCoverTriangleMap_FieldIndex.CoverIndex:
+                        return CoverIndex;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
                 }
@@ -249,11 +249,11 @@ namespace Mutagen.Bethesda.Fallout4
                 NavmeshCoverTriangleMap_FieldIndex enu = (NavmeshCoverTriangleMap_FieldIndex)index;
                 switch (enu)
                 {
-                    case NavmeshCoverTriangleMap_FieldIndex.Cover:
-                        this.Cover = ex;
+                    case NavmeshCoverTriangleMap_FieldIndex.TriangleEdge:
+                        this.TriangleEdge = ex;
                         break;
-                    case NavmeshCoverTriangleMap_FieldIndex.Triangle:
-                        this.Triangle = ex;
+                    case NavmeshCoverTriangleMap_FieldIndex.CoverIndex:
+                        this.CoverIndex = ex;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -265,11 +265,11 @@ namespace Mutagen.Bethesda.Fallout4
                 NavmeshCoverTriangleMap_FieldIndex enu = (NavmeshCoverTriangleMap_FieldIndex)index;
                 switch (enu)
                 {
-                    case NavmeshCoverTriangleMap_FieldIndex.Cover:
-                        this.Cover = (Exception?)obj;
+                    case NavmeshCoverTriangleMap_FieldIndex.TriangleEdge:
+                        this.TriangleEdge = (Exception?)obj;
                         break;
-                    case NavmeshCoverTriangleMap_FieldIndex.Triangle:
-                        this.Triangle = (Exception?)obj;
+                    case NavmeshCoverTriangleMap_FieldIndex.CoverIndex:
+                        this.CoverIndex = (Exception?)obj;
                         break;
                     default:
                         throw new ArgumentException($"Index is out of range: {index}");
@@ -279,8 +279,8 @@ namespace Mutagen.Bethesda.Fallout4
             public bool IsInError()
             {
                 if (Overall != null) return true;
-                if (Cover != null) return true;
-                if (Triangle != null) return true;
+                if (TriangleEdge != null) return true;
+                if (CoverIndex != null) return true;
                 return false;
             }
             #endregion
@@ -307,10 +307,10 @@ namespace Mutagen.Bethesda.Fallout4
             protected void PrintFillInternal(StructuredStringBuilder sb)
             {
                 {
-                    sb.AppendItem(Cover, "Cover");
+                    sb.AppendItem(TriangleEdge, "TriangleEdge");
                 }
                 {
-                    sb.AppendItem(Triangle, "Triangle");
+                    sb.AppendItem(CoverIndex, "CoverIndex");
                 }
             }
             #endregion
@@ -320,8 +320,8 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
-                ret.Cover = this.Cover.Combine(rhs.Cover);
-                ret.Triangle = this.Triangle.Combine(rhs.Triangle);
+                ret.TriangleEdge = this.TriangleEdge.Combine(rhs.TriangleEdge);
+                ret.CoverIndex = this.CoverIndex.Combine(rhs.CoverIndex);
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -345,8 +345,8 @@ namespace Mutagen.Bethesda.Fallout4
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
-            public bool Cover;
-            public bool Triangle;
+            public bool TriangleEdge;
+            public bool CoverIndex;
             #endregion
 
             #region Ctors
@@ -356,8 +356,8 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
-                this.Cover = defaultOn;
-                this.Triangle = defaultOn;
+                this.TriangleEdge = defaultOn;
+                this.CoverIndex = defaultOn;
             }
 
             #endregion
@@ -373,8 +373,8 @@ namespace Mutagen.Bethesda.Fallout4
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((Cover, null));
-                ret.Add((Triangle, null));
+                ret.Add((TriangleEdge, null));
+                ret.Add((CoverIndex, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -447,8 +447,8 @@ namespace Mutagen.Bethesda.Fallout4
         ILoquiObjectSetter<INavmeshCoverTriangleMap>,
         INavmeshCoverTriangleMapGetter
     {
-        new UInt16 Cover { get; set; }
-        new UInt16 Triangle { get; set; }
+        new UInt16 TriangleEdge { get; set; }
+        new UInt16 CoverIndex { get; set; }
     }
 
     public partial interface INavmeshCoverTriangleMapGetter :
@@ -463,8 +463,8 @@ namespace Mutagen.Bethesda.Fallout4
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => NavmeshCoverTriangleMap_Registration.Instance;
-        UInt16 Cover { get; }
-        UInt16 Triangle { get; }
+        UInt16 TriangleEdge { get; }
+        UInt16 CoverIndex { get; }
 
     }
 
@@ -634,8 +634,8 @@ namespace Mutagen.Bethesda.Fallout4
     #region Field Index
     internal enum NavmeshCoverTriangleMap_FieldIndex
     {
-        Cover = 0,
-        Triangle = 1,
+        TriangleEdge = 0,
+        CoverIndex = 1,
     }
     #endregion
 
@@ -714,8 +714,8 @@ namespace Mutagen.Bethesda.Fallout4
         public void Clear(INavmeshCoverTriangleMap item)
         {
             ClearPartial();
-            item.Cover = default(UInt16);
-            item.Triangle = default(UInt16);
+            item.TriangleEdge = default(UInt16);
+            item.CoverIndex = default(UInt16);
         }
         
         #region Mutagen
@@ -765,8 +765,8 @@ namespace Mutagen.Bethesda.Fallout4
             NavmeshCoverTriangleMap.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.Cover = item.Cover == rhs.Cover;
-            ret.Triangle = item.Triangle == rhs.Triangle;
+            ret.TriangleEdge = item.TriangleEdge == rhs.TriangleEdge;
+            ret.CoverIndex = item.CoverIndex == rhs.CoverIndex;
         }
         
         public string Print(
@@ -811,13 +811,13 @@ namespace Mutagen.Bethesda.Fallout4
             StructuredStringBuilder sb,
             NavmeshCoverTriangleMap.Mask<bool>? printMask = null)
         {
-            if (printMask?.Cover ?? true)
+            if (printMask?.TriangleEdge ?? true)
             {
-                sb.AppendItem(item.Cover, "Cover");
+                sb.AppendItem(item.TriangleEdge, "TriangleEdge");
             }
-            if (printMask?.Triangle ?? true)
+            if (printMask?.CoverIndex ?? true)
             {
-                sb.AppendItem(item.Triangle, "Triangle");
+                sb.AppendItem(item.CoverIndex, "CoverIndex");
             }
         }
         
@@ -828,13 +828,13 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
-            if ((equalsMask?.GetShouldTranslate((int)NavmeshCoverTriangleMap_FieldIndex.Cover) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NavmeshCoverTriangleMap_FieldIndex.TriangleEdge) ?? true))
             {
-                if (lhs.Cover != rhs.Cover) return false;
+                if (lhs.TriangleEdge != rhs.TriangleEdge) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NavmeshCoverTriangleMap_FieldIndex.Triangle) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NavmeshCoverTriangleMap_FieldIndex.CoverIndex) ?? true))
             {
-                if (lhs.Triangle != rhs.Triangle) return false;
+                if (lhs.CoverIndex != rhs.CoverIndex) return false;
             }
             return true;
         }
@@ -842,8 +842,8 @@ namespace Mutagen.Bethesda.Fallout4
         public virtual int GetHashCode(INavmeshCoverTriangleMapGetter item)
         {
             var hash = new HashCode();
-            hash.Add(item.Cover);
-            hash.Add(item.Triangle);
+            hash.Add(item.TriangleEdge);
+            hash.Add(item.CoverIndex);
             return hash.ToHashCode();
         }
         
@@ -876,13 +876,13 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
-            if ((copyMask?.GetShouldTranslate((int)NavmeshCoverTriangleMap_FieldIndex.Cover) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NavmeshCoverTriangleMap_FieldIndex.TriangleEdge) ?? true))
             {
-                item.Cover = rhs.Cover;
+                item.TriangleEdge = rhs.TriangleEdge;
             }
-            if ((copyMask?.GetShouldTranslate((int)NavmeshCoverTriangleMap_FieldIndex.Triangle) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NavmeshCoverTriangleMap_FieldIndex.CoverIndex) ?? true))
             {
-                item.Triangle = rhs.Triangle;
+                item.CoverIndex = rhs.CoverIndex;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1006,8 +1006,8 @@ namespace Mutagen.Bethesda.Fallout4
             INavmeshCoverTriangleMapGetter item,
             MutagenWriter writer)
         {
-            writer.Write(item.Cover);
-            writer.Write(item.Triangle);
+            writer.Write(item.TriangleEdge);
+            writer.Write(item.CoverIndex);
         }
 
         public void Write(
@@ -1041,11 +1041,11 @@ namespace Mutagen.Bethesda.Fallout4
             INavmeshCoverTriangleMap item,
             MutagenFrame frame)
         {
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Cover");
-            item.Cover = frame.ReadUInt16();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "TriangleEdge");
+            item.TriangleEdge = frame.ReadUInt16();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Triangle");
-            item.Triangle = frame.ReadUInt16();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CoverIndex");
+            item.CoverIndex = frame.ReadUInt16();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1112,8 +1112,8 @@ namespace Mutagen.Bethesda.Fallout4
                 translationParams: translationParams);
         }
 
-        public UInt16 Cover => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x0, 0x2));
-        public UInt16 Triangle => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x2, 0x2));
+        public UInt16 TriangleEdge => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x0, 0x2));
+        public UInt16 CoverIndex => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x2, 0x2));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

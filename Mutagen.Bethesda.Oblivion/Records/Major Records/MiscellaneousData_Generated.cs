@@ -15,6 +15,7 @@ using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
+using Mutagen.Bethesda.Plugins.Cache;
 using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Plugins.Internals;
 using Mutagen.Bethesda.Plugins.Meta;
@@ -51,8 +52,15 @@ namespace Mutagen.Bethesda.Oblivion
         partial void CustomCtor();
         #endregion
 
-        #region Value
-        public Int32 Value { get; set; } = default(Int32);
+        #region ActorValueItem
+        private readonly IFormLink<IMiscellaneousGetter> _ActorValueItem = new FormLink<IMiscellaneousGetter>();
+        public IFormLink<IMiscellaneousGetter> ActorValueItem
+        {
+            get => _ActorValueItem;
+            set => _ActorValueItem.SetTo(value);
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IFormLinkGetter<IMiscellaneousGetter> IMiscellaneousDataGetter.ActorValueItem => this.ActorValueItem;
         #endregion
         #region Weight
         public Single Weight { get; set; } = default(Single);
@@ -97,14 +105,17 @@ namespace Mutagen.Bethesda.Oblivion
             public Mask(TItem initialValue)
             {
                 this.Value = initialValue;
+                this.ActorValueItem = initialValue;
                 this.Weight = initialValue;
             }
 
             public Mask(
                 TItem Value,
+                TItem ActorValueItem,
                 TItem Weight)
             {
                 this.Value = Value;
+                this.ActorValueItem = ActorValueItem;
                 this.Weight = Weight;
             }
 
@@ -118,6 +129,7 @@ namespace Mutagen.Bethesda.Oblivion
 
             #region Members
             public TItem Value;
+            public TItem ActorValueItem;
             public TItem Weight;
             #endregion
 
@@ -132,6 +144,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (rhs == null) return false;
                 if (!object.Equals(this.Value, rhs.Value)) return false;
+                if (!object.Equals(this.ActorValueItem, rhs.ActorValueItem)) return false;
                 if (!object.Equals(this.Weight, rhs.Weight)) return false;
                 return true;
             }
@@ -139,6 +152,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 var hash = new HashCode();
                 hash.Add(this.Value);
+                hash.Add(this.ActorValueItem);
                 hash.Add(this.Weight);
                 return hash.ToHashCode();
             }
@@ -149,6 +163,7 @@ namespace Mutagen.Bethesda.Oblivion
             public bool All(Func<TItem, bool> eval)
             {
                 if (!eval(this.Value)) return false;
+                if (!eval(this.ActorValueItem)) return false;
                 if (!eval(this.Weight)) return false;
                 return true;
             }
@@ -158,6 +173,7 @@ namespace Mutagen.Bethesda.Oblivion
             public bool Any(Func<TItem, bool> eval)
             {
                 if (eval(this.Value)) return true;
+                if (eval(this.ActorValueItem)) return true;
                 if (eval(this.Weight)) return true;
                 return false;
             }
@@ -174,6 +190,7 @@ namespace Mutagen.Bethesda.Oblivion
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 obj.Value = eval(this.Value);
+                obj.ActorValueItem = eval(this.ActorValueItem);
                 obj.Weight = eval(this.Weight);
             }
             #endregion
@@ -196,6 +213,10 @@ namespace Mutagen.Bethesda.Oblivion
                     if (printMask?.Value ?? true)
                     {
                         sb.AppendItem(Value, "Value");
+                    }
+                    if (printMask?.ActorValueItem ?? true)
+                    {
+                        sb.AppendItem(ActorValueItem, "ActorValueItem");
                     }
                     if (printMask?.Weight ?? true)
                     {
@@ -226,6 +247,7 @@ namespace Mutagen.Bethesda.Oblivion
                 }
             }
             public Exception? Value;
+            public Exception? ActorValueItem;
             public Exception? Weight;
             #endregion
 
@@ -237,6 +259,8 @@ namespace Mutagen.Bethesda.Oblivion
                 {
                     case MiscellaneousData_FieldIndex.Value:
                         return Value;
+                    case MiscellaneousData_FieldIndex.ActorValueItem:
+                        return ActorValueItem;
                     case MiscellaneousData_FieldIndex.Weight:
                         return Weight;
                     default:
@@ -251,6 +275,9 @@ namespace Mutagen.Bethesda.Oblivion
                 {
                     case MiscellaneousData_FieldIndex.Value:
                         this.Value = ex;
+                        break;
+                    case MiscellaneousData_FieldIndex.ActorValueItem:
+                        this.ActorValueItem = ex;
                         break;
                     case MiscellaneousData_FieldIndex.Weight:
                         this.Weight = ex;
@@ -268,6 +295,9 @@ namespace Mutagen.Bethesda.Oblivion
                     case MiscellaneousData_FieldIndex.Value:
                         this.Value = (Exception?)obj;
                         break;
+                    case MiscellaneousData_FieldIndex.ActorValueItem:
+                        this.ActorValueItem = (Exception?)obj;
+                        break;
                     case MiscellaneousData_FieldIndex.Weight:
                         this.Weight = (Exception?)obj;
                         break;
@@ -280,6 +310,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (Overall != null) return true;
                 if (Value != null) return true;
+                if (ActorValueItem != null) return true;
                 if (Weight != null) return true;
                 return false;
             }
@@ -310,6 +341,9 @@ namespace Mutagen.Bethesda.Oblivion
                     sb.AppendItem(Value, "Value");
                 }
                 {
+                    sb.AppendItem(ActorValueItem, "ActorValueItem");
+                }
+                {
                     sb.AppendItem(Weight, "Weight");
                 }
             }
@@ -321,6 +355,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.Value = this.Value.Combine(rhs.Value);
+                ret.ActorValueItem = this.ActorValueItem.Combine(rhs.ActorValueItem);
                 ret.Weight = this.Weight.Combine(rhs.Weight);
                 return ret;
             }
@@ -346,6 +381,7 @@ namespace Mutagen.Bethesda.Oblivion
             public readonly bool DefaultOn;
             public bool OnOverall;
             public bool Value;
+            public bool ActorValueItem;
             public bool Weight;
             #endregion
 
@@ -357,6 +393,7 @@ namespace Mutagen.Bethesda.Oblivion
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
                 this.Value = defaultOn;
+                this.ActorValueItem = defaultOn;
                 this.Weight = defaultOn;
             }
 
@@ -374,6 +411,7 @@ namespace Mutagen.Bethesda.Oblivion
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((Value, null));
+                ret.Add((ActorValueItem, null));
                 ret.Add((Weight, null));
             }
 
@@ -383,6 +421,11 @@ namespace Mutagen.Bethesda.Oblivion
             }
 
         }
+        #endregion
+
+        #region Mutagen
+        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => MiscellaneousDataCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
+        public void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => MiscellaneousDataSetterCommon.Instance.RemapLinks(this, mapping);
         #endregion
 
         #region Binary Translation
@@ -444,16 +487,19 @@ namespace Mutagen.Bethesda.Oblivion
 
     #region Interface
     public partial interface IMiscellaneousData :
+        IFormLinkContainer,
         ILoquiObjectSetter<IMiscellaneousData>,
         IMiscellaneousDataGetter
     {
         new Int32 Value { get; set; }
+        new IFormLink<IMiscellaneousGetter> ActorValueItem { get; set; }
         new Single Weight { get; set; }
     }
 
     public partial interface IMiscellaneousDataGetter :
         ILoquiObject,
         IBinaryItem,
+        IFormLinkContainerGetter,
         ILoquiObject<IMiscellaneousDataGetter>
     {
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
@@ -464,6 +510,7 @@ namespace Mutagen.Bethesda.Oblivion
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => MiscellaneousData_Registration.Instance;
         Int32 Value { get; }
+        IFormLinkGetter<IMiscellaneousGetter> ActorValueItem { get; }
         Single Weight { get; }
 
     }
@@ -635,7 +682,8 @@ namespace Mutagen.Bethesda.Oblivion
     internal enum MiscellaneousData_FieldIndex
     {
         Value = 0,
-        Weight = 1,
+        ActorValueItem = 1,
+        Weight = 2,
     }
     #endregion
 
@@ -646,9 +694,9 @@ namespace Mutagen.Bethesda.Oblivion
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Oblivion.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 2;
+        public const ushort AdditionalFieldCount = 3;
 
-        public const ushort FieldCount = 2;
+        public const ushort FieldCount = 3;
 
         public static readonly Type MaskType = typeof(MiscellaneousData.Mask<>);
 
@@ -722,12 +770,14 @@ namespace Mutagen.Bethesda.Oblivion
         {
             ClearPartial();
             item.Value = default(Int32);
+            item.ActorValueItem.Clear();
             item.Weight = default(Single);
         }
         
         #region Mutagen
         public void RemapLinks(IMiscellaneousData obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
+            obj.ActorValueItem.Relink(mapping);
         }
         
         #endregion
@@ -777,6 +827,7 @@ namespace Mutagen.Bethesda.Oblivion
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.Value = item.Value == rhs.Value;
+            ret.ActorValueItem = item.ActorValueItem.Equals(rhs.ActorValueItem);
             ret.Weight = item.Weight.EqualsWithin(rhs.Weight);
         }
         
@@ -826,6 +877,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 sb.AppendItem(item.Value, "Value");
             }
+            if (printMask?.ActorValueItem ?? true)
+            {
+                sb.AppendItem(item.ActorValueItem.FormKey, "ActorValueItem");
+            }
             if (printMask?.Weight ?? true)
             {
                 sb.AppendItem(item.Weight, "Weight");
@@ -843,6 +898,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (lhs.Value != rhs.Value) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)MiscellaneousData_FieldIndex.ActorValueItem) ?? true))
+            {
+                if (!lhs.ActorValueItem.Equals(rhs.ActorValueItem)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)MiscellaneousData_FieldIndex.Weight) ?? true))
             {
                 if (!lhs.Weight.EqualsWithin(rhs.Weight)) return false;
@@ -854,6 +913,7 @@ namespace Mutagen.Bethesda.Oblivion
         {
             var hash = new HashCode();
             hash.Add(item.Value);
+            hash.Add(item.ActorValueItem);
             hash.Add(item.Weight);
             return hash.ToHashCode();
         }
@@ -869,6 +929,7 @@ namespace Mutagen.Bethesda.Oblivion
         #region Mutagen
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(IMiscellaneousDataGetter obj, bool iterateNestedRecords = true)
         {
+            yield return FormLinkInformation.Factory(obj.ActorValueItem);
             yield break;
         }
         
@@ -890,6 +951,10 @@ namespace Mutagen.Bethesda.Oblivion
             if ((copyMask?.GetShouldTranslate((int)MiscellaneousData_FieldIndex.Value) ?? true))
             {
                 item.Value = rhs.Value;
+            }
+            if ((copyMask?.GetShouldTranslate((int)MiscellaneousData_FieldIndex.ActorValueItem) ?? true))
+            {
+                item.ActorValueItem.SetTo(rhs.ActorValueItem.FormKey);
             }
             if ((copyMask?.GetShouldTranslate((int)MiscellaneousData_FieldIndex.Weight) ?? true))
             {
@@ -1019,10 +1084,25 @@ namespace Mutagen.Bethesda.Oblivion
             IMiscellaneousDataGetter item,
             MutagenWriter writer)
         {
-            writer.Write(item.Value);
+            MiscellaneousDataBinaryWriteTranslation.WriteBinaryValue(
+                writer: writer,
+                item: item);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.Weight);
+        }
+
+        public static partial void WriteBinaryValueCustom(
+            MutagenWriter writer,
+            IMiscellaneousDataGetter item);
+
+        public static void WriteBinaryValue(
+            MutagenWriter writer,
+            IMiscellaneousDataGetter item)
+        {
+            WriteBinaryValueCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -1063,13 +1143,19 @@ namespace Mutagen.Bethesda.Oblivion
             IMiscellaneousData item,
             MutagenFrame frame)
         {
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Value");
-            item.Value = frame.ReadInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Value");
+            MiscellaneousDataBinaryCreateTranslation.FillBinaryValueCustom(
+                frame: frame,
+                item: item);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Weight");
             item.Weight = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
+
+        public static partial void FillBinaryValueCustom(
+            MutagenFrame frame,
+            IMiscellaneousData item);
 
     }
 
@@ -1120,6 +1206,7 @@ namespace Mutagen.Bethesda.Oblivion
 
         void IPrintable.Print(StructuredStringBuilder sb, string? name) => this.Print(sb, name);
 
+        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => MiscellaneousDataCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         protected object BinaryWriteTranslator => MiscellaneousDataBinaryWriteTranslation.Instance;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -1134,7 +1221,6 @@ namespace Mutagen.Bethesda.Oblivion
                 translationParams: translationParams);
         }
 
-        public Int32 Value => BinaryPrimitives.ReadInt32LittleEndian(_structData.Slice(0x0, 0x4));
         public Single Weight => _structData.Slice(0x4, 0x4).Float();
         partial void CustomFactoryEnd(
             OverlayStream stream,

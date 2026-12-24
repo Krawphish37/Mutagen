@@ -1153,9 +1153,9 @@ namespace Mutagen.Bethesda.Fallout3
             MutagenWriter writer,
             TypedWriteParams translationParams)
         {
-            EnumBinaryTranslation<Creature.SoundType, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+            EnumBinaryTranslation<Creature.SoundType, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
-                item.Type,
+                item.Type ?? default,
                 length: 4,
                 header: translationParams.ConvertToCustom(RecordTypes.CSDT));
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ICreatureSoundItemGetter>.Instance.Write(

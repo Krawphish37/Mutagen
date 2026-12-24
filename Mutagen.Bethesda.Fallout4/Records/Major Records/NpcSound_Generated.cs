@@ -1051,7 +1051,7 @@ namespace Mutagen.Bethesda.Fallout4
                 writer: writer,
                 item: item.Keyword,
                 header: translationParams.ConvertToCustom(RecordTypes.CS2K));
-            FormLinkBinaryTranslation.Instance.WriteNullable(
+            FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.Sound,
                 header: translationParams.ConvertToCustom(RecordTypes.CS2D));

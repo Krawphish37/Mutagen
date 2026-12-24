@@ -1041,9 +1041,9 @@ namespace Mutagen.Bethesda.Skyrim
             MutagenWriter writer,
             TypedWriteParams translationParams)
         {
-            Int32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+            Int32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Number,
+                item: item.Number ?? default,
                 header: translationParams.ConvertToCustom(RecordTypes.INDX));
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,

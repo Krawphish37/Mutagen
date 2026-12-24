@@ -16,6 +16,7 @@ using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
+using Mutagen.Bethesda.Plugins.Cache;
 using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Plugins.Internals;
 using Mutagen.Bethesda.Plugins.Meta;
@@ -54,10 +55,15 @@ namespace Mutagen.Bethesda.Oblivion
         partial void CustomCtor();
         #endregion
 
-        #region Skill
-        public ActorValue? Skill { get; set; }
+        #region ActorValueItem
+        private readonly IFormLink<IMiscellaneousGetter> _ActorValueItem = new FormLink<IMiscellaneousGetter>();
+        public IFormLink<IMiscellaneousGetter> ActorValueItem
+        {
+            get => _ActorValueItem;
+            set => _ActorValueItem.SetTo(value);
+        }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ActorValue? ISkillRecordGetter.Skill => this.Skill;
+        IFormLinkGetter<IMiscellaneousGetter> ISkillRecordGetter.ActorValueItem => this.ActorValueItem;
         #endregion
         #region Description
         public String? Description { get; set; }
@@ -126,6 +132,7 @@ namespace Mutagen.Bethesda.Oblivion
             : base(initialValue)
             {
                 this.Skill = initialValue;
+                this.ActorValueItem = initialValue;
                 this.Description = initialValue;
                 this.Icon = initialValue;
                 this.Data = new MaskItem<TItem, SkillData.Mask<TItem>?>(initialValue, new SkillData.Mask<TItem>(initialValue));
@@ -145,6 +152,7 @@ namespace Mutagen.Bethesda.Oblivion
                 TItem UnknownSubrecordsPlace,
                 TItem OblivionMajorRecordFlags,
                 TItem Skill,
+                TItem ActorValueItem,
                 TItem Description,
                 TItem Icon,
                 TItem Data,
@@ -163,6 +171,7 @@ namespace Mutagen.Bethesda.Oblivion
                 OblivionMajorRecordFlags: OblivionMajorRecordFlags)
             {
                 this.Skill = Skill;
+                this.ActorValueItem = ActorValueItem;
                 this.Description = Description;
                 this.Icon = Icon;
                 this.Data = new MaskItem<TItem, SkillData.Mask<TItem>?>(Data, new SkillData.Mask<TItem>(Data));
@@ -182,6 +191,7 @@ namespace Mutagen.Bethesda.Oblivion
 
             #region Members
             public TItem Skill;
+            public TItem ActorValueItem;
             public TItem Description;
             public TItem Icon;
             public MaskItem<TItem, SkillData.Mask<TItem>?>? Data { get; set; }
@@ -203,6 +213,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (rhs == null) return false;
                 if (!base.Equals(rhs)) return false;
                 if (!object.Equals(this.Skill, rhs.Skill)) return false;
+                if (!object.Equals(this.ActorValueItem, rhs.ActorValueItem)) return false;
                 if (!object.Equals(this.Description, rhs.Description)) return false;
                 if (!object.Equals(this.Icon, rhs.Icon)) return false;
                 if (!object.Equals(this.Data, rhs.Data)) return false;
@@ -216,6 +227,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 var hash = new HashCode();
                 hash.Add(this.Skill);
+                hash.Add(this.ActorValueItem);
                 hash.Add(this.Description);
                 hash.Add(this.Icon);
                 hash.Add(this.Data);
@@ -234,6 +246,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (!base.All(eval)) return false;
                 if (!eval(this.Skill)) return false;
+                if (!eval(this.ActorValueItem)) return false;
                 if (!eval(this.Description)) return false;
                 if (!eval(this.Icon)) return false;
                 if (Data != null)
@@ -254,6 +267,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (base.Any(eval)) return true;
                 if (eval(this.Skill)) return true;
+                if (eval(this.ActorValueItem)) return true;
                 if (eval(this.Description)) return true;
                 if (eval(this.Icon)) return true;
                 if (Data != null)
@@ -281,6 +295,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 base.Translate_InternalFill(obj, eval);
                 obj.Skill = eval(this.Skill);
+                obj.ActorValueItem = eval(this.ActorValueItem);
                 obj.Description = eval(this.Description);
                 obj.Icon = eval(this.Icon);
                 obj.Data = this.Data == null ? null : new MaskItem<R, SkillData.Mask<R>?>(eval(this.Data.Overall), this.Data.Specific?.Translate(eval));
@@ -309,6 +324,10 @@ namespace Mutagen.Bethesda.Oblivion
                     if (printMask?.Skill ?? true)
                     {
                         sb.AppendItem(Skill, "Skill");
+                    }
+                    if (printMask?.ActorValueItem ?? true)
+                    {
+                        sb.AppendItem(ActorValueItem, "ActorValueItem");
                     }
                     if (printMask?.Description ?? true)
                     {
@@ -350,6 +369,7 @@ namespace Mutagen.Bethesda.Oblivion
         {
             #region Members
             public Exception? Skill;
+            public Exception? ActorValueItem;
             public Exception? Description;
             public Exception? Icon;
             public MaskItem<Exception?, SkillData.ErrorMask?>? Data;
@@ -367,6 +387,8 @@ namespace Mutagen.Bethesda.Oblivion
                 {
                     case SkillRecord_FieldIndex.Skill:
                         return Skill;
+                    case SkillRecord_FieldIndex.ActorValueItem:
+                        return ActorValueItem;
                     case SkillRecord_FieldIndex.Description:
                         return Description;
                     case SkillRecord_FieldIndex.Icon:
@@ -393,6 +415,9 @@ namespace Mutagen.Bethesda.Oblivion
                 {
                     case SkillRecord_FieldIndex.Skill:
                         this.Skill = ex;
+                        break;
+                    case SkillRecord_FieldIndex.ActorValueItem:
+                        this.ActorValueItem = ex;
                         break;
                     case SkillRecord_FieldIndex.Description:
                         this.Description = ex;
@@ -429,6 +454,9 @@ namespace Mutagen.Bethesda.Oblivion
                     case SkillRecord_FieldIndex.Skill:
                         this.Skill = (Exception?)obj;
                         break;
+                    case SkillRecord_FieldIndex.ActorValueItem:
+                        this.ActorValueItem = (Exception?)obj;
+                        break;
                     case SkillRecord_FieldIndex.Description:
                         this.Description = (Exception?)obj;
                         break;
@@ -460,6 +488,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (Overall != null) return true;
                 if (Skill != null) return true;
+                if (ActorValueItem != null) return true;
                 if (Description != null) return true;
                 if (Icon != null) return true;
                 if (Data != null) return true;
@@ -497,6 +526,9 @@ namespace Mutagen.Bethesda.Oblivion
                     sb.AppendItem(Skill, "Skill");
                 }
                 {
+                    sb.AppendItem(ActorValueItem, "ActorValueItem");
+                }
+                {
                     sb.AppendItem(Description, "Description");
                 }
                 {
@@ -524,6 +556,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.Skill = this.Skill.Combine(rhs.Skill);
+                ret.ActorValueItem = this.ActorValueItem.Combine(rhs.ActorValueItem);
                 ret.Description = this.Description.Combine(rhs.Description);
                 ret.Icon = this.Icon.Combine(rhs.Icon);
                 ret.Data = this.Data.Combine(rhs.Data, (l, r) => l.Combine(r));
@@ -554,6 +587,7 @@ namespace Mutagen.Bethesda.Oblivion
         {
             #region Members
             public bool Skill;
+            public bool ActorValueItem;
             public bool Description;
             public bool Icon;
             public SkillData.TranslationMask? Data;
@@ -570,6 +604,7 @@ namespace Mutagen.Bethesda.Oblivion
                 : base(defaultOn, onOverall)
             {
                 this.Skill = defaultOn;
+                this.ActorValueItem = defaultOn;
                 this.Description = defaultOn;
                 this.Icon = defaultOn;
                 this.ApprenticeText = defaultOn;
@@ -584,6 +619,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 base.GetCrystal(ret);
                 ret.Add((Skill, null));
+                ret.Add((ActorValueItem, null));
                 ret.Add((Description, null));
                 ret.Add((Icon, null));
                 ret.Add((Data != null ? Data.OnOverall : DefaultOn, Data?.GetCrystal()));
@@ -603,6 +639,8 @@ namespace Mutagen.Bethesda.Oblivion
 
         #region Mutagen
         public static readonly RecordType GrupRecordType = SkillRecord_Registration.TriggeringRecordType;
+        public override IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => SkillRecordCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
+        public override void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => SkillRecordSetterCommon.Instance.RemapLinks(this, mapping);
         public SkillRecord(
             FormKey formKey,
             OblivionRelease gameRelease)
@@ -720,11 +758,13 @@ namespace Mutagen.Bethesda.Oblivion
 
     #region Interface
     public partial interface ISkillRecord :
+        IFormLinkContainer,
         ILoquiObjectSetter<ISkillRecordInternal>,
         IOblivionMajorRecordInternal,
         ISkillRecordGetter
     {
         new ActorValue? Skill { get; set; }
+        new IFormLink<IMiscellaneousGetter> ActorValueItem { get; set; }
         new String? Description { get; set; }
         new String? Icon { get; set; }
         new SkillData? Data { get; set; }
@@ -745,11 +785,13 @@ namespace Mutagen.Bethesda.Oblivion
     public partial interface ISkillRecordGetter :
         IOblivionMajorRecordGetter,
         IBinaryItem,
+        IFormLinkContainerGetter,
         ILoquiObject<ISkillRecordGetter>,
         IMapsToGetter<ISkillRecordGetter>
     {
         static new ILoquiRegistration StaticRegistration => SkillRecord_Registration.Instance;
         ActorValue? Skill { get; }
+        IFormLinkGetter<IMiscellaneousGetter> ActorValueItem { get; }
         String? Description { get; }
         String? Icon { get; }
         ISkillDataGetter? Data { get; }
@@ -935,13 +977,14 @@ namespace Mutagen.Bethesda.Oblivion
         UnknownSubrecordsPlace = 6,
         OblivionMajorRecordFlags = 7,
         Skill = 8,
-        Description = 9,
-        Icon = 10,
-        Data = 11,
-        ApprenticeText = 12,
-        JourneymanText = 13,
-        ExpertText = 14,
-        MasterText = 15,
+        ActorValueItem = 9,
+        Description = 10,
+        Icon = 11,
+        Data = 12,
+        ApprenticeText = 13,
+        JourneymanText = 14,
+        ExpertText = 15,
+        MasterText = 16,
     }
     #endregion
 
@@ -952,9 +995,9 @@ namespace Mutagen.Bethesda.Oblivion
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Oblivion.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 8;
+        public const ushort AdditionalFieldCount = 9;
 
-        public const ushort FieldCount = 16;
+        public const ushort FieldCount = 17;
 
         public static readonly Type MaskType = typeof(SkillRecord.Mask<>);
 
@@ -1040,6 +1083,7 @@ namespace Mutagen.Bethesda.Oblivion
         {
             ClearPartial();
             item.Skill = default;
+            item.ActorValueItem.Clear();
             item.Description = default;
             item.Icon = default;
             item.Data = null;
@@ -1064,6 +1108,8 @@ namespace Mutagen.Bethesda.Oblivion
         public void RemapLinks(ISkillRecord obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
             base.RemapLinks(obj, mapping);
+            obj.ActorValueItem.Relink(mapping);
+            obj.Data?.RemapLinks(mapping);
         }
         
         #endregion
@@ -1132,6 +1178,7 @@ namespace Mutagen.Bethesda.Oblivion
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.Skill = item.Skill == rhs.Skill;
+            ret.ActorValueItem = item.ActorValueItem.Equals(rhs.ActorValueItem);
             ret.Description = string.Equals(item.Description, rhs.Description);
             ret.Icon = string.Equals(item.Icon, rhs.Icon);
             ret.Data = EqualsMaskHelper.EqualsHelper(
@@ -1196,6 +1243,10 @@ namespace Mutagen.Bethesda.Oblivion
                 && item.Skill is {} SkillItem)
             {
                 sb.AppendItem(SkillItem, "Skill");
+            }
+            if (printMask?.ActorValueItem ?? true)
+            {
+                sb.AppendItem(item.ActorValueItem.FormKey, "ActorValueItem");
             }
             if ((printMask?.Description ?? true)
                 && item.Description is {} DescriptionItem)
@@ -1294,6 +1345,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (lhs.Skill != rhs.Skill) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)SkillRecord_FieldIndex.ActorValueItem) ?? true))
+            {
+                if (!lhs.ActorValueItem.Equals(rhs.ActorValueItem)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)SkillRecord_FieldIndex.Description) ?? true))
             {
                 if (!string.Equals(lhs.Description, rhs.Description)) return false;
@@ -1358,6 +1413,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 hash.Add(Skillitem);
             }
+            hash.Add(item.ActorValueItem);
             if (item.Description is {} Descriptionitem)
             {
                 hash.Add(Descriptionitem);
@@ -1414,6 +1470,14 @@ namespace Mutagen.Bethesda.Oblivion
             foreach (var item in base.EnumerateFormLinks(obj, iterateNestedRecords))
             {
                 yield return item;
+            }
+            yield return FormLinkInformation.Factory(obj.ActorValueItem);
+            if (obj.Data is {} DataItems)
+            {
+                foreach (var item in DataItems.EnumerateFormLinks(iterateNestedRecords))
+                {
+                    yield return item;
+                }
             }
             yield break;
         }
@@ -1514,6 +1578,10 @@ namespace Mutagen.Bethesda.Oblivion
             if ((copyMask?.GetShouldTranslate((int)SkillRecord_FieldIndex.Skill) ?? true))
             {
                 item.Skill = rhs.Skill;
+            }
+            if ((copyMask?.GetShouldTranslate((int)SkillRecord_FieldIndex.ActorValueItem) ?? true))
+            {
+                item.ActorValueItem.SetTo(rhs.ActorValueItem.FormKey);
             }
             if ((copyMask?.GetShouldTranslate((int)SkillRecord_FieldIndex.Description) ?? true))
             {
@@ -1745,6 +1813,15 @@ namespace Mutagen.Bethesda.Oblivion
     {
         public new static readonly SkillRecordBinaryWriteTranslation Instance = new();
 
+        public static void WriteEmbedded(
+            ISkillRecordGetter item,
+            MutagenWriter writer)
+        {
+            OblivionMajorRecordBinaryWriteTranslation.WriteEmbedded(
+                item: item,
+                writer: writer);
+        }
+
         public static void WriteRecordTypes(
             ISkillRecordGetter item,
             MutagenWriter writer,
@@ -1754,11 +1831,9 @@ namespace Mutagen.Bethesda.Oblivion
                 item: item,
                 writer: writer,
                 translationParams: translationParams);
-            EnumBinaryTranslation<ActorValue, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer,
-                item.Skill,
-                length: 4,
-                header: translationParams.ConvertToCustom(RecordTypes.INDX));
+            SkillRecordBinaryWriteTranslation.WriteBinarySkill(
+                writer: writer,
+                item: item);
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
                 item: item.Description,
@@ -1796,6 +1871,19 @@ namespace Mutagen.Bethesda.Oblivion
                 item: item.MasterText,
                 header: translationParams.ConvertToCustom(RecordTypes.MNAM),
                 binaryType: StringBinaryType.NullTerminate);
+        }
+
+        public static partial void WriteBinarySkillCustom(
+            MutagenWriter writer,
+            ISkillRecordGetter item);
+
+        public static void WriteBinarySkill(
+            MutagenWriter writer,
+            ISkillRecordGetter item)
+        {
+            WriteBinarySkillCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -1852,6 +1940,15 @@ namespace Mutagen.Bethesda.Oblivion
         public new static readonly SkillRecordBinaryCreateTranslation Instance = new SkillRecordBinaryCreateTranslation();
 
         public override RecordType RecordType => RecordTypes.SKIL;
+        public static void FillBinaryStructs(
+            ISkillRecordInternal item,
+            MutagenFrame frame)
+        {
+            OblivionMajorRecordBinaryCreateTranslation.FillBinaryStructs(
+                item: item,
+                frame: frame);
+        }
+
         public static ParseResult FillBinaryRecordTypes(
             ISkillRecordInternal item,
             MutagenFrame frame,
@@ -1866,11 +1963,11 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 case RecordTypeInts.INDX:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Skill");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Skill = EnumBinaryTranslation<ActorValue, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: frame,
-                        length: contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Skill");
+                    SkillRecordBinaryCreateTranslation.FillBinarySkillCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)SkillRecord_FieldIndex.Skill;
                 }
@@ -1959,6 +2056,11 @@ namespace Mutagen.Bethesda.Oblivion
             }
         }
 
+        public static partial void FillBinarySkillCustom(
+            MutagenFrame frame,
+            ISkillRecordInternal item,
+            PreviousParse lastParsed);
+
     }
 
 }
@@ -1991,6 +2093,7 @@ namespace Mutagen.Bethesda.Oblivion
 
         void IPrintable.Print(StructuredStringBuilder sb, string? name) => this.Print(sb, name);
 
+        public override IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => SkillRecordCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         protected override object BinaryWriteTranslator => SkillRecordBinaryWriteTranslation.Instance;
         void IBinaryItem.WriteToBinary(
@@ -2005,10 +2108,6 @@ namespace Mutagen.Bethesda.Oblivion
         protected override Type LinkType => typeof(ISkillRecordGetter);
 
 
-        #region Skill
-        private int? _SkillLocation;
-        public ActorValue? Skill => EnumBinaryTranslation<ActorValue, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_SkillLocation, _recordData, _package, 4);
-        #endregion
         #region Description
         private int? _DescriptionLocation;
         public String? Description => _DescriptionLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _DescriptionLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
@@ -2108,7 +2207,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 case RecordTypeInts.INDX:
                 {
-                    _SkillLocation = (stream.Position - offset);
+                    SkillCustomParse(
+                        stream: stream,
+                        finalPos: finalPos,
+                        offset: offset);
                     return (int)SkillRecord_FieldIndex.Skill;
                 }
                 case RecordTypeInts.DESC:

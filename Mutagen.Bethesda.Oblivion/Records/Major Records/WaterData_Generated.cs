@@ -73,6 +73,15 @@ namespace Mutagen.Bethesda.Oblivion
         #region FresnelAmount
         public Single FresnelAmount { get; set; } = default(Single);
         #endregion
+        #region Unknown2
+        public Int32 Unknown2 { get; set; } = default(Int32);
+        #endregion
+        #region Unknown3
+        public Int32 Unknown3 { get; set; } = default(Int32);
+        #endregion
+        #region UnknownColor
+        public Color UnknownColor { get; set; } = default(Color);
+        #endregion
         #region ScrollXSpeed
         public Single ScrollXSpeed { get; set; } = default(Single);
         #endregion
@@ -188,6 +197,9 @@ namespace Mutagen.Bethesda.Oblivion
                 this.SunPower = initialValue;
                 this.ReflectivityAmount = initialValue;
                 this.FresnelAmount = initialValue;
+                this.Unknown2 = initialValue;
+                this.Unknown3 = initialValue;
+                this.UnknownColor = initialValue;
                 this.ScrollXSpeed = initialValue;
                 this.ScrollYSpeed = initialValue;
                 this.FogDistanceNearPlane = initialValue;
@@ -219,6 +231,9 @@ namespace Mutagen.Bethesda.Oblivion
                 TItem SunPower,
                 TItem ReflectivityAmount,
                 TItem FresnelAmount,
+                TItem Unknown2,
+                TItem Unknown3,
+                TItem UnknownColor,
                 TItem ScrollXSpeed,
                 TItem ScrollYSpeed,
                 TItem FogDistanceNearPlane,
@@ -248,6 +263,9 @@ namespace Mutagen.Bethesda.Oblivion
                 this.SunPower = SunPower;
                 this.ReflectivityAmount = ReflectivityAmount;
                 this.FresnelAmount = FresnelAmount;
+                this.Unknown2 = Unknown2;
+                this.Unknown3 = Unknown3;
+                this.UnknownColor = UnknownColor;
                 this.ScrollXSpeed = ScrollXSpeed;
                 this.ScrollYSpeed = ScrollYSpeed;
                 this.FogDistanceNearPlane = FogDistanceNearPlane;
@@ -287,6 +305,9 @@ namespace Mutagen.Bethesda.Oblivion
             public TItem SunPower;
             public TItem ReflectivityAmount;
             public TItem FresnelAmount;
+            public TItem Unknown2;
+            public TItem Unknown3;
+            public TItem UnknownColor;
             public TItem ScrollXSpeed;
             public TItem ScrollYSpeed;
             public TItem FogDistanceNearPlane;
@@ -327,6 +348,9 @@ namespace Mutagen.Bethesda.Oblivion
                 if (!object.Equals(this.SunPower, rhs.SunPower)) return false;
                 if (!object.Equals(this.ReflectivityAmount, rhs.ReflectivityAmount)) return false;
                 if (!object.Equals(this.FresnelAmount, rhs.FresnelAmount)) return false;
+                if (!object.Equals(this.Unknown2, rhs.Unknown2)) return false;
+                if (!object.Equals(this.Unknown3, rhs.Unknown3)) return false;
+                if (!object.Equals(this.UnknownColor, rhs.UnknownColor)) return false;
                 if (!object.Equals(this.ScrollXSpeed, rhs.ScrollXSpeed)) return false;
                 if (!object.Equals(this.ScrollYSpeed, rhs.ScrollYSpeed)) return false;
                 if (!object.Equals(this.FogDistanceNearPlane, rhs.FogDistanceNearPlane)) return false;
@@ -360,6 +384,9 @@ namespace Mutagen.Bethesda.Oblivion
                 hash.Add(this.SunPower);
                 hash.Add(this.ReflectivityAmount);
                 hash.Add(this.FresnelAmount);
+                hash.Add(this.Unknown2);
+                hash.Add(this.Unknown3);
+                hash.Add(this.UnknownColor);
                 hash.Add(this.ScrollXSpeed);
                 hash.Add(this.ScrollYSpeed);
                 hash.Add(this.FogDistanceNearPlane);
@@ -396,6 +423,9 @@ namespace Mutagen.Bethesda.Oblivion
                 if (!eval(this.SunPower)) return false;
                 if (!eval(this.ReflectivityAmount)) return false;
                 if (!eval(this.FresnelAmount)) return false;
+                if (!eval(this.Unknown2)) return false;
+                if (!eval(this.Unknown3)) return false;
+                if (!eval(this.UnknownColor)) return false;
                 if (!eval(this.ScrollXSpeed)) return false;
                 if (!eval(this.ScrollYSpeed)) return false;
                 if (!eval(this.FogDistanceNearPlane)) return false;
@@ -431,6 +461,9 @@ namespace Mutagen.Bethesda.Oblivion
                 if (eval(this.SunPower)) return true;
                 if (eval(this.ReflectivityAmount)) return true;
                 if (eval(this.FresnelAmount)) return true;
+                if (eval(this.Unknown2)) return true;
+                if (eval(this.Unknown3)) return true;
+                if (eval(this.UnknownColor)) return true;
                 if (eval(this.ScrollXSpeed)) return true;
                 if (eval(this.ScrollYSpeed)) return true;
                 if (eval(this.FogDistanceNearPlane)) return true;
@@ -473,6 +506,9 @@ namespace Mutagen.Bethesda.Oblivion
                 obj.SunPower = eval(this.SunPower);
                 obj.ReflectivityAmount = eval(this.ReflectivityAmount);
                 obj.FresnelAmount = eval(this.FresnelAmount);
+                obj.Unknown2 = eval(this.Unknown2);
+                obj.Unknown3 = eval(this.Unknown3);
+                obj.UnknownColor = eval(this.UnknownColor);
                 obj.ScrollXSpeed = eval(this.ScrollXSpeed);
                 obj.ScrollYSpeed = eval(this.ScrollYSpeed);
                 obj.FogDistanceNearPlane = eval(this.FogDistanceNearPlane);
@@ -542,6 +578,18 @@ namespace Mutagen.Bethesda.Oblivion
                     if (printMask?.FresnelAmount ?? true)
                     {
                         sb.AppendItem(FresnelAmount, "FresnelAmount");
+                    }
+                    if (printMask?.Unknown2 ?? true)
+                    {
+                        sb.AppendItem(Unknown2, "Unknown2");
+                    }
+                    if (printMask?.Unknown3 ?? true)
+                    {
+                        sb.AppendItem(Unknown3, "Unknown3");
+                    }
+                    if (printMask?.UnknownColor ?? true)
+                    {
+                        sb.AppendItem(UnknownColor, "UnknownColor");
                     }
                     if (printMask?.ScrollXSpeed ?? true)
                     {
@@ -655,6 +703,9 @@ namespace Mutagen.Bethesda.Oblivion
             public Exception? SunPower;
             public Exception? ReflectivityAmount;
             public Exception? FresnelAmount;
+            public Exception? Unknown2;
+            public Exception? Unknown3;
+            public Exception? UnknownColor;
             public Exception? ScrollXSpeed;
             public Exception? ScrollYSpeed;
             public Exception? FogDistanceNearPlane;
@@ -699,6 +750,12 @@ namespace Mutagen.Bethesda.Oblivion
                         return ReflectivityAmount;
                     case WaterData_FieldIndex.FresnelAmount:
                         return FresnelAmount;
+                    case WaterData_FieldIndex.Unknown2:
+                        return Unknown2;
+                    case WaterData_FieldIndex.Unknown3:
+                        return Unknown3;
+                    case WaterData_FieldIndex.UnknownColor:
+                        return UnknownColor;
                     case WaterData_FieldIndex.ScrollXSpeed:
                         return ScrollXSpeed;
                     case WaterData_FieldIndex.ScrollYSpeed:
@@ -772,6 +829,15 @@ namespace Mutagen.Bethesda.Oblivion
                         break;
                     case WaterData_FieldIndex.FresnelAmount:
                         this.FresnelAmount = ex;
+                        break;
+                    case WaterData_FieldIndex.Unknown2:
+                        this.Unknown2 = ex;
+                        break;
+                    case WaterData_FieldIndex.Unknown3:
+                        this.Unknown3 = ex;
+                        break;
+                    case WaterData_FieldIndex.UnknownColor:
+                        this.UnknownColor = ex;
                         break;
                     case WaterData_FieldIndex.ScrollXSpeed:
                         this.ScrollXSpeed = ex;
@@ -867,6 +933,15 @@ namespace Mutagen.Bethesda.Oblivion
                     case WaterData_FieldIndex.FresnelAmount:
                         this.FresnelAmount = (Exception?)obj;
                         break;
+                    case WaterData_FieldIndex.Unknown2:
+                        this.Unknown2 = (Exception?)obj;
+                        break;
+                    case WaterData_FieldIndex.Unknown3:
+                        this.Unknown3 = (Exception?)obj;
+                        break;
+                    case WaterData_FieldIndex.UnknownColor:
+                        this.UnknownColor = (Exception?)obj;
+                        break;
                     case WaterData_FieldIndex.ScrollXSpeed:
                         this.ScrollXSpeed = (Exception?)obj;
                         break;
@@ -943,6 +1018,9 @@ namespace Mutagen.Bethesda.Oblivion
                 if (SunPower != null) return true;
                 if (ReflectivityAmount != null) return true;
                 if (FresnelAmount != null) return true;
+                if (Unknown2 != null) return true;
+                if (Unknown3 != null) return true;
+                if (UnknownColor != null) return true;
                 if (ScrollXSpeed != null) return true;
                 if (ScrollYSpeed != null) return true;
                 if (FogDistanceNearPlane != null) return true;
@@ -1011,6 +1089,15 @@ namespace Mutagen.Bethesda.Oblivion
                 }
                 {
                     sb.AppendItem(FresnelAmount, "FresnelAmount");
+                }
+                {
+                    sb.AppendItem(Unknown2, "Unknown2");
+                }
+                {
+                    sb.AppendItem(Unknown3, "Unknown3");
+                }
+                {
+                    sb.AppendItem(UnknownColor, "UnknownColor");
                 }
                 {
                     sb.AppendItem(ScrollXSpeed, "ScrollXSpeed");
@@ -1088,6 +1175,9 @@ namespace Mutagen.Bethesda.Oblivion
                 ret.SunPower = this.SunPower.Combine(rhs.SunPower);
                 ret.ReflectivityAmount = this.ReflectivityAmount.Combine(rhs.ReflectivityAmount);
                 ret.FresnelAmount = this.FresnelAmount.Combine(rhs.FresnelAmount);
+                ret.Unknown2 = this.Unknown2.Combine(rhs.Unknown2);
+                ret.Unknown3 = this.Unknown3.Combine(rhs.Unknown3);
+                ret.UnknownColor = this.UnknownColor.Combine(rhs.UnknownColor);
                 ret.ScrollXSpeed = this.ScrollXSpeed.Combine(rhs.ScrollXSpeed);
                 ret.ScrollYSpeed = this.ScrollYSpeed.Combine(rhs.ScrollYSpeed);
                 ret.FogDistanceNearPlane = this.FogDistanceNearPlane.Combine(rhs.FogDistanceNearPlane);
@@ -1139,6 +1229,9 @@ namespace Mutagen.Bethesda.Oblivion
             public bool SunPower;
             public bool ReflectivityAmount;
             public bool FresnelAmount;
+            public bool Unknown2;
+            public bool Unknown3;
+            public bool UnknownColor;
             public bool ScrollXSpeed;
             public bool ScrollYSpeed;
             public bool FogDistanceNearPlane;
@@ -1176,6 +1269,9 @@ namespace Mutagen.Bethesda.Oblivion
                 this.SunPower = defaultOn;
                 this.ReflectivityAmount = defaultOn;
                 this.FresnelAmount = defaultOn;
+                this.Unknown2 = defaultOn;
+                this.Unknown3 = defaultOn;
+                this.UnknownColor = defaultOn;
                 this.ScrollXSpeed = defaultOn;
                 this.ScrollYSpeed = defaultOn;
                 this.FogDistanceNearPlane = defaultOn;
@@ -1219,6 +1315,9 @@ namespace Mutagen.Bethesda.Oblivion
                 ret.Add((SunPower, null));
                 ret.Add((ReflectivityAmount, null));
                 ret.Add((FresnelAmount, null));
+                ret.Add((Unknown2, null));
+                ret.Add((Unknown3, null));
+                ret.Add((UnknownColor, null));
                 ret.Add((ScrollXSpeed, null));
                 ret.Add((ScrollYSpeed, null));
                 ret.Add((FogDistanceNearPlane, null));
@@ -1273,8 +1372,8 @@ namespace Mutagen.Bethesda.Oblivion
         private WaterData.VersioningBreaks VersioningPassed()
         {
             var passed = default(WaterData.VersioningBreaks);
-            if (this.DisplacementSimulatorVelocity != default
-                || this.DisplacementSimulatorFalloff != default
+            if (this.RainSimulatorDampner != default
+                || this.RainSimulatorStartingSize != default
                 || this.DisplacementSimulatorDampner != default
                 || this.DisplacementSimulatorStartingSize != default)
             {
@@ -1282,14 +1381,14 @@ namespace Mutagen.Bethesda.Oblivion
             }
             else if (this.RainSimulatorForce != default
                 || this.RainSimulatorVelocity != default
-                || this.RainSimulatorFalloff != default
-                || this.RainSimulatorDampner != default
-                || this.RainSimulatorStartingSize != default
-                || this.DisplacementSimulatorForce != default)
+                || this.RainSimulatorFalloff != default)
             {
                 passed = WaterData.VersioningBreaks.Break0 | WaterData.VersioningBreaks.Break1 | WaterData.VersioningBreaks.Break2;
             }
-            else if (this.FogDistanceFarPlane != default
+            else if (this.ScrollXSpeed != default
+                || this.ScrollYSpeed != default
+                || this.FogDistanceNearPlane != default
+                || this.FogDistanceFarPlane != default
                 || this.ShallowColor.ToArgb() != 0
                 || this.DeepColor.ToArgb() != 0
                 || this.ReflectionColor.ToArgb() != 0
@@ -1305,9 +1404,9 @@ namespace Mutagen.Bethesda.Oblivion
                 || this.SunPower != default
                 || this.ReflectivityAmount != default
                 || this.FresnelAmount != default
-                || this.ScrollXSpeed != default
-                || this.ScrollYSpeed != default
-                || this.FogDistanceNearPlane != default)
+                || this.Unknown2 != default
+                || this.Unknown3 != default
+                || this.UnknownColor.ToArgb() != 0)
             {
                 passed = WaterData.VersioningBreaks.Break0;
             }
@@ -1388,6 +1487,9 @@ namespace Mutagen.Bethesda.Oblivion
         new Single SunPower { get; set; }
         new Single ReflectivityAmount { get; set; }
         new Single FresnelAmount { get; set; }
+        new Int32 Unknown2 { get; set; }
+        new Int32 Unknown3 { get; set; }
+        new Color UnknownColor { get; set; }
         new Single ScrollXSpeed { get; set; }
         new Single ScrollYSpeed { get; set; }
         new Single FogDistanceNearPlane { get; set; }
@@ -1430,6 +1532,9 @@ namespace Mutagen.Bethesda.Oblivion
         Single SunPower { get; }
         Single ReflectivityAmount { get; }
         Single FresnelAmount { get; }
+        Int32 Unknown2 { get; }
+        Int32 Unknown3 { get; }
+        Color UnknownColor { get; }
         Single ScrollXSpeed { get; }
         Single ScrollYSpeed { get; }
         Single FogDistanceNearPlane { get; }
@@ -1627,26 +1732,29 @@ namespace Mutagen.Bethesda.Oblivion
         SunPower = 5,
         ReflectivityAmount = 6,
         FresnelAmount = 7,
-        ScrollXSpeed = 8,
-        ScrollYSpeed = 9,
-        FogDistanceNearPlane = 10,
-        FogDistanceFarPlane = 11,
-        ShallowColor = 12,
-        DeepColor = 13,
-        ReflectionColor = 14,
-        TextureBlend = 15,
-        Unknown = 16,
-        RainSimulatorForce = 17,
-        RainSimulatorVelocity = 18,
-        RainSimulatorFalloff = 19,
-        RainSimulatorDampner = 20,
-        RainSimulatorStartingSize = 21,
-        DisplacementSimulatorForce = 22,
-        DisplacementSimulatorVelocity = 23,
-        DisplacementSimulatorFalloff = 24,
-        DisplacementSimulatorDampner = 25,
-        DisplacementSimulatorStartingSize = 26,
-        Damage = 27,
+        Unknown2 = 8,
+        Unknown3 = 9,
+        UnknownColor = 10,
+        ScrollXSpeed = 11,
+        ScrollYSpeed = 12,
+        FogDistanceNearPlane = 13,
+        FogDistanceFarPlane = 14,
+        ShallowColor = 15,
+        DeepColor = 16,
+        ReflectionColor = 17,
+        TextureBlend = 18,
+        Unknown = 19,
+        RainSimulatorForce = 20,
+        RainSimulatorVelocity = 21,
+        RainSimulatorFalloff = 22,
+        RainSimulatorDampner = 23,
+        RainSimulatorStartingSize = 24,
+        DisplacementSimulatorForce = 25,
+        DisplacementSimulatorVelocity = 26,
+        DisplacementSimulatorFalloff = 27,
+        DisplacementSimulatorDampner = 28,
+        DisplacementSimulatorStartingSize = 29,
+        Damage = 30,
     }
     #endregion
 
@@ -1657,9 +1765,9 @@ namespace Mutagen.Bethesda.Oblivion
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Oblivion.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 28;
+        public const ushort AdditionalFieldCount = 31;
 
-        public const ushort FieldCount = 28;
+        public const ushort FieldCount = 31;
 
         public static readonly Type MaskType = typeof(WaterData.Mask<>);
 
@@ -1740,6 +1848,9 @@ namespace Mutagen.Bethesda.Oblivion
             item.SunPower = default(Single);
             item.ReflectivityAmount = default(Single);
             item.FresnelAmount = default(Single);
+            item.Unknown2 = default(Int32);
+            item.Unknown3 = default(Int32);
+            item.UnknownColor = default(Color);
             item.ScrollXSpeed = default(Single);
             item.ScrollYSpeed = default(Single);
             item.FogDistanceNearPlane = default(Single);
@@ -1821,6 +1932,9 @@ namespace Mutagen.Bethesda.Oblivion
             ret.SunPower = item.SunPower.EqualsWithin(rhs.SunPower);
             ret.ReflectivityAmount = item.ReflectivityAmount.EqualsWithin(rhs.ReflectivityAmount);
             ret.FresnelAmount = item.FresnelAmount.EqualsWithin(rhs.FresnelAmount);
+            ret.Unknown2 = item.Unknown2 == rhs.Unknown2;
+            ret.Unknown3 = item.Unknown3 == rhs.Unknown3;
+            ret.UnknownColor = item.UnknownColor.ColorOnlyEquals(rhs.UnknownColor);
             ret.ScrollXSpeed = item.ScrollXSpeed.EqualsWithin(rhs.ScrollXSpeed);
             ret.ScrollYSpeed = item.ScrollYSpeed.EqualsWithin(rhs.ScrollYSpeed);
             ret.FogDistanceNearPlane = item.FogDistanceNearPlane.EqualsWithin(rhs.FogDistanceNearPlane);
@@ -1916,6 +2030,18 @@ namespace Mutagen.Bethesda.Oblivion
             if (printMask?.FresnelAmount ?? true)
             {
                 sb.AppendItem(item.FresnelAmount, "FresnelAmount");
+            }
+            if (printMask?.Unknown2 ?? true)
+            {
+                sb.AppendItem(item.Unknown2, "Unknown2");
+            }
+            if (printMask?.Unknown3 ?? true)
+            {
+                sb.AppendItem(item.Unknown3, "Unknown3");
+            }
+            if (printMask?.UnknownColor ?? true)
+            {
+                sb.AppendItem(item.UnknownColor, "UnknownColor");
             }
             if (printMask?.ScrollXSpeed ?? true)
             {
@@ -2038,6 +2164,18 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (!lhs.FresnelAmount.EqualsWithin(rhs.FresnelAmount)) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)WaterData_FieldIndex.Unknown2) ?? true))
+            {
+                if (lhs.Unknown2 != rhs.Unknown2) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)WaterData_FieldIndex.Unknown3) ?? true))
+            {
+                if (lhs.Unknown3 != rhs.Unknown3) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)WaterData_FieldIndex.UnknownColor) ?? true))
+            {
+                if (!lhs.UnknownColor.ColorOnlyEquals(rhs.UnknownColor)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)WaterData_FieldIndex.ScrollXSpeed) ?? true))
             {
                 if (!lhs.ScrollXSpeed.EqualsWithin(rhs.ScrollXSpeed)) return false;
@@ -2132,6 +2270,9 @@ namespace Mutagen.Bethesda.Oblivion
             hash.Add(item.SunPower);
             hash.Add(item.ReflectivityAmount);
             hash.Add(item.FresnelAmount);
+            hash.Add(item.Unknown2);
+            hash.Add(item.Unknown3);
+            hash.Add(item.UnknownColor.ToArgb());
             hash.Add(item.ScrollXSpeed);
             hash.Add(item.ScrollYSpeed);
             hash.Add(item.FogDistanceNearPlane);
@@ -2215,6 +2356,18 @@ namespace Mutagen.Bethesda.Oblivion
             if ((copyMask?.GetShouldTranslate((int)WaterData_FieldIndex.FresnelAmount) ?? true))
             {
                 item.FresnelAmount = rhs.FresnelAmount;
+            }
+            if ((copyMask?.GetShouldTranslate((int)WaterData_FieldIndex.Unknown2) ?? true))
+            {
+                item.Unknown2 = rhs.Unknown2;
+            }
+            if ((copyMask?.GetShouldTranslate((int)WaterData_FieldIndex.Unknown3) ?? true))
+            {
+                item.Unknown3 = rhs.Unknown3;
+            }
+            if ((copyMask?.GetShouldTranslate((int)WaterData_FieldIndex.UnknownColor) ?? true))
+            {
+                item.UnknownColor = rhs.UnknownColor;
             }
             if ((copyMask?.GetShouldTranslate((int)WaterData_FieldIndex.ScrollXSpeed) ?? true))
             {
@@ -2441,20 +2594,20 @@ namespace Mutagen.Bethesda.Oblivion
                 FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                     writer: writer,
                     item: item.FresnelAmount);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.ScrollXSpeed);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.ScrollYSpeed);
-                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.FogDistanceNearPlane);
                 WaterDataBinaryWriteTranslation.WriteBinaryBloodCustomLogic(
                     writer: writer,
                     item: item);
                 if (!item.Versioning.HasFlag(WaterData.VersioningBreaks.Break1))
                 {
+                    FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                        writer: writer,
+                        item: item.ScrollXSpeed);
+                    FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                        writer: writer,
+                        item: item.ScrollYSpeed);
+                    FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                        writer: writer,
+                        item: item.FogDistanceNearPlane);
                     FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                         writer: writer,
                         item: item.FogDistanceFarPlane);
@@ -2485,20 +2638,20 @@ namespace Mutagen.Bethesda.Oblivion
                         FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                             writer: writer,
                             item: item.RainSimulatorFalloff);
-                        FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                            writer: writer,
-                            item: item.RainSimulatorDampner);
-                        FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                            writer: writer,
-                            item: item.RainSimulatorStartingSize);
-                        FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                            writer: writer,
-                            item: item.DisplacementSimulatorForce);
                         WaterDataBinaryWriteTranslation.WriteBinaryOddExtraBytes(
                             writer: writer,
                             item: item);
                         if (!item.Versioning.HasFlag(WaterData.VersioningBreaks.Break3))
                         {
+                            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                                writer: writer,
+                                item: item.RainSimulatorDampner);
+                            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                                writer: writer,
+                                item: item.RainSimulatorStartingSize);
+                            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                                writer: writer,
+                                item: item.DisplacementSimulatorForce);
                             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                                 writer: writer,
                                 item: item.DisplacementSimulatorVelocity);
@@ -2621,15 +2774,6 @@ namespace Mutagen.Bethesda.Oblivion
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FresnelAmount");
             item.FresnelAmount = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ScrollXSpeed");
-            item.ScrollXSpeed = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ScrollYSpeed");
-            item.ScrollYSpeed = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FogDistanceNearPlane");
-            item.FogDistanceNearPlane = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "BloodCustomLogic");
             WaterDataBinaryCreateTranslation.FillBinaryBloodCustomLogicCustom(
                 frame: frame,
@@ -2640,6 +2784,15 @@ namespace Mutagen.Bethesda.Oblivion
                 item.Versioning |= WaterData.VersioningBreaks.Break1 | WaterData.VersioningBreaks.Break2 | WaterData.VersioningBreaks.Break3;
                 return;
             }
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ScrollXSpeed");
+            item.ScrollXSpeed = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ScrollYSpeed");
+            item.ScrollYSpeed = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FogDistanceNearPlane");
+            item.FogDistanceNearPlane = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FogDistanceFarPlane");
             item.FogDistanceFarPlane = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
@@ -2677,15 +2830,6 @@ namespace Mutagen.Bethesda.Oblivion
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RainSimulatorFalloff");
             item.RainSimulatorFalloff = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RainSimulatorDampner");
-            item.RainSimulatorDampner = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RainSimulatorStartingSize");
-            item.RainSimulatorStartingSize = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DisplacementSimulatorForce");
-            item.DisplacementSimulatorForce = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "OddExtraBytes");
             WaterDataBinaryCreateTranslation.FillBinaryOddExtraBytesCustom(
                 frame: frame,
@@ -2696,6 +2840,15 @@ namespace Mutagen.Bethesda.Oblivion
                 item.Versioning |= WaterData.VersioningBreaks.Break3;
                 return;
             }
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RainSimulatorDampner");
+            item.RainSimulatorDampner = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RainSimulatorStartingSize");
+            item.RainSimulatorStartingSize = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DisplacementSimulatorForce");
+            item.DisplacementSimulatorForce = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DisplacementSimulatorVelocity");
             item.DisplacementSimulatorVelocity = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);

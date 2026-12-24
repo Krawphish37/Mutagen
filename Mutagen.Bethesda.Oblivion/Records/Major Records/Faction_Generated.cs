@@ -1832,11 +1832,15 @@ namespace Mutagen.Bethesda.Oblivion
                 });
         }
 
+        internal static partial bool CustomBinaryWrite(
+            MutagenWriter writer,
+            IFactionGetter item);
         public void Write(
             MutagenWriter writer,
             IFactionGetter item,
             TypedWriteParams translationParams)
         {
+            if (CustomBinaryWrite(writer, item)) return;
             PluginUtilityTranslation.WriteMajorRecord(
                 writer: writer,
                 item: item,

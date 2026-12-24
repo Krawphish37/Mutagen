@@ -83,45 +83,45 @@ namespace Mutagen.Bethesda.Skyrim
         #endregion
 
         #endregion
-        #region WalkForwardAlternateFootsteps
+        #region SprintFootsteps
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<IFormLinkGetter<IFootstepGetter>> _WalkForwardAlternateFootsteps = new ExtendedList<IFormLinkGetter<IFootstepGetter>>();
-        public ExtendedList<IFormLinkGetter<IFootstepGetter>> WalkForwardAlternateFootsteps
+        private ExtendedList<IFormLinkGetter<IFootstepGetter>> _SprintFootsteps = new ExtendedList<IFormLinkGetter<IFootstepGetter>>();
+        public ExtendedList<IFormLinkGetter<IFootstepGetter>> SprintFootsteps
         {
-            get => this._WalkForwardAlternateFootsteps;
-            init => this._WalkForwardAlternateFootsteps = value;
+            get => this._SprintFootsteps;
+            init => this._SprintFootsteps = value;
         }
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<IFormLinkGetter<IFootstepGetter>> IFootstepSetGetter.WalkForwardAlternateFootsteps => _WalkForwardAlternateFootsteps;
+        IReadOnlyList<IFormLinkGetter<IFootstepGetter>> IFootstepSetGetter.SprintFootsteps => _SprintFootsteps;
         #endregion
 
         #endregion
-        #region RunForwardAlternateFootsteps
+        #region SneakFootsteps
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<IFormLinkGetter<IFootstepGetter>> _RunForwardAlternateFootsteps = new ExtendedList<IFormLinkGetter<IFootstepGetter>>();
-        public ExtendedList<IFormLinkGetter<IFootstepGetter>> RunForwardAlternateFootsteps
+        private ExtendedList<IFormLinkGetter<IFootstepGetter>> _SneakFootsteps = new ExtendedList<IFormLinkGetter<IFootstepGetter>>();
+        public ExtendedList<IFormLinkGetter<IFootstepGetter>> SneakFootsteps
         {
-            get => this._RunForwardAlternateFootsteps;
-            init => this._RunForwardAlternateFootsteps = value;
+            get => this._SneakFootsteps;
+            init => this._SneakFootsteps = value;
         }
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<IFormLinkGetter<IFootstepGetter>> IFootstepSetGetter.RunForwardAlternateFootsteps => _RunForwardAlternateFootsteps;
+        IReadOnlyList<IFormLinkGetter<IFootstepGetter>> IFootstepSetGetter.SneakFootsteps => _SneakFootsteps;
         #endregion
 
         #endregion
-        #region WalkForwardAlternateFootsteps2
+        #region SwimFootsteps
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private ExtendedList<IFormLinkGetter<IFootstepGetter>> _WalkForwardAlternateFootsteps2 = new ExtendedList<IFormLinkGetter<IFootstepGetter>>();
-        public ExtendedList<IFormLinkGetter<IFootstepGetter>> WalkForwardAlternateFootsteps2
+        private ExtendedList<IFormLinkGetter<IFootstepGetter>> _SwimFootsteps = new ExtendedList<IFormLinkGetter<IFootstepGetter>>();
+        public ExtendedList<IFormLinkGetter<IFootstepGetter>> SwimFootsteps
         {
-            get => this._WalkForwardAlternateFootsteps2;
-            init => this._WalkForwardAlternateFootsteps2 = value;
+            get => this._SwimFootsteps;
+            init => this._SwimFootsteps = value;
         }
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyList<IFormLinkGetter<IFootstepGetter>> IFootstepSetGetter.WalkForwardAlternateFootsteps2 => _WalkForwardAlternateFootsteps2;
+        IReadOnlyList<IFormLinkGetter<IFootstepGetter>> IFootstepSetGetter.SwimFootsteps => _SwimFootsteps;
         #endregion
 
         #endregion
@@ -152,9 +152,9 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 this.WalkForwardFootsteps = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.RunForwardFootsteps = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
-                this.WalkForwardAlternateFootsteps = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
-                this.RunForwardAlternateFootsteps = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
-                this.WalkForwardAlternateFootsteps2 = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
+                this.SprintFootsteps = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
+                this.SneakFootsteps = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
+                this.SwimFootsteps = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
             }
 
             public Mask(
@@ -170,9 +170,9 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem SkyrimMajorRecordFlags,
                 TItem WalkForwardFootsteps,
                 TItem RunForwardFootsteps,
-                TItem WalkForwardAlternateFootsteps,
-                TItem RunForwardAlternateFootsteps,
-                TItem WalkForwardAlternateFootsteps2)
+                TItem SprintFootsteps,
+                TItem SneakFootsteps,
+                TItem SwimFootsteps)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
                 FormKey: FormKey,
@@ -187,9 +187,9 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 this.WalkForwardFootsteps = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(WalkForwardFootsteps, []);
                 this.RunForwardFootsteps = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(RunForwardFootsteps, []);
-                this.WalkForwardAlternateFootsteps = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(WalkForwardAlternateFootsteps, []);
-                this.RunForwardAlternateFootsteps = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(RunForwardAlternateFootsteps, []);
-                this.WalkForwardAlternateFootsteps2 = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(WalkForwardAlternateFootsteps2, []);
+                this.SprintFootsteps = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(SprintFootsteps, []);
+                this.SneakFootsteps = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(SneakFootsteps, []);
+                this.SwimFootsteps = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(SwimFootsteps, []);
             }
 
             #pragma warning disable CS8618
@@ -203,9 +203,9 @@ namespace Mutagen.Bethesda.Skyrim
             #region Members
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? WalkForwardFootsteps;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? RunForwardFootsteps;
-            public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? WalkForwardAlternateFootsteps;
-            public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? RunForwardAlternateFootsteps;
-            public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? WalkForwardAlternateFootsteps2;
+            public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? SprintFootsteps;
+            public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? SneakFootsteps;
+            public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? SwimFootsteps;
             #endregion
 
             #region Equals
@@ -221,9 +221,9 @@ namespace Mutagen.Bethesda.Skyrim
                 if (!base.Equals(rhs)) return false;
                 if (!object.Equals(this.WalkForwardFootsteps, rhs.WalkForwardFootsteps)) return false;
                 if (!object.Equals(this.RunForwardFootsteps, rhs.RunForwardFootsteps)) return false;
-                if (!object.Equals(this.WalkForwardAlternateFootsteps, rhs.WalkForwardAlternateFootsteps)) return false;
-                if (!object.Equals(this.RunForwardAlternateFootsteps, rhs.RunForwardAlternateFootsteps)) return false;
-                if (!object.Equals(this.WalkForwardAlternateFootsteps2, rhs.WalkForwardAlternateFootsteps2)) return false;
+                if (!object.Equals(this.SprintFootsteps, rhs.SprintFootsteps)) return false;
+                if (!object.Equals(this.SneakFootsteps, rhs.SneakFootsteps)) return false;
+                if (!object.Equals(this.SwimFootsteps, rhs.SwimFootsteps)) return false;
                 return true;
             }
             public override int GetHashCode()
@@ -231,9 +231,9 @@ namespace Mutagen.Bethesda.Skyrim
                 var hash = new HashCode();
                 hash.Add(this.WalkForwardFootsteps);
                 hash.Add(this.RunForwardFootsteps);
-                hash.Add(this.WalkForwardAlternateFootsteps);
-                hash.Add(this.RunForwardAlternateFootsteps);
-                hash.Add(this.WalkForwardAlternateFootsteps2);
+                hash.Add(this.SprintFootsteps);
+                hash.Add(this.SneakFootsteps);
+                hash.Add(this.SwimFootsteps);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
             }
@@ -266,34 +266,34 @@ namespace Mutagen.Bethesda.Skyrim
                         }
                     }
                 }
-                if (this.WalkForwardAlternateFootsteps != null)
+                if (this.SprintFootsteps != null)
                 {
-                    if (!eval(this.WalkForwardAlternateFootsteps.Overall)) return false;
-                    if (this.WalkForwardAlternateFootsteps.Specific != null)
+                    if (!eval(this.SprintFootsteps.Overall)) return false;
+                    if (this.SprintFootsteps.Specific != null)
                     {
-                        foreach (var item in this.WalkForwardAlternateFootsteps.Specific)
+                        foreach (var item in this.SprintFootsteps.Specific)
                         {
                             if (!eval(item.Value)) return false;
                         }
                     }
                 }
-                if (this.RunForwardAlternateFootsteps != null)
+                if (this.SneakFootsteps != null)
                 {
-                    if (!eval(this.RunForwardAlternateFootsteps.Overall)) return false;
-                    if (this.RunForwardAlternateFootsteps.Specific != null)
+                    if (!eval(this.SneakFootsteps.Overall)) return false;
+                    if (this.SneakFootsteps.Specific != null)
                     {
-                        foreach (var item in this.RunForwardAlternateFootsteps.Specific)
+                        foreach (var item in this.SneakFootsteps.Specific)
                         {
                             if (!eval(item.Value)) return false;
                         }
                     }
                 }
-                if (this.WalkForwardAlternateFootsteps2 != null)
+                if (this.SwimFootsteps != null)
                 {
-                    if (!eval(this.WalkForwardAlternateFootsteps2.Overall)) return false;
-                    if (this.WalkForwardAlternateFootsteps2.Specific != null)
+                    if (!eval(this.SwimFootsteps.Overall)) return false;
+                    if (this.SwimFootsteps.Specific != null)
                     {
-                        foreach (var item in this.WalkForwardAlternateFootsteps2.Specific)
+                        foreach (var item in this.SwimFootsteps.Specific)
                         {
                             if (!eval(item.Value)) return false;
                         }
@@ -329,34 +329,34 @@ namespace Mutagen.Bethesda.Skyrim
                         }
                     }
                 }
-                if (this.WalkForwardAlternateFootsteps != null)
+                if (this.SprintFootsteps != null)
                 {
-                    if (eval(this.WalkForwardAlternateFootsteps.Overall)) return true;
-                    if (this.WalkForwardAlternateFootsteps.Specific != null)
+                    if (eval(this.SprintFootsteps.Overall)) return true;
+                    if (this.SprintFootsteps.Specific != null)
                     {
-                        foreach (var item in this.WalkForwardAlternateFootsteps.Specific)
+                        foreach (var item in this.SprintFootsteps.Specific)
                         {
                             if (!eval(item.Value)) return false;
                         }
                     }
                 }
-                if (this.RunForwardAlternateFootsteps != null)
+                if (this.SneakFootsteps != null)
                 {
-                    if (eval(this.RunForwardAlternateFootsteps.Overall)) return true;
-                    if (this.RunForwardAlternateFootsteps.Specific != null)
+                    if (eval(this.SneakFootsteps.Overall)) return true;
+                    if (this.SneakFootsteps.Specific != null)
                     {
-                        foreach (var item in this.RunForwardAlternateFootsteps.Specific)
+                        foreach (var item in this.SneakFootsteps.Specific)
                         {
                             if (!eval(item.Value)) return false;
                         }
                     }
                 }
-                if (this.WalkForwardAlternateFootsteps2 != null)
+                if (this.SwimFootsteps != null)
                 {
-                    if (eval(this.WalkForwardAlternateFootsteps2.Overall)) return true;
-                    if (this.WalkForwardAlternateFootsteps2.Specific != null)
+                    if (eval(this.SwimFootsteps.Overall)) return true;
+                    if (this.SwimFootsteps.Specific != null)
                     {
-                        foreach (var item in this.WalkForwardAlternateFootsteps2.Specific)
+                        foreach (var item in this.SwimFootsteps.Specific)
                         {
                             if (!eval(item.Value)) return false;
                         }
@@ -405,42 +405,42 @@ namespace Mutagen.Bethesda.Skyrim
                         }
                     }
                 }
-                if (WalkForwardAlternateFootsteps != null)
+                if (SprintFootsteps != null)
                 {
-                    obj.WalkForwardAlternateFootsteps = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.WalkForwardAlternateFootsteps.Overall), []);
-                    if (WalkForwardAlternateFootsteps.Specific != null)
+                    obj.SprintFootsteps = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.SprintFootsteps.Overall), []);
+                    if (SprintFootsteps.Specific != null)
                     {
                         var l = new List<(int Index, R Item)>();
-                        obj.WalkForwardAlternateFootsteps.Specific = l;
-                        foreach (var item in WalkForwardAlternateFootsteps.Specific)
+                        obj.SprintFootsteps.Specific = l;
+                        foreach (var item in SprintFootsteps.Specific)
                         {
                             R mask = eval(item.Value);
                             l.Add((item.Index, mask));
                         }
                     }
                 }
-                if (RunForwardAlternateFootsteps != null)
+                if (SneakFootsteps != null)
                 {
-                    obj.RunForwardAlternateFootsteps = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.RunForwardAlternateFootsteps.Overall), []);
-                    if (RunForwardAlternateFootsteps.Specific != null)
+                    obj.SneakFootsteps = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.SneakFootsteps.Overall), []);
+                    if (SneakFootsteps.Specific != null)
                     {
                         var l = new List<(int Index, R Item)>();
-                        obj.RunForwardAlternateFootsteps.Specific = l;
-                        foreach (var item in RunForwardAlternateFootsteps.Specific)
+                        obj.SneakFootsteps.Specific = l;
+                        foreach (var item in SneakFootsteps.Specific)
                         {
                             R mask = eval(item.Value);
                             l.Add((item.Index, mask));
                         }
                     }
                 }
-                if (WalkForwardAlternateFootsteps2 != null)
+                if (SwimFootsteps != null)
                 {
-                    obj.WalkForwardAlternateFootsteps2 = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.WalkForwardAlternateFootsteps2.Overall), []);
-                    if (WalkForwardAlternateFootsteps2.Specific != null)
+                    obj.SwimFootsteps = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.SwimFootsteps.Overall), []);
+                    if (SwimFootsteps.Specific != null)
                     {
                         var l = new List<(int Index, R Item)>();
-                        obj.WalkForwardAlternateFootsteps2.Specific = l;
-                        foreach (var item in WalkForwardAlternateFootsteps2.Specific)
+                        obj.SwimFootsteps.Specific = l;
+                        foreach (var item in SwimFootsteps.Specific)
                         {
                             R mask = eval(item.Value);
                             l.Add((item.Index, mask));
@@ -507,16 +507,16 @@ namespace Mutagen.Bethesda.Skyrim
                             }
                         }
                     }
-                    if ((printMask?.WalkForwardAlternateFootsteps?.Overall ?? true)
-                        && WalkForwardAlternateFootsteps is {} WalkForwardAlternateFootstepsItem)
+                    if ((printMask?.SprintFootsteps?.Overall ?? true)
+                        && SprintFootsteps is {} SprintFootstepsItem)
                     {
-                        sb.AppendLine("WalkForwardAlternateFootsteps =>");
+                        sb.AppendLine("SprintFootsteps =>");
                         using (sb.Brace())
                         {
-                            sb.AppendItem(WalkForwardAlternateFootstepsItem.Overall);
-                            if (WalkForwardAlternateFootstepsItem.Specific != null)
+                            sb.AppendItem(SprintFootstepsItem.Overall);
+                            if (SprintFootstepsItem.Specific != null)
                             {
-                                foreach (var subItem in WalkForwardAlternateFootstepsItem.Specific)
+                                foreach (var subItem in SprintFootstepsItem.Specific)
                                 {
                                     using (sb.Brace())
                                     {
@@ -528,16 +528,16 @@ namespace Mutagen.Bethesda.Skyrim
                             }
                         }
                     }
-                    if ((printMask?.RunForwardAlternateFootsteps?.Overall ?? true)
-                        && RunForwardAlternateFootsteps is {} RunForwardAlternateFootstepsItem)
+                    if ((printMask?.SneakFootsteps?.Overall ?? true)
+                        && SneakFootsteps is {} SneakFootstepsItem)
                     {
-                        sb.AppendLine("RunForwardAlternateFootsteps =>");
+                        sb.AppendLine("SneakFootsteps =>");
                         using (sb.Brace())
                         {
-                            sb.AppendItem(RunForwardAlternateFootstepsItem.Overall);
-                            if (RunForwardAlternateFootstepsItem.Specific != null)
+                            sb.AppendItem(SneakFootstepsItem.Overall);
+                            if (SneakFootstepsItem.Specific != null)
                             {
-                                foreach (var subItem in RunForwardAlternateFootstepsItem.Specific)
+                                foreach (var subItem in SneakFootstepsItem.Specific)
                                 {
                                     using (sb.Brace())
                                     {
@@ -549,16 +549,16 @@ namespace Mutagen.Bethesda.Skyrim
                             }
                         }
                     }
-                    if ((printMask?.WalkForwardAlternateFootsteps2?.Overall ?? true)
-                        && WalkForwardAlternateFootsteps2 is {} WalkForwardAlternateFootsteps2Item)
+                    if ((printMask?.SwimFootsteps?.Overall ?? true)
+                        && SwimFootsteps is {} SwimFootstepsItem)
                     {
-                        sb.AppendLine("WalkForwardAlternateFootsteps2 =>");
+                        sb.AppendLine("SwimFootsteps =>");
                         using (sb.Brace())
                         {
-                            sb.AppendItem(WalkForwardAlternateFootsteps2Item.Overall);
-                            if (WalkForwardAlternateFootsteps2Item.Specific != null)
+                            sb.AppendItem(SwimFootstepsItem.Overall);
+                            if (SwimFootstepsItem.Specific != null)
                             {
-                                foreach (var subItem in WalkForwardAlternateFootsteps2Item.Specific)
+                                foreach (var subItem in SwimFootstepsItem.Specific)
                                 {
                                     using (sb.Brace())
                                     {
@@ -583,9 +583,9 @@ namespace Mutagen.Bethesda.Skyrim
             #region Members
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? WalkForwardFootsteps;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? RunForwardFootsteps;
-            public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? WalkForwardAlternateFootsteps;
-            public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? RunForwardAlternateFootsteps;
-            public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? WalkForwardAlternateFootsteps2;
+            public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? SprintFootsteps;
+            public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? SneakFootsteps;
+            public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? SwimFootsteps;
             #endregion
 
             #region IErrorMask
@@ -598,12 +598,12 @@ namespace Mutagen.Bethesda.Skyrim
                         return WalkForwardFootsteps;
                     case FootstepSet_FieldIndex.RunForwardFootsteps:
                         return RunForwardFootsteps;
-                    case FootstepSet_FieldIndex.WalkForwardAlternateFootsteps:
-                        return WalkForwardAlternateFootsteps;
-                    case FootstepSet_FieldIndex.RunForwardAlternateFootsteps:
-                        return RunForwardAlternateFootsteps;
-                    case FootstepSet_FieldIndex.WalkForwardAlternateFootsteps2:
-                        return WalkForwardAlternateFootsteps2;
+                    case FootstepSet_FieldIndex.SprintFootsteps:
+                        return SprintFootsteps;
+                    case FootstepSet_FieldIndex.SneakFootsteps:
+                        return SneakFootsteps;
+                    case FootstepSet_FieldIndex.SwimFootsteps:
+                        return SwimFootsteps;
                     default:
                         return base.GetNthMask(index);
                 }
@@ -620,14 +620,14 @@ namespace Mutagen.Bethesda.Skyrim
                     case FootstepSet_FieldIndex.RunForwardFootsteps:
                         this.RunForwardFootsteps = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
                         break;
-                    case FootstepSet_FieldIndex.WalkForwardAlternateFootsteps:
-                        this.WalkForwardAlternateFootsteps = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
+                    case FootstepSet_FieldIndex.SprintFootsteps:
+                        this.SprintFootsteps = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
                         break;
-                    case FootstepSet_FieldIndex.RunForwardAlternateFootsteps:
-                        this.RunForwardAlternateFootsteps = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
+                    case FootstepSet_FieldIndex.SneakFootsteps:
+                        this.SneakFootsteps = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
                         break;
-                    case FootstepSet_FieldIndex.WalkForwardAlternateFootsteps2:
-                        this.WalkForwardAlternateFootsteps2 = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
+                    case FootstepSet_FieldIndex.SwimFootsteps:
+                        this.SwimFootsteps = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
                         break;
                     default:
                         base.SetNthException(index, ex);
@@ -646,14 +646,14 @@ namespace Mutagen.Bethesda.Skyrim
                     case FootstepSet_FieldIndex.RunForwardFootsteps:
                         this.RunForwardFootsteps = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
                         break;
-                    case FootstepSet_FieldIndex.WalkForwardAlternateFootsteps:
-                        this.WalkForwardAlternateFootsteps = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
+                    case FootstepSet_FieldIndex.SprintFootsteps:
+                        this.SprintFootsteps = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
                         break;
-                    case FootstepSet_FieldIndex.RunForwardAlternateFootsteps:
-                        this.RunForwardAlternateFootsteps = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
+                    case FootstepSet_FieldIndex.SneakFootsteps:
+                        this.SneakFootsteps = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
                         break;
-                    case FootstepSet_FieldIndex.WalkForwardAlternateFootsteps2:
-                        this.WalkForwardAlternateFootsteps2 = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
+                    case FootstepSet_FieldIndex.SwimFootsteps:
+                        this.SwimFootsteps = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
                         break;
                     default:
                         base.SetNthMask(index, obj);
@@ -666,9 +666,9 @@ namespace Mutagen.Bethesda.Skyrim
                 if (Overall != null) return true;
                 if (WalkForwardFootsteps != null) return true;
                 if (RunForwardFootsteps != null) return true;
-                if (WalkForwardAlternateFootsteps != null) return true;
-                if (RunForwardAlternateFootsteps != null) return true;
-                if (WalkForwardAlternateFootsteps2 != null) return true;
+                if (SprintFootsteps != null) return true;
+                if (SneakFootsteps != null) return true;
+                if (SwimFootsteps != null) return true;
                 return false;
             }
             #endregion
@@ -735,15 +735,15 @@ namespace Mutagen.Bethesda.Skyrim
                         }
                     }
                 }
-                if (WalkForwardAlternateFootsteps is {} WalkForwardAlternateFootstepsItem)
+                if (SprintFootsteps is {} SprintFootstepsItem)
                 {
-                    sb.AppendLine("WalkForwardAlternateFootsteps =>");
+                    sb.AppendLine("SprintFootsteps =>");
                     using (sb.Brace())
                     {
-                        sb.AppendItem(WalkForwardAlternateFootstepsItem.Overall);
-                        if (WalkForwardAlternateFootstepsItem.Specific != null)
+                        sb.AppendItem(SprintFootstepsItem.Overall);
+                        if (SprintFootstepsItem.Specific != null)
                         {
-                            foreach (var subItem in WalkForwardAlternateFootstepsItem.Specific)
+                            foreach (var subItem in SprintFootstepsItem.Specific)
                             {
                                 using (sb.Brace())
                                 {
@@ -755,15 +755,15 @@ namespace Mutagen.Bethesda.Skyrim
                         }
                     }
                 }
-                if (RunForwardAlternateFootsteps is {} RunForwardAlternateFootstepsItem)
+                if (SneakFootsteps is {} SneakFootstepsItem)
                 {
-                    sb.AppendLine("RunForwardAlternateFootsteps =>");
+                    sb.AppendLine("SneakFootsteps =>");
                     using (sb.Brace())
                     {
-                        sb.AppendItem(RunForwardAlternateFootstepsItem.Overall);
-                        if (RunForwardAlternateFootstepsItem.Specific != null)
+                        sb.AppendItem(SneakFootstepsItem.Overall);
+                        if (SneakFootstepsItem.Specific != null)
                         {
-                            foreach (var subItem in RunForwardAlternateFootstepsItem.Specific)
+                            foreach (var subItem in SneakFootstepsItem.Specific)
                             {
                                 using (sb.Brace())
                                 {
@@ -775,15 +775,15 @@ namespace Mutagen.Bethesda.Skyrim
                         }
                     }
                 }
-                if (WalkForwardAlternateFootsteps2 is {} WalkForwardAlternateFootsteps2Item)
+                if (SwimFootsteps is {} SwimFootstepsItem)
                 {
-                    sb.AppendLine("WalkForwardAlternateFootsteps2 =>");
+                    sb.AppendLine("SwimFootsteps =>");
                     using (sb.Brace())
                     {
-                        sb.AppendItem(WalkForwardAlternateFootsteps2Item.Overall);
-                        if (WalkForwardAlternateFootsteps2Item.Specific != null)
+                        sb.AppendItem(SwimFootstepsItem.Overall);
+                        if (SwimFootstepsItem.Specific != null)
                         {
-                            foreach (var subItem in WalkForwardAlternateFootsteps2Item.Specific)
+                            foreach (var subItem in SwimFootstepsItem.Specific)
                             {
                                 using (sb.Brace())
                                 {
@@ -805,9 +805,9 @@ namespace Mutagen.Bethesda.Skyrim
                 var ret = new ErrorMask();
                 ret.WalkForwardFootsteps = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.WalkForwardFootsteps?.Overall, rhs.WalkForwardFootsteps?.Overall), Noggog.ExceptionExt.Combine(this.WalkForwardFootsteps?.Specific, rhs.WalkForwardFootsteps?.Specific));
                 ret.RunForwardFootsteps = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.RunForwardFootsteps?.Overall, rhs.RunForwardFootsteps?.Overall), Noggog.ExceptionExt.Combine(this.RunForwardFootsteps?.Specific, rhs.RunForwardFootsteps?.Specific));
-                ret.WalkForwardAlternateFootsteps = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.WalkForwardAlternateFootsteps?.Overall, rhs.WalkForwardAlternateFootsteps?.Overall), Noggog.ExceptionExt.Combine(this.WalkForwardAlternateFootsteps?.Specific, rhs.WalkForwardAlternateFootsteps?.Specific));
-                ret.RunForwardAlternateFootsteps = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.RunForwardAlternateFootsteps?.Overall, rhs.RunForwardAlternateFootsteps?.Overall), Noggog.ExceptionExt.Combine(this.RunForwardAlternateFootsteps?.Specific, rhs.RunForwardAlternateFootsteps?.Specific));
-                ret.WalkForwardAlternateFootsteps2 = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.WalkForwardAlternateFootsteps2?.Overall, rhs.WalkForwardAlternateFootsteps2?.Overall), Noggog.ExceptionExt.Combine(this.WalkForwardAlternateFootsteps2?.Specific, rhs.WalkForwardAlternateFootsteps2?.Specific));
+                ret.SprintFootsteps = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.SprintFootsteps?.Overall, rhs.SprintFootsteps?.Overall), Noggog.ExceptionExt.Combine(this.SprintFootsteps?.Specific, rhs.SprintFootsteps?.Specific));
+                ret.SneakFootsteps = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.SneakFootsteps?.Overall, rhs.SneakFootsteps?.Overall), Noggog.ExceptionExt.Combine(this.SneakFootsteps?.Specific, rhs.SneakFootsteps?.Specific));
+                ret.SwimFootsteps = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.SwimFootsteps?.Overall, rhs.SwimFootsteps?.Overall), Noggog.ExceptionExt.Combine(this.SwimFootsteps?.Specific, rhs.SwimFootsteps?.Specific));
                 return ret;
             }
             public static ErrorMask? Combine(ErrorMask? lhs, ErrorMask? rhs)
@@ -832,9 +832,9 @@ namespace Mutagen.Bethesda.Skyrim
             #region Members
             public bool WalkForwardFootsteps;
             public bool RunForwardFootsteps;
-            public bool WalkForwardAlternateFootsteps;
-            public bool RunForwardAlternateFootsteps;
-            public bool WalkForwardAlternateFootsteps2;
+            public bool SprintFootsteps;
+            public bool SneakFootsteps;
+            public bool SwimFootsteps;
             #endregion
 
             #region Ctors
@@ -845,9 +845,9 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 this.WalkForwardFootsteps = defaultOn;
                 this.RunForwardFootsteps = defaultOn;
-                this.WalkForwardAlternateFootsteps = defaultOn;
-                this.RunForwardAlternateFootsteps = defaultOn;
-                this.WalkForwardAlternateFootsteps2 = defaultOn;
+                this.SprintFootsteps = defaultOn;
+                this.SneakFootsteps = defaultOn;
+                this.SwimFootsteps = defaultOn;
             }
 
             #endregion
@@ -857,9 +857,9 @@ namespace Mutagen.Bethesda.Skyrim
                 base.GetCrystal(ret);
                 ret.Add((WalkForwardFootsteps, null));
                 ret.Add((RunForwardFootsteps, null));
-                ret.Add((WalkForwardAlternateFootsteps, null));
-                ret.Add((RunForwardAlternateFootsteps, null));
-                ret.Add((WalkForwardAlternateFootsteps2, null));
+                ret.Add((SprintFootsteps, null));
+                ret.Add((SneakFootsteps, null));
+                ret.Add((SwimFootsteps, null));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1009,9 +1009,9 @@ namespace Mutagen.Bethesda.Skyrim
     {
         new ExtendedList<IFormLinkGetter<IFootstepGetter>> WalkForwardFootsteps { get; }
         new ExtendedList<IFormLinkGetter<IFootstepGetter>> RunForwardFootsteps { get; }
-        new ExtendedList<IFormLinkGetter<IFootstepGetter>> WalkForwardAlternateFootsteps { get; }
-        new ExtendedList<IFormLinkGetter<IFootstepGetter>> RunForwardAlternateFootsteps { get; }
-        new ExtendedList<IFormLinkGetter<IFootstepGetter>> WalkForwardAlternateFootsteps2 { get; }
+        new ExtendedList<IFormLinkGetter<IFootstepGetter>> SprintFootsteps { get; }
+        new ExtendedList<IFormLinkGetter<IFootstepGetter>> SneakFootsteps { get; }
+        new ExtendedList<IFormLinkGetter<IFootstepGetter>> SwimFootsteps { get; }
     }
 
     public partial interface IFootstepSetInternal :
@@ -1032,9 +1032,9 @@ namespace Mutagen.Bethesda.Skyrim
         static new ILoquiRegistration StaticRegistration => FootstepSet_Registration.Instance;
         IReadOnlyList<IFormLinkGetter<IFootstepGetter>> WalkForwardFootsteps { get; }
         IReadOnlyList<IFormLinkGetter<IFootstepGetter>> RunForwardFootsteps { get; }
-        IReadOnlyList<IFormLinkGetter<IFootstepGetter>> WalkForwardAlternateFootsteps { get; }
-        IReadOnlyList<IFormLinkGetter<IFootstepGetter>> RunForwardAlternateFootsteps { get; }
-        IReadOnlyList<IFormLinkGetter<IFootstepGetter>> WalkForwardAlternateFootsteps2 { get; }
+        IReadOnlyList<IFormLinkGetter<IFootstepGetter>> SprintFootsteps { get; }
+        IReadOnlyList<IFormLinkGetter<IFootstepGetter>> SneakFootsteps { get; }
+        IReadOnlyList<IFormLinkGetter<IFootstepGetter>> SwimFootsteps { get; }
 
     }
 
@@ -1216,9 +1216,9 @@ namespace Mutagen.Bethesda.Skyrim
         SkyrimMajorRecordFlags = 9,
         WalkForwardFootsteps = 10,
         RunForwardFootsteps = 11,
-        WalkForwardAlternateFootsteps = 12,
-        RunForwardAlternateFootsteps = 13,
-        WalkForwardAlternateFootsteps2 = 14,
+        SprintFootsteps = 12,
+        SneakFootsteps = 13,
+        SwimFootsteps = 14,
     }
     #endregion
 
@@ -1311,9 +1311,9 @@ namespace Mutagen.Bethesda.Skyrim
             ClearPartial();
             item.WalkForwardFootsteps.Clear();
             item.RunForwardFootsteps.Clear();
-            item.WalkForwardAlternateFootsteps.Clear();
-            item.RunForwardAlternateFootsteps.Clear();
-            item.WalkForwardAlternateFootsteps2.Clear();
+            item.SprintFootsteps.Clear();
+            item.SneakFootsteps.Clear();
+            item.SwimFootsteps.Clear();
             base.Clear(item);
         }
         
@@ -1333,9 +1333,9 @@ namespace Mutagen.Bethesda.Skyrim
             base.RemapLinks(obj, mapping);
             obj.WalkForwardFootsteps.RemapLinks(mapping);
             obj.RunForwardFootsteps.RemapLinks(mapping);
-            obj.WalkForwardAlternateFootsteps.RemapLinks(mapping);
-            obj.RunForwardAlternateFootsteps.RemapLinks(mapping);
-            obj.WalkForwardAlternateFootsteps2.RemapLinks(mapping);
+            obj.SprintFootsteps.RemapLinks(mapping);
+            obj.SneakFootsteps.RemapLinks(mapping);
+            obj.SwimFootsteps.RemapLinks(mapping);
         }
         
         #endregion
@@ -1411,16 +1411,16 @@ namespace Mutagen.Bethesda.Skyrim
                 rhs.RunForwardFootsteps,
                 (l, r) => object.Equals(l, r),
                 include);
-            ret.WalkForwardAlternateFootsteps = item.WalkForwardAlternateFootsteps.CollectionEqualsHelper(
-                rhs.WalkForwardAlternateFootsteps,
+            ret.SprintFootsteps = item.SprintFootsteps.CollectionEqualsHelper(
+                rhs.SprintFootsteps,
                 (l, r) => object.Equals(l, r),
                 include);
-            ret.RunForwardAlternateFootsteps = item.RunForwardAlternateFootsteps.CollectionEqualsHelper(
-                rhs.RunForwardAlternateFootsteps,
+            ret.SneakFootsteps = item.SneakFootsteps.CollectionEqualsHelper(
+                rhs.SneakFootsteps,
                 (l, r) => object.Equals(l, r),
                 include);
-            ret.WalkForwardAlternateFootsteps2 = item.WalkForwardAlternateFootsteps2.CollectionEqualsHelper(
-                rhs.WalkForwardAlternateFootsteps2,
+            ret.SwimFootsteps = item.SwimFootsteps.CollectionEqualsHelper(
+                rhs.SwimFootsteps,
                 (l, r) => object.Equals(l, r),
                 include);
             base.FillEqualsMask(item, rhs, ret, include);
@@ -1500,12 +1500,12 @@ namespace Mutagen.Bethesda.Skyrim
                     }
                 }
             }
-            if (printMask?.WalkForwardAlternateFootsteps?.Overall ?? true)
+            if (printMask?.SprintFootsteps?.Overall ?? true)
             {
-                sb.AppendLine("WalkForwardAlternateFootsteps =>");
+                sb.AppendLine("SprintFootsteps =>");
                 using (sb.Brace())
                 {
-                    foreach (var subItem in item.WalkForwardAlternateFootsteps)
+                    foreach (var subItem in item.SprintFootsteps)
                     {
                         using (sb.Brace())
                         {
@@ -1514,12 +1514,12 @@ namespace Mutagen.Bethesda.Skyrim
                     }
                 }
             }
-            if (printMask?.RunForwardAlternateFootsteps?.Overall ?? true)
+            if (printMask?.SneakFootsteps?.Overall ?? true)
             {
-                sb.AppendLine("RunForwardAlternateFootsteps =>");
+                sb.AppendLine("SneakFootsteps =>");
                 using (sb.Brace())
                 {
-                    foreach (var subItem in item.RunForwardAlternateFootsteps)
+                    foreach (var subItem in item.SneakFootsteps)
                     {
                         using (sb.Brace())
                         {
@@ -1528,12 +1528,12 @@ namespace Mutagen.Bethesda.Skyrim
                     }
                 }
             }
-            if (printMask?.WalkForwardAlternateFootsteps2?.Overall ?? true)
+            if (printMask?.SwimFootsteps?.Overall ?? true)
             {
-                sb.AppendLine("WalkForwardAlternateFootsteps2 =>");
+                sb.AppendLine("SwimFootsteps =>");
                 using (sb.Brace())
                 {
-                    foreach (var subItem in item.WalkForwardAlternateFootsteps2)
+                    foreach (var subItem in item.SwimFootsteps)
                     {
                         using (sb.Brace())
                         {
@@ -1612,17 +1612,17 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 if (!lhs.RunForwardFootsteps.SequenceEqual(rhs.RunForwardFootsteps, (l, r) => object.Equals(l, r))) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)FootstepSet_FieldIndex.WalkForwardAlternateFootsteps) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)FootstepSet_FieldIndex.SprintFootsteps) ?? true))
             {
-                if (!lhs.WalkForwardAlternateFootsteps.SequenceEqual(rhs.WalkForwardAlternateFootsteps, (l, r) => object.Equals(l, r))) return false;
+                if (!lhs.SprintFootsteps.SequenceEqual(rhs.SprintFootsteps, (l, r) => object.Equals(l, r))) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)FootstepSet_FieldIndex.RunForwardAlternateFootsteps) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)FootstepSet_FieldIndex.SneakFootsteps) ?? true))
             {
-                if (!lhs.RunForwardAlternateFootsteps.SequenceEqual(rhs.RunForwardAlternateFootsteps, (l, r) => object.Equals(l, r))) return false;
+                if (!lhs.SneakFootsteps.SequenceEqual(rhs.SneakFootsteps, (l, r) => object.Equals(l, r))) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)FootstepSet_FieldIndex.WalkForwardAlternateFootsteps2) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)FootstepSet_FieldIndex.SwimFootsteps) ?? true))
             {
-                if (!lhs.WalkForwardAlternateFootsteps2.SequenceEqual(rhs.WalkForwardAlternateFootsteps2, (l, r) => object.Equals(l, r))) return false;
+                if (!lhs.SwimFootsteps.SequenceEqual(rhs.SwimFootsteps, (l, r) => object.Equals(l, r))) return false;
             }
             return true;
         }
@@ -1660,15 +1660,15 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 hash.Add(subItem);
             }
-            foreach (var subItem in item.WalkForwardAlternateFootsteps)
+            foreach (var subItem in item.SprintFootsteps)
             {
                 hash.Add(subItem);
             }
-            foreach (var subItem in item.RunForwardAlternateFootsteps)
+            foreach (var subItem in item.SneakFootsteps)
             {
                 hash.Add(subItem);
             }
-            foreach (var subItem in item.WalkForwardAlternateFootsteps2)
+            foreach (var subItem in item.SwimFootsteps)
             {
                 hash.Add(subItem);
             }
@@ -1709,15 +1709,15 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 yield return FormLinkInformation.Factory(item);
             }
-            foreach (var item in obj.WalkForwardAlternateFootsteps)
+            foreach (var item in obj.SprintFootsteps)
             {
                 yield return FormLinkInformation.Factory(item);
             }
-            foreach (var item in obj.RunForwardAlternateFootsteps)
+            foreach (var item in obj.SneakFootsteps)
             {
                 yield return FormLinkInformation.Factory(item);
             }
-            foreach (var item in obj.WalkForwardAlternateFootsteps2)
+            foreach (var item in obj.SwimFootsteps)
             {
                 yield return FormLinkInformation.Factory(item);
             }
@@ -1855,13 +1855,13 @@ namespace Mutagen.Bethesda.Skyrim
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)FootstepSet_FieldIndex.WalkForwardAlternateFootsteps) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)FootstepSet_FieldIndex.SprintFootsteps) ?? true))
             {
-                errorMask?.PushIndex((int)FootstepSet_FieldIndex.WalkForwardAlternateFootsteps);
+                errorMask?.PushIndex((int)FootstepSet_FieldIndex.SprintFootsteps);
                 try
                 {
-                    item.WalkForwardAlternateFootsteps.SetTo(
-                        rhs.WalkForwardAlternateFootsteps
+                    item.SprintFootsteps.SetTo(
+                        rhs.SprintFootsteps
                             .Select(b => (IFormLinkGetter<IFootstepGetter>)new FormLink<IFootstepGetter>(b.FormKey)));
                 }
                 catch (Exception ex)
@@ -1874,13 +1874,13 @@ namespace Mutagen.Bethesda.Skyrim
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)FootstepSet_FieldIndex.RunForwardAlternateFootsteps) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)FootstepSet_FieldIndex.SneakFootsteps) ?? true))
             {
-                errorMask?.PushIndex((int)FootstepSet_FieldIndex.RunForwardAlternateFootsteps);
+                errorMask?.PushIndex((int)FootstepSet_FieldIndex.SneakFootsteps);
                 try
                 {
-                    item.RunForwardAlternateFootsteps.SetTo(
-                        rhs.RunForwardAlternateFootsteps
+                    item.SneakFootsteps.SetTo(
+                        rhs.SneakFootsteps
                             .Select(b => (IFormLinkGetter<IFootstepGetter>)new FormLink<IFootstepGetter>(b.FormKey)));
                 }
                 catch (Exception ex)
@@ -1893,13 +1893,13 @@ namespace Mutagen.Bethesda.Skyrim
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)FootstepSet_FieldIndex.WalkForwardAlternateFootsteps2) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)FootstepSet_FieldIndex.SwimFootsteps) ?? true))
             {
-                errorMask?.PushIndex((int)FootstepSet_FieldIndex.WalkForwardAlternateFootsteps2);
+                errorMask?.PushIndex((int)FootstepSet_FieldIndex.SwimFootsteps);
                 try
                 {
-                    item.WalkForwardAlternateFootsteps2.SetTo(
-                        rhs.WalkForwardAlternateFootsteps2
+                    item.SwimFootsteps.SetTo(
+                        rhs.SwimFootsteps
                             .Select(b => (IFormLinkGetter<IFootstepGetter>)new FormLink<IFootstepGetter>(b.FormKey)));
                 }
                 catch (Exception ex)

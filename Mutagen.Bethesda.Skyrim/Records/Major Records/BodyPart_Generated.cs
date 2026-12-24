@@ -2781,7 +2781,7 @@ namespace Mutagen.Bethesda.Skyrim
                 binaryType: StringBinaryType.NullTerminate);
             ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.TextureFilesHashes,
+                item: item.TextureFilesHashes ?? default(ReadOnlyMemorySlice<Byte>),
                 header: translationParams.ConvertToCustom(RecordTypes.NAM5));
         }
 

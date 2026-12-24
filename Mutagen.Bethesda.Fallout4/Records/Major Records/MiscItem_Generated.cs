@@ -3098,11 +3098,22 @@ namespace Mutagen.Bethesda.Fallout4
                         writer: subWriter,
                         translationParams: conv);
                 });
-            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Byte>.Instance.Write(
+            MiscItemBinaryWriteTranslation.WriteBinaryComponentDisplayIndices(
                 writer: writer,
-                items: item.ComponentDisplayIndices,
-                recordType: translationParams.ConvertToCustom(RecordTypes.CDIX),
-                transl: ByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write);
+                item: item);
+        }
+
+        public static partial void WriteBinaryComponentDisplayIndicesCustom(
+            MutagenWriter writer,
+            IMiscItemGetter item);
+
+        public static void WriteBinaryComponentDisplayIndices(
+            MutagenWriter writer,
+            IMiscItemGetter item)
+        {
+            WriteBinaryComponentDisplayIndicesCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -3308,13 +3319,11 @@ namespace Mutagen.Bethesda.Fallout4
                 }
                 case RecordTypeInts.CDIX:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "ComponentDisplayIndices");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.ComponentDisplayIndices = 
-                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Byte>.Instance.Parse(
-                            reader: frame.SpawnWithLength(contentLength),
-                            transl: ByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse)
-                        .CastExtendedList<Byte>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "ComponentDisplayIndices");
+                    MiscItemBinaryCreateTranslation.FillBinaryComponentDisplayIndicesCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)MiscItem_FieldIndex.ComponentDisplayIndices;
                 }
@@ -3334,6 +3343,11 @@ namespace Mutagen.Bethesda.Fallout4
                         translationParams: translationParams.WithNoConverter());
             }
         }
+
+        public static partial void FillBinaryComponentDisplayIndicesCustom(
+            MutagenFrame frame,
+            IMiscItemInternal item,
+            PreviousParse lastParsed);
 
     }
 

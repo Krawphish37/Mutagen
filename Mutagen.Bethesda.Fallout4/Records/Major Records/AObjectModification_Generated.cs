@@ -221,9 +221,9 @@ namespace Mutagen.Bethesda.Fallout4
         IFormLinkNullableGetter<IMiscItemGetter> IAObjectModificationGetter.LooseMod => this.LooseMod;
         #endregion
         #region Priority
-        public Byte? Priority { get; set; }
+        public SByte? Priority { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Byte? IAObjectModificationGetter.Priority => this.Priority;
+        SByte? IAObjectModificationGetter.Priority => this.Priority;
         #endregion
         #region Filter
         public String? Filter { get; set; }
@@ -1426,7 +1426,7 @@ namespace Mutagen.Bethesda.Fallout4
         new ExtendedList<IFormLinkGetter<IKeywordGetter>>? TargetOmodKeywords { get; set; }
         new ExtendedList<IFormLinkGetter<IKeywordGetter>>? FilterKeywords { get; set; }
         new IFormLinkNullable<IMiscItemGetter> LooseMod { get; set; }
-        new Byte? Priority { get; set; }
+        new SByte? Priority { get; set; }
         new String? Filter { get; set; }
         #region Mutagen
         new AObjectModification.MajorFlag MajorFlags { get; set; }
@@ -1484,7 +1484,7 @@ namespace Mutagen.Bethesda.Fallout4
         IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? TargetOmodKeywords { get; }
         IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? FilterKeywords { get; }
         IFormLinkNullableGetter<IMiscItemGetter> LooseMod { get; }
-        Byte? Priority { get; }
+        SByte? Priority { get; }
         String? Filter { get; }
 
         #region Mutagen
@@ -2917,7 +2917,7 @@ namespace Mutagen.Bethesda.Fallout4
                 writer: writer,
                 item: item.LooseMod,
                 header: translationParams.ConvertToCustom(RecordTypes.LNAM));
-            ByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+            SByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
                 item: item.Priority,
                 header: translationParams.ConvertToCustom(RecordTypes.NAM1));
@@ -3093,7 +3093,7 @@ namespace Mutagen.Bethesda.Fallout4
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Priority");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Priority = frame.ReadUInt8();
+                    item.Priority = frame.ReadInt8();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)AObjectModification_FieldIndex.Priority;
                 }
@@ -3203,7 +3203,7 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
         #region Priority
         private int? _PriorityLocation;
-        public Byte? Priority => _PriorityLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _PriorityLocation.Value, _package.MetaData.Constants)[0] : default(Byte?);
+        public SByte? Priority => _PriorityLocation.HasValue ? (sbyte)HeaderTranslation.ExtractSubrecordMemory(_recordData, _PriorityLocation.Value, _package.MetaData.Constants)[0] : default(SByte?);
         #endregion
         #region Filter
         private int? _FilterLocation;

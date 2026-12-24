@@ -1328,9 +1328,9 @@ namespace Mutagen.Bethesda.Fallout3
             MutagenWriter writer,
             TypedWriteParams translationParams)
         {
-            EnumBinaryTranslation<Race.HeadPart, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+            EnumBinaryTranslation<Race.HeadPart, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
-                item.HeadPartNumber,
+                item.HeadPartNumber ?? default,
                 length: 4,
                 header: translationParams.ConvertToCustom(RecordTypes.INDX));
             FormLinkBinaryTranslation.Instance.WriteNullable(

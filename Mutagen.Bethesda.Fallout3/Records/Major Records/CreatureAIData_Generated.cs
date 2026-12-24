@@ -58,10 +58,12 @@ namespace Mutagen.Bethesda.Fallout3
         public Confidence Confidence { get; set; } = default(Confidence);
         #endregion
         #region EnergyLevel
-        public Byte EnergyLevel { get; set; } = default(Byte);
+        public static readonly Byte EnergyLevelDefault = 2;
+        public Byte EnergyLevel { get; set; } = EnergyLevelDefault;
         #endregion
         #region Responsibility
-        public Byte Responsibility { get; set; } = default(Byte);
+        public static readonly Byte ResponsibilityDefault = 50;
+        public Byte Responsibility { get; set; } = ResponsibilityDefault;
         #endregion
         #region Mood
         public Mood Mood { get; set; } = default(Mood);
@@ -1093,8 +1095,8 @@ namespace Mutagen.Bethesda.Fallout3
             ClearPartial();
             item.Aggression = default(Aggression);
             item.Confidence = default(Confidence);
-            item.EnergyLevel = default(Byte);
-            item.Responsibility = default(Byte);
+            item.EnergyLevel = CreatureAIData.EnergyLevelDefault;
+            item.Responsibility = CreatureAIData.ResponsibilityDefault;
             item.Mood = default(Mood);
             item.Unknown = new byte[3];
             item.BuySellServices = default(ServiceFlag);

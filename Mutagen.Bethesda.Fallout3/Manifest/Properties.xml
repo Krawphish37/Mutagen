@@ -145,7 +145,7 @@
     <Property name="DamageThreshold" type="Single" field="Float" nullable="false" binary="Normal" data="DNAM" offset="4" length="4" />
     <Property name="DnamSlot2" type="UInt16" field="UInt16" nullable="false" binary="Normal" data="DNAM" offset="8" length="2" />
     <Property name="DnamUnused" type="UInt16" field="UInt16" nullable="false" binary="Normal" data="DNAM" offset="10" length="2" />
-    <Property name="OverridesAnimationSounds" type="Boolean" field="Bool" nullable="true" binary="Normal" subrecords="BNAM" />
+    <Property name="OverridesAnimationSounds" type="Boolean" field="Bool" nullable="true" binary="Custom" subrecords="BNAM" reader="OverridesAnimationSounds" />
     <Property name="AnimationSounds" type="ExtendedList&lt;ArmorAnimationSound&gt;" field="List" nullable="false" binary="Normal" subrecords="SNAM" />
     <Property name="AnimationSoundsTemplate" type="IFormLinkNullable&lt;IArmorGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="TNAM" />
     <Property name="DNAMDataTypeState" type="Armor.DNAMDataType" field="Enum" nullable="false" derived="DataType" from="DNAM" />
@@ -196,7 +196,7 @@
   </Object>
   <Object name="BodyData" objType="Subrecord" recordTypes="MODL,MODB,MODT,MODS,MODD,INDX,ICON">
     <Property name="Model" type="Model" field="Loqui" nullable="true" binary="Normal" subrecords="MODL,MODB,MODT,MODS,MODD" />
-    <Property name="BodyParts" type="ExtendedList&lt;BodyPartItem&gt;" field="List" nullable="false" binary="Normal" subrecords="INDX,MODL,MODB,MODT,MODS,MODD,ICON" />
+    <Property name="BodyParts" type="ExtendedList&lt;BodyPartItem&gt;" field="List" nullable="false" binary="Normal" subrecords="INDX,ICON,MODL,MODB,MODT,MODS,MODD" />
   </Object>
   <Object name="BodyPart" objType="Subrecord" recordTypes="BPTN,BPNN">
     <Property name="Name" type="String" field="String" nullable="true" binary="Normal" subrecords="BPTN" />
@@ -236,10 +236,10 @@
     <Property name="Parts" type="ExtendedList&lt;BodyPart&gt;" field="List" nullable="false" binary="Normal" subrecords="BPTN,BPNN" />
     <Property name="Ragdoll" type="IFormLinkNullable&lt;IRagdollGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="RAGA" />
   </Object>
-  <Object name="BodyPartItem" objType="Subrecord" recordTypes="INDX,MODL,MODB,MODT,MODS,MODD,ICON">
+  <Object name="BodyPartItem" objType="Subrecord" recordTypes="INDX,ICON,MODL,MODB,MODT,MODS,MODD">
     <Property name="BodyPartNumber" type="Race.BodyPart" field="Enum" nullable="true" binary="Normal" subrecords="INDX" />
-    <Property name="Model" type="Model" field="Loqui" nullable="true" binary="Normal" subrecords="MODL,MODB,MODT,MODS,MODD" />
     <Property name="Icons" type="Icons" field="Loqui" nullable="true" binary="Normal" subrecords="ICON" />
+    <Property name="Model" type="Model" field="Loqui" nullable="true" binary="Normal" subrecords="MODL,MODB,MODT,MODS,MODD" />
   </Object>
   <Object name="Book" baseClass="Fallout3MajorRecord" objType="Record" recordTypes="BOOK">
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />
@@ -1375,8 +1375,8 @@
     <Property name="Value" type="Single" field="Float" nullable="false" binary="Normal" offset="4" length="4" />
   </Object>
   <Object name="Landscape" baseClass="Fallout3MajorRecord" objType="Record" recordTypes="LAND">
-    <Property name="Flags" type="Landscape.Flag" field="Enum" nullable="true" binary="Normal" subrecords="DATA" />
-    <Property name="VertexNormals" type="IArray2d&lt;P3UInt8&gt;" field="Array2d" nullable="true" binary="Normal" subrecords="VNML" />
+    <Property name="Flags" type="Landscape.Flag" field="Enum" nullable="true" binary="Custom" subrecords="DATA" reader="Flags" />
+    <Property name="VertexNormals" type="IArray2d&lt;P3Int8&gt;" field="Array2d" nullable="true" binary="Normal" subrecords="VNML" />
     <Property name="VertexHeightMap" type="LandscapeVertexHeightMap" field="Loqui" nullable="true" binary="Normal" subrecords="VHGT" />
     <Property name="VertexColors" type="IArray2d&lt;P3UInt8&gt;" field="Array2d" nullable="true" binary="Normal" subrecords="VCLR" />
     <Property name="Layers" type="ExtendedList&lt;BaseLayer&gt;" field="List" nullable="false" binary="Normal" subrecords="BTXT,ATXT" />
@@ -1766,8 +1766,8 @@
   </Object>
   <Object name="NavmeshGrid" objType="Subrecord" recordTypes="NVGD">
     <Property name="Divisor" type="UInt32" field="UInt32" nullable="false" binary="Normal" offset="0" length="4" />
-    <Property name="MaxDistanceX" type="Single" field="Float" nullable="false" binary="Normal" offset="4" length="4" />
-    <Property name="MaxDistanceY" type="Single" field="Float" nullable="false" binary="Normal" offset="8" length="4" />
+    <Property name="CellSizeX" type="Single" field="Float" nullable="false" binary="Normal" offset="4" length="4" />
+    <Property name="CellSizeY" type="Single" field="Float" nullable="false" binary="Normal" offset="8" length="4" />
     <Property name="Min" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="12" length="12" />
     <Property name="Max" type="P3Float" field="P3Float" nullable="false" binary="Normal" offset="24" length="12" />
     <Property name="Cells" type="ExtendedList&lt;NavmeshGridCell&gt;" field="List" nullable="false" binary="Custom" offset="36" reader="Cells" />
@@ -2453,7 +2453,7 @@
   </Object>
   <Object name="Ragdoll" baseClass="Fallout3MajorRecord" objType="Record" recordTypes="RGDL">
     <Property name="Version" type="UInt32" field="UInt32" nullable="false" binary="Normal" subrecords="NVER" />
-    <Property name="DynamicBoneCount" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="DATA" offset="0" length="4" />
+    <Property name="DynamicBoneCount" type="UInt32" field="UInt32" nullable="false" binary="Custom" data="DATA" offset="0" length="4" reader="DynamicBoneCount" />
     <Property name="Unused" type="UInt32" field="UInt32" nullable="false" binary="Normal" data="DATA" offset="4" length="4" />
     <Property name="FeedbackEnabled" type="Boolean" field="Bool" nullable="false" binary="Normal" data="DATA" offset="8" length="1" />
     <Property name="FootIkEnabled" type="Boolean" field="Bool" nullable="false" binary="Normal" data="DATA" offset="9" length="1" />
@@ -2916,9 +2916,9 @@
     <Property name="SoundIdle" type="IFormLinkNullable&lt;ISoundGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="UNAM" />
     <Property name="SoundEquip" type="IFormLinkNullable&lt;ISoundGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="NAM9" />
     <Property name="SoundUnequip" type="IFormLinkNullable&lt;ISoundGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="NAM8" />
-    <Property name="SoundMod1Shoot3D" type="IFormLinkNullable&lt;ISoundGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="WMS1" />
+    <Property name="SoundSilencedShoot3D" type="IFormLinkNullable&lt;ISoundGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="WMS1" />
     <Property name="SoundMod1ShootDist" type="IFormLinkNullable&lt;ISoundGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="WMS1" />
-    <Property name="SoundMod1Shoot2D" type="IFormLinkNullable&lt;ISoundGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="WMS2" />
+    <Property name="SoundSilencedShoot2D" type="IFormLinkNullable&lt;ISoundGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="WMS2" />
     <Property name="Value" type="Int32" field="Int32" nullable="false" binary="Normal" data="DATA" offset="0" length="4" />
     <Property name="Health" type="Int32" field="Int32" nullable="false" binary="Normal" data="DATA" offset="4" length="4" />
     <Property name="Weight" type="Single" field="Float" nullable="false" binary="Normal" data="DATA" offset="8" length="4" />

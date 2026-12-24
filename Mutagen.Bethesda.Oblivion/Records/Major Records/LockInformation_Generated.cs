@@ -1346,19 +1346,57 @@ namespace Mutagen.Bethesda.Oblivion
             FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.Key);
-            EnumBinaryTranslation<LockInformation.Flag, MutagenFrame, MutagenWriter>.Instance.Write(
-                writer,
-                item.Flags,
-                length: 1);
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            LockInformationBinaryWriteTranslation.WriteBinaryFlags(
                 writer: writer,
-                item: item.Unknown);
+                item: item);
+            LockInformationBinaryWriteTranslation.WriteBinaryUnknown(
+                writer: writer,
+                item: item);
             if (!item.Versioning.HasFlag(LockInformation.VersioningBreaks.Break0))
             {
-                ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                LockInformationBinaryWriteTranslation.WriteBinaryUnknown2(
                     writer: writer,
-                    item: item.Unknown2);
+                    item: item);
             }
+        }
+
+        public static partial void WriteBinaryFlagsCustom(
+            MutagenWriter writer,
+            ILockInformationGetter item);
+
+        public static void WriteBinaryFlags(
+            MutagenWriter writer,
+            ILockInformationGetter item)
+        {
+            WriteBinaryFlagsCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryUnknownCustom(
+            MutagenWriter writer,
+            ILockInformationGetter item);
+
+        public static void WriteBinaryUnknown(
+            MutagenWriter writer,
+            ILockInformationGetter item)
+        {
+            WriteBinaryUnknownCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryUnknown2Custom(
+            MutagenWriter writer,
+            ILockInformationGetter item);
+
+        public static void WriteBinaryUnknown2(
+            MutagenWriter writer,
+            ILockInformationGetter item)
+        {
+            WriteBinaryUnknown2Custom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -1408,23 +1446,39 @@ namespace Mutagen.Bethesda.Oblivion
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Key");
             item.Key.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flags");
-            item.Flags = EnumBinaryTranslation<LockInformation.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
-                reader: frame,
-                length: 1);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Flags");
+            LockInformationBinaryCreateTranslation.FillBinaryFlagsCustom(
+                frame: frame,
+                item: item);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown");
-            item.Unknown = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(3));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Unknown");
+            LockInformationBinaryCreateTranslation.FillBinaryUnknownCustom(
+                frame: frame,
+                item: item);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete)
             {
                 item.Versioning |= LockInformation.VersioningBreaks.Break0;
                 return;
             }
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown2");
-            item.Unknown2 = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Unknown2");
+            LockInformationBinaryCreateTranslation.FillBinaryUnknown2Custom(
+                frame: frame,
+                item: item);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
+
+        public static partial void FillBinaryFlagsCustom(
+            MutagenFrame frame,
+            ILockInformation item);
+
+        public static partial void FillBinaryUnknownCustom(
+            MutagenFrame frame,
+            ILockInformation item);
+
+        public static partial void FillBinaryUnknown2Custom(
+            MutagenFrame frame,
+            ILockInformation item);
 
     }
 
@@ -1494,11 +1548,19 @@ namespace Mutagen.Bethesda.Oblivion
         public Byte LockLevel => _structData.Span[0x0];
         public ReadOnlyMemorySlice<Byte> Unused => _structData.Span.Slice(0x1, 0x3).ToArray();
         public IFormLinkGetter<IKeyGetter> Key => FormLinkBinaryTranslation.Instance.OverlayFactory<IKeyGetter>(_package, _structData.Span.Slice(0x4, 0x4));
-        public LockInformation.Flag Flags => EnumBinaryTranslation<LockInformation.Flag, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x8, 0x1)[0], 1);
-        public ReadOnlyMemorySlice<Byte> Unknown => _structData.Span.Slice(0x9, 0x3).ToArray();
+        #region Flags
+        public partial LockInformation.Flag GetFlagsCustom(int location);
+        public LockInformation.Flag Flags => GetFlagsCustom(location: 0x8);
+        #endregion
+        #region Unknown
+        public partial ReadOnlyMemorySlice<Byte> GetUnknownCustom(int location);
+        public ReadOnlyMemorySlice<Byte> Unknown => GetUnknownCustom(location: 0x9);
+        #endregion
         #region Unknown2
-        public ReadOnlyMemorySlice<Byte> Unknown2 => _structData.Span.Length <= 0xC ? [] : _structData.Span.Slice(0xC).ToArray();
+        public partial ReadOnlyMemorySlice<Byte> GetUnknown2Custom(int location);
+        public ReadOnlyMemorySlice<Byte> Unknown2 => GetUnknown2Custom(location: 0xC);
         protected int Unknown2EndingPos;
+        partial void CustomUnknown2EndPos();
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -1516,6 +1578,13 @@ namespace Mutagen.Bethesda.Oblivion
             this.CustomCtor();
         }
 
+        public static void LockInformationParseEndingPositions(
+            LockInformationBinaryOverlay ret,
+            BinaryOverlayFactoryPackage package)
+        {
+            ret.CustomUnknown2EndPos();
+        }
+
         public static ILockInformationGetter LockInformationFactory(
             OverlayStream stream,
             BinaryOverlayFactoryPackage package,
@@ -1531,6 +1600,7 @@ namespace Mutagen.Bethesda.Oblivion
             var ret = new LockInformationBinaryOverlay(
                 memoryPair: memoryPair,
                 package: package);
+            LockInformationParseEndingPositions(ret, package);
             if (ret._structData.Length <= 0xC)
             {
                 ret.Versioning |= LockInformation.VersioningBreaks.Break0;

@@ -56,7 +56,8 @@ namespace Mutagen.Bethesda.Starfield
         public Int16 TriangleBeforeDoor { get; set; } = default(Int16);
         #endregion
         #region Unknown
-        public Int32 Unknown { get; set; } = default(Int32);
+        public static readonly Int32 UnknownDefault = -460622861;
+        public Int32 Unknown { get; set; } = UnknownDefault;
         #endregion
         #region Door
         private readonly IFormLink<IPlacedObjectGetter> _Door = new FormLink<IPlacedObjectGetter>();
@@ -766,7 +767,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             ClearPartial();
             item.TriangleBeforeDoor = default(Int16);
-            item.Unknown = default(Int32);
+            item.Unknown = DoorTriangle.UnknownDefault;
             item.Door.Clear();
         }
         

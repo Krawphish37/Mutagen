@@ -74,6 +74,9 @@ namespace Mutagen.Bethesda.Fallout4
         #region ChanceNone
         public Byte ChanceNone { get; set; } = default(Byte);
         #endregion
+        #region Unknown
+        public Byte Unknown { get; set; } = default(Byte);
+        #endregion
         #region Unused2
         public SByte Unused2 { get; set; } = default(SByte);
         #endregion
@@ -121,6 +124,7 @@ namespace Mutagen.Bethesda.Fallout4
                 this.Reference = initialValue;
                 this.Count = initialValue;
                 this.ChanceNone = initialValue;
+                this.Unknown = initialValue;
                 this.Unused2 = initialValue;
             }
 
@@ -130,6 +134,7 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem Reference,
                 TItem Count,
                 TItem ChanceNone,
+                TItem Unknown,
                 TItem Unused2)
             {
                 this.Level = Level;
@@ -137,6 +142,7 @@ namespace Mutagen.Bethesda.Fallout4
                 this.Reference = Reference;
                 this.Count = Count;
                 this.ChanceNone = ChanceNone;
+                this.Unknown = Unknown;
                 this.Unused2 = Unused2;
             }
 
@@ -154,6 +160,7 @@ namespace Mutagen.Bethesda.Fallout4
             public TItem Reference;
             public TItem Count;
             public TItem ChanceNone;
+            public TItem Unknown;
             public TItem Unused2;
             #endregion
 
@@ -172,6 +179,7 @@ namespace Mutagen.Bethesda.Fallout4
                 if (!object.Equals(this.Reference, rhs.Reference)) return false;
                 if (!object.Equals(this.Count, rhs.Count)) return false;
                 if (!object.Equals(this.ChanceNone, rhs.ChanceNone)) return false;
+                if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 if (!object.Equals(this.Unused2, rhs.Unused2)) return false;
                 return true;
             }
@@ -183,6 +191,7 @@ namespace Mutagen.Bethesda.Fallout4
                 hash.Add(this.Reference);
                 hash.Add(this.Count);
                 hash.Add(this.ChanceNone);
+                hash.Add(this.Unknown);
                 hash.Add(this.Unused2);
                 return hash.ToHashCode();
             }
@@ -197,6 +206,7 @@ namespace Mutagen.Bethesda.Fallout4
                 if (!eval(this.Reference)) return false;
                 if (!eval(this.Count)) return false;
                 if (!eval(this.ChanceNone)) return false;
+                if (!eval(this.Unknown)) return false;
                 if (!eval(this.Unused2)) return false;
                 return true;
             }
@@ -210,6 +220,7 @@ namespace Mutagen.Bethesda.Fallout4
                 if (eval(this.Reference)) return true;
                 if (eval(this.Count)) return true;
                 if (eval(this.ChanceNone)) return true;
+                if (eval(this.Unknown)) return true;
                 if (eval(this.Unused2)) return true;
                 return false;
             }
@@ -230,6 +241,7 @@ namespace Mutagen.Bethesda.Fallout4
                 obj.Reference = eval(this.Reference);
                 obj.Count = eval(this.Count);
                 obj.ChanceNone = eval(this.ChanceNone);
+                obj.Unknown = eval(this.Unknown);
                 obj.Unused2 = eval(this.Unused2);
             }
             #endregion
@@ -269,6 +281,10 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         sb.AppendItem(ChanceNone, "ChanceNone");
                     }
+                    if (printMask?.Unknown ?? true)
+                    {
+                        sb.AppendItem(Unknown, "Unknown");
+                    }
                     if (printMask?.Unused2 ?? true)
                     {
                         sb.AppendItem(Unused2, "Unused2");
@@ -302,6 +318,7 @@ namespace Mutagen.Bethesda.Fallout4
             public Exception? Reference;
             public Exception? Count;
             public Exception? ChanceNone;
+            public Exception? Unknown;
             public Exception? Unused2;
             #endregion
 
@@ -321,6 +338,8 @@ namespace Mutagen.Bethesda.Fallout4
                         return Count;
                     case LeveledItemEntryData_FieldIndex.ChanceNone:
                         return ChanceNone;
+                    case LeveledItemEntryData_FieldIndex.Unknown:
+                        return Unknown;
                     case LeveledItemEntryData_FieldIndex.Unused2:
                         return Unused2;
                     default:
@@ -347,6 +366,9 @@ namespace Mutagen.Bethesda.Fallout4
                         break;
                     case LeveledItemEntryData_FieldIndex.ChanceNone:
                         this.ChanceNone = ex;
+                        break;
+                    case LeveledItemEntryData_FieldIndex.Unknown:
+                        this.Unknown = ex;
                         break;
                     case LeveledItemEntryData_FieldIndex.Unused2:
                         this.Unused2 = ex;
@@ -376,6 +398,9 @@ namespace Mutagen.Bethesda.Fallout4
                     case LeveledItemEntryData_FieldIndex.ChanceNone:
                         this.ChanceNone = (Exception?)obj;
                         break;
+                    case LeveledItemEntryData_FieldIndex.Unknown:
+                        this.Unknown = (Exception?)obj;
+                        break;
                     case LeveledItemEntryData_FieldIndex.Unused2:
                         this.Unused2 = (Exception?)obj;
                         break;
@@ -392,6 +417,7 @@ namespace Mutagen.Bethesda.Fallout4
                 if (Reference != null) return true;
                 if (Count != null) return true;
                 if (ChanceNone != null) return true;
+                if (Unknown != null) return true;
                 if (Unused2 != null) return true;
                 return false;
             }
@@ -434,6 +460,9 @@ namespace Mutagen.Bethesda.Fallout4
                     sb.AppendItem(ChanceNone, "ChanceNone");
                 }
                 {
+                    sb.AppendItem(Unknown, "Unknown");
+                }
+                {
                     sb.AppendItem(Unused2, "Unused2");
                 }
             }
@@ -449,6 +478,7 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Reference = this.Reference.Combine(rhs.Reference);
                 ret.Count = this.Count.Combine(rhs.Count);
                 ret.ChanceNone = this.ChanceNone.Combine(rhs.ChanceNone);
+                ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 ret.Unused2 = this.Unused2.Combine(rhs.Unused2);
                 return ret;
             }
@@ -478,6 +508,7 @@ namespace Mutagen.Bethesda.Fallout4
             public bool Reference;
             public bool Count;
             public bool ChanceNone;
+            public bool Unknown;
             public bool Unused2;
             #endregion
 
@@ -493,6 +524,7 @@ namespace Mutagen.Bethesda.Fallout4
                 this.Reference = defaultOn;
                 this.Count = defaultOn;
                 this.ChanceNone = defaultOn;
+                this.Unknown = defaultOn;
                 this.Unused2 = defaultOn;
             }
 
@@ -514,6 +546,7 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((Reference, null));
                 ret.Add((Count, null));
                 ret.Add((ChanceNone, null));
+                ret.Add((Unknown, null));
                 ret.Add((Unused2, null));
             }
 
@@ -598,6 +631,7 @@ namespace Mutagen.Bethesda.Fallout4
         new IFormLink<IItemGetter> Reference { get; set; }
         new Int16 Count { get; set; }
         new Byte ChanceNone { get; set; }
+        new Byte Unknown { get; set; }
         new SByte Unused2 { get; set; }
     }
 
@@ -619,6 +653,7 @@ namespace Mutagen.Bethesda.Fallout4
         IFormLinkGetter<IItemGetter> Reference { get; }
         Int16 Count { get; }
         Byte ChanceNone { get; }
+        Byte Unknown { get; }
         SByte Unused2 { get; }
 
     }
@@ -794,7 +829,8 @@ namespace Mutagen.Bethesda.Fallout4
         Reference = 2,
         Count = 3,
         ChanceNone = 4,
-        Unused2 = 5,
+        Unknown = 5,
+        Unused2 = 6,
     }
     #endregion
 
@@ -805,9 +841,9 @@ namespace Mutagen.Bethesda.Fallout4
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Fallout4.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 6;
+        public const ushort AdditionalFieldCount = 7;
 
-        public const ushort FieldCount = 6;
+        public const ushort FieldCount = 7;
 
         public static readonly Type MaskType = typeof(LeveledItemEntryData.Mask<>);
 
@@ -885,6 +921,7 @@ namespace Mutagen.Bethesda.Fallout4
             item.Reference.Clear();
             item.Count = default(Int16);
             item.ChanceNone = default(Byte);
+            item.Unknown = default(Byte);
             item.Unused2 = default(SByte);
         }
         
@@ -945,6 +982,7 @@ namespace Mutagen.Bethesda.Fallout4
             ret.Reference = item.Reference.Equals(rhs.Reference);
             ret.Count = item.Count == rhs.Count;
             ret.ChanceNone = item.ChanceNone == rhs.ChanceNone;
+            ret.Unknown = item.Unknown == rhs.Unknown;
             ret.Unused2 = item.Unused2 == rhs.Unused2;
         }
         
@@ -1010,6 +1048,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 sb.AppendItem(item.ChanceNone, "ChanceNone");
             }
+            if (printMask?.Unknown ?? true)
+            {
+                sb.AppendItem(item.Unknown, "Unknown");
+            }
             if (printMask?.Unused2 ?? true)
             {
                 sb.AppendItem(item.Unused2, "Unused2");
@@ -1043,6 +1085,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 if (lhs.ChanceNone != rhs.ChanceNone) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)LeveledItemEntryData_FieldIndex.Unknown) ?? true))
+            {
+                if (lhs.Unknown != rhs.Unknown) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)LeveledItemEntryData_FieldIndex.Unused2) ?? true))
             {
                 if (lhs.Unused2 != rhs.Unused2) return false;
@@ -1058,6 +1104,7 @@ namespace Mutagen.Bethesda.Fallout4
             hash.Add(item.Reference);
             hash.Add(item.Count);
             hash.Add(item.ChanceNone);
+            hash.Add(item.Unknown);
             hash.Add(item.Unused2);
             return hash.ToHashCode();
         }
@@ -1111,6 +1158,10 @@ namespace Mutagen.Bethesda.Fallout4
             if ((copyMask?.GetShouldTranslate((int)LeveledItemEntryData_FieldIndex.ChanceNone) ?? true))
             {
                 item.ChanceNone = rhs.ChanceNone;
+            }
+            if ((copyMask?.GetShouldTranslate((int)LeveledItemEntryData_FieldIndex.Unknown) ?? true))
+            {
+                item.Unknown = rhs.Unknown;
             }
             if ((copyMask?.GetShouldTranslate((int)LeveledItemEntryData_FieldIndex.Unused2) ?? true))
             {
@@ -1246,7 +1297,14 @@ namespace Mutagen.Bethesda.Fallout4
                 writer: writer,
                 item: item.Reference);
             writer.Write(item.Count);
-            writer.Write(item.ChanceNone);
+            if (writer.MetaData.FormVersion!.Value >= 69)
+            {
+                writer.Write(item.ChanceNone);
+            }
+            if (writer.MetaData.FormVersion!.Value < 69)
+            {
+                writer.Write(item.Unknown);
+            }
             writer.Write(item.Unused2);
         }
 
@@ -1300,9 +1358,18 @@ namespace Mutagen.Bethesda.Fallout4
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Count");
             item.Count = frame.ReadInt16();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ChanceNone");
-            item.ChanceNone = frame.ReadUInt8();
-            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 69)) ValuePositionRecorder.Field(frame, "ChanceNone");
+            if (frame.MetaData.FormVersion!.Value >= 69)
+            {
+                item.ChanceNone = frame.ReadUInt8();
+            }
+            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 69)) ValuePositionRecorder.End(frame);
+            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 69)) ValuePositionRecorder.Field(frame, "Unknown");
+            if (frame.MetaData.FormVersion!.Value < 69)
+            {
+                item.Unknown = frame.ReadUInt8();
+            }
+            if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 69)) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unused2");
             item.Unused2 = frame.ReadInt8();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
@@ -1376,8 +1443,15 @@ namespace Mutagen.Bethesda.Fallout4
         public Int16 Unused => BinaryPrimitives.ReadInt16LittleEndian(_structData.Slice(0x2, 0x2));
         public IFormLinkGetter<IItemGetter> Reference => FormLinkBinaryTranslation.Instance.OverlayFactory<IItemGetter>(_package, _structData.Span.Slice(0x4, 0x4));
         public Int16 Count => BinaryPrimitives.ReadInt16LittleEndian(_structData.Slice(0x8, 0x2));
-        public Byte ChanceNone => _structData.Span[0xA];
-        public SByte Unused2 => (sbyte)_structData.Slice(0xB, 0x1)[0];
+        #region ChanceNone
+        public Byte ChanceNone => _package.FormVersion!.FormVersion!.Value >= 69 ? _structData.Span[0xA] : default(Byte);
+        int ChanceNoneVersioningOffset => _package.FormVersion!.FormVersion!.Value < 69 ? -1 : 0;
+        #endregion
+        #region Unknown
+        public Byte Unknown => _package.FormVersion!.FormVersion!.Value < 69 ? _structData.Span[ChanceNoneVersioningOffset + 0xB] : default(Byte);
+        int UnknownVersioningOffset => ChanceNoneVersioningOffset + (_package.FormVersion!.FormVersion!.Value >= 69 ? -1 : 0);
+        #endregion
+        public SByte Unused2 => (sbyte)_structData.Slice(UnknownVersioningOffset + 0xC, 0x1)[0];
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,
@@ -1403,13 +1477,13 @@ namespace Mutagen.Bethesda.Fallout4
                 stream: stream,
                 meta: package.MetaData.Constants,
                 translationParams: translationParams,
-                length: 0xC,
+                length: 0xD,
                 memoryPair: out var memoryPair,
                 offset: out var offset);
             var ret = new LeveledItemEntryDataBinaryOverlay(
                 memoryPair: memoryPair,
                 package: package);
-            stream.Position += 0xC + package.MetaData.Constants.SubConstants.HeaderLength;
+            stream.Position += 0xD + package.MetaData.Constants.SubConstants.HeaderLength;
             ret.CustomFactoryEnd(
                 stream: stream,
                 finalPos: stream.Length,

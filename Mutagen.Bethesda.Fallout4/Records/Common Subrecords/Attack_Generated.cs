@@ -1271,16 +1271,14 @@ namespace Mutagen.Bethesda.Fallout4
             MutagenWriter writer,
             TypedWriteParams translationParams)
         {
-            if (item.AttackData is {} AttackDataItem)
-            {
-                ((AttackDataBinaryWriteTranslation)((IBinaryItem)AttackDataItem).BinaryWriteTranslator).Write(
-                    item: AttackDataItem,
-                    writer: writer,
-                    translationParams: translationParams);
-            }
-            StringBinaryTranslation.Instance.WriteNullable(
+            var AttackDataItem = item.AttackData ?? new AttackData();
+            ((AttackDataBinaryWriteTranslation)((IBinaryItem)AttackDataItem).BinaryWriteTranslator).Write(
+                item: AttackDataItem,
                 writer: writer,
-                item: item.AttackEvent,
+                translationParams: translationParams);
+            StringBinaryTranslation.Instance.Write(
+                writer: writer,
+                item: item.AttackEvent ?? string.Empty,
                 header: translationParams.ConvertToCustom(RecordTypes.ATKE),
                 binaryType: StringBinaryType.NullTerminate);
             FormLinkBinaryTranslation.Instance.WriteNullable(

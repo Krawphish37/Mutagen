@@ -125,11 +125,11 @@ namespace Mutagen.Bethesda.Skyrim
         #region NavmeshGridDivisor
         public UInt32 NavmeshGridDivisor { get; set; } = default(UInt32);
         #endregion
-        #region MaxDistanceX
-        public Single MaxDistanceX { get; set; } = default(Single);
+        #region GridCellSizeX
+        public Single GridCellSizeX { get; set; } = default(Single);
         #endregion
-        #region MaxDistanceY
-        public Single MaxDistanceY { get; set; } = default(Single);
+        #region GridCellSizeY
+        public Single GridCellSizeY { get; set; } = default(Single);
         #endregion
         #region Min
         public P3Float Min { get; set; } = default(P3Float);
@@ -195,8 +195,8 @@ namespace Mutagen.Bethesda.Skyrim
                 this.EdgeLinks = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, EdgeLink.Mask<TItem>?>>?>(initialValue, []);
                 this.DoorTriangles = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, DoorTriangle.Mask<TItem>?>>?>(initialValue, []);
                 this.NavmeshGridDivisor = initialValue;
-                this.MaxDistanceX = initialValue;
-                this.MaxDistanceY = initialValue;
+                this.GridCellSizeX = initialValue;
+                this.GridCellSizeY = initialValue;
                 this.Min = initialValue;
                 this.Max = initialValue;
                 this.NavmeshGrid = initialValue;
@@ -211,8 +211,8 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem EdgeLinks,
                 TItem DoorTriangles,
                 TItem NavmeshGridDivisor,
-                TItem MaxDistanceX,
-                TItem MaxDistanceY,
+                TItem GridCellSizeX,
+                TItem GridCellSizeY,
                 TItem Min,
                 TItem Max,
                 TItem NavmeshGrid)
@@ -225,8 +225,8 @@ namespace Mutagen.Bethesda.Skyrim
                 this.EdgeLinks = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, EdgeLink.Mask<TItem>?>>?>(EdgeLinks, []);
                 this.DoorTriangles = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, DoorTriangle.Mask<TItem>?>>?>(DoorTriangles, []);
                 this.NavmeshGridDivisor = NavmeshGridDivisor;
-                this.MaxDistanceX = MaxDistanceX;
-                this.MaxDistanceY = MaxDistanceY;
+                this.GridCellSizeX = GridCellSizeX;
+                this.GridCellSizeY = GridCellSizeY;
                 this.Min = Min;
                 this.Max = Max;
                 this.NavmeshGrid = NavmeshGrid;
@@ -249,8 +249,8 @@ namespace Mutagen.Bethesda.Skyrim
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, EdgeLink.Mask<TItem>?>>?>? EdgeLinks;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, DoorTriangle.Mask<TItem>?>>?>? DoorTriangles;
             public TItem NavmeshGridDivisor;
-            public TItem MaxDistanceX;
-            public TItem MaxDistanceY;
+            public TItem GridCellSizeX;
+            public TItem GridCellSizeY;
             public TItem Min;
             public TItem Max;
             public TItem NavmeshGrid;
@@ -274,8 +274,8 @@ namespace Mutagen.Bethesda.Skyrim
                 if (!object.Equals(this.EdgeLinks, rhs.EdgeLinks)) return false;
                 if (!object.Equals(this.DoorTriangles, rhs.DoorTriangles)) return false;
                 if (!object.Equals(this.NavmeshGridDivisor, rhs.NavmeshGridDivisor)) return false;
-                if (!object.Equals(this.MaxDistanceX, rhs.MaxDistanceX)) return false;
-                if (!object.Equals(this.MaxDistanceY, rhs.MaxDistanceY)) return false;
+                if (!object.Equals(this.GridCellSizeX, rhs.GridCellSizeX)) return false;
+                if (!object.Equals(this.GridCellSizeY, rhs.GridCellSizeY)) return false;
                 if (!object.Equals(this.Min, rhs.Min)) return false;
                 if (!object.Equals(this.Max, rhs.Max)) return false;
                 if (!object.Equals(this.NavmeshGrid, rhs.NavmeshGrid)) return false;
@@ -292,8 +292,8 @@ namespace Mutagen.Bethesda.Skyrim
                 hash.Add(this.EdgeLinks);
                 hash.Add(this.DoorTriangles);
                 hash.Add(this.NavmeshGridDivisor);
-                hash.Add(this.MaxDistanceX);
-                hash.Add(this.MaxDistanceY);
+                hash.Add(this.GridCellSizeX);
+                hash.Add(this.GridCellSizeY);
                 hash.Add(this.Min);
                 hash.Add(this.Max);
                 hash.Add(this.NavmeshGrid);
@@ -360,8 +360,8 @@ namespace Mutagen.Bethesda.Skyrim
                     }
                 }
                 if (!eval(this.NavmeshGridDivisor)) return false;
-                if (!eval(this.MaxDistanceX)) return false;
-                if (!eval(this.MaxDistanceY)) return false;
+                if (!eval(this.GridCellSizeX)) return false;
+                if (!eval(this.GridCellSizeY)) return false;
                 if (!eval(this.Min)) return false;
                 if (!eval(this.Max)) return false;
                 if (!eval(this.NavmeshGrid)) return false;
@@ -427,8 +427,8 @@ namespace Mutagen.Bethesda.Skyrim
                     }
                 }
                 if (eval(this.NavmeshGridDivisor)) return true;
-                if (eval(this.MaxDistanceX)) return true;
-                if (eval(this.MaxDistanceY)) return true;
+                if (eval(this.GridCellSizeX)) return true;
+                if (eval(this.GridCellSizeY)) return true;
                 if (eval(this.Min)) return true;
                 if (eval(this.Max)) return true;
                 if (eval(this.NavmeshGrid)) return true;
@@ -509,8 +509,8 @@ namespace Mutagen.Bethesda.Skyrim
                     }
                 }
                 obj.NavmeshGridDivisor = eval(this.NavmeshGridDivisor);
-                obj.MaxDistanceX = eval(this.MaxDistanceX);
-                obj.MaxDistanceY = eval(this.MaxDistanceY);
+                obj.GridCellSizeX = eval(this.GridCellSizeX);
+                obj.GridCellSizeY = eval(this.GridCellSizeY);
                 obj.Min = eval(this.Min);
                 obj.Max = eval(this.Max);
                 obj.NavmeshGrid = eval(this.NavmeshGrid);
@@ -626,13 +626,13 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         sb.AppendItem(NavmeshGridDivisor, "NavmeshGridDivisor");
                     }
-                    if (printMask?.MaxDistanceX ?? true)
+                    if (printMask?.GridCellSizeX ?? true)
                     {
-                        sb.AppendItem(MaxDistanceX, "MaxDistanceX");
+                        sb.AppendItem(GridCellSizeX, "GridCellSizeX");
                     }
-                    if (printMask?.MaxDistanceY ?? true)
+                    if (printMask?.GridCellSizeY ?? true)
                     {
-                        sb.AppendItem(MaxDistanceY, "MaxDistanceY");
+                        sb.AppendItem(GridCellSizeY, "GridCellSizeY");
                     }
                     if (printMask?.Min ?? true)
                     {
@@ -678,8 +678,8 @@ namespace Mutagen.Bethesda.Skyrim
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, EdgeLink.ErrorMask?>>?>? EdgeLinks;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, DoorTriangle.ErrorMask?>>?>? DoorTriangles;
             public Exception? NavmeshGridDivisor;
-            public Exception? MaxDistanceX;
-            public Exception? MaxDistanceY;
+            public Exception? GridCellSizeX;
+            public Exception? GridCellSizeY;
             public Exception? Min;
             public Exception? Max;
             public Exception? NavmeshGrid;
@@ -707,10 +707,10 @@ namespace Mutagen.Bethesda.Skyrim
                         return DoorTriangles;
                     case NavigationMeshData_FieldIndex.NavmeshGridDivisor:
                         return NavmeshGridDivisor;
-                    case NavigationMeshData_FieldIndex.MaxDistanceX:
-                        return MaxDistanceX;
-                    case NavigationMeshData_FieldIndex.MaxDistanceY:
-                        return MaxDistanceY;
+                    case NavigationMeshData_FieldIndex.GridCellSizeX:
+                        return GridCellSizeX;
+                    case NavigationMeshData_FieldIndex.GridCellSizeY:
+                        return GridCellSizeY;
                     case NavigationMeshData_FieldIndex.Min:
                         return Min;
                     case NavigationMeshData_FieldIndex.Max:
@@ -751,11 +751,11 @@ namespace Mutagen.Bethesda.Skyrim
                     case NavigationMeshData_FieldIndex.NavmeshGridDivisor:
                         this.NavmeshGridDivisor = ex;
                         break;
-                    case NavigationMeshData_FieldIndex.MaxDistanceX:
-                        this.MaxDistanceX = ex;
+                    case NavigationMeshData_FieldIndex.GridCellSizeX:
+                        this.GridCellSizeX = ex;
                         break;
-                    case NavigationMeshData_FieldIndex.MaxDistanceY:
-                        this.MaxDistanceY = ex;
+                    case NavigationMeshData_FieldIndex.GridCellSizeY:
+                        this.GridCellSizeY = ex;
                         break;
                     case NavigationMeshData_FieldIndex.Min:
                         this.Min = ex;
@@ -800,11 +800,11 @@ namespace Mutagen.Bethesda.Skyrim
                     case NavigationMeshData_FieldIndex.NavmeshGridDivisor:
                         this.NavmeshGridDivisor = (Exception?)obj;
                         break;
-                    case NavigationMeshData_FieldIndex.MaxDistanceX:
-                        this.MaxDistanceX = (Exception?)obj;
+                    case NavigationMeshData_FieldIndex.GridCellSizeX:
+                        this.GridCellSizeX = (Exception?)obj;
                         break;
-                    case NavigationMeshData_FieldIndex.MaxDistanceY:
-                        this.MaxDistanceY = (Exception?)obj;
+                    case NavigationMeshData_FieldIndex.GridCellSizeY:
+                        this.GridCellSizeY = (Exception?)obj;
                         break;
                     case NavigationMeshData_FieldIndex.Min:
                         this.Min = (Exception?)obj;
@@ -831,8 +831,8 @@ namespace Mutagen.Bethesda.Skyrim
                 if (EdgeLinks != null) return true;
                 if (DoorTriangles != null) return true;
                 if (NavmeshGridDivisor != null) return true;
-                if (MaxDistanceX != null) return true;
-                if (MaxDistanceY != null) return true;
+                if (GridCellSizeX != null) return true;
+                if (GridCellSizeY != null) return true;
                 if (Min != null) return true;
                 if (Max != null) return true;
                 if (NavmeshGrid != null) return true;
@@ -946,10 +946,10 @@ namespace Mutagen.Bethesda.Skyrim
                     sb.AppendItem(NavmeshGridDivisor, "NavmeshGridDivisor");
                 }
                 {
-                    sb.AppendItem(MaxDistanceX, "MaxDistanceX");
+                    sb.AppendItem(GridCellSizeX, "GridCellSizeX");
                 }
                 {
-                    sb.AppendItem(MaxDistanceY, "MaxDistanceY");
+                    sb.AppendItem(GridCellSizeY, "GridCellSizeY");
                 }
                 {
                     sb.AppendItem(Min, "Min");
@@ -976,8 +976,8 @@ namespace Mutagen.Bethesda.Skyrim
                 ret.EdgeLinks = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, EdgeLink.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.EdgeLinks?.Overall, rhs.EdgeLinks?.Overall), Noggog.ExceptionExt.Combine(this.EdgeLinks?.Specific, rhs.EdgeLinks?.Specific));
                 ret.DoorTriangles = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, DoorTriangle.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.DoorTriangles?.Overall, rhs.DoorTriangles?.Overall), Noggog.ExceptionExt.Combine(this.DoorTriangles?.Specific, rhs.DoorTriangles?.Specific));
                 ret.NavmeshGridDivisor = this.NavmeshGridDivisor.Combine(rhs.NavmeshGridDivisor);
-                ret.MaxDistanceX = this.MaxDistanceX.Combine(rhs.MaxDistanceX);
-                ret.MaxDistanceY = this.MaxDistanceY.Combine(rhs.MaxDistanceY);
+                ret.GridCellSizeX = this.GridCellSizeX.Combine(rhs.GridCellSizeX);
+                ret.GridCellSizeY = this.GridCellSizeY.Combine(rhs.GridCellSizeY);
                 ret.Min = this.Min.Combine(rhs.Min);
                 ret.Max = this.Max.Combine(rhs.Max);
                 ret.NavmeshGrid = this.NavmeshGrid.Combine(rhs.NavmeshGrid);
@@ -1012,8 +1012,8 @@ namespace Mutagen.Bethesda.Skyrim
             public EdgeLink.TranslationMask? EdgeLinks;
             public DoorTriangle.TranslationMask? DoorTriangles;
             public bool NavmeshGridDivisor;
-            public bool MaxDistanceX;
-            public bool MaxDistanceY;
+            public bool GridCellSizeX;
+            public bool GridCellSizeY;
             public bool Min;
             public bool Max;
             public bool NavmeshGrid;
@@ -1030,8 +1030,8 @@ namespace Mutagen.Bethesda.Skyrim
                 this.CrcHash = defaultOn;
                 this.Vertices = defaultOn;
                 this.NavmeshGridDivisor = defaultOn;
-                this.MaxDistanceX = defaultOn;
-                this.MaxDistanceY = defaultOn;
+                this.GridCellSizeX = defaultOn;
+                this.GridCellSizeY = defaultOn;
                 this.Min = defaultOn;
                 this.Max = defaultOn;
                 this.NavmeshGrid = defaultOn;
@@ -1058,8 +1058,8 @@ namespace Mutagen.Bethesda.Skyrim
                 ret.Add((EdgeLinks == null ? DefaultOn : !EdgeLinks.GetCrystal().CopyNothing, EdgeLinks?.GetCrystal()));
                 ret.Add((DoorTriangles == null ? DefaultOn : !DoorTriangles.GetCrystal().CopyNothing, DoorTriangles?.GetCrystal()));
                 ret.Add((NavmeshGridDivisor, null));
-                ret.Add((MaxDistanceX, null));
-                ret.Add((MaxDistanceY, null));
+                ret.Add((GridCellSizeX, null));
+                ret.Add((GridCellSizeY, null));
                 ret.Add((Min, null));
                 ret.Add((Max, null));
                 ret.Add((NavmeshGrid, null));
@@ -1149,8 +1149,8 @@ namespace Mutagen.Bethesda.Skyrim
         new ExtendedList<EdgeLink> EdgeLinks { get; }
         new ExtendedList<DoorTriangle> DoorTriangles { get; }
         new UInt32 NavmeshGridDivisor { get; set; }
-        new Single MaxDistanceX { get; set; }
-        new Single MaxDistanceY { get; set; }
+        new Single GridCellSizeX { get; set; }
+        new Single GridCellSizeY { get; set; }
         new P3Float Min { get; set; }
         new P3Float Max { get; set; }
         new MemorySlice<Byte> NavmeshGrid { get; set; }
@@ -1177,8 +1177,8 @@ namespace Mutagen.Bethesda.Skyrim
         IReadOnlyList<IEdgeLinkGetter> EdgeLinks { get; }
         IReadOnlyList<IDoorTriangleGetter> DoorTriangles { get; }
         UInt32 NavmeshGridDivisor { get; }
-        Single MaxDistanceX { get; }
-        Single MaxDistanceY { get; }
+        Single GridCellSizeX { get; }
+        Single GridCellSizeY { get; }
         P3Float Min { get; }
         P3Float Max { get; }
         ReadOnlyMemorySlice<Byte> NavmeshGrid { get; }
@@ -1359,8 +1359,8 @@ namespace Mutagen.Bethesda.Skyrim
         EdgeLinks = 5,
         DoorTriangles = 6,
         NavmeshGridDivisor = 7,
-        MaxDistanceX = 8,
-        MaxDistanceY = 9,
+        GridCellSizeX = 8,
+        GridCellSizeY = 9,
         Min = 10,
         Max = 11,
         NavmeshGrid = 12,
@@ -1457,8 +1457,8 @@ namespace Mutagen.Bethesda.Skyrim
             item.EdgeLinks.Clear();
             item.DoorTriangles.Clear();
             item.NavmeshGridDivisor = default(UInt32);
-            item.MaxDistanceX = default(Single);
-            item.MaxDistanceY = default(Single);
+            item.GridCellSizeX = default(Single);
+            item.GridCellSizeY = default(Single);
             item.Min = default(P3Float);
             item.Max = default(P3Float);
             item.NavmeshGrid = [];
@@ -1538,8 +1538,8 @@ namespace Mutagen.Bethesda.Skyrim
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
             ret.NavmeshGridDivisor = item.NavmeshGridDivisor == rhs.NavmeshGridDivisor;
-            ret.MaxDistanceX = item.MaxDistanceX.EqualsWithin(rhs.MaxDistanceX);
-            ret.MaxDistanceY = item.MaxDistanceY.EqualsWithin(rhs.MaxDistanceY);
+            ret.GridCellSizeX = item.GridCellSizeX.EqualsWithin(rhs.GridCellSizeX);
+            ret.GridCellSizeY = item.GridCellSizeY.EqualsWithin(rhs.GridCellSizeY);
             ret.Min = item.Min.Equals(rhs.Min);
             ret.Max = item.Max.Equals(rhs.Max);
             ret.NavmeshGrid = MemoryExtensions.SequenceEqual(item.NavmeshGrid.Span, rhs.NavmeshGrid.Span);
@@ -1659,13 +1659,13 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 sb.AppendItem(item.NavmeshGridDivisor, "NavmeshGridDivisor");
             }
-            if (printMask?.MaxDistanceX ?? true)
+            if (printMask?.GridCellSizeX ?? true)
             {
-                sb.AppendItem(item.MaxDistanceX, "MaxDistanceX");
+                sb.AppendItem(item.GridCellSizeX, "GridCellSizeX");
             }
-            if (printMask?.MaxDistanceY ?? true)
+            if (printMask?.GridCellSizeY ?? true)
             {
-                sb.AppendItem(item.MaxDistanceY, "MaxDistanceY");
+                sb.AppendItem(item.GridCellSizeY, "GridCellSizeY");
             }
             if (printMask?.Min ?? true)
             {
@@ -1724,13 +1724,13 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 if (lhs.NavmeshGridDivisor != rhs.NavmeshGridDivisor) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NavigationMeshData_FieldIndex.MaxDistanceX) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NavigationMeshData_FieldIndex.GridCellSizeX) ?? true))
             {
-                if (!lhs.MaxDistanceX.EqualsWithin(rhs.MaxDistanceX)) return false;
+                if (!lhs.GridCellSizeX.EqualsWithin(rhs.GridCellSizeX)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NavigationMeshData_FieldIndex.MaxDistanceY) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NavigationMeshData_FieldIndex.GridCellSizeY) ?? true))
             {
-                if (!lhs.MaxDistanceY.EqualsWithin(rhs.MaxDistanceY)) return false;
+                if (!lhs.GridCellSizeY.EqualsWithin(rhs.GridCellSizeY)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)NavigationMeshData_FieldIndex.Min) ?? true))
             {
@@ -1770,8 +1770,8 @@ namespace Mutagen.Bethesda.Skyrim
                 hash.Add(subItem);
             }
             hash.Add(item.NavmeshGridDivisor);
-            hash.Add(item.MaxDistanceX);
-            hash.Add(item.MaxDistanceY);
+            hash.Add(item.GridCellSizeX);
+            hash.Add(item.GridCellSizeY);
             hash.Add(item.Min);
             hash.Add(item.Max);
             hash.AddBytes(item.NavmeshGrid);
@@ -1945,13 +1945,13 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 item.NavmeshGridDivisor = rhs.NavmeshGridDivisor;
             }
-            if ((copyMask?.GetShouldTranslate((int)NavigationMeshData_FieldIndex.MaxDistanceX) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NavigationMeshData_FieldIndex.GridCellSizeX) ?? true))
             {
-                item.MaxDistanceX = rhs.MaxDistanceX;
+                item.GridCellSizeX = rhs.GridCellSizeX;
             }
-            if ((copyMask?.GetShouldTranslate((int)NavigationMeshData_FieldIndex.MaxDistanceY) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NavigationMeshData_FieldIndex.GridCellSizeY) ?? true))
             {
-                item.MaxDistanceY = rhs.MaxDistanceY;
+                item.GridCellSizeY = rhs.GridCellSizeY;
             }
             if ((copyMask?.GetShouldTranslate((int)NavigationMeshData_FieldIndex.Min) ?? true))
             {
@@ -2141,10 +2141,10 @@ namespace Mutagen.Bethesda.Skyrim
             writer.Write(item.NavmeshGridDivisor);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.MaxDistanceX);
+                item: item.GridCellSizeX);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.MaxDistanceY);
+                item: item.GridCellSizeY);
             P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.Min);
@@ -2280,11 +2280,11 @@ namespace Mutagen.Bethesda.Skyrim
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NavmeshGridDivisor");
             item.NavmeshGridDivisor = frame.ReadUInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MaxDistanceX");
-            item.MaxDistanceX = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GridCellSizeX");
+            item.GridCellSizeX = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MaxDistanceY");
-            item.MaxDistanceY = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "GridCellSizeY");
+            item.GridCellSizeY = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Min");
             item.Min = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);

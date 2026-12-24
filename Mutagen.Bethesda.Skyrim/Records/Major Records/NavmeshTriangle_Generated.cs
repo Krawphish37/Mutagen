@@ -55,13 +55,16 @@ namespace Mutagen.Bethesda.Skyrim
         public P3Int16 Vertices { get; set; } = default(P3Int16);
         #endregion
         #region EdgeLink_0_1
-        public Int16 EdgeLink_0_1 { get; set; } = default(Int16);
+        public static readonly Int16 EdgeLink_0_1Default = -1;
+        public Int16 EdgeLink_0_1 { get; set; } = EdgeLink_0_1Default;
         #endregion
         #region EdgeLink_1_2
-        public Int16 EdgeLink_1_2 { get; set; } = default(Int16);
+        public static readonly Int16 EdgeLink_1_2Default = -1;
+        public Int16 EdgeLink_1_2 { get; set; } = EdgeLink_1_2Default;
         #endregion
         #region EdgeLink_2_0
-        public Int16 EdgeLink_2_0 { get; set; } = default(Int16);
+        public static readonly Int16 EdgeLink_2_0Default = -1;
+        public Int16 EdgeLink_2_0 { get; set; } = EdgeLink_2_0Default;
         #endregion
         #region Flags
         public NavmeshTriangle.Flag Flags { get; set; } = default(NavmeshTriangle.Flag);
@@ -895,9 +898,9 @@ namespace Mutagen.Bethesda.Skyrim
         {
             ClearPartial();
             item.Vertices = default(P3Int16);
-            item.EdgeLink_0_1 = default(Int16);
-            item.EdgeLink_1_2 = default(Int16);
-            item.EdgeLink_2_0 = default(Int16);
+            item.EdgeLink_0_1 = NavmeshTriangle.EdgeLink_0_1Default;
+            item.EdgeLink_1_2 = NavmeshTriangle.EdgeLink_1_2Default;
+            item.EdgeLink_2_0 = NavmeshTriangle.EdgeLink_2_0Default;
             item.Flags = default(NavmeshTriangle.Flag);
             item.CoverFlags = default(UInt16);
             item.IsCover = default(Boolean);

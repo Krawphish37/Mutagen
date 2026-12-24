@@ -60,8 +60,8 @@ namespace Mutagen.Bethesda.Oblivion
         #region CompiledSize
         public Int32 CompiledSize { get; protected set; } = default(Int32);
         #endregion
-        #region VariableCount
-        public UInt32 VariableCount { get; set; } = default(UInt32);
+        #region LastVariableIndex
+        public UInt32 LastVariableIndex { get; set; } = default(UInt32);
         #endregion
         #region Type
         public ScriptFields.ScriptType Type { get; set; } = default(ScriptFields.ScriptType);
@@ -108,7 +108,7 @@ namespace Mutagen.Bethesda.Oblivion
                 this.Unknown = initialValue;
                 this.RefCount = initialValue;
                 this.CompiledSize = initialValue;
-                this.VariableCount = initialValue;
+                this.LastVariableIndex = initialValue;
                 this.Type = initialValue;
             }
 
@@ -116,13 +116,13 @@ namespace Mutagen.Bethesda.Oblivion
                 TItem Unknown,
                 TItem RefCount,
                 TItem CompiledSize,
-                TItem VariableCount,
+                TItem LastVariableIndex,
                 TItem Type)
             {
                 this.Unknown = Unknown;
                 this.RefCount = RefCount;
                 this.CompiledSize = CompiledSize;
-                this.VariableCount = VariableCount;
+                this.LastVariableIndex = LastVariableIndex;
                 this.Type = Type;
             }
 
@@ -138,7 +138,7 @@ namespace Mutagen.Bethesda.Oblivion
             public TItem Unknown;
             public TItem RefCount;
             public TItem CompiledSize;
-            public TItem VariableCount;
+            public TItem LastVariableIndex;
             public TItem Type;
             #endregion
 
@@ -155,7 +155,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (!object.Equals(this.Unknown, rhs.Unknown)) return false;
                 if (!object.Equals(this.RefCount, rhs.RefCount)) return false;
                 if (!object.Equals(this.CompiledSize, rhs.CompiledSize)) return false;
-                if (!object.Equals(this.VariableCount, rhs.VariableCount)) return false;
+                if (!object.Equals(this.LastVariableIndex, rhs.LastVariableIndex)) return false;
                 if (!object.Equals(this.Type, rhs.Type)) return false;
                 return true;
             }
@@ -165,7 +165,7 @@ namespace Mutagen.Bethesda.Oblivion
                 hash.Add(this.Unknown);
                 hash.Add(this.RefCount);
                 hash.Add(this.CompiledSize);
-                hash.Add(this.VariableCount);
+                hash.Add(this.LastVariableIndex);
                 hash.Add(this.Type);
                 return hash.ToHashCode();
             }
@@ -178,7 +178,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (!eval(this.Unknown)) return false;
                 if (!eval(this.RefCount)) return false;
                 if (!eval(this.CompiledSize)) return false;
-                if (!eval(this.VariableCount)) return false;
+                if (!eval(this.LastVariableIndex)) return false;
                 if (!eval(this.Type)) return false;
                 return true;
             }
@@ -190,7 +190,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (eval(this.Unknown)) return true;
                 if (eval(this.RefCount)) return true;
                 if (eval(this.CompiledSize)) return true;
-                if (eval(this.VariableCount)) return true;
+                if (eval(this.LastVariableIndex)) return true;
                 if (eval(this.Type)) return true;
                 return false;
             }
@@ -209,7 +209,7 @@ namespace Mutagen.Bethesda.Oblivion
                 obj.Unknown = eval(this.Unknown);
                 obj.RefCount = eval(this.RefCount);
                 obj.CompiledSize = eval(this.CompiledSize);
-                obj.VariableCount = eval(this.VariableCount);
+                obj.LastVariableIndex = eval(this.LastVariableIndex);
                 obj.Type = eval(this.Type);
             }
             #endregion
@@ -241,9 +241,9 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         sb.AppendItem(CompiledSize, "CompiledSize");
                     }
-                    if (printMask?.VariableCount ?? true)
+                    if (printMask?.LastVariableIndex ?? true)
                     {
-                        sb.AppendItem(VariableCount, "VariableCount");
+                        sb.AppendItem(LastVariableIndex, "LastVariableIndex");
                     }
                     if (printMask?.Type ?? true)
                     {
@@ -276,7 +276,7 @@ namespace Mutagen.Bethesda.Oblivion
             public Exception? Unknown;
             public Exception? RefCount;
             public Exception? CompiledSize;
-            public Exception? VariableCount;
+            public Exception? LastVariableIndex;
             public Exception? Type;
             #endregion
 
@@ -292,8 +292,8 @@ namespace Mutagen.Bethesda.Oblivion
                         return RefCount;
                     case ScriptMetaSummary_FieldIndex.CompiledSize:
                         return CompiledSize;
-                    case ScriptMetaSummary_FieldIndex.VariableCount:
-                        return VariableCount;
+                    case ScriptMetaSummary_FieldIndex.LastVariableIndex:
+                        return LastVariableIndex;
                     case ScriptMetaSummary_FieldIndex.Type:
                         return Type;
                     default:
@@ -315,8 +315,8 @@ namespace Mutagen.Bethesda.Oblivion
                     case ScriptMetaSummary_FieldIndex.CompiledSize:
                         this.CompiledSize = ex;
                         break;
-                    case ScriptMetaSummary_FieldIndex.VariableCount:
-                        this.VariableCount = ex;
+                    case ScriptMetaSummary_FieldIndex.LastVariableIndex:
+                        this.LastVariableIndex = ex;
                         break;
                     case ScriptMetaSummary_FieldIndex.Type:
                         this.Type = ex;
@@ -340,8 +340,8 @@ namespace Mutagen.Bethesda.Oblivion
                     case ScriptMetaSummary_FieldIndex.CompiledSize:
                         this.CompiledSize = (Exception?)obj;
                         break;
-                    case ScriptMetaSummary_FieldIndex.VariableCount:
-                        this.VariableCount = (Exception?)obj;
+                    case ScriptMetaSummary_FieldIndex.LastVariableIndex:
+                        this.LastVariableIndex = (Exception?)obj;
                         break;
                     case ScriptMetaSummary_FieldIndex.Type:
                         this.Type = (Exception?)obj;
@@ -357,7 +357,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (Unknown != null) return true;
                 if (RefCount != null) return true;
                 if (CompiledSize != null) return true;
-                if (VariableCount != null) return true;
+                if (LastVariableIndex != null) return true;
                 if (Type != null) return true;
                 return false;
             }
@@ -394,7 +394,7 @@ namespace Mutagen.Bethesda.Oblivion
                     sb.AppendItem(CompiledSize, "CompiledSize");
                 }
                 {
-                    sb.AppendItem(VariableCount, "VariableCount");
+                    sb.AppendItem(LastVariableIndex, "LastVariableIndex");
                 }
                 {
                     sb.AppendItem(Type, "Type");
@@ -410,7 +410,7 @@ namespace Mutagen.Bethesda.Oblivion
                 ret.Unknown = this.Unknown.Combine(rhs.Unknown);
                 ret.RefCount = this.RefCount.Combine(rhs.RefCount);
                 ret.CompiledSize = this.CompiledSize.Combine(rhs.CompiledSize);
-                ret.VariableCount = this.VariableCount.Combine(rhs.VariableCount);
+                ret.LastVariableIndex = this.LastVariableIndex.Combine(rhs.LastVariableIndex);
                 ret.Type = this.Type.Combine(rhs.Type);
                 return ret;
             }
@@ -438,7 +438,7 @@ namespace Mutagen.Bethesda.Oblivion
             public bool Unknown;
             public bool RefCount;
             public bool CompiledSize;
-            public bool VariableCount;
+            public bool LastVariableIndex;
             public bool Type;
             #endregion
 
@@ -452,7 +452,7 @@ namespace Mutagen.Bethesda.Oblivion
                 this.Unknown = defaultOn;
                 this.RefCount = defaultOn;
                 this.CompiledSize = defaultOn;
-                this.VariableCount = defaultOn;
+                this.LastVariableIndex = defaultOn;
                 this.Type = defaultOn;
             }
 
@@ -472,7 +472,7 @@ namespace Mutagen.Bethesda.Oblivion
                 ret.Add((Unknown, null));
                 ret.Add((RefCount, null));
                 ret.Add((CompiledSize, null));
-                ret.Add((VariableCount, null));
+                ret.Add((LastVariableIndex, null));
                 ret.Add((Type, null));
             }
 
@@ -548,7 +548,7 @@ namespace Mutagen.Bethesda.Oblivion
     {
         new Int32 Unknown { get; set; }
         new UInt32 RefCount { get; set; }
-        new UInt32 VariableCount { get; set; }
+        new UInt32 LastVariableIndex { get; set; }
         new ScriptFields.ScriptType Type { get; set; }
     }
 
@@ -567,7 +567,7 @@ namespace Mutagen.Bethesda.Oblivion
         Int32 Unknown { get; }
         UInt32 RefCount { get; }
         Int32 CompiledSize { get; }
-        UInt32 VariableCount { get; }
+        UInt32 LastVariableIndex { get; }
         ScriptFields.ScriptType Type { get; }
 
     }
@@ -741,7 +741,7 @@ namespace Mutagen.Bethesda.Oblivion
         Unknown = 0,
         RefCount = 1,
         CompiledSize = 2,
-        VariableCount = 3,
+        LastVariableIndex = 3,
         Type = 4,
     }
     #endregion
@@ -830,7 +830,7 @@ namespace Mutagen.Bethesda.Oblivion
             ClearPartial();
             item.Unknown = default(Int32);
             item.RefCount = default(UInt32);
-            item.VariableCount = default(UInt32);
+            item.LastVariableIndex = default(UInt32);
             item.Type = default(ScriptFields.ScriptType);
         }
         
@@ -888,7 +888,7 @@ namespace Mutagen.Bethesda.Oblivion
             ret.Unknown = item.Unknown == rhs.Unknown;
             ret.RefCount = item.RefCount == rhs.RefCount;
             ret.CompiledSize = item.CompiledSize == rhs.CompiledSize;
-            ret.VariableCount = item.VariableCount == rhs.VariableCount;
+            ret.LastVariableIndex = item.LastVariableIndex == rhs.LastVariableIndex;
             ret.Type = item.Type == rhs.Type;
         }
         
@@ -946,9 +946,9 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 sb.AppendItem(item.CompiledSize, "CompiledSize");
             }
-            if (printMask?.VariableCount ?? true)
+            if (printMask?.LastVariableIndex ?? true)
             {
-                sb.AppendItem(item.VariableCount, "VariableCount");
+                sb.AppendItem(item.LastVariableIndex, "LastVariableIndex");
             }
             if (printMask?.Type ?? true)
             {
@@ -975,9 +975,9 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (lhs.CompiledSize != rhs.CompiledSize) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)ScriptMetaSummary_FieldIndex.VariableCount) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)ScriptMetaSummary_FieldIndex.LastVariableIndex) ?? true))
             {
-                if (lhs.VariableCount != rhs.VariableCount) return false;
+                if (lhs.LastVariableIndex != rhs.LastVariableIndex) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ScriptMetaSummary_FieldIndex.Type) ?? true))
             {
@@ -992,7 +992,7 @@ namespace Mutagen.Bethesda.Oblivion
             hash.Add(item.Unknown);
             hash.Add(item.RefCount);
             hash.Add(item.CompiledSize);
-            hash.Add(item.VariableCount);
+            hash.Add(item.LastVariableIndex);
             hash.Add(item.Type);
             return hash.ToHashCode();
         }
@@ -1034,9 +1034,9 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 item.RefCount = rhs.RefCount;
             }
-            if ((copyMask?.GetShouldTranslate((int)ScriptMetaSummary_FieldIndex.VariableCount) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)ScriptMetaSummary_FieldIndex.LastVariableIndex) ?? true))
             {
-                item.VariableCount = rhs.VariableCount;
+                item.LastVariableIndex = rhs.LastVariableIndex;
             }
             if ((copyMask?.GetShouldTranslate((int)ScriptMetaSummary_FieldIndex.Type) ?? true))
             {
@@ -1171,7 +1171,7 @@ namespace Mutagen.Bethesda.Oblivion
             ScriptMetaSummaryBinaryWriteTranslation.WriteBinaryCompiledSize(
                 writer: writer,
                 item: item);
-            writer.Write(item.VariableCount);
+            writer.Write(item.LastVariableIndex);
             EnumBinaryTranslation<ScriptFields.ScriptType, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
                 item.Type,
@@ -1240,8 +1240,8 @@ namespace Mutagen.Bethesda.Oblivion
                 frame: frame,
                 item: item);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "VariableCount");
-            item.VariableCount = frame.ReadUInt32();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LastVariableIndex");
+            item.LastVariableIndex = frame.ReadUInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Type");
             item.Type = EnumBinaryTranslation<ScriptFields.ScriptType, MutagenFrame, MutagenWriter>.Instance.Parse(
@@ -1323,7 +1323,7 @@ namespace Mutagen.Bethesda.Oblivion
         public partial Int32 GetCompiledSizeCustom(int location);
         public Int32 CompiledSize => GetCompiledSizeCustom(location: 0x8);
         #endregion
-        public UInt32 VariableCount => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0xC, 0x4));
+        public UInt32 LastVariableIndex => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0xC, 0x4));
         public ScriptFields.ScriptType Type => (ScriptFields.ScriptType)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x10, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,

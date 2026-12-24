@@ -1076,9 +1076,9 @@ namespace Mutagen.Bethesda.Fallout4
             MutagenWriter writer,
             TypedWriteParams translationParams)
         {
-            UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+            UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Index,
+                item: item.Index ?? default,
                 header: translationParams.ConvertToCustom(RecordTypes.FMRI));
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,

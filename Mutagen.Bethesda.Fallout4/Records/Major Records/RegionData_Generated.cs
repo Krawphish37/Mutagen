@@ -63,7 +63,8 @@ namespace Mutagen.Bethesda.Fallout4
         public RegionData.RegionDataFlag Flags { get; set; } = default(RegionData.RegionDataFlag);
         #endregion
         #region Priority
-        public Byte Priority { get; set; } = default(Byte);
+        public static readonly Byte PriorityDefault = 50;
+        public Byte Priority { get; set; } = PriorityDefault;
         #endregion
         #region Icons
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -795,7 +796,7 @@ namespace Mutagen.Bethesda.Fallout4
         {
             ClearPartial();
             item.Flags = default(RegionData.RegionDataFlag);
-            item.Priority = default(Byte);
+            item.Priority = RegionData.PriorityDefault;
             item.Icons = null;
         }
         

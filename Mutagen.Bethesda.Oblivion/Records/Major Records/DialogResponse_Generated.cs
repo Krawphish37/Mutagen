@@ -1127,13 +1127,11 @@ namespace Mutagen.Bethesda.Oblivion
             MutagenWriter writer,
             TypedWriteParams translationParams)
         {
-            if (item.Data is {} DataItem)
-            {
-                ((DialogResponseDataBinaryWriteTranslation)((IBinaryItem)DataItem).BinaryWriteTranslator).Write(
-                    item: DataItem,
-                    writer: writer,
-                    translationParams: translationParams);
-            }
+            var DataItem = item.Data ?? new DialogResponseData();
+            ((DialogResponseDataBinaryWriteTranslation)((IBinaryItem)DataItem).BinaryWriteTranslator).Write(
+                item: DataItem,
+                writer: writer,
+                translationParams: translationParams);
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
                 item: item.ResponseText,

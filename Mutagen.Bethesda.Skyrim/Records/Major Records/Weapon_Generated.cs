@@ -291,10 +291,10 @@ namespace Mutagen.Bethesda.Skyrim
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IModelGetter? IWeaponGetter.ScopeModel => this.ScopeModel;
         #endregion
-        #region Unused
-        public String? Unused { get; set; }
+        #region EmbeddedWeaponNode
+        public String? EmbeddedWeaponNode { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        String? IWeaponGetter.Unused => this.Unused;
+        String? IWeaponGetter.EmbeddedWeaponNode => this.EmbeddedWeaponNode;
         #endregion
         #region ImpactDataSet
         private readonly IFormLinkNullable<IImpactDataSetGetter> _ImpactDataSet = new FormLinkNullable<IImpactDataSetGetter>();
@@ -475,7 +475,7 @@ namespace Mutagen.Bethesda.Skyrim
                 this.Keywords = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.Description = initialValue;
                 this.ScopeModel = new MaskItem<TItem, Model.Mask<TItem>?>(initialValue, new Model.Mask<TItem>(initialValue));
-                this.Unused = initialValue;
+                this.EmbeddedWeaponNode = initialValue;
                 this.ImpactDataSet = initialValue;
                 this.FirstPersonModel = initialValue;
                 this.AttackSound = initialValue;
@@ -519,7 +519,7 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem Keywords,
                 TItem Description,
                 TItem ScopeModel,
-                TItem Unused,
+                TItem EmbeddedWeaponNode,
                 TItem ImpactDataSet,
                 TItem FirstPersonModel,
                 TItem AttackSound,
@@ -562,7 +562,7 @@ namespace Mutagen.Bethesda.Skyrim
                 this.Keywords = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(Keywords, []);
                 this.Description = Description;
                 this.ScopeModel = new MaskItem<TItem, Model.Mask<TItem>?>(ScopeModel, new Model.Mask<TItem>(ScopeModel));
-                this.Unused = Unused;
+                this.EmbeddedWeaponNode = EmbeddedWeaponNode;
                 this.ImpactDataSet = ImpactDataSet;
                 this.FirstPersonModel = FirstPersonModel;
                 this.AttackSound = AttackSound;
@@ -604,7 +604,7 @@ namespace Mutagen.Bethesda.Skyrim
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? Keywords;
             public TItem Description;
             public MaskItem<TItem, Model.Mask<TItem>?>? ScopeModel { get; set; }
-            public TItem Unused;
+            public TItem EmbeddedWeaponNode;
             public TItem ImpactDataSet;
             public TItem FirstPersonModel;
             public TItem AttackSound;
@@ -648,7 +648,7 @@ namespace Mutagen.Bethesda.Skyrim
                 if (!object.Equals(this.Keywords, rhs.Keywords)) return false;
                 if (!object.Equals(this.Description, rhs.Description)) return false;
                 if (!object.Equals(this.ScopeModel, rhs.ScopeModel)) return false;
-                if (!object.Equals(this.Unused, rhs.Unused)) return false;
+                if (!object.Equals(this.EmbeddedWeaponNode, rhs.EmbeddedWeaponNode)) return false;
                 if (!object.Equals(this.ImpactDataSet, rhs.ImpactDataSet)) return false;
                 if (!object.Equals(this.FirstPersonModel, rhs.FirstPersonModel)) return false;
                 if (!object.Equals(this.AttackSound, rhs.AttackSound)) return false;
@@ -684,7 +684,7 @@ namespace Mutagen.Bethesda.Skyrim
                 hash.Add(this.Keywords);
                 hash.Add(this.Description);
                 hash.Add(this.ScopeModel);
-                hash.Add(this.Unused);
+                hash.Add(this.EmbeddedWeaponNode);
                 hash.Add(this.ImpactDataSet);
                 hash.Add(this.FirstPersonModel);
                 hash.Add(this.AttackSound);
@@ -759,7 +759,7 @@ namespace Mutagen.Bethesda.Skyrim
                     if (!eval(this.ScopeModel.Overall)) return false;
                     if (this.ScopeModel.Specific != null && !this.ScopeModel.Specific.All(eval)) return false;
                 }
-                if (!eval(this.Unused)) return false;
+                if (!eval(this.EmbeddedWeaponNode)) return false;
                 if (!eval(this.ImpactDataSet)) return false;
                 if (!eval(this.FirstPersonModel)) return false;
                 if (!eval(this.AttackSound)) return false;
@@ -844,7 +844,7 @@ namespace Mutagen.Bethesda.Skyrim
                     if (eval(this.ScopeModel.Overall)) return true;
                     if (this.ScopeModel.Specific != null && this.ScopeModel.Specific.Any(eval)) return true;
                 }
-                if (eval(this.Unused)) return true;
+                if (eval(this.EmbeddedWeaponNode)) return true;
                 if (eval(this.ImpactDataSet)) return true;
                 if (eval(this.FirstPersonModel)) return true;
                 if (eval(this.AttackSound)) return true;
@@ -915,7 +915,7 @@ namespace Mutagen.Bethesda.Skyrim
                 }
                 obj.Description = eval(this.Description);
                 obj.ScopeModel = this.ScopeModel == null ? null : new MaskItem<R, Model.Mask<R>?>(eval(this.ScopeModel.Overall), this.ScopeModel.Specific?.Translate(eval));
-                obj.Unused = eval(this.Unused);
+                obj.EmbeddedWeaponNode = eval(this.EmbeddedWeaponNode);
                 obj.ImpactDataSet = eval(this.ImpactDataSet);
                 obj.FirstPersonModel = eval(this.FirstPersonModel);
                 obj.AttackSound = eval(this.AttackSound);
@@ -1029,9 +1029,9 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         ScopeModel?.Print(sb);
                     }
-                    if (printMask?.Unused ?? true)
+                    if (printMask?.EmbeddedWeaponNode ?? true)
                     {
-                        sb.AppendItem(Unused, "Unused");
+                        sb.AppendItem(EmbeddedWeaponNode, "EmbeddedWeaponNode");
                     }
                     if (printMask?.ImpactDataSet ?? true)
                     {
@@ -1116,7 +1116,7 @@ namespace Mutagen.Bethesda.Skyrim
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? Keywords;
             public Exception? Description;
             public MaskItem<Exception?, Model.ErrorMask?>? ScopeModel;
-            public Exception? Unused;
+            public Exception? EmbeddedWeaponNode;
             public Exception? ImpactDataSet;
             public Exception? FirstPersonModel;
             public Exception? AttackSound;
@@ -1171,8 +1171,8 @@ namespace Mutagen.Bethesda.Skyrim
                         return Description;
                     case Weapon_FieldIndex.ScopeModel:
                         return ScopeModel;
-                    case Weapon_FieldIndex.Unused:
-                        return Unused;
+                    case Weapon_FieldIndex.EmbeddedWeaponNode:
+                        return EmbeddedWeaponNode;
                     case Weapon_FieldIndex.ImpactDataSet:
                         return ImpactDataSet;
                     case Weapon_FieldIndex.FirstPersonModel:
@@ -1259,8 +1259,8 @@ namespace Mutagen.Bethesda.Skyrim
                     case Weapon_FieldIndex.ScopeModel:
                         this.ScopeModel = new MaskItem<Exception?, Model.ErrorMask?>(ex, null);
                         break;
-                    case Weapon_FieldIndex.Unused:
-                        this.Unused = ex;
+                    case Weapon_FieldIndex.EmbeddedWeaponNode:
+                        this.EmbeddedWeaponNode = ex;
                         break;
                     case Weapon_FieldIndex.ImpactDataSet:
                         this.ImpactDataSet = ex;
@@ -1363,8 +1363,8 @@ namespace Mutagen.Bethesda.Skyrim
                     case Weapon_FieldIndex.ScopeModel:
                         this.ScopeModel = (MaskItem<Exception?, Model.ErrorMask?>?)obj;
                         break;
-                    case Weapon_FieldIndex.Unused:
-                        this.Unused = (Exception?)obj;
+                    case Weapon_FieldIndex.EmbeddedWeaponNode:
+                        this.EmbeddedWeaponNode = (Exception?)obj;
                         break;
                     case Weapon_FieldIndex.ImpactDataSet:
                         this.ImpactDataSet = (Exception?)obj;
@@ -1433,7 +1433,7 @@ namespace Mutagen.Bethesda.Skyrim
                 if (Keywords != null) return true;
                 if (Description != null) return true;
                 if (ScopeModel != null) return true;
-                if (Unused != null) return true;
+                if (EmbeddedWeaponNode != null) return true;
                 if (ImpactDataSet != null) return true;
                 if (FirstPersonModel != null) return true;
                 if (AttackSound != null) return true;
@@ -1528,7 +1528,7 @@ namespace Mutagen.Bethesda.Skyrim
                 }
                 ScopeModel?.Print(sb);
                 {
-                    sb.AppendItem(Unused, "Unused");
+                    sb.AppendItem(EmbeddedWeaponNode, "EmbeddedWeaponNode");
                 }
                 {
                     sb.AppendItem(ImpactDataSet, "ImpactDataSet");
@@ -1590,7 +1590,7 @@ namespace Mutagen.Bethesda.Skyrim
                 ret.Keywords = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.Keywords?.Overall, rhs.Keywords?.Overall), Noggog.ExceptionExt.Combine(this.Keywords?.Specific, rhs.Keywords?.Specific));
                 ret.Description = this.Description.Combine(rhs.Description);
                 ret.ScopeModel = this.ScopeModel.Combine(rhs.ScopeModel, (l, r) => l.Combine(r));
-                ret.Unused = this.Unused.Combine(rhs.Unused);
+                ret.EmbeddedWeaponNode = this.EmbeddedWeaponNode.Combine(rhs.EmbeddedWeaponNode);
                 ret.ImpactDataSet = this.ImpactDataSet.Combine(rhs.ImpactDataSet);
                 ret.FirstPersonModel = this.FirstPersonModel.Combine(rhs.FirstPersonModel);
                 ret.AttackSound = this.AttackSound.Combine(rhs.AttackSound);
@@ -1643,7 +1643,7 @@ namespace Mutagen.Bethesda.Skyrim
             public bool Keywords;
             public bool Description;
             public Model.TranslationMask? ScopeModel;
-            public bool Unused;
+            public bool EmbeddedWeaponNode;
             public bool ImpactDataSet;
             public bool FirstPersonModel;
             public bool AttackSound;
@@ -1676,7 +1676,7 @@ namespace Mutagen.Bethesda.Skyrim
                 this.PutDownSound = defaultOn;
                 this.Keywords = defaultOn;
                 this.Description = defaultOn;
-                this.Unused = defaultOn;
+                this.EmbeddedWeaponNode = defaultOn;
                 this.ImpactDataSet = defaultOn;
                 this.FirstPersonModel = defaultOn;
                 this.AttackSound = defaultOn;
@@ -1711,7 +1711,7 @@ namespace Mutagen.Bethesda.Skyrim
                 ret.Add((Keywords, null));
                 ret.Add((Description, null));
                 ret.Add((ScopeModel != null ? ScopeModel.OnOverall : DefaultOn, ScopeModel?.GetCrystal()));
-                ret.Add((Unused, null));
+                ret.Add((EmbeddedWeaponNode, null));
                 ret.Add((ImpactDataSet, null));
                 ret.Add((FirstPersonModel, null));
                 ret.Add((AttackSound, null));
@@ -1941,7 +1941,7 @@ namespace Mutagen.Bethesda.Skyrim
         new ExtendedList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; set; }
         new TranslatedString? Description { get; set; }
         new Model? ScopeModel { get; set; }
-        new String? Unused { get; set; }
+        new String? EmbeddedWeaponNode { get; set; }
         new IFormLinkNullable<IImpactDataSetGetter> ImpactDataSet { get; set; }
         new IFormLinkNullable<IStaticGetter> FirstPersonModel { get; set; }
         new IFormLinkNullable<ISoundDescriptorGetter> AttackSound { get; set; }
@@ -2051,7 +2051,7 @@ namespace Mutagen.Bethesda.Skyrim
         #endregion
         ITranslatedStringGetter? Description { get; }
         IModelGetter? ScopeModel { get; }
-        String? Unused { get; }
+        String? EmbeddedWeaponNode { get; }
         IFormLinkNullableGetter<IImpactDataSetGetter> ImpactDataSet { get; }
         IFormLinkNullableGetter<IStaticGetter> FirstPersonModel { get; }
         IFormLinkNullableGetter<ISoundDescriptorGetter> AttackSound { get; }
@@ -2265,7 +2265,7 @@ namespace Mutagen.Bethesda.Skyrim
         Keywords = 23,
         Description = 24,
         ScopeModel = 25,
-        Unused = 26,
+        EmbeddedWeaponNode = 26,
         ImpactDataSet = 27,
         FirstPersonModel = 28,
         AttackSound = 29,
@@ -2432,7 +2432,7 @@ namespace Mutagen.Bethesda.Skyrim
             item.Keywords = null;
             item.Description = default;
             item.ScopeModel = null;
-            item.Unused = default;
+            item.EmbeddedWeaponNode = default;
             item.ImpactDataSet.Clear();
             item.FirstPersonModel.Clear();
             item.AttackSound.Clear();
@@ -2650,7 +2650,7 @@ namespace Mutagen.Bethesda.Skyrim
                 rhs.ScopeModel,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.Unused = string.Equals(item.Unused, rhs.Unused);
+            ret.EmbeddedWeaponNode = string.Equals(item.EmbeddedWeaponNode, rhs.EmbeddedWeaponNode);
             ret.ImpactDataSet = item.ImpactDataSet.Equals(rhs.ImpactDataSet);
             ret.FirstPersonModel = item.FirstPersonModel.Equals(rhs.FirstPersonModel);
             ret.AttackSound = item.AttackSound.Equals(rhs.AttackSound);
@@ -2809,10 +2809,10 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 ScopeModelItem?.Print(sb, "ScopeModel");
             }
-            if ((printMask?.Unused ?? true)
-                && item.Unused is {} UnusedItem)
+            if ((printMask?.EmbeddedWeaponNode ?? true)
+                && item.EmbeddedWeaponNode is {} EmbeddedWeaponNodeItem)
             {
-                sb.AppendItem(UnusedItem, "Unused");
+                sb.AppendItem(EmbeddedWeaponNodeItem, "EmbeddedWeaponNode");
             }
             if (printMask?.ImpactDataSet ?? true)
             {
@@ -3024,9 +3024,9 @@ namespace Mutagen.Bethesda.Skyrim
                 }
                 else if (!isScopeModelEqual) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.Unused) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.EmbeddedWeaponNode) ?? true))
             {
-                if (!string.Equals(lhs.Unused, rhs.Unused)) return false;
+                if (!string.Equals(lhs.EmbeddedWeaponNode, rhs.EmbeddedWeaponNode)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.ImpactDataSet) ?? true))
             {
@@ -3170,9 +3170,9 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 hash.Add(ScopeModelitem);
             }
-            if (item.Unused is {} Unuseditem)
+            if (item.EmbeddedWeaponNode is {} EmbeddedWeaponNodeitem)
             {
-                hash.Add(Unuseditem);
+                hash.Add(EmbeddedWeaponNodeitem);
             }
             hash.Add(item.ImpactDataSet);
             hash.Add(item.FirstPersonModel);
@@ -3690,9 +3690,9 @@ namespace Mutagen.Bethesda.Skyrim
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.Unused) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.EmbeddedWeaponNode) ?? true))
             {
-                item.Unused = rhs.Unused;
+                item.EmbeddedWeaponNode = rhs.EmbeddedWeaponNode;
             }
             if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.ImpactDataSet) ?? true))
             {
@@ -4099,7 +4099,7 @@ namespace Mutagen.Bethesda.Skyrim
             }
             StringBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.Unused,
+                item: item.EmbeddedWeaponNode,
                 header: translationParams.ConvertToCustom(RecordTypes.NNAM),
                 binaryType: StringBinaryType.NullTerminate);
             FormLinkBinaryTranslation.Instance.WriteNullable(
@@ -4389,14 +4389,14 @@ namespace Mutagen.Bethesda.Skyrim
                 }
                 case RecordTypeInts.NNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unused");
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "EmbeddedWeaponNode");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Unused = StringBinaryTranslation.Instance.Parse(
+                    item.EmbeddedWeaponNode = StringBinaryTranslation.Instance.Parse(
                         reader: frame.SpawnWithLength(contentLength),
                         stringBinaryType: StringBinaryType.NullTerminate,
                         parseWhole: true);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)Weapon_FieldIndex.Unused;
+                    return (int)Weapon_FieldIndex.EmbeddedWeaponNode;
                 }
                 case RecordTypeInts.INAM:
                 {
@@ -4638,9 +4638,9 @@ namespace Mutagen.Bethesda.Skyrim
         public ITranslatedStringGetter? Description => _DescriptionLocation.HasValue ? StringBinaryTranslation.Instance.Parse(HeaderTranslation.ExtractSubrecordMemory(_recordData, _DescriptionLocation.Value, _package.MetaData.Constants), StringsSource.DL, parsingBundle: _package.MetaData, eager: false) : default(TranslatedString?);
         #endregion
         public IModelGetter? ScopeModel { get; private set; }
-        #region Unused
-        private int? _UnusedLocation;
-        public String? Unused => _UnusedLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _UnusedLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
+        #region EmbeddedWeaponNode
+        private int? _EmbeddedWeaponNodeLocation;
+        public String? EmbeddedWeaponNode => _EmbeddedWeaponNodeLocation.HasValue ? BinaryStringUtility.ProcessWholeToZString(HeaderTranslation.ExtractSubrecordMemory(_recordData, _EmbeddedWeaponNodeLocation.Value, _package.MetaData.Constants), encoding: _package.MetaData.Encodings.NonTranslated) : default(string?);
         #endregion
         #region ImpactDataSet
         private int? _ImpactDataSetLocation;
@@ -4876,8 +4876,8 @@ namespace Mutagen.Bethesda.Skyrim
                 }
                 case RecordTypeInts.NNAM:
                 {
-                    _UnusedLocation = (stream.Position - offset);
-                    return (int)Weapon_FieldIndex.Unused;
+                    _EmbeddedWeaponNodeLocation = (stream.Position - offset);
+                    return (int)Weapon_FieldIndex.EmbeddedWeaponNode;
                 }
                 case RecordTypeInts.INAM:
                 {

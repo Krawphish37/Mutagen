@@ -2259,7 +2259,9 @@ namespace Mutagen.Bethesda.Fallout3
                 header: translationParams.ConvertToCustom(RecordTypes.NVER));
             using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.DATA)))
             {
-                writer.Write(item.DynamicBoneCount);
+                RagdollBinaryWriteTranslation.WriteBinaryDynamicBoneCount(
+                    writer: writer,
+                    item: item);
                 writer.Write(item.Unused);
                 writer.Write(item.FeedbackEnabled);
                 writer.Write(item.FootIkEnabled);
@@ -2296,6 +2298,19 @@ namespace Mutagen.Bethesda.Fallout3
                 item: item.DeathPose,
                 header: translationParams.ConvertToCustom(RecordTypes.ANAM),
                 binaryType: StringBinaryType.NullTerminate);
+        }
+
+        public static partial void WriteBinaryDynamicBoneCountCustom(
+            MutagenWriter writer,
+            IRagdollGetter item);
+
+        public static void WriteBinaryDynamicBoneCount(
+            MutagenWriter writer,
+            IRagdollGetter item)
+        {
+            WriteBinaryDynamicBoneCountCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -2376,9 +2391,10 @@ namespace Mutagen.Bethesda.Fallout3
                 {
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
-                    if (dataFrame.Remaining < 4) return null;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "DynamicBoneCount");
-                    item.DynamicBoneCount = dataFrame.ReadUInt32();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(dataFrame, "DynamicBoneCount");
+                    RagdollBinaryCreateTranslation.FillBinaryDynamicBoneCountCustom(
+                        frame: dataFrame,
+                        item: item);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
                     if (dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Unused");
@@ -2474,6 +2490,10 @@ namespace Mutagen.Bethesda.Fallout3
                         translationParams: translationParams.WithNoConverter());
             }
         }
+
+        public static partial void FillBinaryDynamicBoneCountCustom(
+            MutagenFrame frame,
+            IRagdollInternal item);
 
     }
 

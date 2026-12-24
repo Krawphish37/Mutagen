@@ -2025,10 +2025,9 @@ namespace Mutagen.Bethesda.Oblivion
                 writer: writer,
                 item: item.XPCIFluff,
                 header: translationParams.ConvertToCustom(RecordTypes.XPCI));
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            PlacedNpcBinaryWriteTranslation.WriteBinaryFULLFluff(
                 writer: writer,
-                item: item.FULLFluff,
-                header: translationParams.ConvertToCustom(RecordTypes.FULL));
+                item: item);
             if (item.DistantLODData is {} DistantLODDataItem)
             {
                 ((DistantLODDataBinaryWriteTranslation)((IBinaryItem)DistantLODDataItem).BinaryWriteTranslator).Write(
@@ -2069,6 +2068,19 @@ namespace Mutagen.Bethesda.Oblivion
                         translationParams: translationParams);
                 }
             }
+        }
+
+        public static partial void WriteBinaryFULLFluffCustom(
+            MutagenWriter writer,
+            IPlacedNpcGetter item);
+
+        public static void WriteBinaryFULLFluff(
+            MutagenWriter writer,
+            IPlacedNpcGetter item)
+        {
+            WriteBinaryFULLFluffCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -2155,9 +2167,11 @@ namespace Mutagen.Bethesda.Oblivion
                 }
                 case RecordTypeInts.FULL:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "FULLFluff");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.FULLFluff = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "FULLFluff");
+                    PlacedNpcBinaryCreateTranslation.FillBinaryFULLFluffCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedNpc_FieldIndex.FULLFluff;
                 }
@@ -2226,6 +2240,11 @@ namespace Mutagen.Bethesda.Oblivion
                         translationParams: translationParams.WithNoConverter());
             }
         }
+
+        public static partial void FillBinaryFULLFluffCustom(
+            MutagenFrame frame,
+            IPlacedNpcInternal item,
+            PreviousParse lastParsed);
 
     }
 

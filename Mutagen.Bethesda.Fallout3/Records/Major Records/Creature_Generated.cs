@@ -294,7 +294,8 @@ namespace Mutagen.Bethesda.Fallout3
         ICreatureDataGetter ICreatureGetter.Data => Data;
         #endregion
         #region AttackReach
-        public Byte AttackReach { get; set; } = default(Byte);
+        public static readonly Byte AttackReachDefault = 32;
+        public Byte AttackReach { get; set; } = AttackReachDefault;
         #endregion
         #region CombatStyle
         private readonly IFormLinkNullable<ICombatStyleGetter> _CombatStyle = new FormLinkNullable<ICombatStyleGetter>();
@@ -320,16 +321,19 @@ namespace Mutagen.Bethesda.Fallout3
         public Single TurningSpeed { get; set; } = default(Single);
         #endregion
         #region BaseScale
-        public Single BaseScale { get; set; } = default(Single);
+        public static readonly Single BaseScaleDefault = 1;
+        public Single BaseScale { get; set; } = BaseScaleDefault;
         #endregion
         #region FootWeight
         public Single FootWeight { get; set; } = default(Single);
         #endregion
         #region ImpactMaterialType
-        public Creature.ImpactMaterial ImpactMaterialType { get; set; } = default(Creature.ImpactMaterial);
+        public static readonly Creature.ImpactMaterial ImpactMaterialTypeDefault = Creature.ImpactMaterial.Organic;
+        public Creature.ImpactMaterial ImpactMaterialType { get; set; } = ImpactMaterialTypeDefault;
         #endregion
         #region SoundLevel
-        public SoundLevel SoundLevel { get; set; } = default(SoundLevel);
+        public static readonly SoundLevel SoundLevelDefault = SoundLevel.Normal;
+        public SoundLevel SoundLevel { get; set; } = SoundLevelDefault;
         #endregion
         #region InheritsSoundFrom
         private readonly IFormLinkNullable<ICreatureGetter> _InheritsSoundFrom = new FormLinkNullable<ICreatureGetter>();
@@ -2734,14 +2738,14 @@ namespace Mutagen.Bethesda.Fallout3
             item.Packages.Clear();
             item.Animations = null;
             item.Data.Clear();
-            item.AttackReach = default(Byte);
+            item.AttackReach = Creature.AttackReachDefault;
             item.CombatStyle.Clear();
             item.BodyPartData.Clear();
             item.TurningSpeed = default(Single);
-            item.BaseScale = default(Single);
+            item.BaseScale = Creature.BaseScaleDefault;
             item.FootWeight = default(Single);
-            item.ImpactMaterialType = default(Creature.ImpactMaterial);
-            item.SoundLevel = default(SoundLevel);
+            item.ImpactMaterialType = Creature.ImpactMaterialTypeDefault;
+            item.SoundLevel = Creature.SoundLevelDefault;
             item.InheritsSoundFrom.Clear();
             item.SoundTypes.Clear();
             item.ImpactDataset.Clear();
@@ -4927,7 +4931,7 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
         #region AttackReach
         private int? _AttackReachLocation;
-        public Byte AttackReach => _AttackReachLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _AttackReachLocation.Value, _package.MetaData.Constants)[0] : default(Byte);
+        public Byte AttackReach => _AttackReachLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _AttackReachLocation.Value, _package.MetaData.Constants)[0] : Creature.AttackReachDefault;
         #endregion
         #region CombatStyle
         private int? _CombatStyleLocation;
@@ -4943,7 +4947,7 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
         #region BaseScale
         private int? _BaseScaleLocation;
-        public Single BaseScale => _BaseScaleLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _BaseScaleLocation.Value, _package.MetaData.Constants).Float() : default(Single);
+        public Single BaseScale => _BaseScaleLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _BaseScaleLocation.Value, _package.MetaData.Constants).Float() : Creature.BaseScaleDefault;
         #endregion
         #region FootWeight
         private int? _FootWeightLocation;
@@ -4951,11 +4955,11 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
         #region ImpactMaterialType
         private int? _ImpactMaterialTypeLocation;
-        public Creature.ImpactMaterial ImpactMaterialType => EnumBinaryTranslation<Creature.ImpactMaterial, MutagenFrame, MutagenWriter>.Instance.ParseRecord(_ImpactMaterialTypeLocation, _recordData, _package, 4);
+        public Creature.ImpactMaterial ImpactMaterialType => _ImpactMaterialTypeLocation.HasValue ? EnumBinaryTranslation<Creature.ImpactMaterial, MutagenFrame, MutagenWriter>.Instance.ParseRecord(_ImpactMaterialTypeLocation, _recordData, _package, 4) : Creature.ImpactMaterialTypeDefault;
         #endregion
         #region SoundLevel
         private int? _SoundLevelLocation;
-        public SoundLevel SoundLevel => EnumBinaryTranslation<SoundLevel, MutagenFrame, MutagenWriter>.Instance.ParseRecord(_SoundLevelLocation, _recordData, _package, 4);
+        public SoundLevel SoundLevel => _SoundLevelLocation.HasValue ? EnumBinaryTranslation<SoundLevel, MutagenFrame, MutagenWriter>.Instance.ParseRecord(_SoundLevelLocation, _recordData, _package, 4) : Creature.SoundLevelDefault;
         #endregion
         #region InheritsSoundFrom
         private int? _InheritsSoundFromLocation;

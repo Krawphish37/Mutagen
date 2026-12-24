@@ -1730,6 +1730,11 @@ namespace Mutagen.Bethesda.Oblivion
 
         protected override Type LinkType => typeof(INpc);
 
+        public MajorFlag MajorFlags
+        {
+            get => (MajorFlag)this.MajorRecordFlagsRaw;
+            set => this.MajorRecordFlagsRaw = (int)value;
+        }
         #region Equals and Hash
         public override bool Equals(object? obj)
         {
@@ -1849,6 +1854,10 @@ namespace Mutagen.Bethesda.Oblivion
         new MemorySlice<Byte>? FaceGenGeometryAsymmetric { get; set; }
         new MemorySlice<Byte>? FaceGenTextureSymmetric { get; set; }
         new MemorySlice<Byte>? FNAM { get; set; }
+        #region Mutagen
+        new Npc.MajorFlag MajorFlags { get; set; }
+        #endregion
+
     }
 
     public partial interface INpcInternal :
@@ -1906,6 +1915,10 @@ namespace Mutagen.Bethesda.Oblivion
         ReadOnlyMemorySlice<Byte>? FaceGenGeometryAsymmetric { get; }
         ReadOnlyMemorySlice<Byte>? FaceGenTextureSymmetric { get; }
         ReadOnlyMemorySlice<Byte>? FNAM { get; }
+
+        #region Mutagen
+        Npc.MajorFlag MajorFlags { get; }
+        #endregion
 
     }
 
@@ -4044,6 +4057,7 @@ namespace Mutagen.Bethesda.Oblivion
         }
         protected override Type LinkType => typeof(INpcGetter);
 
+        public Npc.MajorFlag MajorFlags => (Npc.MajorFlag)this.MajorRecordFlagsRaw;
 
         #region Name
         private int? _NameLocation;

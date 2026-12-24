@@ -4265,6 +4265,7 @@ namespace Mutagen.Bethesda.Oblivion
         {
             obj.Factions.RemapLinks(mapping);
             obj.Races.RemapLinks(mapping);
+            obj.Skills.RemapLinks(mapping);
             obj.MagicEffects.RemapLinks(mapping);
             obj.Scripts.RemapLinks(mapping);
             obj.LandTextures.RemapLinks(mapping);
@@ -6583,6 +6584,10 @@ namespace Mutagen.Bethesda.Oblivion
                 yield return item;
             }
             foreach (var item in obj.Races.EnumerateFormLinks(iterateNestedRecords))
+            {
+                yield return item;
+            }
+            foreach (var item in obj.Skills.EnumerateFormLinks(iterateNestedRecords))
             {
                 yield return item;
             }

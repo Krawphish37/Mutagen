@@ -514,15 +514,15 @@ namespace Mutagen.Bethesda.Fallout3
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkNullableGetter<ISoundGetter> IWeaponGetter.SoundUnequip => this.SoundUnequip;
         #endregion
-        #region SoundMod1Shoot3D
-        private readonly IFormLinkNullable<ISoundGetter> _SoundMod1Shoot3D = new FormLinkNullable<ISoundGetter>();
-        public IFormLinkNullable<ISoundGetter> SoundMod1Shoot3D
+        #region SoundSilencedShoot3D
+        private readonly IFormLinkNullable<ISoundGetter> _SoundSilencedShoot3D = new FormLinkNullable<ISoundGetter>();
+        public IFormLinkNullable<ISoundGetter> SoundSilencedShoot3D
         {
-            get => _SoundMod1Shoot3D;
-            set => _SoundMod1Shoot3D.SetTo(value);
+            get => _SoundSilencedShoot3D;
+            set => _SoundSilencedShoot3D.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkNullableGetter<ISoundGetter> IWeaponGetter.SoundMod1Shoot3D => this.SoundMod1Shoot3D;
+        IFormLinkNullableGetter<ISoundGetter> IWeaponGetter.SoundSilencedShoot3D => this.SoundSilencedShoot3D;
         #endregion
         #region SoundMod1ShootDist
         private readonly IFormLinkNullable<ISoundGetter> _SoundMod1ShootDist = new FormLinkNullable<ISoundGetter>();
@@ -534,15 +534,15 @@ namespace Mutagen.Bethesda.Fallout3
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkNullableGetter<ISoundGetter> IWeaponGetter.SoundMod1ShootDist => this.SoundMod1ShootDist;
         #endregion
-        #region SoundMod1Shoot2D
-        private readonly IFormLinkNullable<ISoundGetter> _SoundMod1Shoot2D = new FormLinkNullable<ISoundGetter>();
-        public IFormLinkNullable<ISoundGetter> SoundMod1Shoot2D
+        #region SoundSilencedShoot2D
+        private readonly IFormLinkNullable<ISoundGetter> _SoundSilencedShoot2D = new FormLinkNullable<ISoundGetter>();
+        public IFormLinkNullable<ISoundGetter> SoundSilencedShoot2D
         {
-            get => _SoundMod1Shoot2D;
-            set => _SoundMod1Shoot2D.SetTo(value);
+            get => _SoundSilencedShoot2D;
+            set => _SoundSilencedShoot2D.SetTo(value);
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkNullableGetter<ISoundGetter> IWeaponGetter.SoundMod1Shoot2D => this.SoundMod1Shoot2D;
+        IFormLinkNullableGetter<ISoundGetter> IWeaponGetter.SoundSilencedShoot2D => this.SoundSilencedShoot2D;
         #endregion
         #region Value
         public Int32 Value { get; set; } = default(Int32);
@@ -1167,9 +1167,9 @@ namespace Mutagen.Bethesda.Fallout3
                 this.SoundIdle = initialValue;
                 this.SoundEquip = initialValue;
                 this.SoundUnequip = initialValue;
-                this.SoundMod1Shoot3D = initialValue;
+                this.SoundSilencedShoot3D = initialValue;
                 this.SoundMod1ShootDist = initialValue;
-                this.SoundMod1Shoot2D = initialValue;
+                this.SoundSilencedShoot2D = initialValue;
                 this.Value = initialValue;
                 this.Health = initialValue;
                 this.Weight = initialValue;
@@ -1304,9 +1304,9 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem SoundIdle,
                 TItem SoundEquip,
                 TItem SoundUnequip,
-                TItem SoundMod1Shoot3D,
+                TItem SoundSilencedShoot3D,
                 TItem SoundMod1ShootDist,
-                TItem SoundMod1Shoot2D,
+                TItem SoundSilencedShoot2D,
                 TItem Value,
                 TItem Health,
                 TItem Weight,
@@ -1440,9 +1440,9 @@ namespace Mutagen.Bethesda.Fallout3
                 this.SoundIdle = SoundIdle;
                 this.SoundEquip = SoundEquip;
                 this.SoundUnequip = SoundUnequip;
-                this.SoundMod1Shoot3D = SoundMod1Shoot3D;
+                this.SoundSilencedShoot3D = SoundSilencedShoot3D;
                 this.SoundMod1ShootDist = SoundMod1ShootDist;
-                this.SoundMod1Shoot2D = SoundMod1Shoot2D;
+                this.SoundSilencedShoot2D = SoundSilencedShoot2D;
                 this.Value = Value;
                 this.Health = Health;
                 this.Weight = Weight;
@@ -1575,9 +1575,9 @@ namespace Mutagen.Bethesda.Fallout3
             public TItem SoundIdle;
             public TItem SoundEquip;
             public TItem SoundUnequip;
-            public TItem SoundMod1Shoot3D;
+            public TItem SoundSilencedShoot3D;
             public TItem SoundMod1ShootDist;
-            public TItem SoundMod1Shoot2D;
+            public TItem SoundSilencedShoot2D;
             public TItem Value;
             public TItem Health;
             public TItem Weight;
@@ -1712,9 +1712,9 @@ namespace Mutagen.Bethesda.Fallout3
                 if (!object.Equals(this.SoundIdle, rhs.SoundIdle)) return false;
                 if (!object.Equals(this.SoundEquip, rhs.SoundEquip)) return false;
                 if (!object.Equals(this.SoundUnequip, rhs.SoundUnequip)) return false;
-                if (!object.Equals(this.SoundMod1Shoot3D, rhs.SoundMod1Shoot3D)) return false;
+                if (!object.Equals(this.SoundSilencedShoot3D, rhs.SoundSilencedShoot3D)) return false;
                 if (!object.Equals(this.SoundMod1ShootDist, rhs.SoundMod1ShootDist)) return false;
-                if (!object.Equals(this.SoundMod1Shoot2D, rhs.SoundMod1Shoot2D)) return false;
+                if (!object.Equals(this.SoundSilencedShoot2D, rhs.SoundSilencedShoot2D)) return false;
                 if (!object.Equals(this.Value, rhs.Value)) return false;
                 if (!object.Equals(this.Health, rhs.Health)) return false;
                 if (!object.Equals(this.Weight, rhs.Weight)) return false;
@@ -1841,9 +1841,9 @@ namespace Mutagen.Bethesda.Fallout3
                 hash.Add(this.SoundIdle);
                 hash.Add(this.SoundEquip);
                 hash.Add(this.SoundUnequip);
-                hash.Add(this.SoundMod1Shoot3D);
+                hash.Add(this.SoundSilencedShoot3D);
                 hash.Add(this.SoundMod1ShootDist);
-                hash.Add(this.SoundMod1Shoot2D);
+                hash.Add(this.SoundSilencedShoot2D);
                 hash.Add(this.Value);
                 hash.Add(this.Health);
                 hash.Add(this.Weight);
@@ -1999,9 +1999,9 @@ namespace Mutagen.Bethesda.Fallout3
                 if (!eval(this.SoundIdle)) return false;
                 if (!eval(this.SoundEquip)) return false;
                 if (!eval(this.SoundUnequip)) return false;
-                if (!eval(this.SoundMod1Shoot3D)) return false;
+                if (!eval(this.SoundSilencedShoot3D)) return false;
                 if (!eval(this.SoundMod1ShootDist)) return false;
-                if (!eval(this.SoundMod1Shoot2D)) return false;
+                if (!eval(this.SoundSilencedShoot2D)) return false;
                 if (!eval(this.Value)) return false;
                 if (!eval(this.Health)) return false;
                 if (!eval(this.Weight)) return false;
@@ -2159,9 +2159,9 @@ namespace Mutagen.Bethesda.Fallout3
                 if (eval(this.SoundIdle)) return true;
                 if (eval(this.SoundEquip)) return true;
                 if (eval(this.SoundUnequip)) return true;
-                if (eval(this.SoundMod1Shoot3D)) return true;
+                if (eval(this.SoundSilencedShoot3D)) return true;
                 if (eval(this.SoundMod1ShootDist)) return true;
-                if (eval(this.SoundMod1Shoot2D)) return true;
+                if (eval(this.SoundSilencedShoot2D)) return true;
                 if (eval(this.Value)) return true;
                 if (eval(this.Health)) return true;
                 if (eval(this.Weight)) return true;
@@ -2302,9 +2302,9 @@ namespace Mutagen.Bethesda.Fallout3
                 obj.SoundIdle = eval(this.SoundIdle);
                 obj.SoundEquip = eval(this.SoundEquip);
                 obj.SoundUnequip = eval(this.SoundUnequip);
-                obj.SoundMod1Shoot3D = eval(this.SoundMod1Shoot3D);
+                obj.SoundSilencedShoot3D = eval(this.SoundSilencedShoot3D);
                 obj.SoundMod1ShootDist = eval(this.SoundMod1ShootDist);
-                obj.SoundMod1Shoot2D = eval(this.SoundMod1Shoot2D);
+                obj.SoundSilencedShoot2D = eval(this.SoundSilencedShoot2D);
                 obj.Value = eval(this.Value);
                 obj.Health = eval(this.Health);
                 obj.Weight = eval(this.Weight);
@@ -2591,17 +2591,17 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         sb.AppendItem(SoundUnequip, "SoundUnequip");
                     }
-                    if (printMask?.SoundMod1Shoot3D ?? true)
+                    if (printMask?.SoundSilencedShoot3D ?? true)
                     {
-                        sb.AppendItem(SoundMod1Shoot3D, "SoundMod1Shoot3D");
+                        sb.AppendItem(SoundSilencedShoot3D, "SoundSilencedShoot3D");
                     }
                     if (printMask?.SoundMod1ShootDist ?? true)
                     {
                         sb.AppendItem(SoundMod1ShootDist, "SoundMod1ShootDist");
                     }
-                    if (printMask?.SoundMod1Shoot2D ?? true)
+                    if (printMask?.SoundSilencedShoot2D ?? true)
                     {
-                        sb.AppendItem(SoundMod1Shoot2D, "SoundMod1Shoot2D");
+                        sb.AppendItem(SoundSilencedShoot2D, "SoundSilencedShoot2D");
                     }
                     if (printMask?.Value ?? true)
                     {
@@ -2951,9 +2951,9 @@ namespace Mutagen.Bethesda.Fallout3
             public Exception? SoundIdle;
             public Exception? SoundEquip;
             public Exception? SoundUnequip;
-            public Exception? SoundMod1Shoot3D;
+            public Exception? SoundSilencedShoot3D;
             public Exception? SoundMod1ShootDist;
-            public Exception? SoundMod1Shoot2D;
+            public Exception? SoundSilencedShoot2D;
             public Exception? Value;
             public Exception? Health;
             public Exception? Weight;
@@ -3132,12 +3132,12 @@ namespace Mutagen.Bethesda.Fallout3
                         return SoundEquip;
                     case Weapon_FieldIndex.SoundUnequip:
                         return SoundUnequip;
-                    case Weapon_FieldIndex.SoundMod1Shoot3D:
-                        return SoundMod1Shoot3D;
+                    case Weapon_FieldIndex.SoundSilencedShoot3D:
+                        return SoundSilencedShoot3D;
                     case Weapon_FieldIndex.SoundMod1ShootDist:
                         return SoundMod1ShootDist;
-                    case Weapon_FieldIndex.SoundMod1Shoot2D:
-                        return SoundMod1Shoot2D;
+                    case Weapon_FieldIndex.SoundSilencedShoot2D:
+                        return SoundSilencedShoot2D;
                     case Weapon_FieldIndex.Value:
                         return Value;
                     case Weapon_FieldIndex.Health:
@@ -3439,14 +3439,14 @@ namespace Mutagen.Bethesda.Fallout3
                     case Weapon_FieldIndex.SoundUnequip:
                         this.SoundUnequip = ex;
                         break;
-                    case Weapon_FieldIndex.SoundMod1Shoot3D:
-                        this.SoundMod1Shoot3D = ex;
+                    case Weapon_FieldIndex.SoundSilencedShoot3D:
+                        this.SoundSilencedShoot3D = ex;
                         break;
                     case Weapon_FieldIndex.SoundMod1ShootDist:
                         this.SoundMod1ShootDist = ex;
                         break;
-                    case Weapon_FieldIndex.SoundMod1Shoot2D:
-                        this.SoundMod1Shoot2D = ex;
+                    case Weapon_FieldIndex.SoundSilencedShoot2D:
+                        this.SoundSilencedShoot2D = ex;
                         break;
                     case Weapon_FieldIndex.Value:
                         this.Value = ex;
@@ -3822,14 +3822,14 @@ namespace Mutagen.Bethesda.Fallout3
                     case Weapon_FieldIndex.SoundUnequip:
                         this.SoundUnequip = (Exception?)obj;
                         break;
-                    case Weapon_FieldIndex.SoundMod1Shoot3D:
-                        this.SoundMod1Shoot3D = (Exception?)obj;
+                    case Weapon_FieldIndex.SoundSilencedShoot3D:
+                        this.SoundSilencedShoot3D = (Exception?)obj;
                         break;
                     case Weapon_FieldIndex.SoundMod1ShootDist:
                         this.SoundMod1ShootDist = (Exception?)obj;
                         break;
-                    case Weapon_FieldIndex.SoundMod1Shoot2D:
-                        this.SoundMod1Shoot2D = (Exception?)obj;
+                    case Weapon_FieldIndex.SoundSilencedShoot2D:
+                        this.SoundSilencedShoot2D = (Exception?)obj;
                         break;
                     case Weapon_FieldIndex.Value:
                         this.Value = (Exception?)obj;
@@ -4105,9 +4105,9 @@ namespace Mutagen.Bethesda.Fallout3
                 if (SoundIdle != null) return true;
                 if (SoundEquip != null) return true;
                 if (SoundUnequip != null) return true;
-                if (SoundMod1Shoot3D != null) return true;
+                if (SoundSilencedShoot3D != null) return true;
                 if (SoundMod1ShootDist != null) return true;
-                if (SoundMod1Shoot2D != null) return true;
+                if (SoundSilencedShoot2D != null) return true;
                 if (Value != null) return true;
                 if (Health != null) return true;
                 if (Weight != null) return true;
@@ -4342,13 +4342,13 @@ namespace Mutagen.Bethesda.Fallout3
                     sb.AppendItem(SoundUnequip, "SoundUnequip");
                 }
                 {
-                    sb.AppendItem(SoundMod1Shoot3D, "SoundMod1Shoot3D");
+                    sb.AppendItem(SoundSilencedShoot3D, "SoundSilencedShoot3D");
                 }
                 {
                     sb.AppendItem(SoundMod1ShootDist, "SoundMod1ShootDist");
                 }
                 {
-                    sb.AppendItem(SoundMod1Shoot2D, "SoundMod1Shoot2D");
+                    sb.AppendItem(SoundSilencedShoot2D, "SoundSilencedShoot2D");
                 }
                 {
                     sb.AppendItem(Value, "Value");
@@ -4621,9 +4621,9 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.SoundIdle = this.SoundIdle.Combine(rhs.SoundIdle);
                 ret.SoundEquip = this.SoundEquip.Combine(rhs.SoundEquip);
                 ret.SoundUnequip = this.SoundUnequip.Combine(rhs.SoundUnequip);
-                ret.SoundMod1Shoot3D = this.SoundMod1Shoot3D.Combine(rhs.SoundMod1Shoot3D);
+                ret.SoundSilencedShoot3D = this.SoundSilencedShoot3D.Combine(rhs.SoundSilencedShoot3D);
                 ret.SoundMod1ShootDist = this.SoundMod1ShootDist.Combine(rhs.SoundMod1ShootDist);
-                ret.SoundMod1Shoot2D = this.SoundMod1Shoot2D.Combine(rhs.SoundMod1Shoot2D);
+                ret.SoundSilencedShoot2D = this.SoundSilencedShoot2D.Combine(rhs.SoundSilencedShoot2D);
                 ret.Value = this.Value.Combine(rhs.Value);
                 ret.Health = this.Health.Combine(rhs.Health);
                 ret.Weight = this.Weight.Combine(rhs.Weight);
@@ -4767,9 +4767,9 @@ namespace Mutagen.Bethesda.Fallout3
             public bool SoundIdle;
             public bool SoundEquip;
             public bool SoundUnequip;
-            public bool SoundMod1Shoot3D;
+            public bool SoundSilencedShoot3D;
             public bool SoundMod1ShootDist;
-            public bool SoundMod1Shoot2D;
+            public bool SoundSilencedShoot2D;
             public bool Value;
             public bool Health;
             public bool Weight;
@@ -4893,9 +4893,9 @@ namespace Mutagen.Bethesda.Fallout3
                 this.SoundIdle = defaultOn;
                 this.SoundEquip = defaultOn;
                 this.SoundUnequip = defaultOn;
-                this.SoundMod1Shoot3D = defaultOn;
+                this.SoundSilencedShoot3D = defaultOn;
                 this.SoundMod1ShootDist = defaultOn;
-                this.SoundMod1Shoot2D = defaultOn;
+                this.SoundSilencedShoot2D = defaultOn;
                 this.Value = defaultOn;
                 this.Health = defaultOn;
                 this.Weight = defaultOn;
@@ -5023,9 +5023,9 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.Add((SoundIdle, null));
                 ret.Add((SoundEquip, null));
                 ret.Add((SoundUnequip, null));
-                ret.Add((SoundMod1Shoot3D, null));
+                ret.Add((SoundSilencedShoot3D, null));
                 ret.Add((SoundMod1ShootDist, null));
-                ret.Add((SoundMod1Shoot2D, null));
+                ret.Add((SoundSilencedShoot2D, null));
                 ret.Add((Value, null));
                 ret.Add((Health, null));
                 ret.Add((Weight, null));
@@ -5400,9 +5400,9 @@ namespace Mutagen.Bethesda.Fallout3
         new IFormLinkNullable<ISoundGetter> SoundIdle { get; set; }
         new IFormLinkNullable<ISoundGetter> SoundEquip { get; set; }
         new IFormLinkNullable<ISoundGetter> SoundUnequip { get; set; }
-        new IFormLinkNullable<ISoundGetter> SoundMod1Shoot3D { get; set; }
+        new IFormLinkNullable<ISoundGetter> SoundSilencedShoot3D { get; set; }
         new IFormLinkNullable<ISoundGetter> SoundMod1ShootDist { get; set; }
-        new IFormLinkNullable<ISoundGetter> SoundMod1Shoot2D { get; set; }
+        new IFormLinkNullable<ISoundGetter> SoundSilencedShoot2D { get; set; }
         new Int32 Value { get; set; }
         new Int32 Health { get; set; }
         new Single Weight { get; set; }
@@ -5578,9 +5578,9 @@ namespace Mutagen.Bethesda.Fallout3
         IFormLinkNullableGetter<ISoundGetter> SoundIdle { get; }
         IFormLinkNullableGetter<ISoundGetter> SoundEquip { get; }
         IFormLinkNullableGetter<ISoundGetter> SoundUnequip { get; }
-        IFormLinkNullableGetter<ISoundGetter> SoundMod1Shoot3D { get; }
+        IFormLinkNullableGetter<ISoundGetter> SoundSilencedShoot3D { get; }
         IFormLinkNullableGetter<ISoundGetter> SoundMod1ShootDist { get; }
-        IFormLinkNullableGetter<ISoundGetter> SoundMod1Shoot2D { get; }
+        IFormLinkNullableGetter<ISoundGetter> SoundSilencedShoot2D { get; }
         Int32 Value { get; }
         Int32 Health { get; }
         Single Weight { get; }
@@ -5885,9 +5885,9 @@ namespace Mutagen.Bethesda.Fallout3
         SoundIdle = 56,
         SoundEquip = 57,
         SoundUnequip = 58,
-        SoundMod1Shoot3D = 59,
+        SoundSilencedShoot3D = 59,
         SoundMod1ShootDist = 60,
-        SoundMod1Shoot2D = 61,
+        SoundSilencedShoot2D = 61,
         Value = 62,
         Health = 63,
         Weight = 64,
@@ -6194,9 +6194,9 @@ namespace Mutagen.Bethesda.Fallout3
             item.SoundIdle.Clear();
             item.SoundEquip.Clear();
             item.SoundUnequip.Clear();
-            item.SoundMod1Shoot3D.Clear();
+            item.SoundSilencedShoot3D.Clear();
             item.SoundMod1ShootDist.Clear();
-            item.SoundMod1Shoot2D.Clear();
+            item.SoundSilencedShoot2D.Clear();
             item.Value = default(Int32);
             item.Health = default(Int32);
             item.Weight = default(Single);
@@ -6320,9 +6320,9 @@ namespace Mutagen.Bethesda.Fallout3
             obj.SoundIdle.Relink(mapping);
             obj.SoundEquip.Relink(mapping);
             obj.SoundUnequip.Relink(mapping);
-            obj.SoundMod1Shoot3D.Relink(mapping);
+            obj.SoundSilencedShoot3D.Relink(mapping);
             obj.SoundMod1ShootDist.Relink(mapping);
-            obj.SoundMod1Shoot2D.Relink(mapping);
+            obj.SoundSilencedShoot2D.Relink(mapping);
             obj.Projectile.Relink(mapping);
             obj.CriticalEffect.Relink(mapping);
             obj.Vats?.RemapLinks(mapping);
@@ -6466,9 +6466,9 @@ namespace Mutagen.Bethesda.Fallout3
             ret.SoundIdle = item.SoundIdle.Equals(rhs.SoundIdle);
             ret.SoundEquip = item.SoundEquip.Equals(rhs.SoundEquip);
             ret.SoundUnequip = item.SoundUnequip.Equals(rhs.SoundUnequip);
-            ret.SoundMod1Shoot3D = item.SoundMod1Shoot3D.Equals(rhs.SoundMod1Shoot3D);
+            ret.SoundSilencedShoot3D = item.SoundSilencedShoot3D.Equals(rhs.SoundSilencedShoot3D);
             ret.SoundMod1ShootDist = item.SoundMod1ShootDist.Equals(rhs.SoundMod1ShootDist);
-            ret.SoundMod1Shoot2D = item.SoundMod1Shoot2D.Equals(rhs.SoundMod1Shoot2D);
+            ret.SoundSilencedShoot2D = item.SoundSilencedShoot2D.Equals(rhs.SoundSilencedShoot2D);
             ret.Value = item.Value == rhs.Value;
             ret.Health = item.Health == rhs.Health;
             ret.Weight = item.Weight.EqualsWithin(rhs.Weight);
@@ -6809,17 +6809,17 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 sb.AppendItem(item.SoundUnequip.FormKeyNullable, "SoundUnequip");
             }
-            if (printMask?.SoundMod1Shoot3D ?? true)
+            if (printMask?.SoundSilencedShoot3D ?? true)
             {
-                sb.AppendItem(item.SoundMod1Shoot3D.FormKeyNullable, "SoundMod1Shoot3D");
+                sb.AppendItem(item.SoundSilencedShoot3D.FormKeyNullable, "SoundSilencedShoot3D");
             }
             if (printMask?.SoundMod1ShootDist ?? true)
             {
                 sb.AppendItem(item.SoundMod1ShootDist.FormKeyNullable, "SoundMod1ShootDist");
             }
-            if (printMask?.SoundMod1Shoot2D ?? true)
+            if (printMask?.SoundSilencedShoot2D ?? true)
             {
-                sb.AppendItem(item.SoundMod1Shoot2D.FormKeyNullable, "SoundMod1Shoot2D");
+                sb.AppendItem(item.SoundSilencedShoot2D.FormKeyNullable, "SoundSilencedShoot2D");
             }
             if (printMask?.Value ?? true)
             {
@@ -7392,17 +7392,17 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 if (!lhs.SoundUnequip.Equals(rhs.SoundUnequip)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.SoundMod1Shoot3D) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.SoundSilencedShoot3D) ?? true))
             {
-                if (!lhs.SoundMod1Shoot3D.Equals(rhs.SoundMod1Shoot3D)) return false;
+                if (!lhs.SoundSilencedShoot3D.Equals(rhs.SoundSilencedShoot3D)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.SoundMod1ShootDist) ?? true))
             {
                 if (!lhs.SoundMod1ShootDist.Equals(rhs.SoundMod1ShootDist)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.SoundMod1Shoot2D) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.SoundSilencedShoot2D) ?? true))
             {
-                if (!lhs.SoundMod1Shoot2D.Equals(rhs.SoundMod1Shoot2D)) return false;
+                if (!lhs.SoundSilencedShoot2D.Equals(rhs.SoundSilencedShoot2D)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Weapon_FieldIndex.Value) ?? true))
             {
@@ -7830,9 +7830,9 @@ namespace Mutagen.Bethesda.Fallout3
             hash.Add(item.SoundIdle);
             hash.Add(item.SoundEquip);
             hash.Add(item.SoundUnequip);
-            hash.Add(item.SoundMod1Shoot3D);
+            hash.Add(item.SoundSilencedShoot3D);
             hash.Add(item.SoundMod1ShootDist);
-            hash.Add(item.SoundMod1Shoot2D);
+            hash.Add(item.SoundSilencedShoot2D);
             hash.Add(item.Value);
             hash.Add(item.Health);
             hash.Add(item.Weight);
@@ -8088,17 +8088,17 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 yield return SoundUnequipInfo;
             }
-            if (FormLinkInformation.TryFactory(obj.SoundMod1Shoot3D, out var SoundMod1Shoot3DInfo))
+            if (FormLinkInformation.TryFactory(obj.SoundSilencedShoot3D, out var SoundSilencedShoot3DInfo))
             {
-                yield return SoundMod1Shoot3DInfo;
+                yield return SoundSilencedShoot3DInfo;
             }
             if (FormLinkInformation.TryFactory(obj.SoundMod1ShootDist, out var SoundMod1ShootDistInfo))
             {
                 yield return SoundMod1ShootDistInfo;
             }
-            if (FormLinkInformation.TryFactory(obj.SoundMod1Shoot2D, out var SoundMod1Shoot2DInfo))
+            if (FormLinkInformation.TryFactory(obj.SoundSilencedShoot2D, out var SoundSilencedShoot2DInfo))
             {
-                yield return SoundMod1Shoot2DInfo;
+                yield return SoundSilencedShoot2DInfo;
             }
             yield return FormLinkInformation.Factory(obj.Projectile);
             yield return FormLinkInformation.Factory(obj.CriticalEffect);
@@ -8533,17 +8533,17 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 item.SoundUnequip.SetTo(rhs.SoundUnequip.FormKeyNullable);
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.SoundMod1Shoot3D) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.SoundSilencedShoot3D) ?? true))
             {
-                item.SoundMod1Shoot3D.SetTo(rhs.SoundMod1Shoot3D.FormKeyNullable);
+                item.SoundSilencedShoot3D.SetTo(rhs.SoundSilencedShoot3D.FormKeyNullable);
             }
             if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.SoundMod1ShootDist) ?? true))
             {
                 item.SoundMod1ShootDist.SetTo(rhs.SoundMod1ShootDist.FormKeyNullable);
             }
-            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.SoundMod1Shoot2D) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.SoundSilencedShoot2D) ?? true))
             {
-                item.SoundMod1Shoot2D.SetTo(rhs.SoundMod1Shoot2D.FormKeyNullable);
+                item.SoundSilencedShoot2D.SetTo(rhs.SoundSilencedShoot2D.FormKeyNullable);
             }
             if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.Value) ?? true))
             {
@@ -9336,7 +9336,7 @@ namespace Mutagen.Bethesda.Fallout3
                 header: translationParams.ConvertToCustom(RecordTypes.NAM8));
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
-                item: item.SoundMod1Shoot3D,
+                item: item.SoundSilencedShoot3D,
                 header: translationParams.ConvertToCustom(RecordTypes.WMS1));
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
@@ -9346,7 +9346,7 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 FormLinkBinaryTranslation.Instance.WriteNullable(
                     writer: writer,
-                    item: item.SoundMod1Shoot2D,
+                    item: item.SoundSilencedShoot2D,
                     header: translationParams.ConvertToCustom(RecordTypes.WMS2));
             }
             using (HeaderExport.Subrecord(writer, translationParams.ConvertToCustom(RecordTypes.DATA)))
@@ -10316,13 +10316,13 @@ namespace Mutagen.Bethesda.Fallout3
                     if (!lastParsed.ParsedIndex.HasValue
                         || lastParsed.ParsedIndex.Value <= (int)Weapon_FieldIndex.SoundUnequip)
                     {
-                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SoundMod1Shoot3D");
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SoundSilencedShoot3D");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                        item.SoundMod1Shoot3D.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                        item.SoundSilencedShoot3D.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                         if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                        return new ParseResult((int)Weapon_FieldIndex.SoundMod1Shoot3D, nextRecordType);
+                        return new ParseResult((int)Weapon_FieldIndex.SoundSilencedShoot3D, nextRecordType);
                     }
-                    else if (lastParsed.ParsedIndex.Value <= (int)Weapon_FieldIndex.SoundMod1Shoot3D)
+                    else if (lastParsed.ParsedIndex.Value <= (int)Weapon_FieldIndex.SoundSilencedShoot3D)
                     {
                         if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SoundMod1ShootDist");
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
@@ -10335,11 +10335,11 @@ namespace Mutagen.Bethesda.Fallout3
                         switch (recordParseCount?.GetOrAdd(nextRecordType) ?? 0)
                         {
                             case 0:
-                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SoundMod1Shoot3D");
+                                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SoundSilencedShoot3D");
                                 frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                                item.SoundMod1Shoot3D.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                                item.SoundSilencedShoot3D.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                                 if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                                return new ParseResult((int)Weapon_FieldIndex.SoundMod1Shoot3D, nextRecordType);
+                                return new ParseResult((int)Weapon_FieldIndex.SoundSilencedShoot3D, nextRecordType);
                             case 1:
                                 if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SoundMod1ShootDist");
                                 frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
@@ -10353,14 +10353,14 @@ namespace Mutagen.Bethesda.Fallout3
                 }
                 case RecordTypeInts.WMS2:
                 {
-                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.Field(frame, "SoundMod1Shoot2D");
+                    if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.Field(frame, "SoundSilencedShoot2D");
                     if (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)
                     {
                         frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                        item.SoundMod1Shoot2D.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                        item.SoundSilencedShoot2D.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     }
                     if (ValuePositionRecorder.On && (frame.MetaData.ModHeaderVersion!.Value >= 1.32f)) ValuePositionRecorder.End(frame);
-                    return (int)Weapon_FieldIndex.SoundMod1Shoot2D;
+                    return (int)Weapon_FieldIndex.SoundSilencedShoot2D;
                 }
                 case RecordTypeInts.DATA:
                 {
@@ -11042,17 +11042,17 @@ namespace Mutagen.Bethesda.Fallout3
         private int? _SoundUnequipLocation;
         public IFormLinkNullableGetter<ISoundGetter> SoundUnequip => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ISoundGetter>(_package, _recordData, _SoundUnequipLocation);
         #endregion
-        #region SoundMod1Shoot3D
-        private int? _SoundMod1Shoot3DLocation;
-        public IFormLinkNullableGetter<ISoundGetter> SoundMod1Shoot3D => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ISoundGetter>(_package, _recordData, _SoundMod1Shoot3DLocation);
+        #region SoundSilencedShoot3D
+        private int? _SoundSilencedShoot3DLocation;
+        public IFormLinkNullableGetter<ISoundGetter> SoundSilencedShoot3D => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ISoundGetter>(_package, _recordData, _SoundSilencedShoot3DLocation);
         #endregion
         #region SoundMod1ShootDist
         private int? _SoundMod1ShootDistLocation;
         public IFormLinkNullableGetter<ISoundGetter> SoundMod1ShootDist => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ISoundGetter>(_package, _recordData, _SoundMod1ShootDistLocation);
         #endregion
-        #region SoundMod1Shoot2D
-        private int? _SoundMod1Shoot2DLocation;
-        public IFormLinkNullableGetter<ISoundGetter> SoundMod1Shoot2D => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ISoundGetter>(_package, _recordData, _SoundMod1Shoot2DLocation);
+        #region SoundSilencedShoot2D
+        private int? _SoundSilencedShoot2DLocation;
+        public IFormLinkNullableGetter<ISoundGetter> SoundSilencedShoot2D => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ISoundGetter>(_package, _recordData, _SoundSilencedShoot2DLocation);
         #endregion
         private RangeInt32? _DATALocation;
         #region Value
@@ -11864,10 +11864,10 @@ namespace Mutagen.Bethesda.Fallout3
                     if (!lastParsed.ParsedIndex.HasValue
                         || lastParsed.ParsedIndex.Value <= (int)Weapon_FieldIndex.SoundUnequip)
                     {
-                        _SoundMod1Shoot3DLocation = (stream.Position - offset);
-                        return new ParseResult((int)Weapon_FieldIndex.SoundMod1Shoot3D, type);
+                        _SoundSilencedShoot3DLocation = (stream.Position - offset);
+                        return new ParseResult((int)Weapon_FieldIndex.SoundSilencedShoot3D, type);
                     }
-                    else if (lastParsed.ParsedIndex.Value <= (int)Weapon_FieldIndex.SoundMod1Shoot3D)
+                    else if (lastParsed.ParsedIndex.Value <= (int)Weapon_FieldIndex.SoundSilencedShoot3D)
                     {
                         _SoundMod1ShootDistLocation = (stream.Position - offset);
                         return new ParseResult((int)Weapon_FieldIndex.SoundMod1ShootDist, type);
@@ -11878,8 +11878,8 @@ namespace Mutagen.Bethesda.Fallout3
                         {
                             case 0:
                             {
-                                _SoundMod1Shoot3DLocation = (stream.Position - offset);
-                                return new ParseResult((int)Weapon_FieldIndex.SoundMod1Shoot3D, type);
+                                _SoundSilencedShoot3DLocation = (stream.Position - offset);
+                                return new ParseResult((int)Weapon_FieldIndex.SoundSilencedShoot3D, type);
                             }
                             case 1:
                             {
@@ -11893,8 +11893,8 @@ namespace Mutagen.Bethesda.Fallout3
                 }
                 case RecordTypeInts.WMS2:
                 {
-                    _SoundMod1Shoot2DLocation = (stream.Position - offset);
-                    return (int)Weapon_FieldIndex.SoundMod1Shoot2D;
+                    _SoundSilencedShoot2DLocation = (stream.Position - offset);
+                    return (int)Weapon_FieldIndex.SoundSilencedShoot2D;
                 }
                 case RecordTypeInts.DATA:
                 {

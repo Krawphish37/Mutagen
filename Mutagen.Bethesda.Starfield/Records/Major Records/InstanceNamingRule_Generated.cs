@@ -936,7 +936,7 @@ namespace Mutagen.Bethesda.Starfield
             TypedWriteParams translationParams)
             where T : struct, Enum
         {
-            StringBinaryTranslation.Instance.WriteNullable(
+            StringBinaryTranslation.Instance.WriteOrBlank(
                 writer: writer,
                 item: item.Text,
                 header: translationParams.ConvertToCustom(RecordTypes.WNAM),

@@ -287,28 +287,36 @@ namespace Mutagen.Bethesda.Fallout3
         IFormLinkGetter<IClassGetter> INpcGetter.Class => this.Class;
         #endregion
         #region BaseHealth
-        public Int32 BaseHealth { get; set; } = default(Int32);
+        public static readonly Int32 BaseHealthDefault = 50;
+        public Int32 BaseHealth { get; set; } = BaseHealthDefault;
         #endregion
         #region Strength
-        public Byte Strength { get; set; } = default(Byte);
+        public static readonly Byte StrengthDefault = 5;
+        public Byte Strength { get; set; } = StrengthDefault;
         #endregion
         #region Perception
-        public Byte Perception { get; set; } = default(Byte);
+        public static readonly Byte PerceptionDefault = 5;
+        public Byte Perception { get; set; } = PerceptionDefault;
         #endregion
         #region Endurance
-        public Byte Endurance { get; set; } = default(Byte);
+        public static readonly Byte EnduranceDefault = 5;
+        public Byte Endurance { get; set; } = EnduranceDefault;
         #endregion
         #region Charisma
-        public Byte Charisma { get; set; } = default(Byte);
+        public static readonly Byte CharismaDefault = 5;
+        public Byte Charisma { get; set; } = CharismaDefault;
         #endregion
         #region Intelligence
-        public Byte Intelligence { get; set; } = default(Byte);
+        public static readonly Byte IntelligenceDefault = 5;
+        public Byte Intelligence { get; set; } = IntelligenceDefault;
         #endregion
         #region Agility
-        public Byte Agility { get; set; } = default(Byte);
+        public static readonly Byte AgilityDefault = 5;
+        public Byte Agility { get; set; } = AgilityDefault;
         #endregion
         #region Luck
-        public Byte Luck { get; set; } = default(Byte);
+        public static readonly Byte LuckDefault = 5;
+        public Byte Luck { get; set; } = LuckDefault;
         #endregion
         #region PlayerSkills
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -374,7 +382,8 @@ namespace Mutagen.Bethesda.Fallout3
         IFormLinkNullableGetter<ICombatStyleGetter> INpcGetter.CombatStyle => this.CombatStyle;
         #endregion
         #region ImpactMaterialType
-        public Npc.ImpactMaterial ImpactMaterialType { get; set; } = default(Npc.ImpactMaterial);
+        public static readonly Npc.ImpactMaterial ImpactMaterialTypeDefault = Npc.ImpactMaterial.Organic;
+        public Npc.ImpactMaterial ImpactMaterialType { get; set; } = ImpactMaterialTypeDefault;
         #endregion
         #region FaceGenGeometrySymmetric
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -3006,14 +3015,14 @@ namespace Mutagen.Bethesda.Fallout3
             item.Packages.Clear();
             item.Animations = null;
             item.Class.Clear();
-            item.BaseHealth = default(Int32);
-            item.Strength = default(Byte);
-            item.Perception = default(Byte);
-            item.Endurance = default(Byte);
-            item.Charisma = default(Byte);
-            item.Intelligence = default(Byte);
-            item.Agility = default(Byte);
-            item.Luck = default(Byte);
+            item.BaseHealth = Npc.BaseHealthDefault;
+            item.Strength = Npc.StrengthDefault;
+            item.Perception = Npc.PerceptionDefault;
+            item.Endurance = Npc.EnduranceDefault;
+            item.Charisma = Npc.CharismaDefault;
+            item.Intelligence = Npc.IntelligenceDefault;
+            item.Agility = Npc.AgilityDefault;
+            item.Luck = Npc.LuckDefault;
             item.PlayerSkills = null;
             item.HeadParts.Clear();
             item.Hair.Clear();
@@ -3021,7 +3030,7 @@ namespace Mutagen.Bethesda.Fallout3
             item.Eyes.Clear();
             item.HairColor = default(Color);
             item.CombatStyle.Clear();
-            item.ImpactMaterialType = default(Npc.ImpactMaterial);
+            item.ImpactMaterialType = Npc.ImpactMaterialTypeDefault;
             item.FaceGenGeometrySymmetric = default;
             item.FaceGenGeometryAsymmetric = default;
             item.FaceGenTextureSymmetric = default;
@@ -5417,7 +5426,7 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
         #region ImpactMaterialType
         private int? _ImpactMaterialTypeLocation;
-        public Npc.ImpactMaterial ImpactMaterialType => EnumBinaryTranslation<Npc.ImpactMaterial, MutagenFrame, MutagenWriter>.Instance.ParseRecord(_ImpactMaterialTypeLocation, _recordData, _package, 4);
+        public Npc.ImpactMaterial ImpactMaterialType => _ImpactMaterialTypeLocation.HasValue ? EnumBinaryTranslation<Npc.ImpactMaterial, MutagenFrame, MutagenWriter>.Instance.ParseRecord(_ImpactMaterialTypeLocation, _recordData, _package, 4) : Npc.ImpactMaterialTypeDefault;
         #endregion
         #region FaceGenGeometrySymmetric
         private int? _FaceGenGeometrySymmetricLocation;

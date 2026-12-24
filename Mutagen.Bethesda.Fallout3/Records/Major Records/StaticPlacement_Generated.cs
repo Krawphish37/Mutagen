@@ -59,7 +59,8 @@ namespace Mutagen.Bethesda.Fallout3
         public P3Float Rotation { get; set; } = default(P3Float);
         #endregion
         #region Scale
-        public Single Scale { get; set; } = default(Single);
+        public static readonly Single ScaleDefault = 1;
+        public Single Scale { get; set; } = ScaleDefault;
         #endregion
 
         #region To String
@@ -755,7 +756,7 @@ namespace Mutagen.Bethesda.Fallout3
             ClearPartial();
             item.Position = default(P3Float);
             item.Rotation = default(P3Float);
-            item.Scale = default(Single);
+            item.Scale = StaticPlacement.ScaleDefault;
         }
         
         #region Mutagen

@@ -15,6 +15,7 @@ using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
+using Mutagen.Bethesda.Plugins.Cache;
 using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Plugins.Internals;
 using Mutagen.Bethesda.Plugins.Meta;
@@ -51,8 +52,15 @@ namespace Mutagen.Bethesda.Oblivion
         partial void CustomCtor();
         #endregion
 
-        #region Action
-        public ActorValue Action { get; set; } = default(ActorValue);
+        #region ActorValueItem
+        private readonly IFormLink<IMiscellaneousGetter> _ActorValueItem = new FormLink<IMiscellaneousGetter>();
+        public IFormLink<IMiscellaneousGetter> ActorValueItem
+        {
+            get => _ActorValueItem;
+            set => _ActorValueItem.SetTo(value);
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IFormLinkGetter<IMiscellaneousGetter> ISkillDataGetter.ActorValueItem => this.ActorValueItem;
         #endregion
         #region Attribute
         public ActorValue Attribute { get; set; } = default(ActorValue);
@@ -106,6 +114,7 @@ namespace Mutagen.Bethesda.Oblivion
             public Mask(TItem initialValue)
             {
                 this.Action = initialValue;
+                this.ActorValueItem = initialValue;
                 this.Attribute = initialValue;
                 this.Specialization = initialValue;
                 this.UseValueFirst = initialValue;
@@ -114,12 +123,14 @@ namespace Mutagen.Bethesda.Oblivion
 
             public Mask(
                 TItem Action,
+                TItem ActorValueItem,
                 TItem Attribute,
                 TItem Specialization,
                 TItem UseValueFirst,
                 TItem UseValueSecond)
             {
                 this.Action = Action;
+                this.ActorValueItem = ActorValueItem;
                 this.Attribute = Attribute;
                 this.Specialization = Specialization;
                 this.UseValueFirst = UseValueFirst;
@@ -136,6 +147,7 @@ namespace Mutagen.Bethesda.Oblivion
 
             #region Members
             public TItem Action;
+            public TItem ActorValueItem;
             public TItem Attribute;
             public TItem Specialization;
             public TItem UseValueFirst;
@@ -153,6 +165,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (rhs == null) return false;
                 if (!object.Equals(this.Action, rhs.Action)) return false;
+                if (!object.Equals(this.ActorValueItem, rhs.ActorValueItem)) return false;
                 if (!object.Equals(this.Attribute, rhs.Attribute)) return false;
                 if (!object.Equals(this.Specialization, rhs.Specialization)) return false;
                 if (!object.Equals(this.UseValueFirst, rhs.UseValueFirst)) return false;
@@ -163,6 +176,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 var hash = new HashCode();
                 hash.Add(this.Action);
+                hash.Add(this.ActorValueItem);
                 hash.Add(this.Attribute);
                 hash.Add(this.Specialization);
                 hash.Add(this.UseValueFirst);
@@ -176,6 +190,7 @@ namespace Mutagen.Bethesda.Oblivion
             public bool All(Func<TItem, bool> eval)
             {
                 if (!eval(this.Action)) return false;
+                if (!eval(this.ActorValueItem)) return false;
                 if (!eval(this.Attribute)) return false;
                 if (!eval(this.Specialization)) return false;
                 if (!eval(this.UseValueFirst)) return false;
@@ -188,6 +203,7 @@ namespace Mutagen.Bethesda.Oblivion
             public bool Any(Func<TItem, bool> eval)
             {
                 if (eval(this.Action)) return true;
+                if (eval(this.ActorValueItem)) return true;
                 if (eval(this.Attribute)) return true;
                 if (eval(this.Specialization)) return true;
                 if (eval(this.UseValueFirst)) return true;
@@ -207,6 +223,7 @@ namespace Mutagen.Bethesda.Oblivion
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 obj.Action = eval(this.Action);
+                obj.ActorValueItem = eval(this.ActorValueItem);
                 obj.Attribute = eval(this.Attribute);
                 obj.Specialization = eval(this.Specialization);
                 obj.UseValueFirst = eval(this.UseValueFirst);
@@ -232,6 +249,10 @@ namespace Mutagen.Bethesda.Oblivion
                     if (printMask?.Action ?? true)
                     {
                         sb.AppendItem(Action, "Action");
+                    }
+                    if (printMask?.ActorValueItem ?? true)
+                    {
+                        sb.AppendItem(ActorValueItem, "ActorValueItem");
                     }
                     if (printMask?.Attribute ?? true)
                     {
@@ -274,6 +295,7 @@ namespace Mutagen.Bethesda.Oblivion
                 }
             }
             public Exception? Action;
+            public Exception? ActorValueItem;
             public Exception? Attribute;
             public Exception? Specialization;
             public Exception? UseValueFirst;
@@ -288,6 +310,8 @@ namespace Mutagen.Bethesda.Oblivion
                 {
                     case SkillData_FieldIndex.Action:
                         return Action;
+                    case SkillData_FieldIndex.ActorValueItem:
+                        return ActorValueItem;
                     case SkillData_FieldIndex.Attribute:
                         return Attribute;
                     case SkillData_FieldIndex.Specialization:
@@ -308,6 +332,9 @@ namespace Mutagen.Bethesda.Oblivion
                 {
                     case SkillData_FieldIndex.Action:
                         this.Action = ex;
+                        break;
+                    case SkillData_FieldIndex.ActorValueItem:
+                        this.ActorValueItem = ex;
                         break;
                     case SkillData_FieldIndex.Attribute:
                         this.Attribute = ex;
@@ -334,6 +361,9 @@ namespace Mutagen.Bethesda.Oblivion
                     case SkillData_FieldIndex.Action:
                         this.Action = (Exception?)obj;
                         break;
+                    case SkillData_FieldIndex.ActorValueItem:
+                        this.ActorValueItem = (Exception?)obj;
+                        break;
                     case SkillData_FieldIndex.Attribute:
                         this.Attribute = (Exception?)obj;
                         break;
@@ -355,6 +385,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (Overall != null) return true;
                 if (Action != null) return true;
+                if (ActorValueItem != null) return true;
                 if (Attribute != null) return true;
                 if (Specialization != null) return true;
                 if (UseValueFirst != null) return true;
@@ -388,6 +419,9 @@ namespace Mutagen.Bethesda.Oblivion
                     sb.AppendItem(Action, "Action");
                 }
                 {
+                    sb.AppendItem(ActorValueItem, "ActorValueItem");
+                }
+                {
                     sb.AppendItem(Attribute, "Attribute");
                 }
                 {
@@ -408,6 +442,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.Action = this.Action.Combine(rhs.Action);
+                ret.ActorValueItem = this.ActorValueItem.Combine(rhs.ActorValueItem);
                 ret.Attribute = this.Attribute.Combine(rhs.Attribute);
                 ret.Specialization = this.Specialization.Combine(rhs.Specialization);
                 ret.UseValueFirst = this.UseValueFirst.Combine(rhs.UseValueFirst);
@@ -436,6 +471,7 @@ namespace Mutagen.Bethesda.Oblivion
             public readonly bool DefaultOn;
             public bool OnOverall;
             public bool Action;
+            public bool ActorValueItem;
             public bool Attribute;
             public bool Specialization;
             public bool UseValueFirst;
@@ -450,6 +486,7 @@ namespace Mutagen.Bethesda.Oblivion
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
                 this.Action = defaultOn;
+                this.ActorValueItem = defaultOn;
                 this.Attribute = defaultOn;
                 this.Specialization = defaultOn;
                 this.UseValueFirst = defaultOn;
@@ -470,6 +507,7 @@ namespace Mutagen.Bethesda.Oblivion
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((Action, null));
+                ret.Add((ActorValueItem, null));
                 ret.Add((Attribute, null));
                 ret.Add((Specialization, null));
                 ret.Add((UseValueFirst, null));
@@ -482,6 +520,11 @@ namespace Mutagen.Bethesda.Oblivion
             }
 
         }
+        #endregion
+
+        #region Mutagen
+        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => SkillDataCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
+        public void RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => SkillDataSetterCommon.Instance.RemapLinks(this, mapping);
         #endregion
 
         #region Binary Translation
@@ -543,10 +586,12 @@ namespace Mutagen.Bethesda.Oblivion
 
     #region Interface
     public partial interface ISkillData :
+        IFormLinkContainer,
         ILoquiObjectSetter<ISkillData>,
         ISkillDataGetter
     {
         new ActorValue Action { get; set; }
+        new IFormLink<IMiscellaneousGetter> ActorValueItem { get; set; }
         new ActorValue Attribute { get; set; }
         new Specialization Specialization { get; set; }
         new Single UseValueFirst { get; set; }
@@ -556,6 +601,7 @@ namespace Mutagen.Bethesda.Oblivion
     public partial interface ISkillDataGetter :
         ILoquiObject,
         IBinaryItem,
+        IFormLinkContainerGetter,
         ILoquiObject<ISkillDataGetter>
     {
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
@@ -566,6 +612,7 @@ namespace Mutagen.Bethesda.Oblivion
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => SkillData_Registration.Instance;
         ActorValue Action { get; }
+        IFormLinkGetter<IMiscellaneousGetter> ActorValueItem { get; }
         ActorValue Attribute { get; }
         Specialization Specialization { get; }
         Single UseValueFirst { get; }
@@ -740,10 +787,11 @@ namespace Mutagen.Bethesda.Oblivion
     internal enum SkillData_FieldIndex
     {
         Action = 0,
-        Attribute = 1,
-        Specialization = 2,
-        UseValueFirst = 3,
-        UseValueSecond = 4,
+        ActorValueItem = 1,
+        Attribute = 2,
+        Specialization = 3,
+        UseValueFirst = 4,
+        UseValueSecond = 5,
     }
     #endregion
 
@@ -754,9 +802,9 @@ namespace Mutagen.Bethesda.Oblivion
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Oblivion.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 5;
+        public const ushort AdditionalFieldCount = 6;
 
-        public const ushort FieldCount = 5;
+        public const ushort FieldCount = 6;
 
         public static readonly Type MaskType = typeof(SkillData.Mask<>);
 
@@ -830,6 +878,7 @@ namespace Mutagen.Bethesda.Oblivion
         {
             ClearPartial();
             item.Action = default(ActorValue);
+            item.ActorValueItem.Clear();
             item.Attribute = default(ActorValue);
             item.Specialization = default(Specialization);
             item.UseValueFirst = default(Single);
@@ -839,6 +888,7 @@ namespace Mutagen.Bethesda.Oblivion
         #region Mutagen
         public void RemapLinks(ISkillData obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
+            obj.ActorValueItem.Relink(mapping);
         }
         
         #endregion
@@ -888,6 +938,7 @@ namespace Mutagen.Bethesda.Oblivion
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.Action = item.Action == rhs.Action;
+            ret.ActorValueItem = item.ActorValueItem.Equals(rhs.ActorValueItem);
             ret.Attribute = item.Attribute == rhs.Attribute;
             ret.Specialization = item.Specialization == rhs.Specialization;
             ret.UseValueFirst = item.UseValueFirst.EqualsWithin(rhs.UseValueFirst);
@@ -940,6 +991,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 sb.AppendItem(item.Action, "Action");
             }
+            if (printMask?.ActorValueItem ?? true)
+            {
+                sb.AppendItem(item.ActorValueItem.FormKey, "ActorValueItem");
+            }
             if (printMask?.Attribute ?? true)
             {
                 sb.AppendItem(item.Attribute, "Attribute");
@@ -969,6 +1024,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (lhs.Action != rhs.Action) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)SkillData_FieldIndex.ActorValueItem) ?? true))
+            {
+                if (!lhs.ActorValueItem.Equals(rhs.ActorValueItem)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)SkillData_FieldIndex.Attribute) ?? true))
             {
                 if (lhs.Attribute != rhs.Attribute) return false;
@@ -992,6 +1051,7 @@ namespace Mutagen.Bethesda.Oblivion
         {
             var hash = new HashCode();
             hash.Add(item.Action);
+            hash.Add(item.ActorValueItem);
             hash.Add(item.Attribute);
             hash.Add(item.Specialization);
             hash.Add(item.UseValueFirst);
@@ -1010,6 +1070,7 @@ namespace Mutagen.Bethesda.Oblivion
         #region Mutagen
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(ISkillDataGetter obj, bool iterateNestedRecords = true)
         {
+            yield return FormLinkInformation.Factory(obj.ActorValueItem);
             yield break;
         }
         
@@ -1031,6 +1092,10 @@ namespace Mutagen.Bethesda.Oblivion
             if ((copyMask?.GetShouldTranslate((int)SkillData_FieldIndex.Action) ?? true))
             {
                 item.Action = rhs.Action;
+            }
+            if ((copyMask?.GetShouldTranslate((int)SkillData_FieldIndex.ActorValueItem) ?? true))
+            {
+                item.ActorValueItem.SetTo(rhs.ActorValueItem.FormKey);
             }
             if ((copyMask?.GetShouldTranslate((int)SkillData_FieldIndex.Attribute) ?? true))
             {
@@ -1172,10 +1237,9 @@ namespace Mutagen.Bethesda.Oblivion
             ISkillDataGetter item,
             MutagenWriter writer)
         {
-            EnumBinaryTranslation<ActorValue, MutagenFrame, MutagenWriter>.Instance.Write(
-                writer,
-                item.Action,
-                length: 4);
+            SkillDataBinaryWriteTranslation.WriteBinaryAction(
+                writer: writer,
+                item: item);
             EnumBinaryTranslation<ActorValue, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
                 item.Attribute,
@@ -1190,6 +1254,19 @@ namespace Mutagen.Bethesda.Oblivion
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.UseValueSecond);
+        }
+
+        public static partial void WriteBinaryActionCustom(
+            MutagenWriter writer,
+            ISkillDataGetter item);
+
+        public static void WriteBinaryAction(
+            MutagenWriter writer,
+            ISkillDataGetter item)
+        {
+            WriteBinaryActionCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -1230,10 +1307,10 @@ namespace Mutagen.Bethesda.Oblivion
             ISkillData item,
             MutagenFrame frame)
         {
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Action");
-            item.Action = EnumBinaryTranslation<ActorValue, MutagenFrame, MutagenWriter>.Instance.Parse(
-                reader: frame,
-                length: 4);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Action");
+            SkillDataBinaryCreateTranslation.FillBinaryActionCustom(
+                frame: frame,
+                item: item);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Attribute");
             item.Attribute = EnumBinaryTranslation<ActorValue, MutagenFrame, MutagenWriter>.Instance.Parse(
@@ -1252,6 +1329,10 @@ namespace Mutagen.Bethesda.Oblivion
             item.UseValueSecond = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
+
+        public static partial void FillBinaryActionCustom(
+            MutagenFrame frame,
+            ISkillData item);
 
     }
 
@@ -1302,6 +1383,7 @@ namespace Mutagen.Bethesda.Oblivion
 
         void IPrintable.Print(StructuredStringBuilder sb, string? name) => this.Print(sb, name);
 
+        public IEnumerable<IFormLinkGetter> EnumerateFormLinks(bool iterateNestedRecords = true) => SkillDataCommon.Instance.EnumerateFormLinks(this, iterateNestedRecords);
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         protected object BinaryWriteTranslator => SkillDataBinaryWriteTranslation.Instance;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -1316,7 +1398,6 @@ namespace Mutagen.Bethesda.Oblivion
                 translationParams: translationParams);
         }
 
-        public ActorValue Action => (ActorValue)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x0, 0x4));
         public ActorValue Attribute => (ActorValue)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x4, 0x4));
         public Specialization Specialization => (Specialization)BinaryPrimitives.ReadInt32LittleEndian(_structData.Span.Slice(0x8, 0x4));
         public Single UseValueFirst => _structData.Slice(0xC, 0x4).Float();

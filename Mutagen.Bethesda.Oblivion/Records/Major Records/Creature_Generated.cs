@@ -1775,6 +1775,11 @@ namespace Mutagen.Bethesda.Oblivion
 
         protected override Type LinkType => typeof(ICreature);
 
+        public MajorFlag MajorFlags
+        {
+            get => (MajorFlag)this.MajorRecordFlagsRaw;
+            set => this.MajorRecordFlagsRaw = (int)value;
+        }
         #region Equals and Hash
         public override bool Equals(object? obj)
         {
@@ -1893,6 +1898,10 @@ namespace Mutagen.Bethesda.Oblivion
         new String? BloodDecal { get; set; }
         new IFormLinkNullable<ICreatureGetter> InheritsSoundFrom { get; set; }
         new ExtendedList<CreatureSound> Sounds { get; }
+        #region Mutagen
+        new Creature.MajorFlag MajorFlags { get; set; }
+        #endregion
+
     }
 
     public partial interface ICreatureInternal :
@@ -1949,6 +1958,10 @@ namespace Mutagen.Bethesda.Oblivion
         String? BloodDecal { get; }
         IFormLinkNullableGetter<ICreatureGetter> InheritsSoundFrom { get; }
         IReadOnlyList<ICreatureSoundGetter> Sounds { get; }
+
+        #region Mutagen
+        Creature.MajorFlag MajorFlags { get; }
+        #endregion
 
     }
 
@@ -4118,6 +4131,7 @@ namespace Mutagen.Bethesda.Oblivion
         }
         protected override Type LinkType => typeof(ICreatureGetter);
 
+        public Creature.MajorFlag MajorFlags => (Creature.MajorFlag)this.MajorRecordFlagsRaw;
 
         #region Name
         private int? _NameLocation;

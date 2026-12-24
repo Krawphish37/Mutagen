@@ -1931,7 +1931,7 @@ namespace Mutagen.Bethesda.Fallout4
                     length: 2);
                 writer.Write(item.Index);
             }
-            StringBinaryTranslation.Instance.WriteNullable(
+            StringBinaryTranslation.Instance.WriteOrBlank(
                 writer: writer,
                 item: item.Name,
                 header: translationParams.ConvertToCustom(RecordTypes.TTGP),

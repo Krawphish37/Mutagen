@@ -1225,27 +1225,32 @@ namespace Mutagen.Bethesda.Oblivion
             MutagenWriter writer,
             TypedWriteParams translationParams)
         {
-            EnumBinaryTranslation<MapMarker.Flag, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+            EnumBinaryTranslation<MapMarker.Flag, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
-                item.Flags,
+                item.Flags ?? default,
                 length: 1,
                 header: translationParams.ConvertToCustom(RecordTypes.FNAM));
-            StringBinaryTranslation.Instance.WriteNullable(
+            StringBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.Name,
+                item: item.Name ?? string.Empty,
                 header: translationParams.ConvertToCustom(RecordTypes.FULL),
                 binaryType: StringBinaryType.NullTerminate);
-            Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<MapMarker.Type>.Instance.Write(
+            MapMarkerBinaryWriteTranslation.WriteBinaryTypes(
                 writer: writer,
-                items: item.Types,
-                recordType: translationParams.ConvertToCustom(RecordTypes.TNAM),
-                transl: (MutagenWriter subWriter, MapMarker.Type subItem) =>
-                {
-                    EnumBinaryTranslation<MapMarker.Type, MutagenFrame, MutagenWriter>.Instance.Write(
-                        subWriter,
-                        subItem,
-                        length: 2);
-                });
+                item: item);
+        }
+
+        public static partial void WriteBinaryTypesCustom(
+            MutagenWriter writer,
+            IMapMarkerGetter item);
+
+        public static void WriteBinaryTypes(
+            MutagenWriter writer,
+            IMapMarkerGetter item)
+        {
+            WriteBinaryTypesCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -1314,18 +1319,11 @@ namespace Mutagen.Bethesda.Oblivion
                 case RecordTypeInts.TNAM:
                 {
                     if (lastParsed.ShortCircuit((int)MapMarker_FieldIndex.Types, translationParams)) return ParseResult.Stop;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "Types");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Types = 
-                        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<MapMarker.Type>.Instance.Parse(
-                            reader: frame.SpawnWithLength(contentLength),
-                            transl: (MutagenFrame r, [MaybeNullWhen(false)] out MapMarker.Type listSubItem) =>
-                            {
-                                return EnumBinaryTranslation<MapMarker.Type, MutagenFrame, MutagenWriter>.Instance.Parse(
-                                    reader: r.SpawnWithLength(2),
-                                    item: out listSubItem);
-                            })
-                        .CastExtendedList<MapMarker.Type>();
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Types");
+                    MapMarkerBinaryCreateTranslation.FillBinaryTypesCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)MapMarker_FieldIndex.Types;
                 }
@@ -1333,6 +1331,11 @@ namespace Mutagen.Bethesda.Oblivion
                     return ParseResult.Stop;
             }
         }
+
+        public static partial void FillBinaryTypesCustom(
+            MutagenFrame frame,
+            IMapMarker item,
+            PreviousParse lastParsed);
 
     }
 

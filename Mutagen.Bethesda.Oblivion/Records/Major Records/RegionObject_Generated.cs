@@ -83,8 +83,8 @@ namespace Mutagen.Bethesda.Oblivion
         #region Flags
         public RegionObject.Flag Flags { get; set; } = default(RegionObject.Flag);
         #endregion
-        #region RadiusWrtPercent
-        public UInt16 RadiusWrtPercent { get; set; } = default(UInt16);
+        #region RadiusWrtParent
+        public UInt16 RadiusWrtParent { get; set; } = default(UInt16);
         #endregion
         #region Radius
         public UInt16 Radius { get; set; } = default(UInt16);
@@ -165,7 +165,7 @@ namespace Mutagen.Bethesda.Oblivion
                 this.MinSlope = initialValue;
                 this.MaxSlope = initialValue;
                 this.Flags = initialValue;
-                this.RadiusWrtPercent = initialValue;
+                this.RadiusWrtParent = initialValue;
                 this.Radius = initialValue;
                 this.MinHeight = initialValue;
                 this.MaxHeight = initialValue;
@@ -185,7 +185,7 @@ namespace Mutagen.Bethesda.Oblivion
                 TItem MinSlope,
                 TItem MaxSlope,
                 TItem Flags,
-                TItem RadiusWrtPercent,
+                TItem RadiusWrtParent,
                 TItem Radius,
                 TItem MinHeight,
                 TItem MaxHeight,
@@ -203,7 +203,7 @@ namespace Mutagen.Bethesda.Oblivion
                 this.MinSlope = MinSlope;
                 this.MaxSlope = MaxSlope;
                 this.Flags = Flags;
-                this.RadiusWrtPercent = RadiusWrtPercent;
+                this.RadiusWrtParent = RadiusWrtParent;
                 this.Radius = Radius;
                 this.MinHeight = MinHeight;
                 this.MaxHeight = MaxHeight;
@@ -231,7 +231,7 @@ namespace Mutagen.Bethesda.Oblivion
             public TItem MinSlope;
             public TItem MaxSlope;
             public TItem Flags;
-            public TItem RadiusWrtPercent;
+            public TItem RadiusWrtParent;
             public TItem Radius;
             public TItem MinHeight;
             public TItem MaxHeight;
@@ -260,7 +260,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (!object.Equals(this.MinSlope, rhs.MinSlope)) return false;
                 if (!object.Equals(this.MaxSlope, rhs.MaxSlope)) return false;
                 if (!object.Equals(this.Flags, rhs.Flags)) return false;
-                if (!object.Equals(this.RadiusWrtPercent, rhs.RadiusWrtPercent)) return false;
+                if (!object.Equals(this.RadiusWrtParent, rhs.RadiusWrtParent)) return false;
                 if (!object.Equals(this.Radius, rhs.Radius)) return false;
                 if (!object.Equals(this.MinHeight, rhs.MinHeight)) return false;
                 if (!object.Equals(this.MaxHeight, rhs.MaxHeight)) return false;
@@ -282,7 +282,7 @@ namespace Mutagen.Bethesda.Oblivion
                 hash.Add(this.MinSlope);
                 hash.Add(this.MaxSlope);
                 hash.Add(this.Flags);
-                hash.Add(this.RadiusWrtPercent);
+                hash.Add(this.RadiusWrtParent);
                 hash.Add(this.Radius);
                 hash.Add(this.MinHeight);
                 hash.Add(this.MaxHeight);
@@ -307,7 +307,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (!eval(this.MinSlope)) return false;
                 if (!eval(this.MaxSlope)) return false;
                 if (!eval(this.Flags)) return false;
-                if (!eval(this.RadiusWrtPercent)) return false;
+                if (!eval(this.RadiusWrtParent)) return false;
                 if (!eval(this.Radius)) return false;
                 if (!eval(this.MinHeight)) return false;
                 if (!eval(this.MaxHeight)) return false;
@@ -331,7 +331,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (eval(this.MinSlope)) return true;
                 if (eval(this.MaxSlope)) return true;
                 if (eval(this.Flags)) return true;
-                if (eval(this.RadiusWrtPercent)) return true;
+                if (eval(this.RadiusWrtParent)) return true;
                 if (eval(this.Radius)) return true;
                 if (eval(this.MinHeight)) return true;
                 if (eval(this.MaxHeight)) return true;
@@ -362,7 +362,7 @@ namespace Mutagen.Bethesda.Oblivion
                 obj.MinSlope = eval(this.MinSlope);
                 obj.MaxSlope = eval(this.MaxSlope);
                 obj.Flags = eval(this.Flags);
-                obj.RadiusWrtPercent = eval(this.RadiusWrtPercent);
+                obj.RadiusWrtParent = eval(this.RadiusWrtParent);
                 obj.Radius = eval(this.Radius);
                 obj.MinHeight = eval(this.MinHeight);
                 obj.MaxHeight = eval(this.MaxHeight);
@@ -421,9 +421,9 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         sb.AppendItem(Flags, "Flags");
                     }
-                    if (printMask?.RadiusWrtPercent ?? true)
+                    if (printMask?.RadiusWrtParent ?? true)
                     {
-                        sb.AppendItem(RadiusWrtPercent, "RadiusWrtPercent");
+                        sb.AppendItem(RadiusWrtParent, "RadiusWrtParent");
                     }
                     if (printMask?.Radius ?? true)
                     {
@@ -489,7 +489,7 @@ namespace Mutagen.Bethesda.Oblivion
             public Exception? MinSlope;
             public Exception? MaxSlope;
             public Exception? Flags;
-            public Exception? RadiusWrtPercent;
+            public Exception? RadiusWrtParent;
             public Exception? Radius;
             public Exception? MinHeight;
             public Exception? MaxHeight;
@@ -522,8 +522,8 @@ namespace Mutagen.Bethesda.Oblivion
                         return MaxSlope;
                     case RegionObject_FieldIndex.Flags:
                         return Flags;
-                    case RegionObject_FieldIndex.RadiusWrtPercent:
-                        return RadiusWrtPercent;
+                    case RegionObject_FieldIndex.RadiusWrtParent:
+                        return RadiusWrtParent;
                     case RegionObject_FieldIndex.Radius:
                         return Radius;
                     case RegionObject_FieldIndex.MinHeight:
@@ -574,8 +574,8 @@ namespace Mutagen.Bethesda.Oblivion
                     case RegionObject_FieldIndex.Flags:
                         this.Flags = ex;
                         break;
-                    case RegionObject_FieldIndex.RadiusWrtPercent:
-                        this.RadiusWrtPercent = ex;
+                    case RegionObject_FieldIndex.RadiusWrtParent:
+                        this.RadiusWrtParent = ex;
                         break;
                     case RegionObject_FieldIndex.Radius:
                         this.Radius = ex;
@@ -635,8 +635,8 @@ namespace Mutagen.Bethesda.Oblivion
                     case RegionObject_FieldIndex.Flags:
                         this.Flags = (Exception?)obj;
                         break;
-                    case RegionObject_FieldIndex.RadiusWrtPercent:
-                        this.RadiusWrtPercent = (Exception?)obj;
+                    case RegionObject_FieldIndex.RadiusWrtParent:
+                        this.RadiusWrtParent = (Exception?)obj;
                         break;
                     case RegionObject_FieldIndex.Radius:
                         this.Radius = (Exception?)obj;
@@ -678,7 +678,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (MinSlope != null) return true;
                 if (MaxSlope != null) return true;
                 if (Flags != null) return true;
-                if (RadiusWrtPercent != null) return true;
+                if (RadiusWrtParent != null) return true;
                 if (Radius != null) return true;
                 if (MinHeight != null) return true;
                 if (MaxHeight != null) return true;
@@ -737,7 +737,7 @@ namespace Mutagen.Bethesda.Oblivion
                     sb.AppendItem(Flags, "Flags");
                 }
                 {
-                    sb.AppendItem(RadiusWrtPercent, "RadiusWrtPercent");
+                    sb.AppendItem(RadiusWrtParent, "RadiusWrtParent");
                 }
                 {
                     sb.AppendItem(Radius, "Radius");
@@ -779,7 +779,7 @@ namespace Mutagen.Bethesda.Oblivion
                 ret.MinSlope = this.MinSlope.Combine(rhs.MinSlope);
                 ret.MaxSlope = this.MaxSlope.Combine(rhs.MaxSlope);
                 ret.Flags = this.Flags.Combine(rhs.Flags);
-                ret.RadiusWrtPercent = this.RadiusWrtPercent.Combine(rhs.RadiusWrtPercent);
+                ret.RadiusWrtParent = this.RadiusWrtParent.Combine(rhs.RadiusWrtParent);
                 ret.Radius = this.Radius.Combine(rhs.Radius);
                 ret.MinHeight = this.MinHeight.Combine(rhs.MinHeight);
                 ret.MaxHeight = this.MaxHeight.Combine(rhs.MaxHeight);
@@ -819,7 +819,7 @@ namespace Mutagen.Bethesda.Oblivion
             public bool MinSlope;
             public bool MaxSlope;
             public bool Flags;
-            public bool RadiusWrtPercent;
+            public bool RadiusWrtParent;
             public bool Radius;
             public bool MinHeight;
             public bool MaxHeight;
@@ -845,7 +845,7 @@ namespace Mutagen.Bethesda.Oblivion
                 this.MinSlope = defaultOn;
                 this.MaxSlope = defaultOn;
                 this.Flags = defaultOn;
-                this.RadiusWrtPercent = defaultOn;
+                this.RadiusWrtParent = defaultOn;
                 this.Radius = defaultOn;
                 this.MinHeight = defaultOn;
                 this.MaxHeight = defaultOn;
@@ -877,7 +877,7 @@ namespace Mutagen.Bethesda.Oblivion
                 ret.Add((MinSlope, null));
                 ret.Add((MaxSlope, null));
                 ret.Add((Flags, null));
-                ret.Add((RadiusWrtPercent, null));
+                ret.Add((RadiusWrtParent, null));
                 ret.Add((Radius, null));
                 ret.Add((MinHeight, null));
                 ret.Add((MaxHeight, null));
@@ -972,7 +972,7 @@ namespace Mutagen.Bethesda.Oblivion
         new Byte MinSlope { get; set; }
         new Byte MaxSlope { get; set; }
         new RegionObject.Flag Flags { get; set; }
-        new UInt16 RadiusWrtPercent { get; set; }
+        new UInt16 RadiusWrtParent { get; set; }
         new UInt16 Radius { get; set; }
         new Single MinHeight { get; set; }
         new Single MaxHeight { get; set; }
@@ -1004,7 +1004,7 @@ namespace Mutagen.Bethesda.Oblivion
         Byte MinSlope { get; }
         Byte MaxSlope { get; }
         RegionObject.Flag Flags { get; }
-        UInt16 RadiusWrtPercent { get; }
+        UInt16 RadiusWrtParent { get; }
         UInt16 Radius { get; }
         Single MinHeight { get; }
         Single MaxHeight { get; }
@@ -1190,7 +1190,7 @@ namespace Mutagen.Bethesda.Oblivion
         MinSlope = 5,
         MaxSlope = 6,
         Flags = 7,
-        RadiusWrtPercent = 8,
+        RadiusWrtParent = 8,
         Radius = 9,
         MinHeight = 10,
         MaxHeight = 11,
@@ -1285,7 +1285,7 @@ namespace Mutagen.Bethesda.Oblivion
             item.MinSlope = default(Byte);
             item.MaxSlope = default(Byte);
             item.Flags = default(RegionObject.Flag);
-            item.RadiusWrtPercent = default(UInt16);
+            item.RadiusWrtParent = default(UInt16);
             item.Radius = default(UInt16);
             item.MinHeight = default(Single);
             item.MaxHeight = default(Single);
@@ -1352,7 +1352,7 @@ namespace Mutagen.Bethesda.Oblivion
             ret.MinSlope = item.MinSlope == rhs.MinSlope;
             ret.MaxSlope = item.MaxSlope == rhs.MaxSlope;
             ret.Flags = item.Flags == rhs.Flags;
-            ret.RadiusWrtPercent = item.RadiusWrtPercent == rhs.RadiusWrtPercent;
+            ret.RadiusWrtParent = item.RadiusWrtParent == rhs.RadiusWrtParent;
             ret.Radius = item.Radius == rhs.Radius;
             ret.MinHeight = item.MinHeight.EqualsWithin(rhs.MinHeight);
             ret.MaxHeight = item.MaxHeight.EqualsWithin(rhs.MaxHeight);
@@ -1437,9 +1437,9 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 sb.AppendItem(item.Flags, "Flags");
             }
-            if (printMask?.RadiusWrtPercent ?? true)
+            if (printMask?.RadiusWrtParent ?? true)
             {
-                sb.AppendItem(item.RadiusWrtPercent, "RadiusWrtPercent");
+                sb.AppendItem(item.RadiusWrtParent, "RadiusWrtParent");
             }
             if (printMask?.Radius ?? true)
             {
@@ -1514,9 +1514,9 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (lhs.Flags != rhs.Flags) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)RegionObject_FieldIndex.RadiusWrtPercent) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)RegionObject_FieldIndex.RadiusWrtParent) ?? true))
             {
-                if (lhs.RadiusWrtPercent != rhs.RadiusWrtPercent) return false;
+                if (lhs.RadiusWrtParent != rhs.RadiusWrtParent) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)RegionObject_FieldIndex.Radius) ?? true))
             {
@@ -1564,7 +1564,7 @@ namespace Mutagen.Bethesda.Oblivion
             hash.Add(item.MinSlope);
             hash.Add(item.MaxSlope);
             hash.Add(item.Flags);
-            hash.Add(item.RadiusWrtPercent);
+            hash.Add(item.RadiusWrtParent);
             hash.Add(item.Radius);
             hash.Add(item.MinHeight);
             hash.Add(item.MaxHeight);
@@ -1638,9 +1638,9 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 item.Flags = rhs.Flags;
             }
-            if ((copyMask?.GetShouldTranslate((int)RegionObject_FieldIndex.RadiusWrtPercent) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)RegionObject_FieldIndex.RadiusWrtParent) ?? true))
             {
-                item.RadiusWrtPercent = rhs.RadiusWrtPercent;
+                item.RadiusWrtParent = rhs.RadiusWrtParent;
             }
             if ((copyMask?.GetShouldTranslate((int)RegionObject_FieldIndex.Radius) ?? true))
             {
@@ -1811,7 +1811,7 @@ namespace Mutagen.Bethesda.Oblivion
                 writer,
                 item.Flags,
                 length: 1);
-            writer.Write(item.RadiusWrtPercent);
+            writer.Write(item.RadiusWrtParent);
             writer.Write(item.Radius);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
@@ -1893,8 +1893,8 @@ namespace Mutagen.Bethesda.Oblivion
                 reader: frame,
                 length: 1);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RadiusWrtPercent");
-            item.RadiusWrtPercent = frame.ReadUInt16();
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "RadiusWrtParent");
+            item.RadiusWrtParent = frame.ReadUInt16();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Radius");
             item.Radius = frame.ReadUInt16();
@@ -1994,7 +1994,7 @@ namespace Mutagen.Bethesda.Oblivion
         public Byte MinSlope => _structData.Span[0xD];
         public Byte MaxSlope => _structData.Span[0xE];
         public RegionObject.Flag Flags => EnumBinaryTranslation<RegionObject.Flag, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0xF, 0x1)[0], 1);
-        public UInt16 RadiusWrtPercent => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x10, 0x2));
+        public UInt16 RadiusWrtParent => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x10, 0x2));
         public UInt16 Radius => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x12, 0x2));
         public Single MinHeight => _structData.Slice(0x14, 0x4).Float();
         public Single MaxHeight => _structData.Slice(0x18, 0x4).Float();

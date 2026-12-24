@@ -103,9 +103,9 @@ namespace Mutagen.Bethesda.Oblivion
         IFormLinkNullableGetter<IScriptGetter> IFurnitureGetter.Script => this.Script;
         #endregion
         #region MarkerFlags
-        public Int32? MarkerFlags { get; set; }
+        public UInt32? MarkerFlags { get; set; }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        Int32? IFurnitureGetter.MarkerFlags => this.MarkerFlags;
+        UInt32? IFurnitureGetter.MarkerFlags => this.MarkerFlags;
         #endregion
 
         #region To String
@@ -626,7 +626,7 @@ namespace Mutagen.Bethesda.Oblivion
         /// </summary>
         new Model? Model { get; set; }
         new IFormLinkNullable<IScriptGetter> Script { get; set; }
-        new Int32? MarkerFlags { get; set; }
+        new UInt32? MarkerFlags { get; set; }
     }
 
     public partial interface IFurnitureInternal :
@@ -661,7 +661,7 @@ namespace Mutagen.Bethesda.Oblivion
         IModelGetter? Model { get; }
         #endregion
         IFormLinkNullableGetter<IScriptGetter> Script { get; }
-        Int32? MarkerFlags { get; }
+        UInt32? MarkerFlags { get; }
 
     }
 
@@ -1592,7 +1592,7 @@ namespace Mutagen.Bethesda.Oblivion
                 writer: writer,
                 item: item.Script,
                 header: translationParams.ConvertToCustom(RecordTypes.SCRI));
-            Int32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+            UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
                 item: item.MarkerFlags,
                 header: translationParams.ConvertToCustom(RecordTypes.MNAM));
@@ -1696,7 +1696,7 @@ namespace Mutagen.Bethesda.Oblivion
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MarkerFlags");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.MarkerFlags = frame.ReadInt32();
+                    item.MarkerFlags = frame.ReadUInt32();
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Furniture_FieldIndex.MarkerFlags;
                 }
@@ -1774,7 +1774,7 @@ namespace Mutagen.Bethesda.Oblivion
         #endregion
         #region MarkerFlags
         private int? _MarkerFlagsLocation;
-        public Int32? MarkerFlags => _MarkerFlagsLocation.HasValue ? BinaryPrimitives.ReadInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _MarkerFlagsLocation.Value, _package.MetaData.Constants)) : default(Int32?);
+        public UInt32? MarkerFlags => _MarkerFlagsLocation.HasValue ? BinaryPrimitives.ReadUInt32LittleEndian(HeaderTranslation.ExtractSubrecordMemory(_recordData, _MarkerFlagsLocation.Value, _package.MetaData.Constants)) : default(UInt32?);
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,

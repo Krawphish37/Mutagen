@@ -55,11 +55,11 @@ namespace Mutagen.Bethesda.Fallout3
         #region Divisor
         public UInt32 Divisor { get; set; } = default(UInt32);
         #endregion
-        #region MaxDistanceX
-        public Single MaxDistanceX { get; set; } = default(Single);
+        #region CellSizeX
+        public Single CellSizeX { get; set; } = default(Single);
         #endregion
-        #region MaxDistanceY
-        public Single MaxDistanceY { get; set; } = default(Single);
+        #region CellSizeY
+        public Single CellSizeY { get; set; } = default(Single);
         #endregion
         #region Min
         public P3Float Min { get; set; } = default(P3Float);
@@ -121,8 +121,8 @@ namespace Mutagen.Bethesda.Fallout3
             public Mask(TItem initialValue)
             {
                 this.Divisor = initialValue;
-                this.MaxDistanceX = initialValue;
-                this.MaxDistanceY = initialValue;
+                this.CellSizeX = initialValue;
+                this.CellSizeY = initialValue;
                 this.Min = initialValue;
                 this.Max = initialValue;
                 this.Cells = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NavmeshGridCell.Mask<TItem>?>>?>(initialValue, []);
@@ -130,15 +130,15 @@ namespace Mutagen.Bethesda.Fallout3
 
             public Mask(
                 TItem Divisor,
-                TItem MaxDistanceX,
-                TItem MaxDistanceY,
+                TItem CellSizeX,
+                TItem CellSizeY,
                 TItem Min,
                 TItem Max,
                 TItem Cells)
             {
                 this.Divisor = Divisor;
-                this.MaxDistanceX = MaxDistanceX;
-                this.MaxDistanceY = MaxDistanceY;
+                this.CellSizeX = CellSizeX;
+                this.CellSizeY = CellSizeY;
                 this.Min = Min;
                 this.Max = Max;
                 this.Cells = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NavmeshGridCell.Mask<TItem>?>>?>(Cells, []);
@@ -154,8 +154,8 @@ namespace Mutagen.Bethesda.Fallout3
 
             #region Members
             public TItem Divisor;
-            public TItem MaxDistanceX;
-            public TItem MaxDistanceY;
+            public TItem CellSizeX;
+            public TItem CellSizeY;
             public TItem Min;
             public TItem Max;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NavmeshGridCell.Mask<TItem>?>>?>? Cells;
@@ -172,8 +172,8 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 if (rhs == null) return false;
                 if (!object.Equals(this.Divisor, rhs.Divisor)) return false;
-                if (!object.Equals(this.MaxDistanceX, rhs.MaxDistanceX)) return false;
-                if (!object.Equals(this.MaxDistanceY, rhs.MaxDistanceY)) return false;
+                if (!object.Equals(this.CellSizeX, rhs.CellSizeX)) return false;
+                if (!object.Equals(this.CellSizeY, rhs.CellSizeY)) return false;
                 if (!object.Equals(this.Min, rhs.Min)) return false;
                 if (!object.Equals(this.Max, rhs.Max)) return false;
                 if (!object.Equals(this.Cells, rhs.Cells)) return false;
@@ -183,8 +183,8 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 var hash = new HashCode();
                 hash.Add(this.Divisor);
-                hash.Add(this.MaxDistanceX);
-                hash.Add(this.MaxDistanceY);
+                hash.Add(this.CellSizeX);
+                hash.Add(this.CellSizeY);
                 hash.Add(this.Min);
                 hash.Add(this.Max);
                 hash.Add(this.Cells);
@@ -197,8 +197,8 @@ namespace Mutagen.Bethesda.Fallout3
             public bool All(Func<TItem, bool> eval)
             {
                 if (!eval(this.Divisor)) return false;
-                if (!eval(this.MaxDistanceX)) return false;
-                if (!eval(this.MaxDistanceY)) return false;
+                if (!eval(this.CellSizeX)) return false;
+                if (!eval(this.CellSizeY)) return false;
                 if (!eval(this.Min)) return false;
                 if (!eval(this.Max)) return false;
                 if (this.Cells != null)
@@ -221,8 +221,8 @@ namespace Mutagen.Bethesda.Fallout3
             public bool Any(Func<TItem, bool> eval)
             {
                 if (eval(this.Divisor)) return true;
-                if (eval(this.MaxDistanceX)) return true;
-                if (eval(this.MaxDistanceY)) return true;
+                if (eval(this.CellSizeX)) return true;
+                if (eval(this.CellSizeY)) return true;
                 if (eval(this.Min)) return true;
                 if (eval(this.Max)) return true;
                 if (this.Cells != null)
@@ -252,8 +252,8 @@ namespace Mutagen.Bethesda.Fallout3
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
                 obj.Divisor = eval(this.Divisor);
-                obj.MaxDistanceX = eval(this.MaxDistanceX);
-                obj.MaxDistanceY = eval(this.MaxDistanceY);
+                obj.CellSizeX = eval(this.CellSizeX);
+                obj.CellSizeY = eval(this.CellSizeY);
                 obj.Min = eval(this.Min);
                 obj.Max = eval(this.Max);
                 if (Cells != null)
@@ -293,13 +293,13 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         sb.AppendItem(Divisor, "Divisor");
                     }
-                    if (printMask?.MaxDistanceX ?? true)
+                    if (printMask?.CellSizeX ?? true)
                     {
-                        sb.AppendItem(MaxDistanceX, "MaxDistanceX");
+                        sb.AppendItem(CellSizeX, "CellSizeX");
                     }
-                    if (printMask?.MaxDistanceY ?? true)
+                    if (printMask?.CellSizeY ?? true)
                     {
-                        sb.AppendItem(MaxDistanceY, "MaxDistanceY");
+                        sb.AppendItem(CellSizeY, "CellSizeY");
                     }
                     if (printMask?.Min ?? true)
                     {
@@ -353,8 +353,8 @@ namespace Mutagen.Bethesda.Fallout3
                 }
             }
             public Exception? Divisor;
-            public Exception? MaxDistanceX;
-            public Exception? MaxDistanceY;
+            public Exception? CellSizeX;
+            public Exception? CellSizeY;
             public Exception? Min;
             public Exception? Max;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NavmeshGridCell.ErrorMask?>>?>? Cells;
@@ -368,10 +368,10 @@ namespace Mutagen.Bethesda.Fallout3
                 {
                     case NavmeshGrid_FieldIndex.Divisor:
                         return Divisor;
-                    case NavmeshGrid_FieldIndex.MaxDistanceX:
-                        return MaxDistanceX;
-                    case NavmeshGrid_FieldIndex.MaxDistanceY:
-                        return MaxDistanceY;
+                    case NavmeshGrid_FieldIndex.CellSizeX:
+                        return CellSizeX;
+                    case NavmeshGrid_FieldIndex.CellSizeY:
+                        return CellSizeY;
                     case NavmeshGrid_FieldIndex.Min:
                         return Min;
                     case NavmeshGrid_FieldIndex.Max:
@@ -391,11 +391,11 @@ namespace Mutagen.Bethesda.Fallout3
                     case NavmeshGrid_FieldIndex.Divisor:
                         this.Divisor = ex;
                         break;
-                    case NavmeshGrid_FieldIndex.MaxDistanceX:
-                        this.MaxDistanceX = ex;
+                    case NavmeshGrid_FieldIndex.CellSizeX:
+                        this.CellSizeX = ex;
                         break;
-                    case NavmeshGrid_FieldIndex.MaxDistanceY:
-                        this.MaxDistanceY = ex;
+                    case NavmeshGrid_FieldIndex.CellSizeY:
+                        this.CellSizeY = ex;
                         break;
                     case NavmeshGrid_FieldIndex.Min:
                         this.Min = ex;
@@ -419,11 +419,11 @@ namespace Mutagen.Bethesda.Fallout3
                     case NavmeshGrid_FieldIndex.Divisor:
                         this.Divisor = (Exception?)obj;
                         break;
-                    case NavmeshGrid_FieldIndex.MaxDistanceX:
-                        this.MaxDistanceX = (Exception?)obj;
+                    case NavmeshGrid_FieldIndex.CellSizeX:
+                        this.CellSizeX = (Exception?)obj;
                         break;
-                    case NavmeshGrid_FieldIndex.MaxDistanceY:
-                        this.MaxDistanceY = (Exception?)obj;
+                    case NavmeshGrid_FieldIndex.CellSizeY:
+                        this.CellSizeY = (Exception?)obj;
                         break;
                     case NavmeshGrid_FieldIndex.Min:
                         this.Min = (Exception?)obj;
@@ -443,8 +443,8 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 if (Overall != null) return true;
                 if (Divisor != null) return true;
-                if (MaxDistanceX != null) return true;
-                if (MaxDistanceY != null) return true;
+                if (CellSizeX != null) return true;
+                if (CellSizeY != null) return true;
                 if (Min != null) return true;
                 if (Max != null) return true;
                 if (Cells != null) return true;
@@ -477,10 +477,10 @@ namespace Mutagen.Bethesda.Fallout3
                     sb.AppendItem(Divisor, "Divisor");
                 }
                 {
-                    sb.AppendItem(MaxDistanceX, "MaxDistanceX");
+                    sb.AppendItem(CellSizeX, "CellSizeX");
                 }
                 {
-                    sb.AppendItem(MaxDistanceY, "MaxDistanceY");
+                    sb.AppendItem(CellSizeY, "CellSizeY");
                 }
                 {
                     sb.AppendItem(Min, "Min");
@@ -515,8 +515,8 @@ namespace Mutagen.Bethesda.Fallout3
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
                 ret.Divisor = this.Divisor.Combine(rhs.Divisor);
-                ret.MaxDistanceX = this.MaxDistanceX.Combine(rhs.MaxDistanceX);
-                ret.MaxDistanceY = this.MaxDistanceY.Combine(rhs.MaxDistanceY);
+                ret.CellSizeX = this.CellSizeX.Combine(rhs.CellSizeX);
+                ret.CellSizeY = this.CellSizeY.Combine(rhs.CellSizeY);
                 ret.Min = this.Min.Combine(rhs.Min);
                 ret.Max = this.Max.Combine(rhs.Max);
                 ret.Cells = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NavmeshGridCell.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Cells?.Overall, rhs.Cells?.Overall), Noggog.ExceptionExt.Combine(this.Cells?.Specific, rhs.Cells?.Specific));
@@ -544,8 +544,8 @@ namespace Mutagen.Bethesda.Fallout3
             public readonly bool DefaultOn;
             public bool OnOverall;
             public bool Divisor;
-            public bool MaxDistanceX;
-            public bool MaxDistanceY;
+            public bool CellSizeX;
+            public bool CellSizeY;
             public bool Min;
             public bool Max;
             public NavmeshGridCell.TranslationMask? Cells;
@@ -559,8 +559,8 @@ namespace Mutagen.Bethesda.Fallout3
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
                 this.Divisor = defaultOn;
-                this.MaxDistanceX = defaultOn;
-                this.MaxDistanceY = defaultOn;
+                this.CellSizeX = defaultOn;
+                this.CellSizeY = defaultOn;
                 this.Min = defaultOn;
                 this.Max = defaultOn;
             }
@@ -579,8 +579,8 @@ namespace Mutagen.Bethesda.Fallout3
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((Divisor, null));
-                ret.Add((MaxDistanceX, null));
-                ret.Add((MaxDistanceY, null));
+                ret.Add((CellSizeX, null));
+                ret.Add((CellSizeY, null));
                 ret.Add((Min, null));
                 ret.Add((Max, null));
                 ret.Add((Cells == null ? DefaultOn : !Cells.GetCrystal().CopyNothing, Cells?.GetCrystal()));
@@ -657,8 +657,8 @@ namespace Mutagen.Bethesda.Fallout3
         INavmeshGridGetter
     {
         new UInt32 Divisor { get; set; }
-        new Single MaxDistanceX { get; set; }
-        new Single MaxDistanceY { get; set; }
+        new Single CellSizeX { get; set; }
+        new Single CellSizeY { get; set; }
         new P3Float Min { get; set; }
         new P3Float Max { get; set; }
         new ExtendedList<NavmeshGridCell> Cells { get; }
@@ -677,8 +677,8 @@ namespace Mutagen.Bethesda.Fallout3
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => NavmeshGrid_Registration.Instance;
         UInt32 Divisor { get; }
-        Single MaxDistanceX { get; }
-        Single MaxDistanceY { get; }
+        Single CellSizeX { get; }
+        Single CellSizeY { get; }
         P3Float Min { get; }
         P3Float Max { get; }
         IReadOnlyList<INavmeshGridCellGetter> Cells { get; }
@@ -852,8 +852,8 @@ namespace Mutagen.Bethesda.Fallout3
     internal enum NavmeshGrid_FieldIndex
     {
         Divisor = 0,
-        MaxDistanceX = 1,
-        MaxDistanceY = 2,
+        CellSizeX = 1,
+        CellSizeY = 2,
         Min = 3,
         Max = 4,
         Cells = 5,
@@ -943,8 +943,8 @@ namespace Mutagen.Bethesda.Fallout3
         {
             ClearPartial();
             item.Divisor = default(UInt32);
-            item.MaxDistanceX = default(Single);
-            item.MaxDistanceY = default(Single);
+            item.CellSizeX = default(Single);
+            item.CellSizeY = default(Single);
             item.Min = default(P3Float);
             item.Max = default(P3Float);
             item.Cells.Clear();
@@ -1002,8 +1002,8 @@ namespace Mutagen.Bethesda.Fallout3
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.Divisor = item.Divisor == rhs.Divisor;
-            ret.MaxDistanceX = item.MaxDistanceX.EqualsWithin(rhs.MaxDistanceX);
-            ret.MaxDistanceY = item.MaxDistanceY.EqualsWithin(rhs.MaxDistanceY);
+            ret.CellSizeX = item.CellSizeX.EqualsWithin(rhs.CellSizeX);
+            ret.CellSizeY = item.CellSizeY.EqualsWithin(rhs.CellSizeY);
             ret.Min = item.Min.Equals(rhs.Min);
             ret.Max = item.Max.Equals(rhs.Max);
             ret.Cells = item.Cells.CollectionEqualsHelper(
@@ -1058,13 +1058,13 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 sb.AppendItem(item.Divisor, "Divisor");
             }
-            if (printMask?.MaxDistanceX ?? true)
+            if (printMask?.CellSizeX ?? true)
             {
-                sb.AppendItem(item.MaxDistanceX, "MaxDistanceX");
+                sb.AppendItem(item.CellSizeX, "CellSizeX");
             }
-            if (printMask?.MaxDistanceY ?? true)
+            if (printMask?.CellSizeY ?? true)
             {
-                sb.AppendItem(item.MaxDistanceY, "MaxDistanceY");
+                sb.AppendItem(item.CellSizeY, "CellSizeY");
             }
             if (printMask?.Min ?? true)
             {
@@ -1101,13 +1101,13 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 if (lhs.Divisor != rhs.Divisor) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NavmeshGrid_FieldIndex.MaxDistanceX) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NavmeshGrid_FieldIndex.CellSizeX) ?? true))
             {
-                if (!lhs.MaxDistanceX.EqualsWithin(rhs.MaxDistanceX)) return false;
+                if (!lhs.CellSizeX.EqualsWithin(rhs.CellSizeX)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)NavmeshGrid_FieldIndex.MaxDistanceY) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)NavmeshGrid_FieldIndex.CellSizeY) ?? true))
             {
-                if (!lhs.MaxDistanceY.EqualsWithin(rhs.MaxDistanceY)) return false;
+                if (!lhs.CellSizeY.EqualsWithin(rhs.CellSizeY)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)NavmeshGrid_FieldIndex.Min) ?? true))
             {
@@ -1128,8 +1128,8 @@ namespace Mutagen.Bethesda.Fallout3
         {
             var hash = new HashCode();
             hash.Add(item.Divisor);
-            hash.Add(item.MaxDistanceX);
-            hash.Add(item.MaxDistanceY);
+            hash.Add(item.CellSizeX);
+            hash.Add(item.CellSizeY);
             hash.Add(item.Min);
             hash.Add(item.Max);
             foreach (var subItem in item.Cells)
@@ -1172,13 +1172,13 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 item.Divisor = rhs.Divisor;
             }
-            if ((copyMask?.GetShouldTranslate((int)NavmeshGrid_FieldIndex.MaxDistanceX) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NavmeshGrid_FieldIndex.CellSizeX) ?? true))
             {
-                item.MaxDistanceX = rhs.MaxDistanceX;
+                item.CellSizeX = rhs.CellSizeX;
             }
-            if ((copyMask?.GetShouldTranslate((int)NavmeshGrid_FieldIndex.MaxDistanceY) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)NavmeshGrid_FieldIndex.CellSizeY) ?? true))
             {
-                item.MaxDistanceY = rhs.MaxDistanceY;
+                item.CellSizeY = rhs.CellSizeY;
             }
             if ((copyMask?.GetShouldTranslate((int)NavmeshGrid_FieldIndex.Min) ?? true))
             {
@@ -1339,10 +1339,10 @@ namespace Mutagen.Bethesda.Fallout3
             writer.Write(item.Divisor);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.MaxDistanceX);
+                item: item.CellSizeX);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.MaxDistanceY);
+                item: item.CellSizeY);
             P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.Min);
@@ -1408,11 +1408,11 @@ namespace Mutagen.Bethesda.Fallout3
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Divisor");
             item.Divisor = frame.ReadUInt32();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MaxDistanceX");
-            item.MaxDistanceX = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CellSizeX");
+            item.CellSizeX = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MaxDistanceY");
-            item.MaxDistanceY = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CellSizeY");
+            item.CellSizeY = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Min");
             item.Min = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
@@ -1495,8 +1495,8 @@ namespace Mutagen.Bethesda.Fallout3
         }
 
         public UInt32 Divisor => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x0, 0x4));
-        public Single MaxDistanceX => _structData.Slice(0x4, 0x4).Float();
-        public Single MaxDistanceY => _structData.Slice(0x8, 0x4).Float();
+        public Single CellSizeX => _structData.Slice(0x4, 0x4).Float();
+        public Single CellSizeY => _structData.Slice(0x8, 0x4).Float();
         public P3Float Min => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0xC, 0xC));
         public P3Float Max => P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(_structData.Slice(0x18, 0xC));
         #region Cells

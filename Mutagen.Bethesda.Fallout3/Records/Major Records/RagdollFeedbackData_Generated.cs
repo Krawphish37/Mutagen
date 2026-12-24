@@ -52,43 +52,55 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
 
         #region DynamicKeyframeBlendAmount
-        public Single DynamicKeyframeBlendAmount { get; set; } = default(Single);
+        public static readonly Single DynamicKeyframeBlendAmountDefault = 0.8f;
+        public Single DynamicKeyframeBlendAmount { get; set; } = DynamicKeyframeBlendAmountDefault;
         #endregion
         #region HierarchyGain
-        public Single HierarchyGain { get; set; } = default(Single);
+        public static readonly Single HierarchyGainDefault = 0.17f;
+        public Single HierarchyGain { get; set; } = HierarchyGainDefault;
         #endregion
         #region PositionGain
-        public Single PositionGain { get; set; } = default(Single);
+        public static readonly Single PositionGainDefault = 0.05f;
+        public Single PositionGain { get; set; } = PositionGainDefault;
         #endregion
         #region VelocityGain
-        public Single VelocityGain { get; set; } = default(Single);
+        public static readonly Single VelocityGainDefault = 0.6f;
+        public Single VelocityGain { get; set; } = VelocityGainDefault;
         #endregion
         #region AccelerationGain
-        public Single AccelerationGain { get; set; } = default(Single);
+        public static readonly Single AccelerationGainDefault = 1;
+        public Single AccelerationGain { get; set; } = AccelerationGainDefault;
         #endregion
         #region SnapGain
-        public Single SnapGain { get; set; } = default(Single);
+        public static readonly Single SnapGainDefault = 0.1f;
+        public Single SnapGain { get; set; } = SnapGainDefault;
         #endregion
         #region VelocityDamping
         public Single VelocityDamping { get; set; } = default(Single);
         #endregion
         #region SnapMaxLinearVelocity
-        public Single SnapMaxLinearVelocity { get; set; } = default(Single);
+        public static readonly Single SnapMaxLinearVelocityDefault = 3;
+        public Single SnapMaxLinearVelocity { get; set; } = SnapMaxLinearVelocityDefault;
         #endregion
         #region SnapMaxAngularVelocity
-        public Single SnapMaxAngularVelocity { get; set; } = default(Single);
+        public static readonly Single SnapMaxAngularVelocityDefault = 0.3f;
+        public Single SnapMaxAngularVelocity { get; set; } = SnapMaxAngularVelocityDefault;
         #endregion
         #region SnapMaxLinearDistance
-        public Single SnapMaxLinearDistance { get; set; } = default(Single);
+        public static readonly Single SnapMaxLinearDistanceDefault = 0.3f;
+        public Single SnapMaxLinearDistance { get; set; } = SnapMaxLinearDistanceDefault;
         #endregion
         #region SnapMaxAngularDistance
-        public Single SnapMaxAngularDistance { get; set; } = default(Single);
+        public static readonly Single SnapMaxAngularDistanceDefault = 3;
+        public Single SnapMaxAngularDistance { get; set; } = SnapMaxAngularDistanceDefault;
         #endregion
         #region PositionMaxVelocityLinear
-        public Single PositionMaxVelocityLinear { get; set; } = default(Single);
+        public static readonly Single PositionMaxVelocityLinearDefault = 14;
+        public Single PositionMaxVelocityLinear { get; set; } = PositionMaxVelocityLinearDefault;
         #endregion
         #region PositionMaxVelocityAngular
-        public Single PositionMaxVelocityAngular { get; set; } = default(Single);
+        public static readonly Single PositionMaxVelocityAngularDefault = 18;
+        public Single PositionMaxVelocityAngular { get; set; } = PositionMaxVelocityAngularDefault;
         #endregion
         #region ProjectilePositionMaxVelocity
         public Int32 ProjectilePositionMaxVelocity { get; set; } = default(Int32);
@@ -1189,19 +1201,19 @@ namespace Mutagen.Bethesda.Fallout3
         public void Clear(IRagdollFeedbackData item)
         {
             ClearPartial();
-            item.DynamicKeyframeBlendAmount = default(Single);
-            item.HierarchyGain = default(Single);
-            item.PositionGain = default(Single);
-            item.VelocityGain = default(Single);
-            item.AccelerationGain = default(Single);
-            item.SnapGain = default(Single);
+            item.DynamicKeyframeBlendAmount = RagdollFeedbackData.DynamicKeyframeBlendAmountDefault;
+            item.HierarchyGain = RagdollFeedbackData.HierarchyGainDefault;
+            item.PositionGain = RagdollFeedbackData.PositionGainDefault;
+            item.VelocityGain = RagdollFeedbackData.VelocityGainDefault;
+            item.AccelerationGain = RagdollFeedbackData.AccelerationGainDefault;
+            item.SnapGain = RagdollFeedbackData.SnapGainDefault;
             item.VelocityDamping = default(Single);
-            item.SnapMaxLinearVelocity = default(Single);
-            item.SnapMaxAngularVelocity = default(Single);
-            item.SnapMaxLinearDistance = default(Single);
-            item.SnapMaxAngularDistance = default(Single);
-            item.PositionMaxVelocityLinear = default(Single);
-            item.PositionMaxVelocityAngular = default(Single);
+            item.SnapMaxLinearVelocity = RagdollFeedbackData.SnapMaxLinearVelocityDefault;
+            item.SnapMaxAngularVelocity = RagdollFeedbackData.SnapMaxAngularVelocityDefault;
+            item.SnapMaxLinearDistance = RagdollFeedbackData.SnapMaxLinearDistanceDefault;
+            item.SnapMaxAngularDistance = RagdollFeedbackData.SnapMaxAngularDistanceDefault;
+            item.PositionMaxVelocityLinear = RagdollFeedbackData.PositionMaxVelocityLinearDefault;
+            item.PositionMaxVelocityAngular = RagdollFeedbackData.PositionMaxVelocityAngularDefault;
             item.ProjectilePositionMaxVelocity = default(Int32);
             item.MeleePositionMaxVelocity = default(Int32);
         }

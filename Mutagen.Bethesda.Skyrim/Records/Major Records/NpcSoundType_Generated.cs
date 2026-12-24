@@ -1148,9 +1148,9 @@ namespace Mutagen.Bethesda.Skyrim
             MutagenWriter writer,
             TypedWriteParams translationParams)
         {
-            EnumBinaryTranslation<NpcSoundType.SoundType, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+            EnumBinaryTranslation<NpcSoundType.SoundType, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
-                item.Type,
+                item.Type ?? default,
                 length: 4,
                 header: translationParams.ConvertToCustom(RecordTypes.CSDT));
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<INpcSoundGetter>.Instance.Write(

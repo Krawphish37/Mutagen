@@ -6657,8 +6657,8 @@
     <Property name="Versioning" type="NavigationMapInfo.VersioningBreaks" field="Enum" nullable="false" derived="Break" />
     <Property name="NavigationMesh" type="IFormLink&lt;INavigationMeshGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="Data" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" offset="4" length="20" />
-    <Property name="MergedTo" type="ExtendedList&lt;IFormLinkGetter&lt;INavigationMeshGetter&gt;&gt;" field="List" nullable="false" binary="Normal" offset="24" />
-    <Property name="PreferredMerges" type="ExtendedList&lt;IFormLinkGetter&lt;INavigationMeshGetter&gt;&gt;" field="List" nullable="false" binary="Normal" />
+    <Property name="StandardLinks" type="ExtendedList&lt;IFormLinkGetter&lt;INavigationMeshGetter&gt;&gt;" field="List" nullable="false" binary="Normal" offset="24" />
+    <Property name="PreferredLinks" type="ExtendedList&lt;IFormLinkGetter&lt;INavigationMeshGetter&gt;&gt;" field="List" nullable="false" binary="Normal" />
     <Property name="LinkedDoors" type="ExtendedList&lt;LinkedDoor&gt;" field="List" nullable="false" binary="Normal" />
     <Break />
     <Property name="Unknown2" type="ExtendedList&lt;NavigationMapInfoUnknown2&gt;" field="List" nullable="false" binary="NoGeneration" filledBy="TailParse" />
@@ -6713,8 +6713,8 @@
     <Property name="Data" type="UInt64" field="UInt64" nullable="false" binary="Normal" offset="4" length="8" />
   </Object>
   <Object name="NavmeshCoverTriangleMap" objType="Subrecord">
-    <Property name="Cover" type="UInt16" field="UInt16" nullable="false" binary="Normal" offset="0" length="2" />
-    <Property name="Triangle" type="UInt16" field="UInt16" nullable="false" binary="Normal" offset="2" length="2" />
+    <Property name="TriangleEdge" type="UInt16" field="UInt16" nullable="false" binary="Normal" offset="0" length="2" />
+    <Property name="CoverIndex" type="UInt16" field="UInt16" nullable="false" binary="Normal" offset="2" length="2" />
   </Object>
   <Object name="NavmeshGeometry" objType="Subrecord" recordTypes="NVNM">
     <Property name="Versioning" type="NavmeshGeometry.VersioningBreaks" field="Enum" nullable="false" derived="Break" />
@@ -6729,7 +6729,7 @@
     <Property name="CoverTriangleMappings" type="ExtendedList&lt;NavmeshCoverTriangleMap&gt;" field="List" nullable="false" binary="Normal" />
     <Property name="Waypoints" type="ExtendedList&lt;NavmeshWaypoint&gt;" field="List" nullable="false" binary="Normal" />
     <Property name="GridSize" type="UInt32" field="UInt32" nullable="false" binary="Normal" />
-    <Property name="GridMaxDistance" type="P2Float" field="P2Float" nullable="false" binary="Normal" />
+    <Property name="GridCellSize" type="P2Float" field="P2Float" nullable="false" binary="Normal" />
     <Property name="GridMin" type="P3Float" field="P3Float" nullable="false" binary="Normal" />
     <Property name="GridMax" type="P3Float" field="P3Float" nullable="false" binary="Normal" />
     <Property name="GridArrays" type="ExtendedList&lt;NavmeshGridArray&gt;" field="List" nullable="false" binary="Custom" reader="GridArrays" fills="GridArrays" />
@@ -7143,8 +7143,8 @@
   <Object name="ObjectTemplate" objType="Subrecord" generics="T" recordTypes="OBTF,FULL,OBTS">
     <Property name="IsEditorOnly" type="Boolean" field="Bool" nullable="false" binary="Normal" subrecords="OBTF" />
     <Property name="Name" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="FULL" />
-    <Step name="OBTSLogic" fills="LevelMin,LevelMax,AddonIndex,Default,Keywords,MinLevelForRanks,AltLevelsPerTier,Includes,Properties" subrecords="OBTS" />
-    <Property name="AddonIndex" type="Int16" field="Int16" nullable="false" binary="NoGeneration" filledBy="OBTSLogic" />
+    <Step name="OBTSLogic" fills="LevelMin,LevelMax,ParentTemplateIndex,Default,Keywords,MinLevelForRanks,AltLevelsPerTier,Includes,Properties" subrecords="OBTS" />
+    <Property name="ParentTemplateIndex" type="Int16" field="Int16" nullable="false" binary="NoGeneration" filledBy="OBTSLogic" />
     <Property name="LevelMin" type="UInt16" field="UInt16" nullable="false" binary="NoGeneration" filledBy="OBTSLogic" />
     <Property name="LevelMax" type="UInt16" field="UInt16" nullable="false" binary="NoGeneration" filledBy="OBTSLogic" />
     <Property name="Default" type="Boolean" field="Bool" nullable="false" binary="NoGeneration" filledBy="OBTSLogic" />

@@ -1637,13 +1637,11 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.BaseEffect,
                 header: translationParams.ConvertToCustom(RecordTypes.EFID));
-            if (item.Data is {} DataItem)
-            {
-                ((EffectDataBinaryWriteTranslation)((IBinaryItem)DataItem).BinaryWriteTranslator).Write(
-                    item: DataItem,
-                    writer: writer,
-                    translationParams: translationParams);
-            }
+            var DataItem = item.Data ?? new EffectData();
+            ((EffectDataBinaryWriteTranslation)((IBinaryItem)DataItem).BinaryWriteTranslator).Write(
+                item: DataItem,
+                writer: writer,
+                translationParams: translationParams);
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IConditionGetter>.Instance.Write(
                 writer: writer,
                 items: item.Conditions,

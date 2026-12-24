@@ -132,7 +132,8 @@ namespace Mutagen.Bethesda.Fallout4
         public Int16 CalcMaxLevel { get; set; } = default(Int16);
         #endregion
         #region DispositionBase
-        public Int16 DispositionBase { get; set; } = default(Int16);
+        public static readonly Int16 DispositionBaseDefault = 35;
+        public Int16 DispositionBase { get; set; } = DispositionBaseDefault;
         #endregion
         #region UseTemplateActors
         public Npc.TemplateActorType UseTemplateActors { get; set; } = default(Npc.TemplateActorType);
@@ -433,7 +434,8 @@ namespace Mutagen.Bethesda.Fallout4
         public Npc.ConfidenceType Confidence { get; set; } = default(Npc.ConfidenceType);
         #endregion
         #region EnergyLevel
-        public Byte EnergyLevel { get; set; } = default(Byte);
+        public static readonly Byte EnergyLevelDefault = 50;
+        public Byte EnergyLevel { get; set; } = EnergyLevelDefault;
         #endregion
         #region Responsibility
         public Npc.ResponsibilityType Responsibility { get; set; } = default(Npc.ResponsibilityType);
@@ -668,7 +670,8 @@ namespace Mutagen.Bethesda.Fallout4
         ReadOnlyMemorySlice<Byte>? INpcGetter.NAM5 => this.NAM5;
         #endregion
         #region HeightMin
-        public Single HeightMin { get; set; } = default(Single);
+        public static readonly Single HeightMinDefault = 1;
+        public Single HeightMin { get; set; } = HeightMinDefault;
         #endregion
         #region NAM7
         public Single? NAM7 { get; set; }
@@ -676,7 +679,8 @@ namespace Mutagen.Bethesda.Fallout4
         Single? INpcGetter.NAM7 => this.NAM7;
         #endregion
         #region HeightMax
-        public Single HeightMax { get; set; } = default(Single);
+        public static readonly Single HeightMaxDefault = 1;
+        public Single HeightMax { get; set; } = HeightMaxDefault;
         #endregion
         #region Weight
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -690,7 +694,8 @@ namespace Mutagen.Bethesda.Fallout4
         INpcWeightGetter? INpcGetter.Weight => this.Weight;
         #endregion
         #region SoundLevel
-        public SoundLevel SoundLevel { get; set; } = default(SoundLevel);
+        public static readonly SoundLevel SoundLevelDefault = SoundLevel.Normal;
+        public SoundLevel SoundLevel { get; set; } = SoundLevelDefault;
         #endregion
         #region Sounds
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -5731,7 +5736,7 @@ namespace Mutagen.Bethesda.Fallout4
             item.Level.Clear();
             item.CalcMinLevel = default(Int16);
             item.CalcMaxLevel = default(Int16);
-            item.DispositionBase = default(Int16);
+            item.DispositionBase = Npc.DispositionBaseDefault;
             item.UseTemplateActors = default(Npc.TemplateActorType);
             item.BleedoutOverride = default(Int16);
             item.Unknown = default(Int16);
@@ -5762,7 +5767,7 @@ namespace Mutagen.Bethesda.Fallout4
             item.Items = null;
             item.Aggression = default(Npc.AggressionType);
             item.Confidence = default(Npc.ConfidenceType);
-            item.EnergyLevel = default(Byte);
+            item.EnergyLevel = Npc.EnergyLevelDefault;
             item.Responsibility = default(Npc.ResponsibilityType);
             item.Mood = default(Npc.MoodType);
             item.Assistance = default(Npc.AssistanceType);
@@ -5791,11 +5796,11 @@ namespace Mutagen.Bethesda.Fallout4
             item.CombatStyle.Clear();
             item.GiftFilter.Clear();
             item.NAM5 = default;
-            item.HeightMin = default(Single);
+            item.HeightMin = Npc.HeightMinDefault;
             item.NAM7 = default;
-            item.HeightMax = default(Single);
+            item.HeightMax = Npc.HeightMaxDefault;
             item.Weight = null;
-            item.SoundLevel = default(SoundLevel);
+            item.SoundLevel = Npc.SoundLevelDefault;
             item.Sounds = null;
             item.SoundsFinalize = default;
             item.InheritsSoundsFrom.Clear();
@@ -10260,7 +10265,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region DispositionBase
         private int _DispositionBaseLocation => _ACBSLocation!.Value.Min + 0xC;
         private bool _DispositionBase_IsSet => _ACBSLocation.HasValue && _ACBSLocation!.Value.Max - _DispositionBaseLocation + 1 >= 2;
-        public Int16 DispositionBase => _DispositionBase_IsSet ? BinaryPrimitives.ReadInt16LittleEndian(_recordData.Slice(_DispositionBaseLocation, 2)) : default(Int16);
+        public Int16 DispositionBase => _DispositionBase_IsSet ? BinaryPrimitives.ReadInt16LittleEndian(_recordData.Slice(_DispositionBaseLocation, 2)) : Npc.DispositionBaseDefault;
         #endregion
         #region UseTemplateActors
         private int _UseTemplateActorsLocation => _ACBSLocation!.Value.Min + 0xE;
@@ -10370,7 +10375,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region EnergyLevel
         private int _EnergyLevelLocation => _AIDTLocation!.Value.Min + 0x2;
         private bool _EnergyLevel_IsSet => _AIDTLocation.HasValue && _AIDTLocation!.Value.Max - _EnergyLevelLocation + 1 >= 1;
-        public Byte EnergyLevel => _EnergyLevel_IsSet ? _recordData.Span[_EnergyLevelLocation] : default(Byte);
+        public Byte EnergyLevel => _EnergyLevel_IsSet ? _recordData.Span[_EnergyLevelLocation] : Npc.EnergyLevelDefault;
         #endregion
         #region Responsibility
         private int _ResponsibilityLocation => _AIDTLocation!.Value.Min + 0x3;
@@ -10498,7 +10503,7 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
         #region HeightMin
         private int? _HeightMinLocation;
-        public Single HeightMin => _HeightMinLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _HeightMinLocation.Value, _package.MetaData.Constants).Float() : default(Single);
+        public Single HeightMin => _HeightMinLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _HeightMinLocation.Value, _package.MetaData.Constants).Float() : Npc.HeightMinDefault;
         #endregion
         #region NAM7
         private int? _NAM7Location;
@@ -10506,7 +10511,7 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
         #region HeightMax
         private int? _HeightMaxLocation;
-        public Single HeightMax => _HeightMaxLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _HeightMaxLocation.Value, _package.MetaData.Constants).Float() : default(Single);
+        public Single HeightMax => _HeightMaxLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _HeightMaxLocation.Value, _package.MetaData.Constants).Float() : Npc.HeightMaxDefault;
         #endregion
         #region Weight
         private RangeInt32? _WeightLocation;
@@ -10514,7 +10519,7 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
         #region SoundLevel
         private int? _SoundLevelLocation;
-        public SoundLevel SoundLevel => EnumBinaryTranslation<SoundLevel, MutagenFrame, MutagenWriter>.Instance.ParseRecord(_SoundLevelLocation, _recordData, _package, 4);
+        public SoundLevel SoundLevel => _SoundLevelLocation.HasValue ? EnumBinaryTranslation<SoundLevel, MutagenFrame, MutagenWriter>.Instance.ParseRecord(_SoundLevelLocation, _recordData, _package, 4) : Npc.SoundLevelDefault;
         #endregion
         public IReadOnlyList<INpcSoundGetter>? Sounds { get; private set; }
         #region SoundsFinalize

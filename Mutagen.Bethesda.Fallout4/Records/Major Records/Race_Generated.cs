@@ -206,10 +206,12 @@ namespace Mutagen.Bethesda.Fallout4
         public Race.Flag Flags { get; set; } = default(Race.Flag);
         #endregion
         #region AccelerationRate
-        public Single AccelerationRate { get; set; } = default(Single);
+        public static readonly Single AccelerationRateDefault = 1;
+        public Single AccelerationRate { get; set; } = AccelerationRateDefault;
         #endregion
         #region DecelerationRate
-        public Single DecelerationRate { get; set; } = default(Single);
+        public static readonly Single DecelerationRateDefault = 1;
+        public Single DecelerationRate { get; set; } = DecelerationRateDefault;
         #endregion
         #region Size
         public Size Size { get; set; } = default(Size);
@@ -247,10 +249,12 @@ namespace Mutagen.Bethesda.Fallout4
         public Single FlightRadius { get; set; } = default(Single);
         #endregion
         #region AngularAccelerationRate
-        public Single AngularAccelerationRate { get; set; } = default(Single);
+        public static readonly Single AngularAccelerationRateDefault = 0.25f;
+        public Single AngularAccelerationRate { get; set; } = AngularAccelerationRateDefault;
         #endregion
         #region AngularTolerance
-        public Single AngularTolerance { get; set; } = default(Single);
+        public static readonly Single AngularToleranceDefault = 5;
+        public Single AngularTolerance { get; set; } = AngularToleranceDefault;
         #endregion
         #region Unknown2
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -398,10 +402,12 @@ namespace Mutagen.Bethesda.Fallout4
         IFormLinkGetter<IExplosionGetter> IRaceGetter.ExplodableSubsegmentExplosion => this.ExplodableSubsegmentExplosion;
         #endregion
         #region OrientationLimitsPitch
-        public Single OrientationLimitsPitch { get; set; } = default(Single);
+        public static readonly Single OrientationLimitsPitchDefault = 90;
+        public Single OrientationLimitsPitch { get; set; } = OrientationLimitsPitchDefault;
         #endregion
         #region OrientationLimitsRoll
-        public Single OrientationLimitsRoll { get; set; } = default(Single);
+        public static readonly Single OrientationLimitsRollDefault = 90;
+        public Single OrientationLimitsRoll { get; set; } = OrientationLimitsRollDefault;
         #endregion
         #region SkeletalModel
         public IGenderedItem<SimpleModel?>? SkeletalModel { get; set; }
@@ -5415,8 +5421,8 @@ namespace Mutagen.Bethesda.Fallout4
             item.DefaultWeight.Male.Clear();
             item.DefaultWeight.Female.Clear();
             item.Flags = default(Race.Flag);
-            item.AccelerationRate = default(Single);
-            item.DecelerationRate = default(Single);
+            item.AccelerationRate = Race.AccelerationRateDefault;
+            item.DecelerationRate = Race.DecelerationRateDefault;
             item.Size = default(Size);
             item.Unknown = new byte[8];
             item.InjuredHealthPercent = default(Single);
@@ -5425,8 +5431,8 @@ namespace Mutagen.Bethesda.Fallout4
             item.BodyBipedObject = Race.BodyBipedObjectDefault;
             item.AimAngleTolerance = default(Single);
             item.FlightRadius = default(Single);
-            item.AngularAccelerationRate = default(Single);
-            item.AngularTolerance = default(Single);
+            item.AngularAccelerationRate = Race.AngularAccelerationRateDefault;
+            item.AngularTolerance = Race.AngularToleranceDefault;
             item.Unknown2 = new byte[36];
             item.PipboyBipedObject = Race.PipboyBipedObjectDefault;
             item.XPValue = default(Int16);
@@ -5449,8 +5455,8 @@ namespace Mutagen.Bethesda.Fallout4
             item.OnCrippleDebris.Clear();
             item.OnCrippleImpactDataSet.Clear();
             item.ExplodableSubsegmentExplosion.Clear();
-            item.OrientationLimitsPitch = default(Single);
-            item.OrientationLimitsRoll = default(Single);
+            item.OrientationLimitsPitch = Race.OrientationLimitsPitchDefault;
+            item.OrientationLimitsRoll = Race.OrientationLimitsRollDefault;
             item.SkeletalModel = null;
             item.MovementTypeNames.Clear();
             item.Voices.Male = FormLink<IVoiceTypeGetter>.Null;
@@ -9911,12 +9917,12 @@ namespace Mutagen.Bethesda.Fallout4
         #region AccelerationRate
         private int _AccelerationRateLocation => _DATALocation!.Value.Min + DefaultWeightVersioningOffset + 0x24;
         private bool _AccelerationRate_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _AccelerationRateLocation + 1 >= 4;
-        public Single AccelerationRate => _AccelerationRate_IsSet ? _recordData.Slice(_AccelerationRateLocation, 4).Float() : default(Single);
+        public Single AccelerationRate => _AccelerationRate_IsSet ? _recordData.Slice(_AccelerationRateLocation, 4).Float() : Race.AccelerationRateDefault;
         #endregion
         #region DecelerationRate
         private int _DecelerationRateLocation => _DATALocation!.Value.Min + DefaultWeightVersioningOffset + 0x28;
         private bool _DecelerationRate_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _DecelerationRateLocation + 1 >= 4;
-        public Single DecelerationRate => _DecelerationRate_IsSet ? _recordData.Slice(_DecelerationRateLocation, 4).Float() : default(Single);
+        public Single DecelerationRate => _DecelerationRate_IsSet ? _recordData.Slice(_DecelerationRateLocation, 4).Float() : Race.DecelerationRateDefault;
         #endregion
         #region Size
         private int _SizeLocation => _DATALocation!.Value.Min + DefaultWeightVersioningOffset + 0x2C;
@@ -9962,12 +9968,12 @@ namespace Mutagen.Bethesda.Fallout4
         #region AngularAccelerationRate
         private int _AngularAccelerationRateLocation => _DATALocation!.Value.Min + BeardBipedObjectVersioningOffset + 0x50;
         private bool _AngularAccelerationRate_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _AngularAccelerationRateLocation + 1 >= 4;
-        public Single AngularAccelerationRate => _AngularAccelerationRate_IsSet ? _recordData.Slice(_AngularAccelerationRateLocation, 4).Float() : default(Single);
+        public Single AngularAccelerationRate => _AngularAccelerationRate_IsSet ? _recordData.Slice(_AngularAccelerationRateLocation, 4).Float() : Race.AngularAccelerationRateDefault;
         #endregion
         #region AngularTolerance
         private int _AngularToleranceLocation => _DATALocation!.Value.Min + BeardBipedObjectVersioningOffset + 0x54;
         private bool _AngularTolerance_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _AngularToleranceLocation + 1 >= 4;
-        public Single AngularTolerance => _AngularTolerance_IsSet ? _recordData.Slice(_AngularToleranceLocation, 4).Float() : default(Single);
+        public Single AngularTolerance => _AngularTolerance_IsSet ? _recordData.Slice(_AngularToleranceLocation, 4).Float() : Race.AngularToleranceDefault;
         #endregion
         #region Flags2
         private int _Flags2Location => _DATALocation!.Value.Min + BeardBipedObjectVersioningOffset + 0x58;
@@ -10096,13 +10102,13 @@ namespace Mutagen.Bethesda.Fallout4
         #region OrientationLimitsPitch
         private int _OrientationLimitsPitchLocation => _DATALocation!.Value.Min + ExplodableSubsegmentExplosionVersioningOffset + 0xC0;
         private bool _OrientationLimitsPitch_IsSet => _DATALocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 98 && _DATALocation!.Value.Max - _OrientationLimitsPitchLocation + 1 >= 4;
-        public Single OrientationLimitsPitch => _OrientationLimitsPitch_IsSet ? _recordData.Slice(_OrientationLimitsPitchLocation, 4).Float() : default(Single);
+        public Single OrientationLimitsPitch => _OrientationLimitsPitch_IsSet ? _recordData.Slice(_OrientationLimitsPitchLocation, 4).Float() : Race.OrientationLimitsPitchDefault;
         int OrientationLimitsPitchVersioningOffset => ExplodableSubsegmentExplosionVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 98 ? -4 : 0);
         #endregion
         #region OrientationLimitsRoll
         private int _OrientationLimitsRollLocation => _DATALocation!.Value.Min + OrientationLimitsPitchVersioningOffset + 0xC4;
         private bool _OrientationLimitsRoll_IsSet => _DATALocation.HasValue && _package.FormVersion!.FormVersion!.Value >= 98 && _DATALocation!.Value.Max - _OrientationLimitsRollLocation + 1 >= 4;
-        public Single OrientationLimitsRoll => _OrientationLimitsRoll_IsSet ? _recordData.Slice(_OrientationLimitsRollLocation, 4).Float() : default(Single);
+        public Single OrientationLimitsRoll => _OrientationLimitsRoll_IsSet ? _recordData.Slice(_OrientationLimitsRollLocation, 4).Float() : Race.OrientationLimitsRollDefault;
         int OrientationLimitsRollVersioningOffset => OrientationLimitsPitchVersioningOffset + (_package.FormVersion!.FormVersion!.Value < 98 ? -4 : 0);
         #endregion
         #region SkeletalModel

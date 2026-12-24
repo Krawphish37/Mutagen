@@ -93,6 +93,9 @@ namespace Mutagen.Bethesda.Oblivion
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IdleAnimation.AnimationGroupSectionEnum? IIdleAnimationGetter.AnimationGroupSection => this.AnimationGroupSection;
         #endregion
+        #region NoFileRequired
+        public Boolean NoFileRequired { get; set; } = default(Boolean);
+        #endregion
         #region RelatedIdleAnimations
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         private ExtendedList<IFormLinkGetter<IIdleAnimationGetter>>? _RelatedIdleAnimations;
@@ -135,6 +138,7 @@ namespace Mutagen.Bethesda.Oblivion
                 this.Model = new MaskItem<TItem, Model.Mask<TItem>?>(initialValue, new Model.Mask<TItem>(initialValue));
                 this.Conditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(initialValue, []);
                 this.AnimationGroupSection = initialValue;
+                this.NoFileRequired = initialValue;
                 this.RelatedIdleAnimations = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
             }
 
@@ -150,6 +154,7 @@ namespace Mutagen.Bethesda.Oblivion
                 TItem Model,
                 TItem Conditions,
                 TItem AnimationGroupSection,
+                TItem NoFileRequired,
                 TItem RelatedIdleAnimations)
             : base(
                 MajorRecordFlagsRaw: MajorRecordFlagsRaw,
@@ -164,6 +169,7 @@ namespace Mutagen.Bethesda.Oblivion
                 this.Model = new MaskItem<TItem, Model.Mask<TItem>?>(Model, new Model.Mask<TItem>(Model));
                 this.Conditions = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>(Conditions, []);
                 this.AnimationGroupSection = AnimationGroupSection;
+                this.NoFileRequired = NoFileRequired;
                 this.RelatedIdleAnimations = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(RelatedIdleAnimations, []);
             }
 
@@ -179,6 +185,7 @@ namespace Mutagen.Bethesda.Oblivion
             public MaskItem<TItem, Model.Mask<TItem>?>? Model { get; set; }
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, Condition.Mask<TItem>?>>?>? Conditions;
             public TItem AnimationGroupSection;
+            public TItem NoFileRequired;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? RelatedIdleAnimations;
             #endregion
 
@@ -196,6 +203,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (!object.Equals(this.Model, rhs.Model)) return false;
                 if (!object.Equals(this.Conditions, rhs.Conditions)) return false;
                 if (!object.Equals(this.AnimationGroupSection, rhs.AnimationGroupSection)) return false;
+                if (!object.Equals(this.NoFileRequired, rhs.NoFileRequired)) return false;
                 if (!object.Equals(this.RelatedIdleAnimations, rhs.RelatedIdleAnimations)) return false;
                 return true;
             }
@@ -205,6 +213,7 @@ namespace Mutagen.Bethesda.Oblivion
                 hash.Add(this.Model);
                 hash.Add(this.Conditions);
                 hash.Add(this.AnimationGroupSection);
+                hash.Add(this.NoFileRequired);
                 hash.Add(this.RelatedIdleAnimations);
                 hash.Add(base.GetHashCode());
                 return hash.ToHashCode();
@@ -234,6 +243,7 @@ namespace Mutagen.Bethesda.Oblivion
                     }
                 }
                 if (!eval(this.AnimationGroupSection)) return false;
+                if (!eval(this.NoFileRequired)) return false;
                 if (this.RelatedIdleAnimations != null)
                 {
                     if (!eval(this.RelatedIdleAnimations.Overall)) return false;
@@ -271,6 +281,7 @@ namespace Mutagen.Bethesda.Oblivion
                     }
                 }
                 if (eval(this.AnimationGroupSection)) return true;
+                if (eval(this.NoFileRequired)) return true;
                 if (this.RelatedIdleAnimations != null)
                 {
                     if (eval(this.RelatedIdleAnimations.Overall)) return true;
@@ -314,6 +325,7 @@ namespace Mutagen.Bethesda.Oblivion
                     }
                 }
                 obj.AnimationGroupSection = eval(this.AnimationGroupSection);
+                obj.NoFileRequired = eval(this.NoFileRequired);
                 if (RelatedIdleAnimations != null)
                 {
                     obj.RelatedIdleAnimations = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.RelatedIdleAnimations.Overall), []);
@@ -373,6 +385,10 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         sb.AppendItem(AnimationGroupSection, "AnimationGroupSection");
                     }
+                    if (printMask?.NoFileRequired ?? true)
+                    {
+                        sb.AppendItem(NoFileRequired, "NoFileRequired");
+                    }
                     if ((printMask?.RelatedIdleAnimations?.Overall ?? true)
                         && RelatedIdleAnimations is {} RelatedIdleAnimationsItem)
                     {
@@ -408,6 +424,7 @@ namespace Mutagen.Bethesda.Oblivion
             public MaskItem<Exception?, Model.ErrorMask?>? Model;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>? Conditions;
             public Exception? AnimationGroupSection;
+            public Exception? NoFileRequired;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? RelatedIdleAnimations;
             #endregion
 
@@ -423,6 +440,8 @@ namespace Mutagen.Bethesda.Oblivion
                         return Conditions;
                     case IdleAnimation_FieldIndex.AnimationGroupSection:
                         return AnimationGroupSection;
+                    case IdleAnimation_FieldIndex.NoFileRequired:
+                        return NoFileRequired;
                     case IdleAnimation_FieldIndex.RelatedIdleAnimations:
                         return RelatedIdleAnimations;
                     default:
@@ -443,6 +462,9 @@ namespace Mutagen.Bethesda.Oblivion
                         break;
                     case IdleAnimation_FieldIndex.AnimationGroupSection:
                         this.AnimationGroupSection = ex;
+                        break;
+                    case IdleAnimation_FieldIndex.NoFileRequired:
+                        this.NoFileRequired = ex;
                         break;
                     case IdleAnimation_FieldIndex.RelatedIdleAnimations:
                         this.RelatedIdleAnimations = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
@@ -467,6 +489,9 @@ namespace Mutagen.Bethesda.Oblivion
                     case IdleAnimation_FieldIndex.AnimationGroupSection:
                         this.AnimationGroupSection = (Exception?)obj;
                         break;
+                    case IdleAnimation_FieldIndex.NoFileRequired:
+                        this.NoFileRequired = (Exception?)obj;
+                        break;
                     case IdleAnimation_FieldIndex.RelatedIdleAnimations:
                         this.RelatedIdleAnimations = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
                         break;
@@ -482,6 +507,7 @@ namespace Mutagen.Bethesda.Oblivion
                 if (Model != null) return true;
                 if (Conditions != null) return true;
                 if (AnimationGroupSection != null) return true;
+                if (NoFileRequired != null) return true;
                 if (RelatedIdleAnimations != null) return true;
                 return false;
             }
@@ -531,6 +557,9 @@ namespace Mutagen.Bethesda.Oblivion
                 {
                     sb.AppendItem(AnimationGroupSection, "AnimationGroupSection");
                 }
+                {
+                    sb.AppendItem(NoFileRequired, "NoFileRequired");
+                }
                 if (RelatedIdleAnimations is {} RelatedIdleAnimationsItem)
                 {
                     sb.AppendLine("RelatedIdleAnimations =>");
@@ -562,6 +591,7 @@ namespace Mutagen.Bethesda.Oblivion
                 ret.Model = this.Model.Combine(rhs.Model, (l, r) => l.Combine(r));
                 ret.Conditions = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, Condition.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Conditions?.Overall, rhs.Conditions?.Overall), Noggog.ExceptionExt.Combine(this.Conditions?.Specific, rhs.Conditions?.Specific));
                 ret.AnimationGroupSection = this.AnimationGroupSection.Combine(rhs.AnimationGroupSection);
+                ret.NoFileRequired = this.NoFileRequired.Combine(rhs.NoFileRequired);
                 ret.RelatedIdleAnimations = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.RelatedIdleAnimations?.Overall, rhs.RelatedIdleAnimations?.Overall), Noggog.ExceptionExt.Combine(this.RelatedIdleAnimations?.Specific, rhs.RelatedIdleAnimations?.Specific));
                 return ret;
             }
@@ -588,6 +618,7 @@ namespace Mutagen.Bethesda.Oblivion
             public Model.TranslationMask? Model;
             public Condition.TranslationMask? Conditions;
             public bool AnimationGroupSection;
+            public bool NoFileRequired;
             public bool RelatedIdleAnimations;
             #endregion
 
@@ -598,6 +629,7 @@ namespace Mutagen.Bethesda.Oblivion
                 : base(defaultOn, onOverall)
             {
                 this.AnimationGroupSection = defaultOn;
+                this.NoFileRequired = defaultOn;
                 this.RelatedIdleAnimations = defaultOn;
             }
 
@@ -609,6 +641,7 @@ namespace Mutagen.Bethesda.Oblivion
                 ret.Add((Model != null ? Model.OnOverall : DefaultOn, Model?.GetCrystal()));
                 ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
                 ret.Add((AnimationGroupSection, null));
+                ret.Add((NoFileRequired, null));
                 ret.Add((RelatedIdleAnimations, null));
             }
 
@@ -753,6 +786,7 @@ namespace Mutagen.Bethesda.Oblivion
         new Model? Model { get; set; }
         new ExtendedList<Condition> Conditions { get; }
         new IdleAnimation.AnimationGroupSectionEnum? AnimationGroupSection { get; set; }
+        new Boolean NoFileRequired { get; set; }
         new ExtendedList<IFormLinkGetter<IIdleAnimationGetter>>? RelatedIdleAnimations { get; set; }
     }
 
@@ -781,6 +815,7 @@ namespace Mutagen.Bethesda.Oblivion
         #endregion
         IReadOnlyList<IConditionGetter> Conditions { get; }
         IdleAnimation.AnimationGroupSectionEnum? AnimationGroupSection { get; }
+        Boolean NoFileRequired { get; }
         IReadOnlyList<IFormLinkGetter<IIdleAnimationGetter>>? RelatedIdleAnimations { get; }
 
     }
@@ -962,7 +997,8 @@ namespace Mutagen.Bethesda.Oblivion
         Model = 8,
         Conditions = 9,
         AnimationGroupSection = 10,
-        RelatedIdleAnimations = 11,
+        NoFileRequired = 11,
+        RelatedIdleAnimations = 12,
     }
     #endregion
 
@@ -973,9 +1009,9 @@ namespace Mutagen.Bethesda.Oblivion
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Oblivion.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 4;
+        public const ushort AdditionalFieldCount = 5;
 
-        public const ushort FieldCount = 12;
+        public const ushort FieldCount = 13;
 
         public static readonly Type MaskType = typeof(IdleAnimation.Mask<>);
 
@@ -1060,6 +1096,7 @@ namespace Mutagen.Bethesda.Oblivion
             item.Model = null;
             item.Conditions.Clear();
             item.AnimationGroupSection = default;
+            item.NoFileRequired = default(Boolean);
             item.RelatedIdleAnimations = null;
             base.Clear(item);
         }
@@ -1157,6 +1194,7 @@ namespace Mutagen.Bethesda.Oblivion
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
             ret.AnimationGroupSection = item.AnimationGroupSection == rhs.AnimationGroupSection;
+            ret.NoFileRequired = item.NoFileRequired == rhs.NoFileRequired;
             ret.RelatedIdleAnimations = item.RelatedIdleAnimations.CollectionEqualsHelper(
                 rhs.RelatedIdleAnimations,
                 (l, r) => object.Equals(l, r),
@@ -1233,6 +1271,10 @@ namespace Mutagen.Bethesda.Oblivion
                 && item.AnimationGroupSection is {} AnimationGroupSectionItem)
             {
                 sb.AppendItem(AnimationGroupSectionItem, "AnimationGroupSection");
+            }
+            if (printMask?.NoFileRequired ?? true)
+            {
+                sb.AppendItem(item.NoFileRequired, "NoFileRequired");
             }
             if ((printMask?.RelatedIdleAnimations?.Overall ?? true)
                 && item.RelatedIdleAnimations is {} RelatedIdleAnimationsItem)
@@ -1323,6 +1365,10 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 if (lhs.AnimationGroupSection != rhs.AnimationGroupSection) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)IdleAnimation_FieldIndex.NoFileRequired) ?? true))
+            {
+                if (lhs.NoFileRequired != rhs.NoFileRequired) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)IdleAnimation_FieldIndex.RelatedIdleAnimations) ?? true))
             {
                 if (!lhs.RelatedIdleAnimations.SequenceEqualNullable(rhs.RelatedIdleAnimations, (l, r) => object.Equals(l, r))) return false;
@@ -1367,6 +1413,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 hash.Add(AnimationGroupSectionitem);
             }
+            hash.Add(item.NoFileRequired);
             if (item.RelatedIdleAnimations is {} RelatedIdleAnimationsitem)
             {
                 foreach (var subItem in RelatedIdleAnimationsitem)
@@ -1563,6 +1610,10 @@ namespace Mutagen.Bethesda.Oblivion
             if ((copyMask?.GetShouldTranslate((int)IdleAnimation_FieldIndex.AnimationGroupSection) ?? true))
             {
                 item.AnimationGroupSection = rhs.AnimationGroupSection;
+            }
+            if ((copyMask?.GetShouldTranslate((int)IdleAnimation_FieldIndex.NoFileRequired) ?? true))
+            {
+                item.NoFileRequired = rhs.NoFileRequired;
             }
             if ((copyMask?.GetShouldTranslate((int)IdleAnimation_FieldIndex.RelatedIdleAnimations) ?? true))
             {
@@ -1771,6 +1822,15 @@ namespace Mutagen.Bethesda.Oblivion
     {
         public new static readonly IdleAnimationBinaryWriteTranslation Instance = new();
 
+        public static void WriteEmbedded(
+            IIdleAnimationGetter item,
+            MutagenWriter writer)
+        {
+            OblivionMajorRecordBinaryWriteTranslation.WriteEmbedded(
+                item: item,
+                writer: writer);
+        }
+
         public static void WriteRecordTypes(
             IIdleAnimationGetter item,
             MutagenWriter writer,
@@ -1798,11 +1858,9 @@ namespace Mutagen.Bethesda.Oblivion
                         writer: subWriter,
                         translationParams: conv);
                 });
-            EnumBinaryTranslation<IdleAnimation.AnimationGroupSectionEnum, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer,
-                item.AnimationGroupSection,
-                length: 1,
-                header: translationParams.ConvertToCustom(RecordTypes.ANAM));
+            IdleAnimationBinaryWriteTranslation.WriteBinaryAnimationGroupSection(
+                writer: writer,
+                item: item);
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IIdleAnimationGetter>>.Instance.Write(
                 writer: writer,
                 items: item.RelatedIdleAnimations.RefusedOver(2, "RelatedIdleAnimations").FilledUpTo(2),
@@ -1813,6 +1871,19 @@ namespace Mutagen.Bethesda.Oblivion
                         writer: subWriter,
                         item: subItem);
                 });
+        }
+
+        public static partial void WriteBinaryAnimationGroupSectionCustom(
+            MutagenWriter writer,
+            IIdleAnimationGetter item);
+
+        public static void WriteBinaryAnimationGroupSection(
+            MutagenWriter writer,
+            IIdleAnimationGetter item)
+        {
+            WriteBinaryAnimationGroupSectionCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -1869,6 +1940,15 @@ namespace Mutagen.Bethesda.Oblivion
         public new static readonly IdleAnimationBinaryCreateTranslation Instance = new IdleAnimationBinaryCreateTranslation();
 
         public override RecordType RecordType => RecordTypes.IDLE;
+        public static void FillBinaryStructs(
+            IIdleAnimationInternal item,
+            MutagenFrame frame)
+        {
+            OblivionMajorRecordBinaryCreateTranslation.FillBinaryStructs(
+                item: item,
+                frame: frame);
+        }
+
         public static ParseResult FillBinaryRecordTypes(
             IIdleAnimationInternal item,
             MutagenFrame frame,
@@ -1905,11 +1985,11 @@ namespace Mutagen.Bethesda.Oblivion
                 }
                 case RecordTypeInts.ANAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "AnimationGroupSection");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.AnimationGroupSection = EnumBinaryTranslation<IdleAnimation.AnimationGroupSectionEnum, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: frame,
-                        length: contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "AnimationGroupSection");
+                    IdleAnimationBinaryCreateTranslation.FillBinaryAnimationGroupSectionCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)IdleAnimation_FieldIndex.AnimationGroupSection;
                 }
@@ -1936,6 +2016,11 @@ namespace Mutagen.Bethesda.Oblivion
                         translationParams: translationParams.WithNoConverter());
             }
         }
+
+        public static partial void FillBinaryAnimationGroupSectionCustom(
+            MutagenFrame frame,
+            IIdleAnimationInternal item,
+            PreviousParse lastParsed);
 
     }
 
@@ -1987,8 +2072,12 @@ namespace Mutagen.Bethesda.Oblivion
         public IModelGetter? Model { get; private set; }
         public IReadOnlyList<IConditionGetter> Conditions { get; private set; } = [];
         #region AnimationGroupSection
-        private int? _AnimationGroupSectionLocation;
-        public IdleAnimation.AnimationGroupSectionEnum? AnimationGroupSection => EnumBinaryTranslation<IdleAnimation.AnimationGroupSectionEnum, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_AnimationGroupSectionLocation, _recordData, _package, 1);
+        partial void AnimationGroupSectionCustomParse(
+            OverlayStream stream,
+            int finalPos,
+            int offset);
+        public partial IdleAnimation.AnimationGroupSectionEnum? GetAnimationGroupSectionCustom();
+        public IdleAnimation.AnimationGroupSectionEnum? AnimationGroupSection => GetAnimationGroupSectionCustom();
         #endregion
         public IReadOnlyList<IFormLinkGetter<IIdleAnimationGetter>>? RelatedIdleAnimations { get; private set; }
         partial void CustomFactoryEnd(
@@ -2086,7 +2175,10 @@ namespace Mutagen.Bethesda.Oblivion
                 }
                 case RecordTypeInts.ANAM:
                 {
-                    _AnimationGroupSectionLocation = (stream.Position - offset);
+                    AnimationGroupSectionCustomParse(
+                        stream: stream,
+                        finalPos: finalPos,
+                        offset: offset);
                     return (int)IdleAnimation_FieldIndex.AnimationGroupSection;
                 }
                 case RecordTypeInts.DATA:

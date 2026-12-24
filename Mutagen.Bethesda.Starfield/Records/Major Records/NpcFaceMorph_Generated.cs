@@ -1140,9 +1140,9 @@ namespace Mutagen.Bethesda.Starfield
             MutagenWriter writer,
             TypedWriteParams translationParams)
         {
-            UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+            UInt32BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Index,
+                item: item.Index ?? default,
                 header: translationParams.ConvertToCustom(RecordTypes.FMRI));
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<INpcMorphGroupGetter>.Instance.Write(
                 writer: writer,

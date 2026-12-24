@@ -53,7 +53,8 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #region Unknown1
-        public UInt32 Unknown1 { get; set; } = default(UInt32);
+        public static readonly UInt32 Unknown1Default = 0xA5E9A03C;
+        public UInt32 Unknown1 { get; set; } = Unknown1Default;
         #endregion
         #region ParentWorld
         private readonly IFormLink<IStarfieldMajorRecordGetter> _ParentWorld = new FormLink<IStarfieldMajorRecordGetter>();
@@ -808,7 +809,7 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(INavmeshPathingCell item)
         {
             ClearPartial();
-            item.Unknown1 = default(UInt32);
+            item.Unknown1 = NavmeshPathingCell.Unknown1Default;
             item.ParentWorld.Clear();
             item.ParentCell.Clear();
             item.Grid = default(P2Int16);

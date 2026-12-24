@@ -162,7 +162,8 @@ namespace Mutagen.Bethesda.Fallout3
         IFormLinkGetter<ISoundGetter> IExplosionGetter.Sound1 => this.Sound1;
         #endregion
         #region Flags
-        public Explosion.Flag Flags { get; set; } = default(Explosion.Flag);
+        public static readonly Explosion.Flag FlagsDefault = (Explosion.Flag)0x01;
+        public Explosion.Flag Flags { get; set; } = FlagsDefault;
         #endregion
         #region ISRadius
         public Single ISRadius { get; set; } = default(Single);
@@ -1582,7 +1583,7 @@ namespace Mutagen.Bethesda.Fallout3
             item.Radius = default(Single);
             item.Light.Clear();
             item.Sound1.Clear();
-            item.Flags = default(Explosion.Flag);
+            item.Flags = Explosion.FlagsDefault;
             item.ISRadius = default(Single);
             item.ImpactDataSet.Clear();
             item.Sound2.Clear();
@@ -2853,7 +2854,7 @@ namespace Mutagen.Bethesda.Fallout3
         #region Flags
         private int _FlagsLocation => _DATALocation!.Value.Min + 0x14;
         private bool _Flags_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _FlagsLocation + 1 >= 4;
-        public Explosion.Flag Flags => _Flags_IsSet ? (Explosion.Flag)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_FlagsLocation, 0x4)) : default(Explosion.Flag);
+        public Explosion.Flag Flags => _Flags_IsSet ? (Explosion.Flag)BinaryPrimitives.ReadInt32LittleEndian(_recordData.Span.Slice(_FlagsLocation, 0x4)) : Explosion.FlagsDefault;
         #endregion
         #region ISRadius
         private int _ISRadiusLocation => _DATALocation!.Value.Min + 0x18;

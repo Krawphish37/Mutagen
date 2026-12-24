@@ -53,7 +53,8 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
 
         #region Unknown
-        public Int32 Unknown { get; set; } = default(Int32);
+        public static readonly Int32 UnknownDefault = -460622861;
+        public Int32 Unknown { get; set; } = UnknownDefault;
         #endregion
         #region Door
         private readonly IFormLink<IPlacedObjectGetter> _Door = new FormLink<IPlacedObjectGetter>();
@@ -729,7 +730,7 @@ namespace Mutagen.Bethesda.Fallout4
         public void Clear(ILinkedDoor item)
         {
             ClearPartial();
-            item.Unknown = default(Int32);
+            item.Unknown = LinkedDoor.UnknownDefault;
             item.Door.Clear();
         }
         

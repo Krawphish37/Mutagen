@@ -81,7 +81,8 @@ namespace Mutagen.Bethesda.Fallout3
         public String IkStartNode { get; set; } = string.Empty;
         #endregion
         #region DamageMult
-        public Single DamageMult { get; set; } = default(Single);
+        public static readonly Single DamageMultDefault = 1;
+        public Single DamageMult { get; set; } = DamageMultDefault;
         #endregion
         #region Flags
         public BodyPart.Flag Flags { get; set; } = default(BodyPart.Flag);
@@ -90,10 +91,12 @@ namespace Mutagen.Bethesda.Fallout3
         public BodyPart.PartType Type { get; set; } = default(BodyPart.PartType);
         #endregion
         #region HealthPercent
-        public Byte HealthPercent { get; set; } = default(Byte);
+        public static readonly Byte HealthPercentDefault = 100;
+        public Byte HealthPercent { get; set; } = HealthPercentDefault;
         #endregion
         #region ActorValue
-        public ActorValue ActorValue { get; set; } = default(ActorValue);
+        public static readonly ActorValue ActorValueDefault = ActorValue.None;
+        public ActorValue ActorValue { get; set; } = ActorValueDefault;
         #endregion
         #region ToHitChance
         public Byte ToHitChance { get; set; } = default(Byte);
@@ -128,7 +131,8 @@ namespace Mutagen.Bethesda.Fallout3
         public Single TrackingMaxAngle { get; set; } = default(Single);
         #endregion
         #region DebrisScale
-        public Single DebrisScale { get; set; } = default(Single);
+        public static readonly Single DebrisScaleDefault = 1;
+        public Single DebrisScale { get; set; } = DebrisScaleDefault;
         #endregion
         #region SeverableDebrisCount
         public Int32 SeverableDebrisCount { get; set; } = default(Int32);
@@ -154,7 +158,8 @@ namespace Mutagen.Bethesda.Fallout3
         IFormLinkGetter<IExplosionGetter> IBodyPartGetter.SeverableExplosion => this.SeverableExplosion;
         #endregion
         #region SeverableDebrisScale
-        public Single SeverableDebrisScale { get; set; } = default(Single);
+        public static readonly Single SeverableDebrisScaleDefault = 1;
+        public Single SeverableDebrisScale { get; set; } = SeverableDebrisScaleDefault;
         #endregion
         #region GorePositioning
         public P3Float GorePositioning { get; set; } = default(P3Float);
@@ -192,7 +197,8 @@ namespace Mutagen.Bethesda.Fallout3
         public UInt16 Unused { get; set; } = default(UInt16);
         #endregion
         #region LimbReplacementScale
-        public Single LimbReplacementScale { get; set; } = default(Single);
+        public static readonly Single LimbReplacementScaleDefault = 1;
+        public Single LimbReplacementScale { get; set; } = LimbReplacementScaleDefault;
         #endregion
         #region LimbReplacementModel
         public String LimbReplacementModel { get; set; } = string.Empty;
@@ -1867,22 +1873,22 @@ namespace Mutagen.Bethesda.Fallout3
             item.PartNode = string.Empty;
             item.VatsTarget = string.Empty;
             item.IkStartNode = string.Empty;
-            item.DamageMult = default(Single);
+            item.DamageMult = BodyPart.DamageMultDefault;
             item.Flags = default(BodyPart.Flag);
             item.Type = default(BodyPart.PartType);
-            item.HealthPercent = default(Byte);
-            item.ActorValue = default(ActorValue);
+            item.HealthPercent = BodyPart.HealthPercentDefault;
+            item.ActorValue = BodyPart.ActorValueDefault;
             item.ToHitChance = default(Byte);
             item.ExplosionChance = default(Byte);
             item.DebrisCount = default(UInt16);
             item.Debris.Clear();
             item.Explosion.Clear();
             item.TrackingMaxAngle = default(Single);
-            item.DebrisScale = default(Single);
+            item.DebrisScale = BodyPart.DebrisScaleDefault;
             item.SeverableDebrisCount = default(Int32);
             item.SeverableDebris.Clear();
             item.SeverableExplosion.Clear();
-            item.SeverableDebrisScale = default(Single);
+            item.SeverableDebrisScale = BodyPart.SeverableDebrisScaleDefault;
             item.GorePositioning = default(P3Float);
             item.GoreRotation = default(P3Float);
             item.SeverableImpactData.Clear();
@@ -1890,7 +1896,7 @@ namespace Mutagen.Bethesda.Fallout3
             item.SeverableDecalCount = default(Byte);
             item.ExplodableDecalCount = default(Byte);
             item.Unused = default(UInt16);
-            item.LimbReplacementScale = default(Single);
+            item.LimbReplacementScale = BodyPart.LimbReplacementScaleDefault;
             item.LimbReplacementModel = string.Empty;
             item.GoreTargetBone = string.Empty;
             item.TextureFilesHashes = default;
@@ -3033,7 +3039,7 @@ namespace Mutagen.Bethesda.Fallout3
         #region DamageMult
         private int _DamageMultLocation => _BPNDLocation!.Value.Min;
         private bool _DamageMult_IsSet => _BPNDLocation.HasValue && _BPNDLocation!.Value.Max - _DamageMultLocation + 1 >= 4;
-        public Single DamageMult => _DamageMult_IsSet ? _recordData.Slice(_DamageMultLocation, 4).Float() : default(Single);
+        public Single DamageMult => _DamageMult_IsSet ? _recordData.Slice(_DamageMultLocation, 4).Float() : BodyPart.DamageMultDefault;
         #endregion
         #region Flags
         private int _FlagsLocation => _BPNDLocation!.Value.Min + 0x4;
@@ -3048,12 +3054,12 @@ namespace Mutagen.Bethesda.Fallout3
         #region HealthPercent
         private int _HealthPercentLocation => _BPNDLocation!.Value.Min + 0x6;
         private bool _HealthPercent_IsSet => _BPNDLocation.HasValue && _BPNDLocation!.Value.Max - _HealthPercentLocation + 1 >= 1;
-        public Byte HealthPercent => _HealthPercent_IsSet ? _recordData.Span[_HealthPercentLocation] : default(Byte);
+        public Byte HealthPercent => _HealthPercent_IsSet ? _recordData.Span[_HealthPercentLocation] : BodyPart.HealthPercentDefault;
         #endregion
         #region ActorValue
         private int _ActorValueLocation => _BPNDLocation!.Value.Min + 0x7;
         private bool _ActorValue_IsSet => _BPNDLocation.HasValue && _BPNDLocation!.Value.Max - _ActorValueLocation + 1 >= 1;
-        public ActorValue ActorValue => _ActorValue_IsSet ? EnumBinaryTranslation<ActorValue, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_ActorValueLocation, 0x1)[0], 1) : default(ActorValue);
+        public ActorValue ActorValue => _ActorValue_IsSet ? EnumBinaryTranslation<ActorValue, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_ActorValueLocation, 0x1)[0], 1) : BodyPart.ActorValueDefault;
         #endregion
         #region ToHitChance
         private int _ToHitChanceLocation => _BPNDLocation!.Value.Min + 0x8;
@@ -3088,7 +3094,7 @@ namespace Mutagen.Bethesda.Fallout3
         #region DebrisScale
         private int _DebrisScaleLocation => _BPNDLocation!.Value.Min + 0x18;
         private bool _DebrisScale_IsSet => _BPNDLocation.HasValue && _BPNDLocation!.Value.Max - _DebrisScaleLocation + 1 >= 4;
-        public Single DebrisScale => _DebrisScale_IsSet ? _recordData.Slice(_DebrisScaleLocation, 4).Float() : default(Single);
+        public Single DebrisScale => _DebrisScale_IsSet ? _recordData.Slice(_DebrisScaleLocation, 4).Float() : BodyPart.DebrisScaleDefault;
         #endregion
         #region SeverableDebrisCount
         private int _SeverableDebrisCountLocation => _BPNDLocation!.Value.Min + 0x1C;
@@ -3108,7 +3114,7 @@ namespace Mutagen.Bethesda.Fallout3
         #region SeverableDebrisScale
         private int _SeverableDebrisScaleLocation => _BPNDLocation!.Value.Min + 0x28;
         private bool _SeverableDebrisScale_IsSet => _BPNDLocation.HasValue && _BPNDLocation!.Value.Max - _SeverableDebrisScaleLocation + 1 >= 4;
-        public Single SeverableDebrisScale => _SeverableDebrisScale_IsSet ? _recordData.Slice(_SeverableDebrisScaleLocation, 4).Float() : default(Single);
+        public Single SeverableDebrisScale => _SeverableDebrisScale_IsSet ? _recordData.Slice(_SeverableDebrisScaleLocation, 4).Float() : BodyPart.SeverableDebrisScaleDefault;
         #endregion
         #region GorePositioning
         private int _GorePositioningLocation => _BPNDLocation!.Value.Min + 0x2C;
@@ -3148,7 +3154,7 @@ namespace Mutagen.Bethesda.Fallout3
         #region LimbReplacementScale
         private int _LimbReplacementScaleLocation => _BPNDLocation!.Value.Min + 0x50;
         private bool _LimbReplacementScale_IsSet => _BPNDLocation.HasValue && _BPNDLocation!.Value.Max - _LimbReplacementScaleLocation + 1 >= 4;
-        public Single LimbReplacementScale => _LimbReplacementScale_IsSet ? _recordData.Slice(_LimbReplacementScaleLocation, 4).Float() : default(Single);
+        public Single LimbReplacementScale => _LimbReplacementScale_IsSet ? _recordData.Slice(_LimbReplacementScaleLocation, 4).Float() : BodyPart.LimbReplacementScaleDefault;
         #endregion
         #region LimbReplacementModel
         private int? _LimbReplacementModelLocation;

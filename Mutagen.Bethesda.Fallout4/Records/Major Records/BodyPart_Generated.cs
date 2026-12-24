@@ -100,7 +100,8 @@ namespace Mutagen.Bethesda.Fallout4
         public String VatsTarget { get; set; } = string.Empty;
         #endregion
         #region DamageMult
-        public Single DamageMult { get; set; } = default(Single);
+        public static readonly Single DamageMultDefault = 1;
+        public Single DamageMult { get; set; } = DamageMultDefault;
         #endregion
         #region ExplodableDebris
         private readonly IFormLink<IDebrisGetter> _ExplodableDebris = new FormLink<IDebrisGetter>();
@@ -123,7 +124,8 @@ namespace Mutagen.Bethesda.Fallout4
         IFormLinkGetter<IExplosionGetter> IBodyPartGetter.ExplodableExplosion => this.ExplodableExplosion;
         #endregion
         #region ExplodableDebrisScale
-        public Single ExplodableDebrisScale { get; set; } = default(Single);
+        public static readonly Single ExplodableDebrisScaleDefault = 1;
+        public Single ExplodableDebrisScale { get; set; } = ExplodableDebrisScaleDefault;
         #endregion
         #region SeverableDebris
         private readonly IFormLink<IDebrisGetter> _SeverableDebris = new FormLink<IDebrisGetter>();
@@ -146,7 +148,8 @@ namespace Mutagen.Bethesda.Fallout4
         IFormLinkGetter<IExplosionGetter> IBodyPartGetter.SeverableExplosion => this.SeverableExplosion;
         #endregion
         #region SeverableDebrisScale
-        public Single SeverableDebrisScale { get; set; } = default(Single);
+        public static readonly Single SeverableDebrisScaleDefault = 1;
+        public Single SeverableDebrisScale { get; set; } = SeverableDebrisScaleDefault;
         #endregion
         #region CutMin
         public Single CutMin { get; set; } = default(Single);
@@ -187,7 +190,8 @@ namespace Mutagen.Bethesda.Fallout4
         IFormLinkGetter<IImpactDataSetGetter> IBodyPartGetter.ExplodableImpactData => this.ExplodableImpactData;
         #endregion
         #region ExplodableLimbReplacementScale
-        public Single ExplodableLimbReplacementScale { get; set; } = default(Single);
+        public static readonly Single ExplodableLimbReplacementScaleDefault = 1;
+        public Single ExplodableLimbReplacementScale { get; set; } = ExplodableLimbReplacementScaleDefault;
         #endregion
         #region Flags
         public BodyPart.Flag Flags { get; set; } = default(BodyPart.Flag);
@@ -273,7 +277,8 @@ namespace Mutagen.Bethesda.Fallout4
         IFormLinkGetter<IImpactDataSetGetter> IBodyPartGetter.OnCrippleImpactData => this.OnCrippleImpactData;
         #endregion
         #region OnCrippleDebrisScale
-        public Single OnCrippleDebrisScale { get; set; } = default(Single);
+        public static readonly Single OnCrippleDebrisScaleDefault = 1;
+        public Single OnCrippleDebrisScale { get; set; } = OnCrippleDebrisScaleDefault;
         #endregion
         #region OnCrippleDebrisCount
         public Byte OnCrippleDebrisCount { get; set; } = default(Byte);
@@ -2630,13 +2635,13 @@ namespace Mutagen.Bethesda.Fallout4
             item.Name = default;
             item.PartNode = string.Empty;
             item.VatsTarget = string.Empty;
-            item.DamageMult = default(Single);
+            item.DamageMult = BodyPart.DamageMultDefault;
             item.ExplodableDebris.Clear();
             item.ExplodableExplosion.Clear();
-            item.ExplodableDebrisScale = default(Single);
+            item.ExplodableDebrisScale = BodyPart.ExplodableDebrisScaleDefault;
             item.SeverableDebris.Clear();
             item.SeverableExplosion.Clear();
-            item.SeverableDebrisScale = default(Single);
+            item.SeverableDebrisScale = BodyPart.SeverableDebrisScaleDefault;
             item.CutMin = default(Single);
             item.CutMax = default(Single);
             item.CutRadius = default(Single);
@@ -2645,7 +2650,7 @@ namespace Mutagen.Bethesda.Fallout4
             item.CutTesselation = default(Single);
             item.SeverableImpactData.Clear();
             item.ExplodableImpactData.Clear();
-            item.ExplodableLimbReplacementScale = default(Single);
+            item.ExplodableLimbReplacementScale = BodyPart.ExplodableLimbReplacementScaleDefault;
             item.Flags = default(BodyPart.Flag);
             item.Type = default(BodyPart.PartType);
             item.HealthPercent = default(Byte);
@@ -2662,7 +2667,7 @@ namespace Mutagen.Bethesda.Fallout4
             item.OnCrippleDebris.Clear();
             item.OnCrippleExplosion.Clear();
             item.OnCrippleImpactData.Clear();
-            item.OnCrippleDebrisScale = default(Single);
+            item.OnCrippleDebrisScale = BodyPart.OnCrippleDebrisScaleDefault;
             item.OnCrippleDebrisCount = default(Byte);
             item.OnCrippleDecalCount = default(Byte);
             item.LimbReplacementModel.SetToNull();
@@ -3847,16 +3852,16 @@ namespace Mutagen.Bethesda.Fallout4
                 binaryType: StringBinaryType.NullTerminate);
             ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.TextureFilesHashes,
+                item: item.TextureFilesHashes ?? default(ReadOnlyMemorySlice<Byte>),
                 header: translationParams.ConvertToCustom(RecordTypes.NAM5));
-            StringBinaryTranslation.Instance.WriteNullable(
+            StringBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.HitReactionStart,
+                item: item.HitReactionStart ?? string.Empty,
                 header: translationParams.ConvertToCustom(RecordTypes.ENAM),
                 binaryType: StringBinaryType.NullTerminate);
-            StringBinaryTranslation.Instance.WriteNullable(
+            StringBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.HitReactionEnd,
+                item: item.HitReactionEnd ?? string.Empty,
                 header: translationParams.ConvertToCustom(RecordTypes.FNAM),
                 binaryType: StringBinaryType.NullTerminate);
             FormLinkBinaryTranslation.Instance.WriteNullable(
@@ -4316,7 +4321,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region DamageMult
         private int _DamageMultLocation => _BPNDLocation!.Value.Min;
         private bool _DamageMult_IsSet => _BPNDLocation.HasValue && _BPNDLocation!.Value.Max - _DamageMultLocation + 1 >= 4;
-        public Single DamageMult => _DamageMult_IsSet ? _recordData.Slice(_DamageMultLocation, 4).Float() : default(Single);
+        public Single DamageMult => _DamageMult_IsSet ? _recordData.Slice(_DamageMultLocation, 4).Float() : BodyPart.DamageMultDefault;
         #endregion
         #region ExplodableDebris
         private int _ExplodableDebrisLocation => _BPNDLocation!.Value.Min + 0x4;
@@ -4331,7 +4336,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region ExplodableDebrisScale
         private int _ExplodableDebrisScaleLocation => _BPNDLocation!.Value.Min + 0xC;
         private bool _ExplodableDebrisScale_IsSet => _BPNDLocation.HasValue && _BPNDLocation!.Value.Max - _ExplodableDebrisScaleLocation + 1 >= 4;
-        public Single ExplodableDebrisScale => _ExplodableDebrisScale_IsSet ? _recordData.Slice(_ExplodableDebrisScaleLocation, 4).Float() : default(Single);
+        public Single ExplodableDebrisScale => _ExplodableDebrisScale_IsSet ? _recordData.Slice(_ExplodableDebrisScaleLocation, 4).Float() : BodyPart.ExplodableDebrisScaleDefault;
         #endregion
         #region SeverableDebris
         private int _SeverableDebrisLocation => _BPNDLocation!.Value.Min + 0x10;
@@ -4346,7 +4351,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region SeverableDebrisScale
         private int _SeverableDebrisScaleLocation => _BPNDLocation!.Value.Min + 0x18;
         private bool _SeverableDebrisScale_IsSet => _BPNDLocation.HasValue && _BPNDLocation!.Value.Max - _SeverableDebrisScaleLocation + 1 >= 4;
-        public Single SeverableDebrisScale => _SeverableDebrisScale_IsSet ? _recordData.Slice(_SeverableDebrisScaleLocation, 4).Float() : default(Single);
+        public Single SeverableDebrisScale => _SeverableDebrisScale_IsSet ? _recordData.Slice(_SeverableDebrisScaleLocation, 4).Float() : BodyPart.SeverableDebrisScaleDefault;
         #endregion
         #region CutMin
         private int _CutMinLocation => _BPNDLocation!.Value.Min + 0x1C;
@@ -4391,7 +4396,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region ExplodableLimbReplacementScale
         private int _ExplodableLimbReplacementScaleLocation => _BPNDLocation!.Value.Min + 0x3C;
         private bool _ExplodableLimbReplacementScale_IsSet => _BPNDLocation.HasValue && _BPNDLocation!.Value.Max - _ExplodableLimbReplacementScaleLocation + 1 >= 4;
-        public Single ExplodableLimbReplacementScale => _ExplodableLimbReplacementScale_IsSet ? _recordData.Slice(_ExplodableLimbReplacementScaleLocation, 4).Float() : default(Single);
+        public Single ExplodableLimbReplacementScale => _ExplodableLimbReplacementScale_IsSet ? _recordData.Slice(_ExplodableLimbReplacementScaleLocation, 4).Float() : BodyPart.ExplodableLimbReplacementScaleDefault;
         #endregion
         #region Flags
         private int _FlagsLocation => _BPNDLocation!.Value.Min + 0x40;
@@ -4476,7 +4481,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region OnCrippleDebrisScale
         private int _OnCrippleDebrisScaleLocation => _BPNDLocation!.Value.Min + 0x5F;
         private bool _OnCrippleDebrisScale_IsSet => _BPNDLocation.HasValue && _BPNDLocation!.Value.Max - _OnCrippleDebrisScaleLocation + 1 >= 4;
-        public Single OnCrippleDebrisScale => _OnCrippleDebrisScale_IsSet ? _recordData.Slice(_OnCrippleDebrisScaleLocation, 4).Float() : default(Single);
+        public Single OnCrippleDebrisScale => _OnCrippleDebrisScale_IsSet ? _recordData.Slice(_OnCrippleDebrisScaleLocation, 4).Float() : BodyPart.OnCrippleDebrisScaleDefault;
         #endregion
         #region OnCrippleDebrisCount
         private int _OnCrippleDebrisCountLocation => _BPNDLocation!.Value.Min + 0x63;

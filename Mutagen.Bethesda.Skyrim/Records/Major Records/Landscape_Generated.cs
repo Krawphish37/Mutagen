@@ -63,15 +63,15 @@ namespace Mutagen.Bethesda.Skyrim
         #region VertexNormals
         public static readonly P2Int VertexNormalsFixedSize = new P2Int(33, 33);
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private IArray2d<P3UInt8>? _VertexNormals;
-        public IArray2d<P3UInt8>? VertexNormals
+        private IArray2d<P3Int8>? _VertexNormals;
+        public IArray2d<P3Int8>? VertexNormals
         {
             get => this._VertexNormals;
             set => this._VertexNormals = value;
         }
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyArray2d<P3UInt8>? ILandscapeGetter.VertexNormals => _VertexNormals;
+        IReadOnlyArray2d<P3Int8>? ILandscapeGetter.VertexNormals => _VertexNormals;
         #endregion
 
         #endregion
@@ -978,7 +978,7 @@ namespace Mutagen.Bethesda.Skyrim
         ISkyrimMajorRecordInternal
     {
         new Landscape.Flag? Flags { get; set; }
-        new IArray2d<P3UInt8>? VertexNormals { get; set; }
+        new IArray2d<P3Int8>? VertexNormals { get; set; }
         new LandscapeVertexHeightMap? VertexHeightMap { get; set; }
         new IArray2d<P3UInt8>? VertexColors { get; set; }
         new ExtendedList<BaseLayer> Layers { get; }
@@ -1002,7 +1002,7 @@ namespace Mutagen.Bethesda.Skyrim
     {
         static new ILoquiRegistration StaticRegistration => Landscape_Registration.Instance;
         Landscape.Flag? Flags { get; }
-        IReadOnlyArray2d<P3UInt8>? VertexNormals { get; }
+        IReadOnlyArray2d<P3Int8>? VertexNormals { get; }
         ILandscapeVertexHeightMapGetter? VertexHeightMap { get; }
         IReadOnlyArray2d<P3UInt8>? VertexColors { get; }
         IReadOnlyList<IBaseLayerGetter> Layers { get; }
@@ -2129,16 +2129,14 @@ namespace Mutagen.Bethesda.Skyrim
                 item: item,
                 writer: writer,
                 translationParams: translationParams);
-            EnumBinaryTranslation<Landscape.Flag, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer,
-                item.Flags,
-                length: 4,
-                header: translationParams.ConvertToCustom(RecordTypes.DATA));
-            Mutagen.Bethesda.Plugins.Binary.Translations.Array2dBinaryTranslation<P3UInt8>.Instance.Write(
+            LandscapeBinaryWriteTranslation.WriteBinaryFlags(
+                writer: writer,
+                item: item);
+            Mutagen.Bethesda.Plugins.Binary.Translations.Array2dBinaryTranslation<P3Int8>.Instance.Write(
                 writer: writer,
                 items: item.VertexNormals,
                 recordType: translationParams.ConvertToCustom(RecordTypes.VNML),
-                transl: P3UInt8BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write);
+                transl: P3Int8BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write);
             if (item.VertexHeightMap is {} VertexHeightMapItem)
             {
                 ((LandscapeVertexHeightMapBinaryWriteTranslation)((IBinaryItem)VertexHeightMapItem).BinaryWriteTranslator).Write(
@@ -2172,6 +2170,19 @@ namespace Mutagen.Bethesda.Skyrim
                         writer: subWriter,
                         item: subItem);
                 });
+        }
+
+        public static partial void WriteBinaryFlagsCustom(
+            MutagenWriter writer,
+            ILandscapeGetter item);
+
+        public static void WriteBinaryFlags(
+            MutagenWriter writer,
+            ILandscapeGetter item)
+        {
+            WriteBinaryFlagsCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -2242,11 +2253,11 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 case RecordTypeInts.DATA:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flags");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Flags = EnumBinaryTranslation<Landscape.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: frame,
-                        length: contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Flags");
+                    LandscapeBinaryCreateTranslation.FillBinaryFlagsCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Landscape_FieldIndex.Flags;
                 }
@@ -2255,10 +2266,10 @@ namespace Mutagen.Bethesda.Skyrim
                     if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "VertexNormals");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.VertexNormals = 
-                        Mutagen.Bethesda.Plugins.Binary.Translations.Array2dBinaryTranslation<P3UInt8>.Instance.Parse(
+                        Mutagen.Bethesda.Plugins.Binary.Translations.Array2dBinaryTranslation<P3Int8>.Instance.Parse(
                             reader: frame,
                             size: Landscape.VertexNormalsFixedSize,
-                            transl: P3UInt8BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse)
+                            transl: P3Int8BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse)
                         ;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Landscape_FieldIndex.VertexNormals;
@@ -2339,6 +2350,11 @@ namespace Mutagen.Bethesda.Skyrim
             }
         }
 
+        public static partial void FillBinaryFlagsCustom(
+            MutagenFrame frame,
+            ILandscapeInternal item,
+            PreviousParse lastParsed);
+
     }
 
 }
@@ -2390,7 +2406,7 @@ namespace Mutagen.Bethesda.Skyrim
         private int? _FlagsLocation;
         public Landscape.Flag? Flags => EnumBinaryTranslation<Landscape.Flag, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_FlagsLocation, _recordData, _package, 4);
         #endregion
-        public IReadOnlyArray2d<P3UInt8>? VertexNormals { get; private set; }
+        public IReadOnlyArray2d<P3Int8>? VertexNormals { get; private set; }
         #region VertexHeightMap
         private RangeInt32? _VertexHeightMapLocation;
         public ILandscapeVertexHeightMapGetter? VertexHeightMap => _VertexHeightMapLocation.HasValue ? LandscapeVertexHeightMapBinaryOverlay.LandscapeVertexHeightMapFactory(_recordData.Slice(_VertexHeightMapLocation!.Value.Min), _package) : default;
@@ -2475,12 +2491,12 @@ namespace Mutagen.Bethesda.Skyrim
                 case RecordTypeInts.VNML:
                 {
                     var subMeta = stream.ReadSubrecordHeader();
-                    this.VertexNormals = BinaryOverlayArray2d.Factory<P3UInt8>(
+                    this.VertexNormals = BinaryOverlayArray2d.Factory<P3Int8>(
                         mem: stream.RemainingMemory.Slice(0, subMeta.ContentLength),
                         package: _package,
                         itemLength: 3,
                         size: Landscape.VertexNormalsFixedSize,
-                        getter: (s, p) => P3UInt8BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(s));
+                        getter: (s, p) => P3Int8BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Read(s));
                     return (int)Landscape_FieldIndex.VertexNormals;
                 }
                 case RecordTypeInts.VHGT:

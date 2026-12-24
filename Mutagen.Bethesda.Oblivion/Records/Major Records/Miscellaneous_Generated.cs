@@ -1011,6 +1011,7 @@ namespace Mutagen.Bethesda.Oblivion
         {
             base.RemapLinks(obj, mapping);
             obj.Script.Relink(mapping);
+            obj.Data?.RemapLinks(mapping);
         }
         
         #endregion
@@ -1327,6 +1328,13 @@ namespace Mutagen.Bethesda.Oblivion
             if (FormLinkInformation.TryFactory(obj.Script, out var ScriptInfo))
             {
                 yield return ScriptInfo;
+            }
+            if (obj.Data is {} DataItems)
+            {
+                foreach (var item in DataItems.EnumerateFormLinks(iterateNestedRecords))
+                {
+                    yield return item;
+                }
             }
             yield break;
         }
@@ -1698,13 +1706,22 @@ namespace Mutagen.Bethesda.Oblivion
                 writer: writer,
                 item: item.Script,
                 header: translationParams.ConvertToCustom(RecordTypes.SCRI));
-            if (item.Data is {} DataItem)
-            {
-                ((MiscellaneousDataBinaryWriteTranslation)((IBinaryItem)DataItem).BinaryWriteTranslator).Write(
-                    item: DataItem,
-                    writer: writer,
-                    translationParams: translationParams);
-            }
+            MiscellaneousBinaryWriteTranslation.WriteBinaryData(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryDataCustom(
+            MutagenWriter writer,
+            IMiscellaneousGetter item);
+
+        public static void WriteBinaryData(
+            MutagenWriter writer,
+            IMiscellaneousGetter item)
+        {
+            WriteBinaryDataCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -1814,8 +1831,11 @@ namespace Mutagen.Bethesda.Oblivion
                 }
                 case RecordTypeInts.DATA:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Data");
-                    item.Data = Mutagen.Bethesda.Oblivion.MiscellaneousData.CreateFromBinary(frame: frame);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Data");
+                    MiscellaneousBinaryCreateTranslation.FillBinaryDataCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Miscellaneous_FieldIndex.Data;
                 }
@@ -1830,6 +1850,11 @@ namespace Mutagen.Bethesda.Oblivion
                         translationParams: translationParams.WithNoConverter());
             }
         }
+
+        public static partial void FillBinaryDataCustom(
+            MutagenFrame frame,
+            IMiscellaneousInternal item,
+            PreviousParse lastParsed);
 
     }
 
@@ -1896,8 +1921,12 @@ namespace Mutagen.Bethesda.Oblivion
         public IFormLinkNullableGetter<IScriptGetter> Script => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IScriptGetter>(_package, _recordData, _ScriptLocation);
         #endregion
         #region Data
-        private RangeInt32? _DataLocation;
-        public IMiscellaneousDataGetter? Data => _DataLocation.HasValue ? MiscellaneousDataBinaryOverlay.MiscellaneousDataFactory(_recordData.Slice(_DataLocation!.Value.Min), _package) : default;
+        partial void DataCustomParse(
+            OverlayStream stream,
+            int finalPos,
+            int offset);
+        public partial IMiscellaneousDataGetter? GetDataCustom();
+        public IMiscellaneousDataGetter? Data => GetDataCustom();
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -1993,7 +2022,10 @@ namespace Mutagen.Bethesda.Oblivion
                 }
                 case RecordTypeInts.DATA:
                 {
-                    _DataLocation = new RangeInt32((stream.Position - offset), finalPos - offset);
+                    DataCustomParse(
+                        stream,
+                        finalPos,
+                        offset);
                     return (int)Miscellaneous_FieldIndex.Data;
                 }
                 default:

@@ -95,9 +95,9 @@ namespace Mutagen.Bethesda.Starfield
         }
         #endregion
         #endregion
-        #region AddonIndex
-        public static readonly Int16 AddonIndexDefault = -1;
-        public Int16 AddonIndex { get; set; } = AddonIndexDefault;
+        #region ParentTemplateIndex
+        public static readonly Int16 ParentTemplateIndexDefault = -1;
+        public Int16 ParentTemplateIndex { get; set; } = ParentTemplateIndexDefault;
         #endregion
         #region LevelMin
         public UInt16 LevelMin { get; set; } = default(UInt16);
@@ -278,7 +278,7 @@ namespace Mutagen.Bethesda.Starfield
         /// Aspects: INamed, INamedRequired, ITranslatedNamed, ITranslatedNamedRequired
         /// </summary>
         new TranslatedString? Name { get; set; }
-        new Int16 AddonIndex { get; set; }
+        new Int16 ParentTemplateIndex { get; set; }
         new UInt16 LevelMin { get; set; }
         new UInt16 LevelMax { get; set; }
         new Boolean Default { get; set; }
@@ -318,7 +318,7 @@ namespace Mutagen.Bethesda.Starfield
         /// </summary>
         ITranslatedStringGetter? Name { get; }
         #endregion
-        Int16 AddonIndex { get; }
+        Int16 ParentTemplateIndex { get; }
         UInt16 LevelMin { get; }
         UInt16 LevelMax { get; }
         Boolean Default { get; }
@@ -527,7 +527,7 @@ namespace Mutagen.Bethesda.Starfield
     {
         IsEditorOnly = 0,
         Name = 1,
-        AddonIndex = 2,
+        ParentTemplateIndex = 2,
         LevelMin = 3,
         LevelMax = 4,
         Default = 5,
@@ -633,7 +633,7 @@ namespace Mutagen.Bethesda.Starfield
             ClearPartial();
             item.IsEditorOnly = default(Boolean);
             item.Name = default;
-            item.AddonIndex = ObjectTemplate<T>.AddonIndexDefault;
+            item.ParentTemplateIndex = ObjectTemplate<T>.ParentTemplateIndexDefault;
             item.LevelMin = default(UInt16);
             item.LevelMax = default(UInt16);
             item.Default = default(Boolean);
@@ -698,7 +698,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             ret.IsEditorOnly = item.IsEditorOnly == rhs.IsEditorOnly;
             ret.Name = object.Equals(item.Name, rhs.Name);
-            ret.AddonIndex = item.AddonIndex == rhs.AddonIndex;
+            ret.ParentTemplateIndex = item.ParentTemplateIndex == rhs.ParentTemplateIndex;
             ret.LevelMin = item.LevelMin == rhs.LevelMin;
             ret.LevelMax = item.LevelMax == rhs.LevelMax;
             ret.Default = item.Default == rhs.Default;
@@ -769,9 +769,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(NameItem, "Name");
             }
-            if (printMask?.AddonIndex ?? true)
+            if (printMask?.ParentTemplateIndex ?? true)
             {
-                sb.AppendItem(item.AddonIndex, "AddonIndex");
+                sb.AppendItem(item.ParentTemplateIndex, "ParentTemplateIndex");
             }
             if (printMask?.LevelMin ?? true)
             {
@@ -852,9 +852,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!object.Equals(lhs.Name, rhs.Name)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)ObjectTemplate_FieldIndex.AddonIndex) ?? true))
+            if ((equalsMask?.GetShouldTranslate((int)ObjectTemplate_FieldIndex.ParentTemplateIndex) ?? true))
             {
-                if (lhs.AddonIndex != rhs.AddonIndex) return false;
+                if (lhs.ParentTemplateIndex != rhs.ParentTemplateIndex) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)ObjectTemplate_FieldIndex.LevelMin) ?? true))
             {
@@ -899,7 +899,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 hash.Add(Nameitem);
             }
-            hash.Add(item.AddonIndex);
+            hash.Add(item.ParentTemplateIndex);
             hash.Add(item.LevelMin);
             hash.Add(item.LevelMax);
             hash.Add(item.Default);
@@ -972,9 +972,9 @@ namespace Mutagen.Bethesda.Starfield
             {
                 item.Name = rhs.Name?.DeepCopy();
             }
-            if ((copyMask?.GetShouldTranslate((int)ObjectTemplate_FieldIndex.AddonIndex) ?? true))
+            if ((copyMask?.GetShouldTranslate((int)ObjectTemplate_FieldIndex.ParentTemplateIndex) ?? true))
             {
-                item.AddonIndex = rhs.AddonIndex;
+                item.ParentTemplateIndex = rhs.ParentTemplateIndex;
             }
             if ((copyMask?.GetShouldTranslate((int)ObjectTemplate_FieldIndex.LevelMin) ?? true))
             {
@@ -1287,7 +1287,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.OBTS:
                 {
-                    if (lastParsed.ShortCircuit((int)ObjectTemplate_FieldIndex.AddonIndex, translationParams)) return ParseResult.Stop;
+                    if (lastParsed.ShortCircuit((int)ObjectTemplate_FieldIndex.ParentTemplateIndex, translationParams)) return ParseResult.Stop;
                     if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "OBTSLogic");
                     return ObjectTemplateBinaryCreateTranslation<T>.FillBinaryOBTSLogicCustom(
                         frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
@@ -1470,7 +1470,7 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.OBTS:
                 {
-                    if (lastParsed.ShortCircuit((int)ObjectTemplate_FieldIndex.AddonIndex, translationParams)) return ParseResult.Stop;
+                    if (lastParsed.ShortCircuit((int)ObjectTemplate_FieldIndex.ParentTemplateIndex, translationParams)) return ParseResult.Stop;
                     return OBTSLogicCustomParse(
                         stream,
                         offset,
@@ -1530,7 +1530,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.IsEditorOnly = initialValue;
                 this.Name = initialValue;
-                this.AddonIndex = initialValue;
+                this.ParentTemplateIndex = initialValue;
                 this.LevelMin = initialValue;
                 this.LevelMax = initialValue;
                 this.Default = initialValue;
@@ -1544,7 +1544,7 @@ namespace Mutagen.Bethesda.Starfield
             public Mask(
                 TItem IsEditorOnly,
                 TItem Name,
-                TItem AddonIndex,
+                TItem ParentTemplateIndex,
                 TItem LevelMin,
                 TItem LevelMax,
                 TItem Default,
@@ -1556,7 +1556,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.IsEditorOnly = IsEditorOnly;
                 this.Name = Name;
-                this.AddonIndex = AddonIndex;
+                this.ParentTemplateIndex = ParentTemplateIndex;
                 this.LevelMin = LevelMin;
                 this.LevelMax = LevelMax;
                 this.Default = Default;
@@ -1578,7 +1578,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Members
             public TItem IsEditorOnly;
             public TItem Name;
-            public TItem AddonIndex;
+            public TItem ParentTemplateIndex;
             public TItem LevelMin;
             public TItem LevelMax;
             public TItem Default;
@@ -1601,7 +1601,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (rhs == null) return false;
                 if (!object.Equals(this.IsEditorOnly, rhs.IsEditorOnly)) return false;
                 if (!object.Equals(this.Name, rhs.Name)) return false;
-                if (!object.Equals(this.AddonIndex, rhs.AddonIndex)) return false;
+                if (!object.Equals(this.ParentTemplateIndex, rhs.ParentTemplateIndex)) return false;
                 if (!object.Equals(this.LevelMin, rhs.LevelMin)) return false;
                 if (!object.Equals(this.LevelMax, rhs.LevelMax)) return false;
                 if (!object.Equals(this.Default, rhs.Default)) return false;
@@ -1617,7 +1617,7 @@ namespace Mutagen.Bethesda.Starfield
                 var hash = new HashCode();
                 hash.Add(this.IsEditorOnly);
                 hash.Add(this.Name);
-                hash.Add(this.AddonIndex);
+                hash.Add(this.ParentTemplateIndex);
                 hash.Add(this.LevelMin);
                 hash.Add(this.LevelMax);
                 hash.Add(this.Default);
@@ -1636,7 +1636,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!eval(this.IsEditorOnly)) return false;
                 if (!eval(this.Name)) return false;
-                if (!eval(this.AddonIndex)) return false;
+                if (!eval(this.ParentTemplateIndex)) return false;
                 if (!eval(this.LevelMin)) return false;
                 if (!eval(this.LevelMax)) return false;
                 if (!eval(this.Default)) return false;
@@ -1686,7 +1686,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (eval(this.IsEditorOnly)) return true;
                 if (eval(this.Name)) return true;
-                if (eval(this.AddonIndex)) return true;
+                if (eval(this.ParentTemplateIndex)) return true;
                 if (eval(this.LevelMin)) return true;
                 if (eval(this.LevelMax)) return true;
                 if (eval(this.Default)) return true;
@@ -1743,7 +1743,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 obj.IsEditorOnly = eval(this.IsEditorOnly);
                 obj.Name = eval(this.Name);
-                obj.AddonIndex = eval(this.AddonIndex);
+                obj.ParentTemplateIndex = eval(this.ParentTemplateIndex);
                 obj.LevelMin = eval(this.LevelMin);
                 obj.LevelMax = eval(this.LevelMax);
                 obj.Default = eval(this.Default);
@@ -1819,9 +1819,9 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         sb.AppendItem(Name, "Name");
                     }
-                    if (printMask?.AddonIndex ?? true)
+                    if (printMask?.ParentTemplateIndex ?? true)
                     {
-                        sb.AppendItem(AddonIndex, "AddonIndex");
+                        sb.AppendItem(ParentTemplateIndex, "ParentTemplateIndex");
                     }
                     if (printMask?.LevelMin ?? true)
                     {
@@ -1928,7 +1928,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             public Exception? IsEditorOnly;
             public Exception? Name;
-            public Exception? AddonIndex;
+            public Exception? ParentTemplateIndex;
             public Exception? LevelMin;
             public Exception? LevelMax;
             public Exception? Default;
@@ -1949,8 +1949,8 @@ namespace Mutagen.Bethesda.Starfield
                         return IsEditorOnly;
                     case ObjectTemplate_FieldIndex.Name:
                         return Name;
-                    case ObjectTemplate_FieldIndex.AddonIndex:
-                        return AddonIndex;
+                    case ObjectTemplate_FieldIndex.ParentTemplateIndex:
+                        return ParentTemplateIndex;
                     case ObjectTemplate_FieldIndex.LevelMin:
                         return LevelMin;
                     case ObjectTemplate_FieldIndex.LevelMax:
@@ -1983,8 +1983,8 @@ namespace Mutagen.Bethesda.Starfield
                     case ObjectTemplate_FieldIndex.Name:
                         this.Name = ex;
                         break;
-                    case ObjectTemplate_FieldIndex.AddonIndex:
-                        this.AddonIndex = ex;
+                    case ObjectTemplate_FieldIndex.ParentTemplateIndex:
+                        this.ParentTemplateIndex = ex;
                         break;
                     case ObjectTemplate_FieldIndex.LevelMin:
                         this.LevelMin = ex;
@@ -2026,8 +2026,8 @@ namespace Mutagen.Bethesda.Starfield
                     case ObjectTemplate_FieldIndex.Name:
                         this.Name = (Exception?)obj;
                         break;
-                    case ObjectTemplate_FieldIndex.AddonIndex:
-                        this.AddonIndex = (Exception?)obj;
+                    case ObjectTemplate_FieldIndex.ParentTemplateIndex:
+                        this.ParentTemplateIndex = (Exception?)obj;
                         break;
                     case ObjectTemplate_FieldIndex.LevelMin:
                         this.LevelMin = (Exception?)obj;
@@ -2063,7 +2063,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Overall != null) return true;
                 if (IsEditorOnly != null) return true;
                 if (Name != null) return true;
-                if (AddonIndex != null) return true;
+                if (ParentTemplateIndex != null) return true;
                 if (LevelMin != null) return true;
                 if (LevelMax != null) return true;
                 if (Default != null) return true;
@@ -2104,7 +2104,7 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Name, "Name");
                 }
                 {
-                    sb.AppendItem(AddonIndex, "AddonIndex");
+                    sb.AppendItem(ParentTemplateIndex, "ParentTemplateIndex");
                 }
                 {
                     sb.AppendItem(LevelMin, "LevelMin");
@@ -2187,7 +2187,7 @@ namespace Mutagen.Bethesda.Starfield
                 var ret = new ErrorMask();
                 ret.IsEditorOnly = this.IsEditorOnly.Combine(rhs.IsEditorOnly);
                 ret.Name = this.Name.Combine(rhs.Name);
-                ret.AddonIndex = this.AddonIndex.Combine(rhs.AddonIndex);
+                ret.ParentTemplateIndex = this.ParentTemplateIndex.Combine(rhs.ParentTemplateIndex);
                 ret.LevelMin = this.LevelMin.Combine(rhs.LevelMin);
                 ret.LevelMax = this.LevelMax.Combine(rhs.LevelMax);
                 ret.Default = this.Default.Combine(rhs.Default);
@@ -2221,7 +2221,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool OnOverall;
             public bool IsEditorOnly;
             public bool Name;
-            public bool AddonIndex;
+            public bool ParentTemplateIndex;
             public bool LevelMin;
             public bool LevelMax;
             public bool Default;
@@ -2241,7 +2241,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.OnOverall = onOverall;
                 this.IsEditorOnly = defaultOn;
                 this.Name = defaultOn;
-                this.AddonIndex = defaultOn;
+                this.ParentTemplateIndex = defaultOn;
                 this.LevelMin = defaultOn;
                 this.LevelMax = defaultOn;
                 this.Default = defaultOn;
@@ -2265,7 +2265,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 ret.Add((IsEditorOnly, null));
                 ret.Add((Name, null));
-                ret.Add((AddonIndex, null));
+                ret.Add((ParentTemplateIndex, null));
                 ret.Add((LevelMin, null));
                 ret.Add((LevelMax, null));
                 ret.Add((Default, null));
