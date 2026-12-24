@@ -92,11 +92,13 @@
     <Fields>
       <!-- An entry begins with its QSDT: by the game's code, the text of one without goes to the entry before it, even one of
            another stage. It is on all 66,096 installed entries -->
-      <Enum name="Flags" enumName="QuestLogEntry.Flag" byteLength="1" recordType="QSDT" writeIfNull="true" />
+      <Enum name="Flags" enumName="QuestLogEntry.Flag" byteLength="1" recordType="QSDT" binary="Custom" binaryOverlay="Normal" />
       <RefList name="Conditions" refName="Condition" />
       <String name="Note" recordType="NAM2" />
       <String name="Entry" recordType="CNAM" translated="DL" />
-      <FormLink name="NextQuest" refName="Quest" recordType="NAM0" />
+      <!-- Written right behind the flags (QuestLogEntry.cs), where the game's code looks for it. No installed entry has one. It is read wherever it stands in the entry: Mutagen wrote it behind the text before -->
+      <CustomLogic name="NextQuestParse" recordType="NAM0" />
+      <FormLink name="NextQuest" refName="Quest" recordType="NAM0" binary="NoGeneration" nullable="True" />
     </Fields>
   </Object>
   <Object name="QuestObjective" objType="Subrecord">
