@@ -7,7 +7,7 @@
       <String name="ContextNotes" recordType="NLDT" />
       <String name="Abbreviation" recordType="ANAM" translated="Normal" />
       <Float name="DefaultValue" recordType="NAM0" />
-      <Enum name="Flags" enumName="ActorValueInformation.Flag" recordType="AVFL" byteLength="4" />
+      <Enum name="Flags" enumName="ActorValueInformation.Flag" recordType="AVFL" byteLength="4" writeAs="FlagsToWrite" />
       <Enum name="Type" enumName="ActorValueInformation.Types" recordType="NAM1" byteLength="4" />
       <Float name="Min" recordType="NAM2" />
       <Float name="Max" recordType="NAM3" />
