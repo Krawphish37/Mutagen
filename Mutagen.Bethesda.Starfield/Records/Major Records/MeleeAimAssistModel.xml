@@ -4,8 +4,10 @@
     <Fields>
       <Data recordType="SNAM" >
         <Fields>
-          <Float name="OuterConeAngleDegrees" />
+          <!-- The inner cone first, as in AimAssistModel. The only record of the type, 1E810B:Starfield.esm (MeleeBase_AA), has 180 here and
+               225 behind it, and an inner cone isn't wider than the outer one. All 7 aim assist models have 12, then 32 (27B5A1:Starfield.esm) -->
           <Float name="InnerConeAngleDegrees" />
+          <Float name="OuterConeAngleDegrees" />
           <Float name="SteeringDegreesPerSec" />
           <Float name="SnapSteeringMultiplierOuterRing" />
           <Float name="SnapSteeringMultiplierInnerRing" />
