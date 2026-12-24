@@ -11,26 +11,33 @@ internal sealed class Array2dBinaryTranslation<T>
 {
     public static readonly Array2dBinaryTranslation<T> Instance = new();
 
+    /// <summary>
+    /// The place of an array's item by its turn in the file, which has them row by row (X runs first) or column by column (Y runs first)
+    /// </summary>
+    private static P2Int Place(int turn, int width, int height, bool columnsFirst)
+    {
+        return columnsFirst ? new P2Int(turn / height, turn % height) : new P2Int(turn % width, turn / width);
+    }
+
     public IArray2d<T> Parse<TReader>(
         TReader reader,
         P2Int size,
-        BinarySubParseDelegate<TReader, T> transl)
+        BinarySubParseDelegate<TReader, T> transl,
+        bool columnsFirst = false)
         where TReader : IMutagenReadStream
     {
         var ret = new Array2d<T>(size, default!);
-        for (int y = 0; y < size.Y; y++)
+        for (int i = 0; i < size.X * size.Y; i++)
         {
-            for (int x = 0; x < size.X; x++)
+            var place = Place(i, size.X, size.Y, columnsFirst);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Item(reader, $"{place.X},{place.Y}");
+            if (!transl(reader, out var item))
             {
-                if (ValuePositionRecorder.On) ValuePositionRecorder.Item(reader, $"{x},{y}");
-                if (!transl(reader, out var item))
-                {
-                    throw new DataException("Expected to parse item");
-                }
-                if (ValuePositionRecorder.On) ValuePositionRecorder.End(reader);
-
-                ret[x, y] = item;
+                throw new DataException("Expected to parse item");
             }
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(reader);
+
+            ret[place] = item;
         }
 
         return ret;
@@ -40,22 +47,21 @@ internal sealed class Array2dBinaryTranslation<T>
         MutagenFrame reader,
         P2Int size,
         BinaryMasterParseDelegate<T> transl,
-        TypedParseParams translationParams = default)
+        TypedParseParams translationParams = default,
+        bool columnsFirst = false)
     {
         var ret = new Array2d<T>(size, default!);
-        for (int y = 0; y < size.Y; y++)
+        for (int i = 0; i < size.X * size.Y; i++)
         {
-            for (int x = 0; x < size.X; x++)
+            var place = Place(i, size.X, size.Y, columnsFirst);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Item(reader, $"{place.X},{place.Y}");
+            if (!transl(reader, out var item, translationParams))
             {
-                if (ValuePositionRecorder.On) ValuePositionRecorder.Item(reader, $"{x},{y}");
-                if (!transl(reader, out var item, translationParams))
-                {
-                    throw new DataException("Expected to parse item");
-                }
-                if (ValuePositionRecorder.On) ValuePositionRecorder.End(reader);
-
-                ret[x, y] = item;
+                throw new DataException("Expected to parse item");
             }
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(reader);
+
+            ret[place] = item;
         }
 
         return ret;
@@ -65,19 +71,17 @@ internal sealed class Array2dBinaryTranslation<T>
         MutagenWriter writer,
         IReadOnlyArray2d<T>? items,
         RecordType recordType,
-        BinarySubWriteDelegate<MutagenWriter, T> transl)
+        BinarySubWriteDelegate<MutagenWriter, T> transl,
+        bool columnsFirst = false)
     {
         if (items == null) return;
         try
         {
             using (HeaderExport.Subrecord(writer, recordType))
             {
-                for (int y = 0; y < items.Height; y++)
+                for (int i = 0; i < items.Width * items.Height; i++)
                 {
-                    for (int x = 0; x < items.Width; x++)
-                    {
-                        transl(writer, items[x, y]);
-                    }
+                    transl(writer, items[Place(i, items.Width, items.Height, columnsFirst)]);
                 }
             }
         }
@@ -93,19 +97,17 @@ internal sealed class Array2dBinaryTranslation<T>
         IReadOnlyArray2d<T>? items,
         RecordType recordType,
         BinaryMasterWriteDelegate<T> transl, 
-        TypedWriteParams translationParams = default)
+        TypedWriteParams translationParams = default,
+        bool columnsFirst = false)
     {
         if (items == null) return;
         try
         {
             using (HeaderExport.Subrecord(writer, recordType))
             {
-                for (int y = 0; y < items.Height; y++)
+                for (int i = 0; i < items.Width * items.Height; i++)
                 {
-                    for (int x = 0; x < items.Width; x++)
-                    {
-                        transl(writer, items[x, y], translationParams);
-                    }
+                    transl(writer, items[Place(i, items.Width, items.Height, columnsFirst)], translationParams);
                 }
             }
         }
@@ -119,14 +121,12 @@ internal sealed class Array2dBinaryTranslation<T>
     public void Write(
         MutagenWriter writer,
         IReadOnlyArray2d<T> items,
-        BinarySubWriteDelegate<MutagenWriter, T> transl)
+        BinarySubWriteDelegate<MutagenWriter, T> transl,
+        bool columnsFirst = false)
     {
-        for (int y = 0; y < items.Height; y++)
+        for (int i = 0; i < items.Width * items.Height; i++)
         {
-            for (int x = 0; x < items.Width; x++)
-            {
-                transl(writer, items[x, y]);
-            }
+            transl(writer, items[Place(i, items.Width, items.Height, columnsFirst)]);
         }
     }
 }

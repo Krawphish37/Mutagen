@@ -139,7 +139,10 @@
   <Object name="CellMaxHeightData" recordType="MHDT" objType="Subrecord">
     <Fields>
       <Float name="Offset" />
-      <Array2d name="HeightMap" fixedWidth="32" fixedHeight="32">
+      <!-- Column by column, south to north, the west edge first: [x, y] is the square of 128 x 128 units whose southwest corner lies x * 128 east and
+           y * 128 north of the cell's; its highest point is byte * 128 + Offset. Held against the ground of the same cell (LAND, VHGT): of 307,200
+           squares in Fallout4.esm none lies more than one step below it, read row by row 41,101 -->
+      <Array2d name="HeightMap" fixedWidth="32" fixedHeight="32" columnsFirst="true">
         <UInt8 />
       </Array2d>
     </Fields>

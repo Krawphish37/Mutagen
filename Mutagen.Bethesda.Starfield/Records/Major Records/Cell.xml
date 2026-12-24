@@ -151,7 +151,10 @@
   <Object name="CellMaxHeightData" recordType="MHDT" objType="Subrecord">
     <Fields>
       <Float name="Offset" />
-      <Array2d name="HeightMap" fixedWidth="50" fixedHeight="50">
+      <!-- Column by column, south to north, the west edge first: [x, y] is the square of 2 x 2 m whose southwest corner lies x * 2 m east and y * 2 m
+           north of the cell's; its highest point is byte * 2 + Offset. On NAEmbassyDistrict (014CB7:Starfield.esm) the squares of the towers hold the
+           high objects only when it is read so -->
+      <Array2d name="HeightMap" fixedWidth="50" fixedHeight="50" columnsFirst="true">
         <UInt8 />
       </Array2d>
     </Fields>

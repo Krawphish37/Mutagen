@@ -5,14 +5,16 @@ namespace Mutagen.Bethesda.Plugins.Binary.Overlay;
 
 internal static class BinaryOverlayArray2d
 {
+    /// <param name="columnsFirst">Whether the file has the array column by column, Y running first. Else row by row</param>
     public static IReadOnlyArray2d<T> Factory<T>(
         ReadOnlyMemorySlice<byte> mem,
         BinaryOverlayFactoryPackage package,
         int itemLength,
         P2Int size,
-        PluginBinaryOverlay.SpanFactory<T> getter)
+        PluginBinaryOverlay.SpanFactory<T> getter,
+        bool columnsFirst = false)
     {
-        return new BinaryOverlayArray2dTypical<T>(mem, package, itemLength, size, getter);
+        return new BinaryOverlayArray2dTypical<T>(mem, package, itemLength, size, getter, columnsFirst);
     }
 
     private sealed class BinaryOverlayArray2dTypical<T> : IReadOnlyArray2d<T>
@@ -21,6 +23,7 @@ internal static class BinaryOverlayArray2d
         private readonly BinaryOverlayFactoryPackage _package;
         private readonly int _itemLength;
         private readonly PluginBinaryOverlay.SpanFactory<T> _getter;
+        private readonly bool _columnsFirst;
 
         public int Width { get; }
         public int Height { get; }
@@ -30,12 +33,14 @@ internal static class BinaryOverlayArray2d
             BinaryOverlayFactoryPackage package,
             int itemLength,
             P2Int size,
-            PluginBinaryOverlay.SpanFactory<T> getter)
+            PluginBinaryOverlay.SpanFactory<T> getter,
+            bool columnsFirst)
         {
             _mem = mem;
             _package = package;
             _itemLength = itemLength;
             _getter = getter;
+            _columnsFirst = columnsFirst;
             Width = size.X;
             Height = size.Y;
         }
@@ -44,7 +49,7 @@ internal static class BinaryOverlayArray2d
         {
             get
             {
-                var loc = (Width * yIndex + xIndex) * _itemLength;
+                var loc = (_columnsFirst ? Height * xIndex + yIndex : Width * yIndex + xIndex) * _itemLength;
                 return _getter(_mem.Slice(loc), _package);
             }
         }

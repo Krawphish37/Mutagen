@@ -1,9 +1,11 @@
+using System.Xml.Linq;
 using Loqui.Generation;
 using Mutagen.Bethesda.Generation.Fields;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
+using Noggog;
 using Noggog.StructuredStrings;
 using Noggog.StructuredStrings.CSharp;
 
@@ -11,6 +13,20 @@ namespace Mutagen.Bethesda.Generation.Modules.Binary;
 
 public class Array2dBinaryTranslationGeneration : BinaryTranslationGeneration
 {
+    private const string ColumnsFirstKey = "ColumnsFirst";
+
+    public override void Load(ObjectGeneration obj, TypeGeneration field, XElement node)
+    {
+        base.Load(obj, field, node);
+        field.CustomData[ColumnsFirstKey] = node.GetAttribute<bool>("columnsFirst", false);
+    }
+
+    /// <summary>Whether the file has the array column by column (columnsFirst="true"): Y runs first, then X. Else row by row</summary>
+    private static bool IsColumnsFirst(TypeGeneration typeGen)
+    {
+        return typeGen.CustomData.TryGetValue(ColumnsFirstKey, out var columnsFirst) && (bool)columnsFirst;
+    }
+
     public override async Task<int?> ExpectedLength(ObjectGeneration objGen, TypeGeneration typeGen)
     {
         Array2dType arr2d = typeGen as Array2dType;
@@ -51,6 +67,10 @@ public class Array2dBinaryTranslationGeneration : BinaryTranslationGeneration
             if (data.RecordType != null)
             {
                 args.Add($"recordType: translationParams.ConvertToCustom({objGen.RecordTypeHeaderName(data.RecordType.Value)})");
+            }
+            if (IsColumnsFirst(arr2d))
+            {
+                args.Add("columnsFirst: true");
             }
             if (allowDirectWrite)
             {
@@ -135,6 +155,10 @@ public class Array2dBinaryTranslationGeneration : BinaryTranslationGeneration
             {
                 args.Add($"reader: {Module.ReaderMemberName}");
                 args.Add($"size: {objGen.Name}.{typeGen.Name}FixedSize");
+                if (IsColumnsFirst(arr2d))
+                {
+                    args.Add("columnsFirst: true");
+                }
                 if (needsRecordConv)
                 {
                     args.AddPassArg($"translationParams");
@@ -367,6 +391,10 @@ public class Array2dBinaryTranslationGeneration : BinaryTranslationGeneration
                 args.Add($"itemLength: {subLen.Value}");
                 args.Add($"size: {objGen.Name}.{typeGen.Name}FixedSize");
                 args.Add($"getter: (s, p) => {subGen.GenerateForTypicalWrapper(objGen, arr2d.SubTypeGeneration, "s", "p")}");
+                if (IsColumnsFirst(arr2d))
+                {
+                    args.Add("columnsFirst: true");
+                }
             }
         }
     }
@@ -402,6 +430,10 @@ public class Array2dBinaryTranslationGeneration : BinaryTranslationGeneration
             args.Add($"itemLength: {subLen.Value}");
             args.Add($"size: {objGen.Name}.{typeGen.Name}FixedSize");
             args.Add($"getter: (s, p) => {subGen.GenerateForTypicalWrapper(objGen, arr2d.SubTypeGeneration, "s", "p")}");
+            if (IsColumnsFirst(arr2d))
+            {
+                args.Add("columnsFirst: true");
+            }
         }
     }
 }
