@@ -1216,7 +1216,7 @@
       <U32 name="coverTriangleMappings" />
       <Repeat count="$coverTriangleMappings" field="CoverTriangleMappings">
         <U16 field="TriangleEdge" />
-        <U16 field="Cover" />
+        <U16 field="CoverIndex" />
       </Repeat>
       <U32 name="waypoints" />
       <Repeat count="$waypoints" field="Waypoints">

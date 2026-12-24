@@ -270,7 +270,7 @@ public class HandReadLayoutSyntheticTests
             door.Door.SetTo(target);
             geometry.DoorTriangles.Add(door);
             geometry.Cover.Add(new NavmeshCover { Vertex1 = 0, Vertex2 = 1, Data = 0x0102_0304_0506_0708 });
-            geometry.CoverTriangleMappings.Add(new NavmeshCoverTriangleMap { TriangleEdge = 0, Cover = 0 });
+            geometry.CoverTriangleMappings.Add(new NavmeshCoverTriangleMap { TriangleEdge = 0, CoverIndex = 0 });
             geometry.Waypoints.Add(new NavmeshWaypoint { Location = new P3Float(7, 8, 9), TriangleIndex = 0, Unknown = 4 });
             // GridSize x GridSize arrays, as the game reads them
             for (int i = 0; i < 4; i++)

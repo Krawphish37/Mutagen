@@ -105,8 +105,9 @@
     <Fields>
       <!-- The triangle's number x 4 + its edge (0 to 2) -->
       <UInt16 name="TriangleEdge" />
-      <!-- The number of the cover in Cover: below their count, where TriangleEdge is mostly far above it -->
-      <UInt16 name="Cover" />
+      <!-- The number of the cover in the geometry's Cover: below their count, where TriangleEdge is mostly far above it.
+           Not Cover, which was TriangleEdge's name before: code that asks for it would get the other number -->
+      <UInt16 name="CoverIndex" />
     </Fields>
   </Object>
 </Loqui>
