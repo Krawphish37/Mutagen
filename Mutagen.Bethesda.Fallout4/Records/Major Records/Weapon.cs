@@ -8,7 +8,8 @@ public partial class Weapon
     public enum MajorFlag
     {
         NonPlayable = 0x0000_0004,
-        HighResFirstPersonOnly = 0x2000_0000,
+        // Bit 30: on 762 weapons; 0x20000000 is on none
+        HighResFirstPersonOnly = 0x4000_0000,
     }
 
     public enum HitBehavior

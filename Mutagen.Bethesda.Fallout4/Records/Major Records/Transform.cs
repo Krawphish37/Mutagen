@@ -6,6 +6,7 @@ public partial class Transform
     [Flags]
     public enum MajorFlag
     {
-        AroundOrigin = 0x0000_8000
+        // Bit 16: on 116 transforms; 0x8000 is on none
+        AroundOrigin = 0x0001_0000
     }
 }
