@@ -215,7 +215,11 @@ partial class MaterialSubstitutionSetterTranslationCommon
         TranslationCrystal? copyMask,
         bool deepCopy)
     {
-        if (item is MaterialSubstitution sub) sub.HeldTreeFolder = MaterialSubstitution.HeldTreeFolderOf(rhs);
+        // Whether it had an FNAM goes with the FNAM: a copy of other fields leaves it
+        if ((copyMask?.GetShouldTranslate((int)MaterialSubstitution_FieldIndex.ObsoleteTreeFolder) ?? true) && item is MaterialSubstitution sub)
+        {
+            sub.HeldTreeFolder = MaterialSubstitution.HeldTreeFolderOf(rhs);
+        }
     }
 }
 

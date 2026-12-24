@@ -78,7 +78,7 @@ var mask = new Npc.TranslationMask(defaultOn: true)
 What a submask leaves off is left untouched as well.  After `npc.DeepCopyIn(npc2, mask)` with the mask above, `npc` still has its own `Stages`, at whatever depth the field lies:
 
 - If `npc` has no `Destructible`, it gets a new one with only the fields that are on.
-- If `npc2` has no `Destructible`, the fields that are on are emptied on `npc`, and the others stay.  Only a mask that has every field of the subobject on removes it.
+- If `npc2` has no `Destructible`, the fields that are on go to the values of a new, empty one on `npc`, and the others stay.  Only a mask that has every field of the subobject on removes it.
 - If the two hold objects of different classes (the `Data` of a Skyrim `Condition`), `npc` gets one of `npc2`'s class, and the fields that both classes have and the submask leaves off stay.
 
 #### Lists

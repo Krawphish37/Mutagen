@@ -153,7 +153,11 @@ partial class DialogResponseSetterTranslationCommon
         TranslationCrystal? copyMask,
         bool deepCopy)
     {
-        if (item is DialogResponse response) response.WEMFileReadUnder = DialogResponse.ReadUnder(rhs);
+        // It says how the number was stored, so it goes with the number: a copy of other fields leaves both
+        if ((copyMask?.GetShouldTranslate((int)DialogResponse_FieldIndex.WEMFile) ?? true) && item is DialogResponse response)
+        {
+            response.WEMFileReadUnder = DialogResponse.ReadUnder(rhs);
+        }
     }
 }
 
