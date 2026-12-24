@@ -111,7 +111,9 @@
           <P2UInt8 name="NorthwestCellSize" />
         </Fields>
       </Data>
-      <ByteArray name="Data" recordType="WLEV" overflowRecordType="XXXX" />
+      <!-- A level zone for each cell of the area, row by row. Always written, as on all 262 installed worldspaces with the first WLEV: without it the game
+           steps over the subrecord that follows, which can be OFST. An empty one leaves every zone at 0, as the game does -->
+      <ByteArray name="Data" recordType="WLEV" overflowRecordType="XXXX" writeIfNull="true" />
     </Fields>
   </Object>
 </Loqui>
