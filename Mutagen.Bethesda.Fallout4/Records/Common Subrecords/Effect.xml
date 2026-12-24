@@ -3,7 +3,8 @@
   <Object name="Effect" objType="Subrecord">
     <Fields>
       <FormLink name="BaseEffect" refName="MagicEffect" recordType="EFID" />
-      <RefDirect name="Data" refName="EffectData" />
+      <!-- EFID is always followed by its EFIT, blank without Data: the games take the subrecord behind EFID for it, so the next effect would be lost -->
+      <RefDirect name="Data" refName="EffectData" writeIfNull="true" />
       <RefList name="Conditions" refName="Condition" />
     </Fields>
   </Object>
