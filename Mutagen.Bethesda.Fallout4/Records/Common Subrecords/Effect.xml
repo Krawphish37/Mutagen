@@ -4,7 +4,7 @@
     <Fields>
       <FormLink name="BaseEffect" refName="MagicEffect" recordType="EFID" />
       <!-- EFID is always followed by its EFIT, blank without Data: the games take the subrecord behind EFID for it, so the next effect would be lost -->
-      <RefDirect name="Data" refName="EffectData" writeIfNull="true" />
+      <RefDirect name="Data" refName="EffectData" writeAs="DataToWrite" />
       <RefList name="Conditions" refName="Condition" />
     </Fields>
   </Object>

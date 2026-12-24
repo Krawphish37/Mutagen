@@ -113,6 +113,9 @@
     <Compile Include="Records\Common Subrecords\ATopicReference.cs">
       <DependentUpon>TopicReference.xml</DependentUpon>
     </Compile>
+    <Compile Include="Records\Common Subrecords\Effect.cs">
+      <DependentUpon>Effect.xml</DependentUpon>
+    </Compile>
     <Compile Include="Records\Common Subrecords\EnableParent.cs">
       <DependentUpon>EnableParent.xml</DependentUpon>
     </Compile>
