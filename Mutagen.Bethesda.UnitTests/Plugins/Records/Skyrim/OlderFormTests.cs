@@ -121,7 +121,11 @@ public class OlderFormTests
             flags.ResetHours.ShouldBe(0.5f);
             flags.Unknown.ShouldBe((ushort)7);
             Write(item).ShouldBe(bytes);
-            Write(item.DeepCopy()).ShouldBe(bytes);
+            var copy = item.DeepCopy();
+            Write(copy).ShouldBe(bytes);
+            // Every line above form version 31 holds ENAM
+            copy.FormVersion = 44;
+            Write(copy).ShouldBe(Record("INFO", 44, ("ENAM", Hex("0200 5505")), ("CNAM", [0])));
         }
     }
 
@@ -159,7 +163,29 @@ public class OlderFormTests
             Write(copy).ShouldBe(bytes);
             copy.LoopAndRumble!.RumbleValues = 0x20;
             Write(copy).ShouldBe(Record("SNDR", 34, ("LNAM", Hex("01080020")), ("BNAM", new byte[6])));
+            // Every sound above form version 34 holds LNAM
+            copy.LoopAndRumble.RumbleValues = 0;
+            copy.FormVersion = 44;
+            Write(copy).ShouldBe(Record("SNDR", 44, ("LNAM", Hex("01080000")), ("BNAM", new byte[6])));
         }
+    }
+
+    // What is read by hand is named under its field, in both forms
+    [Theory]
+    [InlineData("INFO", 31, "ENAM", "01005505", "Flags.Flags+0:2 Flags.ResetHours+2:2")]
+    [InlineData("INFO", 26, "DATA", "07000200ABAAAA3C", "Flags.Unknown+0:2 Flags.Flags+2:2 Flags.ResetHours+4:4")]
+    [InlineData("SNDR", 44, "LNAM", "01080020", "LoopAndRumble.Unknown+0:1 LoopAndRumble.Loop+1:1 LoopAndRumble.Unknown2+2:1 LoopAndRumble.RumbleValues+3:1")]
+    [InlineData("SNDR", 34, "FNAM", "11000000", "LoopAndRumble.Unknown+0:4 LoopAndRumble.Loop+0:4 Unknown+0:4")]
+    public void ValuePositions(string type, ushort formVersion, string subrecord, string hex, string expected)
+    {
+        var bytes = Record(type, formVersion, (subrecord, Hex(hex)));
+        IMajorRecordGetter item = type == "INFO"
+            ? DialogResponsesBinaryOverlay.DialogResponsesFactory(bytes, Package())
+            : SoundDescriptorBinaryOverlay.SoundDescriptorFactory(bytes, Package());
+        string.Join(" ", item.GetValuePositions().Positions
+                .Where(p => p.Kind == ValuePositionKind.Value && p.Subrecord?.Type == subrecord)
+                .Select(p => $"{p.Path}+{p.Offset}:{p.Length}"))
+            .ShouldBe(expected);
     }
 
     // 000B4247
@@ -247,6 +273,50 @@ public class OlderFormTests
             Write(copy).ShouldBe(bytes);
             copy.ColorScale = 2;
             Deep(Write(copy), f => EffectShader.CreateFromBinary(f)).Flags.ShouldBe(EffectShader.Flag.NoParticleShader);
+        }
+    }
+
+    // 0002E1CD: form version 25, 396 bytes, nothing in Flags' place
+    [Fact]
+    public void EffectShaderWithItsFlagsInTheFirstByte()
+    {
+        var data = new byte[396];
+        data[0] = 0x0C;
+        var bytes = Record("EFSH", 25, ("DATA", data));
+        foreach (var item in new[]
+                 {
+                     Deep<IEffectShaderGetter>(bytes, f => EffectShader.CreateFromBinary(f)),
+                     EffectShaderBinaryOverlay.EffectShaderFactory(bytes, Package()),
+                 })
+        {
+            item.Flags.ShouldBe(EffectShader.Flag.NoParticleShader | EffectShader.Flag.MembraneGrayscaleAlpha);
+            item.Unknown.ShouldBe((byte)0x0C);
+            Write(item).ShouldBe(bytes);
+            var copy = item.DeepCopy();
+            Write(copy).ShouldBe(bytes);
+            copy.Flags = EffectShader.Flag.EdgeEffectInverse;
+            Deep(Write(copy), f => EffectShader.CreateFromBinary(f)).Flags.ShouldBe(EffectShader.Flag.EdgeEffectInverse);
+            copy.Flags = 0;
+            Deep(Write(copy), f => EffectShader.CreateFromBinary(f)).Flags.ShouldBe((EffectShader.Flag)0);
+        }
+    }
+
+    // From form version 26 on the first byte doesn't count: Dragonborn.esm has 3 shaders with 08 there and 0 in Flags
+    [Fact]
+    public void EffectShaderFirstByteOfLaterFormVersions()
+    {
+        var data = new byte[400];
+        data[0] = 8;
+        var bytes = Record("EFSH", 43, ("DATA", data));
+        foreach (var item in new[]
+                 {
+                     Deep<IEffectShaderGetter>(bytes, f => EffectShader.CreateFromBinary(f)),
+                     EffectShaderBinaryOverlay.EffectShaderFactory(bytes, Package()),
+                 })
+        {
+            item.Flags.ShouldBe((EffectShader.Flag)0);
+            item.Unknown.ShouldBe((byte)8);
+            Write(item).ShouldBe(bytes);
         }
     }
 }
