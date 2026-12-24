@@ -1782,6 +1782,9 @@
     <Compile Include="Records\Major Records\Light.cs">
       <DependentUpon>Light.xml</DependentUpon>
     </Compile>
+    <Compile Include="Records\Major Records\LightingTemplate.cs">
+      <DependentUpon>LightingTemplate.xml</DependentUpon>
+    </Compile>
     <Compile Include="Records\Major Records\LoadScreen.cs">
       <DependentUpon>LoadScreen.xml</DependentUpon>
     </Compile>

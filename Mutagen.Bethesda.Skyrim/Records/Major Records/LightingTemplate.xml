@@ -14,13 +14,14 @@
           <Float name="DirectionalFade" />
           <Float name="FogClipDistance" />
           <Float name="FogPower" default="1" />
-          <RefDirect name="AmbientColors" refName="AmbientColors" />
+          <!-- By hand: DATA of 72 bytes has another order (see LightingTemplate.cs) -->
+          <RefDirect name="AmbientColors" refName="AmbientColors" binary="Custom" byteLength="32" />
           <Break />
-          <Color name="FogFarColor" binaryType="Alpha" />
-          <Float name="FogMax" default="1" />
-          <Float name="LightFadeStartDistance" />
-          <Float name="LightFadeEndDistance" />
-          <Int32 name="Unknown" />
+          <Color name="FogFarColor" binaryType="Alpha" binary="Custom" byteLength="4" />
+          <Float name="FogMax" binary="Custom" byteLength="4" default="1" />
+          <Float name="LightFadeStartDistance" binary="Custom" byteLength="4" />
+          <Float name="LightFadeEndDistance" binary="Custom" byteLength="4" />
+          <Int32 name="Unknown" binary="Custom" byteLength="4" />
         </Fields>
       </Data>
       <RefDirect name="DirectionalAmbientColors" refName="AmbientColors" recordType="DALC" />
