@@ -65,6 +65,11 @@ partial class ColorRecordBinaryCreateTranslation
     {
         var fnam = frame.ReadSubrecord(RecordTypes.FNAM);
         var val = fnam.AsInt32();
+        // The color (CNAM) in front of it goes by this flag. A deleted record may hold the flags alone
+        if (Enums.HasFlag(val, RemappingIndexFlag) && item.Data is not ColorRemappingIndex)
+        {
+            item.Data = new ColorRemappingIndex();
+        }
         Enums.SetFlag(ref val, RemappingIndexFlag, false);
         item.Flags = (ColorRecord.Flag)val;
     }
@@ -99,8 +104,8 @@ partial class ColorRecordBinaryOverlay
     private int? _cnamLocation;
     private int? _fnamLocation;
 
-    // A deleted color may hold neither its color nor its flags: both are blank then, as the full read has them
-    private bool IsDeletedWithoutColor => IsDeleted && _cnamLocation == null && _fnamLocation == null;
+    // A deleted color may lack its color, or its color and its flags: they are blank then, as the full read has them
+    private bool IsDeletedWithoutColor => IsDeleted && _cnamLocation == null;
 
     private int RawFlag
     {
@@ -117,7 +122,12 @@ partial class ColorRecordBinaryOverlay
 
     public partial IAColorRecordDataGetter GetDataCustom()
     {
-        if (IsDeletedWithoutColor) return new ColorData();
+        if (IsDeletedWithoutColor)
+        {
+            return Enums.HasFlag(RawFlag, ColorRecordBinaryCreateTranslation.RemappingIndexFlag)
+                ? new ColorRemappingIndex()
+                : new ColorData();
+        }
         if (_cnamLocation == null)
         {
             throw new MalformedDataException("Did not find expected CNAM subrecord");
