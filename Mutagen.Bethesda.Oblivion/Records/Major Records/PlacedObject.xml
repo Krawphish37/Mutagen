@@ -16,8 +16,9 @@
       <FormLink name="Target" recordType="XTRG">
         <Interface>IPlaced</Interface>
       </FormLink>
-      <UInt8 name="SpeedTreeSeed" recordType="XSED" binary="Custom" />
-      <ByteArray name="Unknown" nullable="True" binary="NoGeneration" />
+      <!-- One byte: the place in the tree's list of seeds, counted from 0. In the older form of 4 bytes the seed itself, which is above 255 on
+           all 573 (022F1E:Oblivion.esm: 984707, the fifth of its tree 0232DB) -->
+      <UInt32 name="SpeedTreeSeed" recordType="XSED" binary="Custom" />
       <RefDirect name="DistantLODData" refName="DistantLODData" />
       <Float name="Charge" recordType="XCHG" />
       <Int32 name="Health" recordType="XHLT" />

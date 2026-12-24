@@ -1,3 +1,4 @@
+using System.Buffers.Binary;
 using Mutagen.Bethesda.Plugins.Meta;
 using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Noggog;
@@ -30,11 +31,14 @@ partial class PlacedObjectBinaryCreateTranslation
 
     public static partial void FillBinarySpeedTreeSeedCustom(MutagenFrame frame, IPlacedObjectInternal item, PreviousParse lastParsed)
     {
-        var sub = frame.ReadSubrecord();
-        var content = sub.Content;
-        item.SpeedTreeSeed = content[0];
-        // 573 of 129,302 XSED in Oblivion.esm are 4 bytes; the three after the seed are kept.
-        item.Unknown = content.Length > 1 ? content.Slice(1).ToArray() : null;
+        item.SpeedTreeSeed = ParseSpeedTreeSeed(frame.ReadSubrecord().Content);
+    }
+
+    // 573 of the 129,582 XSED are the older form, one number of 4 bytes: 532 of them are a seed of the object's own tree. As a byte 022F1E:Oblivion.esm
+    // showed 131 for 984707
+    public static uint ParseSpeedTreeSeed(ReadOnlyMemorySlice<byte> content)
+    {
+        return content.Length >= 4 ? BinaryPrimitives.ReadUInt32LittleEndian(content) : content[0];
     }
 }
 
@@ -45,11 +49,9 @@ partial class PlacedObjectBinaryWriteTranslation
         if (item.SpeedTreeSeed is not { } seed) return;
         using (HeaderExport.Subrecord(writer, RecordTypes.XSED))
         {
-            writer.Write(seed);
-            if (item.Unknown is { } unknown)
-            {
-                writer.Write(unknown);
-            }
+            // What fits into a byte is a place in the tree's list, anything above it a seed itself
+            if (seed <= byte.MaxValue) writer.Write((byte)seed);
+            else writer.Write(seed);
         }
     }
 
@@ -71,19 +73,9 @@ partial class PlacedObjectBinaryOverlay
     {
         _SpeedTreeSeedLocation = stream.Position - offset;
     }
-    public partial byte? GetSpeedTreeSeedCustom() => _SpeedTreeSeedLocation is { } loc
-        ? _package.MetaData.Constants.Subrecord(_recordData.Slice(loc)).Content[0]
+    public partial uint? GetSpeedTreeSeedCustom() => _SpeedTreeSeedLocation is { } loc
+        ? PlacedObjectBinaryCreateTranslation.ParseSpeedTreeSeed(_package.MetaData.Constants.Subrecord(_recordData.Slice(loc)).Content)
         : null;
-    public ReadOnlyMemorySlice<byte>? Unknown
-    {
-        get
-        {
-            if (_SpeedTreeSeedLocation is not { } loc) return null;
-            var content = _package.MetaData.Constants.Subrecord(_recordData.Slice(loc)).Content;
-            if (content.Length <= 1) return null;
-            return content.Slice(1);
-        }
-    }
 
     private int? _OpenByDefaultLocation;
     public partial bool GetOpenByDefaultCustom() => _OpenByDefaultLocation.HasValue;
