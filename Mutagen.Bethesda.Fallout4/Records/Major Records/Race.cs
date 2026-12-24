@@ -370,15 +370,39 @@ partial class RaceBinaryWriteTranslation
         {
             writer.Write(genderInt);
         }
-        Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IBoneGetter>.Instance.Write(writer, bones,
-            transl: (MutagenWriter subWriter, IBoneGetter subItem, TypedWriteParams conv) =>
+        // The game reads two kinds from the one list: the bones' scales (9 numbers), and behind BMMP their ranges (4 numbers). So
+        // the marker is written from the list, whichever bone was read with it: behind the last scale, when there are ranges, with
+        // the sex as its number. So it is in all 54 lists with ranges (HumanRace, 013746:Fallout4.esm); the other 25 have no marker
+        WriteBones(range: false);
+        if (bones.Any(IsRange) || bones.Any(x => x.BMMP.HasValue))
+        {
+            using (HeaderExport.Subrecord(writer, RecordTypes.BMMP))
             {
-                var Item = subItem;
-                ((BoneBinaryWriteTranslation)((IBinaryItem)Item).BinaryWriteTranslator).Write(
-                    item: Item,
-                    writer: subWriter,
-                    translationParams: conv);
-            });
+                writer.Write(genderInt);
+            }
+        }
+        WriteBones(range: true);
+
+        static bool IsRange(IBoneGetter bone) => bone.Values?.Count == 4;
+
+        void WriteBones(bool range)
+        {
+            foreach (var bone in bones)
+            {
+                if (IsRange(bone) != range) continue;
+                var item = bone;
+                if (item.BMMP.HasValue)
+                {
+                    var unmarked = item.DeepCopy();
+                    unmarked.BMMP = null;
+                    item = unmarked;
+                }
+                ((BoneBinaryWriteTranslation)((IBinaryItem)item).BinaryWriteTranslator).Write(
+                    item: item,
+                    writer: writer,
+                    translationParams: default);
+            }
+        }
     }
 
     public static partial void WriteBinaryFlagsCustom(MutagenWriter writer, IRaceGetter item)

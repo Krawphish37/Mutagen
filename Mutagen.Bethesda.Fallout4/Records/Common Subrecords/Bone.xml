@@ -6,6 +6,7 @@
       <List name="Values" recordType="BSMS">
         <Float />
       </List>
+      <!-- Stands behind the last of a race's bones with 9 numbers. Written from the list (Race.cs): the property is what was read -->
       <ByteArray name="BMMP" recordType="BMMP" />
     </Fields>
   </Object>
