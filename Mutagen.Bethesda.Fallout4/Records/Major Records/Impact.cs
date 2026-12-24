@@ -26,6 +26,8 @@ partial class ImpactBinaryCreateTranslation
 {
     public static partial void FillBinaryNoDecalDataCustom(MutagenFrame frame, IImpactInternal item)
     {
+        // A DATA that ends in front of the flag is read all the same. The generator checks no length for a field that is read by hand
+        if (frame.Remaining < 1) return;
         var start = ValuePositionRecorder.Here(frame);
         item.NoDecalData = frame.ReadBoolean();
         if (ValuePositionRecorder.On) ValuePositionRecorder.Value(frame, nameof(item.NoDecalData), start);
