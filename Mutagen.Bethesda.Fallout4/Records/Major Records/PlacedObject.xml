@@ -131,10 +131,10 @@
       <Float name="Width" />
       <Float name="Height" />
       <P3Float name="Position" />
-      <Float name="RotationQ1" />
-      <Float name="RotationQ2" />
-      <Float name="RotationQ3" />
-      <Float name="RotationQ4" />
+      <!-- A turn of so many radians around an axis: in all 830 of the four games the axis has the length 1 and the angle lies
+           between 0 and pi (0B83EC:Fallout4.esm: 0, 0, 1 and 3.1416) -->
+      <P3Float name="RotationAxis" />
+      <Float name="RotationAngle" />
     </Fields>
   </Object>
   <Object name="PlacedObjectLighting" objType="Subrecord" recordType="XLIG">
