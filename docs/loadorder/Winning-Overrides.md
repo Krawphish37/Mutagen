@@ -67,7 +67,7 @@ When such a record is the winning override, it is **not** what the game uses. By
 
 | Record | What the game takes from a partial form |
 |---|---|
-| Cell, DialogTopic, Quest | Nothing. The version before it stays as it is |
+| Cell, DialogTopic, Quest | Nothing. The version before it stays as it is. But an outdoor cell in a master file must keep its `Grid` (XCLC): Fallout 4 finds the cell by it, and without it the objects below are never loaded |
 | Worldspace | `ObjectBoundsMin` and `ObjectBoundsMax`, and only where they make the area larger |
 | Location | Every field it holds. The entries of its lists of special references and unique NPCs are added to those the game has already |
 

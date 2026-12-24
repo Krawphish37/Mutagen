@@ -19,7 +19,9 @@ namespace Mutagen.Bethesda.Plugins.Records;
 /// type's records have the flag in any plugin seen.<br/>
 /// What Fallout 4 and Starfield take from the record itself, by their code:
 /// <list type="bullet">
-/// <item>Cell, DialogTopic, Quest: nothing. The version before it stays as it is, whatever fields the partial form holds;</item>
+/// <item>Cell, DialogTopic, Quest: nothing. The version before it stays as it is, whatever fields the partial form holds. But an
+/// outdoor cell in a master file must keep its Grid (XCLC): Fallout 4 finds the cell by it, and without it the objects below are
+/// never loaded;</item>
 /// <item>Worldspace: ObjectBoundsMin and ObjectBoundsMax, and these can only make the area larger. Nothing else;</item>
 /// <item>Location: every field it holds. The entries of its lists of special references and unique NPCs are added to those the
 /// game has already;</item>
