@@ -20,10 +20,10 @@ partial class CrowdComponentBinaryWriteTranslation
     public static partial void WriteBinaryCDNSCustom(MutagenWriter writer, ICrowdComponentGetter item)
     {
         // The game reads as many populations as CDNS says, and just one without it. No crowd in any file lacks it, those
-        // with one population included
+        // with one population included. A population that a program left wholly blank has no subrecord, so it isn't counted
         using (HeaderExport.Subrecord(writer, RecordTypes.CDNS))
         {
-            writer.Write(item.Items.Count);
+            writer.Write(item.Items.Count(x => x.Properties != null || x.Conditions != null || x.STRV != null || x.FLTV != null));
         }
     }
 }
