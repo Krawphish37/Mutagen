@@ -5,8 +5,10 @@ public partial class Class
     partial void CustomCtor()
     {
         // No skill, as the game starts one and as 173 of the 624 places on the installed classes have it. 0 is Aggression, which none has
-        TagSkills.AsSpan().Fill(ActorValue.None);
+        ClearTagSkills(TagSkills);
     }
+
+    internal static void ClearTagSkills(ActorValue[] tagSkills) => tagSkills.AsSpan().Fill(ActorValue.None);
 
     [Flags]
     public enum Flag
@@ -44,4 +46,9 @@ public partial class Class
         Recharge = 0x0001_0000,
         Repair = 0x0002_0000,
     }
+}
+
+partial class ClassSetterCommon
+{
+    private static void TagSkillsCustomClear(IClass item) => Class.ClearTagSkills(item.TagSkills);
 }

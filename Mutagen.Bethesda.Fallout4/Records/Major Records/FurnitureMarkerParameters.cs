@@ -11,10 +11,12 @@ public partial class FurnitureMarkerParameters
 
     partial void CustomCtor() => EnterFromEverySide();
 
+    internal static byte[] EveryUnknown => [0xFF, 0xFF, 0xFF];
+
     internal void EnterFromEverySide()
     {
         this.EntryTypes = EveryEntryType;
-        this.Unknown = new byte[] { 0xFF, 0xFF, 0xFF };
+        this.Unknown = EveryUnknown;
     }
 
     /// <summary>One that the flags of a record switch on, before SNAM is read: it holds nothing</summary>
@@ -23,6 +25,13 @@ public partial class FurnitureMarkerParameters
         EntryTypes = default,
         Unknown = new byte[3]
     };
+}
+
+partial class FurnitureMarkerParametersSetterCommon
+{
+    private static void EntryTypesCustomClear(IFurnitureMarkerParameters item) => item.EntryTypes = FurnitureMarkerParameters.EveryEntryType;
+
+    private static void UnknownCustomClear(IFurnitureMarkerParameters item) => item.Unknown = FurnitureMarkerParameters.EveryUnknown;
 }
 
 partial class FurnitureMarkerParametersBinaryOverlay

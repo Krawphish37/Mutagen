@@ -52,7 +52,7 @@
       <FormLink name="Hair" recordType="HNAM" refName="Hair" />
       <Float name="HairLength" recordType="LNAM" />
       <FormLink name="Eyes" recordType="ENAM" refName="Eyes" />
-      <Color name="HairColor" recordType="HCLR" binaryType="Alpha" nullable="False" />
+      <Color name="HairColor" recordType="HCLR" binaryType="Alpha" nullable="False" customClear="true" />
       <FormLink name="CombatStyle" recordType="ZNAM" refName="CombatStyle" />
       <Enum name="ImpactMaterialType" recordType="NAM4" enumName="Npc.ImpactMaterial" byteLength="4" nullable="False" default="Npc.ImpactMaterial.Organic" />
       <ByteArray name="FaceGenGeometrySymmetric" recordType="FGGS" />

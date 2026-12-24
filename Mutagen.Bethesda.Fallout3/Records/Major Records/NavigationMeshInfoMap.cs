@@ -9,3 +9,8 @@ public partial class NavigationMeshInfoMap
         if (!FormKey.IsNull) Version = NavigationMesh.CurrentVersion;
     }
 }
+
+partial class NavigationMeshInfoMapSetterCommon
+{
+    private static void VersionCustomClear(INavigationMeshInfoMap item) => item.Version = NavigationMesh.CurrentVersion;
+}

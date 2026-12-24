@@ -7,7 +7,7 @@
       <String name="Icon" recordType="ICON" />
       <Data>
         <Fields>
-          <Array name="TagSkills" fixedSize="4" >
+          <Array name="TagSkills" fixedSize="4" customClear="true" >
             <Enum enumName="ActorValue" byteLength="4" />
           </Array>
           <Enum name="Flags" enumName="Class.Flag" byteLength="4" />

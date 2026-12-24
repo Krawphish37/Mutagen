@@ -26,8 +26,15 @@ public partial class SoundDataExtended
 {
     // The curve the games start a sound with, held by 3,927 of the 4,714 installed SNDD and by none as five zeros, with which the sound can
     // hardly be heard
+    internal static ReadOnlySpan<short> StartCurve => [100, 50, 20, 5, 0];
+
     partial void CustomCtor()
     {
-        _AttenuationCurve = new short[] { 100, 50, 20, 5, 0 };
+        _AttenuationCurve = StartCurve.ToArray();
     }
+}
+
+partial class SoundDataExtendedSetterCommon
+{
+    private static void AttenuationCurveCustomClear(ISoundDataExtended item) => SoundDataExtended.StartCurve.CopyTo(item.AttenuationCurve);
 }

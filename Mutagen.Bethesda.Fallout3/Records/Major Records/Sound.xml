@@ -31,7 +31,7 @@
   </Object>
   <Object name="SoundDataExtended" baseClass="SoundData" objType="Subrecord" recordType="SNDD">
     <Fields>
-      <Array name="AttenuationCurve" fixedSize="5" >
+      <Array name="AttenuationCurve" fixedSize="5" customClear="true" >
         <Int16 />
       </Array>
       <Int16 name="ReverbAttenuationControl" />

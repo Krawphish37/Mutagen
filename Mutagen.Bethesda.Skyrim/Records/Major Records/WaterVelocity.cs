@@ -11,8 +11,16 @@ partial class CellWaterVelocity
     partial void CustomCtor()
     {
         // Three whole rows of 16 bytes, as every cell's current has them
-        Unknown2 = new byte[CellWaterVelocityBinaryWriteTranslation.ThreeRows - CellWaterVelocityBinaryWriteTranslation.Unknown2Offset];
+        Unknown2 = RestOfThreeRows;
     }
+
+    internal static byte[] RestOfThreeRows =>
+        new byte[CellWaterVelocityBinaryWriteTranslation.ThreeRows - CellWaterVelocityBinaryWriteTranslation.Unknown2Offset];
+}
+
+partial class CellWaterVelocitySetterCommon
+{
+    private static void Unknown2CustomClear(ICellWaterVelocity item) => item.Unknown2 = CellWaterVelocity.RestOfThreeRows;
 }
 
 // XWCN is the number of 16-byte rows of the XWCU behind it. All 205 records that hold XWCN hold both, and the number fits

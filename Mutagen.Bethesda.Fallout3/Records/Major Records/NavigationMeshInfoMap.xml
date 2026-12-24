@@ -3,7 +3,7 @@
   <Object name="NavigationMeshInfoMap" objType="Record" baseClass="Fallout3MajorRecord"
           recordType="NAVI">
     <Fields>
-      <UInt32 name="Version" recordType="NVER" />
+      <UInt32 name="Version" recordType="NVER" customClear="true" />
       <RefList name="Infos" refName="NavigationMeshInfo" />
       <RefList name="Connections" refName="NavigationConnectionInfo" />
     </Fields>

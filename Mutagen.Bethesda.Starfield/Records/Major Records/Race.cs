@@ -68,13 +68,20 @@ public partial class Race
         CannotUsePlayableItems = 0x0040_0000_0000_0000
     }
 
-    partial void CustomCtor()
+    partial void CustomCtor() => FillBipedObjects(BipedObjects);
+
+    internal static void FillBipedObjects(IDictionary<BipedObject, BipedObjectData> bipedObjects)
     {
         for (int key = 0; key < 64; ++key)
         {
-            BipedObjects[(BipedObject)key] = new();
+            bipedObjects[(BipedObject)key] = new();
         }
     }
+}
+
+partial class RaceSetterCommon
+{
+    private static void BipedObjectsCustomClear(IRace item) => Race.FillBipedObjects(item.BipedObjects);
 }
 
 partial class RaceBinaryCreateTranslation

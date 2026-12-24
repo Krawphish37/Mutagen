@@ -82,9 +82,24 @@ public partial class FurnitureMarkerParameters
     // None holds 0 for either, which lets nobody in or out with an animation
     partial void CustomCtor()
     {
-        this.EntryTypes = (Furniture.EntryParameterType)0xFF;
-        this.EntryTypesUnknown = new byte[] { 0xFF, 0xFF, 0xFF };
-        this.ExitTypes = (Furniture.EntryParameterType)0xFF;
-        this.ExitTypesUnknown = new byte[] { 0xFF, 0xFF, 0xFF };
+        this.EntryTypes = EverySide;
+        this.EntryTypesUnknown = EveryUnknown;
+        this.ExitTypes = EverySide;
+        this.ExitTypesUnknown = EveryUnknown;
     }
+
+    internal const Furniture.EntryParameterType EverySide = (Furniture.EntryParameterType)0xFF;
+
+    internal static byte[] EveryUnknown => [0xFF, 0xFF, 0xFF];
+}
+
+partial class FurnitureMarkerParametersSetterCommon
+{
+    private static void EntryTypesCustomClear(IFurnitureMarkerParameters item) => item.EntryTypes = FurnitureMarkerParameters.EverySide;
+
+    private static void EntryTypesUnknownCustomClear(IFurnitureMarkerParameters item) => item.EntryTypesUnknown = FurnitureMarkerParameters.EveryUnknown;
+
+    private static void ExitTypesCustomClear(IFurnitureMarkerParameters item) => item.ExitTypes = FurnitureMarkerParameters.EverySide;
+
+    private static void ExitTypesUnknownCustomClear(IFurnitureMarkerParameters item) => item.ExitTypesUnknown = FurnitureMarkerParameters.EveryUnknown;
 }

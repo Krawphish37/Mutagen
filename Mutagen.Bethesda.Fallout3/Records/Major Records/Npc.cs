@@ -14,8 +14,10 @@ public partial class Npc
     partial void CustomCtor()
     {
         // Brown, as the game starts a new person and as 2,252 of the 6,958 installed ones have it
-        HairColor = Color.FromArgb(0, 0x4B, 0x32, 0x19);
+        HairColor = StartHairColor;
     }
+
+    internal static Color StartHairColor => Color.FromArgb(0, 0x4B, 0x32, 0x19);
 
     [Flags]
     public enum MajorFlag
@@ -218,4 +220,9 @@ partial class NpcBinaryOverlay
         if (!_dataLocation.HasValue) return null;
         return _oldSkills ??= NpcBinaryCreateTranslation.OldSkills(DataContent);
     }
+}
+
+partial class NpcSetterCommon
+{
+    private static void HairColorCustomClear(INpc item) => item.HairColor = Npc.StartHairColor;
 }

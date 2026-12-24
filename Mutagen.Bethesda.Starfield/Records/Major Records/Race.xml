@@ -76,7 +76,7 @@
       <FormLink name="ImpactMaterialType" recordType="NAM4" refName="MaterialType" />
       <RefDirect name="WED0" recordType="WED0" unknown="true" refName="SoundReference" />
       <RefDirect name="WED1" recordType="WED1" unknown="true" refName="SoundReference" />
-      <Dict name="BipedObjects" binary="Custom" recordType="NAME" fills="BipedObjects">
+      <Dict name="BipedObjects" binary="Custom" recordType="NAME" fills="BipedObjects" customClear="true">
         <Key>
           <Enum enumName="BipedObject" />
         </Key>

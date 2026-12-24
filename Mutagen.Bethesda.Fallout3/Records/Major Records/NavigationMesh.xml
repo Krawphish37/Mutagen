@@ -3,7 +3,7 @@
   <Object name="NavigationMesh" objType="Record" baseClass="Fallout3MajorRecord"
           recordType="NAVM" majorFlag="true">
     <Fields>
-      <UInt32 name="Version" recordType="NVER" />
+      <UInt32 name="Version" recordType="NVER" customClear="true" />
       <RefDirect name="Data" refName="NavigationMeshData" binary="Custom" binaryOverlay="Normal" />
       <List name="Vertices" recordType="NVVX">
         <P3Float />

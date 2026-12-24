@@ -122,3 +122,8 @@ partial class NavmeshGridBinaryOverlay
             locs);
     }
 }
+
+partial class NavigationMeshSetterCommon
+{
+    private static void VersionCustomClear(INavigationMesh item) => item.Version = NavigationMesh.CurrentVersion;
+}

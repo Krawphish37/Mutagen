@@ -15,6 +15,11 @@ public partial class PlanetContentManagerTree
     }
 }
 
+partial class PlanetContentManagerTreeSetterCommon
+{
+    private static void NAM2CustomClear(IPlanetContentManagerTree item) => item.NAM2 = PlanetContentManagerTree.DefaultNAM2;
+}
+
 partial class PlanetContentManagerTreeBinaryOverlay
 {
     private int? _NAM2Location;

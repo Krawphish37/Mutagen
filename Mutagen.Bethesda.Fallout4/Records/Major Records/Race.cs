@@ -74,19 +74,46 @@ public partial class Race
 
     partial void CustomCtor()
     {      
-        for (int key = 0; key < 32; ++key)
-        {
-            this.BipedObjects[(BipedObject)key] = new BipedObjectData();
-        }
+        FillBipedObjects(this.BipedObjects);
 
         // As the game starts a new race. No installed one has a height of 0, or slot 0 for both head and hair, which Unknown
         // holds: what is worn on slot 0, the hat, would hide the whole face
-        Height = new GenderedItem<float>(1, 1);
-        DefaultWeight = new GenderedItem<RaceWeight>(EvenWeight(), EvenWeight());
-        Unknown.Span.Fill(0xFF);
-
-        static RaceWeight EvenWeight() => new() { Thin = 1 / 3f, Muscular = 1 / 3f, Fat = 1 / 3f };
+        Height = StartHeight;
+        DefaultWeight = StartWeight;
+        Unknown = NoHeadAndHairSlots;
     }
+
+    internal static void FillBipedObjects(IDictionary<BipedObject, BipedObjectData> bipedObjects)
+    {
+        for (int key = 0; key < 32; ++key)
+        {
+            bipedObjects[(BipedObject)key] = new BipedObjectData();
+        }
+    }
+
+    internal static GenderedItem<float> StartHeight => new(1, 1);
+
+    internal static GenderedItem<RaceWeight> StartWeight
+    {
+        get
+        {
+            return new GenderedItem<RaceWeight>(EvenWeight(), EvenWeight());
+            static RaceWeight EvenWeight() => new() { Thin = 1 / 3f, Muscular = 1 / 3f, Fat = 1 / 3f };
+        }
+    }
+
+    internal static byte[] NoHeadAndHairSlots => [0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF];
+}
+
+partial class RaceSetterCommon
+{
+    private static void BipedObjectsCustomClear(IRace item) => Race.FillBipedObjects(item.BipedObjects);
+
+    private static void HeightCustomClear(IRace item) => item.Height = Race.StartHeight;
+
+    private static void DefaultWeightCustomClear(IRace item) => item.DefaultWeight = Race.StartWeight;
+
+    private static void UnknownCustomClear(IRace item) => item.Unknown = Race.NoHeadAndHairSlots;
 }
 
 public partial interface IRace
