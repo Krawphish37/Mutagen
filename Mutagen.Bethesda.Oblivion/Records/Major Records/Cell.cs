@@ -267,6 +267,26 @@ partial class CellBinaryWriteTranslation
                             });
                     }
                 }
+                // In front of the temporary ones, as in all 11,142 cells of the game's plugins that have both (005FC6:Oblivion.esm)
+                if (obj.VisibleWhenDistant?.Count > 0)
+                {
+                    using (HeaderExport.Header(writer, RecordTypes.GRUP, ObjectType.Group))
+                    {
+                        FormKeyBinaryTranslation.Instance.Write(
+                            writer,
+                            obj);
+                        writer.Write((int)GroupTypeEnum.CellVisibleDistantChildren);
+                        writer.Write(obj.VisibleWhenDistantTimestamp);
+                        ListBinaryTranslation<IPlacedGetter>.Instance.Write(
+                            writer: writer,
+                            items: obj.VisibleWhenDistant,
+                            transl: (r, item) =>
+                            {
+                                ThrowIfLandscape(item, nameof(obj.VisibleWhenDistant));
+                                item.WriteToBinary(r);
+                            });
+                    }
+                }
                 if (obj.Temporary?.Count > 0
                     || pathGrid != null
                     || landscape != null)
@@ -301,25 +321,6 @@ partial class CellBinaryWriteTranslation
                                     item.WriteToBinary(r);
                                 });
                         }
-                    }
-                }
-                if (obj.VisibleWhenDistant?.Count > 0)
-                {
-                    using (HeaderExport.Header(writer, RecordTypes.GRUP, ObjectType.Group))
-                    {
-                        FormKeyBinaryTranslation.Instance.Write(
-                            writer,
-                            obj);
-                        writer.Write((int)GroupTypeEnum.CellVisibleDistantChildren);
-                        writer.Write(obj.VisibleWhenDistantTimestamp);
-                        ListBinaryTranslation<IPlacedGetter>.Instance.Write(
-                            writer: writer,
-                            items: obj.VisibleWhenDistant,
-                            transl: (r, item) =>
-                            {
-                                ThrowIfLandscape(item, nameof(obj.VisibleWhenDistant));
-                                item.WriteToBinary(r);
-                            });
                     }
                 }
             }
