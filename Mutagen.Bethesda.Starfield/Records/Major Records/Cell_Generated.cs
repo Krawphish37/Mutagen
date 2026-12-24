@@ -6235,9 +6235,9 @@ namespace Mutagen.Bethesda.Starfield
                 header: translationParams.ConvertToCustom(RecordTypes.FULL),
                 binaryType: StringBinaryType.NullTerminate,
                 source: StringsSource.Normal);
-            EnumBinaryTranslation<Cell.Flag, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+            EnumBinaryTranslation<Cell.Flag, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
-                item.Flags,
+                item.Flags ?? default,
                 length: 4,
                 header: translationParams.ConvertToCustom(RecordTypes.DATA));
             if (item.Grid is {} GridItem)

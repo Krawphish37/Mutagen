@@ -5493,9 +5493,9 @@ namespace Mutagen.Bethesda.Fallout4
                 writer: writer,
                 item: item.DistantLodMultiplier,
                 header: translationParams.ConvertToCustom(RecordTypes.NAMA));
-            EnumBinaryTranslation<Worldspace.Flag, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+            EnumBinaryTranslation<Worldspace.Flag, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
-                item.Flags,
+                item.Flags ?? default,
                 length: 1,
                 header: translationParams.ConvertToCustom(RecordTypes.DATA));
             WorldspaceBinaryWriteTranslation.WriteBinaryObjectBoundsMin(

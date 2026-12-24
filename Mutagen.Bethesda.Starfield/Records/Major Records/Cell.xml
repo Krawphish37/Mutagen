@@ -23,7 +23,9 @@
     <Fields>
       <RefList name="Components" refName="AComponent" />
       <String name="Name" recordType="FULL" translated="Normal" />
-      <Enum name="Flags" enumName="Cell.Flag" byteLength="4" recordType="DATA" />
+      <!-- Null only in a partial form (record flag 0x4000). In any other cell DATA is always there, as on all 46,844 installed ones: the
+           game takes a cell's place (XCLC) and its lighting (XCLL) only behind it -->
+      <Enum name="Flags" enumName="Cell.Flag" byteLength="4" recordType="DATA" writeIfNull="true" />
       <RefDirect name="Grid" refName="CellGrid" />
       <RefDirect name="Lighting" refName="CellLighting" />
       <RefDirect name="MaxHeightData" refName="CellMaxHeightData" />

@@ -20,7 +20,8 @@
   <Object name="Cell" recordType="CELL" baseClass="OblivionMajorRecord" objType="Record" customBinaryEnd="Normal">
     <Fields>
       <String name="Name" recordType="FULL" />
-      <Enum name="Flags" enumName="Cell.Flag" byteLength="1" recordType="DATA" />
+      <!-- On all 35,787 installed cells -->
+      <Enum name="Flags" enumName="Cell.Flag" byteLength="1" recordType="DATA" writeIfNull="true" />
       <P2Int32 name="Grid" recordType="XCLC" />
       <RefDirect name="Lighting" refName="CellLighting" />
       <List name="Regions" recordType="XCLR">

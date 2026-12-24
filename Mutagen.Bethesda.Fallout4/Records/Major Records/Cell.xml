@@ -22,7 +22,10 @@
   <Object name="Cell" objType="Record" baseClass="Fallout4MajorRecord" recordType="CELL" majorFlag="true" partialForm="true" customBinaryEnd="Normal">
     <Fields>
       <String name="Name" recordType="FULL" translated="Normal" />
-      <Enum name="Flags" enumName="Cell.Flag" byteLength="2" recordType="DATA" />
+      <!-- Null only in a partial form that doesn't hold it (record flag 0x4000; AmericaRising2.esm, CELL 02A199:Fallout4.esm). In any
+           other cell DATA and LTMP are always there, as on all 96,883 installed ones: the game takes a cell's place (XCLC) and its
+           lighting (XCLL) only behind DATA -->
+      <Enum name="Flags" enumName="Cell.Flag" byteLength="2" recordType="DATA" writeIfNull="true" />
       <UInt16 name="PreVisFilesTimestamp" recordType="VISI" />
       <FormLink name="InPreVisFileOf" refName="Cell" recordType="RVIS" />
       <UInt16 name="PreCombinedFilesTimestamp" recordType="PCMB" />
@@ -32,7 +35,7 @@
       <UInt8 name="PrecombinedObjectLevelZ" recordType="ZNAM" />
       <ByteArray name="TVDT" recordType="TVDT" />
       <RefDirect name="MaxHeightData" refName="CellMaxHeightData" />
-      <FormLink name="LightingTemplate" refName="LightingTemplate" recordType="LTMP" />
+      <FormLink name="LightingTemplate" refName="LightingTemplate" recordType="LTMP" writeIfNull="true" />
       <Float name="WaterHeight" recordType="XCLW" />
       <List name="Regions" recordType="XCLR">
         <FormLink refName="Region" />

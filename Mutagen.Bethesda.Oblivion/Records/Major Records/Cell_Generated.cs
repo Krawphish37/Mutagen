@@ -4612,9 +4612,9 @@ namespace Mutagen.Bethesda.Oblivion
                 item: item.Name,
                 header: translationParams.ConvertToCustom(RecordTypes.FULL),
                 binaryType: StringBinaryType.NullTerminate);
-            EnumBinaryTranslation<Cell.Flag, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+            EnumBinaryTranslation<Cell.Flag, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
-                item.Flags,
+                item.Flags ?? default,
                 length: 1,
                 header: translationParams.ConvertToCustom(RecordTypes.DATA));
             P2IntBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(

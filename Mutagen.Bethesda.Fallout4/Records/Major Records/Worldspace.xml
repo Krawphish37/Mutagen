@@ -19,11 +19,12 @@
       <RefDirect name="CloudModel" refName="Model" />
       <RefDirect name="MapData" refName="WorldspaceMap" />
       <!-- ONAM, one subrecord for both fields, read and written by hand so that it can be absent: a partial form
-           (record flag 0x4000) holds only what it changes (AmericaRising2.esm, WRLD 00003C and 000F94: no ONAM) -->
+           (record flag 0x4000) holds only what it changes (AmericaRising2.esm, WRLD 00003C and 000F94: no ONAM). Any other
+           worldspace is always written with ONAM, DATA, NAM0 and NAM9: all 409 installed ones have the four -->
       <Float name="WorldMapOffsetScale" recordType="ONAM" binary="Custom" />
       <P3Float name="WorldMapCellOffset" nullable="True" binary="NoGeneration" />
       <Float name="DistantLodMultiplier" recordType="NAMA" />
-      <Enum name="Flags" enumName="Worldspace.Flag" byteLength="1" recordType="DATA" />
+      <Enum name="Flags" enumName="Worldspace.Flag" byteLength="1" recordType="DATA" writeIfNull="true" />
       <!-- NAM0 and NAM9 can be absent in a partial form (mfc2026_endalz_archive.esm, WRLD 00003C holds only its EDID) -->
       <P2Float name="ObjectBoundsMin" recordType="NAM0" binary="Custom" />
       <P2Float name="ObjectBoundsMax" recordType="NAM9" binary="Custom" />
