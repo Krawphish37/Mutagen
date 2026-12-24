@@ -164,10 +164,9 @@ npc.Name = "Goblin";
 Two kinds of strings are left without it: a string of a plugin whose own files lack it in that language stays as those files have it until you change it, and a string whose default language you set to null is written only in the languages it still has. The strings you register with a `StringsWriter` yourself, by language, are written as you give them.
 
 #### All Three Files of a Language
-A localized plugin needs its `.STRINGS`, `.DLSTRINGS` and `.ILSTRINGS` files, also the empty ones, in the language the game runs in. By the code of Fallout 4 the game doesn't check whether they are there, and a missing one can end it while it loads. Mutagen writes all three for every language that occurs in the mod, but none for a language that doesn't. So a mod with English strings alone is safe in an English game only. Unless you ship translations, leave the `Localized` flag off.
+A localized plugin needs its `.STRINGS`, `.DLSTRINGS` and `.ILSTRINGS` files, also the empty ones, in the language the game runs in. By the code of Fallout 4 the game doesn't check whether they are there, and a missing one can end it while it loads. Mutagen writes all three for every language that occurs in the mod, but none for a language that doesn't, unless you ask for them ([Files for All Languages](#files-for-all-languages)). So a mod with English strings alone is safe in an English game only. Unless you ship translations, leave the `Localized` flag off.
 
 Every export numbers the strings anew, and writes files for the languages the mod's strings have. A strings file from an earlier export stays where it is if its language is no longer in the mod, and its old IDs then stand for other strings. Delete such files yourself.
-
 
 #### Files for All Languages
 The plugins of Skyrim, Fallout 4 and Starfield come with strings files in every language of the game.  A game looks in the files of its own language only.  By its code, Fallout 4 stops while it loads a localized plugin that has no files in the player's language.
@@ -181,7 +180,7 @@ await mod.BeginWrite
     .WriteAsync();
 ```
 
-A string that lacks a language is written there in its own default language, else in English, else in any it has: the first of these that the encoding of that language's files can hold.
+A string that lacks a language is written there in its own default language, else in English, else in any it has: the first of these that the encoding of that language's files can hold.  The two kinds of strings that are left without a language ([Strings That Lack a Language](#strings-that-lack-a-language)) are left without it here too.
 
 Mutagen writes the English files in Windows-1252, which has no Russian or Japanese letters and only some of the Polish ones.  A name that has only Russian would be question marks there, so the export is refused, as it is for any text that its encoding can't hold.  Give such a mod English strings too.  To export it all the same, give a report (`BinaryWriteParameters.UnencodableTextReport`): it lists each such string, with the language in `LackedLanguage`.  In Skyrim LE each language's files have an encoding of their own: French accents don't fit into the Russian files, for example.
 
