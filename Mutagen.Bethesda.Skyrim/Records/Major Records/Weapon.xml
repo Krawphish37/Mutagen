@@ -26,7 +26,8 @@
           <Mapping From="MODS" To="MO3S" />
         </RecordTypeOverrides>
       </RefDirect>
-      <String name="Unused" recordType="NNAM" />
+      <!-- The name of a point of a mesh: BoltNode01 to BoltNode03 on the three weapons of the Dwarven ballista (06DEC0:Skyrim.esm) are nodes of bowtrap.nif -->
+      <String name="EmbeddedWeaponNode" recordType="NNAM" />
       <FormLink name="ImpactDataSet" recordType="INAM" refName="ImpactDataSet" />
       <FormLink name="FirstPersonModel" recordType="WNAM" refName="Static" />
       <FormLink name="AttackSound" refName="SoundDescriptor" recordType="SNAM" />
