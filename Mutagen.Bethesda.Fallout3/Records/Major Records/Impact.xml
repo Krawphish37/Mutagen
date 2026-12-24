@@ -11,7 +11,7 @@
           <Float name="AngleThreshold" />
           <Float name="PlacementRadius" />
           <Enum name="SoundLevel" enumName="SoundLevel" byteLength="4" />
-          <Bool name="NoDecalData" byteLength="4" />
+          <Bool name="NoDecalData" byteLength="4" binary="Custom" />
         </Fields>
       </Data>
       <RefDirect name="Decal" refName="Decal" />
