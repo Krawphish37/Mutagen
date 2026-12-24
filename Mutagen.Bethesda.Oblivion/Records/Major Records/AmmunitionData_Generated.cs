@@ -1031,6 +1031,7 @@ namespace Mutagen.Bethesda.Oblivion
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)AmmunitionData_FieldIndex.Speed) ?? true))
             {
                 item.Speed = rhs.Speed;

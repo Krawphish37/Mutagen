@@ -228,7 +228,7 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.Vertices.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -239,7 +239,7 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.Triangles.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1158,6 +1158,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)IslandData_FieldIndex.Min) ?? true))
             {
                 item.Min = rhs.Min;

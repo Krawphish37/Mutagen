@@ -1358,6 +1358,30 @@ namespace Mutagen.Bethesda.Skyrim
         
         #endregion
         
+        public override SkyrimMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            ISkyrimMajorRecordGetter item,
+            ISkyrimMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ISoundOutputModelGetter ownRhs) return GetEqualsMask((ISoundOutputModelGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new SoundOutputModel.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ISoundOutputModelGetter ownRhs) return GetEqualsMask((ISoundOutputModelGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new SoundOutputModel.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1388,6 +1412,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -1421,7 +1446,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)SoundOutputModel_FieldIndex.Data);
                 try
                 {
-                    if(rhs.Data is {} rhsData)
+                    if (!deepCopy && copyMask.TakesPart((int)SoundOutputModel_FieldIndex.Data, out var DataMask) && item.Data is {} itemData)
+                    {
+                        itemData.DeepCopyIn(rhs.Data ?? new SoundOutputData(), errorMask, DataMask);
+                    }
+                    else if(rhs.Data is {} rhsData)
                     {
                         item.Data = rhsData.DeepCopy(
                             errorMask: errorMask,
@@ -1462,7 +1491,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)SoundOutputModel_FieldIndex.OutputChannels);
                 try
                 {
-                    if(rhs.OutputChannels is {} rhsOutputChannels)
+                    if (!deepCopy && copyMask.TakesPart((int)SoundOutputModel_FieldIndex.OutputChannels, out var OutputChannelsMask) && item.OutputChannels is {} itemOutputChannels)
+                    {
+                        itemOutputChannels.DeepCopyIn(rhs.OutputChannels ?? new SoundOutputChannels(), errorMask, OutputChannelsMask);
+                    }
+                    else if(rhs.OutputChannels is {} rhsOutputChannels)
                     {
                         item.OutputChannels = rhsOutputChannels.DeepCopy(
                             errorMask: errorMask,
@@ -1488,7 +1521,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)SoundOutputModel_FieldIndex.Attenuation);
                 try
                 {
-                    if(rhs.Attenuation is {} rhsAttenuation)
+                    if (!deepCopy && copyMask.TakesPart((int)SoundOutputModel_FieldIndex.Attenuation, out var AttenuationMask) && item.Attenuation is {} itemAttenuation)
+                    {
+                        itemAttenuation.DeepCopyIn(rhs.Attenuation ?? new SoundOutputAttenuation(), errorMask, AttenuationMask);
+                    }
+                    else if(rhs.Attenuation is {} rhsAttenuation)
                     {
                         item.Attenuation = rhsAttenuation.DeepCopy(
                             errorMask: errorMask,

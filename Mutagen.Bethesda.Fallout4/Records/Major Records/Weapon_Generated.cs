@@ -1359,7 +1359,7 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.Keywords.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1372,7 +1372,7 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.AttachParentSlots.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1383,8 +1383,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.ObjectTemplates.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1451,8 +1451,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.DamageTypes.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -3280,7 +3280,7 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((Description, null));
                 ret.Add((InstanceNaming, null));
                 ret.Add((AttachParentSlots, null));
-                ret.Add((ObjectTemplates == null ? DefaultOn : !ObjectTemplates.GetCrystal().CopyNothing, ObjectTemplates?.GetCrystal()));
+                ret.Add((ObjectTemplates == null ? DefaultOn : !ObjectTemplates.GetCrystal().CopyNothing, ObjectTemplates?.GetCrystal().OfEntries()));
                 ret.Add((EmbeddedWeaponMod, null));
                 ret.Add((FirstPersonModel != null ? FirstPersonModel.OnOverall : DefaultOn, FirstPersonModel?.GetCrystal()));
                 ret.Add((MO4F, null));
@@ -3329,7 +3329,7 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((AimModel, null));
                 ret.Add((Zoom, null));
                 ret.Add((Template, null));
-                ret.Add((DamageTypes == null ? DefaultOn : !DamageTypes.GetCrystal().CopyNothing, DamageTypes?.GetCrystal()));
+                ret.Add((DamageTypes == null ? DefaultOn : !DamageTypes.GetCrystal().CopyNothing, DamageTypes?.GetCrystal().OfEntries()));
                 ret.Add((Filter, null));
                 ret.Add((MeleeSpeed, null));
             }
@@ -5669,6 +5669,30 @@ namespace Mutagen.Bethesda.Fallout4
         
         #endregion
         
+        public override Fallout4MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IFallout4MajorRecordGetter item,
+            IFallout4MajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IWeaponGetter ownRhs) return GetEqualsMask((IWeaponGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Weapon.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IWeaponGetter ownRhs) return GetEqualsMask((IWeaponGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Weapon.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -5699,6 +5723,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -5732,7 +5757,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)Weapon_FieldIndex.VirtualMachineAdapter);
                 try
                 {
-                    if(rhs.VirtualMachineAdapter is {} rhsVirtualMachineAdapter)
+                    if (!deepCopy && copyMask.TakesPart((int)Weapon_FieldIndex.VirtualMachineAdapter, out var VirtualMachineAdapterMask) && item.VirtualMachineAdapter is {} itemVirtualMachineAdapter)
+                    {
+                        itemVirtualMachineAdapter.DeepCopyIn(rhs.VirtualMachineAdapter ?? new VirtualMachineAdapter(), errorMask, VirtualMachineAdapterMask);
+                    }
+                    else if(rhs.VirtualMachineAdapter is {} rhsVirtualMachineAdapter)
                     {
                         item.VirtualMachineAdapter = rhsVirtualMachineAdapter.DeepCopy(
                             errorMask: errorMask,
@@ -5758,7 +5787,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)Weapon_FieldIndex.ObjectBounds);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.ObjectBounds) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)Weapon_FieldIndex.ObjectBounds, out var ObjectBoundsMask))
+                    {
+                        item.ObjectBounds.DeepCopyIn(rhs.ObjectBounds, errorMask, ObjectBoundsMask);
+                    }
+                    else
                     {
                         item.ObjectBounds = rhs.ObjectBounds.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)Weapon_FieldIndex.ObjectBounds),
@@ -5792,7 +5825,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)Weapon_FieldIndex.Model);
                 try
                 {
-                    if(rhs.Model is {} rhsModel)
+                    if (!deepCopy && copyMask.TakesPart((int)Weapon_FieldIndex.Model, out var ModelMask) && item.Model is {} itemModel)
+                    {
+                        itemModel.DeepCopyIn(rhs.Model ?? new Model(), errorMask, ModelMask);
+                    }
+                    else if(rhs.Model is {} rhsModel)
                     {
                         item.Model = rhsModel.DeepCopy(
                             errorMask: errorMask,
@@ -5818,7 +5855,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)Weapon_FieldIndex.Icons);
                 try
                 {
-                    if(rhs.Icons is {} rhsIcons)
+                    if (!deepCopy && copyMask.TakesPart((int)Weapon_FieldIndex.Icons, out var IconsMask) && item.Icons is {} itemIcons)
+                    {
+                        itemIcons.DeepCopyIn(rhs.Icons ?? new Icons(), errorMask, IconsMask);
+                    }
+                    else if(rhs.Icons is {} rhsIcons)
                     {
                         item.Icons = rhsIcons.DeepCopy(
                             errorMask: errorMask,
@@ -5852,7 +5893,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)Weapon_FieldIndex.Destructible);
                 try
                 {
-                    if(rhs.Destructible is {} rhsDestructible)
+                    if (!deepCopy && copyMask.TakesPart((int)Weapon_FieldIndex.Destructible, out var DestructibleMask) && item.Destructible is {} itemDestructible)
+                    {
+                        itemDestructible.DeepCopyIn(rhs.Destructible ?? new Destructible(), errorMask, DestructibleMask);
+                    }
+                    else if(rhs.Destructible is {} rhsDestructible)
                     {
                         item.Destructible = rhsDestructible.DeepCopy(
                             errorMask: errorMask,
@@ -5996,7 +6041,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)Weapon_FieldIndex.FirstPersonModel);
                 try
                 {
-                    if(rhs.FirstPersonModel is {} rhsFirstPersonModel)
+                    if (!deepCopy && copyMask.TakesPart((int)Weapon_FieldIndex.FirstPersonModel, out var FirstPersonModelMask) && item.FirstPersonModel is {} itemFirstPersonModel)
+                    {
+                        itemFirstPersonModel.DeepCopyIn(rhs.FirstPersonModel ?? new Model(), errorMask, FirstPersonModelMask);
+                    }
+                    else if(rhs.FirstPersonModel is {} rhsFirstPersonModel)
                     {
                         item.FirstPersonModel = rhsFirstPersonModel.DeepCopy(
                             errorMask: errorMask,
@@ -6170,7 +6219,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)Weapon_FieldIndex.ExtraData);
                 try
                 {
-                    if(rhs.ExtraData is {} rhsExtraData)
+                    if (!deepCopy && copyMask.TakesPart((int)Weapon_FieldIndex.ExtraData, out var ExtraDataMask) && item.ExtraData is {} itemExtraData)
+                    {
+                        itemExtraData.DeepCopyIn(rhs.ExtraData ?? new WeaponExtraData(), errorMask, ExtraDataMask);
+                    }
+                    else if(rhs.ExtraData is {} rhsExtraData)
                     {
                         item.ExtraData = rhsExtraData.DeepCopy(
                             errorMask: errorMask,

@@ -660,8 +660,8 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         foreach (var item in this.Items.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -672,7 +672,7 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         foreach (var item in this.Spells.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -683,7 +683,7 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         foreach (var item in this.Models.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -700,8 +700,8 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         foreach (var item in this.Factions.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -719,7 +719,7 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         foreach (var item in this.AIPackages.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -730,7 +730,7 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         foreach (var item in this.Animations.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -754,8 +754,8 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         foreach (var item in this.Sounds.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1702,12 +1702,12 @@ namespace Mutagen.Bethesda.Oblivion
                 base.GetCrystal(ret);
                 ret.Add((Name, null));
                 ret.Add((Model != null ? Model.OnOverall : DefaultOn, Model?.GetCrystal()));
-                ret.Add((Items == null ? DefaultOn : !Items.GetCrystal().CopyNothing, Items?.GetCrystal()));
+                ret.Add((Items == null ? DefaultOn : !Items.GetCrystal().CopyNothing, Items?.GetCrystal().OfEntries()));
                 ret.Add((Spells, null));
                 ret.Add((Models, null));
                 ret.Add((NIFT, null));
                 ret.Add((Configuration != null ? Configuration.OnOverall : DefaultOn, Configuration?.GetCrystal()));
-                ret.Add((Factions == null ? DefaultOn : !Factions.GetCrystal().CopyNothing, Factions?.GetCrystal()));
+                ret.Add((Factions == null ? DefaultOn : !Factions.GetCrystal().CopyNothing, Factions?.GetCrystal().OfEntries()));
                 ret.Add((DeathItem, null));
                 ret.Add((Script, null));
                 ret.Add((AIData != null ? AIData.OnOverall : DefaultOn, AIData?.GetCrystal()));
@@ -1722,7 +1722,7 @@ namespace Mutagen.Bethesda.Oblivion
                 ret.Add((BloodSpray, null));
                 ret.Add((BloodDecal, null));
                 ret.Add((InheritsSoundFrom, null));
-                ret.Add((Sounds == null ? DefaultOn : !Sounds.GetCrystal().CopyNothing, Sounds?.GetCrystal()));
+                ret.Add((Sounds == null ? DefaultOn : !Sounds.GetCrystal().CopyNothing, Sounds?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -3060,6 +3060,30 @@ namespace Mutagen.Bethesda.Oblivion
         
         #endregion
         
+        public override OblivionMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IOblivionMajorRecordGetter item,
+            IOblivionMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ICreatureGetter ownRhs) return GetEqualsMask((ICreatureGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Creature.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ICreatureGetter ownRhs) return GetEqualsMask((ICreatureGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Creature.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -3090,6 +3114,7 @@ namespace Mutagen.Bethesda.Oblivion
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -3127,7 +3152,11 @@ namespace Mutagen.Bethesda.Oblivion
                 errorMask?.PushIndex((int)Creature_FieldIndex.Model);
                 try
                 {
-                    if(rhs.Model is {} rhsModel)
+                    if (!deepCopy && copyMask.TakesPart((int)Creature_FieldIndex.Model, out var ModelMask) && item.Model is {} itemModel)
+                    {
+                        itemModel.DeepCopyIn(rhs.Model ?? new Model(), errorMask, ModelMask);
+                    }
+                    else if(rhs.Model is {} rhsModel)
                     {
                         item.Model = rhsModel.DeepCopy(
                             errorMask: errorMask,
@@ -3233,7 +3262,11 @@ namespace Mutagen.Bethesda.Oblivion
                 errorMask?.PushIndex((int)Creature_FieldIndex.Configuration);
                 try
                 {
-                    if(rhs.Configuration is {} rhsConfiguration)
+                    if (!deepCopy && copyMask.TakesPart((int)Creature_FieldIndex.Configuration, out var ConfigurationMask) && item.Configuration is {} itemConfiguration)
+                    {
+                        itemConfiguration.DeepCopyIn(rhs.Configuration ?? new CreatureConfiguration(), errorMask, ConfigurationMask);
+                    }
+                    else if(rhs.Configuration is {} rhsConfiguration)
                     {
                         item.Configuration = rhsConfiguration.DeepCopy(
                             errorMask: errorMask,
@@ -3291,7 +3324,11 @@ namespace Mutagen.Bethesda.Oblivion
                 errorMask?.PushIndex((int)Creature_FieldIndex.AIData);
                 try
                 {
-                    if(rhs.AIData is {} rhsAIData)
+                    if (!deepCopy && copyMask.TakesPart((int)Creature_FieldIndex.AIData, out var AIDataMask) && item.AIData is {} itemAIData)
+                    {
+                        itemAIData.DeepCopyIn(rhs.AIData ?? new CreatureAIData(), errorMask, AIDataMask);
+                    }
+                    else if(rhs.AIData is {} rhsAIData)
                     {
                         item.AIData = rhsAIData.DeepCopy(
                             errorMask: errorMask,
@@ -3362,7 +3399,11 @@ namespace Mutagen.Bethesda.Oblivion
                 errorMask?.PushIndex((int)Creature_FieldIndex.Data);
                 try
                 {
-                    if(rhs.Data is {} rhsData)
+                    if (!deepCopy && copyMask.TakesPart((int)Creature_FieldIndex.Data, out var DataMask) && item.Data is {} itemData)
+                    {
+                        itemData.DeepCopyIn(rhs.Data ?? new CreatureData(), errorMask, DataMask);
+                    }
+                    else if(rhs.Data is {} rhsData)
                     {
                         item.Data = rhsData.DeepCopy(
                             errorMask: errorMask,

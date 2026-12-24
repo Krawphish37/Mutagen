@@ -671,8 +671,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.ImpactSwapData.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -688,7 +688,7 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.OffsetData.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -706,8 +706,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.SubCells.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1591,13 +1591,13 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.Add((Music, null));
                 ret.Add((CanopyShadow, null));
                 ret.Add((WaterNoiseTexture, null));
-                ret.Add((ImpactSwapData == null ? DefaultOn : !ImpactSwapData.GetCrystal().CopyNothing, ImpactSwapData?.GetCrystal()));
+                ret.Add((ImpactSwapData == null ? DefaultOn : !ImpactSwapData.GetCrystal().CopyNothing, ImpactSwapData?.GetCrystal().OfEntries()));
                 ret.Add((FootstepMaterials != null ? FootstepMaterials.OnOverall : DefaultOn, FootstepMaterials?.GetCrystal()));
                 ret.Add((OffsetData, null));
                 ret.Add((TopCell != null ? TopCell.OnOverall : DefaultOn, TopCell?.GetCrystal()));
                 ret.Add((SubCellsTimestamp, null));
                 ret.Add((SubCellsUnknownGroupData, null));
-                ret.Add((SubCells == null ? DefaultOn : !SubCells.GetCrystal().CopyNothing, SubCells?.GetCrystal()));
+                ret.Add((SubCells == null ? DefaultOn : !SubCells.GetCrystal().CopyNothing, SubCells?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -2635,6 +2635,19 @@ namespace Mutagen.Bethesda.Fallout3
                                 obj.TopCell = null;
                             }
                         }
+                    }
+                    break;
+                case "IOwner":
+                case "IOwnerGetter":
+                    {
+                        if (obj.TopCell is {} TopCellitem)
+                        {
+                            TopCellitem.Remove(keys, type, throwIfUnknown: false);
+                        }
+                    }
+                    foreach (var subItem in obj.SubCells)
+                    {
+                        subItem.Remove(keys, type, throwIfUnknown: false);
                     }
                     break;
                 case "IPlaced":
@@ -4496,6 +4509,30 @@ namespace Mutagen.Bethesda.Fallout3
         
         #endregion
         
+        public override Fallout3MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IFallout3MajorRecordGetter item,
+            IFallout3MajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IWorldspaceGetter ownRhs) return GetEqualsMask((IWorldspaceGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Worldspace.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IWorldspaceGetter ownRhs) return GetEqualsMask((IWorldspaceGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Worldspace.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -4526,6 +4563,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -4567,7 +4605,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)Worldspace_FieldIndex.Parent);
                 try
                 {
-                    if(rhs.Parent is {} rhsParent)
+                    if (!deepCopy && copyMask.TakesPart((int)Worldspace_FieldIndex.Parent, out var ParentMask) && item.Parent is {} itemParent)
+                    {
+                        itemParent.DeepCopyIn(rhs.Parent ?? new WorldspaceParent(), errorMask, ParentMask);
+                    }
+                    else if(rhs.Parent is {} rhsParent)
                     {
                         item.Parent = rhsParent.DeepCopy(
                             errorMask: errorMask,
@@ -4609,7 +4651,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)Worldspace_FieldIndex.LandData);
                 try
                 {
-                    if(rhs.LandData is {} rhsLandData)
+                    if (!deepCopy && copyMask.TakesPart((int)Worldspace_FieldIndex.LandData, out var LandDataMask) && item.LandData is {} itemLandData)
+                    {
+                        itemLandData.DeepCopyIn(rhs.LandData ?? new WorldspaceLandData(), errorMask, LandDataMask);
+                    }
+                    else if(rhs.LandData is {} rhsLandData)
                     {
                         item.LandData = rhsLandData.DeepCopy(
                             errorMask: errorMask,
@@ -4643,7 +4689,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)Worldspace_FieldIndex.MapData);
                 try
                 {
-                    if(rhs.MapData is {} rhsMapData)
+                    if (!deepCopy && copyMask.TakesPart((int)Worldspace_FieldIndex.MapData, out var MapDataMask) && item.MapData is {} itemMapData)
+                    {
+                        itemMapData.DeepCopyIn(rhs.MapData ?? new WorldspaceMapData(), errorMask, MapDataMask);
+                    }
+                    else if(rhs.MapData is {} rhsMapData)
                     {
                         item.MapData = rhsMapData.DeepCopy(
                             errorMask: errorMask,
@@ -4733,7 +4783,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)Worldspace_FieldIndex.FootstepMaterials);
                 try
                 {
-                    if(rhs.FootstepMaterials is {} rhsFootstepMaterials)
+                    if (!deepCopy && copyMask.TakesPart((int)Worldspace_FieldIndex.FootstepMaterials, out var FootstepMaterialsMask) && item.FootstepMaterials is {} itemFootstepMaterials)
+                    {
+                        itemFootstepMaterials.DeepCopyIn(rhs.FootstepMaterials ?? new FootstepMaterials(), errorMask, FootstepMaterialsMask);
+                    }
+                    else if(rhs.FootstepMaterials is {} rhsFootstepMaterials)
                     {
                         item.FootstepMaterials = rhsFootstepMaterials.DeepCopy(
                             errorMask: errorMask,
@@ -4785,7 +4839,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)Worldspace_FieldIndex.TopCell);
                 try
                 {
-                    if(rhs.TopCell is {} rhsTopCell)
+                    if (!deepCopy && copyMask.TakesPart((int)Worldspace_FieldIndex.TopCell, out var TopCellMask) && item.TopCell is {} itemTopCell)
+                    {
+                        itemTopCell.DeepCopyIn(rhs.TopCell ?? PartialCopy.Emptied((Cell)itemTopCell.DeepCopy()), errorMask, TopCellMask);
+                    }
+                    else if(rhs.TopCell is {} rhsTopCell)
                     {
                         item.TopCell = (Cell)rhsTopCell.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)Worldspace_FieldIndex.TopCell),

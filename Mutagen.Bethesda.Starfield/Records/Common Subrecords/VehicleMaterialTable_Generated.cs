@@ -253,8 +253,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.AudioRules.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -265,8 +265,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.VfxRules.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -277,8 +277,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.FrictionRules.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -668,9 +668,9 @@ namespace Mutagen.Bethesda.Starfield
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((MaterialID, null));
-                ret.Add((AudioRules == null ? DefaultOn : !AudioRules.GetCrystal().CopyNothing, AudioRules?.GetCrystal()));
-                ret.Add((VfxRules == null ? DefaultOn : !VfxRules.GetCrystal().CopyNothing, VfxRules?.GetCrystal()));
-                ret.Add((FrictionRules == null ? DefaultOn : !FrictionRules.GetCrystal().CopyNothing, FrictionRules?.GetCrystal()));
+                ret.Add((AudioRules == null ? DefaultOn : !AudioRules.GetCrystal().CopyNothing, AudioRules?.GetCrystal().OfEntries()));
+                ret.Add((VfxRules == null ? DefaultOn : !VfxRules.GetCrystal().CopyNothing, VfxRules?.GetCrystal().OfEntries()));
+                ret.Add((FrictionRules == null ? DefaultOn : !FrictionRules.GetCrystal().CopyNothing, FrictionRules?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1271,6 +1271,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)VehicleMaterialTable_FieldIndex.MaterialID) ?? true))
             {
                 item.MaterialID = rhs.MaterialID;

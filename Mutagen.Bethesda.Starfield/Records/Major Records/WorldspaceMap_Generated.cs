@@ -934,6 +934,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)WorldspaceMap_FieldIndex.UsableDimensions) ?? true))
             {
                 item.UsableDimensions = rhs.UsableDimensions;

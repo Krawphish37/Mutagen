@@ -498,8 +498,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Components.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -523,7 +523,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.ProjectedDecals.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -534,7 +534,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.ScatterProjectedDecals.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1235,7 +1235,7 @@ namespace Mutagen.Bethesda.Starfield
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((Components == null ? DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal()));
+                ret.Add((Components == null ? DefaultOn : Components.GetCrystal().Crystal.Length == 0 ? Components.DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal().OfEntries()));
                 ret.Add((Model != null ? Model.OnOverall : DefaultOn, Model?.GetCrystal()));
                 ret.Add((Duration, null));
                 ret.Add((Orientation, null));
@@ -1922,10 +1922,11 @@ namespace Mutagen.Bethesda.Starfield
             Impact.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.Components = item.Components.CollectionEqualsHelper(
+            ret.Components = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Components,
                 rhs.Components,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             ret.Model = EqualsMaskHelper.EqualsHelper(
                 item.Model,
                 rhs.Model,
@@ -2514,6 +2515,30 @@ namespace Mutagen.Bethesda.Starfield
         
         #endregion
         
+        public override StarfieldMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IStarfieldMajorRecordGetter item,
+            IStarfieldMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IImpactGetter ownRhs) return GetEqualsMask((IImpactGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Impact.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IImpactGetter ownRhs) return GetEqualsMask((IImpactGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Impact.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -2544,6 +2569,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -2601,7 +2627,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Impact_FieldIndex.Model);
                 try
                 {
-                    if(rhs.Model is {} rhsModel)
+                    if (!deepCopy && copyMask.TakesPart((int)Impact_FieldIndex.Model, out var ModelMask) && item.Model is {} itemModel)
+                    {
+                        itemModel.DeepCopyIn(rhs.Model ?? new Model(), errorMask, ModelMask);
+                    }
+                    else if(rhs.Model is {} rhsModel)
                     {
                         item.Model = rhsModel.DeepCopy(
                             errorMask: errorMask,
@@ -2713,7 +2743,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Impact_FieldIndex.Decal);
                 try
                 {
-                    if(rhs.Decal is {} rhsDecal)
+                    if (!deepCopy && copyMask.TakesPart((int)Impact_FieldIndex.Decal, out var DecalMask) && item.Decal is {} itemDecal)
+                    {
+                        itemDecal.DeepCopyIn(rhs.Decal ?? new Decal(), errorMask, DecalMask);
+                    }
+                    else if(rhs.Decal is {} rhsDecal)
                     {
                         item.Decal = rhsDecal.DeepCopy(
                             errorMask: errorMask,
@@ -2739,7 +2773,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Impact_FieldIndex.ImpactSoundDefault);
                 try
                 {
-                    if(rhs.ImpactSoundDefault is {} rhsImpactSoundDefault)
+                    if (!deepCopy && copyMask.TakesPart((int)Impact_FieldIndex.ImpactSoundDefault, out var ImpactSoundDefaultMask) && item.ImpactSoundDefault is {} itemImpactSoundDefault)
+                    {
+                        itemImpactSoundDefault.DeepCopyIn(rhs.ImpactSoundDefault ?? new SoundReference(), errorMask, ImpactSoundDefaultMask);
+                    }
+                    else if(rhs.ImpactSoundDefault is {} rhsImpactSoundDefault)
                     {
                         item.ImpactSoundDefault = rhsImpactSoundDefault.DeepCopy(
                             errorMask: errorMask,
@@ -2765,7 +2803,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Impact_FieldIndex.ImpactSoundPlayerFirstShooter);
                 try
                 {
-                    if(rhs.ImpactSoundPlayerFirstShooter is {} rhsImpactSoundPlayerFirstShooter)
+                    if (!deepCopy && copyMask.TakesPart((int)Impact_FieldIndex.ImpactSoundPlayerFirstShooter, out var ImpactSoundPlayerFirstShooterMask) && item.ImpactSoundPlayerFirstShooter is {} itemImpactSoundPlayerFirstShooter)
+                    {
+                        itemImpactSoundPlayerFirstShooter.DeepCopyIn(rhs.ImpactSoundPlayerFirstShooter ?? new SoundReference(), errorMask, ImpactSoundPlayerFirstShooterMask);
+                    }
+                    else if(rhs.ImpactSoundPlayerFirstShooter is {} rhsImpactSoundPlayerFirstShooter)
                     {
                         item.ImpactSoundPlayerFirstShooter = rhsImpactSoundPlayerFirstShooter.DeepCopy(
                             errorMask: errorMask,
@@ -2791,7 +2833,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Impact_FieldIndex.ImpactSoundPlayerThirdTarget);
                 try
                 {
-                    if(rhs.ImpactSoundPlayerThirdTarget is {} rhsImpactSoundPlayerThirdTarget)
+                    if (!deepCopy && copyMask.TakesPart((int)Impact_FieldIndex.ImpactSoundPlayerThirdTarget, out var ImpactSoundPlayerThirdTargetMask) && item.ImpactSoundPlayerThirdTarget is {} itemImpactSoundPlayerThirdTarget)
+                    {
+                        itemImpactSoundPlayerThirdTarget.DeepCopyIn(rhs.ImpactSoundPlayerThirdTarget ?? new SoundReference(), errorMask, ImpactSoundPlayerThirdTargetMask);
+                    }
+                    else if(rhs.ImpactSoundPlayerThirdTarget is {} rhsImpactSoundPlayerThirdTarget)
                     {
                         item.ImpactSoundPlayerThirdTarget = rhsImpactSoundPlayerThirdTarget.DeepCopy(
                             errorMask: errorMask,

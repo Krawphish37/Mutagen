@@ -783,6 +783,18 @@ namespace Mutagen.Bethesda.Starfield
             yield break;
         }
         
+        public override RegionData.Mask<bool> GetEqualsMaskByClass(
+            IRegionDataGetter item,
+            IRegionDataGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IRegionSoundsGetter ownRhs) return GetEqualsMask((IRegionSoundsGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new RegionSounds.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -798,6 +810,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (IRegionData)item,
                 (IRegionDataGetter)rhs,

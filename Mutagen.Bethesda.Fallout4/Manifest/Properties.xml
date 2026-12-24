@@ -1129,7 +1129,7 @@
   <Object name="EquipType" baseClass="Fallout4MajorRecord" objType="Record" recordTypes="EQUP">
     <Property name="SlotParents" type="ExtendedList&lt;IFormLinkGetter&lt;IEquipTypeGetter&gt;&gt;" field="List" nullable="true" binary="Normal" subrecords="PNAM" />
     <Property name="Flag" type="EquipType.Flags" field="Enum" nullable="true" binary="Normal" subrecords="DATA" />
-    <Property name="ConditionActorValue" type="IFormLinkNullable&lt;IActorValueInformationGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="ANAM" />
+    <Property name="ConditionActorValue" type="IFormLinkNullable&lt;IActorValueInformationGetter&gt;" field="FormLink" nullable="true" binary="Custom" subrecords="ANAM" reader="ConditionActorValue" />
   </Object>
   <Object name="EquipmentSlot" objType="Subrecord" recordTypes="QNAM,ZNAM">
     <Property name="Slot" type="IFormLinkNullable&lt;IEquipTypeGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="QNAM" />
@@ -1767,7 +1767,7 @@
     <Property name="Texture" type="IFormLink&lt;ILandscapeTextureGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="Quadrant" type="Quadrant" field="Enum" nullable="false" binary="Normal" offset="4" length="1" />
     <Property name="Unused" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="5" length="1" />
-    <Property name="LayerNumber" type="UInt16" field="UInt16" nullable="false" binary="Normal" offset="6" length="2" />
+    <Property name="LayerNumber" type="Int16" field="Int16" nullable="false" binary="Normal" offset="6" length="2" />
   </Object>
   <Object name="LensFlare" baseClass="Fallout4MajorRecord" objType="Record" recordTypes="LENS">
     <Property name="ColorInfluence" type="Single" field="Float" nullable="true" binary="Normal" subrecords="CNAM" />
@@ -2702,7 +2702,7 @@
     <Property name="OwnerQuest" type="IFormLinkNullable&lt;IQuestGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="QNAM" />
     <Property name="PackageTemplate" type="IFormLink&lt;IPackageGetter&gt;" field="FormLink" nullable="false" binary="Custom" subrecords="PKCU" reader="PackageTemplate" />
     <Property name="DataInputVersion" type="Int32" field="Int32" nullable="false" binary="NoGeneration" />
-    <Property name="Data" type="Dictionary&lt;SByte, APackageData&gt;" field="Dict" nullable="false" binary="NoGeneration" />
+    <Property name="Data" type="Dictionary&lt;Byte, APackageData&gt;" field="Dict" nullable="false" binary="NoGeneration" />
     <Property name="XnamMarker" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Custom" subrecords="XNAM" reader="XnamMarker" />
     <Property name="ProcedureTree" type="ExtendedList&lt;PackageBranch&gt;" field="List" nullable="false" binary="NoGeneration" subrecords="ANAM" />
     <Property name="OnBegin" type="PackageEvent" field="Loqui" nullable="true" binary="Normal" subrecords="POBA" />
@@ -2730,7 +2730,7 @@
     <Property name="Data" type="Single" field="Float" nullable="false" binary="NoGeneration" />
   </Object>
   <Object name="PackageDataInt" baseClass="APackageData" objType="Subrecord" recordTypes="BNAM,PNAM">
-    <Property name="Data" type="UInt32" field="UInt32" nullable="false" binary="NoGeneration" />
+    <Property name="Data" type="Int32" field="Int32" nullable="false" binary="NoGeneration" />
   </Object>
   <Object name="PackageDataLocation" baseClass="APackageData" objType="Subrecord" recordTypes="BNAM,PNAM">
     <Property name="Location" type="LocationTargetRadius" field="Loqui" nullable="false" binary="NoGeneration" subrecords="PLVD" />
@@ -3076,7 +3076,7 @@
     <Property name="XCVL" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="XCVL" />
     <Property name="CurrentZoneReference" type="IFormLinkNullable&lt;IPlacedGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XCZR" />
     <Property name="CurrentZoneCell" type="IFormLinkNullable&lt;ICellGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XCZC" />
-    <Property name="XCZA" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="XCZA" />
+    <Property name="XCZA" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Custom" subrecords="XCZA" reader="XCZA" />
     <Property name="Scale" type="Single" field="Float" nullable="true" binary="Normal" subrecords="XSCL" />
     <Property name="DistantLodData" type="ExtendedList&lt;Single&gt;" field="List" nullable="true" binary="Normal" subrecords="XLOD" />
     <Property name="Position" type="P3Float" field="P3Float" nullable="false" binary="Normal" data="DATA" offset="0" length="12" />
@@ -3252,11 +3252,12 @@
     <Property name="ClosestToAlias" type="Int32" field="Int32" nullable="true" binary="Normal" subrecords="ALCC" />
   </Object>
   <Object name="QuestLogEntry" objType="Subrecord" recordTypes="QSDT,CTDA,NAM2,CNAM,NAM0">
-    <Property name="Flags" type="QuestLogEntry.Flag" field="Enum" nullable="true" binary="Normal" subrecords="QSDT" />
+    <Property name="Flags" type="QuestLogEntry.Flag" field="Enum" nullable="true" binary="Custom" subrecords="QSDT" reader="Flags" />
     <Property name="Conditions" type="ExtendedList&lt;Condition&gt;" field="List" nullable="false" binary="Normal" subrecords="CTDA" />
     <Property name="Note" type="String" field="String" nullable="true" binary="Normal" subrecords="NAM2" />
     <Property name="Entry" type="TranslatedString" field="String" nullable="true" binary="Normal" subrecords="CNAM" />
-    <Property name="NextQuest" type="IFormLinkNullable&lt;IQuestGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="NAM0" />
+    <Step name="NextQuestParse" subrecords="NAM0" />
+    <Property name="NextQuest" type="IFormLinkNullable&lt;IQuestGetter&gt;" field="FormLink" nullable="true" binary="NoGeneration" subrecords="NAM0" />
   </Object>
   <Object name="QuestObjective" objType="Subrecord" recordTypes="QOBJ">
     <Property name="Index" type="UInt16" field="UInt16" nullable="false" binary="Normal" subrecords="QOBJ" />

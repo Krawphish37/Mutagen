@@ -916,6 +916,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)MovementDataOverride_FieldIndex.MovementType) ?? true))
             {
                 item.MovementType.SetTo(rhs.MovementType.FormKeyNullable);

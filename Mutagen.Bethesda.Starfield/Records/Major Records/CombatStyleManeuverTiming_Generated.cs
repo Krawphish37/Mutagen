@@ -1165,6 +1165,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)CombatStyleManeuverTiming_FieldIndex.Engage) ?? true))
             {
                 item.Engage = rhs.Engage;

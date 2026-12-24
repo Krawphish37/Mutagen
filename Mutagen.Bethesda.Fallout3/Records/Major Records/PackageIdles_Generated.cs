@@ -235,7 +235,7 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.Animations.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1163,6 +1163,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)PackageIdles_FieldIndex.Flags) ?? true))
             {
                 item.Flags = rhs.Flags;

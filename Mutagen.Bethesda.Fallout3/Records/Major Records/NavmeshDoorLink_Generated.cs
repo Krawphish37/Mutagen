@@ -940,6 +940,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)NavmeshDoorLink_FieldIndex.DoorReference) ?? true))
             {
                 item.DoorReference.SetTo(rhs.DoorReference.FormKey);

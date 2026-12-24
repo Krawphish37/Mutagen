@@ -411,7 +411,7 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         foreach (var item in this.Topics.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -422,8 +422,8 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         foreach (var item in this.Responses.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -434,8 +434,8 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         foreach (var item in this.Conditions.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -446,7 +446,7 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         foreach (var item in this.Choices.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -457,7 +457,7 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         foreach (var item in this.LinkFrom.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1055,8 +1055,8 @@ namespace Mutagen.Bethesda.Oblivion
                 ret.Add((Topic, null));
                 ret.Add((PreviousItem, null));
                 ret.Add((Topics, null));
-                ret.Add((Responses == null ? DefaultOn : !Responses.GetCrystal().CopyNothing, Responses?.GetCrystal()));
-                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
+                ret.Add((Responses == null ? DefaultOn : !Responses.GetCrystal().CopyNothing, Responses?.GetCrystal().OfEntries()));
+                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal().OfEntries()));
                 ret.Add((Choices, null));
                 ret.Add((LinkFrom, null));
                 ret.Add((Script != null ? Script.OnOverall : DefaultOn, Script?.GetCrystal()));
@@ -2059,6 +2059,30 @@ namespace Mutagen.Bethesda.Oblivion
         
         #endregion
         
+        public override OblivionMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IOblivionMajorRecordGetter item,
+            IOblivionMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IDialogItemGetter ownRhs) return GetEqualsMask((IDialogItemGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new DialogItem.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IDialogItemGetter ownRhs) return GetEqualsMask((IDialogItemGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new DialogItem.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -2089,6 +2113,7 @@ namespace Mutagen.Bethesda.Oblivion
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -2122,7 +2147,11 @@ namespace Mutagen.Bethesda.Oblivion
                 errorMask?.PushIndex((int)DialogItem_FieldIndex.Data);
                 try
                 {
-                    if(rhs.Data is {} rhsData)
+                    if (!deepCopy && copyMask.TakesPart((int)DialogItem_FieldIndex.Data, out var DataMask) && item.Data is {} itemData)
+                    {
+                        itemData.DeepCopyIn(rhs.Data ?? new DialogItemData(), errorMask, DataMask);
+                    }
+                    else if(rhs.Data is {} rhsData)
                     {
                         item.Data = rhsData.DeepCopy(
                             errorMask: errorMask,

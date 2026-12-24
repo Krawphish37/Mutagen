@@ -401,8 +401,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Conditions.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1016,7 +1016,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((AnimationOnlyMovement, null));
                 ret.Add((UseFlavorAnimation, null));
                 ret.Add((DelayStartTimeAction, null));
-                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
+                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal().OfEntries()));
                 ret.Add((Action, null));
                 ret.Add((UseActorAnimationAction, null));
                 ret.Add((AnimationHoldEvent, null));
@@ -1535,10 +1535,11 @@ namespace Mutagen.Bethesda.Starfield
             ret.AnimationOnlyMovement = item.AnimationOnlyMovement == rhs.AnimationOnlyMovement;
             ret.UseFlavorAnimation = item.UseFlavorAnimation == rhs.UseFlavorAnimation;
             ret.DelayStartTimeAction = item.DelayStartTimeAction.EqualsWithin(rhs.DelayStartTimeAction);
-            ret.Conditions = item.Conditions.CollectionEqualsHelper(
+            ret.Conditions = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Conditions,
                 rhs.Conditions,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             ret.Action = item.Action.Equals(rhs.Action);
             ret.UseActorAnimationAction = item.UseActorAnimationAction == rhs.UseActorAnimationAction;
             ret.AnimationHoldEvent = item.AnimationHoldEvent == rhs.AnimationHoldEvent;
@@ -1843,6 +1844,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)Animation_FieldIndex.NpcAnimation) ?? true))
             {
                 item.NpcAnimation.SetTo(rhs.NpcAnimation.FormKey);

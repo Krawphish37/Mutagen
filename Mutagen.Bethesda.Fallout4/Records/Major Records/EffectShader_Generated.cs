@@ -3716,6 +3716,30 @@ namespace Mutagen.Bethesda.Fallout4
         
         #endregion
         
+        public override Fallout4MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IFallout4MajorRecordGetter item,
+            IFallout4MajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IEffectShaderGetter ownRhs) return GetEqualsMask((IEffectShaderGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new EffectShader.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IEffectShaderGetter ownRhs) return GetEqualsMask((IEffectShaderGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new EffectShader.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -3746,6 +3770,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -3990,7 +4015,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)EffectShader_FieldIndex.Model);
                 try
                 {
-                    if(rhs.Model is {} rhsModel)
+                    if (!deepCopy && copyMask.TakesPart((int)EffectShader_FieldIndex.Model, out var ModelMask) && item.Model is {} itemModel)
+                    {
+                        itemModel.DeepCopyIn(rhs.Model ?? new Model(), errorMask, ModelMask);
+                    }
+                    else if(rhs.Model is {} rhsModel)
                     {
                         item.Model = rhsModel.DeepCopy(
                             errorMask: errorMask,
@@ -4511,7 +4540,7 @@ namespace Mutagen.Bethesda.Fallout4
                 {
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
-                    if (dataFrame.Remaining < 1) return null;
+                    if (frame.MetaData.FormVersion!.Value < 106 && dataFrame.Remaining < 1) return null;
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 106)) ValuePositionRecorder.Field(dataFrame, "Unknown");
                     if (frame.MetaData.FormVersion!.Value < 106)
                     {
@@ -4658,7 +4687,7 @@ namespace Mutagen.Bethesda.Fallout4
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FillColorKey3");
                     item.FillColorKey3 = dataFrame.ReadColor(ColorBinaryType.Alpha);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 1) return null;
+                    if (frame.MetaData.FormVersion!.Value >= 106 && dataFrame.Remaining < 1) return null;
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 106)) ValuePositionRecorder.Field(dataFrame, "Unknown4");
                     if (frame.MetaData.FormVersion!.Value >= 106)
                     {
@@ -4709,7 +4738,7 @@ namespace Mutagen.Bethesda.Fallout4
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "FillTextureScaleV");
                     item.FillTextureScaleV = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 2) return null;
+                    if (frame.MetaData.FormVersion!.Value < 106 && dataFrame.Remaining < 2) return null;
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 106)) ValuePositionRecorder.Field(dataFrame, "Unknown6");
                     if (frame.MetaData.FormVersion!.Value < 106)
                     {

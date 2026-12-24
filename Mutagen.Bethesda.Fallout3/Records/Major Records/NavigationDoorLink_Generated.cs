@@ -951,6 +951,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)NavigationDoorLink_FieldIndex.Navmesh) ?? true))
             {
                 item.Navmesh.SetTo(rhs.Navmesh.FormKey);

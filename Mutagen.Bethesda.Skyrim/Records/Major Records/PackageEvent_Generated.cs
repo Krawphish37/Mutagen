@@ -290,8 +290,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Topics.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -663,7 +663,7 @@ namespace Mutagen.Bethesda.Skyrim
                 ret.Add((SCTX, null));
                 ret.Add((QNAM, null));
                 ret.Add((TNAM, null));
-                ret.Add((Topics == null ? DefaultOn : !Topics.GetCrystal().CopyNothing, Topics?.GetCrystal()));
+                ret.Add((Topics == null ? DefaultOn : Topics.GetCrystal().Crystal.Length == 0 ? Topics.DefaultOn : !Topics.GetCrystal().CopyNothing, Topics?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1107,10 +1107,11 @@ namespace Mutagen.Bethesda.Skyrim
             ret.SCTX = MemorySliceExt.SequenceEqual(item.SCTX, rhs.SCTX);
             ret.QNAM = item.QNAM.Equals(rhs.QNAM);
             ret.TNAM = MemorySliceExt.SequenceEqual(item.TNAM, rhs.TNAM);
-            ret.Topics = item.Topics.CollectionEqualsHelper(
+            ret.Topics = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Topics,
                 rhs.Topics,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
         }
         
         public string Print(
@@ -1304,6 +1305,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)PackageEvent_FieldIndex.Idle) ?? true))
             {
                 item.Idle.SetTo(rhs.Idle.FormKey);

@@ -318,8 +318,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Conditions.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -694,7 +694,7 @@ namespace Mutagen.Bethesda.Starfield
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
+                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal().OfEntries()));
                 ret.Add((BehaviorGraph, null));
                 ret.Add((AnimationEvent, null));
                 ret.Add((ParentAnimation, null));
@@ -1282,10 +1282,11 @@ namespace Mutagen.Bethesda.Starfield
             IdleAnimation.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.Conditions = item.Conditions.CollectionEqualsHelper(
+            ret.Conditions = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Conditions,
                 rhs.Conditions,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             ret.BehaviorGraph = string.Equals(item.BehaviorGraph, rhs.BehaviorGraph);
             ret.AnimationEvent = string.Equals(item.AnimationEvent, rhs.AnimationEvent);
             ret.ParentAnimation = item.ParentAnimation.Equals(rhs.ParentAnimation);
@@ -1610,6 +1611,30 @@ namespace Mutagen.Bethesda.Starfield
         
         #endregion
         
+        public override StarfieldMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IStarfieldMajorRecordGetter item,
+            IStarfieldMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IIdleAnimationGetter ownRhs) return GetEqualsMask((IIdleAnimationGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new IdleAnimation.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IIdleAnimationGetter ownRhs) return GetEqualsMask((IIdleAnimationGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new IdleAnimation.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1640,6 +1665,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(

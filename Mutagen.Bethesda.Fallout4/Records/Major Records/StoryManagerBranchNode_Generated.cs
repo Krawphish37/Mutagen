@@ -1218,6 +1218,42 @@ namespace Mutagen.Bethesda.Fallout4
         
         #endregion
         
+        public override AStoryManagerNode.Mask<bool> GetEqualsMaskByClass(
+            IAStoryManagerNodeGetter item,
+            IAStoryManagerNodeGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IStoryManagerBranchNodeGetter ownRhs) return GetEqualsMask((IStoryManagerBranchNodeGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new StoryManagerBranchNode.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override Fallout4MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IFallout4MajorRecordGetter item,
+            IFallout4MajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IStoryManagerBranchNodeGetter ownRhs) return GetEqualsMask((IStoryManagerBranchNodeGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new StoryManagerBranchNode.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IStoryManagerBranchNodeGetter ownRhs) return GetEqualsMask((IStoryManagerBranchNodeGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new StoryManagerBranchNode.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1248,6 +1284,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(

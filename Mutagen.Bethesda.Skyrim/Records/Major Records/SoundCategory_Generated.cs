@@ -1353,6 +1353,30 @@ namespace Mutagen.Bethesda.Skyrim
         
         #endregion
         
+        public override SkyrimMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            ISkyrimMajorRecordGetter item,
+            ISkyrimMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ISoundCategoryGetter ownRhs) return GetEqualsMask((ISoundCategoryGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new SoundCategory.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ISoundCategoryGetter ownRhs) return GetEqualsMask((ISoundCategoryGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new SoundCategory.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1383,6 +1407,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(

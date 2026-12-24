@@ -794,7 +794,11 @@ namespace Mutagen.Bethesda.Pex
                 errorMask?.PushIndex((int)PexObjectNamedFunction_FieldIndex.Function);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)PexObjectNamedFunction_FieldIndex.Function) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)PexObjectNamedFunction_FieldIndex.Function, out var FunctionMask))
+                    {
+                        item.Function.DeepCopyIn(rhs.Function, errorMask, FunctionMask);
+                    }
+                    else
                     {
                         item.Function = rhs.Function.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)PexObjectNamedFunction_FieldIndex.Function),

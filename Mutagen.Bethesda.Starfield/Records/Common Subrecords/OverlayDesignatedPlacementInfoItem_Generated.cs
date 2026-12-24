@@ -893,6 +893,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)OverlayDesignatedPlacementInfoItem_FieldIndex.OverlayWorldspace) ?? true))
             {
                 item.OverlayWorldspace.SetTo(rhs.OverlayWorldspace.FormKey);

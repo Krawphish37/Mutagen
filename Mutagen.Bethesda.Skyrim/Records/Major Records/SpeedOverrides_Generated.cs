@@ -1310,6 +1310,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)SpeedOverrides_FieldIndex.LeftWalk) ?? true))
             {
                 item.LeftWalk = rhs.LeftWalk;

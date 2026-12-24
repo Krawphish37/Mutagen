@@ -2599,6 +2599,30 @@ namespace Mutagen.Bethesda.Oblivion
         
         #endregion
         
+        public override OblivionMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IOblivionMajorRecordGetter item,
+            IOblivionMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IPlacedObjectGetter ownRhs) return GetEqualsMask((IPlacedObjectGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new PlacedObject.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IPlacedObjectGetter ownRhs) return GetEqualsMask((IPlacedObjectGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new PlacedObject.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -2629,6 +2653,7 @@ namespace Mutagen.Bethesda.Oblivion
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -2681,7 +2706,11 @@ namespace Mutagen.Bethesda.Oblivion
                 errorMask?.PushIndex((int)PlacedObject_FieldIndex.TeleportDestination);
                 try
                 {
-                    if(rhs.TeleportDestination is {} rhsTeleportDestination)
+                    if (!deepCopy && copyMask.TakesPart((int)PlacedObject_FieldIndex.TeleportDestination, out var TeleportDestinationMask) && item.TeleportDestination is {} itemTeleportDestination)
+                    {
+                        itemTeleportDestination.DeepCopyIn(rhs.TeleportDestination ?? new TeleportDestination(), errorMask, TeleportDestinationMask);
+                    }
+                    else if(rhs.TeleportDestination is {} rhsTeleportDestination)
                     {
                         item.TeleportDestination = rhsTeleportDestination.DeepCopy(
                             errorMask: errorMask,
@@ -2707,7 +2736,11 @@ namespace Mutagen.Bethesda.Oblivion
                 errorMask?.PushIndex((int)PlacedObject_FieldIndex.Lock);
                 try
                 {
-                    if(rhs.Lock is {} rhsLock)
+                    if (!deepCopy && copyMask.TakesPart((int)PlacedObject_FieldIndex.Lock, out var LockMask) && item.Lock is {} itemLock)
+                    {
+                        itemLock.DeepCopyIn(rhs.Lock ?? new LockInformation(), errorMask, LockMask);
+                    }
+                    else if(rhs.Lock is {} rhsLock)
                     {
                         item.Lock = rhsLock.DeepCopy(
                             errorMask: errorMask,
@@ -2745,7 +2778,11 @@ namespace Mutagen.Bethesda.Oblivion
                 errorMask?.PushIndex((int)PlacedObject_FieldIndex.EnableParent);
                 try
                 {
-                    if(rhs.EnableParent is {} rhsEnableParent)
+                    if (!deepCopy && copyMask.TakesPart((int)PlacedObject_FieldIndex.EnableParent, out var EnableParentMask) && item.EnableParent is {} itemEnableParent)
+                    {
+                        itemEnableParent.DeepCopyIn(rhs.EnableParent ?? new EnableParent(), errorMask, EnableParentMask);
+                    }
+                    else if(rhs.EnableParent is {} rhsEnableParent)
                     {
                         item.EnableParent = rhsEnableParent.DeepCopy(
                             errorMask: errorMask,
@@ -2779,7 +2816,11 @@ namespace Mutagen.Bethesda.Oblivion
                 errorMask?.PushIndex((int)PlacedObject_FieldIndex.DistantLODData);
                 try
                 {
-                    if(rhs.DistantLODData is {} rhsDistantLODData)
+                    if (!deepCopy && copyMask.TakesPart((int)PlacedObject_FieldIndex.DistantLODData, out var DistantLODDataMask) && item.DistantLODData is {} itemDistantLODData)
+                    {
+                        itemDistantLODData.DeepCopyIn(rhs.DistantLODData ?? new DistantLODData(), errorMask, DistantLODDataMask);
+                    }
+                    else if(rhs.DistantLODData is {} rhsDistantLODData)
                     {
                         item.DistantLODData = rhsDistantLODData.DeepCopy(
                             errorMask: errorMask,
@@ -2829,7 +2870,11 @@ namespace Mutagen.Bethesda.Oblivion
                 errorMask?.PushIndex((int)PlacedObject_FieldIndex.MapMarker);
                 try
                 {
-                    if(rhs.MapMarker is {} rhsMapMarker)
+                    if (!deepCopy && copyMask.TakesPart((int)PlacedObject_FieldIndex.MapMarker, out var MapMarkerMask) && item.MapMarker is {} itemMapMarker)
+                    {
+                        itemMapMarker.DeepCopyIn(rhs.MapMarker ?? new MapMarker(), errorMask, MapMarkerMask);
+                    }
+                    else if(rhs.MapMarker is {} rhsMapMarker)
                     {
                         item.MapMarker = rhsMapMarker.DeepCopy(
                             errorMask: errorMask,
@@ -2878,7 +2923,11 @@ namespace Mutagen.Bethesda.Oblivion
                 errorMask?.PushIndex((int)PlacedObject_FieldIndex.Location);
                 try
                 {
-                    if(rhs.Location is {} rhsLocation)
+                    if (!deepCopy && copyMask.TakesPart((int)PlacedObject_FieldIndex.Location, out var LocationMask) && item.Location is {} itemLocation)
+                    {
+                        itemLocation.DeepCopyIn(rhs.Location ?? new Location(), errorMask, LocationMask);
+                    }
+                    else if(rhs.Location is {} rhsLocation)
                     {
                         item.Location = rhsLocation.DeepCopy(
                             errorMask: errorMask,

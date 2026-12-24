@@ -260,8 +260,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Conditions.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -275,8 +275,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.StageCompleteDatas.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -665,11 +665,11 @@ namespace Mutagen.Bethesda.Starfield
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((Flags, null));
-                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
+                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal().OfEntries()));
                 ret.Add((Note, null));
                 ret.Add((ScriptFlagComment, null));
                 ret.Add((Entry, null));
-                ret.Add((StageCompleteDatas == null ? DefaultOn : !StageCompleteDatas.GetCrystal().CopyNothing, StageCompleteDatas?.GetCrystal()));
+                ret.Add((StageCompleteDatas == null ? DefaultOn : !StageCompleteDatas.GetCrystal().CopyNothing, StageCompleteDatas?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1115,10 +1115,11 @@ namespace Mutagen.Bethesda.Starfield
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.Flags = item.Flags == rhs.Flags;
-            ret.Conditions = item.Conditions.CollectionEqualsHelper(
+            ret.Conditions = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Conditions,
                 rhs.Conditions,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             ret.Note = string.Equals(item.Note, rhs.Note);
             ret.ScriptFlagComment = string.Equals(item.ScriptFlagComment, rhs.ScriptFlagComment);
             ret.Entry = object.Equals(item.Entry, rhs.Entry);
@@ -1321,6 +1322,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)QuestLogEntry_FieldIndex.Flags) ?? true))
             {
                 item.Flags = rhs.Flags;

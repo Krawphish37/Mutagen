@@ -562,8 +562,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Components.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -574,8 +574,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.MasterWorldspaces.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -586,8 +586,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.AddedWorldspaces.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -598,8 +598,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Biomes.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1393,10 +1393,10 @@ namespace Mutagen.Bethesda.Starfield
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((Components == null ? DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal()));
-                ret.Add((MasterWorldspaces == null ? DefaultOn : !MasterWorldspaces.GetCrystal().CopyNothing, MasterWorldspaces?.GetCrystal()));
-                ret.Add((AddedWorldspaces == null ? DefaultOn : !AddedWorldspaces.GetCrystal().CopyNothing, AddedWorldspaces?.GetCrystal()));
-                ret.Add((Biomes == null ? DefaultOn : !Biomes.GetCrystal().CopyNothing, Biomes?.GetCrystal()));
+                ret.Add((Components == null ? DefaultOn : Components.GetCrystal().Crystal.Length == 0 ? Components.DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal().OfEntries()));
+                ret.Add((MasterWorldspaces == null ? DefaultOn : !MasterWorldspaces.GetCrystal().CopyNothing, MasterWorldspaces?.GetCrystal().OfEntries()));
+                ret.Add((AddedWorldspaces == null ? DefaultOn : !AddedWorldspaces.GetCrystal().CopyNothing, AddedWorldspaces?.GetCrystal().OfEntries()));
+                ret.Add((Biomes == null ? DefaultOn : !Biomes.GetCrystal().CopyNothing, Biomes?.GetCrystal().OfEntries()));
                 ret.Add((SurfaceTree, null));
                 ret.Add((ScanWorldspaceMultiplier, null));
                 ret.Add((Name, null));
@@ -2082,10 +2082,11 @@ namespace Mutagen.Bethesda.Starfield
             Planet.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.Components = item.Components.CollectionEqualsHelper(
+            ret.Components = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Components,
                 rhs.Components,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             ret.MasterWorldspaces = item.MasterWorldspaces.CollectionEqualsHelper(
                 rhs.MasterWorldspaces,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -2722,6 +2723,30 @@ namespace Mutagen.Bethesda.Starfield
         
         #endregion
         
+        public override StarfieldMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IStarfieldMajorRecordGetter item,
+            IStarfieldMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IPlanetGetter ownRhs) return GetEqualsMask((IPlanetGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Planet.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IPlanetGetter ownRhs) return GetEqualsMask((IPlanetGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Planet.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -2752,6 +2777,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -2917,7 +2943,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Planet_FieldIndex.SpaceCell);
                 try
                 {
-                    if(rhs.SpaceCell is {} rhsSpaceCell)
+                    if (!deepCopy && copyMask.TakesPart((int)Planet_FieldIndex.SpaceCell, out var SpaceCellMask) && item.SpaceCell is {} itemSpaceCell)
+                    {
+                        itemSpaceCell.DeepCopyIn(rhs.SpaceCell ?? new SpaceCell(), errorMask, SpaceCellMask);
+                    }
+                    else if(rhs.SpaceCell is {} rhsSpaceCell)
                     {
                         item.SpaceCell = rhsSpaceCell.DeepCopy(
                             errorMask: errorMask,
@@ -2943,7 +2973,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Planet_FieldIndex.OrbitalData);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)Planet_FieldIndex.OrbitalData) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)Planet_FieldIndex.OrbitalData, out var OrbitalDataMask))
+                    {
+                        item.OrbitalData.DeepCopyIn(rhs.OrbitalData, errorMask, OrbitalDataMask);
+                    }
+                    else
                     {
                         item.OrbitalData = rhs.OrbitalData.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)Planet_FieldIndex.OrbitalData),
@@ -2965,7 +2999,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Planet_FieldIndex.OrbitedData);
                 try
                 {
-                    if(rhs.OrbitedData is {} rhsOrbitedData)
+                    if (!deepCopy && copyMask.TakesPart((int)Planet_FieldIndex.OrbitedData, out var OrbitedDataMask) && item.OrbitedData is {} itemOrbitedData)
+                    {
+                        itemOrbitedData.DeepCopyIn(rhs.OrbitedData ?? new OrbitedData(), errorMask, OrbitedDataMask);
+                    }
+                    else if(rhs.OrbitedData is {} rhsOrbitedData)
                     {
                         item.OrbitedData = rhsOrbitedData.DeepCopy(
                             errorMask: errorMask,
@@ -2991,7 +3029,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Planet_FieldIndex.GalaxyData);
                 try
                 {
-                    if(rhs.GalaxyData is {} rhsGalaxyData)
+                    if (!deepCopy && copyMask.TakesPart((int)Planet_FieldIndex.GalaxyData, out var GalaxyDataMask) && item.GalaxyData is {} itemGalaxyData)
+                    {
+                        itemGalaxyData.DeepCopyIn(rhs.GalaxyData ?? new GalaxyData(), errorMask, GalaxyDataMask);
+                    }
+                    else if(rhs.GalaxyData is {} rhsGalaxyData)
                     {
                         item.GalaxyData = rhsGalaxyData.DeepCopy(
                             errorMask: errorMask,
@@ -3017,7 +3059,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Planet_FieldIndex.Details);
                 try
                 {
-                    if(rhs.Details is {} rhsDetails)
+                    if (!deepCopy && copyMask.TakesPart((int)Planet_FieldIndex.Details, out var DetailsMask) && item.Details is {} itemDetails)
+                    {
+                        itemDetails.DeepCopyIn(rhs.Details ?? new PlanetDetails(), errorMask, DetailsMask);
+                    }
+                    else if(rhs.Details is {} rhsDetails)
                     {
                         item.Details = rhsDetails.DeepCopy(
                             errorMask: errorMask,
@@ -3043,7 +3089,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Planet_FieldIndex.AtmosphereData);
                 try
                 {
-                    if(rhs.AtmosphereData is {} rhsAtmosphereData)
+                    if (!deepCopy && copyMask.TakesPart((int)Planet_FieldIndex.AtmosphereData, out var AtmosphereDataMask) && item.AtmosphereData is {} itemAtmosphereData)
+                    {
+                        itemAtmosphereData.DeepCopyIn(rhs.AtmosphereData ?? new AtmosphereData(), errorMask, AtmosphereDataMask);
+                    }
+                    else if(rhs.AtmosphereData is {} rhsAtmosphereData)
                     {
                         item.AtmosphereData = rhsAtmosphereData.DeepCopy(
                             errorMask: errorMask,
@@ -3069,7 +3119,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Planet_FieldIndex.BiomeNoise);
                 try
                 {
-                    if(rhs.BiomeNoise is {} rhsBiomeNoise)
+                    if (!deepCopy && copyMask.TakesPart((int)Planet_FieldIndex.BiomeNoise, out var BiomeNoiseMask) && item.BiomeNoise is {} itemBiomeNoise)
+                    {
+                        itemBiomeNoise.DeepCopyIn(rhs.BiomeNoise ?? new BiomeNoise(), errorMask, BiomeNoiseMask);
+                    }
+                    else if(rhs.BiomeNoise is {} rhsBiomeNoise)
                     {
                         item.BiomeNoise = rhsBiomeNoise.DeepCopy(
                             errorMask: errorMask,

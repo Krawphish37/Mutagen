@@ -343,7 +343,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Fauna.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -354,7 +354,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Keywords.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -365,8 +365,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Flora.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -377,8 +377,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.UnknownItems.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -908,8 +908,8 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((ResourceGeneration, null));
                 ret.Add((Fauna, null));
                 ret.Add((Keywords, null));
-                ret.Add((Flora == null ? DefaultOn : !Flora.GetCrystal().CopyNothing, Flora?.GetCrystal()));
-                ret.Add((UnknownItems == null ? DefaultOn : !UnknownItems.GetCrystal().CopyNothing, UnknownItems?.GetCrystal()));
+                ret.Add((Flora == null ? DefaultOn : !Flora.GetCrystal().CopyNothing, Flora?.GetCrystal().OfEntries()));
+                ret.Add((UnknownItems == null ? DefaultOn : !UnknownItems.GetCrystal().CopyNothing, UnknownItems?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1606,6 +1606,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)PlanetBiome_FieldIndex.Biome) ?? true))
             {
                 item.Biome.SetTo(rhs.Biome.FormKey);

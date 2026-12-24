@@ -236,8 +236,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.Infos.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -248,8 +248,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.Connections.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -556,8 +556,8 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 base.GetCrystal(ret);
                 ret.Add((Version, null));
-                ret.Add((Infos == null ? DefaultOn : !Infos.GetCrystal().CopyNothing, Infos?.GetCrystal()));
-                ret.Add((Connections == null ? DefaultOn : !Connections.GetCrystal().CopyNothing, Connections?.GetCrystal()));
+                ret.Add((Infos == null ? DefaultOn : !Infos.GetCrystal().CopyNothing, Infos?.GetCrystal().OfEntries()));
+                ret.Add((Connections == null ? DefaultOn : !Connections.GetCrystal().CopyNothing, Connections?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1003,7 +1003,7 @@ namespace Mutagen.Bethesda.Fallout3
         public void Clear(INavigationMeshInfoMapInternal item)
         {
             ClearPartial();
-            item.Version = default;
+            VersionCustomClear(item);
             item.Infos.Clear();
             item.Connections.Clear();
             base.Clear(item);
@@ -1372,6 +1372,30 @@ namespace Mutagen.Bethesda.Fallout3
         
         #endregion
         
+        public override Fallout3MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IFallout3MajorRecordGetter item,
+            IFallout3MajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is INavigationMeshInfoMapGetter ownRhs) return GetEqualsMask((INavigationMeshInfoMapGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new NavigationMeshInfoMap.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is INavigationMeshInfoMapGetter ownRhs) return GetEqualsMask((INavigationMeshInfoMapGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new NavigationMeshInfoMap.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1402,6 +1426,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(

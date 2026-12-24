@@ -362,8 +362,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.TROTs.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -870,7 +870,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((WEMFile, null));
                 ret.Add((EmotionOut, null));
                 ret.Add((TROI, null));
-                ret.Add((TROTs == null ? DefaultOn : !TROTs.GetCrystal().CopyNothing, TROTs?.GetCrystal()));
+                ret.Add((TROTs == null ? DefaultOn : !TROTs.GetCrystal().CopyNothing, TROTs?.GetCrystal().OfEntries()));
                 ret.Add((ResponseText, null));
                 ret.Add((ScriptNotes, null));
                 ret.Add((Edits, null));
@@ -1646,6 +1646,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)DialogResponse_FieldIndex.Emotion) ?? true))
             {
                 item.Emotion.SetTo(rhs.Emotion.FormKey);
@@ -1718,7 +1719,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)DialogResponse_FieldIndex.Animation);
                 try
                 {
-                    if(rhs.Animation is {} rhsAnimation)
+                    if (!deepCopy && copyMask.TakesPart((int)DialogResponse_FieldIndex.Animation, out var AnimationMask) && item.Animation is {} itemAnimation)
+                    {
+                        itemAnimation.DeepCopyIn(rhs.Animation ?? new Animation(), errorMask, AnimationMask);
+                    }
+                    else if(rhs.Animation is {} rhsAnimation)
                     {
                         item.Animation = rhsAnimation.DeepCopy(
                             errorMask: errorMask,
@@ -1744,7 +1749,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)DialogResponse_FieldIndex.HeadTracking);
                 try
                 {
-                    if(rhs.HeadTracking is {} rhsHeadTracking)
+                    if (!deepCopy && copyMask.TakesPart((int)DialogResponse_FieldIndex.HeadTracking, out var HeadTrackingMask) && item.HeadTracking is {} itemHeadTracking)
+                    {
+                        itemHeadTracking.DeepCopyIn(rhs.HeadTracking ?? new HeadTracking(), errorMask, HeadTrackingMask);
+                    }
+                    else if(rhs.HeadTracking is {} rhsHeadTracking)
                     {
                         item.HeadTracking = rhsHeadTracking.DeepCopy(
                             errorMask: errorMask,
@@ -1770,7 +1779,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)DialogResponse_FieldIndex.RVSH);
                 try
                 {
-                    if(rhs.RVSH is {} rhsRVSH)
+                    if (!deepCopy && copyMask.TakesPart((int)DialogResponse_FieldIndex.RVSH, out var RVSHMask) && item.RVSH is {} itemRVSH)
+                    {
+                        itemRVSH.DeepCopyIn(rhs.RVSH ?? new SoundReference(), errorMask, RVSHMask);
+                    }
+                    else if(rhs.RVSH is {} rhsRVSH)
                     {
                         item.RVSH = rhsRVSH.DeepCopy(
                             errorMask: errorMask,

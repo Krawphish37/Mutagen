@@ -904,6 +904,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)MappingSound_FieldIndex.ReverbClass) ?? true))
             {
                 item.ReverbClass = rhs.ReverbClass;

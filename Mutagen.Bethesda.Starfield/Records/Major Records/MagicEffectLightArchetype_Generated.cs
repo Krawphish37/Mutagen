@@ -828,6 +828,18 @@ namespace Mutagen.Bethesda.Starfield
             yield break;
         }
         
+        public override AMagicEffectArchetype.Mask<bool> GetEqualsMaskByClass(
+            IAMagicEffectArchetypeGetter item,
+            IAMagicEffectArchetypeGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IMagicEffectLightArchetypeGetter ownRhs) return GetEqualsMask((IMagicEffectLightArchetypeGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new MagicEffectLightArchetype.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -843,6 +855,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (IAMagicEffectArchetype)item,
                 (IAMagicEffectArchetypeGetter)rhs,

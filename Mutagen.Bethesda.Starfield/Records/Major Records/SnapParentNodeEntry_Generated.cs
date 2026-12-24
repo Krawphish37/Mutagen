@@ -916,6 +916,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)SnapParentNodeEntry_FieldIndex.NodeID) ?? true))
             {
                 item.NodeID = rhs.NodeID;
@@ -925,7 +926,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)SnapParentNodeEntry_FieldIndex.OffsetRotation);
                 try
                 {
-                    if(rhs.OffsetRotation is {} rhsOffsetRotation)
+                    if (!deepCopy && copyMask.TakesPart((int)SnapParentNodeEntry_FieldIndex.OffsetRotation, out var OffsetRotationMask) && item.OffsetRotation is {} itemOffsetRotation)
+                    {
+                        itemOffsetRotation.DeepCopyIn(rhs.OffsetRotation ?? new OffsetRotation(), errorMask, OffsetRotationMask);
+                    }
+                    else if(rhs.OffsetRotation is {} rhsOffsetRotation)
                     {
                         item.OffsetRotation = rhsOffsetRotation.DeepCopy(
                             errorMask: errorMask,

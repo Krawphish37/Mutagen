@@ -587,7 +587,7 @@ namespace Mutagen.Bethesda.Skyrim
             IConditionDataGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            return ((ConditionDataCommon)((IConditionDataGetter)item).CommonInstance()!).GetEqualsMask(
+            return ((ConditionDataCommon)((IConditionDataGetter)item).CommonInstance()!).GetEqualsMaskByClass(
                 item: item,
                 rhs: rhs,
                 include: include);
@@ -1003,6 +1003,14 @@ namespace Mutagen.Bethesda.Skyrim
             yield break;
         }
         
+        public virtual ConditionData.Mask<bool> GetEqualsMaskByClass(
+            IConditionDataGetter item,
+            IConditionDataGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            return GetEqualsMask(item, rhs, include);
+        }
+        
         #endregion
         
     }
@@ -1018,6 +1026,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)ConditionData_FieldIndex.RunOnType) ?? true))
             {
                 item.RunOnType = rhs.RunOnType;

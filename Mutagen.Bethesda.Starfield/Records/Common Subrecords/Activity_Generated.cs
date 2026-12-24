@@ -295,8 +295,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.ProgressionEvalutor.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -309,7 +309,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.ConfigurationLinks.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -725,7 +725,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((ATAN, null));
                 ret.Add((Name, null));
                 ret.Add((Description, null));
-                ret.Add((ProgressionEvalutor == null ? DefaultOn : !ProgressionEvalutor.GetCrystal().CopyNothing, ProgressionEvalutor?.GetCrystal()));
+                ret.Add((ProgressionEvalutor == null ? DefaultOn : !ProgressionEvalutor.GetCrystal().CopyNothing, ProgressionEvalutor?.GetCrystal().OfEntries()));
                 ret.Add((ANAM, null));
                 ret.Add((Configuration, null));
                 ret.Add((ConfigurationLinks, null));
@@ -1393,6 +1393,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)Activity_FieldIndex.ATAN) ?? true))
             {
                 item.ATAN = rhs.ATAN;

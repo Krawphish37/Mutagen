@@ -3844,6 +3844,30 @@ namespace Mutagen.Bethesda.Fallout4
         
         #endregion
         
+        public override Fallout4MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IFallout4MajorRecordGetter item,
+            IFallout4MajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IWaterGetter ownRhs) return GetEqualsMask((IWaterGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Water.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IWaterGetter ownRhs) return GetEqualsMask((IWaterGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Water.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -3874,6 +3898,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -4094,7 +4119,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)Water_FieldIndex.NoiseLayerOne);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.NoiseLayerOne) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)Water_FieldIndex.NoiseLayerOne, out var NoiseLayerOneMask))
+                    {
+                        item.NoiseLayerOne.DeepCopyIn(rhs.NoiseLayerOne, errorMask, NoiseLayerOneMask);
+                    }
+                    else
                     {
                         item.NoiseLayerOne = rhs.NoiseLayerOne.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)Water_FieldIndex.NoiseLayerOne),
@@ -4116,7 +4145,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)Water_FieldIndex.NoiseLayerTwo);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.NoiseLayerTwo) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)Water_FieldIndex.NoiseLayerTwo, out var NoiseLayerTwoMask))
+                    {
+                        item.NoiseLayerTwo.DeepCopyIn(rhs.NoiseLayerTwo, errorMask, NoiseLayerTwoMask);
+                    }
+                    else
                     {
                         item.NoiseLayerTwo = rhs.NoiseLayerTwo.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)Water_FieldIndex.NoiseLayerTwo),
@@ -4138,7 +4171,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)Water_FieldIndex.NoiseLayerThree);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)Water_FieldIndex.NoiseLayerThree) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)Water_FieldIndex.NoiseLayerThree, out var NoiseLayerThreeMask))
+                    {
+                        item.NoiseLayerThree.DeepCopyIn(rhs.NoiseLayerThree, errorMask, NoiseLayerThreeMask);
+                    }
+                    else
                     {
                         item.NoiseLayerThree = rhs.NoiseLayerThree.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)Water_FieldIndex.NoiseLayerThree),

@@ -1316,6 +1316,30 @@ namespace Mutagen.Bethesda.Skyrim
         
         #endregion
         
+        public override SkyrimMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            ISkyrimMajorRecordGetter item,
+            ISkyrimMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IImageSpaceGetter ownRhs) return GetEqualsMask((IImageSpaceGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new ImageSpace.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IImageSpaceGetter ownRhs) return GetEqualsMask((IImageSpaceGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new ImageSpace.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1346,6 +1370,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -1379,7 +1404,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)ImageSpace_FieldIndex.Hdr);
                 try
                 {
-                    if(rhs.Hdr is {} rhsHdr)
+                    if (!deepCopy && copyMask.TakesPart((int)ImageSpace_FieldIndex.Hdr, out var HdrMask) && item.Hdr is {} itemHdr)
+                    {
+                        itemHdr.DeepCopyIn(rhs.Hdr ?? new ImageSpaceHdr(), errorMask, HdrMask);
+                    }
+                    else if(rhs.Hdr is {} rhsHdr)
                     {
                         item.Hdr = rhsHdr.DeepCopy(
                             errorMask: errorMask,
@@ -1405,7 +1434,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)ImageSpace_FieldIndex.Cinematic);
                 try
                 {
-                    if(rhs.Cinematic is {} rhsCinematic)
+                    if (!deepCopy && copyMask.TakesPart((int)ImageSpace_FieldIndex.Cinematic, out var CinematicMask) && item.Cinematic is {} itemCinematic)
+                    {
+                        itemCinematic.DeepCopyIn(rhs.Cinematic ?? new ImageSpaceCinematic(), errorMask, CinematicMask);
+                    }
+                    else if(rhs.Cinematic is {} rhsCinematic)
                     {
                         item.Cinematic = rhsCinematic.DeepCopy(
                             errorMask: errorMask,
@@ -1431,7 +1464,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)ImageSpace_FieldIndex.Tint);
                 try
                 {
-                    if(rhs.Tint is {} rhsTint)
+                    if (!deepCopy && copyMask.TakesPart((int)ImageSpace_FieldIndex.Tint, out var TintMask) && item.Tint is {} itemTint)
+                    {
+                        itemTint.DeepCopyIn(rhs.Tint ?? new ImageSpaceTint(), errorMask, TintMask);
+                    }
+                    else if(rhs.Tint is {} rhsTint)
                     {
                         item.Tint = rhsTint.DeepCopy(
                             errorMask: errorMask,
@@ -1457,7 +1494,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)ImageSpace_FieldIndex.DepthOfField);
                 try
                 {
-                    if(rhs.DepthOfField is {} rhsDepthOfField)
+                    if (!deepCopy && copyMask.TakesPart((int)ImageSpace_FieldIndex.DepthOfField, out var DepthOfFieldMask) && item.DepthOfField is {} itemDepthOfField)
+                    {
+                        itemDepthOfField.DeepCopyIn(rhs.DepthOfField ?? new ImageSpaceDepthOfField(), errorMask, DepthOfFieldMask);
+                    }
+                    else if(rhs.DepthOfField is {} rhsDepthOfField)
                     {
                         item.DepthOfField = rhsDepthOfField.DeepCopy(
                             errorMask: errorMask,

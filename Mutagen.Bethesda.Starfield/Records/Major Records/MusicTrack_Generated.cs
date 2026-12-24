@@ -373,7 +373,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.CuePoints.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -385,8 +385,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Conditions.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -397,7 +397,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Tracks.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -881,7 +881,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((MTSH != null ? MTSH.OnOverall : DefaultOn, MTSH?.GetCrystal()));
                 ret.Add((CuePoints, null));
                 ret.Add((MSTF, null));
-                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
+                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal().OfEntries()));
                 ret.Add((Tracks, null));
             }
 
@@ -1483,10 +1483,11 @@ namespace Mutagen.Bethesda.Starfield
                 (l, r) => l.EqualsWithin(r),
                 include);
             ret.MSTF = MemorySliceExt.SequenceEqual(item.MSTF, rhs.MSTF);
-            ret.Conditions = item.Conditions.CollectionEqualsHelper(
+            ret.Conditions = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Conditions,
                 rhs.Conditions,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             ret.Tracks = item.Tracks.CollectionEqualsHelper(
                 rhs.Tracks,
                 (l, r) => object.Equals(l, r),
@@ -1885,6 +1886,30 @@ namespace Mutagen.Bethesda.Starfield
         
         #endregion
         
+        public override StarfieldMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IStarfieldMajorRecordGetter item,
+            IStarfieldMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IMusicTrackGetter ownRhs) return GetEqualsMask((IMusicTrackGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new MusicTrack.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IMusicTrackGetter ownRhs) return GetEqualsMask((IMusicTrackGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new MusicTrack.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1915,6 +1940,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -1948,7 +1974,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)MusicTrack_FieldIndex.VirtualMachineAdapter);
                 try
                 {
-                    if(rhs.VirtualMachineAdapter is {} rhsVirtualMachineAdapter)
+                    if (!deepCopy && copyMask.TakesPart((int)MusicTrack_FieldIndex.VirtualMachineAdapter, out var VirtualMachineAdapterMask) && item.VirtualMachineAdapter is {} itemVirtualMachineAdapter)
+                    {
+                        itemVirtualMachineAdapter.DeepCopyIn(rhs.VirtualMachineAdapter ?? new VirtualMachineAdapter(), errorMask, VirtualMachineAdapterMask);
+                    }
+                    else if(rhs.VirtualMachineAdapter is {} rhsVirtualMachineAdapter)
                     {
                         item.VirtualMachineAdapter = rhsVirtualMachineAdapter.DeepCopy(
                             errorMask: errorMask,
@@ -1986,7 +2016,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)MusicTrack_FieldIndex.MTSH);
                 try
                 {
-                    if(rhs.MTSH is {} rhsMTSH)
+                    if (!deepCopy && copyMask.TakesPart((int)MusicTrack_FieldIndex.MTSH, out var MTSHMask) && item.MTSH is {} itemMTSH)
+                    {
+                        itemMTSH.DeepCopyIn(rhs.MTSH ?? new SoundReference(), errorMask, MTSHMask);
+                    }
+                    else if(rhs.MTSH is {} rhsMTSH)
                     {
                         item.MTSH = rhsMTSH.DeepCopy(
                             errorMask: errorMask,

@@ -968,12 +968,17 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)SoundOutputChannels_FieldIndex.Channel0) ?? true))
             {
                 errorMask?.PushIndex((int)SoundOutputChannels_FieldIndex.Channel0);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)SoundOutputChannels_FieldIndex.Channel0) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)SoundOutputChannels_FieldIndex.Channel0, out var Channel0Mask))
+                    {
+                        item.Channel0.DeepCopyIn(rhs.Channel0, errorMask, Channel0Mask);
+                    }
+                    else
                     {
                         item.Channel0 = rhs.Channel0.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)SoundOutputChannels_FieldIndex.Channel0),
@@ -995,7 +1000,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)SoundOutputChannels_FieldIndex.Channel1);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)SoundOutputChannels_FieldIndex.Channel1) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)SoundOutputChannels_FieldIndex.Channel1, out var Channel1Mask))
+                    {
+                        item.Channel1.DeepCopyIn(rhs.Channel1, errorMask, Channel1Mask);
+                    }
+                    else
                     {
                         item.Channel1 = rhs.Channel1.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)SoundOutputChannels_FieldIndex.Channel1),
@@ -1017,7 +1026,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)SoundOutputChannels_FieldIndex.Channel2);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)SoundOutputChannels_FieldIndex.Channel2) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)SoundOutputChannels_FieldIndex.Channel2, out var Channel2Mask))
+                    {
+                        item.Channel2.DeepCopyIn(rhs.Channel2, errorMask, Channel2Mask);
+                    }
+                    else
                     {
                         item.Channel2 = rhs.Channel2.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)SoundOutputChannels_FieldIndex.Channel2),

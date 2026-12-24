@@ -934,6 +934,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)MusicTrackLoopData_FieldIndex.Begins) ?? true))
             {
                 item.Begins = rhs.Begins;

@@ -424,7 +424,7 @@ namespace Mutagen.Bethesda.Fallout4
             IASceneActionTypeGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            return ((ASceneActionTypeCommon)((IASceneActionTypeGetter)item).CommonInstance()!).GetEqualsMask(
+            return ((ASceneActionTypeCommon)((IASceneActionTypeGetter)item).CommonInstance()!).GetEqualsMaskByClass(
                 item: item,
                 rhs: rhs,
                 include: include);
@@ -773,6 +773,14 @@ namespace Mutagen.Bethesda.Fallout4
             yield break;
         }
         
+        public virtual ASceneActionType.Mask<bool> GetEqualsMaskByClass(
+            IASceneActionTypeGetter item,
+            IASceneActionTypeGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            return GetEqualsMask(item, rhs, include);
+        }
+        
         #endregion
         
     }
@@ -788,6 +796,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             DeepCopyInCustom(
                 item: item,
                 rhs: rhs,

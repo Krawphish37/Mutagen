@@ -761,6 +761,7 @@ namespace Mutagen.Bethesda.Starfield
             bool deepCopy)
             where T : struct, Enum
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)InstanceNamingRule_FieldIndex.Text) ?? true))
             {
                 item.Text = rhs.Text?.DeepCopy();
@@ -797,7 +798,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)InstanceNamingRule_FieldIndex.Property);
                 try
                 {
-                    if(rhs.Property is {} rhsProperty)
+                    if (!deepCopy && copyMask.TakesPart((int)InstanceNamingRule_FieldIndex.Property, out var PropertyMask) && item.Property is {} itemProperty)
+                    {
+                        itemProperty.DeepCopyIn(rhs.Property ?? new InstanceNamingRuleProperty<T>(), errorMask, PropertyMask);
+                    }
+                    else if(rhs.Property is {} rhsProperty)
                     {
                         item.Property = rhsProperty.DeepCopy<T>(
                             errorMask: errorMask,
@@ -1385,7 +1390,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Keywords.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }

@@ -210,8 +210,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.NavmeshSets.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -222,8 +222,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.NavmeshTree.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -527,8 +527,8 @@ namespace Mutagen.Bethesda.Fallout4
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((NavmeshSets == null ? DefaultOn : !NavmeshSets.GetCrystal().CopyNothing, NavmeshSets?.GetCrystal()));
-                ret.Add((NavmeshTree == null ? DefaultOn : !NavmeshTree.GetCrystal().CopyNothing, NavmeshTree?.GetCrystal()));
+                ret.Add((NavmeshSets == null ? DefaultOn : !NavmeshSets.GetCrystal().CopyNothing, NavmeshSets?.GetCrystal().OfEntries()));
+                ret.Add((NavmeshTree == null ? DefaultOn : !NavmeshTree.GetCrystal().CopyNothing, NavmeshTree?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1090,6 +1090,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)PreferredPathing_FieldIndex.NavmeshSets) ?? true))
             {
                 errorMask?.PushIndex((int)PreferredPathing_FieldIndex.NavmeshSets);

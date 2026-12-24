@@ -266,8 +266,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Effects.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -278,8 +278,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Conditions.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -290,8 +290,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Activities.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -703,9 +703,9 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((Effects == null ? DefaultOn : !Effects.GetCrystal().CopyNothing, Effects?.GetCrystal()));
-                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
-                ret.Add((Activities == null ? DefaultOn : !Activities.GetCrystal().CopyNothing, Activities?.GetCrystal()));
+                ret.Add((Effects == null ? DefaultOn : !Effects.GetCrystal().CopyNothing, Effects?.GetCrystal().OfEntries()));
+                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal().OfEntries()));
+                ret.Add((Activities == null ? DefaultOn : !Activities.GetCrystal().CopyNothing, Activities?.GetCrystal().OfEntries()));
                 ret.Add((Description, null));
                 ret.Add((UnknownStatic, null));
             }
@@ -1151,14 +1151,16 @@ namespace Mutagen.Bethesda.Starfield
             PerkRank.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.Effects = item.Effects.CollectionEqualsHelper(
+            ret.Effects = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Effects,
                 rhs.Effects,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
-            ret.Conditions = item.Conditions.CollectionEqualsHelper(
+                include: include);
+            ret.Conditions = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Conditions,
                 rhs.Conditions,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             ret.Activities = item.Activities.CollectionEqualsHelper(
                 rhs.Activities,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -1363,6 +1365,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)PerkRank_FieldIndex.Effects) ?? true))
             {
                 errorMask?.PushIndex((int)PerkRank_FieldIndex.Effects);

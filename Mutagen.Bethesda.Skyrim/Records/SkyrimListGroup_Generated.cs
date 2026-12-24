@@ -957,10 +957,11 @@ namespace Mutagen.Bethesda.Skyrim
             ret.Type = item.Type == rhs.Type;
             ret.LastModified = item.LastModified == rhs.LastModified;
             ret.Unknown = item.Unknown == rhs.Unknown;
-            ret.Records = item.Records.CollectionEqualsHelper(
+            ret.Records = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Records,
                 rhs.Records,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
         }
         
         public string Print(
@@ -1197,6 +1198,7 @@ namespace Mutagen.Bethesda.Skyrim
             where T : class, ICellBlock, IBinaryItem
             where TGetter : class, ICellBlockGetter, IBinaryItem
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)SkyrimListGroup_FieldIndex.Type) ?? true))
             {
                 item.Type = rhs.Type;
@@ -1804,8 +1806,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Records.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2113,7 +2115,7 @@ namespace Mutagen.Bethesda.Skyrim
                 ret.Add((Type, null));
                 ret.Add((LastModified, null));
                 ret.Add((Unknown, null));
-                ret.Add((Records == null ? DefaultOn : !Records.GetCrystal().CopyNothing, Records?.GetCrystal()));
+                ret.Add((Records == null ? DefaultOn : !Records.GetCrystal().CopyNothing, Records?.GetCrystal().OfEntries()));
             }
         
             public static implicit operator TranslationMask<T_TranslMask>(bool defaultOn)

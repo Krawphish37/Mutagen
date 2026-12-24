@@ -239,7 +239,7 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         foreach (var item in this.Spells.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1342,6 +1342,30 @@ namespace Mutagen.Bethesda.Oblivion
         
         #endregion
         
+        public override OblivionMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IOblivionMajorRecordGetter item,
+            IOblivionMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IBirthsignGetter ownRhs) return GetEqualsMask((IBirthsignGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Birthsign.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IBirthsignGetter ownRhs) return GetEqualsMask((IBirthsignGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Birthsign.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1372,6 +1396,7 @@ namespace Mutagen.Bethesda.Oblivion
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(

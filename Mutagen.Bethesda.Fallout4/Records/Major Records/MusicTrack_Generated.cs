@@ -347,7 +347,7 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.CuePoints.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -358,8 +358,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.Conditions.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -370,7 +370,7 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.Tracks.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -857,7 +857,7 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((FinaleFilename, null));
                 ret.Add((LoopData != null ? LoopData.OnOverall : DefaultOn, LoopData?.GetCrystal()));
                 ret.Add((CuePoints, null));
-                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
+                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal().OfEntries()));
                 ret.Add((Tracks, null));
             }
 
@@ -1477,10 +1477,11 @@ namespace Mutagen.Bethesda.Fallout4
                 rhs.CuePoints,
                 (l, r) => l.EqualsWithin(r),
                 include);
-            ret.Conditions = item.Conditions.CollectionEqualsHelper(
+            ret.Conditions = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Conditions,
                 rhs.Conditions,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             ret.Tracks = item.Tracks.CollectionEqualsHelper(
                 rhs.Tracks,
                 (l, r) => object.Equals(l, r),
@@ -1882,6 +1883,30 @@ namespace Mutagen.Bethesda.Fallout4
         
         #endregion
         
+        public override Fallout4MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IFallout4MajorRecordGetter item,
+            IFallout4MajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IMusicTrackGetter ownRhs) return GetEqualsMask((IMusicTrackGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new MusicTrack.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IMusicTrackGetter ownRhs) return GetEqualsMask((IMusicTrackGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new MusicTrack.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1912,6 +1937,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -1965,7 +1991,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)MusicTrack_FieldIndex.LoopData);
                 try
                 {
-                    if(rhs.LoopData is {} rhsLoopData)
+                    if (!deepCopy && copyMask.TakesPart((int)MusicTrack_FieldIndex.LoopData, out var LoopDataMask) && item.LoopData is {} itemLoopData)
+                    {
+                        itemLoopData.DeepCopyIn(rhs.LoopData ?? new MusicTrackLoopData(), errorMask, LoopDataMask);
+                    }
+                    else if(rhs.LoopData is {} rhsLoopData)
                     {
                         item.LoopData = rhsLoopData.DeepCopy(
                             errorMask: errorMask,

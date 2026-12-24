@@ -7436,6 +7436,12 @@ namespace Mutagen.Bethesda.Fallout3
                     Remove(obj, keys, typeof(ICreatureGetter), throwIfUnknown: throwIfUnknown);
                     Remove(obj, keys, typeof(IFactionGetter), throwIfUnknown: throwIfUnknown);
                     Remove(obj, keys, typeof(INpcGetter), throwIfUnknown: throwIfUnknown);
+                    obj.Cells.Remove(
+                        type: type,
+                        keys: keys);
+                    obj.Worldspaces.Remove(
+                        type: type,
+                        keys: keys);
                     break;
                 case "IPackageLocationObject":
                 case "IPackageLocationObjectGetter":
@@ -15405,6 +15411,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)Fallout3Mod_FieldIndex.ModHeader) ?? true))
             {
                 errorMask?.PushIndex((int)Fallout3Mod_FieldIndex.ModHeader);

@@ -7310,9 +7310,10 @@
     <Property name="AnimationFlavor" type="IFormLinkNullable&lt;IKeywordGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="FLAV" />
     <Property name="PackageTemplate" type="IFormLink&lt;IPackageGetter&gt;" field="FormLink" nullable="false" binary="Custom" subrecords="PKCU" reader="PackageTemplate" fills="PackageTemplate,DataInputVersion,Data" />
     <Property name="DataInputVersion" type="Int32" field="Int32" nullable="false" binary="NoGeneration" filledBy="PackageTemplate" />
-    <Property name="Data" type="Dictionary&lt;SByte, APackageData&gt;" field="Dict" nullable="false" binary="NoGeneration" filledBy="PackageTemplate" />
-    <Property name="NextDataInputIndex" type="Byte" field="UInt8" nullable="false" binary="Normal" subrecords="XNAM" />
+    <Property name="Data" type="Dictionary&lt;Byte, APackageData&gt;" field="Dict" nullable="false" binary="NoGeneration" filledBy="PackageTemplate" />
+    <Property name="NextDataInputIndex" type="Byte" field="UInt8" nullable="false" binary="Custom" subrecords="XNAM" reader="NextDataInputIndex" fills="NextDataInputIndex" />
     <Property name="ProcedureTree" type="ExtendedList&lt;PackageBranch&gt;" field="List" nullable="false" binary="Custom" subrecords="ANAM" reader="ProcedureTree" fills="ProcedureTree,Data" />
+    <Step name="InputNames" fills="Data" writtenFrom="class" subrecords="UNAM" />
     <Property name="OnBegin" type="PackageEvent" field="Loqui" nullable="true" binary="Normal" subrecords="POBA" />
     <Property name="OnEnd" type="PackageEvent" field="Loqui" nullable="true" binary="Normal" subrecords="POEA" />
     <Property name="OnChange" type="PackageEvent" field="Loqui" nullable="true" binary="Normal" subrecords="POCA" />
@@ -7338,7 +7339,7 @@
     <Property name="Data" type="Single" field="Float" nullable="false" binary="NoGeneration" filledBy="Package.FillPackageData,Package.AbsorbPackageData" />
   </Object>
   <Object name="PackageDataInt" baseClass="APackageData" objType="Subrecord" recordTypes="BNAM,PNAM" enteredBy="Package.FillPackageData,Package.AbsorbPackageData">
-    <Property name="Data" type="UInt32" field="UInt32" nullable="false" binary="NoGeneration" filledBy="Package.FillPackageData,Package.AbsorbPackageData" />
+    <Property name="Data" type="Int32" field="Int32" nullable="false" binary="NoGeneration" filledBy="Package.FillPackageData,Package.AbsorbPackageData" />
   </Object>
   <Object name="PackageDataLocation" baseClass="APackageData" objType="Subrecord" recordTypes="BNAM,PNAM" enteredBy="Package.FillPackageData,Package.AbsorbPackageData">
     <Property name="Location" type="LocationTargetRadius" field="Loqui" nullable="false" binary="NoGeneration" subrecords="PLDT" filledBy="Package.FillPackageData,Package.AbsorbPackageData" />
@@ -7695,7 +7696,7 @@
   </Object>
   <Object name="PlacedObjectCurrentZoneCell" objType="Subrecord" recordTypes="XCZC,XCZA">
     <Property name="CurrentZoneCell" type="IFormLinkNullable&lt;ICellGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XCZC" />
-    <Property name="XCZA" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="XCZA" />
+    <Property name="XCZA" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Custom" subrecords="XCZA" reader="XCZA" />
   </Object>
   <Object name="PlacedObjectDebugText" objType="Subrecord" recordTypes="XDTS,XDTF">
     <Property name="String" type="String" field="String" nullable="true" binary="Normal" subrecords="XDTS" />
@@ -7818,7 +7819,7 @@
   </Object>
   <Object name="PlacedObjectXCZRXCZA" objType="Subrecord" recordTypes="XCZR">
     <Property name="XCZR" type="IFormLink&lt;IPlacedObjectGetter&gt;" field="FormLink" nullable="false" binary="Normal" subrecords="XCZR" />
-    <Property name="XCZA" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="XCZA" />
+    <Property name="XCZA" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Custom" subrecords="XCZA" reader="XCZA" />
   </Object>
   <Object name="PlacedPrimitive" objType="Subrecord" recordTypes="XPRM">
     <Property name="Bounds" type="P3Float" field="P3Float" nullable="false" binary="Custom" offset="0" length="12" reader="Bounds" fills="Bounds" />

@@ -1329,6 +1329,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)MovementData_FieldIndex.Versioning) ?? true))
             {
                 item.Versioning = rhs.Versioning;
@@ -1338,7 +1339,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)MovementData_FieldIndex.Left);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)MovementData_FieldIndex.Left) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)MovementData_FieldIndex.Left, out var LeftMask))
+                    {
+                        item.Left.DeepCopyIn(rhs.Left, errorMask, LeftMask);
+                    }
+                    else
                     {
                         item.Left = rhs.Left.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)MovementData_FieldIndex.Left),
@@ -1360,7 +1365,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)MovementData_FieldIndex.Right);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)MovementData_FieldIndex.Right) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)MovementData_FieldIndex.Right, out var RightMask))
+                    {
+                        item.Right.DeepCopyIn(rhs.Right, errorMask, RightMask);
+                    }
+                    else
                     {
                         item.Right = rhs.Right.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)MovementData_FieldIndex.Right),
@@ -1382,7 +1391,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)MovementData_FieldIndex.Forward);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)MovementData_FieldIndex.Forward) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)MovementData_FieldIndex.Forward, out var ForwardMask))
+                    {
+                        item.Forward.DeepCopyIn(rhs.Forward, errorMask, ForwardMask);
+                    }
+                    else
                     {
                         item.Forward = rhs.Forward.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)MovementData_FieldIndex.Forward),
@@ -1404,7 +1417,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)MovementData_FieldIndex.Back);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)MovementData_FieldIndex.Back) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)MovementData_FieldIndex.Back, out var BackMask))
+                    {
+                        item.Back.DeepCopyIn(rhs.Back, errorMask, BackMask);
+                    }
+                    else
                     {
                         item.Back = rhs.Back.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)MovementData_FieldIndex.Back),
@@ -1426,7 +1443,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)MovementData_FieldIndex.Pitch);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)MovementData_FieldIndex.Pitch) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)MovementData_FieldIndex.Pitch, out var PitchMask))
+                    {
+                        item.Pitch.DeepCopyIn(rhs.Pitch, errorMask, PitchMask);
+                    }
+                    else
                     {
                         item.Pitch = rhs.Pitch.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)MovementData_FieldIndex.Pitch),
@@ -1448,7 +1469,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)MovementData_FieldIndex.Roll);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)MovementData_FieldIndex.Roll) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)MovementData_FieldIndex.Roll, out var RollMask))
+                    {
+                        item.Roll.DeepCopyIn(rhs.Roll, errorMask, RollMask);
+                    }
+                    else
                     {
                         item.Roll = rhs.Roll.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)MovementData_FieldIndex.Roll),
@@ -1470,7 +1495,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)MovementData_FieldIndex.Yaw);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)MovementData_FieldIndex.Yaw) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)MovementData_FieldIndex.Yaw, out var YawMask))
+                    {
+                        item.Yaw.DeepCopyIn(rhs.Yaw, errorMask, YawMask);
+                    }
+                    else
                     {
                         item.Yaw = rhs.Yaw.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)MovementData_FieldIndex.Yaw),

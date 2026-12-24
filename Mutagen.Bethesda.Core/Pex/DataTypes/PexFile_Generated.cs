@@ -291,8 +291,8 @@ namespace Mutagen.Bethesda.Pex
                     {
                         foreach (var item in this.Objects.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -303,7 +303,7 @@ namespace Mutagen.Bethesda.Pex
                     {
                         foreach (var item in this.UserFlags.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -784,7 +784,7 @@ namespace Mutagen.Bethesda.Pex
                 ret.Add((Username, null));
                 ret.Add((MachineName, null));
                 ret.Add((DebugInfo != null ? DebugInfo.OnOverall : DefaultOn, DebugInfo?.GetCrystal()));
-                ret.Add((Objects == null ? DefaultOn : !Objects.GetCrystal().CopyNothing, Objects?.GetCrystal()));
+                ret.Add((Objects == null ? DefaultOn : !Objects.GetCrystal().CopyNothing, Objects?.GetCrystal().OfEntries()));
                 ret.Add((UserFlags, null));
             }
 
@@ -1389,7 +1389,11 @@ namespace Mutagen.Bethesda.Pex
                 errorMask?.PushIndex((int)PexFile_FieldIndex.DebugInfo);
                 try
                 {
-                    if(rhs.DebugInfo is {} rhsDebugInfo)
+                    if (!deepCopy && copyMask.TakesPart((int)PexFile_FieldIndex.DebugInfo, out var DebugInfoMask) && item.DebugInfo is {} itemDebugInfo)
+                    {
+                        itemDebugInfo.DeepCopyIn(rhs.DebugInfo ?? new DebugInfo(), errorMask, DebugInfoMask);
+                    }
+                    else if(rhs.DebugInfo is {} rhsDebugInfo)
                     {
                         item.DebugInfo = rhsDebugInfo.DeepCopy(
                             errorMask: errorMask,

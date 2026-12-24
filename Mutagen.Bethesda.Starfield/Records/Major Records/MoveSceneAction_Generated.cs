@@ -1229,6 +1229,18 @@ namespace Mutagen.Bethesda.Starfield
             yield break;
         }
         
+        public override ASceneAction.Mask<bool> GetEqualsMaskByClass(
+            IASceneActionGetter item,
+            IASceneActionGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IMoveSceneActionGetter ownRhs) return GetEqualsMask((IMoveSceneActionGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new MoveSceneAction.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1244,6 +1256,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (IASceneAction)item,
                 (IASceneActionGetter)rhs,

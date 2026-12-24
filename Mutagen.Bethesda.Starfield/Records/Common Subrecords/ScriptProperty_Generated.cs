@@ -515,7 +515,7 @@ namespace Mutagen.Bethesda.Starfield
             IScriptPropertyGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            return ((ScriptPropertyCommon)((IScriptPropertyGetter)item).CommonInstance()!).GetEqualsMask(
+            return ((ScriptPropertyCommon)((IScriptPropertyGetter)item).CommonInstance()!).GetEqualsMaskByClass(
                 item: item,
                 rhs: rhs,
                 include: include);
@@ -893,6 +893,14 @@ namespace Mutagen.Bethesda.Starfield
             yield break;
         }
         
+        public virtual ScriptProperty.Mask<bool> GetEqualsMaskByClass(
+            IScriptPropertyGetter item,
+            IScriptPropertyGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            return GetEqualsMask(item, rhs, include);
+        }
+        
         #endregion
         
     }
@@ -908,6 +916,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)ScriptProperty_FieldIndex.Name) ?? true))
             {
                 item.Name = rhs.Name;

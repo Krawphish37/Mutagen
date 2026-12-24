@@ -8147,6 +8147,30 @@ namespace Mutagen.Bethesda.Fallout3
         
         #endregion
         
+        public override Fallout3MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IFallout3MajorRecordGetter item,
+            IFallout3MajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IWeaponGetter ownRhs) return GetEqualsMask((IWeaponGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Weapon.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IWeaponGetter ownRhs) return GetEqualsMask((IWeaponGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Weapon.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -8177,6 +8201,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -8210,7 +8235,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)Weapon_FieldIndex.ObjectBounds);
                 try
                 {
-                    if(rhs.ObjectBounds is {} rhsObjectBounds)
+                    if (!deepCopy && copyMask.TakesPart((int)Weapon_FieldIndex.ObjectBounds, out var ObjectBoundsMask) && item.ObjectBounds is {} itemObjectBounds)
+                    {
+                        itemObjectBounds.DeepCopyIn(rhs.ObjectBounds ?? new ObjectBounds(), errorMask, ObjectBoundsMask);
+                    }
+                    else if(rhs.ObjectBounds is {} rhsObjectBounds)
                     {
                         item.ObjectBounds = rhsObjectBounds.DeepCopy(
                             errorMask: errorMask,
@@ -8240,7 +8269,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)Weapon_FieldIndex.Model);
                 try
                 {
-                    if(rhs.Model is {} rhsModel)
+                    if (!deepCopy && copyMask.TakesPart((int)Weapon_FieldIndex.Model, out var ModelMask) && item.Model is {} itemModel)
+                    {
+                        itemModel.DeepCopyIn(rhs.Model ?? new Model(), errorMask, ModelMask);
+                    }
+                    else if(rhs.Model is {} rhsModel)
                     {
                         item.Model = rhsModel.DeepCopy(
                             errorMask: errorMask,
@@ -8290,7 +8323,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)Weapon_FieldIndex.Destructible);
                 try
                 {
-                    if(rhs.Destructible is {} rhsDestructible)
+                    if (!deepCopy && copyMask.TakesPart((int)Weapon_FieldIndex.Destructible, out var DestructibleMask) && item.Destructible is {} itemDestructible)
+                    {
+                        itemDestructible.DeepCopyIn(rhs.Destructible ?? new Destructible(), errorMask, DestructibleMask);
+                    }
+                    else if(rhs.Destructible is {} rhsDestructible)
                     {
                         item.Destructible = rhsDestructible.DeepCopy(
                             errorMask: errorMask,
@@ -8336,7 +8373,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)Weapon_FieldIndex.ShellCasingModel);
                 try
                 {
-                    if(rhs.ShellCasingModel is {} rhsShellCasingModel)
+                    if (!deepCopy && copyMask.TakesPart((int)Weapon_FieldIndex.ShellCasingModel, out var ShellCasingModelMask) && item.ShellCasingModel is {} itemShellCasingModel)
+                    {
+                        itemShellCasingModel.DeepCopyIn(rhs.ShellCasingModel ?? new Model(), errorMask, ShellCasingModelMask);
+                    }
+                    else if(rhs.ShellCasingModel is {} rhsShellCasingModel)
                     {
                         item.ShellCasingModel = rhsShellCasingModel.DeepCopy(
                             errorMask: errorMask,
@@ -8362,7 +8403,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)Weapon_FieldIndex.ScopeModel);
                 try
                 {
-                    if(rhs.ScopeModel is {} rhsScopeModel)
+                    if (!deepCopy && copyMask.TakesPart((int)Weapon_FieldIndex.ScopeModel, out var ScopeModelMask) && item.ScopeModel is {} itemScopeModel)
+                    {
+                        itemScopeModel.DeepCopyIn(rhs.ScopeModel ?? new Model(), errorMask, ScopeModelMask);
+                    }
+                    else if(rhs.ScopeModel is {} rhsScopeModel)
                     {
                         item.ScopeModel = rhsScopeModel.DeepCopy(
                             errorMask: errorMask,
@@ -8392,7 +8437,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)Weapon_FieldIndex.WorldModel);
                 try
                 {
-                    if(rhs.WorldModel is {} rhsWorldModel)
+                    if (!deepCopy && copyMask.TakesPart((int)Weapon_FieldIndex.WorldModel, out var WorldModelMask) && item.WorldModel is {} itemWorldModel)
+                    {
+                        itemWorldModel.DeepCopyIn(rhs.WorldModel ?? new Model(), errorMask, WorldModelMask);
+                    }
+                    else if(rhs.WorldModel is {} rhsWorldModel)
                     {
                         item.WorldModel = rhsWorldModel.DeepCopy(
                             errorMask: errorMask,
@@ -8826,7 +8875,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)Weapon_FieldIndex.Vats);
                 try
                 {
-                    if(rhs.Vats is {} rhsVats)
+                    if (!deepCopy && copyMask.TakesPart((int)Weapon_FieldIndex.Vats, out var VatsMask) && item.Vats is {} itemVats)
+                    {
+                        itemVats.DeepCopyIn(rhs.Vats ?? new WeaponVats(), errorMask, VatsMask);
+                    }
+                    else if(rhs.Vats is {} rhsVats)
                     {
                         item.Vats = rhsVats.DeepCopy(
                             errorMask: errorMask,

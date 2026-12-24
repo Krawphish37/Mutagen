@@ -1079,12 +1079,17 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)AvailableMorphs_FieldIndex.Nose) ?? true))
             {
                 errorMask?.PushIndex((int)AvailableMorphs_FieldIndex.Nose);
                 try
                 {
-                    if(rhs.Nose is {} rhsNose)
+                    if (!deepCopy && copyMask.TakesPart((int)AvailableMorphs_FieldIndex.Nose, out var NoseMask) && item.Nose is {} itemNose)
+                    {
+                        itemNose.DeepCopyIn(rhs.Nose ?? new Morph(), errorMask, NoseMask);
+                    }
+                    else if(rhs.Nose is {} rhsNose)
                     {
                         item.Nose = rhsNose.DeepCopy(
                             errorMask: errorMask,
@@ -1110,7 +1115,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)AvailableMorphs_FieldIndex.Brow);
                 try
                 {
-                    if(rhs.Brow is {} rhsBrow)
+                    if (!deepCopy && copyMask.TakesPart((int)AvailableMorphs_FieldIndex.Brow, out var BrowMask) && item.Brow is {} itemBrow)
+                    {
+                        itemBrow.DeepCopyIn(rhs.Brow ?? new Morph(), errorMask, BrowMask);
+                    }
+                    else if(rhs.Brow is {} rhsBrow)
                     {
                         item.Brow = rhsBrow.DeepCopy(
                             errorMask: errorMask,
@@ -1136,7 +1145,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)AvailableMorphs_FieldIndex.Eye);
                 try
                 {
-                    if(rhs.Eye is {} rhsEye)
+                    if (!deepCopy && copyMask.TakesPart((int)AvailableMorphs_FieldIndex.Eye, out var EyeMask) && item.Eye is {} itemEye)
+                    {
+                        itemEye.DeepCopyIn(rhs.Eye ?? new Morph(), errorMask, EyeMask);
+                    }
+                    else if(rhs.Eye is {} rhsEye)
                     {
                         item.Eye = rhsEye.DeepCopy(
                             errorMask: errorMask,
@@ -1162,7 +1175,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)AvailableMorphs_FieldIndex.Lip);
                 try
                 {
-                    if(rhs.Lip is {} rhsLip)
+                    if (!deepCopy && copyMask.TakesPart((int)AvailableMorphs_FieldIndex.Lip, out var LipMask) && item.Lip is {} itemLip)
+                    {
+                        itemLip.DeepCopyIn(rhs.Lip ?? new Morph(), errorMask, LipMask);
+                    }
+                    else if(rhs.Lip is {} rhsLip)
                     {
                         item.Lip = rhsLip.DeepCopy(
                             errorMask: errorMask,

@@ -189,8 +189,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Parents.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -452,7 +452,7 @@ namespace Mutagen.Bethesda.Skyrim
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((Flags, null));
-                ret.Add((Parents == null ? DefaultOn : !Parents.GetCrystal().CopyNothing, Parents?.GetCrystal()));
+                ret.Add((Parents == null ? DefaultOn : !Parents.GetCrystal().CopyNothing, Parents?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -994,6 +994,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)ActivateParents_FieldIndex.Flags) ?? true))
             {
                 item.Flags = rhs.Flags;

@@ -940,6 +940,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)MasterWorldspace_FieldIndex.Latitude) ?? true))
             {
                 item.Latitude = rhs.Latitude;

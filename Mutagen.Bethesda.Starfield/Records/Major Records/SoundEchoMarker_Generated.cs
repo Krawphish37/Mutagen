@@ -350,8 +350,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Markers.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -718,7 +718,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((XALG, null));
                 ret.Add((Description, null));
                 ret.Add((ECHL != null ? ECHL.OnOverall : DefaultOn, ECHL?.GetCrystal()));
-                ret.Add((Markers == null ? DefaultOn : !Markers.GetCrystal().CopyNothing, Markers?.GetCrystal()));
+                ret.Add((Markers == null ? DefaultOn : !Markers.GetCrystal().CopyNothing, Markers?.GetCrystal().OfEntries()));
                 ret.Add((DefaultStartMarker != null ? DefaultStartMarker.OnOverall : DefaultOn, DefaultStartMarker?.GetCrystal()));
             }
 
@@ -1695,6 +1695,30 @@ namespace Mutagen.Bethesda.Starfield
         
         #endregion
         
+        public override StarfieldMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IStarfieldMajorRecordGetter item,
+            IStarfieldMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ISoundEchoMarkerGetter ownRhs) return GetEqualsMask((ISoundEchoMarkerGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new SoundEchoMarker.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ISoundEchoMarkerGetter ownRhs) return GetEqualsMask((ISoundEchoMarkerGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new SoundEchoMarker.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1725,6 +1749,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -1758,7 +1783,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)SoundEchoMarker_FieldIndex.VirtualMachineAdapter);
                 try
                 {
-                    if(rhs.VirtualMachineAdapter is {} rhsVirtualMachineAdapter)
+                    if (!deepCopy && copyMask.TakesPart((int)SoundEchoMarker_FieldIndex.VirtualMachineAdapter, out var VirtualMachineAdapterMask) && item.VirtualMachineAdapter is {} itemVirtualMachineAdapter)
+                    {
+                        itemVirtualMachineAdapter.DeepCopyIn(rhs.VirtualMachineAdapter ?? new VirtualMachineAdapter(), errorMask, VirtualMachineAdapterMask);
+                    }
+                    else if(rhs.VirtualMachineAdapter is {} rhsVirtualMachineAdapter)
                     {
                         item.VirtualMachineAdapter = rhsVirtualMachineAdapter.DeepCopy(
                             errorMask: errorMask,
@@ -1784,7 +1813,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)SoundEchoMarker_FieldIndex.ObjectBounds);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)SoundEchoMarker_FieldIndex.ObjectBounds) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)SoundEchoMarker_FieldIndex.ObjectBounds, out var ObjectBoundsMask))
+                    {
+                        item.ObjectBounds.DeepCopyIn(rhs.ObjectBounds, errorMask, ObjectBoundsMask);
+                    }
+                    else
                     {
                         item.ObjectBounds = rhs.ObjectBounds.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)SoundEchoMarker_FieldIndex.ObjectBounds),
@@ -1818,7 +1851,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)SoundEchoMarker_FieldIndex.ECHL);
                 try
                 {
-                    if(rhs.ECHL is {} rhsECHL)
+                    if (!deepCopy && copyMask.TakesPart((int)SoundEchoMarker_FieldIndex.ECHL, out var ECHLMask) && item.ECHL is {} itemECHL)
+                    {
+                        itemECHL.DeepCopyIn(rhs.ECHL ?? new SoundReference(), errorMask, ECHLMask);
+                    }
+                    else if(rhs.ECHL is {} rhsECHL)
                     {
                         item.ECHL = rhsECHL.DeepCopy(
                             errorMask: errorMask,
@@ -1868,7 +1905,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)SoundEchoMarker_FieldIndex.DefaultStartMarker);
                 try
                 {
-                    if(rhs.DefaultStartMarker is {} rhsDefaultStartMarker)
+                    if (!deepCopy && copyMask.TakesPart((int)SoundEchoMarker_FieldIndex.DefaultStartMarker, out var DefaultStartMarkerMask) && item.DefaultStartMarker is {} itemDefaultStartMarker)
+                    {
+                        itemDefaultStartMarker.DeepCopyIn(rhs.DefaultStartMarker ?? new EchoMarker(), errorMask, DefaultStartMarkerMask);
+                    }
+                    else if(rhs.DefaultStartMarker is {} rhsDefaultStartMarker)
                     {
                         item.DefaultStartMarker = rhsDefaultStartMarker.DeepCopy(
                             errorMask: errorMask,

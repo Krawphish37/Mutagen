@@ -1045,6 +1045,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)LeveledNpcEntryData_FieldIndex.Level) ?? true))
             {
                 item.Level = rhs.Level;

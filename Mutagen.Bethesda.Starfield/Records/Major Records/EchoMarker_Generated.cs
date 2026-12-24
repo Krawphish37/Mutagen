@@ -319,8 +319,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Conditions.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -733,7 +733,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((CNAM, null));
                 ret.Add((DNAM, null));
                 ret.Add((ENAM, null));
-                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
+                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal().OfEntries()));
                 ret.Add((Description, null));
             }
 
@@ -1203,10 +1203,11 @@ namespace Mutagen.Bethesda.Starfield
             ret.CNAM = MemorySliceExt.SequenceEqual(item.CNAM, rhs.CNAM);
             ret.DNAM = MemorySliceExt.SequenceEqual(item.DNAM, rhs.DNAM);
             ret.ENAM = MemorySliceExt.SequenceEqual(item.ENAM, rhs.ENAM);
-            ret.Conditions = item.Conditions.CollectionEqualsHelper(
+            ret.Conditions = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Conditions,
                 rhs.Conditions,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             ret.Description = string.Equals(item.Description, rhs.Description);
         }
         
@@ -1440,6 +1441,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)EchoMarker_FieldIndex.ECTE) ?? true))
             {
                 item.ECTE = rhs.ECTE;
@@ -1449,7 +1451,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)EchoMarker_FieldIndex.Sound);
                 try
                 {
-                    if(rhs.Sound is {} rhsSound)
+                    if (!deepCopy && copyMask.TakesPart((int)EchoMarker_FieldIndex.Sound, out var SoundMask) && item.Sound is {} itemSound)
+                    {
+                        itemSound.DeepCopyIn(rhs.Sound ?? new SoundReference(), errorMask, SoundMask);
+                    }
+                    else if(rhs.Sound is {} rhsSound)
                     {
                         item.Sound = rhsSound.DeepCopy(
                             errorMask: errorMask,

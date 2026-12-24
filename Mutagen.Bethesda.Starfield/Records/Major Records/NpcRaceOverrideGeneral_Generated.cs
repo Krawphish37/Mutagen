@@ -1282,6 +1282,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideGeneral_FieldIndex.ImpactMaterialType) ?? true))
             {
                 item.ImpactMaterialType.SetTo(rhs.ImpactMaterialType.FormKey);
@@ -1291,7 +1292,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)NpcRaceOverrideGeneral_FieldIndex.WED0);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideGeneral_FieldIndex.WED0) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)NpcRaceOverrideGeneral_FieldIndex.WED0, out var WED0Mask))
+                    {
+                        item.WED0.DeepCopyIn(rhs.WED0, errorMask, WED0Mask);
+                    }
+                    else
                     {
                         item.WED0 = rhs.WED0.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)NpcRaceOverrideGeneral_FieldIndex.WED0),
@@ -1313,7 +1318,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)NpcRaceOverrideGeneral_FieldIndex.WED1);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideGeneral_FieldIndex.WED1) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)NpcRaceOverrideGeneral_FieldIndex.WED1, out var WED1Mask))
+                    {
+                        item.WED1.DeepCopyIn(rhs.WED1, errorMask, WED1Mask);
+                    }
+                    else
                     {
                         item.WED1 = rhs.WED1.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)NpcRaceOverrideGeneral_FieldIndex.WED1),

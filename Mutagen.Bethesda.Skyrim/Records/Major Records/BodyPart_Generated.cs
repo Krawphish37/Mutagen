@@ -2421,6 +2421,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)BodyPart_FieldIndex.Name) ?? true))
             {
                 item.Name = rhs.Name.DeepCopy();

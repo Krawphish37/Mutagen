@@ -191,8 +191,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.DamageTypes.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -413,7 +413,7 @@ namespace Mutagen.Bethesda.Fallout4
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((DamageTypes == null ? DefaultOn : !DamageTypes.GetCrystal().CopyNothing, DamageTypes?.GetCrystal()));
+                ret.Add((DamageTypes == null ? DefaultOn : !DamageTypes.GetCrystal().CopyNothing, DamageTypes?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1245,6 +1245,42 @@ namespace Mutagen.Bethesda.Fallout4
         
         #endregion
         
+        public override ADamageType.Mask<bool> GetEqualsMaskByClass(
+            IADamageTypeGetter item,
+            IADamageTypeGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IDamageTypeGetter ownRhs) return GetEqualsMask((IDamageTypeGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new DamageType.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override Fallout4MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IFallout4MajorRecordGetter item,
+            IFallout4MajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IDamageTypeGetter ownRhs) return GetEqualsMask((IDamageTypeGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new DamageType.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IDamageTypeGetter ownRhs) return GetEqualsMask((IDamageTypeGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new DamageType.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1275,6 +1311,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(

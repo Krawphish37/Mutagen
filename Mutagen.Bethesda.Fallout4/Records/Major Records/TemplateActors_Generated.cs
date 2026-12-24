@@ -1529,6 +1529,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)TemplateActors_FieldIndex.TraitTemplate) ?? true))
             {
                 item.TraitTemplate.SetTo(rhs.TraitTemplate.FormKey);

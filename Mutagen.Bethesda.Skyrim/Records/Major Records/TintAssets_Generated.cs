@@ -238,8 +238,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Presets.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -567,7 +567,7 @@ namespace Mutagen.Bethesda.Skyrim
                 ret.Add((FileName, null));
                 ret.Add((MaskType, null));
                 ret.Add((PresetDefault, null));
-                ret.Add((Presets == null ? DefaultOn : !Presets.GetCrystal().CopyNothing, Presets?.GetCrystal()));
+                ret.Add((Presets == null ? DefaultOn : !Presets.GetCrystal().CopyNothing, Presets?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1208,6 +1208,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)TintAssets_FieldIndex.Index) ?? true))
             {
                 item.Index = rhs.Index;

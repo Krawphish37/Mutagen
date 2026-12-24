@@ -1283,12 +1283,17 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)BiomeTerrain_FieldIndex.Main) ?? true))
             {
                 errorMask?.PushIndex((int)BiomeTerrain_FieldIndex.Main);
                 try
                 {
-                    if(rhs.Main is {} rhsMain)
+                    if (!deepCopy && copyMask.TakesPart((int)BiomeTerrain_FieldIndex.Main, out var MainMask) && item.Main is {} itemMain)
+                    {
+                        itemMain.DeepCopyIn(rhs.Main ?? new BiomeTerrainData(), errorMask, MainMask);
+                    }
+                    else if(rhs.Main is {} rhsMain)
                     {
                         item.Main = rhsMain.DeepCopy(
                             errorMask: errorMask,
@@ -1314,7 +1319,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)BiomeTerrain_FieldIndex.Alternate);
                 try
                 {
-                    if(rhs.Alternate is {} rhsAlternate)
+                    if (!deepCopy && copyMask.TakesPart((int)BiomeTerrain_FieldIndex.Alternate, out var AlternateMask) && item.Alternate is {} itemAlternate)
+                    {
+                        itemAlternate.DeepCopyIn(rhs.Alternate ?? new BiomeTerrainData(), errorMask, AlternateMask);
+                    }
+                    else if(rhs.Alternate is {} rhsAlternate)
                     {
                         item.Alternate = rhsAlternate.DeepCopy(
                             errorMask: errorMask,

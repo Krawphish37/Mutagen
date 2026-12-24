@@ -887,6 +887,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)PerkScriptFlag_FieldIndex.Flags) ?? true))
             {
                 item.Flags = rhs.Flags;

@@ -373,8 +373,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.MasterReferences.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -385,7 +385,7 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.OverriddenForms.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -954,7 +954,7 @@ namespace Mutagen.Bethesda.Skyrim
                 ret.Add((Deleted, null));
                 ret.Add((Author, null));
                 ret.Add((Description, null));
-                ret.Add((MasterReferences == null ? DefaultOn : !MasterReferences.GetCrystal().CopyNothing, MasterReferences?.GetCrystal()));
+                ret.Add((MasterReferences == null ? DefaultOn : !MasterReferences.GetCrystal().CopyNothing, MasterReferences?.GetCrystal().OfEntries()));
                 ret.Add((OverriddenForms, null));
                 ret.Add((INTV, null));
                 ret.Add((INCC, null));
@@ -1733,6 +1733,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)SkyrimModHeader_FieldIndex.Flags) ?? true))
             {
                 item.Flags = rhs.Flags;
@@ -1758,7 +1759,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)SkyrimModHeader_FieldIndex.Stats);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)SkyrimModHeader_FieldIndex.Stats) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)SkyrimModHeader_FieldIndex.Stats, out var StatsMask))
+                    {
+                        item.Stats.DeepCopyIn(rhs.Stats, errorMask, StatsMask);
+                    }
+                    else
                     {
                         item.Stats = rhs.Stats.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)SkyrimModHeader_FieldIndex.Stats),

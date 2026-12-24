@@ -224,8 +224,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.Cells.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -553,7 +553,7 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((GroupType, null));
                 ret.Add((LastModified, null));
                 ret.Add((Unknown, null));
-                ret.Add((Cells == null ? DefaultOn : !Cells.GetCrystal().CopyNothing, Cells?.GetCrystal()));
+                ret.Add((Cells == null ? DefaultOn : !Cells.GetCrystal().CopyNothing, Cells?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1849,6 +1849,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)CellSubBlock_FieldIndex.BlockNumber) ?? true))
             {
                 item.BlockNumber = rhs.BlockNumber;

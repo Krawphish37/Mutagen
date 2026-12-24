@@ -1249,6 +1249,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)WeatherHNAM_FieldIndex.Unknown1) ?? true))
             {
                 item.Unknown1.SetTo(rhs.Unknown1.FormKey);

@@ -887,6 +887,7 @@ namespace Mutagen.Bethesda.Oblivion
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)Dimensions_FieldIndex.Width) ?? true))
             {
                 item.Width = rhs.Width;

@@ -275,7 +275,7 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.Branches.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -286,7 +286,7 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.TNAMs.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1494,6 +1494,30 @@ namespace Mutagen.Bethesda.Fallout4
         
         #endregion
         
+        public override Fallout4MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IFallout4MajorRecordGetter item,
+            IFallout4MajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IDialogViewGetter ownRhs) return GetEqualsMask((IDialogViewGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new DialogView.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IDialogViewGetter ownRhs) return GetEqualsMask((IDialogViewGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new DialogView.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1524,6 +1548,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(

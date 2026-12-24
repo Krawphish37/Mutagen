@@ -1026,12 +1026,17 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)WeatherAmbientColorSet_FieldIndex.Sunrise) ?? true))
             {
                 errorMask?.PushIndex((int)WeatherAmbientColorSet_FieldIndex.Sunrise);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)WeatherAmbientColorSet_FieldIndex.Sunrise) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)WeatherAmbientColorSet_FieldIndex.Sunrise, out var SunriseMask))
+                    {
+                        item.Sunrise.DeepCopyIn(rhs.Sunrise, errorMask, SunriseMask);
+                    }
+                    else
                     {
                         item.Sunrise = rhs.Sunrise.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)WeatherAmbientColorSet_FieldIndex.Sunrise),
@@ -1053,7 +1058,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)WeatherAmbientColorSet_FieldIndex.Day);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)WeatherAmbientColorSet_FieldIndex.Day) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)WeatherAmbientColorSet_FieldIndex.Day, out var DayMask))
+                    {
+                        item.Day.DeepCopyIn(rhs.Day, errorMask, DayMask);
+                    }
+                    else
                     {
                         item.Day = rhs.Day.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)WeatherAmbientColorSet_FieldIndex.Day),
@@ -1075,7 +1084,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)WeatherAmbientColorSet_FieldIndex.Sunset);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)WeatherAmbientColorSet_FieldIndex.Sunset) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)WeatherAmbientColorSet_FieldIndex.Sunset, out var SunsetMask))
+                    {
+                        item.Sunset.DeepCopyIn(rhs.Sunset, errorMask, SunsetMask);
+                    }
+                    else
                     {
                         item.Sunset = rhs.Sunset.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)WeatherAmbientColorSet_FieldIndex.Sunset),
@@ -1097,7 +1110,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)WeatherAmbientColorSet_FieldIndex.Night);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)WeatherAmbientColorSet_FieldIndex.Night) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)WeatherAmbientColorSet_FieldIndex.Night, out var NightMask))
+                    {
+                        item.Night.DeepCopyIn(rhs.Night, errorMask, NightMask);
+                    }
+                    else
                     {
                         item.Night = rhs.Night.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)WeatherAmbientColorSet_FieldIndex.Night),

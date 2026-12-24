@@ -1268,6 +1268,30 @@ namespace Mutagen.Bethesda.Starfield
         
         #endregion
         
+        public override StarfieldMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IStarfieldMajorRecordGetter item,
+            IStarfieldMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IAudioOcclusionPrimitiveGetter ownRhs) return GetEqualsMask((IAudioOcclusionPrimitiveGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new AudioOcclusionPrimitive.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IAudioOcclusionPrimitiveGetter ownRhs) return GetEqualsMask((IAudioOcclusionPrimitiveGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new AudioOcclusionPrimitive.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1298,6 +1322,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -1331,7 +1356,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)AudioOcclusionPrimitive_FieldIndex.ObjectBounds);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)AudioOcclusionPrimitive_FieldIndex.ObjectBounds) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)AudioOcclusionPrimitive_FieldIndex.ObjectBounds, out var ObjectBoundsMask))
+                    {
+                        item.ObjectBounds.DeepCopyIn(rhs.ObjectBounds, errorMask, ObjectBoundsMask);
+                    }
+                    else
                     {
                         item.ObjectBounds = rhs.ObjectBounds.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)AudioOcclusionPrimitive_FieldIndex.ObjectBounds),

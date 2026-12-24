@@ -1060,6 +1060,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)FirstPersonModel_FieldIndex.File) ?? true))
             {
                 item.File = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.File, rhs.File);

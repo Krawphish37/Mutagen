@@ -910,6 +910,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)RecipeOutput_FieldIndex.Item) ?? true))
             {
                 item.Item.SetTo(rhs.Item.FormKeyNullable);

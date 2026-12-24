@@ -390,7 +390,7 @@ namespace Mutagen.Bethesda.Fallout4
             IANpcLevelGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            return ((ANpcLevelCommon)((IANpcLevelGetter)item).CommonInstance()!).GetEqualsMask(
+            return ((ANpcLevelCommon)((IANpcLevelGetter)item).CommonInstance()!).GetEqualsMaskByClass(
                 item: item,
                 rhs: rhs,
                 include: include);
@@ -739,6 +739,14 @@ namespace Mutagen.Bethesda.Fallout4
             yield break;
         }
         
+        public virtual ANpcLevel.Mask<bool> GetEqualsMaskByClass(
+            IANpcLevelGetter item,
+            IANpcLevelGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            return GetEqualsMask(item, rhs, include);
+        }
+        
         #endregion
         
     }
@@ -754,6 +762,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             DeepCopyInCustom(
                 item: item,
                 rhs: rhs,

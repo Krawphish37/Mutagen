@@ -1094,12 +1094,17 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)ChargenAndSkintones_FieldIndex.Chargen) ?? true))
             {
                 errorMask?.PushIndex((int)ChargenAndSkintones_FieldIndex.Chargen);
                 try
                 {
-                    if(rhs.Chargen is {} rhsChargen)
+                    if (!deepCopy && copyMask.TakesPart((int)ChargenAndSkintones_FieldIndex.Chargen, out var ChargenMask) && item.Chargen is {} itemChargen)
+                    {
+                        itemChargen.DeepCopyIn(rhs.Chargen ?? new Chargen(), errorMask, ChargenMask);
+                    }
+                    else if(rhs.Chargen is {} rhsChargen)
                     {
                         item.Chargen = rhsChargen.DeepCopy(
                             errorMask: errorMask,

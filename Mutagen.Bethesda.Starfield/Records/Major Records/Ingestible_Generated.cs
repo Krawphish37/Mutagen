@@ -757,8 +757,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Components.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -771,7 +771,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Keywords.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -809,8 +809,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Resources.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -821,7 +821,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.ComponentDisplayIndices.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -843,8 +843,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Effects.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1745,7 +1745,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((DirtinessScale, null));
                 ret.Add((ObjectPaletteDefaults != null ? ObjectPaletteDefaults.OnOverall : DefaultOn, ObjectPaletteDefaults?.GetCrystal()));
                 ret.Add((Transforms != null ? Transforms.OnOverall : DefaultOn, Transforms?.GetCrystal()));
-                ret.Add((Components == null ? DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal()));
+                ret.Add((Components == null ? DefaultOn : Components.GetCrystal().Crystal.Length == 0 ? Components.DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal().OfEntries()));
                 ret.Add((XALG, null));
                 ret.Add((Name, null));
                 ret.Add((Keywords, null));
@@ -1756,7 +1756,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((EquipmentType, null));
                 ret.Add((CraftingSound != null ? CraftingSound.OnOverall : DefaultOn, CraftingSound?.GetCrystal()));
                 ret.Add((Description, null));
-                ret.Add((Resources == null ? DefaultOn : !Resources.GetCrystal().CopyNothing, Resources?.GetCrystal()));
+                ret.Add((Resources == null ? DefaultOn : !Resources.GetCrystal().CopyNothing, Resources?.GetCrystal().OfEntries()));
                 ret.Add((ComponentDisplayIndices, null));
                 ret.Add((Weight, null));
                 ret.Add((Value, null));
@@ -1765,7 +1765,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((AddictionChance, null));
                 ret.Add((ConsumeSound != null ? ConsumeSound.OnOverall : DefaultOn, ConsumeSound?.GetCrystal()));
                 ret.Add((AddictionName, null));
-                ret.Add((Effects == null ? DefaultOn : !Effects.GetCrystal().CopyNothing, Effects?.GetCrystal()));
+                ret.Add((Effects == null ? DefaultOn : !Effects.GetCrystal().CopyNothing, Effects?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -2608,10 +2608,11 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.Transforms,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.Components = item.Components.CollectionEqualsHelper(
+            ret.Components = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Components,
                 rhs.Components,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             ret.XALG = item.XALG == rhs.XALG;
             ret.Name = object.Equals(item.Name, rhs.Name);
             ret.Keywords = item.Keywords.CollectionEqualsHelper(
@@ -3374,6 +3375,30 @@ namespace Mutagen.Bethesda.Starfield
         
         #endregion
         
+        public override StarfieldMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IStarfieldMajorRecordGetter item,
+            IStarfieldMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IIngestibleGetter ownRhs) return GetEqualsMask((IIngestibleGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Ingestible.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IIngestibleGetter ownRhs) return GetEqualsMask((IIngestibleGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Ingestible.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -3404,6 +3429,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -3437,7 +3463,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Ingestible_FieldIndex.VirtualMachineAdapter);
                 try
                 {
-                    if(rhs.VirtualMachineAdapter is {} rhsVirtualMachineAdapter)
+                    if (!deepCopy && copyMask.TakesPart((int)Ingestible_FieldIndex.VirtualMachineAdapter, out var VirtualMachineAdapterMask) && item.VirtualMachineAdapter is {} itemVirtualMachineAdapter)
+                    {
+                        itemVirtualMachineAdapter.DeepCopyIn(rhs.VirtualMachineAdapter ?? new VirtualMachineAdapter(), errorMask, VirtualMachineAdapterMask);
+                    }
+                    else if(rhs.VirtualMachineAdapter is {} rhsVirtualMachineAdapter)
                     {
                         item.VirtualMachineAdapter = rhsVirtualMachineAdapter.DeepCopy(
                             errorMask: errorMask,
@@ -3463,7 +3493,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Ingestible_FieldIndex.ObjectBounds);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)Ingestible_FieldIndex.ObjectBounds) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)Ingestible_FieldIndex.ObjectBounds, out var ObjectBoundsMask))
+                    {
+                        item.ObjectBounds.DeepCopyIn(rhs.ObjectBounds, errorMask, ObjectBoundsMask);
+                    }
+                    else
                     {
                         item.ObjectBounds = rhs.ObjectBounds.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)Ingestible_FieldIndex.ObjectBounds),
@@ -3489,7 +3523,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Ingestible_FieldIndex.ObjectPaletteDefaults);
                 try
                 {
-                    if(rhs.ObjectPaletteDefaults is {} rhsObjectPaletteDefaults)
+                    if (!deepCopy && copyMask.TakesPart((int)Ingestible_FieldIndex.ObjectPaletteDefaults, out var ObjectPaletteDefaultsMask) && item.ObjectPaletteDefaults is {} itemObjectPaletteDefaults)
+                    {
+                        itemObjectPaletteDefaults.DeepCopyIn(rhs.ObjectPaletteDefaults ?? new ObjectPaletteDefaults(), errorMask, ObjectPaletteDefaultsMask);
+                    }
+                    else if(rhs.ObjectPaletteDefaults is {} rhsObjectPaletteDefaults)
                     {
                         item.ObjectPaletteDefaults = rhsObjectPaletteDefaults.DeepCopy(
                             errorMask: errorMask,
@@ -3515,7 +3553,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Ingestible_FieldIndex.Transforms);
                 try
                 {
-                    if(rhs.Transforms is {} rhsTransforms)
+                    if (!deepCopy && copyMask.TakesPart((int)Ingestible_FieldIndex.Transforms, out var TransformsMask) && item.Transforms is {} itemTransforms)
+                    {
+                        itemTransforms.DeepCopyIn(rhs.Transforms ?? new Transforms(), errorMask, TransformsMask);
+                    }
+                    else if(rhs.Transforms is {} rhsTransforms)
                     {
                         item.Transforms = rhsTransforms.DeepCopy(
                             errorMask: errorMask,
@@ -3600,7 +3642,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Ingestible_FieldIndex.Model);
                 try
                 {
-                    if(rhs.Model is {} rhsModel)
+                    if (!deepCopy && copyMask.TakesPart((int)Ingestible_FieldIndex.Model, out var ModelMask) && item.Model is {} itemModel)
+                    {
+                        itemModel.DeepCopyIn(rhs.Model ?? new Model(), errorMask, ModelMask);
+                    }
+                    else if(rhs.Model is {} rhsModel)
                     {
                         item.Model = rhsModel.DeepCopy(
                             errorMask: errorMask,
@@ -3626,7 +3672,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Ingestible_FieldIndex.Destructible);
                 try
                 {
-                    if(rhs.Destructible is {} rhsDestructible)
+                    if (!deepCopy && copyMask.TakesPart((int)Ingestible_FieldIndex.Destructible, out var DestructibleMask) && item.Destructible is {} itemDestructible)
+                    {
+                        itemDestructible.DeepCopyIn(rhs.Destructible ?? new Destructible(), errorMask, DestructibleMask);
+                    }
+                    else if(rhs.Destructible is {} rhsDestructible)
                     {
                         item.Destructible = rhsDestructible.DeepCopy(
                             errorMask: errorMask,
@@ -3652,7 +3702,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Ingestible_FieldIndex.PickupSound);
                 try
                 {
-                    if(rhs.PickupSound is {} rhsPickupSound)
+                    if (!deepCopy && copyMask.TakesPart((int)Ingestible_FieldIndex.PickupSound, out var PickupSoundMask) && item.PickupSound is {} itemPickupSound)
+                    {
+                        itemPickupSound.DeepCopyIn(rhs.PickupSound ?? new SoundReference(), errorMask, PickupSoundMask);
+                    }
+                    else if(rhs.PickupSound is {} rhsPickupSound)
                     {
                         item.PickupSound = rhsPickupSound.DeepCopy(
                             errorMask: errorMask,
@@ -3678,7 +3732,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Ingestible_FieldIndex.DropdownSound);
                 try
                 {
-                    if(rhs.DropdownSound is {} rhsDropdownSound)
+                    if (!deepCopy && copyMask.TakesPart((int)Ingestible_FieldIndex.DropdownSound, out var DropdownSoundMask) && item.DropdownSound is {} itemDropdownSound)
+                    {
+                        itemDropdownSound.DeepCopyIn(rhs.DropdownSound ?? new SoundReference(), errorMask, DropdownSoundMask);
+                    }
+                    else if(rhs.DropdownSound is {} rhsDropdownSound)
                     {
                         item.DropdownSound = rhsDropdownSound.DeepCopy(
                             errorMask: errorMask,
@@ -3708,7 +3766,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Ingestible_FieldIndex.CraftingSound);
                 try
                 {
-                    if(rhs.CraftingSound is {} rhsCraftingSound)
+                    if (!deepCopy && copyMask.TakesPart((int)Ingestible_FieldIndex.CraftingSound, out var CraftingSoundMask) && item.CraftingSound is {} itemCraftingSound)
+                    {
+                        itemCraftingSound.DeepCopyIn(rhs.CraftingSound ?? new SoundReference(), errorMask, CraftingSoundMask);
+                    }
+                    else if(rhs.CraftingSound is {} rhsCraftingSound)
                     {
                         item.CraftingSound = rhsCraftingSound.DeepCopy(
                             errorMask: errorMask,
@@ -3816,7 +3878,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Ingestible_FieldIndex.ConsumeSound);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)Ingestible_FieldIndex.ConsumeSound) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)Ingestible_FieldIndex.ConsumeSound, out var ConsumeSoundMask))
+                    {
+                        item.ConsumeSound.DeepCopyIn(rhs.ConsumeSound, errorMask, ConsumeSoundMask);
+                    }
+                    else
                     {
                         item.ConsumeSound = rhs.ConsumeSound.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)Ingestible_FieldIndex.ConsumeSound),

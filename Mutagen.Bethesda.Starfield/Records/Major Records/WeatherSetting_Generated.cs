@@ -263,8 +263,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Conditions.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -545,7 +545,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Reflection != null ? Reflection.OnOverall : DefaultOn, Reflection?.GetCrystal()));
                 ret.Add((ReflectionParent, null));
                 ret.Add((ReflectionDiff != null ? ReflectionDiff.OnOverall : DefaultOn, ReflectionDiff?.GetCrystal()));
-                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
+                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1106,10 +1106,11 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.ReflectionDiff,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.Conditions = item.Conditions.CollectionEqualsHelper(
+            ret.Conditions = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Conditions,
                 rhs.Conditions,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -1403,6 +1404,30 @@ namespace Mutagen.Bethesda.Starfield
         
         #endregion
         
+        public override StarfieldMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IStarfieldMajorRecordGetter item,
+            IStarfieldMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IWeatherSettingGetter ownRhs) return GetEqualsMask((IWeatherSettingGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new WeatherSetting.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IWeatherSettingGetter ownRhs) return GetEqualsMask((IWeatherSettingGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new WeatherSetting.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1433,6 +1458,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -1466,7 +1492,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)WeatherSetting_FieldIndex.Reflection);
                 try
                 {
-                    if(rhs.Reflection is {} rhsReflection)
+                    if (!deepCopy && copyMask.TakesPart((int)WeatherSetting_FieldIndex.Reflection, out var ReflectionMask) && item.Reflection is {} itemReflection)
+                    {
+                        itemReflection.DeepCopyIn(rhs.Reflection ?? new Reflection(), errorMask, ReflectionMask);
+                    }
+                    else if(rhs.Reflection is {} rhsReflection)
                     {
                         item.Reflection = rhsReflection.DeepCopy(
                             errorMask: errorMask,
@@ -1496,7 +1526,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)WeatherSetting_FieldIndex.ReflectionDiff);
                 try
                 {
-                    if(rhs.ReflectionDiff is {} rhsReflectionDiff)
+                    if (!deepCopy && copyMask.TakesPart((int)WeatherSetting_FieldIndex.ReflectionDiff, out var ReflectionDiffMask) && item.ReflectionDiff is {} itemReflectionDiff)
+                    {
+                        itemReflectionDiff.DeepCopyIn(rhs.ReflectionDiff ?? new Reflection(), errorMask, ReflectionDiffMask);
+                    }
+                    else if(rhs.ReflectionDiff is {} rhsReflectionDiff)
                     {
                         item.ReflectionDiff = rhsReflectionDiff.DeepCopy(
                             errorMask: errorMask,

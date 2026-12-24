@@ -355,8 +355,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.Conditions.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -371,8 +371,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.Ingredients.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -383,8 +383,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.Outputs.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -839,13 +839,13 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 base.GetCrystal(ret);
                 ret.Add((Name, null));
-                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
+                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal().OfEntries()));
                 ret.Add((Skill, null));
                 ret.Add((Level, null));
                 ret.Add((Category, null));
                 ret.Add((SubCategory, null));
-                ret.Add((Ingredients == null ? DefaultOn : !Ingredients.GetCrystal().CopyNothing, Ingredients?.GetCrystal()));
-                ret.Add((Outputs == null ? DefaultOn : !Outputs.GetCrystal().CopyNothing, Outputs?.GetCrystal()));
+                ret.Add((Ingredients == null ? DefaultOn : !Ingredients.GetCrystal().CopyNothing, Ingredients?.GetCrystal().OfEntries()));
+                ret.Add((Outputs == null ? DefaultOn : !Outputs.GetCrystal().CopyNothing, Outputs?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1774,6 +1774,30 @@ namespace Mutagen.Bethesda.Fallout3
         
         #endregion
         
+        public override Fallout3MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IFallout3MajorRecordGetter item,
+            IFallout3MajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IRecipeGetter ownRhs) return GetEqualsMask((IRecipeGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Recipe.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IRecipeGetter ownRhs) return GetEqualsMask((IRecipeGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Recipe.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1804,6 +1828,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(

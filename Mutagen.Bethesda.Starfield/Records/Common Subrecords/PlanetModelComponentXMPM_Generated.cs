@@ -208,7 +208,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.UnknownStrings.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -219,8 +219,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.UnknownSubItems.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -529,7 +529,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((UnknownStrings, null));
-                ret.Add((UnknownSubItems == null ? DefaultOn : !UnknownSubItems.GetCrystal().CopyNothing, UnknownSubItems?.GetCrystal()));
+                ret.Add((UnknownSubItems == null ? DefaultOn : !UnknownSubItems.GetCrystal().CopyNothing, UnknownSubItems?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1074,6 +1074,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)PlanetModelComponentXMPM_FieldIndex.UnknownStrings) ?? true))
             {
                 errorMask?.PushIndex((int)PlanetModelComponentXMPM_FieldIndex.UnknownStrings);

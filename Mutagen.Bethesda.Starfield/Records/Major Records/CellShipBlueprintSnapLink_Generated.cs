@@ -996,6 +996,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)CellShipBlueprintSnapLink_FieldIndex.ParentReference) ?? true))
             {
                 item.ParentReference.SetTo(rhs.ParentReference.FormKey);

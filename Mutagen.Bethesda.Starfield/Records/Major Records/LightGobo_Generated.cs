@@ -1871,6 +1871,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)LightGobo_FieldIndex.StaticOffsetU) ?? true))
             {
                 item.StaticOffsetU = rhs.StaticOffsetU;

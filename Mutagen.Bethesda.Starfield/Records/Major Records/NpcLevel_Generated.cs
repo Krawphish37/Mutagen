@@ -814,6 +814,18 @@ namespace Mutagen.Bethesda.Starfield
             yield break;
         }
         
+        public override ANpcLevel.Mask<bool> GetEqualsMaskByClass(
+            IANpcLevelGetter item,
+            IANpcLevelGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is INpcLevelGetter ownRhs) return GetEqualsMask((INpcLevelGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new NpcLevel.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -829,6 +841,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (IANpcLevel)item,
                 (IANpcLevelGetter)rhs,

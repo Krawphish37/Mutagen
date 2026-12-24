@@ -887,6 +887,7 @@ namespace Mutagen.Bethesda.Oblivion
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)ContainerData_FieldIndex.Flags) ?? true))
             {
                 item.Flags = rhs.Flags;

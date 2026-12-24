@@ -555,8 +555,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Components.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -568,8 +568,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.RagdollData.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -584,8 +584,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.LinkedReferences.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -605,7 +605,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.LocationRefTypes.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1381,14 +1381,14 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.GetCrystal(ret);
                 ret.Add((VirtualMachineAdapter != null ? VirtualMachineAdapter.OnOverall : DefaultOn, VirtualMachineAdapter?.GetCrystal()));
-                ret.Add((Components == null ? DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal()));
+                ret.Add((Components == null ? DefaultOn : Components.GetCrystal().Crystal.Length == 0 ? Components.DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal().OfEntries()));
                 ret.Add((Emittance, null));
-                ret.Add((RagdollData == null ? DefaultOn : !RagdollData.GetCrystal().CopyNothing, RagdollData?.GetCrystal()));
+                ret.Add((RagdollData == null ? DefaultOn : !RagdollData.GetCrystal().CopyNothing, RagdollData?.GetCrystal().OfEntries()));
                 ret.Add((ReferenceGroup, null));
                 ret.Add((SourcePackIn, null));
                 ret.Add((IgnoredBySandbox, null));
                 ret.Add((OwnerFactionRank, null));
-                ret.Add((LinkedReferences == null ? DefaultOn : !LinkedReferences.GetCrystal().CopyNothing, LinkedReferences?.GetCrystal()));
+                ret.Add((LinkedReferences == null ? DefaultOn : !LinkedReferences.GetCrystal().CopyNothing, LinkedReferences?.GetCrystal().OfEntries()));
                 ret.Add((IsLinkedRefTransient, null));
                 ret.Add((Ownership != null ? Ownership.OnOverall : DefaultOn, Ownership?.GetCrystal()));
                 ret.Add((EncounterLocation, null));
@@ -1640,7 +1640,7 @@ namespace Mutagen.Bethesda.Starfield
             IAPlacedTrapGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            return ((APlacedTrapCommon)((IAPlacedTrapGetter)item).CommonInstance()!).GetEqualsMask(
+            return ((APlacedTrapCommon)((IAPlacedTrapGetter)item).CommonInstance()!).GetEqualsMaskByClass(
                 item: item,
                 rhs: rhs,
                 include: include);
@@ -2113,10 +2113,11 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.VirtualMachineAdapter,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.Components = item.Components.CollectionEqualsHelper(
+            ret.Components = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Components,
                 rhs.Components,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             ret.Emittance = item.Emittance.Equals(rhs.Emittance);
             ret.RagdollData = item.RagdollData.CollectionEqualsHelper(
                 rhs.RagdollData,
@@ -2717,6 +2718,38 @@ namespace Mutagen.Bethesda.Starfield
         
         #endregion
         
+        public virtual APlacedTrap.Mask<bool> GetEqualsMaskByClass(
+            IAPlacedTrapGetter item,
+            IAPlacedTrapGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            return GetEqualsMask(item, rhs, include);
+        }
+        
+        public override StarfieldMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IStarfieldMajorRecordGetter item,
+            IStarfieldMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IAPlacedTrapGetter ownRhs) return GetEqualsMask((IAPlacedTrapGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new APlacedTrap.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IAPlacedTrapGetter ownRhs) return GetEqualsMask((IAPlacedTrapGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new APlacedTrap.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -2747,6 +2780,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -2780,7 +2814,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)APlacedTrap_FieldIndex.VirtualMachineAdapter);
                 try
                 {
-                    if(rhs.VirtualMachineAdapter is {} rhsVirtualMachineAdapter)
+                    if (!deepCopy && copyMask.TakesPart((int)APlacedTrap_FieldIndex.VirtualMachineAdapter, out var VirtualMachineAdapterMask) && item.VirtualMachineAdapter is {} itemVirtualMachineAdapter)
+                    {
+                        itemVirtualMachineAdapter.DeepCopyIn(rhs.VirtualMachineAdapter ?? new VirtualMachineAdapter(), errorMask, VirtualMachineAdapterMask);
+                    }
+                    else if(rhs.VirtualMachineAdapter is {} rhsVirtualMachineAdapter)
                     {
                         item.VirtualMachineAdapter = rhsVirtualMachineAdapter.DeepCopy(
                             errorMask: errorMask,
@@ -2910,7 +2948,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)APlacedTrap_FieldIndex.Ownership);
                 try
                 {
-                    if(rhs.Ownership is {} rhsOwnership)
+                    if (!deepCopy && copyMask.TakesPart((int)APlacedTrap_FieldIndex.Ownership, out var OwnershipMask) && item.Ownership is {} itemOwnership)
+                    {
+                        itemOwnership.DeepCopyIn(rhs.Ownership ?? new Ownership(), errorMask, OwnershipMask);
+                    }
+                    else if(rhs.Ownership is {} rhsOwnership)
                     {
                         item.Ownership = rhsOwnership.DeepCopy(
                             errorMask: errorMask,
@@ -2975,7 +3017,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)APlacedTrap_FieldIndex.EnableParent);
                 try
                 {
-                    if(rhs.EnableParent is {} rhsEnableParent)
+                    if (!deepCopy && copyMask.TakesPart((int)APlacedTrap_FieldIndex.EnableParent, out var EnableParentMask) && item.EnableParent is {} itemEnableParent)
+                    {
+                        itemEnableParent.DeepCopyIn(rhs.EnableParent ?? new EnableParent(), errorMask, EnableParentMask);
+                    }
+                    else if(rhs.EnableParent is {} rhsEnableParent)
                     {
                         item.EnableParent = rhsEnableParent.DeepCopy(
                             errorMask: errorMask,

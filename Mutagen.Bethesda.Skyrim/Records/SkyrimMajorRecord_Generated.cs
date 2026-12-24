@@ -609,7 +609,7 @@ namespace Mutagen.Bethesda.Skyrim
             ISkyrimMajorRecordGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            return ((SkyrimMajorRecordCommon)((ISkyrimMajorRecordGetter)item).CommonInstance()!).GetEqualsMask(
+            return ((SkyrimMajorRecordCommon)((ISkyrimMajorRecordGetter)item).CommonInstance()!).GetEqualsMaskByClass(
                 item: item,
                 rhs: rhs,
                 include: include);
@@ -1509,6 +1509,26 @@ namespace Mutagen.Bethesda.Skyrim
         
         #endregion
         
+        public virtual SkyrimMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            ISkyrimMajorRecordGetter item,
+            ISkyrimMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            return GetEqualsMask(item, rhs, include);
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ISkyrimMajorRecordGetter ownRhs) return GetEqualsMask((ISkyrimMajorRecordGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new SkyrimMajorRecord.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1539,6 +1559,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(

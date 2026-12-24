@@ -876,6 +876,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)KeyFrame_FieldIndex.Time) ?? true))
             {
                 item.Time = rhs.Time;

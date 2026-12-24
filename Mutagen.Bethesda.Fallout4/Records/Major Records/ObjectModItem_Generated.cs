@@ -876,6 +876,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)ObjectModItem_FieldIndex.Value1) ?? true))
             {
                 item.Value1 = rhs.Value1;

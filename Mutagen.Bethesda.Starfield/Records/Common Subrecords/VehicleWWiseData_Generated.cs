@@ -1432,12 +1432,17 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)VehicleWWiseData_FieldIndex.MotorSound) ?? true))
             {
                 errorMask?.PushIndex((int)VehicleWWiseData_FieldIndex.MotorSound);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)VehicleWWiseData_FieldIndex.MotorSound) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)VehicleWWiseData_FieldIndex.MotorSound, out var MotorSoundMask))
+                    {
+                        item.MotorSound.DeepCopyIn(rhs.MotorSound, errorMask, MotorSoundMask);
+                    }
+                    else
                     {
                         item.MotorSound = rhs.MotorSound.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)VehicleWWiseData_FieldIndex.MotorSound),
@@ -1459,7 +1464,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)VehicleWWiseData_FieldIndex.TireSoundFrontLeft);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)VehicleWWiseData_FieldIndex.TireSoundFrontLeft) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)VehicleWWiseData_FieldIndex.TireSoundFrontLeft, out var TireSoundFrontLeftMask))
+                    {
+                        item.TireSoundFrontLeft.DeepCopyIn(rhs.TireSoundFrontLeft, errorMask, TireSoundFrontLeftMask);
+                    }
+                    else
                     {
                         item.TireSoundFrontLeft = rhs.TireSoundFrontLeft.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)VehicleWWiseData_FieldIndex.TireSoundFrontLeft),
@@ -1481,7 +1490,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)VehicleWWiseData_FieldIndex.TireSoundFrontRight);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)VehicleWWiseData_FieldIndex.TireSoundFrontRight) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)VehicleWWiseData_FieldIndex.TireSoundFrontRight, out var TireSoundFrontRightMask))
+                    {
+                        item.TireSoundFrontRight.DeepCopyIn(rhs.TireSoundFrontRight, errorMask, TireSoundFrontRightMask);
+                    }
+                    else
                     {
                         item.TireSoundFrontRight = rhs.TireSoundFrontRight.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)VehicleWWiseData_FieldIndex.TireSoundFrontRight),
@@ -1503,7 +1516,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)VehicleWWiseData_FieldIndex.TireSoundRearLeft);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)VehicleWWiseData_FieldIndex.TireSoundRearLeft) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)VehicleWWiseData_FieldIndex.TireSoundRearLeft, out var TireSoundRearLeftMask))
+                    {
+                        item.TireSoundRearLeft.DeepCopyIn(rhs.TireSoundRearLeft, errorMask, TireSoundRearLeftMask);
+                    }
+                    else
                     {
                         item.TireSoundRearLeft = rhs.TireSoundRearLeft.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)VehicleWWiseData_FieldIndex.TireSoundRearLeft),
@@ -1525,7 +1542,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)VehicleWWiseData_FieldIndex.TireSoundRearRight);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)VehicleWWiseData_FieldIndex.TireSoundRearRight) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)VehicleWWiseData_FieldIndex.TireSoundRearRight, out var TireSoundRearRightMask))
+                    {
+                        item.TireSoundRearRight.DeepCopyIn(rhs.TireSoundRearRight, errorMask, TireSoundRearRightMask);
+                    }
+                    else
                     {
                         item.TireSoundRearRight = rhs.TireSoundRearRight.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)VehicleWWiseData_FieldIndex.TireSoundRearRight),
@@ -1547,7 +1568,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)VehicleWWiseData_FieldIndex.HeadlightOn);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)VehicleWWiseData_FieldIndex.HeadlightOn) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)VehicleWWiseData_FieldIndex.HeadlightOn, out var HeadlightOnMask))
+                    {
+                        item.HeadlightOn.DeepCopyIn(rhs.HeadlightOn, errorMask, HeadlightOnMask);
+                    }
+                    else
                     {
                         item.HeadlightOn = rhs.HeadlightOn.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)VehicleWWiseData_FieldIndex.HeadlightOn),
@@ -1569,7 +1594,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)VehicleWWiseData_FieldIndex.HeadlightOff);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)VehicleWWiseData_FieldIndex.HeadlightOff) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)VehicleWWiseData_FieldIndex.HeadlightOff, out var HeadlightOffMask))
+                    {
+                        item.HeadlightOff.DeepCopyIn(rhs.HeadlightOff, errorMask, HeadlightOffMask);
+                    }
+                    else
                     {
                         item.HeadlightOff = rhs.HeadlightOff.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)VehicleWWiseData_FieldIndex.HeadlightOff),
@@ -1591,7 +1620,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)VehicleWWiseData_FieldIndex.LandingSoundGround);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)VehicleWWiseData_FieldIndex.LandingSoundGround) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)VehicleWWiseData_FieldIndex.LandingSoundGround, out var LandingSoundGroundMask))
+                    {
+                        item.LandingSoundGround.DeepCopyIn(rhs.LandingSoundGround, errorMask, LandingSoundGroundMask);
+                    }
+                    else
                     {
                         item.LandingSoundGround = rhs.LandingSoundGround.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)VehicleWWiseData_FieldIndex.LandingSoundGround),
@@ -1613,7 +1646,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)VehicleWWiseData_FieldIndex.LandingSoundWater);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)VehicleWWiseData_FieldIndex.LandingSoundWater) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)VehicleWWiseData_FieldIndex.LandingSoundWater, out var LandingSoundWaterMask))
+                    {
+                        item.LandingSoundWater.DeepCopyIn(rhs.LandingSoundWater, errorMask, LandingSoundWaterMask);
+                    }
+                    else
                     {
                         item.LandingSoundWater = rhs.LandingSoundWater.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)VehicleWWiseData_FieldIndex.LandingSoundWater),
@@ -1635,7 +1672,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)VehicleWWiseData_FieldIndex.HornSound);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)VehicleWWiseData_FieldIndex.HornSound) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)VehicleWWiseData_FieldIndex.HornSound, out var HornSoundMask))
+                    {
+                        item.HornSound.DeepCopyIn(rhs.HornSound, errorMask, HornSoundMask);
+                    }
+                    else
                     {
                         item.HornSound = rhs.HornSound.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)VehicleWWiseData_FieldIndex.HornSound),

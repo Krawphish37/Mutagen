@@ -474,7 +474,7 @@ namespace Mutagen.Bethesda.Oblivion
             IRegionDataGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            return ((RegionDataCommon)((IRegionDataGetter)item).CommonInstance()!).GetEqualsMask(
+            return ((RegionDataCommon)((IRegionDataGetter)item).CommonInstance()!).GetEqualsMaskByClass(
                 item: item,
                 rhs: rhs,
                 include: include);
@@ -860,6 +860,14 @@ namespace Mutagen.Bethesda.Oblivion
             yield break;
         }
         
+        public virtual RegionData.Mask<bool> GetEqualsMaskByClass(
+            IRegionDataGetter item,
+            IRegionDataGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            return GetEqualsMask(item, rhs, include);
+        }
+        
         #endregion
         
     }
@@ -875,6 +883,7 @@ namespace Mutagen.Bethesda.Oblivion
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)RegionData_FieldIndex.Flags) ?? true))
             {
                 item.Flags = rhs.Flags;

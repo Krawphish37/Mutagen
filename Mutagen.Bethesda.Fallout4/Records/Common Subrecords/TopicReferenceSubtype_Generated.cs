@@ -826,6 +826,18 @@ namespace Mutagen.Bethesda.Fallout4
             yield break;
         }
         
+        public override ATopicReference.Mask<bool> GetEqualsMaskByClass(
+            IATopicReferenceGetter item,
+            IATopicReferenceGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ITopicReferenceSubtypeGetter ownRhs) return GetEqualsMask((ITopicReferenceSubtypeGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new TopicReferenceSubtype.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -841,6 +853,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (IATopicReference)item,
                 (IATopicReferenceGetter)rhs,

@@ -916,6 +916,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)ArmorAddonMorph_FieldIndex.WorldMorph) ?? true))
             {
                 item.WorldMorph.SetTo(rhs.WorldMorph.FormKeyNullable);

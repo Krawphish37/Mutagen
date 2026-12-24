@@ -966,6 +966,18 @@ namespace Mutagen.Bethesda.Fallout4
             yield break;
         }
         
+        public override AAudioEffect.Mask<bool> GetEqualsMaskByClass(
+            IAAudioEffectGetter item,
+            IAAudioEffectGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IOverdriveAudioEffectGetter ownRhs) return GetEqualsMask((IOverdriveAudioEffectGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new OverdriveAudioEffect.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -981,6 +993,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (IAAudioEffect)item,
                 (IAAudioEffectGetter)rhs,

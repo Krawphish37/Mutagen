@@ -1010,6 +1010,7 @@ namespace Mutagen.Bethesda.Oblivion
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)Effect_FieldIndex.EFME) ?? true))
             {
                 if(rhs.EFME is {} EFMErhs)
@@ -1026,7 +1027,11 @@ namespace Mutagen.Bethesda.Oblivion
                 errorMask?.PushIndex((int)Effect_FieldIndex.Data);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)Effect_FieldIndex.Data) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)Effect_FieldIndex.Data, out var DataMask))
+                    {
+                        item.Data.DeepCopyIn(rhs.Data, errorMask, DataMask);
+                    }
+                    else
                     {
                         item.Data = rhs.Data.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)Effect_FieldIndex.Data),
@@ -1048,7 +1053,11 @@ namespace Mutagen.Bethesda.Oblivion
                 errorMask?.PushIndex((int)Effect_FieldIndex.ScriptEffect);
                 try
                 {
-                    if(rhs.ScriptEffect is {} rhsScriptEffect)
+                    if (!deepCopy && copyMask.TakesPart((int)Effect_FieldIndex.ScriptEffect, out var ScriptEffectMask) && item.ScriptEffect is {} itemScriptEffect)
+                    {
+                        itemScriptEffect.DeepCopyIn(rhs.ScriptEffect ?? new ScriptEffect(), errorMask, ScriptEffectMask);
+                    }
+                    else if(rhs.ScriptEffect is {} rhsScriptEffect)
                     {
                         item.ScriptEffect = rhsScriptEffect.DeepCopy(
                             errorMask: errorMask,

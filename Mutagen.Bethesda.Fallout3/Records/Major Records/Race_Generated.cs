@@ -473,8 +473,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.Relations.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -506,7 +506,7 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.Hairs.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -517,7 +517,7 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.Eyes.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1187,7 +1187,7 @@ namespace Mutagen.Bethesda.Fallout3
                 base.GetCrystal(ret);
                 ret.Add((Name, null));
                 ret.Add((Description, null));
-                ret.Add((Relations == null ? DefaultOn : !Relations.GetCrystal().CopyNothing, Relations?.GetCrystal()));
+                ret.Add((Relations == null ? DefaultOn : !Relations.GetCrystal().CopyNothing, Relations?.GetCrystal().OfEntries()));
                 ret.Add((Data != null ? Data.OnOverall : DefaultOn, Data?.GetCrystal()));
                 ret.Add((Older, null));
                 ret.Add((Younger, null));
@@ -2439,6 +2439,30 @@ namespace Mutagen.Bethesda.Fallout3
         
         #endregion
         
+        public override Fallout3MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IFallout3MajorRecordGetter item,
+            IFallout3MajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IRaceGetter ownRhs) return GetEqualsMask((IRaceGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Race.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IRaceGetter ownRhs) return GetEqualsMask((IRaceGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Race.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -2469,6 +2493,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -2534,7 +2559,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)Race_FieldIndex.Data);
                 try
                 {
-                    if(rhs.Data is {} rhsData)
+                    if (!deepCopy && copyMask.TakesPart((int)Race_FieldIndex.Data, out var DataMask) && item.Data is {} itemData)
+                    {
+                        itemData.DeepCopyIn(rhs.Data ?? new RaceData(), errorMask, DataMask);
+                    }
+                    else if(rhs.Data is {} rhsData)
                     {
                         item.Data = rhsData.DeepCopy(
                             errorMask: errorMask,
@@ -2625,20 +2654,36 @@ namespace Mutagen.Bethesda.Fallout3
                 {
                     item.HeadData = GenderedItem.CopyAbsent(
                         item.HeadData,
-                        HeadDataCrystal);
+                        HeadDataCrystal,
+                        errorMask: errorMask,
+                        copyPart: static (l, e, m) => l!.DeepCopyIn(new HeadData(), e, m));
                 }
                 else
                 {
                     item.HeadData = new GenderedItem<HeadData?>(
                         male: (HeadDataCrystal?.GetShouldTranslate(0) ?? true)
-                            ? rhsHeadDataitem.Male?.DeepCopy(
-                                errorMask: errorMask,
-                                HeadDataCrystal?.GetSubCrystal(0))
+                            ? GenderedItem.CopyPart(
+                                item.HeadData?.Male,
+                                rhsHeadDataitem.Male,
+                                HeadDataCrystal,
+                                MaleFemaleGender.Male,
+                                errorMask,
+                                static (l, r, e, m) => l.DeepCopyIn(r ?? new HeadData(), e, m))
+                                ?? rhsHeadDataitem.Male?.DeepCopy(
+                                    errorMask: errorMask,
+                                    HeadDataCrystal?.GetSubCrystal(0))
                             : item.HeadData?.Male,
                         female: (HeadDataCrystal?.GetShouldTranslate(1) ?? true)
-                            ? rhsHeadDataitem.Female?.DeepCopy(
-                                errorMask: errorMask,
-                                HeadDataCrystal?.GetSubCrystal(1))
+                            ? GenderedItem.CopyPart(
+                                item.HeadData?.Female,
+                                rhsHeadDataitem.Female,
+                                HeadDataCrystal,
+                                MaleFemaleGender.Female,
+                                errorMask,
+                                static (l, r, e, m) => l.DeepCopyIn(r ?? new HeadData(), e, m))
+                                ?? rhsHeadDataitem.Female?.DeepCopy(
+                                    errorMask: errorMask,
+                                    HeadDataCrystal?.GetSubCrystal(1))
                             : item.HeadData?.Female);
                 }
             }
@@ -2649,20 +2694,36 @@ namespace Mutagen.Bethesda.Fallout3
                 {
                     item.BodyData = GenderedItem.CopyAbsent(
                         item.BodyData,
-                        BodyDataCrystal);
+                        BodyDataCrystal,
+                        errorMask: errorMask,
+                        copyPart: static (l, e, m) => l!.DeepCopyIn(new BodyData(), e, m));
                 }
                 else
                 {
                     item.BodyData = new GenderedItem<BodyData?>(
                         male: (BodyDataCrystal?.GetShouldTranslate(0) ?? true)
-                            ? rhsBodyDataitem.Male?.DeepCopy(
-                                errorMask: errorMask,
-                                BodyDataCrystal?.GetSubCrystal(0))
+                            ? GenderedItem.CopyPart(
+                                item.BodyData?.Male,
+                                rhsBodyDataitem.Male,
+                                BodyDataCrystal,
+                                MaleFemaleGender.Male,
+                                errorMask,
+                                static (l, r, e, m) => l.DeepCopyIn(r ?? new BodyData(), e, m))
+                                ?? rhsBodyDataitem.Male?.DeepCopy(
+                                    errorMask: errorMask,
+                                    BodyDataCrystal?.GetSubCrystal(0))
                             : item.BodyData?.Male,
                         female: (BodyDataCrystal?.GetShouldTranslate(1) ?? true)
-                            ? rhsBodyDataitem.Female?.DeepCopy(
-                                errorMask: errorMask,
-                                BodyDataCrystal?.GetSubCrystal(1))
+                            ? GenderedItem.CopyPart(
+                                item.BodyData?.Female,
+                                rhsBodyDataitem.Female,
+                                BodyDataCrystal,
+                                MaleFemaleGender.Female,
+                                errorMask,
+                                static (l, r, e, m) => l.DeepCopyIn(r ?? new BodyData(), e, m))
+                                ?? rhsBodyDataitem.Female?.DeepCopy(
+                                    errorMask: errorMask,
+                                    BodyDataCrystal?.GetSubCrystal(1))
                             : item.BodyData?.Female);
                 }
             }
@@ -2727,20 +2788,36 @@ namespace Mutagen.Bethesda.Fallout3
                 {
                     item.FaceGenData = GenderedItem.CopyAbsent(
                         item.FaceGenData,
-                        FaceGenDataCrystal);
+                        FaceGenDataCrystal,
+                        errorMask: errorMask,
+                        copyPart: static (l, e, m) => l!.DeepCopyIn(new FaceGenData(), e, m));
                 }
                 else
                 {
                     item.FaceGenData = new GenderedItem<FaceGenData?>(
                         male: (FaceGenDataCrystal?.GetShouldTranslate(0) ?? true)
-                            ? rhsFaceGenDataitem.Male?.DeepCopy(
-                                errorMask: errorMask,
-                                FaceGenDataCrystal?.GetSubCrystal(0))
+                            ? GenderedItem.CopyPart(
+                                item.FaceGenData?.Male,
+                                rhsFaceGenDataitem.Male,
+                                FaceGenDataCrystal,
+                                MaleFemaleGender.Male,
+                                errorMask,
+                                static (l, r, e, m) => l.DeepCopyIn(r ?? new FaceGenData(), e, m))
+                                ?? rhsFaceGenDataitem.Male?.DeepCopy(
+                                    errorMask: errorMask,
+                                    FaceGenDataCrystal?.GetSubCrystal(0))
                             : item.FaceGenData?.Male,
                         female: (FaceGenDataCrystal?.GetShouldTranslate(1) ?? true)
-                            ? rhsFaceGenDataitem.Female?.DeepCopy(
-                                errorMask: errorMask,
-                                FaceGenDataCrystal?.GetSubCrystal(1))
+                            ? GenderedItem.CopyPart(
+                                item.FaceGenData?.Female,
+                                rhsFaceGenDataitem.Female,
+                                FaceGenDataCrystal,
+                                MaleFemaleGender.Female,
+                                errorMask,
+                                static (l, r, e, m) => l.DeepCopyIn(r ?? new FaceGenData(), e, m))
+                                ?? rhsFaceGenDataitem.Female?.DeepCopy(
+                                    errorMask: errorMask,
+                                    FaceGenDataCrystal?.GetSubCrystal(1))
                             : item.FaceGenData?.Female);
                 }
             }

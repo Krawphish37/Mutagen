@@ -974,6 +974,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)WeatherAlpha_FieldIndex.Sunrise) ?? true))
             {
                 item.Sunrise = rhs.Sunrise;

@@ -257,8 +257,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Fragments.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -269,8 +269,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Aliases.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -621,8 +621,8 @@ namespace Mutagen.Bethesda.Skyrim
                 ret.Add((Versioning, null));
                 ret.Add((ExtraBindDataVersion, null));
                 ret.Add((FileName, null));
-                ret.Add((Fragments == null ? DefaultOn : !Fragments.GetCrystal().CopyNothing, Fragments?.GetCrystal()));
-                ret.Add((Aliases == null ? DefaultOn : !Aliases.GetCrystal().CopyNothing, Aliases?.GetCrystal()));
+                ret.Add((Fragments == null ? DefaultOn : !Fragments.GetCrystal().CopyNothing, Fragments?.GetCrystal().OfEntries()));
+                ret.Add((Aliases == null ? DefaultOn : !Aliases.GetCrystal().CopyNothing, Aliases?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1312,6 +1312,18 @@ namespace Mutagen.Bethesda.Skyrim
             yield break;
         }
         
+        public override AVirtualMachineAdapter.Mask<bool> GetEqualsMaskByClass(
+            IAVirtualMachineAdapterGetter item,
+            IAVirtualMachineAdapterGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IQuestAdapterGetter ownRhs) return GetEqualsMask((IQuestAdapterGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new QuestAdapter.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1327,6 +1339,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (IAVirtualMachineAdapter)item,
                 (IAVirtualMachineAdapterGetter)rhs,

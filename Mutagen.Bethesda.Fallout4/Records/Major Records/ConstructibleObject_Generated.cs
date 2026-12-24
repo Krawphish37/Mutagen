@@ -440,8 +440,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.Components.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -453,8 +453,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.Conditions.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -471,7 +471,7 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.Categories.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -482,8 +482,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.CreatedObjectCounts.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1091,9 +1091,9 @@ namespace Mutagen.Bethesda.Fallout4
                 base.GetCrystal(ret);
                 ret.Add((PickUpSound, null));
                 ret.Add((PutDownSound, null));
-                ret.Add((Components == null ? DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal()));
+                ret.Add((Components == null ? DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal().OfEntries()));
                 ret.Add((Description, null));
-                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
+                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal().OfEntries()));
                 ret.Add((CreatedObject, null));
                 ret.Add((WorkbenchKeyword, null));
                 ret.Add((NAM1, null));
@@ -1101,7 +1101,7 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((NAM3, null));
                 ret.Add((MenuArtObject, null));
                 ret.Add((Categories, null));
-                ret.Add((CreatedObjectCounts == null ? DefaultOn : !CreatedObjectCounts.GetCrystal().CopyNothing, CreatedObjectCounts?.GetCrystal()));
+                ret.Add((CreatedObjectCounts == null ? DefaultOn : !CreatedObjectCounts.GetCrystal().CopyNothing, CreatedObjectCounts?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1709,10 +1709,11 @@ namespace Mutagen.Bethesda.Fallout4
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
             ret.Description = object.Equals(item.Description, rhs.Description);
-            ret.Conditions = item.Conditions.CollectionEqualsHelper(
+            ret.Conditions = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Conditions,
                 rhs.Conditions,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             ret.CreatedObject = item.CreatedObject.Equals(rhs.CreatedObject);
             ret.WorkbenchKeyword = item.WorkbenchKeyword.Equals(rhs.WorkbenchKeyword);
             ret.NAM1 = MemorySliceExt.SequenceEqual(item.NAM1, rhs.NAM1);
@@ -2169,6 +2170,30 @@ namespace Mutagen.Bethesda.Fallout4
         
         #endregion
         
+        public override Fallout4MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IFallout4MajorRecordGetter item,
+            IFallout4MajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IConstructibleObjectGetter ownRhs) return GetEqualsMask((IConstructibleObjectGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new ConstructibleObject.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IConstructibleObjectGetter ownRhs) return GetEqualsMask((IConstructibleObjectGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new ConstructibleObject.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -2199,6 +2224,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(

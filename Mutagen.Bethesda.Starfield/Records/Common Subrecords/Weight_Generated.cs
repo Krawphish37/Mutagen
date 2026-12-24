@@ -923,6 +923,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)Weight_FieldIndex.Thin) ?? true))
             {
                 item.Thin = rhs.Thin;

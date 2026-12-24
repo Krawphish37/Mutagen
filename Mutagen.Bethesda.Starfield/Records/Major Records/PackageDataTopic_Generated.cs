@@ -209,8 +209,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Topics.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -453,7 +453,7 @@ namespace Mutagen.Bethesda.Starfield
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((Topics == null ? DefaultOn : !Topics.GetCrystal().CopyNothing, Topics?.GetCrystal()));
+                ret.Add((Topics == null ? DefaultOn : Topics.GetCrystal().Crystal.Length == 0 ? Topics.DefaultOn : !Topics.GetCrystal().CopyNothing, Topics?.GetCrystal().OfEntries()));
                 ret.Add((TPIC, null));
             }
 
@@ -860,10 +860,11 @@ namespace Mutagen.Bethesda.Starfield
             PackageDataTopic.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.Topics = item.Topics.CollectionEqualsHelper(
+            ret.Topics = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Topics,
                 rhs.Topics,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             ret.TPIC = MemorySliceExt.SequenceEqual(item.TPIC, rhs.TPIC);
             base.FillEqualsMask(item, rhs, ret, include);
         }
@@ -1021,6 +1022,18 @@ namespace Mutagen.Bethesda.Starfield
             yield break;
         }
         
+        public override APackageData.Mask<bool> GetEqualsMaskByClass(
+            IAPackageDataGetter item,
+            IAPackageDataGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IPackageDataTopicGetter ownRhs) return GetEqualsMask((IPackageDataTopicGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new PackageDataTopic.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1036,6 +1049,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (IAPackageData)item,
                 (IAPackageDataGetter)rhs,

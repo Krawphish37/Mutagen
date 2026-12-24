@@ -80,7 +80,8 @@ namespace Mutagen.Bethesda.Skyrim
         public Package.Flag Flags { get; set; } = default(Package.Flag);
         #endregion
         #region Type
-        public Package.Types Type { get; set; } = default(Package.Types);
+        public static readonly Package.Types TypeDefault = Package.Types.Package;
+        public Package.Types Type { get; set; } = TypeDefault;
         #endregion
         #region InterruptOverride
         public Package.Interrupt InterruptOverride { get; set; } = default(Package.Interrupt);
@@ -98,19 +99,23 @@ namespace Mutagen.Bethesda.Skyrim
         public UInt16 Unknown2 { get; set; } = default(UInt16);
         #endregion
         #region ScheduleMonth
-        public SByte ScheduleMonth { get; set; } = default(SByte);
+        public static readonly SByte ScheduleMonthDefault = -1;
+        public SByte ScheduleMonth { get; set; } = ScheduleMonthDefault;
         #endregion
         #region ScheduleDayOfWeek
-        public Package.DayOfWeek ScheduleDayOfWeek { get; set; } = default(Package.DayOfWeek);
+        public static readonly Package.DayOfWeek ScheduleDayOfWeekDefault = Package.DayOfWeek.Any;
+        public Package.DayOfWeek ScheduleDayOfWeek { get; set; } = ScheduleDayOfWeekDefault;
         #endregion
         #region ScheduleDate
         public Byte ScheduleDate { get; set; } = default(Byte);
         #endregion
         #region ScheduleHour
-        public SByte ScheduleHour { get; set; } = default(SByte);
+        public static readonly SByte ScheduleHourDefault = -1;
+        public SByte ScheduleHour { get; set; } = ScheduleHourDefault;
         #endregion
         #region ScheduleMinute
-        public SByte ScheduleMinute { get; set; } = default(SByte);
+        public static readonly SByte ScheduleMinuteDefault = -1;
+        public SByte ScheduleMinute { get; set; } = ScheduleMinuteDefault;
         #endregion
         #region Unknown3
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -190,11 +195,11 @@ namespace Mutagen.Bethesda.Skyrim
         public Int32 DataInputVersion { get; set; } = default(Int32);
         #endregion
         #region Data
-        private readonly Dictionary<SByte, APackageData> _Data = new Dictionary<SByte, APackageData>();
-        public IDictionary<SByte, APackageData> Data => _Data;
+        private readonly Dictionary<Byte, APackageData> _Data = new Dictionary<Byte, APackageData>();
+        public IDictionary<Byte, APackageData> Data => _Data;
         #region Interface Members
-        IDictionary<SByte, APackageData> IPackage.Data => _Data;
-        IReadOnlyDictionary<SByte, IAPackageDataGetter> IPackageGetter.Data => _Data.Covariant<SByte, APackageData, IAPackageDataGetter>();
+        IDictionary<Byte, APackageData> IPackage.Data => _Data;
+        IReadOnlyDictionary<Byte, IAPackageDataGetter> IPackageGetter.Data => _Data.Covariant<Byte, APackageData, IAPackageDataGetter>();
         #endregion
 
         #endregion
@@ -303,7 +308,7 @@ namespace Mutagen.Bethesda.Skyrim
                 this.OwnerQuest = initialValue;
                 this.PackageTemplate = initialValue;
                 this.DataInputVersion = initialValue;
-                this.Data = new MaskItem<TItem, IEnumerable<MaskItemIndexed<SByte, TItem, APackageData.Mask<TItem>?>>?>(initialValue, null);
+                this.Data = new MaskItem<TItem, IEnumerable<MaskItemIndexed<Byte, TItem, APackageData.Mask<TItem>?>>?>(initialValue, null);
                 this.XnamMarker = initialValue;
                 this.ProcedureTree = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PackageBranch.Mask<TItem>?>>?>(initialValue, []);
                 this.OnBegin = new MaskItem<TItem, PackageEvent.Mask<TItem>?>(initialValue, new PackageEvent.Mask<TItem>(initialValue));
@@ -384,7 +389,7 @@ namespace Mutagen.Bethesda.Skyrim
                 this.OwnerQuest = OwnerQuest;
                 this.PackageTemplate = PackageTemplate;
                 this.DataInputVersion = DataInputVersion;
-                this.Data = new MaskItem<TItem, IEnumerable<MaskItemIndexed<SByte, TItem, APackageData.Mask<TItem>?>>?>(Data, null);
+                this.Data = new MaskItem<TItem, IEnumerable<MaskItemIndexed<Byte, TItem, APackageData.Mask<TItem>?>>?>(Data, null);
                 this.XnamMarker = XnamMarker;
                 this.ProcedureTree = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PackageBranch.Mask<TItem>?>>?>(ProcedureTree, []);
                 this.OnBegin = new MaskItem<TItem, PackageEvent.Mask<TItem>?>(OnBegin, new PackageEvent.Mask<TItem>(OnBegin));
@@ -423,7 +428,7 @@ namespace Mutagen.Bethesda.Skyrim
             public TItem OwnerQuest;
             public TItem PackageTemplate;
             public TItem DataInputVersion;
-            public MaskItem<TItem, IEnumerable<MaskItemIndexed<SByte, TItem, APackageData.Mask<TItem>?>>?>? Data;
+            public MaskItem<TItem, IEnumerable<MaskItemIndexed<Byte, TItem, APackageData.Mask<TItem>?>>?>? Data;
             public TItem XnamMarker;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, PackageBranch.Mask<TItem>?>>?>? ProcedureTree;
             public MaskItem<TItem, PackageEvent.Mask<TItem>?>? OnBegin { get; set; }
@@ -631,8 +636,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Conditions.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -669,8 +674,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.ProcedureTree.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -742,10 +747,10 @@ namespace Mutagen.Bethesda.Skyrim
                 obj.DataInputVersion = eval(this.DataInputVersion);
                 if (Data != null)
                 {
-                    obj.Data = new MaskItem<R, IEnumerable<MaskItemIndexed<SByte, R, APackageData.Mask<R>?>>?>(eval(this.Data.Overall), default);
+                    obj.Data = new MaskItem<R, IEnumerable<MaskItemIndexed<Byte, R, APackageData.Mask<R>?>>?>(eval(this.Data.Overall), default);
                     if (Data.Specific != null)
                     {
-                        List<MaskItemIndexed<SByte, R, APackageData.Mask<R>?>> l = new List<MaskItemIndexed<SByte, R, APackageData.Mask<R>?>>();
+                        List<MaskItemIndexed<Byte, R, APackageData.Mask<R>?>> l = new List<MaskItemIndexed<Byte, R, APackageData.Mask<R>?>>();
                         obj.Data.Specific = l;
                         foreach (var item in Data.Specific)
                         {
@@ -998,7 +1003,7 @@ namespace Mutagen.Bethesda.Skyrim
             public Exception? OwnerQuest;
             public Exception? PackageTemplate;
             public Exception? DataInputVersion;
-            public MaskItem<Exception?, IEnumerable<MaskItemIndexed<SByte, Exception?, APackageData.ErrorMask?>>?>? Data;
+            public MaskItem<Exception?, IEnumerable<MaskItemIndexed<Byte, Exception?, APackageData.ErrorMask?>>?>? Data;
             public Exception? XnamMarker;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PackageBranch.ErrorMask?>>?>? ProcedureTree;
             public MaskItem<Exception?, PackageEvent.ErrorMask?>? OnBegin;
@@ -1145,7 +1150,7 @@ namespace Mutagen.Bethesda.Skyrim
                         this.DataInputVersion = ex;
                         break;
                     case Package_FieldIndex.Data:
-                        this.Data = new MaskItem<Exception?, IEnumerable<MaskItemIndexed<SByte, Exception?, APackageData.ErrorMask?>>?>(ex, null);
+                        this.Data = new MaskItem<Exception?, IEnumerable<MaskItemIndexed<Byte, Exception?, APackageData.ErrorMask?>>?>(ex, null);
                         break;
                     case Package_FieldIndex.XnamMarker:
                         this.XnamMarker = ex;
@@ -1240,7 +1245,7 @@ namespace Mutagen.Bethesda.Skyrim
                         this.DataInputVersion = (Exception?)obj;
                         break;
                     case Package_FieldIndex.Data:
-                        this.Data = (MaskItem<Exception?, IEnumerable<MaskItemIndexed<SByte, Exception?, APackageData.ErrorMask?>>?>)obj;
+                        this.Data = (MaskItem<Exception?, IEnumerable<MaskItemIndexed<Byte, Exception?, APackageData.ErrorMask?>>?>)obj;
                         break;
                     case Package_FieldIndex.XnamMarker:
                         this.XnamMarker = (Exception?)obj;
@@ -1487,7 +1492,7 @@ namespace Mutagen.Bethesda.Skyrim
                 ret.OwnerQuest = this.OwnerQuest.Combine(rhs.OwnerQuest);
                 ret.PackageTemplate = this.PackageTemplate.Combine(rhs.PackageTemplate);
                 ret.DataInputVersion = this.DataInputVersion.Combine(rhs.DataInputVersion);
-                ret.Data = new MaskItem<Exception?, IEnumerable<MaskItemIndexed<SByte, Exception?, APackageData.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Data?.Overall, rhs.Data?.Overall), Noggog.ExceptionExt.Combine(this.Data?.Specific, rhs.Data?.Specific));
+                ret.Data = new MaskItem<Exception?, IEnumerable<MaskItemIndexed<Byte, Exception?, APackageData.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.Data?.Overall, rhs.Data?.Overall), Noggog.ExceptionExt.Combine(this.Data?.Specific, rhs.Data?.Specific));
                 ret.XnamMarker = this.XnamMarker.Combine(rhs.XnamMarker);
                 ret.ProcedureTree = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, PackageBranch.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.ProcedureTree?.Overall, rhs.ProcedureTree?.Overall), Noggog.ExceptionExt.Combine(this.ProcedureTree?.Specific, rhs.ProcedureTree?.Specific));
                 ret.OnBegin = this.OnBegin.Combine(rhs.OnBegin, (l, r) => l.Combine(r));
@@ -1593,16 +1598,16 @@ namespace Mutagen.Bethesda.Skyrim
                 ret.Add((ScheduleMinute, null));
                 ret.Add((Unknown3, null));
                 ret.Add((ScheduleDurationInMinutes, null));
-                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
+                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal().OfEntries()));
                 ret.Add((Unknown4, null));
                 ret.Add((IdleAnimations != null ? IdleAnimations.OnOverall : DefaultOn, IdleAnimations?.GetCrystal()));
                 ret.Add((CombatStyle, null));
                 ret.Add((OwnerQuest, null));
                 ret.Add((PackageTemplate, null));
                 ret.Add((DataInputVersion, null));
-                ret.Add((Data != null || DefaultOn, Data?.GetCrystal()));
+                ret.Add((Data == null ? DefaultOn : !Data.GetCrystal().CopyNothing, Data?.GetCrystal().OfEntries()));
                 ret.Add((XnamMarker, null));
-                ret.Add((ProcedureTree == null ? DefaultOn : !ProcedureTree.GetCrystal().CopyNothing, ProcedureTree?.GetCrystal()));
+                ret.Add((ProcedureTree == null ? DefaultOn : !ProcedureTree.GetCrystal().CopyNothing, ProcedureTree?.GetCrystal().OfEntries()));
                 ret.Add((OnBegin != null ? OnBegin.OnOverall : DefaultOn, OnBegin?.GetCrystal()));
                 ret.Add((OnEnd != null ? OnEnd.OnOverall : DefaultOn, OnEnd?.GetCrystal()));
                 ret.Add((OnChange != null ? OnChange.OnOverall : DefaultOn, OnChange?.GetCrystal()));
@@ -1784,7 +1789,7 @@ namespace Mutagen.Bethesda.Skyrim
         new IFormLinkNullable<IQuestGetter> OwnerQuest { get; set; }
         new IFormLink<IPackageGetter> PackageTemplate { get; set; }
         new Int32 DataInputVersion { get; set; }
-        new IDictionary<SByte, APackageData> Data { get; }
+        new IDictionary<Byte, APackageData> Data { get; }
         new MemorySlice<Byte> XnamMarker { get; set; }
         new ExtendedList<PackageBranch> ProcedureTree { get; }
         new PackageEvent? OnBegin { get; set; }
@@ -1797,7 +1802,7 @@ namespace Mutagen.Bethesda.Skyrim
         IPackage,
         IPackageGetter
     {
-        new IDictionary<SByte, APackageData> Data { get; }
+        new IDictionary<Byte, APackageData> Data { get; }
     }
 
     [AssociatedRecordTypesAttribute(Mutagen.Bethesda.Skyrim.Internals.RecordTypeInts.PACK)]
@@ -1838,7 +1843,7 @@ namespace Mutagen.Bethesda.Skyrim
         IFormLinkNullableGetter<IQuestGetter> OwnerQuest { get; }
         IFormLinkGetter<IPackageGetter> PackageTemplate { get; }
         Int32 DataInputVersion { get; }
-        IReadOnlyDictionary<SByte, IAPackageDataGetter> Data { get; }
+        IReadOnlyDictionary<Byte, IAPackageDataGetter> Data { get; }
         ReadOnlyMemorySlice<Byte> XnamMarker { get; }
         IReadOnlyList<IPackageBranchGetter> ProcedureTree { get; }
         IPackageEventGetter? OnBegin { get; }
@@ -2168,17 +2173,17 @@ namespace Mutagen.Bethesda.Skyrim
             ClearPartial();
             item.VirtualMachineAdapter = null;
             item.Flags = default(Package.Flag);
-            item.Type = default(Package.Types);
+            item.Type = Package.TypeDefault;
             item.InterruptOverride = default(Package.Interrupt);
             item.PreferredSpeed = default(Package.Speed);
             item.Unknown = default(Byte);
             item.InterruptFlags = default(Package.InterruptFlag);
             item.Unknown2 = default(UInt16);
-            item.ScheduleMonth = default(SByte);
-            item.ScheduleDayOfWeek = default(Package.DayOfWeek);
+            item.ScheduleMonth = Package.ScheduleMonthDefault;
+            item.ScheduleDayOfWeek = Package.ScheduleDayOfWeekDefault;
             item.ScheduleDate = default(Byte);
-            item.ScheduleHour = default(SByte);
-            item.ScheduleMinute = default(SByte);
+            item.ScheduleHour = Package.ScheduleHourDefault;
+            item.ScheduleMinute = Package.ScheduleMinuteDefault;
             item.Unknown3 = new byte[3];
             item.ScheduleDurationInMinutes = default(Int32);
             item.Conditions.Clear();
@@ -2334,10 +2339,11 @@ namespace Mutagen.Bethesda.Skyrim
             ret.ScheduleMinute = item.ScheduleMinute == rhs.ScheduleMinute;
             ret.Unknown3 = MemoryExtensions.SequenceEqual(item.Unknown3.Span, rhs.Unknown3.Span);
             ret.ScheduleDurationInMinutes = item.ScheduleDurationInMinutes == rhs.ScheduleDurationInMinutes;
-            ret.Conditions = item.Conditions.CollectionEqualsHelper(
+            ret.Conditions = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Conditions,
                 rhs.Conditions,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             ret.Unknown4 = item.Unknown4 == rhs.Unknown4;
             ret.IdleAnimations = EqualsMaskHelper.EqualsHelper(
                 item.IdleAnimations,
@@ -2348,7 +2354,7 @@ namespace Mutagen.Bethesda.Skyrim
             ret.OwnerQuest = item.OwnerQuest.Equals(rhs.OwnerQuest);
             ret.PackageTemplate = item.PackageTemplate.Equals(rhs.PackageTemplate);
             ret.DataInputVersion = item.DataInputVersion == rhs.DataInputVersion;
-            ret.Data = EqualsMaskHelper.DictEqualsHelper(
+            ret.Data = MutagenEqualsMaskHelper.DictEqualsHelper(
                 lhs: item.Data,
                 rhs: rhs.Data,
                 maskGetter: (k, l, r) => l.GetEqualsMask(r, include),
@@ -2990,6 +2996,30 @@ namespace Mutagen.Bethesda.Skyrim
         
         #endregion
         
+        public override SkyrimMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            ISkyrimMajorRecordGetter item,
+            ISkyrimMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IPackageGetter ownRhs) return GetEqualsMask((IPackageGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Package.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IPackageGetter ownRhs) return GetEqualsMask((IPackageGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Package.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -3020,6 +3050,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -3053,7 +3084,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)Package_FieldIndex.VirtualMachineAdapter);
                 try
                 {
-                    if(rhs.VirtualMachineAdapter is {} rhsVirtualMachineAdapter)
+                    if (!deepCopy && copyMask.TakesPart((int)Package_FieldIndex.VirtualMachineAdapter, out var VirtualMachineAdapterMask) && item.VirtualMachineAdapter is {} itemVirtualMachineAdapter)
+                    {
+                        itemVirtualMachineAdapter.DeepCopyIn(rhs.VirtualMachineAdapter ?? new PackageAdapter(), errorMask, VirtualMachineAdapterMask);
+                    }
+                    else if(rhs.VirtualMachineAdapter is {} rhsVirtualMachineAdapter)
                     {
                         item.VirtualMachineAdapter = rhsVirtualMachineAdapter.DeepCopy(
                             errorMask: errorMask,
@@ -3163,7 +3198,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)Package_FieldIndex.IdleAnimations);
                 try
                 {
-                    if(rhs.IdleAnimations is {} rhsIdleAnimations)
+                    if (!deepCopy && copyMask.TakesPart((int)Package_FieldIndex.IdleAnimations, out var IdleAnimationsMask) && item.IdleAnimations is {} itemIdleAnimations)
+                    {
+                        itemIdleAnimations.DeepCopyIn(rhs.IdleAnimations ?? new PackageIdles(), errorMask, IdleAnimationsMask);
+                    }
+                    else if(rhs.IdleAnimations is {} rhsIdleAnimations)
                     {
                         item.IdleAnimations = rhsIdleAnimations.DeepCopy(
                             errorMask: errorMask,
@@ -3209,7 +3248,7 @@ namespace Mutagen.Bethesda.Skyrim
                             var value = r.Value.DeepCopy(
                                 errorMask: errorMask,
                                 default(TranslationCrystal));
-                            return new KeyValuePair<SByte, APackageData>(r.Key, value);
+                            return new KeyValuePair<Byte, APackageData>(r.Key, value);
                         }));
             }
             if ((copyMask?.GetShouldTranslate((int)Package_FieldIndex.XnamMarker) ?? true))
@@ -3245,7 +3284,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)Package_FieldIndex.OnBegin);
                 try
                 {
-                    if(rhs.OnBegin is {} rhsOnBegin)
+                    if (!deepCopy && copyMask.TakesPart((int)Package_FieldIndex.OnBegin, out var OnBeginMask) && item.OnBegin is {} itemOnBegin)
+                    {
+                        itemOnBegin.DeepCopyIn(rhs.OnBegin ?? new PackageEvent(), errorMask, OnBeginMask);
+                    }
+                    else if(rhs.OnBegin is {} rhsOnBegin)
                     {
                         item.OnBegin = rhsOnBegin.DeepCopy(
                             errorMask: errorMask,
@@ -3271,7 +3314,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)Package_FieldIndex.OnEnd);
                 try
                 {
-                    if(rhs.OnEnd is {} rhsOnEnd)
+                    if (!deepCopy && copyMask.TakesPart((int)Package_FieldIndex.OnEnd, out var OnEndMask) && item.OnEnd is {} itemOnEnd)
+                    {
+                        itemOnEnd.DeepCopyIn(rhs.OnEnd ?? new PackageEvent(), errorMask, OnEndMask);
+                    }
+                    else if(rhs.OnEnd is {} rhsOnEnd)
                     {
                         item.OnEnd = rhsOnEnd.DeepCopy(
                             errorMask: errorMask,
@@ -3297,7 +3344,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)Package_FieldIndex.OnChange);
                 try
                 {
-                    if(rhs.OnChange is {} rhsOnChange)
+                    if (!deepCopy && copyMask.TakesPart((int)Package_FieldIndex.OnChange, out var OnChangeMask) && item.OnChange is {} itemOnChange)
+                    {
+                        itemOnChange.DeepCopyIn(rhs.OnChange ?? new PackageEvent(), errorMask, OnChangeMask);
+                    }
+                    else if(rhs.OnChange is {} rhsOnChange)
                     {
                         item.OnChange = rhsOnChange.DeepCopy(
                             errorMask: errorMask,
@@ -3999,7 +4050,7 @@ namespace Mutagen.Bethesda.Skyrim
         #region Type
         private int _TypeLocation => _PKDTLocation!.Value.Min + 0x4;
         private bool _Type_IsSet => _PKDTLocation.HasValue && _PKDTLocation!.Value.Max - _TypeLocation + 1 >= 1;
-        public Package.Types Type => _Type_IsSet ? EnumBinaryTranslation<Package.Types, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_TypeLocation, 0x1)[0], 1) : default(Package.Types);
+        public Package.Types Type => _Type_IsSet ? EnumBinaryTranslation<Package.Types, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_TypeLocation, 0x1)[0], 1) : Package.TypeDefault;
         #endregion
         #region InterruptOverride
         private int _InterruptOverrideLocation => _PKDTLocation!.Value.Min + 0x5;
@@ -4030,12 +4081,12 @@ namespace Mutagen.Bethesda.Skyrim
         #region ScheduleMonth
         private int _ScheduleMonthLocation => _PSDTLocation!.Value.Min;
         private bool _ScheduleMonth_IsSet => _PSDTLocation.HasValue && _PSDTLocation!.Value.Max - _ScheduleMonthLocation + 1 >= 1;
-        public SByte ScheduleMonth => _ScheduleMonth_IsSet ? (sbyte)_recordData.Slice(_ScheduleMonthLocation, 1)[0] : default(SByte);
+        public SByte ScheduleMonth => _ScheduleMonth_IsSet ? (sbyte)_recordData.Slice(_ScheduleMonthLocation, 1)[0] : Package.ScheduleMonthDefault;
         #endregion
         #region ScheduleDayOfWeek
         private int _ScheduleDayOfWeekLocation => _PSDTLocation!.Value.Min + 0x1;
         private bool _ScheduleDayOfWeek_IsSet => _PSDTLocation.HasValue && _PSDTLocation!.Value.Max - _ScheduleDayOfWeekLocation + 1 >= 1;
-        public Package.DayOfWeek ScheduleDayOfWeek => _ScheduleDayOfWeek_IsSet ? EnumBinaryTranslation<Package.DayOfWeek, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_ScheduleDayOfWeekLocation, 0x1)[0], 1) : default(Package.DayOfWeek);
+        public Package.DayOfWeek ScheduleDayOfWeek => _ScheduleDayOfWeek_IsSet ? EnumBinaryTranslation<Package.DayOfWeek, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_ScheduleDayOfWeekLocation, 0x1)[0], 1) : Package.ScheduleDayOfWeekDefault;
         #endregion
         #region ScheduleDate
         private int _ScheduleDateLocation => _PSDTLocation!.Value.Min + 0x2;
@@ -4045,12 +4096,12 @@ namespace Mutagen.Bethesda.Skyrim
         #region ScheduleHour
         private int _ScheduleHourLocation => _PSDTLocation!.Value.Min + 0x3;
         private bool _ScheduleHour_IsSet => _PSDTLocation.HasValue && _PSDTLocation!.Value.Max - _ScheduleHourLocation + 1 >= 1;
-        public SByte ScheduleHour => _ScheduleHour_IsSet ? (sbyte)_recordData.Slice(_ScheduleHourLocation, 1)[0] : default(SByte);
+        public SByte ScheduleHour => _ScheduleHour_IsSet ? (sbyte)_recordData.Slice(_ScheduleHourLocation, 1)[0] : Package.ScheduleHourDefault;
         #endregion
         #region ScheduleMinute
         private int _ScheduleMinuteLocation => _PSDTLocation!.Value.Min + 0x4;
         private bool _ScheduleMinute_IsSet => _PSDTLocation.HasValue && _PSDTLocation!.Value.Max - _ScheduleMinuteLocation + 1 >= 1;
-        public SByte ScheduleMinute => _ScheduleMinute_IsSet ? (sbyte)_recordData.Slice(_ScheduleMinuteLocation, 1)[0] : default(SByte);
+        public SByte ScheduleMinute => _ScheduleMinute_IsSet ? (sbyte)_recordData.Slice(_ScheduleMinuteLocation, 1)[0] : Package.ScheduleMinuteDefault;
         #endregion
         #region Unknown3
         private int _Unknown3Location => _PSDTLocation!.Value.Min + 0x5;

@@ -293,8 +293,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.StartConditions.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -305,8 +305,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.CompletionConditions.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -700,8 +700,8 @@ namespace Mutagen.Bethesda.Skyrim
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((Name, null));
-                ret.Add((StartConditions == null ? DefaultOn : !StartConditions.GetCrystal().CopyNothing, StartConditions?.GetCrystal()));
-                ret.Add((CompletionConditions == null ? DefaultOn : !CompletionConditions.GetCrystal().CopyNothing, CompletionConditions?.GetCrystal()));
+                ret.Add((StartConditions == null ? DefaultOn : !StartConditions.GetCrystal().CopyNothing, StartConditions?.GetCrystal().OfEntries()));
+                ret.Add((CompletionConditions == null ? DefaultOn : !CompletionConditions.GetCrystal().CopyNothing, CompletionConditions?.GetCrystal().OfEntries()));
                 ret.Add((Unused != null ? Unused.OnOverall : DefaultOn, Unused?.GetCrystal()));
                 ret.Add((Unused2 != null ? Unused2.OnOverall : DefaultOn, Unused2?.GetCrystal()));
                 ret.Add((EditorWidth, null));
@@ -1157,14 +1157,16 @@ namespace Mutagen.Bethesda.Skyrim
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.Name = string.Equals(item.Name, rhs.Name);
-            ret.StartConditions = item.StartConditions.CollectionEqualsHelper(
+            ret.StartConditions = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.StartConditions,
                 rhs.StartConditions,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
-            ret.CompletionConditions = item.CompletionConditions.CollectionEqualsHelper(
+                include: include);
+            ret.CompletionConditions = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.CompletionConditions,
                 rhs.CompletionConditions,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             ret.Unused = EqualsMaskHelper.EqualsHelper(
                 item.Unused,
                 rhs.Unused,
@@ -1393,6 +1395,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)ScenePhase_FieldIndex.Name) ?? true))
             {
                 item.Name = rhs.Name;
@@ -1450,7 +1453,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)ScenePhase_FieldIndex.Unused);
                 try
                 {
-                    if(rhs.Unused is {} rhsUnused)
+                    if (!deepCopy && copyMask.TakesPart((int)ScenePhase_FieldIndex.Unused, out var UnusedMask) && item.Unused is {} itemUnused)
+                    {
+                        itemUnused.DeepCopyIn(rhs.Unused ?? new ScenePhaseUnusedData(), errorMask, UnusedMask);
+                    }
+                    else if(rhs.Unused is {} rhsUnused)
                     {
                         item.Unused = rhsUnused.DeepCopy(
                             errorMask: errorMask,
@@ -1476,7 +1483,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)ScenePhase_FieldIndex.Unused2);
                 try
                 {
-                    if(rhs.Unused2 is {} rhsUnused2)
+                    if (!deepCopy && copyMask.TakesPart((int)ScenePhase_FieldIndex.Unused2, out var Unused2Mask) && item.Unused2 is {} itemUnused2)
+                    {
+                        itemUnused2.DeepCopyIn(rhs.Unused2 ?? new ScenePhaseUnusedData(), errorMask, Unused2Mask);
+                    }
+                    else if(rhs.Unused2 is {} rhsUnused2)
                     {
                         item.Unused2 = rhsUnused2.DeepCopy(
                             errorMask: errorMask,

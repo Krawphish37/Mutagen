@@ -361,8 +361,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.Conditions.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -772,7 +772,7 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((ReferenceAliasLocation != null ? ReferenceAliasLocation.OnOverall : DefaultOn, ReferenceAliasLocation?.GetCrystal()));
                 ret.Add((ExternalAliasLocation != null ? ExternalAliasLocation.OnOverall : DefaultOn, ExternalAliasLocation?.GetCrystal()));
                 ret.Add((FindMatchingRefFromEvent != null ? FindMatchingRefFromEvent.OnOverall : DefaultOn, FindMatchingRefFromEvent?.GetCrystal()));
-                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
+                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal().OfEntries()));
                 ret.Add((ClosestToAlias, null));
             }
 
@@ -1252,10 +1252,11 @@ namespace Mutagen.Bethesda.Fallout4
                 rhs.FindMatchingRefFromEvent,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.Conditions = item.Conditions.CollectionEqualsHelper(
+            ret.Conditions = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Conditions,
                 rhs.Conditions,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             ret.ClosestToAlias = item.ClosestToAlias == rhs.ClosestToAlias;
             base.FillEqualsMask(item, rhs, ret, include);
         }
@@ -1535,6 +1536,18 @@ namespace Mutagen.Bethesda.Fallout4
             yield break;
         }
         
+        public override AQuestAlias.Mask<bool> GetEqualsMaskByClass(
+            IAQuestAliasGetter item,
+            IAQuestAliasGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IQuestLocationAliasGetter ownRhs) return GetEqualsMask((IQuestLocationAliasGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new QuestLocationAlias.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1550,6 +1563,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (IAQuestAlias)item,
                 (IAQuestAliasGetter)rhs,
@@ -1581,7 +1595,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)QuestLocationAlias_FieldIndex.ReferenceAliasLocation);
                 try
                 {
-                    if(rhs.ReferenceAliasLocation is {} rhsReferenceAliasLocation)
+                    if (!deepCopy && copyMask.TakesPart((int)QuestLocationAlias_FieldIndex.ReferenceAliasLocation, out var ReferenceAliasLocationMask) && item.ReferenceAliasLocation is {} itemReferenceAliasLocation)
+                    {
+                        itemReferenceAliasLocation.DeepCopyIn(rhs.ReferenceAliasLocation ?? new ReferenceAliasLocation(), errorMask, ReferenceAliasLocationMask);
+                    }
+                    else if(rhs.ReferenceAliasLocation is {} rhsReferenceAliasLocation)
                     {
                         item.ReferenceAliasLocation = rhsReferenceAliasLocation.DeepCopy(
                             errorMask: errorMask,
@@ -1607,7 +1625,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)QuestLocationAlias_FieldIndex.ExternalAliasLocation);
                 try
                 {
-                    if(rhs.ExternalAliasLocation is {} rhsExternalAliasLocation)
+                    if (!deepCopy && copyMask.TakesPart((int)QuestLocationAlias_FieldIndex.ExternalAliasLocation, out var ExternalAliasLocationMask) && item.ExternalAliasLocation is {} itemExternalAliasLocation)
+                    {
+                        itemExternalAliasLocation.DeepCopyIn(rhs.ExternalAliasLocation ?? new ExternalAliasLocation(), errorMask, ExternalAliasLocationMask);
+                    }
+                    else if(rhs.ExternalAliasLocation is {} rhsExternalAliasLocation)
                     {
                         item.ExternalAliasLocation = rhsExternalAliasLocation.DeepCopy(
                             errorMask: errorMask,
@@ -1633,7 +1655,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)QuestLocationAlias_FieldIndex.FindMatchingRefFromEvent);
                 try
                 {
-                    if(rhs.FindMatchingRefFromEvent is {} rhsFindMatchingRefFromEvent)
+                    if (!deepCopy && copyMask.TakesPart((int)QuestLocationAlias_FieldIndex.FindMatchingRefFromEvent, out var FindMatchingRefFromEventMask) && item.FindMatchingRefFromEvent is {} itemFindMatchingRefFromEvent)
+                    {
+                        itemFindMatchingRefFromEvent.DeepCopyIn(rhs.FindMatchingRefFromEvent ?? new FindMatchingRefFromEvent(), errorMask, FindMatchingRefFromEventMask);
+                    }
+                    else if(rhs.FindMatchingRefFromEvent is {} rhsFindMatchingRefFromEvent)
                     {
                         item.FindMatchingRefFromEvent = rhsFindMatchingRefFromEvent.DeepCopy(
                             errorMask: errorMask,

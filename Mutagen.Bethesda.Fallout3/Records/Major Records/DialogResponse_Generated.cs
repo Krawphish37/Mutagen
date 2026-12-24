@@ -1135,12 +1135,17 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)DialogResponse_FieldIndex.ResponseData) ?? true))
             {
                 errorMask?.PushIndex((int)DialogResponse_FieldIndex.ResponseData);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)DialogResponse_FieldIndex.ResponseData) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)DialogResponse_FieldIndex.ResponseData, out var ResponseDataMask))
+                    {
+                        item.ResponseData.DeepCopyIn(rhs.ResponseData, errorMask, ResponseDataMask);
+                    }
+                    else
                     {
                         item.ResponseData = rhs.ResponseData.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)DialogResponse_FieldIndex.ResponseData),

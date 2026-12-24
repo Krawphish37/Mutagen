@@ -1420,6 +1420,30 @@ namespace Mutagen.Bethesda.Oblivion
         
         #endregion
         
+        public override OblivionMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IOblivionMajorRecordGetter item,
+            IOblivionMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IAmmunitionGetter ownRhs) return GetEqualsMask((IAmmunitionGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Ammunition.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IAmmunitionGetter ownRhs) return GetEqualsMask((IAmmunitionGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Ammunition.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1450,6 +1474,7 @@ namespace Mutagen.Bethesda.Oblivion
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -1487,7 +1512,11 @@ namespace Mutagen.Bethesda.Oblivion
                 errorMask?.PushIndex((int)Ammunition_FieldIndex.Model);
                 try
                 {
-                    if(rhs.Model is {} rhsModel)
+                    if (!deepCopy && copyMask.TakesPart((int)Ammunition_FieldIndex.Model, out var ModelMask) && item.Model is {} itemModel)
+                    {
+                        itemModel.DeepCopyIn(rhs.Model ?? new Model(), errorMask, ModelMask);
+                    }
+                    else if(rhs.Model is {} rhsModel)
                     {
                         item.Model = rhsModel.DeepCopy(
                             errorMask: errorMask,
@@ -1525,7 +1554,11 @@ namespace Mutagen.Bethesda.Oblivion
                 errorMask?.PushIndex((int)Ammunition_FieldIndex.Data);
                 try
                 {
-                    if(rhs.Data is {} rhsData)
+                    if (!deepCopy && copyMask.TakesPart((int)Ammunition_FieldIndex.Data, out var DataMask) && item.Data is {} itemData)
+                    {
+                        itemData.DeepCopyIn(rhs.Data ?? new AmmunitionData(), errorMask, DataMask);
+                    }
+                    else if(rhs.Data is {} rhsData)
                     {
                         item.Data = rhsData.DeepCopy(
                             errorMask: errorMask,

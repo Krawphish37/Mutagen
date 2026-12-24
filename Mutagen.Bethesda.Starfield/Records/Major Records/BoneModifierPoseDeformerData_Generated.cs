@@ -1118,6 +1118,18 @@ namespace Mutagen.Bethesda.Starfield
             yield break;
         }
         
+        public override ABoneModifierData.Mask<bool> GetEqualsMaskByClass(
+            IABoneModifierDataGetter item,
+            IABoneModifierDataGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IBoneModifierPoseDeformerDataGetter ownRhs) return GetEqualsMask((IBoneModifierPoseDeformerDataGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new BoneModifierPoseDeformerData.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1133,6 +1145,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (IABoneModifierData)item,
                 (IABoneModifierDataGetter)rhs,

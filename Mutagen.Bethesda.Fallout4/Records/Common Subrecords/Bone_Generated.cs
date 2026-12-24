@@ -220,7 +220,7 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.Values.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1074,6 +1074,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)Bone_FieldIndex.Name) ?? true))
             {
                 item.Name = rhs.Name;

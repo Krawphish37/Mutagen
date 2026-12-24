@@ -876,6 +876,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)NavmeshVertex_FieldIndex.Point) ?? true))
             {
                 item.Point = rhs.Point;

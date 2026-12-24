@@ -904,6 +904,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)DialogResponseTROT_FieldIndex.VoiceType) ?? true))
             {
                 item.VoiceType.SetTo(rhs.VoiceType.FormKey);

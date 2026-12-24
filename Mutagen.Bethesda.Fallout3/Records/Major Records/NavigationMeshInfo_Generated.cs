@@ -1174,6 +1174,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)NavigationMeshInfo_FieldIndex.Flags) ?? true))
             {
                 item.Flags = rhs.Flags;
@@ -1199,7 +1200,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)NavigationMeshInfo_FieldIndex.Island);
                 try
                 {
-                    if(rhs.Island is {} rhsIsland)
+                    if (!deepCopy && copyMask.TakesPart((int)NavigationMeshInfo_FieldIndex.Island, out var IslandMask) && item.Island is {} itemIsland)
+                    {
+                        itemIsland.DeepCopyIn(rhs.Island ?? new IslandData(), errorMask, IslandMask);
+                    }
+                    else if(rhs.Island is {} rhsIsland)
                     {
                         item.Island = rhsIsland.DeepCopy(
                             errorMask: errorMask,

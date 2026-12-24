@@ -341,8 +341,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.Conditions.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -360,7 +360,7 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.DataInputIndices.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -381,7 +381,7 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.Unknown.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -875,7 +875,7 @@ namespace Mutagen.Bethesda.Fallout4
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((BranchType, null));
-                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
+                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal().OfEntries()));
                 ret.Add((Root != null ? Root.OnOverall : DefaultOn, Root?.GetCrystal()));
                 ret.Add((ProcedureType, null));
                 ret.Add((Flags, null));
@@ -1331,10 +1331,11 @@ namespace Mutagen.Bethesda.Fallout4
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.BranchType = string.Equals(item.BranchType, rhs.BranchType);
-            ret.Conditions = item.Conditions.CollectionEqualsHelper(
+            ret.Conditions = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Conditions,
                 rhs.Conditions,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             ret.Root = EqualsMaskHelper.EqualsHelper(
                 item.Root,
                 rhs.Root,
@@ -1608,6 +1609,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)PackageBranch_FieldIndex.BranchType) ?? true))
             {
                 item.BranchType = rhs.BranchType;
@@ -1641,7 +1643,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)PackageBranch_FieldIndex.Root);
                 try
                 {
-                    if(rhs.Root is {} rhsRoot)
+                    if (!deepCopy && copyMask.TakesPart((int)PackageBranch_FieldIndex.Root, out var RootMask) && item.Root is {} itemRoot)
+                    {
+                        itemRoot.DeepCopyIn(rhs.Root ?? new PackageRoot(), errorMask, RootMask);
+                    }
+                    else if(rhs.Root is {} rhsRoot)
                     {
                         item.Root = rhsRoot.DeepCopy(
                             errorMask: errorMask,
@@ -1692,7 +1698,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)PackageBranch_FieldIndex.FlagsOverride);
                 try
                 {
-                    if(rhs.FlagsOverride is {} rhsFlagsOverride)
+                    if (!deepCopy && copyMask.TakesPart((int)PackageBranch_FieldIndex.FlagsOverride, out var FlagsOverrideMask) && item.FlagsOverride is {} itemFlagsOverride)
+                    {
+                        itemFlagsOverride.DeepCopyIn(rhs.FlagsOverride ?? new PackageFlagsOverride(), errorMask, FlagsOverrideMask);
+                    }
+                    else if(rhs.FlagsOverride is {} rhsFlagsOverride)
                     {
                         item.FlagsOverride = rhsFlagsOverride.DeepCopy(
                             errorMask: errorMask,
@@ -1718,7 +1728,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)PackageBranch_FieldIndex.FlagsOverrideUnused);
                 try
                 {
-                    if(rhs.FlagsOverrideUnused is {} rhsFlagsOverrideUnused)
+                    if (!deepCopy && copyMask.TakesPart((int)PackageBranch_FieldIndex.FlagsOverrideUnused, out var FlagsOverrideUnusedMask) && item.FlagsOverrideUnused is {} itemFlagsOverrideUnused)
+                    {
+                        itemFlagsOverrideUnused.DeepCopyIn(rhs.FlagsOverrideUnused ?? new PackageFlagsOverride(), errorMask, FlagsOverrideUnusedMask);
+                    }
+                    else if(rhs.FlagsOverrideUnused is {} rhsFlagsOverrideUnused)
                     {
                         item.FlagsOverrideUnused = rhsFlagsOverrideUnused.DeepCopy(
                             errorMask: errorMask,

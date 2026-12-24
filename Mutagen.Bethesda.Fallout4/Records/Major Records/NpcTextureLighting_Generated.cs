@@ -887,6 +887,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)NpcTextureLighting_FieldIndex.Color) ?? true))
             {
                 item.Color = rhs.Color;

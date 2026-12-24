@@ -490,8 +490,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Components.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1079,7 +1079,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((ObjectPaletteDefaults != null ? ObjectPaletteDefaults.OnOverall : DefaultOn, ObjectPaletteDefaults?.GetCrystal()));
                 ret.Add((DefaultLayer, null));
                 ret.Add((XALG, null));
-                ret.Add((Components == null ? DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal()));
+                ret.Add((Components == null ? DefaultOn : Components.GetCrystal().Crystal.Length == 0 ? Components.DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal().OfEntries()));
                 ret.Add((Transforms != null ? Transforms.OnOverall : DefaultOn, Transforms?.GetCrystal()));
                 ret.Add((PTTA != null ? PTTA.OnOverall : DefaultOn, PTTA?.GetCrystal()));
                 ret.Add((SnapBehavior, null));
@@ -1800,10 +1800,11 @@ namespace Mutagen.Bethesda.Starfield
                 include);
             ret.DefaultLayer = item.DefaultLayer.Equals(rhs.DefaultLayer);
             ret.XALG = item.XALG == rhs.XALG;
-            ret.Components = item.Components.CollectionEqualsHelper(
+            ret.Components = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Components,
                 rhs.Components,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             ret.Transforms = EqualsMaskHelper.EqualsHelper(
                 item.Transforms,
                 rhs.Transforms,
@@ -2296,6 +2297,30 @@ namespace Mutagen.Bethesda.Starfield
         
         #endregion
         
+        public override StarfieldMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IStarfieldMajorRecordGetter item,
+            IStarfieldMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IProjectedDecalGetter ownRhs) return GetEqualsMask((IProjectedDecalGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new ProjectedDecal.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IProjectedDecalGetter ownRhs) return GetEqualsMask((IProjectedDecalGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new ProjectedDecal.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -2326,6 +2351,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -2359,7 +2385,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)ProjectedDecal_FieldIndex.VirtualMachineAdapter);
                 try
                 {
-                    if(rhs.VirtualMachineAdapter is {} rhsVirtualMachineAdapter)
+                    if (!deepCopy && copyMask.TakesPart((int)ProjectedDecal_FieldIndex.VirtualMachineAdapter, out var VirtualMachineAdapterMask) && item.VirtualMachineAdapter is {} itemVirtualMachineAdapter)
+                    {
+                        itemVirtualMachineAdapter.DeepCopyIn(rhs.VirtualMachineAdapter ?? new VirtualMachineAdapter(), errorMask, VirtualMachineAdapterMask);
+                    }
+                    else if(rhs.VirtualMachineAdapter is {} rhsVirtualMachineAdapter)
                     {
                         item.VirtualMachineAdapter = rhsVirtualMachineAdapter.DeepCopy(
                             errorMask: errorMask,
@@ -2385,7 +2415,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)ProjectedDecal_FieldIndex.ObjectBounds);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)ProjectedDecal_FieldIndex.ObjectBounds) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)ProjectedDecal_FieldIndex.ObjectBounds, out var ObjectBoundsMask))
+                    {
+                        item.ObjectBounds.DeepCopyIn(rhs.ObjectBounds, errorMask, ObjectBoundsMask);
+                    }
+                    else
                     {
                         item.ObjectBounds = rhs.ObjectBounds.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)ProjectedDecal_FieldIndex.ObjectBounds),
@@ -2411,7 +2445,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)ProjectedDecal_FieldIndex.ObjectPaletteDefaults);
                 try
                 {
-                    if(rhs.ObjectPaletteDefaults is {} rhsObjectPaletteDefaults)
+                    if (!deepCopy && copyMask.TakesPart((int)ProjectedDecal_FieldIndex.ObjectPaletteDefaults, out var ObjectPaletteDefaultsMask) && item.ObjectPaletteDefaults is {} itemObjectPaletteDefaults)
+                    {
+                        itemObjectPaletteDefaults.DeepCopyIn(rhs.ObjectPaletteDefaults ?? new ObjectPaletteDefaults(), errorMask, ObjectPaletteDefaultsMask);
+                    }
+                    else if(rhs.ObjectPaletteDefaults is {} rhsObjectPaletteDefaults)
                     {
                         item.ObjectPaletteDefaults = rhsObjectPaletteDefaults.DeepCopy(
                             errorMask: errorMask,
@@ -2469,7 +2507,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)ProjectedDecal_FieldIndex.Transforms);
                 try
                 {
-                    if(rhs.Transforms is {} rhsTransforms)
+                    if (!deepCopy && copyMask.TakesPart((int)ProjectedDecal_FieldIndex.Transforms, out var TransformsMask) && item.Transforms is {} itemTransforms)
+                    {
+                        itemTransforms.DeepCopyIn(rhs.Transforms ?? new Transforms(), errorMask, TransformsMask);
+                    }
+                    else if(rhs.Transforms is {} rhsTransforms)
                     {
                         item.Transforms = rhsTransforms.DeepCopy(
                             errorMask: errorMask,
@@ -2495,7 +2537,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)ProjectedDecal_FieldIndex.PTTA);
                 try
                 {
-                    if(rhs.PTTA is {} rhsPTTA)
+                    if (!deepCopy && copyMask.TakesPart((int)ProjectedDecal_FieldIndex.PTTA, out var PTTAMask) && item.PTTA is {} itemPTTA)
+                    {
+                        itemPTTA.DeepCopyIn(rhs.PTTA ?? new PTTA(), errorMask, PTTAMask);
+                    }
+                    else if(rhs.PTTA is {} rhsPTTA)
                     {
                         item.PTTA = rhsPTTA.DeepCopy(
                             errorMask: errorMask,

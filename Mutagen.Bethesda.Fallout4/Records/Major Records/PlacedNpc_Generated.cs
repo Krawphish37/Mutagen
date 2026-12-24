@@ -746,8 +746,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.RagdollData.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -768,8 +768,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.LinkedReferences.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -792,7 +792,7 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.LocationRefTypes.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -804,8 +804,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.SplineConnections.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1860,14 +1860,14 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((VirtualMachineAdapter != null ? VirtualMachineAdapter.OnOverall : DefaultOn, VirtualMachineAdapter?.GetCrystal()));
                 ret.Add((Base, null));
                 ret.Add((EncounterZone, null));
-                ret.Add((RagdollData == null ? DefaultOn : !RagdollData.GetCrystal().CopyNothing, RagdollData?.GetCrystal()));
+                ret.Add((RagdollData == null ? DefaultOn : !RagdollData.GetCrystal().CopyNothing, RagdollData?.GetCrystal().OfEntries()));
                 ret.Add((RagdollBipedRotation, null));
                 ret.Add((Patrol != null ? Patrol.OnOverall : DefaultOn, Patrol?.GetCrystal()));
                 ret.Add((LevelModifier, null));
                 ret.Add((Count, null));
                 ret.Add((Radius, null));
                 ret.Add((Health, null));
-                ret.Add((LinkedReferences == null ? DefaultOn : !LinkedReferences.GetCrystal().CopyNothing, LinkedReferences?.GetCrystal()));
+                ret.Add((LinkedReferences == null ? DefaultOn : !LinkedReferences.GetCrystal().CopyNothing, LinkedReferences?.GetCrystal().OfEntries()));
                 ret.Add((ActivateParents != null ? ActivateParents.OnOverall : DefaultOn, ActivateParents?.GetCrystal()));
                 ret.Add((IsActivationPoint, null));
                 ret.Add((IsLinkedRefTransient, null));
@@ -1878,7 +1878,7 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((LocationReference, null));
                 ret.Add((LocationRefTypes, null));
                 ret.Add((IsIgnoredBySandbox, null));
-                ret.Add((SplineConnections == null ? DefaultOn : !SplineConnections.GetCrystal().CopyNothing, SplineConnections?.GetCrystal()));
+                ret.Add((SplineConnections == null ? DefaultOn : !SplineConnections.GetCrystal().CopyNothing, SplineConnections?.GetCrystal().OfEntries()));
                 ret.Add((HeadTrackingWeight, null));
                 ret.Add((FavorCost, null));
                 ret.Add((EnableParent != null ? EnableParent.OnOverall : DefaultOn, EnableParent?.GetCrystal()));
@@ -3432,6 +3432,30 @@ namespace Mutagen.Bethesda.Fallout4
         
         #endregion
         
+        public override Fallout4MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IFallout4MajorRecordGetter item,
+            IFallout4MajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IPlacedNpcGetter ownRhs) return GetEqualsMask((IPlacedNpcGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new PlacedNpc.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IPlacedNpcGetter ownRhs) return GetEqualsMask((IPlacedNpcGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new PlacedNpc.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -3462,6 +3486,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -3495,7 +3520,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)PlacedNpc_FieldIndex.VirtualMachineAdapter);
                 try
                 {
-                    if(rhs.VirtualMachineAdapter is {} rhsVirtualMachineAdapter)
+                    if (!deepCopy && copyMask.TakesPart((int)PlacedNpc_FieldIndex.VirtualMachineAdapter, out var VirtualMachineAdapterMask) && item.VirtualMachineAdapter is {} itemVirtualMachineAdapter)
+                    {
+                        itemVirtualMachineAdapter.DeepCopyIn(rhs.VirtualMachineAdapter ?? new VirtualMachineAdapter(), errorMask, VirtualMachineAdapterMask);
+                    }
+                    else if(rhs.VirtualMachineAdapter is {} rhsVirtualMachineAdapter)
                     {
                         item.VirtualMachineAdapter = rhsVirtualMachineAdapter.DeepCopy(
                             errorMask: errorMask,
@@ -3565,7 +3594,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)PlacedNpc_FieldIndex.Patrol);
                 try
                 {
-                    if(rhs.Patrol is {} rhsPatrol)
+                    if (!deepCopy && copyMask.TakesPart((int)PlacedNpc_FieldIndex.Patrol, out var PatrolMask) && item.Patrol is {} itemPatrol)
+                    {
+                        itemPatrol.DeepCopyIn(rhs.Patrol ?? new Patrol(), errorMask, PatrolMask);
+                    }
+                    else if(rhs.Patrol is {} rhsPatrol)
                     {
                         item.Patrol = rhsPatrol.DeepCopy(
                             errorMask: errorMask,
@@ -3631,7 +3664,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)PlacedNpc_FieldIndex.ActivateParents);
                 try
                 {
-                    if(rhs.ActivateParents is {} rhsActivateParents)
+                    if (!deepCopy && copyMask.TakesPart((int)PlacedNpc_FieldIndex.ActivateParents, out var ActivateParentsMask) && item.ActivateParents is {} itemActivateParents)
+                    {
+                        itemActivateParents.DeepCopyIn(rhs.ActivateParents ?? new ActivateParents(), errorMask, ActivateParentsMask);
+                    }
+                    else if(rhs.ActivateParents is {} rhsActivateParents)
                     {
                         item.ActivateParents = rhsActivateParents.DeepCopy(
                             errorMask: errorMask,
@@ -3748,7 +3785,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)PlacedNpc_FieldIndex.EnableParent);
                 try
                 {
-                    if(rhs.EnableParent is {} rhsEnableParent)
+                    if (!deepCopy && copyMask.TakesPart((int)PlacedNpc_FieldIndex.EnableParent, out var EnableParentMask) && item.EnableParent is {} itemEnableParent)
+                    {
+                        itemEnableParent.DeepCopyIn(rhs.EnableParent ?? new EnableParent(), errorMask, EnableParentMask);
+                    }
+                    else if(rhs.EnableParent is {} rhsEnableParent)
                     {
                         item.EnableParent = rhsEnableParent.DeepCopy(
                             errorMask: errorMask,
@@ -3774,7 +3815,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)PlacedNpc_FieldIndex.Ownership);
                 try
                 {
-                    if(rhs.Ownership is {} rhsOwnership)
+                    if (!deepCopy && copyMask.TakesPart((int)PlacedNpc_FieldIndex.Ownership, out var OwnershipMask) && item.Ownership is {} itemOwnership)
+                    {
+                        itemOwnership.DeepCopyIn(rhs.Ownership ?? new Ownership(), errorMask, OwnershipMask);
+                    }
+                    else if(rhs.Ownership is {} rhsOwnership)
                     {
                         item.Ownership = rhsOwnership.DeepCopy(
                             errorMask: errorMask,

@@ -1255,6 +1255,30 @@ namespace Mutagen.Bethesda.Starfield
         
         #endregion
         
+        public override StarfieldMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IStarfieldMajorRecordGetter item,
+            IStarfieldMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IImageSpaceGetter ownRhs) return GetEqualsMask((IImageSpaceGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new ImageSpace.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IImageSpaceGetter ownRhs) return GetEqualsMask((IImageSpaceGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new ImageSpace.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1285,6 +1309,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -1318,7 +1343,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)ImageSpace_FieldIndex.Reflection);
                 try
                 {
-                    if(rhs.Reflection is {} rhsReflection)
+                    if (!deepCopy && copyMask.TakesPart((int)ImageSpace_FieldIndex.Reflection, out var ReflectionMask) && item.Reflection is {} itemReflection)
+                    {
+                        itemReflection.DeepCopyIn(rhs.Reflection ?? new Reflection(), errorMask, ReflectionMask);
+                    }
+                    else if(rhs.Reflection is {} rhsReflection)
                     {
                         item.Reflection = rhsReflection.DeepCopy(
                             errorMask: errorMask,
@@ -1348,7 +1377,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)ImageSpace_FieldIndex.ReflectionDiff);
                 try
                 {
-                    if(rhs.ReflectionDiff is {} rhsReflectionDiff)
+                    if (!deepCopy && copyMask.TakesPart((int)ImageSpace_FieldIndex.ReflectionDiff, out var ReflectionDiffMask) && item.ReflectionDiff is {} itemReflectionDiff)
+                    {
+                        itemReflectionDiff.DeepCopyIn(rhs.ReflectionDiff ?? new Reflection(), errorMask, ReflectionDiffMask);
+                    }
+                    else if(rhs.ReflectionDiff is {} rhsReflectionDiff)
                     {
                         item.ReflectionDiff = rhsReflectionDiff.DeepCopy(
                             errorMask: errorMask,

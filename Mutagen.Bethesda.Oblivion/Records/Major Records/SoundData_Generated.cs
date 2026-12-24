@@ -567,7 +567,7 @@ namespace Mutagen.Bethesda.Oblivion
             ISoundDataInternalGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            return ((SoundDataCommon)((ISoundDataGetter)item).CommonInstance()!).GetEqualsMask(
+            return ((SoundDataCommon)((ISoundDataGetter)item).CommonInstance()!).GetEqualsMaskByClass(
                 item: item,
                 rhs: rhs,
                 include: include);
@@ -981,6 +981,14 @@ namespace Mutagen.Bethesda.Oblivion
             yield break;
         }
         
+        public virtual SoundData.Mask<bool> GetEqualsMaskByClass(
+            ISoundDataInternalGetter item,
+            ISoundDataInternalGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            return GetEqualsMask(item, rhs, include);
+        }
+        
         #endregion
         
     }
@@ -1011,6 +1019,7 @@ namespace Mutagen.Bethesda.Oblivion
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)SoundData_FieldIndex.MinimumAttenuationDistance) ?? true))
             {
                 item.MinimumAttenuationDistance = rhs.MinimumAttenuationDistance;

@@ -1845,6 +1845,30 @@ namespace Mutagen.Bethesda.Oblivion
         
         #endregion
         
+        public override OblivionMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IOblivionMajorRecordGetter item,
+            IOblivionMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IArmorGetter ownRhs) return GetEqualsMask((IArmorGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Armor.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IArmorGetter ownRhs) return GetEqualsMask((IArmorGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Armor.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1875,6 +1899,7 @@ namespace Mutagen.Bethesda.Oblivion
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -1924,7 +1949,11 @@ namespace Mutagen.Bethesda.Oblivion
                 errorMask?.PushIndex((int)Armor_FieldIndex.ClothingFlags);
                 try
                 {
-                    if(rhs.ClothingFlags is {} rhsClothingFlags)
+                    if (!deepCopy && copyMask.TakesPart((int)Armor_FieldIndex.ClothingFlags, out var ClothingFlagsMask) && item.ClothingFlags is {} itemClothingFlags)
+                    {
+                        itemClothingFlags.DeepCopyIn(rhs.ClothingFlags ?? new ClothingFlags(), errorMask, ClothingFlagsMask);
+                    }
+                    else if(rhs.ClothingFlags is {} rhsClothingFlags)
                     {
                         item.ClothingFlags = rhsClothingFlags.DeepCopy(
                             errorMask: errorMask,
@@ -1950,7 +1979,11 @@ namespace Mutagen.Bethesda.Oblivion
                 errorMask?.PushIndex((int)Armor_FieldIndex.MaleBipedModel);
                 try
                 {
-                    if(rhs.MaleBipedModel is {} rhsMaleBipedModel)
+                    if (!deepCopy && copyMask.TakesPart((int)Armor_FieldIndex.MaleBipedModel, out var MaleBipedModelMask) && item.MaleBipedModel is {} itemMaleBipedModel)
+                    {
+                        itemMaleBipedModel.DeepCopyIn(rhs.MaleBipedModel ?? new Model(), errorMask, MaleBipedModelMask);
+                    }
+                    else if(rhs.MaleBipedModel is {} rhsMaleBipedModel)
                     {
                         item.MaleBipedModel = rhsMaleBipedModel.DeepCopy(
                             errorMask: errorMask,
@@ -1976,7 +2009,11 @@ namespace Mutagen.Bethesda.Oblivion
                 errorMask?.PushIndex((int)Armor_FieldIndex.MaleWorldModel);
                 try
                 {
-                    if(rhs.MaleWorldModel is {} rhsMaleWorldModel)
+                    if (!deepCopy && copyMask.TakesPart((int)Armor_FieldIndex.MaleWorldModel, out var MaleWorldModelMask) && item.MaleWorldModel is {} itemMaleWorldModel)
+                    {
+                        itemMaleWorldModel.DeepCopyIn(rhs.MaleWorldModel ?? new Model(), errorMask, MaleWorldModelMask);
+                    }
+                    else if(rhs.MaleWorldModel is {} rhsMaleWorldModel)
                     {
                         item.MaleWorldModel = rhsMaleWorldModel.DeepCopy(
                             errorMask: errorMask,
@@ -2006,7 +2043,11 @@ namespace Mutagen.Bethesda.Oblivion
                 errorMask?.PushIndex((int)Armor_FieldIndex.FemaleBipedModel);
                 try
                 {
-                    if(rhs.FemaleBipedModel is {} rhsFemaleBipedModel)
+                    if (!deepCopy && copyMask.TakesPart((int)Armor_FieldIndex.FemaleBipedModel, out var FemaleBipedModelMask) && item.FemaleBipedModel is {} itemFemaleBipedModel)
+                    {
+                        itemFemaleBipedModel.DeepCopyIn(rhs.FemaleBipedModel ?? new Model(), errorMask, FemaleBipedModelMask);
+                    }
+                    else if(rhs.FemaleBipedModel is {} rhsFemaleBipedModel)
                     {
                         item.FemaleBipedModel = rhsFemaleBipedModel.DeepCopy(
                             errorMask: errorMask,
@@ -2032,7 +2073,11 @@ namespace Mutagen.Bethesda.Oblivion
                 errorMask?.PushIndex((int)Armor_FieldIndex.FemaleWorldModel);
                 try
                 {
-                    if(rhs.FemaleWorldModel is {} rhsFemaleWorldModel)
+                    if (!deepCopy && copyMask.TakesPart((int)Armor_FieldIndex.FemaleWorldModel, out var FemaleWorldModelMask) && item.FemaleWorldModel is {} itemFemaleWorldModel)
+                    {
+                        itemFemaleWorldModel.DeepCopyIn(rhs.FemaleWorldModel ?? new Model(), errorMask, FemaleWorldModelMask);
+                    }
+                    else if(rhs.FemaleWorldModel is {} rhsFemaleWorldModel)
                     {
                         item.FemaleWorldModel = rhsFemaleWorldModel.DeepCopy(
                             errorMask: errorMask,
@@ -2062,7 +2107,11 @@ namespace Mutagen.Bethesda.Oblivion
                 errorMask?.PushIndex((int)Armor_FieldIndex.Data);
                 try
                 {
-                    if(rhs.Data is {} rhsData)
+                    if (!deepCopy && copyMask.TakesPart((int)Armor_FieldIndex.Data, out var DataMask) && item.Data is {} itemData)
+                    {
+                        itemData.DeepCopyIn(rhs.Data ?? new ArmorData(), errorMask, DataMask);
+                    }
+                    else if(rhs.Data is {} rhsData)
                     {
                         item.Data = rhsData.DeepCopy(
                             errorMask: errorMask,

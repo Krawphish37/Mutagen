@@ -1046,6 +1046,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)LocationOwnerData_FieldIndex.Owner) ?? true))
             {
                 item.Owner.SetTo(rhs.Owner.FormKey);

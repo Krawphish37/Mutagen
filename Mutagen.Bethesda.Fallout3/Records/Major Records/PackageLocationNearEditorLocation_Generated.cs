@@ -819,6 +819,18 @@ namespace Mutagen.Bethesda.Fallout3
             yield break;
         }
         
+        public override APackageLocation.Mask<bool> GetEqualsMaskByClass(
+            IAPackageLocationGetter item,
+            IAPackageLocationGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IPackageLocationNearEditorLocationGetter ownRhs) return GetEqualsMask((IPackageLocationNearEditorLocationGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new PackageLocationNearEditorLocation.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -834,6 +846,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (IAPackageLocation)item,
                 (IAPackageLocationGetter)rhs,

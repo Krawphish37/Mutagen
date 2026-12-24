@@ -1261,6 +1261,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)PlayerDialogueSceneActionItem_FieldIndex.PlayerChoice) ?? true))
             {
                 item.PlayerChoice.SetTo(rhs.PlayerChoice.FormKeyNullable);

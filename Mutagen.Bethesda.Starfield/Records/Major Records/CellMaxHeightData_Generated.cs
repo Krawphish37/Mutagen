@@ -187,7 +187,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.HeightMap.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -856,10 +856,11 @@ namespace Mutagen.Bethesda.Starfield
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.Offset = item.Offset.EqualsWithin(rhs.Offset);
-            ret.HeightMap = item.HeightMap.Array2dEqualsHelper(
+            ret.HeightMap = MutagenEqualsMaskHelper.Array2dEqualsHelper(
+                item.HeightMap,
                 rhs.HeightMap,
                 (l, r) => l == r,
-                include);
+                include: include);
         }
         
         public string Print(
@@ -983,6 +984,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)CellMaxHeightData_FieldIndex.Offset) ?? true))
             {
                 item.Offset = rhs.Offset;

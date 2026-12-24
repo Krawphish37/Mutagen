@@ -970,6 +970,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideUnknown1_FieldIndex.AccelerationRate) ?? true))
             {
                 item.AccelerationRate = rhs.AccelerationRate;

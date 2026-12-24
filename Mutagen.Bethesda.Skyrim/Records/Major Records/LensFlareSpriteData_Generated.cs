@@ -1123,6 +1123,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)LensFlareSpriteData_FieldIndex.Tint) ?? true))
             {
                 item.Tint = rhs.Tint;

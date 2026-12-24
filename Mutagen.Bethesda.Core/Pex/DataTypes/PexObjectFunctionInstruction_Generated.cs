@@ -167,8 +167,8 @@ namespace Mutagen.Bethesda.Pex
                     {
                         foreach (var item in this.Arguments.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -430,7 +430,7 @@ namespace Mutagen.Bethesda.Pex
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((OpCode, null));
-                ret.Add((Arguments == null ? DefaultOn : !Arguments.GetCrystal().CopyNothing, Arguments?.GetCrystal()));
+                ret.Add((Arguments == null ? DefaultOn : !Arguments.GetCrystal().CopyNothing, Arguments?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)

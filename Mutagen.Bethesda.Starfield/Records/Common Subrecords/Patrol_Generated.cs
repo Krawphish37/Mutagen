@@ -224,8 +224,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Topics.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -531,7 +531,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 ret.Add((IdleTime, null));
                 ret.Add((Idle, null));
-                ret.Add((Topics == null ? DefaultOn : !Topics.GetCrystal().CopyNothing, Topics?.GetCrystal()));
+                ret.Add((Topics == null ? DefaultOn : Topics.GetCrystal().Crystal.Length == 0 ? Topics.DefaultOn : !Topics.GetCrystal().CopyNothing, Topics?.GetCrystal().OfEntries()));
                 ret.Add((Topic, null));
             }
 
@@ -958,10 +958,11 @@ namespace Mutagen.Bethesda.Starfield
         {
             ret.IdleTime = item.IdleTime.EqualsWithin(rhs.IdleTime);
             ret.Idle = item.Idle.Equals(rhs.Idle);
-            ret.Topics = item.Topics.CollectionEqualsHelper(
+            ret.Topics = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Topics,
                 rhs.Topics,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             ret.Topic = item.Topic.Equals(rhs.Topic);
         }
         
@@ -1113,6 +1114,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)Patrol_FieldIndex.IdleTime) ?? true))
             {
                 item.IdleTime = rhs.IdleTime;

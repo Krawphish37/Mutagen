@@ -541,7 +541,7 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.AddTopics.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -552,8 +552,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.Responses.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -564,8 +564,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.Conditions.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -576,7 +576,7 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.Choices.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -587,7 +587,7 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.LinkFrom.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -598,7 +598,7 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.FollowUp.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1397,8 +1397,8 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.Add((PreviousTopic, null));
                 ret.Add((PreviousInfo, null));
                 ret.Add((AddTopics, null));
-                ret.Add((Responses == null ? DefaultOn : !Responses.GetCrystal().CopyNothing, Responses?.GetCrystal()));
-                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
+                ret.Add((Responses == null ? DefaultOn : !Responses.GetCrystal().CopyNothing, Responses?.GetCrystal().OfEntries()));
+                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal().OfEntries()));
                 ret.Add((Choices, null));
                 ret.Add((LinkFrom, null));
                 ret.Add((FollowUp, null));
@@ -2610,6 +2610,30 @@ namespace Mutagen.Bethesda.Fallout3
         
         #endregion
         
+        public override Fallout3MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IFallout3MajorRecordGetter item,
+            IFallout3MajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IDialogResponsesGetter ownRhs) return GetEqualsMask((IDialogResponsesGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new DialogResponses.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IDialogResponsesGetter ownRhs) return GetEqualsMask((IDialogResponsesGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new DialogResponses.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -2640,6 +2664,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -2673,7 +2698,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)DialogResponses_FieldIndex.Data);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)DialogResponses_FieldIndex.Data) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)DialogResponses_FieldIndex.Data, out var DataMask))
+                    {
+                        item.Data.DeepCopyIn(rhs.Data, errorMask, DataMask);
+                    }
+                    else
                     {
                         item.Data = rhs.Data.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)DialogResponses_FieldIndex.Data),
@@ -2831,7 +2860,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)DialogResponses_FieldIndex.BeginScript);
                 try
                 {
-                    if(rhs.BeginScript is {} rhsBeginScript)
+                    if (!deepCopy && copyMask.TakesPart((int)DialogResponses_FieldIndex.BeginScript, out var BeginScriptMask) && item.BeginScript is {} itemBeginScript)
+                    {
+                        itemBeginScript.DeepCopyIn(rhs.BeginScript ?? new ScriptFields(), errorMask, BeginScriptMask);
+                    }
+                    else if(rhs.BeginScript is {} rhsBeginScript)
                     {
                         item.BeginScript = rhsBeginScript.DeepCopy(
                             errorMask: errorMask,
@@ -2857,7 +2890,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)DialogResponses_FieldIndex.EndScript);
                 try
                 {
-                    if(rhs.EndScript is {} rhsEndScript)
+                    if (!deepCopy && copyMask.TakesPart((int)DialogResponses_FieldIndex.EndScript, out var EndScriptMask) && item.EndScript is {} itemEndScript)
+                    {
+                        itemEndScript.DeepCopyIn(rhs.EndScript ?? new ScriptFields(), errorMask, EndScriptMask);
+                    }
+                    else if(rhs.EndScript is {} rhsEndScript)
                     {
                         item.EndScript = rhsEndScript.DeepCopy(
                             errorMask: errorMask,

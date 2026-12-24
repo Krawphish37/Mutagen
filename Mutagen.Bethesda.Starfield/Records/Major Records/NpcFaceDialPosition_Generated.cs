@@ -888,6 +888,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)NpcFaceDialPosition_FieldIndex.Index) ?? true))
             {
                 item.Index = rhs.Index;

@@ -1042,12 +1042,17 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)ArmorModel_FieldIndex.Model) ?? true))
             {
                 errorMask?.PushIndex((int)ArmorModel_FieldIndex.Model);
                 try
                 {
-                    if(rhs.Model is {} rhsModel)
+                    if (!deepCopy && copyMask.TakesPart((int)ArmorModel_FieldIndex.Model, out var ModelMask) && item.Model is {} itemModel)
+                    {
+                        itemModel.DeepCopyIn(rhs.Model ?? new Model(), errorMask, ModelMask);
+                    }
+                    else if(rhs.Model is {} rhsModel)
                     {
                         item.Model = rhsModel.DeepCopy(
                             errorMask: errorMask,
@@ -1073,7 +1078,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)ArmorModel_FieldIndex.Icons);
                 try
                 {
-                    if(rhs.Icons is {} rhsIcons)
+                    if (!deepCopy && copyMask.TakesPart((int)ArmorModel_FieldIndex.Icons, out var IconsMask) && item.Icons is {} itemIcons)
+                    {
+                        itemIcons.DeepCopyIn(rhs.Icons ?? new Icons(), errorMask, IconsMask);
+                    }
+                    else if(rhs.Icons is {} rhsIcons)
                     {
                         item.Icons = rhsIcons.DeepCopy(
                             errorMask: errorMask,

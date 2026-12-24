@@ -702,7 +702,7 @@ namespace Mutagen.Bethesda.Fallout3
             ISoundDataGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            return ((SoundDataCommon)((ISoundDataGetter)item).CommonInstance()!).GetEqualsMask(
+            return ((SoundDataCommon)((ISoundDataGetter)item).CommonInstance()!).GetEqualsMaskByClass(
                 item: item,
                 rhs: rhs,
                 include: include);
@@ -1164,6 +1164,14 @@ namespace Mutagen.Bethesda.Fallout3
             yield break;
         }
         
+        public virtual SoundData.Mask<bool> GetEqualsMaskByClass(
+            ISoundDataGetter item,
+            ISoundDataGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            return GetEqualsMask(item, rhs, include);
+        }
+        
         #endregion
         
     }
@@ -1179,6 +1187,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)SoundData_FieldIndex.MinimumAttenuationDistance) ?? true))
             {
                 item.MinimumAttenuationDistance = rhs.MinimumAttenuationDistance;

@@ -473,7 +473,7 @@ namespace Mutagen.Bethesda.Fallout4
             IBaseLayerGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            return ((BaseLayerCommon)((IBaseLayerGetter)item).CommonInstance()!).GetEqualsMask(
+            return ((BaseLayerCommon)((IBaseLayerGetter)item).CommonInstance()!).GetEqualsMaskByClass(
                 item: item,
                 rhs: rhs,
                 include: include);
@@ -867,6 +867,14 @@ namespace Mutagen.Bethesda.Fallout4
             yield break;
         }
         
+        public virtual BaseLayer.Mask<bool> GetEqualsMaskByClass(
+            IBaseLayerGetter item,
+            IBaseLayerGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            return GetEqualsMask(item, rhs, include);
+        }
+        
         #endregion
         
     }
@@ -882,12 +890,17 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)BaseLayer_FieldIndex.Header) ?? true))
             {
                 errorMask?.PushIndex((int)BaseLayer_FieldIndex.Header);
                 try
                 {
-                    if(rhs.Header is {} rhsHeader)
+                    if (!deepCopy && copyMask.TakesPart((int)BaseLayer_FieldIndex.Header, out var HeaderMask) && item.Header is {} itemHeader)
+                    {
+                        itemHeader.DeepCopyIn(rhs.Header ?? new LayerHeader(), errorMask, HeaderMask);
+                    }
+                    else if(rhs.Header is {} rhsHeader)
                     {
                         item.Header = rhsHeader.DeepCopy(
                             errorMask: errorMask,

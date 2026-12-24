@@ -893,11 +893,11 @@ namespace Mutagen.Bethesda.Oblivion
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.File = string.Equals(item.File, rhs.File);
-            ret.Data = EqualsMaskHelper.EqualsHelper(
+            ret.Data = MutagenEqualsMaskHelper.EqualsHelper(
                 item.Data,
                 rhs.Data,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
-                include);
+                include: include);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -1130,6 +1130,30 @@ namespace Mutagen.Bethesda.Oblivion
         
         #endregion
         
+        public override OblivionMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IOblivionMajorRecordGetter item,
+            IOblivionMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ISoundGetter ownRhs) return GetEqualsMask((ISoundGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Sound.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ISoundGetter ownRhs) return GetEqualsMask((ISoundGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Sound.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1160,6 +1184,7 @@ namespace Mutagen.Bethesda.Oblivion
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -1197,7 +1222,18 @@ namespace Mutagen.Bethesda.Oblivion
                 errorMask?.PushIndex((int)Sound_FieldIndex.Data);
                 try
                 {
-                    if(rhs.Data is {} rhsData)
+                    if (!deepCopy && copyMask.TakesPart((int)Sound_FieldIndex.Data, out var DataMask) && item.Data is {} itemData)
+                    {
+                        var fromData = rhs.Data ?? PartialCopy.Emptied((SoundData)itemData.DeepCopy());
+                        if (!PartialCopy.IsSameClass(itemData, fromData))
+                        {
+                            // It becomes one of the source's class; the fields that both classes have stay
+                            item.Data = fromData.DeepCopy(errorMask, DataMask);
+                            SoundDataSetterTranslationCommon.Instance.DeepCopyIn(item.Data, itemData, errorMask, copyMask: null, deepCopy: deepCopy);
+                        }
+                        item.Data.DeepCopyIn(fromData, errorMask, DataMask);
+                    }
+                    else if(rhs.Data is {} rhsData)
                     {
                         item.Data = rhsData.DeepCopy(
                             errorMask: errorMask,

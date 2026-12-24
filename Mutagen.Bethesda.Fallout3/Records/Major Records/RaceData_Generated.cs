@@ -1398,12 +1398,17 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)RaceData_FieldIndex.SkillBoost0) ?? true))
             {
                 errorMask?.PushIndex((int)RaceData_FieldIndex.SkillBoost0);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)RaceData_FieldIndex.SkillBoost0) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)RaceData_FieldIndex.SkillBoost0, out var SkillBoost0Mask))
+                    {
+                        item.SkillBoost0.DeepCopyIn(rhs.SkillBoost0, errorMask, SkillBoost0Mask);
+                    }
+                    else
                     {
                         item.SkillBoost0 = rhs.SkillBoost0.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)RaceData_FieldIndex.SkillBoost0),
@@ -1425,7 +1430,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)RaceData_FieldIndex.SkillBoost1);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)RaceData_FieldIndex.SkillBoost1) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)RaceData_FieldIndex.SkillBoost1, out var SkillBoost1Mask))
+                    {
+                        item.SkillBoost1.DeepCopyIn(rhs.SkillBoost1, errorMask, SkillBoost1Mask);
+                    }
+                    else
                     {
                         item.SkillBoost1 = rhs.SkillBoost1.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)RaceData_FieldIndex.SkillBoost1),
@@ -1447,7 +1456,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)RaceData_FieldIndex.SkillBoost2);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)RaceData_FieldIndex.SkillBoost2) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)RaceData_FieldIndex.SkillBoost2, out var SkillBoost2Mask))
+                    {
+                        item.SkillBoost2.DeepCopyIn(rhs.SkillBoost2, errorMask, SkillBoost2Mask);
+                    }
+                    else
                     {
                         item.SkillBoost2 = rhs.SkillBoost2.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)RaceData_FieldIndex.SkillBoost2),
@@ -1469,7 +1482,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)RaceData_FieldIndex.SkillBoost3);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)RaceData_FieldIndex.SkillBoost3) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)RaceData_FieldIndex.SkillBoost3, out var SkillBoost3Mask))
+                    {
+                        item.SkillBoost3.DeepCopyIn(rhs.SkillBoost3, errorMask, SkillBoost3Mask);
+                    }
+                    else
                     {
                         item.SkillBoost3 = rhs.SkillBoost3.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)RaceData_FieldIndex.SkillBoost3),
@@ -1491,7 +1508,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)RaceData_FieldIndex.SkillBoost4);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)RaceData_FieldIndex.SkillBoost4) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)RaceData_FieldIndex.SkillBoost4, out var SkillBoost4Mask))
+                    {
+                        item.SkillBoost4.DeepCopyIn(rhs.SkillBoost4, errorMask, SkillBoost4Mask);
+                    }
+                    else
                     {
                         item.SkillBoost4 = rhs.SkillBoost4.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)RaceData_FieldIndex.SkillBoost4),
@@ -1513,7 +1534,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)RaceData_FieldIndex.SkillBoost5);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)RaceData_FieldIndex.SkillBoost5) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)RaceData_FieldIndex.SkillBoost5, out var SkillBoost5Mask))
+                    {
+                        item.SkillBoost5.DeepCopyIn(rhs.SkillBoost5, errorMask, SkillBoost5Mask);
+                    }
+                    else
                     {
                         item.SkillBoost5 = rhs.SkillBoost5.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)RaceData_FieldIndex.SkillBoost5),
@@ -1535,7 +1560,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)RaceData_FieldIndex.SkillBoost6);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)RaceData_FieldIndex.SkillBoost6) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)RaceData_FieldIndex.SkillBoost6, out var SkillBoost6Mask))
+                    {
+                        item.SkillBoost6.DeepCopyIn(rhs.SkillBoost6, errorMask, SkillBoost6Mask);
+                    }
+                    else
                     {
                         item.SkillBoost6 = rhs.SkillBoost6.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)RaceData_FieldIndex.SkillBoost6),

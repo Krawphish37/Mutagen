@@ -2440,6 +2440,30 @@ namespace Mutagen.Bethesda.Fallout4
         
         #endregion
         
+        public override Fallout4MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IFallout4MajorRecordGetter item,
+            IFallout4MajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IExplosionGetter ownRhs) return GetEqualsMask((IExplosionGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Explosion.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IExplosionGetter ownRhs) return GetEqualsMask((IExplosionGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Explosion.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -2470,6 +2494,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -2503,7 +2528,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)Explosion_FieldIndex.ObjectBounds);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)Explosion_FieldIndex.ObjectBounds) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)Explosion_FieldIndex.ObjectBounds, out var ObjectBoundsMask))
+                    {
+                        item.ObjectBounds.DeepCopyIn(rhs.ObjectBounds, errorMask, ObjectBoundsMask);
+                    }
+                    else
                     {
                         item.ObjectBounds = rhs.ObjectBounds.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)Explosion_FieldIndex.ObjectBounds),
@@ -2529,7 +2558,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)Explosion_FieldIndex.Model);
                 try
                 {
-                    if(rhs.Model is {} rhsModel)
+                    if (!deepCopy && copyMask.TakesPart((int)Explosion_FieldIndex.Model, out var ModelMask) && item.Model is {} itemModel)
+                    {
+                        itemModel.DeepCopyIn(rhs.Model ?? new Model(), errorMask, ModelMask);
+                    }
+                    else if(rhs.Model is {} rhsModel)
                     {
                         item.Model = rhsModel.DeepCopy(
                             errorMask: errorMask,
@@ -3080,7 +3113,7 @@ namespace Mutagen.Bethesda.Fallout4
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "Damage");
                     item.Damage = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
+                    if (frame.MetaData.FormVersion!.Value >= 97 && dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 97)) ValuePositionRecorder.Field(dataFrame, "InnerRadius");
                     if (frame.MetaData.FormVersion!.Value >= 97)
                     {
@@ -3111,14 +3144,14 @@ namespace Mutagen.Bethesda.Fallout4
                         reader: dataFrame,
                         length: 4);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
+                    if (frame.MetaData.FormVersion!.Value >= 70 && dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 70)) ValuePositionRecorder.Field(dataFrame, "PlacedObjectAutoFadeDelay");
                     if (frame.MetaData.FormVersion!.Value >= 70)
                     {
                         item.PlacedObjectAutoFadeDelay = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     }
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 70)) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
+                    if (frame.MetaData.FormVersion!.Value >= 91 && dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 91)) ValuePositionRecorder.Field(dataFrame, "Stagger");
                     if (frame.MetaData.FormVersion!.Value >= 91)
                     {
@@ -3127,21 +3160,21 @@ namespace Mutagen.Bethesda.Fallout4
                             length: 4);
                     }
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 91)) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 12) return null;
+                    if (frame.MetaData.FormVersion!.Value >= 112 && dataFrame.Remaining < 12) return null;
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 112)) ValuePositionRecorder.Field(dataFrame, "SpawnPosition");
                     if (frame.MetaData.FormVersion!.Value >= 112)
                     {
                         item.SpawnPosition = P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     }
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 112)) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
+                    if (frame.MetaData.FormVersion!.Value >= 112 && dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 112)) ValuePositionRecorder.Field(dataFrame, "SpawnSpreadDegrees");
                     if (frame.MetaData.FormVersion!.Value >= 112)
                     {
                         item.SpawnSpreadDegrees = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     }
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 112)) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
+                    if (frame.MetaData.FormVersion!.Value >= 112 && dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 112)) ValuePositionRecorder.Field(dataFrame, "SpawnCount");
                     if (frame.MetaData.FormVersion!.Value >= 112)
                     {

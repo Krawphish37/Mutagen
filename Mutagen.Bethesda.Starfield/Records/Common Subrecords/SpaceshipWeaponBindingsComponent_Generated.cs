@@ -932,6 +932,18 @@ namespace Mutagen.Bethesda.Starfield
             yield break;
         }
         
+        public override AComponent.Mask<bool> GetEqualsMaskByClass(
+            IAComponentGetter item,
+            IAComponentGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ISpaceshipWeaponBindingsComponentGetter ownRhs) return GetEqualsMask((ISpaceshipWeaponBindingsComponentGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new SpaceshipWeaponBindingsComponent.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -947,6 +959,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (IAComponent)item,
                 (IAComponentGetter)rhs,

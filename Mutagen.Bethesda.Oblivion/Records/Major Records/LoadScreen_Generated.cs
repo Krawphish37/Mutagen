@@ -213,8 +213,8 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         foreach (var item in this.Locations.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -479,7 +479,7 @@ namespace Mutagen.Bethesda.Oblivion
                 base.GetCrystal(ret);
                 ret.Add((Icon, null));
                 ret.Add((Description, null));
-                ret.Add((Locations == null ? DefaultOn : !Locations.GetCrystal().CopyNothing, Locations?.GetCrystal()));
+                ret.Add((Locations == null ? DefaultOn : !Locations.GetCrystal().CopyNothing, Locations?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1260,6 +1260,30 @@ namespace Mutagen.Bethesda.Oblivion
         
         #endregion
         
+        public override OblivionMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IOblivionMajorRecordGetter item,
+            IOblivionMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ILoadScreenGetter ownRhs) return GetEqualsMask((ILoadScreenGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new LoadScreen.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ILoadScreenGetter ownRhs) return GetEqualsMask((ILoadScreenGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new LoadScreen.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1290,6 +1314,7 @@ namespace Mutagen.Bethesda.Oblivion
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(

@@ -69,7 +69,7 @@ namespace Mutagen.Bethesda.Oblivion
         public Byte Unknown { get; set; } = default(Byte);
         #endregion
         #region LayerNumber
-        public UInt16 LayerNumber { get; set; } = default(UInt16);
+        public Int16 LayerNumber { get; set; } = default(Int16);
         #endregion
 
         #region To String
@@ -530,7 +530,7 @@ namespace Mutagen.Bethesda.Oblivion
         new IFormLink<ILandTextureGetter> Texture { get; set; }
         new Quadrant Quadrant { get; set; }
         new Byte Unknown { get; set; }
-        new UInt16 LayerNumber { get; set; }
+        new Int16 LayerNumber { get; set; }
     }
 
     public partial interface ILayerHeaderGetter :
@@ -549,7 +549,7 @@ namespace Mutagen.Bethesda.Oblivion
         IFormLinkGetter<ILandTextureGetter> Texture { get; }
         Quadrant Quadrant { get; }
         Byte Unknown { get; }
-        UInt16 LayerNumber { get; }
+        Int16 LayerNumber { get; }
 
     }
 
@@ -811,7 +811,7 @@ namespace Mutagen.Bethesda.Oblivion
             item.Texture.Clear();
             item.Quadrant = default(Quadrant);
             item.Unknown = default(Byte);
-            item.LayerNumber = default(UInt16);
+            item.LayerNumber = default(Int16);
         }
         
         #region Mutagen
@@ -998,6 +998,7 @@ namespace Mutagen.Bethesda.Oblivion
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)LayerHeader_FieldIndex.Texture) ?? true))
             {
                 item.Texture.SetTo(rhs.Texture.FormKey);
@@ -1199,7 +1200,7 @@ namespace Mutagen.Bethesda.Oblivion
             item.Unknown = frame.ReadUInt8();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "LayerNumber");
-            item.LayerNumber = frame.ReadUInt16();
+            item.LayerNumber = frame.ReadInt16();
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
 
@@ -1270,7 +1271,7 @@ namespace Mutagen.Bethesda.Oblivion
         public IFormLinkGetter<ILandTextureGetter> Texture => FormLinkBinaryTranslation.Instance.OverlayFactory<ILandTextureGetter>(_package, _structData.Span.Slice(0x0, 0x4));
         public Quadrant Quadrant => EnumBinaryTranslation<Quadrant, MutagenFrame, MutagenWriter>.ConvertNarrow(_structData.Span.Slice(0x4, 0x1)[0], 1);
         public Byte Unknown => _structData.Span[0x5];
-        public UInt16 LayerNumber => BinaryPrimitives.ReadUInt16LittleEndian(_structData.Slice(0x6, 0x2));
+        public Int16 LayerNumber => BinaryPrimitives.ReadInt16LittleEndian(_structData.Slice(0x6, 0x2));
         partial void CustomFactoryEnd(
             OverlayStream stream,
             int finalPos,

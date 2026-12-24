@@ -1041,6 +1041,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)FurnitureMarker_FieldIndex.Enabled) ?? true))
             {
                 item.Enabled = rhs.Enabled;
@@ -1050,7 +1051,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)FurnitureMarker_FieldIndex.DisabledEntryPoints);
                 try
                 {
-                    if(rhs.DisabledEntryPoints is {} rhsDisabledEntryPoints)
+                    if (!deepCopy && copyMask.TakesPart((int)FurnitureMarker_FieldIndex.DisabledEntryPoints, out var DisabledEntryPointsMask) && item.DisabledEntryPoints is {} itemDisabledEntryPoints)
+                    {
+                        itemDisabledEntryPoints.DeepCopyIn(rhs.DisabledEntryPoints ?? new EntryPoints(), errorMask, DisabledEntryPointsMask);
+                    }
+                    else if(rhs.DisabledEntryPoints is {} rhsDisabledEntryPoints)
                     {
                         item.DisabledEntryPoints = rhsDisabledEntryPoints.DeepCopy(
                             errorMask: errorMask,
@@ -1080,7 +1085,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)FurnitureMarker_FieldIndex.EntryPoints);
                 try
                 {
-                    if(rhs.EntryPoints is {} rhsEntryPoints)
+                    if (!deepCopy && copyMask.TakesPart((int)FurnitureMarker_FieldIndex.EntryPoints, out var EntryPointsMask) && item.EntryPoints is {} itemEntryPoints)
+                    {
+                        itemEntryPoints.DeepCopyIn(rhs.EntryPoints ?? new EntryPoints(), errorMask, EntryPointsMask);
+                    }
+                    else if(rhs.EntryPoints is {} rhsEntryPoints)
                     {
                         item.EntryPoints = rhsEntryPoints.DeepCopy(
                             errorMask: errorMask,

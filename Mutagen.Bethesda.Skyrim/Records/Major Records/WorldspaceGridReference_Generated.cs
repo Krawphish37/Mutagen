@@ -189,8 +189,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.References.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -452,7 +452,7 @@ namespace Mutagen.Bethesda.Skyrim
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((GridPosition, null));
-                ret.Add((References == null ? DefaultOn : !References.GetCrystal().CopyNothing, References?.GetCrystal()));
+                ret.Add((References == null ? DefaultOn : !References.GetCrystal().CopyNothing, References?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -993,6 +993,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)WorldspaceGridReference_FieldIndex.GridPosition) ?? true))
             {
                 item.GridPosition = rhs.GridPosition;

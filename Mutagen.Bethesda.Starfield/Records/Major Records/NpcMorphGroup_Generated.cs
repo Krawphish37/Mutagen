@@ -888,6 +888,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)NpcMorphGroup_FieldIndex.MorphGroup) ?? true))
             {
                 item.MorphGroup = rhs.MorphGroup;

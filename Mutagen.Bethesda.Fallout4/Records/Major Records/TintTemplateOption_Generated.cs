@@ -351,8 +351,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.Conditions.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -363,7 +363,7 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.Textures.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -375,8 +375,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.TemplateColors.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -901,10 +901,10 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((Index, null));
                 ret.Add((Name, null));
                 ret.Add((Flags, null));
-                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
+                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal().OfEntries()));
                 ret.Add((Textures, null));
                 ret.Add((BlendOperation, null));
-                ret.Add((TemplateColors == null ? DefaultOn : !TemplateColors.GetCrystal().CopyNothing, TemplateColors?.GetCrystal()));
+                ret.Add((TemplateColors == null ? DefaultOn : !TemplateColors.GetCrystal().CopyNothing, TemplateColors?.GetCrystal().OfEntries()));
                 ret.Add((Default, null));
                 ret.Add((DefaultIndex, null));
             }
@@ -1406,10 +1406,11 @@ namespace Mutagen.Bethesda.Fallout4
             ret.Index = item.Index == rhs.Index;
             ret.Name = object.Equals(item.Name, rhs.Name);
             ret.Flags = item.Flags == rhs.Flags;
-            ret.Conditions = item.Conditions.CollectionEqualsHelper(
+            ret.Conditions = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Conditions,
                 rhs.Conditions,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             ret.Textures = item.Textures.CollectionEqualsHelper(
                 rhs.Textures,
                 (l, r) => object.Equals(l, r),
@@ -1689,6 +1690,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)TintTemplateOption_FieldIndex.Slot) ?? true))
             {
                 item.Slot = rhs.Slot;

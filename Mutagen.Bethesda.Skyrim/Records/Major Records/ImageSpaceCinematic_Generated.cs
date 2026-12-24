@@ -934,6 +934,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)ImageSpaceCinematic_FieldIndex.Saturation) ?? true))
             {
                 item.Saturation = rhs.Saturation;

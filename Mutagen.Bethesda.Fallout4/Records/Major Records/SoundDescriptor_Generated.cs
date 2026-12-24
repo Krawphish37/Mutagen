@@ -403,7 +403,7 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.SoundFiles.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -415,8 +415,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.Conditions.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -432,7 +432,7 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.Descriptors.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -443,8 +443,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.RatesOfFire.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -991,10 +991,10 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((AlternateSoundFor, null));
                 ret.Add((SoundFiles, null));
                 ret.Add((OutputModel, null));
-                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
+                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal().OfEntries()));
                 ret.Add((LoopAndRumble != null ? LoopAndRumble.OnOverall : DefaultOn, LoopAndRumble?.GetCrystal()));
                 ret.Add((Descriptors, null));
-                ret.Add((RatesOfFire == null ? DefaultOn : !RatesOfFire.GetCrystal().CopyNothing, RatesOfFire?.GetCrystal()));
+                ret.Add((RatesOfFire == null ? DefaultOn : !RatesOfFire.GetCrystal().CopyNothing, RatesOfFire?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1618,11 +1618,11 @@ namespace Mutagen.Bethesda.Fallout4
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.Notes = string.Equals(item.Notes, rhs.Notes);
-            ret.Data = EqualsMaskHelper.EqualsHelper(
+            ret.Data = MutagenEqualsMaskHelper.EqualsHelper(
                 item.Data,
                 rhs.Data,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
-                include);
+                include: include);
             ret.Category = item.Category.Equals(rhs.Category);
             ret.AlternateSoundFor = item.AlternateSoundFor.Equals(rhs.AlternateSoundFor);
             ret.SoundFiles = item.SoundFiles.CollectionEqualsHelper(
@@ -1630,10 +1630,11 @@ namespace Mutagen.Bethesda.Fallout4
                 (l, r) => object.Equals(l, r),
                 include);
             ret.OutputModel = item.OutputModel.Equals(rhs.OutputModel);
-            ret.Conditions = item.Conditions.CollectionEqualsHelper(
+            ret.Conditions = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Conditions,
                 rhs.Conditions,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             ret.LoopAndRumble = EqualsMaskHelper.EqualsHelper(
                 item.LoopAndRumble,
                 rhs.LoopAndRumble,
@@ -2070,6 +2071,30 @@ namespace Mutagen.Bethesda.Fallout4
         
         #endregion
         
+        public override Fallout4MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IFallout4MajorRecordGetter item,
+            IFallout4MajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ISoundDescriptorGetter ownRhs) return GetEqualsMask((ISoundDescriptorGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new SoundDescriptor.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ISoundDescriptorGetter ownRhs) return GetEqualsMask((ISoundDescriptorGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new SoundDescriptor.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -2100,6 +2125,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -2137,7 +2163,18 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)SoundDescriptor_FieldIndex.Data);
                 try
                 {
-                    if(rhs.Data is {} rhsData)
+                    if (!deepCopy && copyMask.TakesPart((int)SoundDescriptor_FieldIndex.Data, out var DataMask) && item.Data is {} itemData)
+                    {
+                        var fromData = rhs.Data ?? PartialCopy.Emptied((ASoundDescriptor)itemData.DeepCopy());
+                        if (!PartialCopy.IsSameClass(itemData, fromData))
+                        {
+                            // It becomes one of the source's class; the fields that both classes have stay
+                            item.Data = fromData.DeepCopy(errorMask, DataMask);
+                            ASoundDescriptorSetterTranslationCommon.Instance.DeepCopyIn(item.Data, itemData, errorMask, copyMask: null, deepCopy: deepCopy);
+                        }
+                        item.Data.DeepCopyIn(fromData, errorMask, DataMask);
+                    }
+                    else if(rhs.Data is {} rhsData)
                     {
                         item.Data = rhsData.DeepCopy(
                             errorMask: errorMask,
@@ -2218,7 +2255,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)SoundDescriptor_FieldIndex.LoopAndRumble);
                 try
                 {
-                    if(rhs.LoopAndRumble is {} rhsLoopAndRumble)
+                    if (!deepCopy && copyMask.TakesPart((int)SoundDescriptor_FieldIndex.LoopAndRumble, out var LoopAndRumbleMask) && item.LoopAndRumble is {} itemLoopAndRumble)
+                    {
+                        itemLoopAndRumble.DeepCopyIn(rhs.LoopAndRumble ?? new SoundLoopAndRumble(), errorMask, LoopAndRumbleMask);
+                    }
+                    else if(rhs.LoopAndRumble is {} rhsLoopAndRumble)
                     {
                         item.LoopAndRumble = rhsLoopAndRumble.DeepCopy(
                             errorMask: errorMask,

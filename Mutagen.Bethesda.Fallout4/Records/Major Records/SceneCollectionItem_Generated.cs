@@ -911,6 +911,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)SceneCollectionItem_FieldIndex.Scene) ?? true))
             {
                 item.Scene.SetTo(rhs.Scene.FormKey);

@@ -671,7 +671,7 @@ namespace Mutagen.Bethesda.Starfield
             IASceneActionGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            return ((ASceneActionCommon)((IASceneActionGetter)item).CommonInstance()!).GetEqualsMask(
+            return ((ASceneActionCommon)((IASceneActionGetter)item).CommonInstance()!).GetEqualsMaskByClass(
                 item: item,
                 rhs: rhs,
                 include: include);
@@ -1142,6 +1142,14 @@ namespace Mutagen.Bethesda.Starfield
             yield break;
         }
         
+        public virtual ASceneAction.Mask<bool> GetEqualsMaskByClass(
+            IASceneActionGetter item,
+            IASceneActionGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            return GetEqualsMask(item, rhs, include);
+        }
+        
         #endregion
         
     }
@@ -1157,6 +1165,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)ASceneAction_FieldIndex.Name) ?? true))
             {
                 item.Name = rhs.Name;

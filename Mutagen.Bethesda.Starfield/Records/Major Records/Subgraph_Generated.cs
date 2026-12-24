@@ -288,7 +288,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.ActorKeywords.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -299,7 +299,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.TargetKeywords.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -311,7 +311,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.AnimationPaths.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1442,6 +1442,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)Subgraph_FieldIndex.Race) ?? true))
             {
                 item.Race.SetTo(rhs.Race.FormKeyNullable);

@@ -1077,8 +1077,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Components.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1089,8 +1089,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Properties.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1101,8 +1101,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.AddedPersistLocationReferences.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1113,8 +1113,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.MasterPersistLocationReferences.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1125,7 +1125,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.RemovedPersistLocationReferences.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1136,8 +1136,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.AddedUniqueBaseForms.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1148,8 +1148,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.LocationCellUniqueReferences.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1160,7 +1160,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.RemovedUniqueBaseForms.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1171,8 +1171,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.AddedUniqueNpcs.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1183,8 +1183,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.MasterUniqueNpcs.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1195,7 +1195,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.RemovedUniqueNpcs.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1206,8 +1206,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.AddedSpecialReferences.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1218,8 +1218,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.MasterSpecialReferences.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1230,7 +1230,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.RemovedSpecialReferences.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1241,8 +1241,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.MasterWorldspaceCells.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1253,7 +1253,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.AddedInitiallyDisabledReferences.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1264,7 +1264,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.MasterInitiallyDisabledReferences.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1275,8 +1275,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.AddedEnablePointReferences.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1287,8 +1287,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.MasterEnablePointReferences.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1300,7 +1300,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Keywords.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1311,8 +1311,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Properties2.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -3124,28 +3124,28 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.GetCrystal(ret);
                 ret.Add((VirtualMachineAdapter != null ? VirtualMachineAdapter.OnOverall : DefaultOn, VirtualMachineAdapter?.GetCrystal()));
-                ret.Add((Components == null ? DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal()));
-                ret.Add((Properties == null ? DefaultOn : !Properties.GetCrystal().CopyNothing, Properties?.GetCrystal()));
-                ret.Add((AddedPersistLocationReferences == null ? DefaultOn : !AddedPersistLocationReferences.GetCrystal().CopyNothing, AddedPersistLocationReferences?.GetCrystal()));
-                ret.Add((MasterPersistLocationReferences == null ? DefaultOn : !MasterPersistLocationReferences.GetCrystal().CopyNothing, MasterPersistLocationReferences?.GetCrystal()));
+                ret.Add((Components == null ? DefaultOn : Components.GetCrystal().Crystal.Length == 0 ? Components.DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal().OfEntries()));
+                ret.Add((Properties == null ? DefaultOn : !Properties.GetCrystal().CopyNothing, Properties?.GetCrystal().OfEntries()));
+                ret.Add((AddedPersistLocationReferences == null ? DefaultOn : !AddedPersistLocationReferences.GetCrystal().CopyNothing, AddedPersistLocationReferences?.GetCrystal().OfEntries()));
+                ret.Add((MasterPersistLocationReferences == null ? DefaultOn : !MasterPersistLocationReferences.GetCrystal().CopyNothing, MasterPersistLocationReferences?.GetCrystal().OfEntries()));
                 ret.Add((RemovedPersistLocationReferences, null));
-                ret.Add((AddedUniqueBaseForms == null ? DefaultOn : !AddedUniqueBaseForms.GetCrystal().CopyNothing, AddedUniqueBaseForms?.GetCrystal()));
-                ret.Add((LocationCellUniqueReferences == null ? DefaultOn : !LocationCellUniqueReferences.GetCrystal().CopyNothing, LocationCellUniqueReferences?.GetCrystal()));
+                ret.Add((AddedUniqueBaseForms == null ? DefaultOn : !AddedUniqueBaseForms.GetCrystal().CopyNothing, AddedUniqueBaseForms?.GetCrystal().OfEntries()));
+                ret.Add((LocationCellUniqueReferences == null ? DefaultOn : !LocationCellUniqueReferences.GetCrystal().CopyNothing, LocationCellUniqueReferences?.GetCrystal().OfEntries()));
                 ret.Add((RemovedUniqueBaseForms, null));
-                ret.Add((AddedUniqueNpcs == null ? DefaultOn : !AddedUniqueNpcs.GetCrystal().CopyNothing, AddedUniqueNpcs?.GetCrystal()));
-                ret.Add((MasterUniqueNpcs == null ? DefaultOn : !MasterUniqueNpcs.GetCrystal().CopyNothing, MasterUniqueNpcs?.GetCrystal()));
+                ret.Add((AddedUniqueNpcs == null ? DefaultOn : !AddedUniqueNpcs.GetCrystal().CopyNothing, AddedUniqueNpcs?.GetCrystal().OfEntries()));
+                ret.Add((MasterUniqueNpcs == null ? DefaultOn : !MasterUniqueNpcs.GetCrystal().CopyNothing, MasterUniqueNpcs?.GetCrystal().OfEntries()));
                 ret.Add((RemovedUniqueNpcs, null));
-                ret.Add((AddedSpecialReferences == null ? DefaultOn : !AddedSpecialReferences.GetCrystal().CopyNothing, AddedSpecialReferences?.GetCrystal()));
-                ret.Add((MasterSpecialReferences == null ? DefaultOn : !MasterSpecialReferences.GetCrystal().CopyNothing, MasterSpecialReferences?.GetCrystal()));
+                ret.Add((AddedSpecialReferences == null ? DefaultOn : !AddedSpecialReferences.GetCrystal().CopyNothing, AddedSpecialReferences?.GetCrystal().OfEntries()));
+                ret.Add((MasterSpecialReferences == null ? DefaultOn : !MasterSpecialReferences.GetCrystal().CopyNothing, MasterSpecialReferences?.GetCrystal().OfEntries()));
                 ret.Add((RemovedSpecialReferences, null));
-                ret.Add((MasterWorldspaceCells == null ? DefaultOn : !MasterWorldspaceCells.GetCrystal().CopyNothing, MasterWorldspaceCells?.GetCrystal()));
+                ret.Add((MasterWorldspaceCells == null ? DefaultOn : !MasterWorldspaceCells.GetCrystal().CopyNothing, MasterWorldspaceCells?.GetCrystal().OfEntries()));
                 ret.Add((AddedInitiallyDisabledReferences, null));
                 ret.Add((MasterInitiallyDisabledReferences, null));
-                ret.Add((AddedEnablePointReferences == null ? DefaultOn : !AddedEnablePointReferences.GetCrystal().CopyNothing, AddedEnablePointReferences?.GetCrystal()));
-                ret.Add((MasterEnablePointReferences == null ? DefaultOn : !MasterEnablePointReferences.GetCrystal().CopyNothing, MasterEnablePointReferences?.GetCrystal()));
+                ret.Add((AddedEnablePointReferences == null ? DefaultOn : !AddedEnablePointReferences.GetCrystal().CopyNothing, AddedEnablePointReferences?.GetCrystal().OfEntries()));
+                ret.Add((MasterEnablePointReferences == null ? DefaultOn : !MasterEnablePointReferences.GetCrystal().CopyNothing, MasterEnablePointReferences?.GetCrystal().OfEntries()));
                 ret.Add((Name, null));
                 ret.Add((Keywords, null));
-                ret.Add((Properties2 == null ? DefaultOn : !Properties2.GetCrystal().CopyNothing, Properties2?.GetCrystal()));
+                ret.Add((Properties2 == null ? DefaultOn : !Properties2.GetCrystal().CopyNothing, Properties2?.GetCrystal().OfEntries()));
                 ret.Add((Owner != null ? Owner.OnOverall : DefaultOn, Owner?.GetCrystal()));
                 ret.Add((ParentLocation, null));
                 ret.Add((MusicType, null));
@@ -3959,10 +3959,11 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.VirtualMachineAdapter,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.Components = item.Components.CollectionEqualsHelper(
+            ret.Components = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Components,
                 rhs.Components,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             ret.Properties = item.Properties.CollectionEqualsHelper(
                 rhs.Properties,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -5150,6 +5151,30 @@ namespace Mutagen.Bethesda.Starfield
         
         #endregion
         
+        public override StarfieldMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IStarfieldMajorRecordGetter item,
+            IStarfieldMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ILocationGetter ownRhs) return GetEqualsMask((ILocationGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Location.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ILocationGetter ownRhs) return GetEqualsMask((ILocationGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Location.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -5180,6 +5205,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -5213,7 +5239,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Location_FieldIndex.VirtualMachineAdapter);
                 try
                 {
-                    if(rhs.VirtualMachineAdapter is {} rhsVirtualMachineAdapter)
+                    if (!deepCopy && copyMask.TakesPart((int)Location_FieldIndex.VirtualMachineAdapter, out var VirtualMachineAdapterMask) && item.VirtualMachineAdapter is {} itemVirtualMachineAdapter)
+                    {
+                        itemVirtualMachineAdapter.DeepCopyIn(rhs.VirtualMachineAdapter ?? new VirtualMachineAdapter(), errorMask, VirtualMachineAdapterMask);
+                    }
+                    else if(rhs.VirtualMachineAdapter is {} rhsVirtualMachineAdapter)
                     {
                         item.VirtualMachineAdapter = rhsVirtualMachineAdapter.DeepCopy(
                             errorMask: errorMask,
@@ -5864,7 +5894,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Location_FieldIndex.Owner);
                 try
                 {
-                    if(rhs.Owner is {} rhsOwner)
+                    if (!deepCopy && copyMask.TakesPart((int)Location_FieldIndex.Owner, out var OwnerMask) && item.Owner is {} itemOwner)
+                    {
+                        itemOwner.DeepCopyIn(rhs.Owner ?? new LocationOwnerData(), errorMask, OwnerMask);
+                    }
+                    else if(rhs.Owner is {} rhsOwner)
                     {
                         item.Owner = rhsOwner.DeepCopy(
                             errorMask: errorMask,

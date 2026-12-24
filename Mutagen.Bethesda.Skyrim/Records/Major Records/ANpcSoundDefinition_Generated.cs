@@ -398,7 +398,7 @@ namespace Mutagen.Bethesda.Skyrim
             IANpcSoundDefinitionGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            return ((ANpcSoundDefinitionCommon)((IANpcSoundDefinitionGetter)item).CommonInstance()!).GetEqualsMask(
+            return ((ANpcSoundDefinitionCommon)((IANpcSoundDefinitionGetter)item).CommonInstance()!).GetEqualsMaskByClass(
                 item: item,
                 rhs: rhs,
                 include: include);
@@ -757,6 +757,14 @@ namespace Mutagen.Bethesda.Skyrim
             yield break;
         }
         
+        public virtual ANpcSoundDefinition.Mask<bool> GetEqualsMaskByClass(
+            IANpcSoundDefinitionGetter item,
+            IANpcSoundDefinitionGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            return GetEqualsMask(item, rhs, include);
+        }
+        
         #endregion
         
     }
@@ -772,6 +780,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             DeepCopyInCustom(
                 item: item,
                 rhs: rhs,

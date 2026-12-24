@@ -266,8 +266,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.Entries.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -573,7 +573,7 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.Add((ChanceNone, null));
                 ret.Add((Flags, null));
                 ret.Add((Global, null));
-                ret.Add((Entries == null ? DefaultOn : !Entries.GetCrystal().CopyNothing, Entries?.GetCrystal()));
+                ret.Add((Entries == null ? DefaultOn : !Entries.GetCrystal().CopyNothing, Entries?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1424,6 +1424,30 @@ namespace Mutagen.Bethesda.Fallout3
         
         #endregion
         
+        public override Fallout3MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IFallout3MajorRecordGetter item,
+            IFallout3MajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ILeveledItemGetter ownRhs) return GetEqualsMask((ILeveledItemGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new LeveledItem.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ILeveledItemGetter ownRhs) return GetEqualsMask((ILeveledItemGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new LeveledItem.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1454,6 +1478,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -1487,7 +1512,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)LeveledItem_FieldIndex.ObjectBounds);
                 try
                 {
-                    if(rhs.ObjectBounds is {} rhsObjectBounds)
+                    if (!deepCopy && copyMask.TakesPart((int)LeveledItem_FieldIndex.ObjectBounds, out var ObjectBoundsMask) && item.ObjectBounds is {} itemObjectBounds)
+                    {
+                        itemObjectBounds.DeepCopyIn(rhs.ObjectBounds ?? new ObjectBounds(), errorMask, ObjectBoundsMask);
+                    }
+                    else if(rhs.ObjectBounds is {} rhsObjectBounds)
                     {
                         item.ObjectBounds = rhsObjectBounds.DeepCopy(
                             errorMask: errorMask,

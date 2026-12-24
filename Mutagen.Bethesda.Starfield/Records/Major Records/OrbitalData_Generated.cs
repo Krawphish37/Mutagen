@@ -1451,6 +1451,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)OrbitalData_FieldIndex.MajorAxis) ?? true))
             {
                 item.MajorAxis = rhs.MajorAxis;

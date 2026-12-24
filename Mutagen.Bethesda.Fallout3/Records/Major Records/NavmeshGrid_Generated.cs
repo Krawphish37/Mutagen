@@ -232,8 +232,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.Cells.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -583,7 +583,7 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.Add((CellSizeY, null));
                 ret.Add((Min, null));
                 ret.Add((Max, null));
-                ret.Add((Cells == null ? DefaultOn : !Cells.GetCrystal().CopyNothing, Cells?.GetCrystal()));
+                ret.Add((Cells == null ? DefaultOn : !Cells.GetCrystal().CopyNothing, Cells?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1168,6 +1168,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)NavmeshGrid_FieldIndex.Divisor) ?? true))
             {
                 item.Divisor = rhs.Divisor;

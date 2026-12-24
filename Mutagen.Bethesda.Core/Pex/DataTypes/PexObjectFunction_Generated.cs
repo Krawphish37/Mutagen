@@ -267,8 +267,8 @@ namespace Mutagen.Bethesda.Pex
                     {
                         foreach (var item in this.Parameters.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -279,8 +279,8 @@ namespace Mutagen.Bethesda.Pex
                     {
                         foreach (var item in this.Locals.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -291,8 +291,8 @@ namespace Mutagen.Bethesda.Pex
                     {
                         foreach (var item in this.Instructions.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -748,9 +748,9 @@ namespace Mutagen.Bethesda.Pex
                 ret.Add((ReturnTypeName, null));
                 ret.Add((DocString, null));
                 ret.Add((Flags, null));
-                ret.Add((Parameters == null ? DefaultOn : !Parameters.GetCrystal().CopyNothing, Parameters?.GetCrystal()));
-                ret.Add((Locals == null ? DefaultOn : !Locals.GetCrystal().CopyNothing, Locals?.GetCrystal()));
-                ret.Add((Instructions == null ? DefaultOn : !Instructions.GetCrystal().CopyNothing, Instructions?.GetCrystal()));
+                ret.Add((Parameters == null ? DefaultOn : !Parameters.GetCrystal().CopyNothing, Parameters?.GetCrystal().OfEntries()));
+                ret.Add((Locals == null ? DefaultOn : !Locals.GetCrystal().CopyNothing, Locals?.GetCrystal().OfEntries()));
+                ret.Add((Instructions == null ? DefaultOn : !Instructions.GetCrystal().CopyNothing, Instructions?.GetCrystal().OfEntries()));
                 ret.Add((RawUserFlags, null));
             }
 

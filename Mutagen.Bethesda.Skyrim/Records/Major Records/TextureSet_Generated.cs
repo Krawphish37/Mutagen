@@ -1790,6 +1790,30 @@ namespace Mutagen.Bethesda.Skyrim
         
         #endregion
         
+        public override SkyrimMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            ISkyrimMajorRecordGetter item,
+            ISkyrimMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ITextureSetGetter ownRhs) return GetEqualsMask((ITextureSetGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new TextureSet.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ITextureSetGetter ownRhs) return GetEqualsMask((ITextureSetGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new TextureSet.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1820,6 +1844,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -1853,7 +1878,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)TextureSet_FieldIndex.ObjectBounds);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)TextureSet_FieldIndex.ObjectBounds) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)TextureSet_FieldIndex.ObjectBounds, out var ObjectBoundsMask))
+                    {
+                        item.ObjectBounds.DeepCopyIn(rhs.ObjectBounds, errorMask, ObjectBoundsMask);
+                    }
+                    else
                     {
                         item.ObjectBounds = rhs.ObjectBounds.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)TextureSet_FieldIndex.ObjectBounds),
@@ -1907,7 +1936,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)TextureSet_FieldIndex.Decal);
                 try
                 {
-                    if(rhs.Decal is {} rhsDecal)
+                    if (!deepCopy && copyMask.TakesPart((int)TextureSet_FieldIndex.Decal, out var DecalMask) && item.Decal is {} itemDecal)
+                    {
+                        itemDecal.DeepCopyIn(rhs.Decal ?? new Decal(), errorMask, DecalMask);
+                    }
+                    else if(rhs.Decal is {} rhsDecal)
                     {
                         item.Decal = rhsDecal.DeepCopy(
                             errorMask: errorMask,

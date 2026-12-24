@@ -949,6 +949,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)PlanetFlora_FieldIndex.Flora) ?? true))
             {
                 item.Flora.SetTo(rhs.Flora.FormKey);

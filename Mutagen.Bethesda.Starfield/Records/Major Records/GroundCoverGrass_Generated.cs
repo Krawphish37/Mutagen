@@ -910,6 +910,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)GroundCoverGrass_FieldIndex.Grass) ?? true))
             {
                 item.Grass.SetTo(rhs.Grass.FormKeyNullable);

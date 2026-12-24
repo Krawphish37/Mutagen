@@ -206,7 +206,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Unknown3.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1026,6 +1026,18 @@ namespace Mutagen.Bethesda.Starfield
             yield break;
         }
         
+        public override AComponent.Mask<bool> GetEqualsMaskByClass(
+            IAComponentGetter item,
+            IAComponentGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IBlockCellHeightGridComponentGetter ownRhs) return GetEqualsMask((IBlockCellHeightGridComponentGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new BlockCellHeightGridComponent.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1041,6 +1053,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (IAComponent)item,
                 (IAComponentGetter)rhs,

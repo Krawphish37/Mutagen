@@ -309,8 +309,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.PerkTree.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -638,7 +638,7 @@ namespace Mutagen.Bethesda.Skyrim
                 ret.Add((Abbreviation, null));
                 ret.Add((CNAM, null));
                 ret.Add((Skill != null ? Skill.OnOverall : DefaultOn, Skill?.GetCrystal()));
-                ret.Add((PerkTree == null ? DefaultOn : !PerkTree.GetCrystal().CopyNothing, PerkTree?.GetCrystal()));
+                ret.Add((PerkTree == null ? DefaultOn : !PerkTree.GetCrystal().CopyNothing, PerkTree?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1524,6 +1524,30 @@ namespace Mutagen.Bethesda.Skyrim
         
         #endregion
         
+        public override SkyrimMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            ISkyrimMajorRecordGetter item,
+            ISkyrimMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IActorValueInformationGetter ownRhs) return GetEqualsMask((IActorValueInformationGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new ActorValueInformation.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IActorValueInformationGetter ownRhs) return GetEqualsMask((IActorValueInformationGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new ActorValueInformation.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1554,6 +1578,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -1610,7 +1635,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)ActorValueInformation_FieldIndex.Skill);
                 try
                 {
-                    if(rhs.Skill is {} rhsSkill)
+                    if (!deepCopy && copyMask.TakesPart((int)ActorValueInformation_FieldIndex.Skill, out var SkillMask) && item.Skill is {} itemSkill)
+                    {
+                        itemSkill.DeepCopyIn(rhs.Skill ?? new ActorValueSkill(), errorMask, SkillMask);
+                    }
+                    else if(rhs.Skill is {} rhsSkill)
                     {
                         item.Skill = rhsSkill.DeepCopy(
                             errorMask: errorMask,

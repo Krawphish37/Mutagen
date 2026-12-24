@@ -590,7 +590,7 @@ namespace Mutagen.Bethesda.Starfield
             IConditionGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            return ((ConditionCommon)((IConditionGetter)item).CommonInstance()!).GetEqualsMask(
+            return ((ConditionCommon)((IConditionGetter)item).CommonInstance()!).GetEqualsMaskByClass(
                 item: item,
                 rhs: rhs,
                 include: include);
@@ -901,7 +901,11 @@ namespace Mutagen.Bethesda.Starfield
             ret.Flags = item.Flags == rhs.Flags;
             ret.Unknown1 = MemoryExtensions.SequenceEqual(item.Unknown1.Span, rhs.Unknown1.Span);
             ret.Unknown2 = item.Unknown2 == rhs.Unknown2;
-            ret.Data = MaskItemExt.Factory(item.Data.GetEqualsMask(rhs.Data, include), include);
+            ret.Data = MutagenEqualsMaskHelper.EqualsHelper(
+                item.Data,
+                rhs.Data,
+                (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
+                include: include);
         }
         
         public string Print(
@@ -1031,6 +1035,14 @@ namespace Mutagen.Bethesda.Starfield
             yield break;
         }
         
+        public virtual Condition.Mask<bool> GetEqualsMaskByClass(
+            IConditionGetter item,
+            IConditionGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            return GetEqualsMask(item, rhs, include);
+        }
+        
         #endregion
         
     }
@@ -1046,6 +1058,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)Condition_FieldIndex.CompareOperator) ?? true))
             {
                 item.CompareOperator = rhs.CompareOperator;
@@ -1067,7 +1080,17 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Condition_FieldIndex.Data);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)Condition_FieldIndex.Data) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)Condition_FieldIndex.Data, out var DataMask) && item.Data is {} itemData)
+                    {
+                        if (!PartialCopy.IsSameClass(itemData, rhs.Data))
+                        {
+                            // It becomes one of the source's class; the fields that both classes have stay
+                            item.Data = rhs.Data.DeepCopy(errorMask, DataMask);
+                            ConditionDataSetterTranslationCommon.Instance.DeepCopyIn(item.Data, itemData, errorMask, copyMask: null, deepCopy: deepCopy);
+                        }
+                        item.Data.DeepCopyIn(rhs.Data, errorMask, DataMask);
+                    }
+                    else
                     {
                         item.Data = rhs.Data.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)Condition_FieldIndex.Data),

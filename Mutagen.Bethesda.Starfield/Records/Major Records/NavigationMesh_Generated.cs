@@ -302,8 +302,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Components.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -320,8 +320,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.PreCutMapEntries.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -664,10 +664,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.GetCrystal(ret);
                 ret.Add((VirtualMachineAdapter != null ? VirtualMachineAdapter.OnOverall : DefaultOn, VirtualMachineAdapter?.GetCrystal()));
-                ret.Add((Components == null ? DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal()));
+                ret.Add((Components == null ? DefaultOn : Components.GetCrystal().Crystal.Length == 0 ? Components.DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal().OfEntries()));
                 ret.Add((NavmeshGeometry != null ? NavmeshGeometry.OnOverall : DefaultOn, NavmeshGeometry?.GetCrystal()));
                 ret.Add((NNAM, null));
-                ret.Add((PreCutMapEntries == null ? DefaultOn : !PreCutMapEntries.GetCrystal().CopyNothing, PreCutMapEntries?.GetCrystal()));
+                ret.Add((PreCutMapEntries == null ? DefaultOn : !PreCutMapEntries.GetCrystal().CopyNothing, PreCutMapEntries?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1276,10 +1276,11 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.VirtualMachineAdapter,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.Components = item.Components.CollectionEqualsHelper(
+            ret.Components = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Components,
                 rhs.Components,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             ret.NavmeshGeometry = EqualsMaskHelper.EqualsHelper(
                 item.NavmeshGeometry,
                 rhs.NavmeshGeometry,
@@ -1631,6 +1632,30 @@ namespace Mutagen.Bethesda.Starfield
         
         #endregion
         
+        public override StarfieldMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IStarfieldMajorRecordGetter item,
+            IStarfieldMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is INavigationMeshGetter ownRhs) return GetEqualsMask((INavigationMeshGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new NavigationMesh.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is INavigationMeshGetter ownRhs) return GetEqualsMask((INavigationMeshGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new NavigationMesh.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1661,6 +1686,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -1694,7 +1720,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)NavigationMesh_FieldIndex.VirtualMachineAdapter);
                 try
                 {
-                    if(rhs.VirtualMachineAdapter is {} rhsVirtualMachineAdapter)
+                    if (!deepCopy && copyMask.TakesPart((int)NavigationMesh_FieldIndex.VirtualMachineAdapter, out var VirtualMachineAdapterMask) && item.VirtualMachineAdapter is {} itemVirtualMachineAdapter)
+                    {
+                        itemVirtualMachineAdapter.DeepCopyIn(rhs.VirtualMachineAdapter ?? new VirtualMachineAdapter(), errorMask, VirtualMachineAdapterMask);
+                    }
+                    else if(rhs.VirtualMachineAdapter is {} rhsVirtualMachineAdapter)
                     {
                         item.VirtualMachineAdapter = rhsVirtualMachineAdapter.DeepCopy(
                             errorMask: errorMask,
@@ -1744,7 +1774,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)NavigationMesh_FieldIndex.NavmeshGeometry);
                 try
                 {
-                    if(rhs.NavmeshGeometry is {} rhsNavmeshGeometry)
+                    if (!deepCopy && copyMask.TakesPart((int)NavigationMesh_FieldIndex.NavmeshGeometry, out var NavmeshGeometryMask) && item.NavmeshGeometry is {} itemNavmeshGeometry)
+                    {
+                        itemNavmeshGeometry.DeepCopyIn(rhs.NavmeshGeometry ?? new NavmeshGeometry(), errorMask, NavmeshGeometryMask);
+                    }
+                    else if(rhs.NavmeshGeometry is {} rhsNavmeshGeometry)
                     {
                         item.NavmeshGeometry = rhsNavmeshGeometry.DeepCopy(
                             errorMask: errorMask,

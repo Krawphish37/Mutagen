@@ -176,7 +176,7 @@ namespace Mutagen.Bethesda.Pex
                     {
                         foreach (var item in this.Names.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }

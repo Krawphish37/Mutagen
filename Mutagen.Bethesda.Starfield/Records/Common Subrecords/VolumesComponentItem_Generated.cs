@@ -1030,7 +1030,11 @@ namespace Mutagen.Bethesda.Starfield
             ret.Unknown1 = item.Unknown1.EqualsWithin(rhs.Unknown1);
             ret.Unknown2 = item.Unknown2.EqualsWithin(rhs.Unknown2);
             ret.Unknown3 = item.Unknown3.EqualsWithin(rhs.Unknown3);
-            ret.Ender = MaskItemExt.Factory(item.Ender.GetEqualsMask(rhs.Ender, include), include);
+            ret.Ender = MutagenEqualsMaskHelper.EqualsHelper(
+                item.Ender,
+                rhs.Ender,
+                (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
+                include: include);
         }
         
         public string Print(
@@ -1214,12 +1218,17 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)VolumesComponentItem_FieldIndex.Matrix1) ?? true))
             {
                 errorMask?.PushIndex((int)VolumesComponentItem_FieldIndex.Matrix1);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)VolumesComponentItem_FieldIndex.Matrix1) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)VolumesComponentItem_FieldIndex.Matrix1, out var Matrix1Mask))
+                    {
+                        item.Matrix1.DeepCopyIn(rhs.Matrix1, errorMask, Matrix1Mask);
+                    }
+                    else
                     {
                         item.Matrix1 = rhs.Matrix1.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)VolumesComponentItem_FieldIndex.Matrix1),
@@ -1241,7 +1250,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)VolumesComponentItem_FieldIndex.Matrix2);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)VolumesComponentItem_FieldIndex.Matrix2) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)VolumesComponentItem_FieldIndex.Matrix2, out var Matrix2Mask))
+                    {
+                        item.Matrix2.DeepCopyIn(rhs.Matrix2, errorMask, Matrix2Mask);
+                    }
+                    else
                     {
                         item.Matrix2 = rhs.Matrix2.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)VolumesComponentItem_FieldIndex.Matrix2),
@@ -1263,7 +1276,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)VolumesComponentItem_FieldIndex.Matrix3);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)VolumesComponentItem_FieldIndex.Matrix3) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)VolumesComponentItem_FieldIndex.Matrix3, out var Matrix3Mask))
+                    {
+                        item.Matrix3.DeepCopyIn(rhs.Matrix3, errorMask, Matrix3Mask);
+                    }
+                    else
                     {
                         item.Matrix3 = rhs.Matrix3.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)VolumesComponentItem_FieldIndex.Matrix3),
@@ -1285,7 +1302,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)VolumesComponentItem_FieldIndex.Matrix4);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)VolumesComponentItem_FieldIndex.Matrix4) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)VolumesComponentItem_FieldIndex.Matrix4, out var Matrix4Mask))
+                    {
+                        item.Matrix4.DeepCopyIn(rhs.Matrix4, errorMask, Matrix4Mask);
+                    }
+                    else
                     {
                         item.Matrix4 = rhs.Matrix4.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)VolumesComponentItem_FieldIndex.Matrix4),
@@ -1319,7 +1340,17 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)VolumesComponentItem_FieldIndex.Ender);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)VolumesComponentItem_FieldIndex.Ender) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)VolumesComponentItem_FieldIndex.Ender, out var EnderMask) && item.Ender is {} itemEnder)
+                    {
+                        if (!PartialCopy.IsSameClass(itemEnder, rhs.Ender))
+                        {
+                            // It becomes one of the source's class; the fields that both classes have stay
+                            item.Ender = rhs.Ender.DeepCopy(errorMask, EnderMask);
+                            AVolumesUnknownEnderSetterTranslationCommon.Instance.DeepCopyIn(item.Ender, itemEnder, errorMask, copyMask: null, deepCopy: deepCopy);
+                        }
+                        item.Ender.DeepCopyIn(rhs.Ender, errorMask, EnderMask);
+                    }
+                    else
                     {
                         item.Ender = rhs.Ender.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)VolumesComponentItem_FieldIndex.Ender),

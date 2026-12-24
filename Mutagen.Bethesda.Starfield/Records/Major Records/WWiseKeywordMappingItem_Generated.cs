@@ -930,6 +930,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)WWiseKeywordMappingItem_FieldIndex.WMSI) ?? true))
             {
                 item.WMSI = rhs.WMSI;
@@ -939,7 +940,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)WWiseKeywordMappingItem_FieldIndex.Sound);
                 try
                 {
-                    if(rhs.Sound is {} rhsSound)
+                    if (!deepCopy && copyMask.TakesPart((int)WWiseKeywordMappingItem_FieldIndex.Sound, out var SoundMask) && item.Sound is {} itemSound)
+                    {
+                        itemSound.DeepCopyIn(rhs.Sound ?? new WWiseKeywordMappingSoundItem(), errorMask, SoundMask);
+                    }
+                    else if(rhs.Sound is {} rhsSound)
                     {
                         item.Sound = rhsSound.DeepCopy(
                             errorMask: errorMask,

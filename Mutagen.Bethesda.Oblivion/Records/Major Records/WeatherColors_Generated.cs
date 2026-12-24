@@ -971,6 +971,7 @@ namespace Mutagen.Bethesda.Oblivion
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)WeatherColors_FieldIndex.Sunrise) ?? true))
             {
                 item.Sunrise = rhs.Sunrise;

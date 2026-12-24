@@ -496,7 +496,7 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         foreach (var item in this.Spells.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -507,8 +507,8 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         foreach (var item in this.Relations.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -536,8 +536,8 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         foreach (var item in this.FaceData.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -551,7 +551,7 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         foreach (var item in this.Hairs.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -562,7 +562,7 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         foreach (var item in this.Eyes.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1320,7 +1320,7 @@ namespace Mutagen.Bethesda.Oblivion
                 ret.Add((Name, null));
                 ret.Add((Description, null));
                 ret.Add((Spells, null));
-                ret.Add((Relations == null ? DefaultOn : !Relations.GetCrystal().CopyNothing, Relations?.GetCrystal()));
+                ret.Add((Relations == null ? DefaultOn : !Relations.GetCrystal().CopyNothing, Relations?.GetCrystal().OfEntries()));
                 ret.Add((Data != null ? Data.OnOverall : DefaultOn, Data?.GetCrystal()));
                 ret.Add(GenderedItem.GetCrystal(Voices, DefaultOn));
                 ret.Add(GenderedItem.GetCrystal(DefaultHair, DefaultOn));
@@ -1328,7 +1328,7 @@ namespace Mutagen.Bethesda.Oblivion
                 ret.Add((FaceGenMainClamp, null));
                 ret.Add((FaceGenFaceClamp, null));
                 ret.Add(GenderedItem.GetCrystalMask(RaceStats, DefaultOn, m => m.OnOverall));
-                ret.Add((FaceData == null ? DefaultOn : !FaceData.GetCrystal().CopyNothing, FaceData?.GetCrystal()));
+                ret.Add((FaceData == null ? DefaultOn : !FaceData.GetCrystal().CopyNothing, FaceData?.GetCrystal().OfEntries()));
                 ret.Add(GenderedItem.GetCrystalMask(BodyData, DefaultOn, m => m.OnOverall));
                 ret.Add((Hairs, null));
                 ret.Add((Eyes, null));
@@ -2530,6 +2530,30 @@ namespace Mutagen.Bethesda.Oblivion
         
         #endregion
         
+        public override OblivionMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IOblivionMajorRecordGetter item,
+            IOblivionMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IRaceGetter ownRhs) return GetEqualsMask((IRaceGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Race.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IRaceGetter ownRhs) return GetEqualsMask((IRaceGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Race.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -2560,6 +2584,7 @@ namespace Mutagen.Bethesda.Oblivion
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -2644,7 +2669,11 @@ namespace Mutagen.Bethesda.Oblivion
                 errorMask?.PushIndex((int)Race_FieldIndex.Data);
                 try
                 {
-                    if(rhs.Data is {} rhsData)
+                    if (!deepCopy && copyMask.TakesPart((int)Race_FieldIndex.Data, out var DataMask) && item.Data is {} itemData)
+                    {
+                        itemData.DeepCopyIn(rhs.Data ?? new RaceData(), errorMask, DataMask);
+                    }
+                    else if(rhs.Data is {} rhsData)
                     {
                         item.Data = rhsData.DeepCopy(
                             errorMask: errorMask,
@@ -2727,20 +2756,36 @@ namespace Mutagen.Bethesda.Oblivion
                     item.RaceStats = GenderedItem.CopyAbsent(
                         item.RaceStats,
                         RaceStatsCrystal,
-                        empty: new RaceStats());
+                        empty: new RaceStats(),
+                        errorMask: errorMask,
+                        copyPart: static (l, e, m) => l.DeepCopyIn(new RaceStats(), e, m));
                 }
                 else
                 {
                     item.RaceStats = new GenderedItem<RaceStats>(
                         male: (RaceStatsCrystal?.GetShouldTranslate(0) ?? true)
-                            ? rhsRaceStatsitem.Male.DeepCopy(
-                                errorMask: errorMask,
-                                RaceStatsCrystal?.GetSubCrystal(0))
+                            ? GenderedItem.CopyPart(
+                                item.RaceStats?.Male,
+                                rhsRaceStatsitem.Male,
+                                RaceStatsCrystal,
+                                MaleFemaleGender.Male,
+                                errorMask,
+                                static (l, r, e, m) => l.DeepCopyIn(r ?? new RaceStats(), e, m))
+                                ?? rhsRaceStatsitem.Male.DeepCopy(
+                                    errorMask: errorMask,
+                                    RaceStatsCrystal?.GetSubCrystal(0))
                             : (item.RaceStats?.Male ?? new RaceStats()),
                         female: (RaceStatsCrystal?.GetShouldTranslate(1) ?? true)
-                            ? rhsRaceStatsitem.Female.DeepCopy(
-                                errorMask: errorMask,
-                                RaceStatsCrystal?.GetSubCrystal(1))
+                            ? GenderedItem.CopyPart(
+                                item.RaceStats?.Female,
+                                rhsRaceStatsitem.Female,
+                                RaceStatsCrystal,
+                                MaleFemaleGender.Female,
+                                errorMask,
+                                static (l, r, e, m) => l.DeepCopyIn(r ?? new RaceStats(), e, m))
+                                ?? rhsRaceStatsitem.Female.DeepCopy(
+                                    errorMask: errorMask,
+                                    RaceStatsCrystal?.GetSubCrystal(1))
                             : (item.RaceStats?.Female ?? new RaceStats()));
                 }
             }
@@ -2775,20 +2820,36 @@ namespace Mutagen.Bethesda.Oblivion
                 {
                     item.BodyData = GenderedItem.CopyAbsent(
                         item.BodyData,
-                        BodyDataCrystal);
+                        BodyDataCrystal,
+                        errorMask: errorMask,
+                        copyPart: static (l, e, m) => l!.DeepCopyIn(new BodyData(), e, m));
                 }
                 else
                 {
                     item.BodyData = new GenderedItem<BodyData?>(
                         male: (BodyDataCrystal?.GetShouldTranslate(0) ?? true)
-                            ? rhsBodyDataitem.Male?.DeepCopy(
-                                errorMask: errorMask,
-                                BodyDataCrystal?.GetSubCrystal(0))
+                            ? GenderedItem.CopyPart(
+                                item.BodyData?.Male,
+                                rhsBodyDataitem.Male,
+                                BodyDataCrystal,
+                                MaleFemaleGender.Male,
+                                errorMask,
+                                static (l, r, e, m) => l.DeepCopyIn(r ?? new BodyData(), e, m))
+                                ?? rhsBodyDataitem.Male?.DeepCopy(
+                                    errorMask: errorMask,
+                                    BodyDataCrystal?.GetSubCrystal(0))
                             : item.BodyData?.Male,
                         female: (BodyDataCrystal?.GetShouldTranslate(1) ?? true)
-                            ? rhsBodyDataitem.Female?.DeepCopy(
-                                errorMask: errorMask,
-                                BodyDataCrystal?.GetSubCrystal(1))
+                            ? GenderedItem.CopyPart(
+                                item.BodyData?.Female,
+                                rhsBodyDataitem.Female,
+                                BodyDataCrystal,
+                                MaleFemaleGender.Female,
+                                errorMask,
+                                static (l, r, e, m) => l.DeepCopyIn(r ?? new BodyData(), e, m))
+                                ?? rhsBodyDataitem.Female?.DeepCopy(
+                                    errorMask: errorMask,
+                                    BodyDataCrystal?.GetSubCrystal(1))
                             : item.BodyData?.Female);
                 }
             }
@@ -2851,7 +2912,11 @@ namespace Mutagen.Bethesda.Oblivion
                 errorMask?.PushIndex((int)Race_FieldIndex.FaceGenData);
                 try
                 {
-                    if(rhs.FaceGenData is {} rhsFaceGenData)
+                    if (!deepCopy && copyMask.TakesPart((int)Race_FieldIndex.FaceGenData, out var FaceGenDataMask) && item.FaceGenData is {} itemFaceGenData)
+                    {
+                        itemFaceGenData.DeepCopyIn(rhs.FaceGenData ?? new FaceGenData(), errorMask, FaceGenDataMask);
+                    }
+                    else if(rhs.FaceGenData is {} rhsFaceGenData)
                     {
                         item.FaceGenData = rhsFaceGenData.DeepCopy(
                             errorMask: errorMask,

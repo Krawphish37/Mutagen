@@ -170,7 +170,7 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Navmeshes.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -930,6 +930,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)NavmeshSet_FieldIndex.Navmeshes) ?? true))
             {
                 errorMask?.PushIndex((int)NavmeshSet_FieldIndex.Navmeshes);

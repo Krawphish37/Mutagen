@@ -383,7 +383,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.StandardLinks.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -394,7 +394,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.PreferredLinks.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -405,8 +405,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.LinkedDoors.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -417,8 +417,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Unknown2.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1016,8 +1016,8 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Data, null));
                 ret.Add((StandardLinks, null));
                 ret.Add((PreferredLinks, null));
-                ret.Add((LinkedDoors == null ? DefaultOn : !LinkedDoors.GetCrystal().CopyNothing, LinkedDoors?.GetCrystal()));
-                ret.Add((Unknown2 == null ? DefaultOn : !Unknown2.GetCrystal().CopyNothing, Unknown2?.GetCrystal()));
+                ret.Add((LinkedDoors == null ? DefaultOn : !LinkedDoors.GetCrystal().CopyNothing, LinkedDoors?.GetCrystal().OfEntries()));
+                ret.Add((Unknown2 == null ? DefaultOn : !Unknown2.GetCrystal().CopyNothing, Unknown2?.GetCrystal().OfEntries()));
                 ret.Add((Unknown3 != null ? Unknown3.OnOverall : DefaultOn, Unknown3?.GetCrystal()));
                 ret.Add((PathingCell != null ? PathingCell.OnOverall : DefaultOn, PathingCell?.GetCrystal()));
                 ret.Add((Unknown5, null));
@@ -1809,6 +1809,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.Versioning) ?? true))
             {
                 item.Versioning = rhs.Versioning;
@@ -1912,7 +1913,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)NavigationMapInfo_FieldIndex.Unknown3);
                 try
                 {
-                    if(rhs.Unknown3 is {} rhsUnknown3)
+                    if (!deepCopy && copyMask.TakesPart((int)NavigationMapInfo_FieldIndex.Unknown3, out var Unknown3Mask) && item.Unknown3 is {} itemUnknown3)
+                    {
+                        itemUnknown3.DeepCopyIn(rhs.Unknown3 ?? new NavigationMapInfoUnknown3(), errorMask, Unknown3Mask);
+                    }
+                    else if(rhs.Unknown3 is {} rhsUnknown3)
                     {
                         item.Unknown3 = rhsUnknown3.DeepCopy(
                             errorMask: errorMask,
@@ -1938,7 +1943,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)NavigationMapInfo_FieldIndex.PathingCell);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.PathingCell) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)NavigationMapInfo_FieldIndex.PathingCell, out var PathingCellMask))
+                    {
+                        item.PathingCell.DeepCopyIn(rhs.PathingCell, errorMask, PathingCellMask);
+                    }
+                    else
                     {
                         item.PathingCell = rhs.PathingCell.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)NavigationMapInfo_FieldIndex.PathingCell),

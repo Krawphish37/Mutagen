@@ -206,8 +206,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Properties.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -491,7 +491,7 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 ret.Add((Name, null));
                 ret.Add((Flags, null));
-                ret.Add((Properties == null ? DefaultOn : !Properties.GetCrystal().CopyNothing, Properties?.GetCrystal()));
+                ret.Add((Properties == null ? DefaultOn : !Properties.GetCrystal().CopyNothing, Properties?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -931,10 +931,11 @@ namespace Mutagen.Bethesda.Skyrim
         {
             ret.Name = string.Equals(item.Name, rhs.Name);
             ret.Flags = item.Flags == rhs.Flags;
-            ret.Properties = item.Properties.CollectionEqualsHelper(
+            ret.Properties = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Properties,
                 rhs.Properties,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
         }
         
         public string Print(
@@ -1084,6 +1085,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)ScriptEntry_FieldIndex.Name) ?? true))
             {
                 item.Name = rhs.Name;

@@ -58,7 +58,8 @@ namespace Mutagen.Bethesda.Fallout3
         public Byte MinLevel { get; set; } = default(Byte);
         #endregion
         #region NumRanks
-        public Byte NumRanks { get; set; } = default(Byte);
+        public static readonly Byte NumRanksDefault = 1;
+        public Byte NumRanks { get; set; } = NumRanksDefault;
         #endregion
         #region IsPlayable
         public Boolean IsPlayable { get; set; } = default(Boolean);
@@ -895,7 +896,7 @@ namespace Mutagen.Bethesda.Fallout3
             item.Versioning = default(PerkData.VersioningBreaks);
             item.IsTrait = default(Boolean);
             item.MinLevel = default(Byte);
-            item.NumRanks = default(Byte);
+            item.NumRanks = PerkData.NumRanksDefault;
             item.IsPlayable = default(Boolean);
             item.IsHidden = default(Boolean);
         }
@@ -1102,6 +1103,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)PerkData_FieldIndex.Versioning) ?? true))
             {
                 item.Versioning = rhs.Versioning;

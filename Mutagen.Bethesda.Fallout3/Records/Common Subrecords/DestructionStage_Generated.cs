@@ -978,12 +978,17 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)DestructionStage_FieldIndex.Data) ?? true))
             {
                 errorMask?.PushIndex((int)DestructionStage_FieldIndex.Data);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)DestructionStage_FieldIndex.Data) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)DestructionStage_FieldIndex.Data, out var DataMask))
+                    {
+                        item.Data.DeepCopyIn(rhs.Data, errorMask, DataMask);
+                    }
+                    else
                     {
                         item.Data = rhs.Data.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)DestructionStage_FieldIndex.Data),
@@ -1005,7 +1010,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)DestructionStage_FieldIndex.Model);
                 try
                 {
-                    if(rhs.Model is {} rhsModel)
+                    if (!deepCopy && copyMask.TakesPart((int)DestructionStage_FieldIndex.Model, out var ModelMask) && item.Model is {} itemModel)
+                    {
+                        itemModel.DeepCopyIn(rhs.Model ?? new Model(), errorMask, ModelMask);
+                    }
+                    else if(rhs.Model is {} rhsModel)
                     {
                         item.Model = rhsModel.DeepCopy(
                             errorMask: errorMask,

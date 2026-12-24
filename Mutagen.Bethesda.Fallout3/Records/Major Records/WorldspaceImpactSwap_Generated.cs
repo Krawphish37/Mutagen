@@ -960,6 +960,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)WorldspaceImpactSwap_FieldIndex.MaterialType) ?? true))
             {
                 item.MaterialType = rhs.MaterialType;

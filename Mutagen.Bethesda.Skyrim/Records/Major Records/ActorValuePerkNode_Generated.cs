@@ -295,7 +295,7 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.ConnectionLineToIndices.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1389,6 +1389,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)ActorValuePerkNode_FieldIndex.Perk) ?? true))
             {
                 item.Perk.SetTo(rhs.Perk.FormKey);

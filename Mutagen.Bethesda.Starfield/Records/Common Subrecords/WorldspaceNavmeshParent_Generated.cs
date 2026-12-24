@@ -890,6 +890,18 @@ namespace Mutagen.Bethesda.Starfield
             yield break;
         }
         
+        public override ANavmeshParent.Mask<bool> GetEqualsMaskByClass(
+            IANavmeshParentGetter item,
+            IANavmeshParentGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IWorldspaceNavmeshParentGetter ownRhs) return GetEqualsMask((IWorldspaceNavmeshParentGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new WorldspaceNavmeshParent.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -905,6 +917,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (IANavmeshParent)item,
                 (IANavmeshParentGetter)rhs,

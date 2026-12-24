@@ -254,8 +254,8 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         foreach (var item in this.LocalVariables.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -266,8 +266,8 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         foreach (var item in this.References.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -634,8 +634,8 @@ namespace Mutagen.Bethesda.Oblivion
                 ret.Add((MetadataSummary != null ? MetadataSummary.OnOverall : DefaultOn, MetadataSummary?.GetCrystal()));
                 ret.Add((CompiledScript, null));
                 ret.Add((SourceCode, null));
-                ret.Add((LocalVariables == null ? DefaultOn : !LocalVariables.GetCrystal().CopyNothing, LocalVariables?.GetCrystal()));
-                ret.Add((References == null ? DefaultOn : !References.GetCrystal().CopyNothing, References?.GetCrystal()));
+                ret.Add((LocalVariables == null ? DefaultOn : !LocalVariables.GetCrystal().CopyNothing, LocalVariables?.GetCrystal().OfEntries()));
+                ret.Add((References == null ? DefaultOn : References.GetCrystal().Crystal.Length == 0 ? References.DefaultOn : !References.GetCrystal().CopyNothing, References?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1071,10 +1071,11 @@ namespace Mutagen.Bethesda.Oblivion
                 rhs.LocalVariables,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
-            ret.References = item.References.CollectionEqualsHelper(
+            ret.References = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.References,
                 rhs.References,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
         }
         
         public string Print(
@@ -1254,6 +1255,7 @@ namespace Mutagen.Bethesda.Oblivion
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)ScriptFields_FieldIndex.MetadataSummary) ?? true))
             {
                 errorMask?.PushIndex((int)ScriptFields_FieldIndex.MetadataSummary);

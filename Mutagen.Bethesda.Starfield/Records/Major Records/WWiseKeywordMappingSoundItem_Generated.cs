@@ -199,8 +199,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.GuidPairs.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -459,7 +459,7 @@ namespace Mutagen.Bethesda.Starfield
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((Sound != null ? Sound.OnOverall : DefaultOn, Sound?.GetCrystal()));
-                ret.Add((GuidPairs == null ? DefaultOn : !GuidPairs.GetCrystal().CopyNothing, GuidPairs?.GetCrystal()));
+                ret.Add((GuidPairs == null ? DefaultOn : !GuidPairs.GetCrystal().CopyNothing, GuidPairs?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1004,12 +1004,17 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)WWiseKeywordMappingSoundItem_FieldIndex.Sound) ?? true))
             {
                 errorMask?.PushIndex((int)WWiseKeywordMappingSoundItem_FieldIndex.Sound);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)WWiseKeywordMappingSoundItem_FieldIndex.Sound) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)WWiseKeywordMappingSoundItem_FieldIndex.Sound, out var SoundMask))
+                    {
+                        item.Sound.DeepCopyIn(rhs.Sound, errorMask, SoundMask);
+                    }
+                    else
                     {
                         item.Sound = rhs.Sound.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)WWiseKeywordMappingSoundItem_FieldIndex.Sound),

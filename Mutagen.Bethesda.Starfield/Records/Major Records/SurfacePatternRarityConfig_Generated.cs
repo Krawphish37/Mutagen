@@ -934,6 +934,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)SurfacePatternRarityConfig_FieldIndex.Common) ?? true))
             {
                 item.Common = rhs.Common;

@@ -257,8 +257,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.MapInfos.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -274,7 +274,7 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.NVSI.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -603,7 +603,7 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 base.GetCrystal(ret);
                 ret.Add((NavMeshVersion, null));
-                ret.Add((MapInfos == null ? DefaultOn : !MapInfos.GetCrystal().CopyNothing, MapInfos?.GetCrystal()));
+                ret.Add((MapInfos == null ? DefaultOn : !MapInfos.GetCrystal().CopyNothing, MapInfos?.GetCrystal().OfEntries()));
                 ret.Add((PreferredPathing != null ? PreferredPathing.OnOverall : DefaultOn, PreferredPathing?.GetCrystal()));
                 ret.Add((NVSI, null));
             }
@@ -1462,6 +1462,30 @@ namespace Mutagen.Bethesda.Skyrim
         
         #endregion
         
+        public override SkyrimMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            ISkyrimMajorRecordGetter item,
+            ISkyrimMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is INavigationMeshInfoMapGetter ownRhs) return GetEqualsMask((INavigationMeshInfoMapGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new NavigationMeshInfoMap.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is INavigationMeshInfoMapGetter ownRhs) return GetEqualsMask((INavigationMeshInfoMapGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new NavigationMeshInfoMap.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1492,6 +1516,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -1553,7 +1578,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)NavigationMeshInfoMap_FieldIndex.PreferredPathing);
                 try
                 {
-                    if(rhs.PreferredPathing is {} rhsPreferredPathing)
+                    if (!deepCopy && copyMask.TakesPart((int)NavigationMeshInfoMap_FieldIndex.PreferredPathing, out var PreferredPathingMask) && item.PreferredPathing is {} itemPreferredPathing)
+                    {
+                        itemPreferredPathing.DeepCopyIn(rhs.PreferredPathing ?? new PreferredPathing(), errorMask, PreferredPathingMask);
+                    }
+                    else if(rhs.PreferredPathing is {} rhsPreferredPathing)
                     {
                         item.PreferredPathing = rhsPreferredPathing.DeepCopy(
                             errorMask: errorMask,

@@ -1121,6 +1121,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)PackageScriptFragments_FieldIndex.ExtraBindDataVersion) ?? true))
             {
                 item.ExtraBindDataVersion = rhs.ExtraBindDataVersion;
@@ -1130,7 +1131,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)PackageScriptFragments_FieldIndex.Script);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)PackageScriptFragments_FieldIndex.Script) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)PackageScriptFragments_FieldIndex.Script, out var ScriptMask))
+                    {
+                        item.Script.DeepCopyIn(rhs.Script, errorMask, ScriptMask);
+                    }
+                    else
                     {
                         item.Script = rhs.Script.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)PackageScriptFragments_FieldIndex.Script),
@@ -1152,7 +1157,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)PackageScriptFragments_FieldIndex.OnBegin);
                 try
                 {
-                    if(rhs.OnBegin is {} rhsOnBegin)
+                    if (!deepCopy && copyMask.TakesPart((int)PackageScriptFragments_FieldIndex.OnBegin, out var OnBeginMask) && item.OnBegin is {} itemOnBegin)
+                    {
+                        itemOnBegin.DeepCopyIn(rhs.OnBegin ?? new ScriptFragment(), errorMask, OnBeginMask);
+                    }
+                    else if(rhs.OnBegin is {} rhsOnBegin)
                     {
                         item.OnBegin = rhsOnBegin.DeepCopy(
                             errorMask: errorMask,
@@ -1178,7 +1187,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)PackageScriptFragments_FieldIndex.OnEnd);
                 try
                 {
-                    if(rhs.OnEnd is {} rhsOnEnd)
+                    if (!deepCopy && copyMask.TakesPart((int)PackageScriptFragments_FieldIndex.OnEnd, out var OnEndMask) && item.OnEnd is {} itemOnEnd)
+                    {
+                        itemOnEnd.DeepCopyIn(rhs.OnEnd ?? new ScriptFragment(), errorMask, OnEndMask);
+                    }
+                    else if(rhs.OnEnd is {} rhsOnEnd)
                     {
                         item.OnEnd = rhsOnEnd.DeepCopy(
                             errorMask: errorMask,
@@ -1204,7 +1217,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)PackageScriptFragments_FieldIndex.OnChange);
                 try
                 {
-                    if(rhs.OnChange is {} rhsOnChange)
+                    if (!deepCopy && copyMask.TakesPart((int)PackageScriptFragments_FieldIndex.OnChange, out var OnChangeMask) && item.OnChange is {} itemOnChange)
+                    {
+                        itemOnChange.DeepCopyIn(rhs.OnChange ?? new ScriptFragment(), errorMask, OnChangeMask);
+                    }
+                    else if(rhs.OnChange is {} rhsOnChange)
                     {
                         item.OnChange = rhsOnChange.DeepCopy(
                             errorMask: errorMask,

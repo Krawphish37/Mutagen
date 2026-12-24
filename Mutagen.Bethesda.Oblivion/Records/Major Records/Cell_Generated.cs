@@ -588,7 +588,7 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         foreach (var item in this.Regions.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -620,8 +620,8 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         foreach (var item in this.Persistent.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (!(item.Specific?.All(eval) ?? true)) return false;
+                            if (eval(item.Overall)) return true;
+                            if ((item.Specific?.Any(eval) ?? false)) return true;
                         }
                     }
                 }
@@ -633,8 +633,8 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         foreach (var item in this.Temporary.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (!(item.Specific?.All(eval) ?? true)) return false;
+                            if (eval(item.Overall)) return true;
+                            if ((item.Specific?.Any(eval) ?? false)) return true;
                         }
                     }
                 }
@@ -646,8 +646,8 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         foreach (var item in this.VisibleWhenDistant.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (!(item.Specific?.All(eval) ?? true)) return false;
+                            if (eval(item.Overall)) return true;
+                            if ((item.Specific?.Any(eval) ?? false)) return true;
                         }
                     }
                 }
@@ -2647,20 +2647,23 @@ namespace Mutagen.Bethesda.Oblivion
                 include);
             ret.Timestamp = item.Timestamp == rhs.Timestamp;
             ret.PersistentTimestamp = item.PersistentTimestamp == rhs.PersistentTimestamp;
-            ret.Persistent = item.Persistent.CollectionEqualsHelper(
+            ret.Persistent = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Persistent,
                 rhs.Persistent,
                 (loqLhs, loqRhs) => (IMask<bool>)loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             ret.TemporaryTimestamp = item.TemporaryTimestamp == rhs.TemporaryTimestamp;
-            ret.Temporary = item.Temporary.CollectionEqualsHelper(
+            ret.Temporary = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Temporary,
                 rhs.Temporary,
                 (loqLhs, loqRhs) => (IMask<bool>)loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             ret.VisibleWhenDistantTimestamp = item.VisibleWhenDistantTimestamp == rhs.VisibleWhenDistantTimestamp;
-            ret.VisibleWhenDistant = item.VisibleWhenDistant.CollectionEqualsHelper(
+            ret.VisibleWhenDistant = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.VisibleWhenDistant,
                 rhs.VisibleWhenDistant,
                 (loqLhs, loqRhs) => (IMask<bool>)loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -4102,6 +4105,30 @@ namespace Mutagen.Bethesda.Oblivion
         
         #endregion
         
+        public override OblivionMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IOblivionMajorRecordGetter item,
+            IOblivionMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ICellGetter ownRhs) return GetEqualsMask((ICellGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Cell.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ICellGetter ownRhs) return GetEqualsMask((ICellGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Cell.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -4132,6 +4159,7 @@ namespace Mutagen.Bethesda.Oblivion
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -4177,7 +4205,11 @@ namespace Mutagen.Bethesda.Oblivion
                 errorMask?.PushIndex((int)Cell_FieldIndex.Lighting);
                 try
                 {
-                    if(rhs.Lighting is {} rhsLighting)
+                    if (!deepCopy && copyMask.TakesPart((int)Cell_FieldIndex.Lighting, out var LightingMask) && item.Lighting is {} itemLighting)
+                    {
+                        itemLighting.DeepCopyIn(rhs.Lighting ?? new CellLighting(), errorMask, LightingMask);
+                    }
+                    else if(rhs.Lighting is {} rhsLighting)
                     {
                         item.Lighting = rhsLighting.DeepCopy(
                             errorMask: errorMask,
@@ -4280,7 +4312,11 @@ namespace Mutagen.Bethesda.Oblivion
                 errorMask?.PushIndex((int)Cell_FieldIndex.PathGrid);
                 try
                 {
-                    if(rhs.PathGrid is {} rhsPathGrid)
+                    if (!deepCopy && copyMask.TakesPart((int)Cell_FieldIndex.PathGrid, out var PathGridMask) && item.PathGrid is {} itemPathGrid)
+                    {
+                        itemPathGrid.DeepCopyIn(rhs.PathGrid ?? PartialCopy.Emptied((PathGrid)itemPathGrid.DeepCopy()), errorMask, PathGridMask);
+                    }
+                    else if(rhs.PathGrid is {} rhsPathGrid)
                     {
                         item.PathGrid = (PathGrid)rhsPathGrid.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)Cell_FieldIndex.PathGrid),
@@ -4306,7 +4342,11 @@ namespace Mutagen.Bethesda.Oblivion
                 errorMask?.PushIndex((int)Cell_FieldIndex.Landscape);
                 try
                 {
-                    if(rhs.Landscape is {} rhsLandscape)
+                    if (!deepCopy && copyMask.TakesPart((int)Cell_FieldIndex.Landscape, out var LandscapeMask) && item.Landscape is {} itemLandscape)
+                    {
+                        itemLandscape.DeepCopyIn(rhs.Landscape ?? PartialCopy.Emptied((Landscape)itemLandscape.DeepCopy()), errorMask, LandscapeMask);
+                    }
+                    else if(rhs.Landscape is {} rhsLandscape)
                     {
                         item.Landscape = (Landscape)rhsLandscape.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)Cell_FieldIndex.Landscape),

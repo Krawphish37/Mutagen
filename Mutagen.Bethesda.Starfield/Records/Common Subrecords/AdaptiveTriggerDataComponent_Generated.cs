@@ -936,6 +936,18 @@ namespace Mutagen.Bethesda.Starfield
             yield break;
         }
         
+        public override AComponent.Mask<bool> GetEqualsMaskByClass(
+            IAComponentGetter item,
+            IAComponentGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IAdaptiveTriggerDataComponentGetter ownRhs) return GetEqualsMask((IAdaptiveTriggerDataComponentGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new AdaptiveTriggerDataComponent.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -951,6 +963,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (IAComponent)item,
                 (IAComponentGetter)rhs,
@@ -962,7 +975,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)AdaptiveTriggerDataComponent_FieldIndex.WFIR);
                 try
                 {
-                    if(rhs.WFIR is {} rhsWFIR)
+                    if (!deepCopy && copyMask.TakesPart((int)AdaptiveTriggerDataComponent_FieldIndex.WFIR, out var WFIRMask) && item.WFIR is {} itemWFIR)
+                    {
+                        itemWFIR.DeepCopyIn(rhs.WFIR ?? new AdaptiveTriggerWfirWaimEntry(), errorMask, WFIRMask);
+                    }
+                    else if(rhs.WFIR is {} rhsWFIR)
                     {
                         item.WFIR = rhsWFIR.DeepCopy(
                             errorMask: errorMask,
@@ -988,7 +1005,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)AdaptiveTriggerDataComponent_FieldIndex.WAIM);
                 try
                 {
-                    if(rhs.WAIM is {} rhsWAIM)
+                    if (!deepCopy && copyMask.TakesPart((int)AdaptiveTriggerDataComponent_FieldIndex.WAIM, out var WAIMMask) && item.WAIM is {} itemWAIM)
+                    {
+                        itemWAIM.DeepCopyIn(rhs.WAIM ?? new AdaptiveTriggerWfirWaimEntry(), errorMask, WAIMMask);
+                    }
+                    else if(rhs.WAIM is {} rhsWAIM)
                     {
                         item.WAIM = rhsWAIM.DeepCopy(
                             errorMask: errorMask,

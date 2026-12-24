@@ -1394,12 +1394,17 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)NpcRaceOverride_FieldIndex.Size) ?? true))
             {
                 errorMask?.PushIndex((int)NpcRaceOverride_FieldIndex.Size);
                 try
                 {
-                    if(rhs.Size is {} rhsSize)
+                    if (!deepCopy && copyMask.TakesPart((int)NpcRaceOverride_FieldIndex.Size, out var SizeMask) && item.Size is {} itemSize)
+                    {
+                        itemSize.DeepCopyIn(rhs.Size ?? new NpcRaceOverrideSize(), errorMask, SizeMask);
+                    }
+                    else if(rhs.Size is {} rhsSize)
                     {
                         item.Size = rhsSize.DeepCopy(
                             errorMask: errorMask,
@@ -1425,7 +1430,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)NpcRaceOverride_FieldIndex.Unknown1);
                 try
                 {
-                    if(rhs.Unknown1 is {} rhsUnknown1)
+                    if (!deepCopy && copyMask.TakesPart((int)NpcRaceOverride_FieldIndex.Unknown1, out var Unknown1Mask) && item.Unknown1 is {} itemUnknown1)
+                    {
+                        itemUnknown1.DeepCopyIn(rhs.Unknown1 ?? new NpcRaceOverrideUnknown1(), errorMask, Unknown1Mask);
+                    }
+                    else if(rhs.Unknown1 is {} rhsUnknown1)
                     {
                         item.Unknown1 = rhsUnknown1.DeepCopy(
                             errorMask: errorMask,
@@ -1451,7 +1460,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)NpcRaceOverride_FieldIndex.Unknown2);
                 try
                 {
-                    if(rhs.Unknown2 is {} rhsUnknown2)
+                    if (!deepCopy && copyMask.TakesPart((int)NpcRaceOverride_FieldIndex.Unknown2, out var Unknown2Mask) && item.Unknown2 is {} itemUnknown2)
+                    {
+                        itemUnknown2.DeepCopyIn(rhs.Unknown2 ?? new NpcRaceOverrideUnknown2(), errorMask, Unknown2Mask);
+                    }
+                    else if(rhs.Unknown2 is {} rhsUnknown2)
                     {
                         item.Unknown2 = rhsUnknown2.DeepCopy(
                             errorMask: errorMask,
@@ -1477,7 +1490,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)NpcRaceOverride_FieldIndex.UnarmedWeapon);
                 try
                 {
-                    if(rhs.UnarmedWeapon is {} rhsUnarmedWeapon)
+                    if (!deepCopy && copyMask.TakesPart((int)NpcRaceOverride_FieldIndex.UnarmedWeapon, out var UnarmedWeaponMask) && item.UnarmedWeapon is {} itemUnarmedWeapon)
+                    {
+                        itemUnarmedWeapon.DeepCopyIn(rhs.UnarmedWeapon ?? new NpcRaceOverrideUnarmedWeapon(), errorMask, UnarmedWeaponMask);
+                    }
+                    else if(rhs.UnarmedWeapon is {} rhsUnarmedWeapon)
                     {
                         item.UnarmedWeapon = rhsUnarmedWeapon.DeepCopy(
                             errorMask: errorMask,
@@ -1503,7 +1520,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)NpcRaceOverride_FieldIndex.Flag);
                 try
                 {
-                    if(rhs.Flag is {} rhsFlag)
+                    if (!deepCopy && copyMask.TakesPart((int)NpcRaceOverride_FieldIndex.Flag, out var FlagMask) && item.Flag is {} itemFlag)
+                    {
+                        itemFlag.DeepCopyIn(rhs.Flag ?? new NpcRaceOverrideFlag(), errorMask, FlagMask);
+                    }
+                    else if(rhs.Flag is {} rhsFlag)
                     {
                         item.Flag = rhsFlag.DeepCopy(
                             errorMask: errorMask,
@@ -1529,7 +1550,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)NpcRaceOverride_FieldIndex.Unknown5);
                 try
                 {
-                    if(rhs.Unknown5 is {} rhsUnknown5)
+                    if (!deepCopy && copyMask.TakesPart((int)NpcRaceOverride_FieldIndex.Unknown5, out var Unknown5Mask) && item.Unknown5 is {} itemUnknown5)
+                    {
+                        itemUnknown5.DeepCopyIn(rhs.Unknown5 ?? new NpcRaceOverrideUnknown5(), errorMask, Unknown5Mask);
+                    }
+                    else if(rhs.Unknown5 is {} rhsUnknown5)
                     {
                         item.Unknown5 = rhsUnknown5.DeepCopy(
                             errorMask: errorMask,
@@ -1555,7 +1580,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)NpcRaceOverride_FieldIndex.General);
                 try
                 {
-                    if(rhs.General is {} rhsGeneral)
+                    if (!deepCopy && copyMask.TakesPart((int)NpcRaceOverride_FieldIndex.General, out var GeneralMask) && item.General is {} itemGeneral)
+                    {
+                        itemGeneral.DeepCopyIn(rhs.General ?? new NpcRaceOverrideGeneral(), errorMask, GeneralMask);
+                    }
+                    else if(rhs.General is {} rhsGeneral)
                     {
                         item.General = rhsGeneral.DeepCopy(
                             errorMask: errorMask,
@@ -1581,7 +1610,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)NpcRaceOverride_FieldIndex.Unknown7);
                 try
                 {
-                    if(rhs.Unknown7 is {} rhsUnknown7)
+                    if (!deepCopy && copyMask.TakesPart((int)NpcRaceOverride_FieldIndex.Unknown7, out var Unknown7Mask) && item.Unknown7 is {} itemUnknown7)
+                    {
+                        itemUnknown7.DeepCopyIn(rhs.Unknown7 ?? new NpcRaceOverrideUnknown7(), errorMask, Unknown7Mask);
+                    }
+                    else if(rhs.Unknown7 is {} rhsUnknown7)
                     {
                         item.Unknown7 = rhsUnknown7.DeepCopy(
                             errorMask: errorMask,

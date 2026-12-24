@@ -219,7 +219,7 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.SlotParents.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1296,6 +1296,30 @@ namespace Mutagen.Bethesda.Fallout4
         
         #endregion
         
+        public override Fallout4MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IFallout4MajorRecordGetter item,
+            IFallout4MajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IEquipTypeGetter ownRhs) return GetEqualsMask((IEquipTypeGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new EquipType.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IEquipTypeGetter ownRhs) return GetEqualsMask((IEquipTypeGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new EquipType.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1326,6 +1350,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -1593,10 +1618,22 @@ namespace Mutagen.Bethesda.Fallout4
                 item.Flag,
                 length: 4,
                 header: translationParams.ConvertToCustom(RecordTypes.DATA));
-            FormLinkBinaryTranslation.Instance.WriteNullable(
+            EquipTypeBinaryWriteTranslation.WriteBinaryConditionActorValue(
                 writer: writer,
-                item: item.ConditionActorValue,
-                header: translationParams.ConvertToCustom(RecordTypes.ANAM));
+                item: item);
+        }
+
+        public static partial void WriteBinaryConditionActorValueCustom(
+            MutagenWriter writer,
+            IEquipTypeGetter item);
+
+        public static void WriteBinaryConditionActorValue(
+            MutagenWriter writer,
+            IEquipTypeGetter item)
+        {
+            WriteBinaryConditionActorValueCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -1689,12 +1726,11 @@ namespace Mutagen.Bethesda.Fallout4
                 }
                 case RecordTypeInts.ANAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "ConditionActorValue", true);
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.ConditionActorValue.SetTo(
-                        FormLinkBinaryTranslation.Instance.Parse(
-                            reader: frame,
-                            maxIsNone: true));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "ConditionActorValue");
+                    EquipTypeBinaryCreateTranslation.FillBinaryConditionActorValueCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)EquipType_FieldIndex.ConditionActorValue;
                 }
@@ -1709,6 +1745,11 @@ namespace Mutagen.Bethesda.Fallout4
                         translationParams: translationParams.WithNoConverter());
             }
         }
+
+        public static partial void FillBinaryConditionActorValueCustom(
+            MutagenFrame frame,
+            IEquipTypeInternal item,
+            PreviousParse lastParsed);
 
     }
 
@@ -1763,8 +1804,13 @@ namespace Mutagen.Bethesda.Fallout4
         public EquipType.Flags? Flag => EnumBinaryTranslation<EquipType.Flags, MutagenFrame, MutagenWriter>.Instance.ParseRecordNullable(_FlagLocation, _recordData, _package, 4);
         #endregion
         #region ConditionActorValue
-        private int? _ConditionActorValueLocation;
-        public IFormLinkNullableGetter<IActorValueInformationGetter> ConditionActorValue => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IActorValueInformationGetter>(_package, _recordData, _ConditionActorValueLocation, maxIsNull: true);
+        partial void ConditionActorValueCustomParse(
+            OverlayStream stream,
+            int finalPos,
+            int offset);
+        public bool ConditionActorValue_IsSet => GetConditionActorValueIsSetCustom();
+        public partial IFormLinkNullableGetter<IActorValueInformationGetter> GetConditionActorValueCustom();
+        public IFormLinkNullableGetter<IActorValueInformationGetter> ConditionActorValue => GetConditionActorValueCustom();
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -1852,7 +1898,10 @@ namespace Mutagen.Bethesda.Fallout4
                 }
                 case RecordTypeInts.ANAM:
                 {
-                    _ConditionActorValueLocation = (stream.Position - offset);
+                    ConditionActorValueCustomParse(
+                        stream: stream,
+                        finalPos: finalPos,
+                        offset: offset);
                     return (int)EquipType_FieldIndex.ConditionActorValue;
                 }
                 default:

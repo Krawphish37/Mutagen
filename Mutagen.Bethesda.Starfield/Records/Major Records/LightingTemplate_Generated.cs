@@ -2375,6 +2375,30 @@ namespace Mutagen.Bethesda.Starfield
         
         #endregion
         
+        public override StarfieldMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IStarfieldMajorRecordGetter item,
+            IStarfieldMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ILightingTemplateGetter ownRhs) return GetEqualsMask((ILightingTemplateGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new LightingTemplate.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ILightingTemplateGetter ownRhs) return GetEqualsMask((ILightingTemplateGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new LightingTemplate.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -2405,6 +2429,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -2546,7 +2571,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)LightingTemplate_FieldIndex.DirectionalAmbientColors);
                 try
                 {
-                    if(rhs.DirectionalAmbientColors is {} rhsDirectionalAmbientColors)
+                    if (!deepCopy && copyMask.TakesPart((int)LightingTemplate_FieldIndex.DirectionalAmbientColors, out var DirectionalAmbientColorsMask) && item.DirectionalAmbientColors is {} itemDirectionalAmbientColors)
+                    {
+                        itemDirectionalAmbientColors.DeepCopyIn(rhs.DirectionalAmbientColors ?? new AmbientColors(), errorMask, DirectionalAmbientColorsMask);
+                    }
+                    else if(rhs.DirectionalAmbientColors is {} rhsDirectionalAmbientColors)
                     {
                         item.DirectionalAmbientColors = rhsDirectionalAmbientColors.DeepCopy(
                             errorMask: errorMask,

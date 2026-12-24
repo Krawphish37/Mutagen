@@ -178,7 +178,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.GameplayOptionGroups.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -933,6 +933,18 @@ namespace Mutagen.Bethesda.Starfield
             yield break;
         }
         
+        public override AGameplayOptionsNode.Mask<bool> GetEqualsMaskByClass(
+            IAGameplayOptionsNodeGetter item,
+            IAGameplayOptionsNodeGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IGameplayOptionsGroupRootGetter ownRhs) return GetEqualsMask((IGameplayOptionsGroupRootGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new GameplayOptionsGroupRoot.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -948,6 +960,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (IAGameplayOptionsNode)item,
                 (IAGameplayOptionsNodeGetter)rhs,

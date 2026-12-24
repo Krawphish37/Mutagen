@@ -55,7 +55,7 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #region Data
-        public UInt32 Data { get; set; } = default(UInt32);
+        public Int32 Data { get; set; } = default(Int32);
         #endregion
 
         #region To String
@@ -410,7 +410,7 @@ namespace Mutagen.Bethesda.Starfield
         INamedRequired,
         IPackageDataIntGetter
     {
-        new UInt32 Data { get; set; }
+        new Int32 Data { get; set; }
     }
 
     public partial interface IPackageDataIntGetter :
@@ -421,7 +421,7 @@ namespace Mutagen.Bethesda.Starfield
         INamedRequiredGetter
     {
         static new ILoquiRegistration StaticRegistration => PackageDataInt_Registration.Instance;
-        UInt32 Data { get; }
+        Int32 Data { get; }
 
     }
 
@@ -655,7 +655,7 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(IPackageDataInt item)
         {
             ClearPartial();
-            item.Data = default(UInt32);
+            item.Data = default(Int32);
             base.Clear(item);
         }
         
@@ -850,6 +850,18 @@ namespace Mutagen.Bethesda.Starfield
             yield break;
         }
         
+        public override APackageData.Mask<bool> GetEqualsMaskByClass(
+            IAPackageDataGetter item,
+            IAPackageDataGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IPackageDataIntGetter ownRhs) return GetEqualsMask((IPackageDataIntGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new PackageDataInt.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -865,6 +877,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (IAPackageData)item,
                 (IAPackageDataGetter)rhs,

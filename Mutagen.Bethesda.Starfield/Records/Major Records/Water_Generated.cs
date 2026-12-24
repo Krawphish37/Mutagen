@@ -2511,6 +2511,30 @@ namespace Mutagen.Bethesda.Starfield
         
         #endregion
         
+        public override StarfieldMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IStarfieldMajorRecordGetter item,
+            IStarfieldMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IWaterGetter ownRhs) return GetEqualsMask((IWaterGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Water.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IWaterGetter ownRhs) return GetEqualsMask((IWaterGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Water.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -2541,6 +2565,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -2574,7 +2599,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Water_FieldIndex.VirtualMachineAdapter);
                 try
                 {
-                    if(rhs.VirtualMachineAdapter is {} rhsVirtualMachineAdapter)
+                    if (!deepCopy && copyMask.TakesPart((int)Water_FieldIndex.VirtualMachineAdapter, out var VirtualMachineAdapterMask) && item.VirtualMachineAdapter is {} itemVirtualMachineAdapter)
+                    {
+                        itemVirtualMachineAdapter.DeepCopyIn(rhs.VirtualMachineAdapter ?? new VirtualMachineAdapter(), errorMask, VirtualMachineAdapterMask);
+                    }
+                    else if(rhs.VirtualMachineAdapter is {} rhsVirtualMachineAdapter)
                     {
                         item.VirtualMachineAdapter = rhsVirtualMachineAdapter.DeepCopy(
                             errorMask: errorMask,
@@ -2612,7 +2641,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Water_FieldIndex.WASH);
                 try
                 {
-                    if(rhs.WASH is {} rhsWASH)
+                    if (!deepCopy && copyMask.TakesPart((int)Water_FieldIndex.WASH, out var WASHMask) && item.WASH is {} itemWASH)
+                    {
+                        itemWASH.DeepCopyIn(rhs.WASH ?? new SoundReference(), errorMask, WASHMask);
+                    }
+                    else if(rhs.WASH is {} rhsWASH)
                     {
                         item.WASH = rhsWASH.DeepCopy(
                             errorMask: errorMask,

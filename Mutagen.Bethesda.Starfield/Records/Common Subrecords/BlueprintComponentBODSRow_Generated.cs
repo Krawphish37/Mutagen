@@ -171,8 +171,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.BODSItems.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -412,7 +412,7 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((BODSItems == null ? DefaultOn : !BODSItems.GetCrystal().CopyNothing, BODSItems?.GetCrystal()));
+                ret.Add((BODSItems == null ? DefaultOn : !BODSItems.GetCrystal().CopyNothing, BODSItems?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -929,6 +929,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)BlueprintComponentBODSRow_FieldIndex.BODSItems) ?? true))
             {
                 errorMask?.PushIndex((int)BlueprintComponentBODSRow_FieldIndex.BODSItems);

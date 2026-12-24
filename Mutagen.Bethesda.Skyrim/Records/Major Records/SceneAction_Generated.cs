@@ -411,7 +411,7 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Packages.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1874,6 +1874,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)SceneAction_FieldIndex.Type) ?? true))
             {
                 item.Type = rhs.Type;
@@ -1965,7 +1966,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)SceneAction_FieldIndex.Unused);
                 try
                 {
-                    if(rhs.Unused is {} rhsUnused)
+                    if (!deepCopy && copyMask.TakesPart((int)SceneAction_FieldIndex.Unused, out var UnusedMask) && item.Unused is {} itemUnused)
+                    {
+                        itemUnused.DeepCopyIn(rhs.Unused ?? new ScenePhaseUnusedData(), errorMask, UnusedMask);
+                    }
+                    else if(rhs.Unused is {} rhsUnused)
                     {
                         item.Unused = rhsUnused.DeepCopy(
                             errorMask: errorMask,

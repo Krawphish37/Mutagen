@@ -26338,6 +26338,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)StarfieldMod_FieldIndex.ModHeader) ?? true))
             {
                 errorMask?.PushIndex((int)StarfieldMod_FieldIndex.ModHeader);

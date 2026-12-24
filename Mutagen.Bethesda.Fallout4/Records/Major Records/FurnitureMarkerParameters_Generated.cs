@@ -949,8 +949,8 @@ namespace Mutagen.Bethesda.Fallout4
             item.Offset = default(P3Float);
             item.RotationZ = default(Single);
             item.Keyword.Clear();
-            item.EntryTypes = default(Furniture.EntryParameterType);
-            item.Unknown = new byte[3];
+            EntryTypesCustomClear(item);
+            UnknownCustomClear(item);
         }
         
         #region Mutagen
@@ -1163,6 +1163,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)FurnitureMarkerParameters_FieldIndex.Versioning) ?? true))
             {
                 item.Versioning = rhs.Versioning;

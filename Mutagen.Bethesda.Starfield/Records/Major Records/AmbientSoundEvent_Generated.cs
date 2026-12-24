@@ -291,7 +291,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.WeatherKeywords.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -302,7 +302,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.MarkerKeywords.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -316,8 +316,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.PlanetCustomizations.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -780,7 +780,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((SwitchGroup, null));
                 ret.Add((ReEvaluateIntervalUseCustom, null));
                 ret.Add((ReEvaluateIntervalSeconds, null));
-                ret.Add((PlanetCustomizations == null ? DefaultOn : !PlanetCustomizations.GetCrystal().CopyNothing, PlanetCustomizations?.GetCrystal()));
+                ret.Add((PlanetCustomizations == null ? DefaultOn : !PlanetCustomizations.GetCrystal().CopyNothing, PlanetCustomizations?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1442,12 +1442,17 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)AmbientSoundEvent_FieldIndex.Sound) ?? true))
             {
                 errorMask?.PushIndex((int)AmbientSoundEvent_FieldIndex.Sound);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)AmbientSoundEvent_FieldIndex.Sound) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)AmbientSoundEvent_FieldIndex.Sound, out var SoundMask))
+                    {
+                        item.Sound.DeepCopyIn(rhs.Sound, errorMask, SoundMask);
+                    }
+                    else
                     {
                         item.Sound = rhs.Sound.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)AmbientSoundEvent_FieldIndex.Sound),

@@ -294,8 +294,8 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         foreach (var item in this.Layers.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -306,7 +306,7 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         foreach (var item in this.Textures.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -683,7 +683,7 @@ namespace Mutagen.Bethesda.Oblivion
                 ret.Add((VertexNormals, null));
                 ret.Add((VertexHeightMap, null));
                 ret.Add((VertexColors, null));
-                ret.Add((Layers == null ? DefaultOn : !Layers.GetCrystal().CopyNothing, Layers?.GetCrystal()));
+                ret.Add((Layers == null ? DefaultOn : !Layers.GetCrystal().CopyNothing, Layers?.GetCrystal().OfEntries()));
                 ret.Add((Textures, null));
             }
 
@@ -1228,10 +1228,11 @@ namespace Mutagen.Bethesda.Oblivion
             ret.VertexNormals = MemorySliceExt.SequenceEqual(item.VertexNormals, rhs.VertexNormals);
             ret.VertexHeightMap = MemorySliceExt.SequenceEqual(item.VertexHeightMap, rhs.VertexHeightMap);
             ret.VertexColors = MemorySliceExt.SequenceEqual(item.VertexColors, rhs.VertexColors);
-            ret.Layers = item.Layers.CollectionEqualsHelper(
+            ret.Layers = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Layers,
                 rhs.Layers,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             ret.Textures = item.Textures.CollectionEqualsHelper(
                 rhs.Textures,
                 (l, r) => object.Equals(l, r),
@@ -1549,6 +1550,30 @@ namespace Mutagen.Bethesda.Oblivion
         
         #endregion
         
+        public override OblivionMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IOblivionMajorRecordGetter item,
+            IOblivionMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ILandscapeGetter ownRhs) return GetEqualsMask((ILandscapeGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Landscape.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ILandscapeGetter ownRhs) return GetEqualsMask((ILandscapeGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Landscape.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1579,6 +1604,7 @@ namespace Mutagen.Bethesda.Oblivion
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(

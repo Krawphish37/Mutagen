@@ -195,7 +195,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Aliases.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1038,6 +1038,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)HeadTracking_FieldIndex.Aliases) ?? true))
             {
                 errorMask?.PushIndex((int)HeadTracking_FieldIndex.Aliases);

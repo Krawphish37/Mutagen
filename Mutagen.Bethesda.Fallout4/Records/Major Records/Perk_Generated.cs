@@ -144,7 +144,8 @@ namespace Mutagen.Bethesda.Fallout4
         public Byte Level { get; set; } = default(Byte);
         #endregion
         #region NumRanks
-        public Byte NumRanks { get; set; } = default(Byte);
+        public static readonly Byte NumRanksDefault = 1;
+        public Byte NumRanks { get; set; } = NumRanksDefault;
         #endregion
         #region Playable
         public Boolean Playable { get; set; } = default(Boolean);
@@ -427,8 +428,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.Conditions.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -447,8 +448,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.Effects.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -986,7 +987,7 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((Name, null));
                 ret.Add((Description, null));
                 ret.Add((Icon, null));
-                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
+                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal().OfEntries()));
                 ret.Add((Trait, null));
                 ret.Add((Level, null));
                 ret.Add((NumRanks, null));
@@ -995,7 +996,7 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((Sound, null));
                 ret.Add((NextPerk, null));
                 ret.Add((Swf, null));
-                ret.Add((Effects == null ? DefaultOn : !Effects.GetCrystal().CopyNothing, Effects?.GetCrystal()));
+                ret.Add((Effects == null ? DefaultOn : !Effects.GetCrystal().CopyNothing, Effects?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1544,7 +1545,7 @@ namespace Mutagen.Bethesda.Fallout4
             item.Conditions.Clear();
             item.Trait = default(Boolean);
             item.Level = default(Byte);
-            item.NumRanks = default(Byte);
+            item.NumRanks = Perk.NumRanksDefault;
             item.Playable = default(Boolean);
             item.Hidden = default(Boolean);
             item.Sound.Clear();
@@ -1679,10 +1680,11 @@ namespace Mutagen.Bethesda.Fallout4
             ret.Name = object.Equals(item.Name, rhs.Name);
             ret.Description = object.Equals(item.Description, rhs.Description);
             ret.Icon = object.Equals(item.Icon, rhs.Icon);
-            ret.Conditions = item.Conditions.CollectionEqualsHelper(
+            ret.Conditions = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Conditions,
                 rhs.Conditions,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             ret.Trait = item.Trait == rhs.Trait;
             ret.Level = item.Level == rhs.Level;
             ret.NumRanks = item.NumRanks == rhs.NumRanks;
@@ -1691,10 +1693,11 @@ namespace Mutagen.Bethesda.Fallout4
             ret.Sound = item.Sound.Equals(rhs.Sound);
             ret.NextPerk = item.NextPerk.Equals(rhs.NextPerk);
             ret.Swf = object.Equals(item.Swf, rhs.Swf);
-            ret.Effects = item.Effects.CollectionEqualsHelper(
+            ret.Effects = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Effects,
                 rhs.Effects,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -2118,6 +2121,30 @@ namespace Mutagen.Bethesda.Fallout4
         
         #endregion
         
+        public override Fallout4MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IFallout4MajorRecordGetter item,
+            IFallout4MajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IPerkGetter ownRhs) return GetEqualsMask((IPerkGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Perk.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IPerkGetter ownRhs) return GetEqualsMask((IPerkGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Perk.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -2148,6 +2175,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -2181,7 +2209,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)Perk_FieldIndex.VirtualMachineAdapter);
                 try
                 {
-                    if(rhs.VirtualMachineAdapter is {} rhsVirtualMachineAdapter)
+                    if (!deepCopy && copyMask.TakesPart((int)Perk_FieldIndex.VirtualMachineAdapter, out var VirtualMachineAdapterMask) && item.VirtualMachineAdapter is {} itemVirtualMachineAdapter)
+                    {
+                        itemVirtualMachineAdapter.DeepCopyIn(rhs.VirtualMachineAdapter ?? new PerkAdapter(), errorMask, VirtualMachineAdapterMask);
+                    }
+                    else if(rhs.VirtualMachineAdapter is {} rhsVirtualMachineAdapter)
                     {
                         item.VirtualMachineAdapter = rhsVirtualMachineAdapter.DeepCopy(
                             errorMask: errorMask,
@@ -2850,7 +2882,7 @@ namespace Mutagen.Bethesda.Fallout4
         #region NumRanks
         private int _NumRanksLocation => _DATALocation!.Value.Min + 0x2;
         private bool _NumRanks_IsSet => _DATALocation.HasValue && _DATALocation!.Value.Max - _NumRanksLocation + 1 >= 1;
-        public Byte NumRanks => _NumRanks_IsSet ? _recordData.Span[_NumRanksLocation] : default(Byte);
+        public Byte NumRanks => _NumRanks_IsSet ? _recordData.Span[_NumRanksLocation] : Perk.NumRanksDefault;
         #endregion
         #region Playable
         private int _PlayableLocation => _DATALocation!.Value.Min + 0x3;

@@ -1158,6 +1158,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)NpcRaceOverrideUnknown7_FieldIndex.UnknownUInt8) ?? true))
             {
                 item.UnknownUInt8 = rhs.UnknownUInt8;

@@ -893,6 +893,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)DefaultObject_FieldIndex.Use) ?? true))
             {
                 item.Use = rhs.Use;

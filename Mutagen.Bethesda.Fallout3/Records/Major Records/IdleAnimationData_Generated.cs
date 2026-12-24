@@ -52,13 +52,15 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
 
         #region AnimationGroupSection
-        public IdleAnimation.AnimationGroupSection AnimationGroupSection { get; set; } = default(IdleAnimation.AnimationGroupSection);
+        public static readonly IdleAnimation.AnimationGroupSection AnimationGroupSectionDefault = IdleAnimation.AnimationGroupSection.SpecialIdle;
+        public IdleAnimation.AnimationGroupSection AnimationGroupSection { get; set; } = AnimationGroupSectionDefault;
         #endregion
         #region LooseIdle
         public Boolean LooseIdle { get; set; } = default(Boolean);
         #endregion
         #region MustReturnFile
-        public Boolean MustReturnFile { get; set; } = default(Boolean);
+        public static readonly Boolean MustReturnFileDefault = true;
+        public Boolean MustReturnFile { get; set; } = MustReturnFileDefault;
         #endregion
         #region LoopingMin
         public Byte LoopingMin { get; set; } = default(Byte);
@@ -1038,9 +1040,9 @@ namespace Mutagen.Bethesda.Fallout3
         {
             ClearPartial();
             item.Versioning = default(IdleAnimationData.VersioningBreaks);
-            item.AnimationGroupSection = default(IdleAnimation.AnimationGroupSection);
+            item.AnimationGroupSection = IdleAnimationData.AnimationGroupSectionDefault;
             item.LooseIdle = default(Boolean);
-            item.MustReturnFile = default(Boolean);
+            item.MustReturnFile = IdleAnimationData.MustReturnFileDefault;
             item.LoopingMin = default(Byte);
             item.LoopingMax = default(Byte);
             item.Unused1 = default(Byte);
@@ -1291,6 +1293,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)IdleAnimationData_FieldIndex.Versioning) ?? true))
             {
                 item.Versioning = rhs.Versioning;

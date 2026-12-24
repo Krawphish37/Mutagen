@@ -195,8 +195,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.RewardDatas.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -458,7 +458,7 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((RewardDatas == null ? DefaultOn : !RewardDatas.GetCrystal().CopyNothing, RewardDatas?.GetCrystal()));
+                ret.Add((RewardDatas == null ? DefaultOn : !RewardDatas.GetCrystal().CopyNothing, RewardDatas?.GetCrystal().OfEntries()));
                 ret.Add((AffinityChange, null));
             }
 
@@ -1014,6 +1014,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)QuestStageCompleteData_FieldIndex.RewardDatas) ?? true))
             {
                 errorMask?.PushIndex((int)QuestStageCompleteData_FieldIndex.RewardDatas);

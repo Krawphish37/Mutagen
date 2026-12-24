@@ -283,8 +283,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.StartConditions.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -295,8 +295,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.CompletionConditions.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -689,8 +689,8 @@ namespace Mutagen.Bethesda.Fallout4
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((Name, null));
-                ret.Add((StartConditions == null ? DefaultOn : !StartConditions.GetCrystal().CopyNothing, StartConditions?.GetCrystal()));
-                ret.Add((CompletionConditions == null ? DefaultOn : !CompletionConditions.GetCrystal().CopyNothing, CompletionConditions?.GetCrystal()));
+                ret.Add((StartConditions == null ? DefaultOn : !StartConditions.GetCrystal().CopyNothing, StartConditions?.GetCrystal().OfEntries()));
+                ret.Add((CompletionConditions == null ? DefaultOn : !CompletionConditions.GetCrystal().CopyNothing, CompletionConditions?.GetCrystal().OfEntries()));
                 ret.Add((EditorWidth, null));
                 ret.Add((Flags, null));
                 ret.Add((PhaseSetParentQuestStage != null ? PhaseSetParentQuestStage.OnOverall : DefaultOn, PhaseSetParentQuestStage?.GetCrystal()));
@@ -1141,14 +1141,16 @@ namespace Mutagen.Bethesda.Fallout4
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.Name = string.Equals(item.Name, rhs.Name);
-            ret.StartConditions = item.StartConditions.CollectionEqualsHelper(
+            ret.StartConditions = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.StartConditions,
                 rhs.StartConditions,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
-            ret.CompletionConditions = item.CompletionConditions.CollectionEqualsHelper(
+                include: include);
+            ret.CompletionConditions = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.CompletionConditions,
                 rhs.CompletionConditions,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             ret.EditorWidth = item.EditorWidth == rhs.EditorWidth;
             ret.Flags = item.Flags == rhs.Flags;
             ret.PhaseSetParentQuestStage = EqualsMaskHelper.EqualsHelper(
@@ -1357,6 +1359,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)ScenePhase_FieldIndex.Name) ?? true))
             {
                 item.Name = rhs.Name;
@@ -1422,7 +1425,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)ScenePhase_FieldIndex.PhaseSetParentQuestStage);
                 try
                 {
-                    if(rhs.PhaseSetParentQuestStage is {} rhsPhaseSetParentQuestStage)
+                    if (!deepCopy && copyMask.TakesPart((int)ScenePhase_FieldIndex.PhaseSetParentQuestStage, out var PhaseSetParentQuestStageMask) && item.PhaseSetParentQuestStage is {} itemPhaseSetParentQuestStage)
+                    {
+                        itemPhaseSetParentQuestStage.DeepCopyIn(rhs.PhaseSetParentQuestStage ?? new SceneSetParentQuestStage(), errorMask, PhaseSetParentQuestStageMask);
+                    }
+                    else if(rhs.PhaseSetParentQuestStage is {} rhsPhaseSetParentQuestStage)
                     {
                         item.PhaseSetParentQuestStage = rhsPhaseSetParentQuestStage.DeepCopy(
                             errorMask: errorMask,

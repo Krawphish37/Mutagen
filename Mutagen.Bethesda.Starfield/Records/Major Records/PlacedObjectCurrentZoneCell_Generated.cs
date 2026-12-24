@@ -916,6 +916,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)PlacedObjectCurrentZoneCell_FieldIndex.CurrentZoneCell) ?? true))
             {
                 item.CurrentZoneCell.SetTo(rhs.CurrentZoneCell.FormKeyNullable);
@@ -1058,10 +1059,22 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.CurrentZoneCell,
                 header: translationParams.ConvertToCustom(RecordTypes.XCZC));
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            PlacedObjectCurrentZoneCellBinaryWriteTranslation.WriteBinaryXCZA(
                 writer: writer,
-                item: item.XCZA,
-                header: translationParams.ConvertToCustom(RecordTypes.XCZA));
+                item: item);
+        }
+
+        public static partial void WriteBinaryXCZACustom(
+            MutagenWriter writer,
+            IPlacedObjectCurrentZoneCellGetter item);
+
+        public static void WriteBinaryXCZA(
+            MutagenWriter writer,
+            IPlacedObjectCurrentZoneCellGetter item)
+        {
+            WriteBinaryXCZACustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -1116,9 +1129,11 @@ namespace Mutagen.Bethesda.Starfield
                 case RecordTypeInts.XCZA:
                 {
                     if (lastParsed.ShortCircuit((int)PlacedObjectCurrentZoneCell_FieldIndex.XCZA, translationParams)) return ParseResult.Stop;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XCZA");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.XCZA = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "XCZA");
+                    PlacedObjectCurrentZoneCellBinaryCreateTranslation.FillBinaryXCZACustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObjectCurrentZoneCell_FieldIndex.XCZA;
                 }
@@ -1126,6 +1141,11 @@ namespace Mutagen.Bethesda.Starfield
                     return ParseResult.Stop;
             }
         }
+
+        public static partial void FillBinaryXCZACustom(
+            MutagenFrame frame,
+            IPlacedObjectCurrentZoneCell item,
+            PreviousParse lastParsed);
 
     }
 

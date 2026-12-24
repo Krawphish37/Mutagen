@@ -364,8 +364,8 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         foreach (var item in this.Areas.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -790,7 +790,7 @@ namespace Mutagen.Bethesda.Oblivion
                 ret.Add((Icon, null));
                 ret.Add((MapColor, null));
                 ret.Add((Worldspace, null));
-                ret.Add((Areas == null ? DefaultOn : !Areas.GetCrystal().CopyNothing, Areas?.GetCrystal()));
+                ret.Add((Areas == null ? DefaultOn : !Areas.GetCrystal().CopyNothing, Areas?.GetCrystal().OfEntries()));
                 ret.Add((Objects != null ? Objects.OnOverall : DefaultOn, Objects?.GetCrystal()));
                 ret.Add((Weather != null ? Weather.OnOverall : DefaultOn, Weather?.GetCrystal()));
                 ret.Add((MapName != null ? MapName.OnOverall : DefaultOn, MapName?.GetCrystal()));
@@ -1782,6 +1782,30 @@ namespace Mutagen.Bethesda.Oblivion
         
         #endregion
         
+        public override OblivionMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IOblivionMajorRecordGetter item,
+            IOblivionMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IRegionGetter ownRhs) return GetEqualsMask((IRegionGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Region.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IRegionGetter ownRhs) return GetEqualsMask((IRegionGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Region.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1812,6 +1836,7 @@ namespace Mutagen.Bethesda.Oblivion
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -1881,7 +1906,11 @@ namespace Mutagen.Bethesda.Oblivion
                 errorMask?.PushIndex((int)Region_FieldIndex.Objects);
                 try
                 {
-                    if(rhs.Objects is {} rhsObjects)
+                    if (!deepCopy && copyMask.TakesPart((int)Region_FieldIndex.Objects, out var ObjectsMask) && item.Objects is {} itemObjects)
+                    {
+                        itemObjects.DeepCopyIn(rhs.Objects ?? new RegionObjects(), errorMask, ObjectsMask);
+                    }
+                    else if(rhs.Objects is {} rhsObjects)
                     {
                         item.Objects = rhsObjects.DeepCopy(
                             errorMask: errorMask,
@@ -1907,7 +1936,11 @@ namespace Mutagen.Bethesda.Oblivion
                 errorMask?.PushIndex((int)Region_FieldIndex.Weather);
                 try
                 {
-                    if(rhs.Weather is {} rhsWeather)
+                    if (!deepCopy && copyMask.TakesPart((int)Region_FieldIndex.Weather, out var WeatherMask) && item.Weather is {} itemWeather)
+                    {
+                        itemWeather.DeepCopyIn(rhs.Weather ?? new RegionWeather(), errorMask, WeatherMask);
+                    }
+                    else if(rhs.Weather is {} rhsWeather)
                     {
                         item.Weather = rhsWeather.DeepCopy(
                             errorMask: errorMask,
@@ -1933,7 +1966,11 @@ namespace Mutagen.Bethesda.Oblivion
                 errorMask?.PushIndex((int)Region_FieldIndex.MapName);
                 try
                 {
-                    if(rhs.MapName is {} rhsMapName)
+                    if (!deepCopy && copyMask.TakesPart((int)Region_FieldIndex.MapName, out var MapNameMask) && item.MapName is {} itemMapName)
+                    {
+                        itemMapName.DeepCopyIn(rhs.MapName ?? new RegionMap(), errorMask, MapNameMask);
+                    }
+                    else if(rhs.MapName is {} rhsMapName)
                     {
                         item.MapName = rhsMapName.DeepCopy(
                             errorMask: errorMask,
@@ -1959,7 +1996,11 @@ namespace Mutagen.Bethesda.Oblivion
                 errorMask?.PushIndex((int)Region_FieldIndex.IconData);
                 try
                 {
-                    if(rhs.IconData is {} rhsIconData)
+                    if (!deepCopy && copyMask.TakesPart((int)Region_FieldIndex.IconData, out var IconDataMask) && item.IconData is {} itemIconData)
+                    {
+                        itemIconData.DeepCopyIn(rhs.IconData ?? new RegionIcon(), errorMask, IconDataMask);
+                    }
+                    else if(rhs.IconData is {} rhsIconData)
                     {
                         item.IconData = rhsIconData.DeepCopy(
                             errorMask: errorMask,
@@ -1985,7 +2026,11 @@ namespace Mutagen.Bethesda.Oblivion
                 errorMask?.PushIndex((int)Region_FieldIndex.Grasses);
                 try
                 {
-                    if(rhs.Grasses is {} rhsGrasses)
+                    if (!deepCopy && copyMask.TakesPart((int)Region_FieldIndex.Grasses, out var GrassesMask) && item.Grasses is {} itemGrasses)
+                    {
+                        itemGrasses.DeepCopyIn(rhs.Grasses ?? new RegionGrasses(), errorMask, GrassesMask);
+                    }
+                    else if(rhs.Grasses is {} rhsGrasses)
                     {
                         item.Grasses = rhsGrasses.DeepCopy(
                             errorMask: errorMask,
@@ -2011,7 +2056,11 @@ namespace Mutagen.Bethesda.Oblivion
                 errorMask?.PushIndex((int)Region_FieldIndex.Sounds);
                 try
                 {
-                    if(rhs.Sounds is {} rhsSounds)
+                    if (!deepCopy && copyMask.TakesPart((int)Region_FieldIndex.Sounds, out var SoundsMask) && item.Sounds is {} itemSounds)
+                    {
+                        itemSounds.DeepCopyIn(rhs.Sounds ?? new RegionSounds(), errorMask, SoundsMask);
+                    }
+                    else if(rhs.Sounds is {} rhsSounds)
                     {
                         item.Sounds = rhsSounds.DeepCopy(
                             errorMask: errorMask,

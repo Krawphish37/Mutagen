@@ -1144,6 +1144,42 @@ namespace Mutagen.Bethesda.Fallout3
         
         #endregion
         
+        public override Global.Mask<bool> GetEqualsMaskByClass(
+            IGlobalGetter item,
+            IGlobalGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IGlobalIntGetter ownRhs) return GetEqualsMask((IGlobalIntGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new GlobalInt.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override Fallout3MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IFallout3MajorRecordGetter item,
+            IFallout3MajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IGlobalIntGetter ownRhs) return GetEqualsMask((IGlobalIntGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new GlobalInt.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IGlobalIntGetter ownRhs) return GetEqualsMask((IGlobalIntGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new GlobalInt.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1174,6 +1210,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(

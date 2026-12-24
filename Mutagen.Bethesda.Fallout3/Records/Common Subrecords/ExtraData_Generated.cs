@@ -789,7 +789,11 @@ namespace Mutagen.Bethesda.Fallout3
             ExtraData.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.Owner = MaskItemExt.Factory(item.Owner.GetEqualsMask(rhs.Owner, include), include);
+            ret.Owner = MutagenEqualsMaskHelper.EqualsHelper(
+                item.Owner,
+                rhs.Owner,
+                (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
+                include: include);
             ret.ItemCondition = item.ItemCondition.EqualsWithin(rhs.ItemCondition);
         }
         
@@ -911,12 +915,23 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)ExtraData_FieldIndex.Owner) ?? true))
             {
                 errorMask?.PushIndex((int)ExtraData_FieldIndex.Owner);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)ExtraData_FieldIndex.Owner) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)ExtraData_FieldIndex.Owner, out var OwnerMask) && item.Owner is {} itemOwner)
+                    {
+                        if (!PartialCopy.IsSameClass(itemOwner, rhs.Owner))
+                        {
+                            // It becomes one of the source's class; the fields that both classes have stay
+                            item.Owner = rhs.Owner.DeepCopy(errorMask, OwnerMask);
+                            OwnerTargetSetterTranslationCommon.Instance.DeepCopyIn(item.Owner, itemOwner, errorMask, copyMask: null, deepCopy: deepCopy);
+                        }
+                        item.Owner.DeepCopyIn(rhs.Owner, errorMask, OwnerMask);
+                    }
+                    else
                     {
                         item.Owner = rhs.Owner.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)ExtraData_FieldIndex.Owner),

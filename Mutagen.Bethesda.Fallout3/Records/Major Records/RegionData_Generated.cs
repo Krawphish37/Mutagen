@@ -475,7 +475,7 @@ namespace Mutagen.Bethesda.Fallout3
             IRegionDataGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            return ((RegionDataCommon)((IRegionDataGetter)item).CommonInstance()!).GetEqualsMask(
+            return ((RegionDataCommon)((IRegionDataGetter)item).CommonInstance()!).GetEqualsMaskByClass(
                 item: item,
                 rhs: rhs,
                 include: include);
@@ -861,6 +861,14 @@ namespace Mutagen.Bethesda.Fallout3
             yield break;
         }
         
+        public virtual RegionData.Mask<bool> GetEqualsMaskByClass(
+            IRegionDataGetter item,
+            IRegionDataGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            return GetEqualsMask(item, rhs, include);
+        }
+        
         #endregion
         
     }
@@ -876,6 +884,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)RegionData_FieldIndex.Override) ?? true))
             {
                 item.Override = rhs.Override;

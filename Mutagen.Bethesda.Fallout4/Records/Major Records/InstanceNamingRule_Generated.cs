@@ -264,7 +264,7 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.Keywords.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1199,6 +1199,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)InstanceNamingRule_FieldIndex.Name) ?? true))
             {
                 item.Name = rhs.Name?.DeepCopy();
@@ -1235,7 +1236,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)InstanceNamingRule_FieldIndex.Properties);
                 try
                 {
-                    if(rhs.Properties is {} rhsProperties)
+                    if (!deepCopy && copyMask.TakesPart((int)InstanceNamingRule_FieldIndex.Properties, out var PropertiesMask) && item.Properties is {} itemProperties)
+                    {
+                        itemProperties.DeepCopyIn(rhs.Properties ?? new InstanceNamingRuleProperties(), errorMask, PropertiesMask);
+                    }
+                    else if(rhs.Properties is {} rhsProperties)
                     {
                         item.Properties = rhsProperties.DeepCopy(
                             errorMask: errorMask,

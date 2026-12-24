@@ -179,8 +179,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Rules.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -401,7 +401,7 @@ namespace Mutagen.Bethesda.Starfield
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((Rules == null ? DefaultOn : !Rules.GetCrystal().CopyNothing, Rules?.GetCrystal()));
+                ret.Add((Rules == null ? DefaultOn : !Rules.GetCrystal().CopyNothing, Rules?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -940,6 +940,18 @@ namespace Mutagen.Bethesda.Starfield
             yield break;
         }
         
+        public override AInstanceNamingRules.Mask<bool> GetEqualsMaskByClass(
+            IAInstanceNamingRulesGetter item,
+            IAInstanceNamingRulesGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IWeaponInstanceNamingRulesGetter ownRhs) return GetEqualsMask((IWeaponInstanceNamingRulesGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new WeaponInstanceNamingRules.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -955,6 +967,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (IAInstanceNamingRules)item,
                 (IAInstanceNamingRulesGetter)rhs,

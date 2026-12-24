@@ -917,6 +917,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)PlacedObjectXCZRXCZA_FieldIndex.XCZR) ?? true))
             {
                 item.XCZR.SetTo(rhs.XCZR.FormKey);
@@ -1061,10 +1062,22 @@ namespace Mutagen.Bethesda.Starfield
                 writer: writer,
                 item: item.XCZR,
                 header: translationParams.ConvertToCustom(RecordTypes.XCZR));
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            PlacedObjectXCZRXCZABinaryWriteTranslation.WriteBinaryXCZA(
                 writer: writer,
-                item: item.XCZA,
-                header: translationParams.ConvertToCustom(RecordTypes.XCZA));
+                item: item);
+        }
+
+        public static partial void WriteBinaryXCZACustom(
+            MutagenWriter writer,
+            IPlacedObjectXCZRXCZAGetter item);
+
+        public static void WriteBinaryXCZA(
+            MutagenWriter writer,
+            IPlacedObjectXCZRXCZAGetter item)
+        {
+            WriteBinaryXCZACustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -1118,9 +1131,11 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 case RecordTypeInts.XCZA:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XCZA");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.XCZA = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "XCZA");
+                    PlacedObjectXCZRXCZABinaryCreateTranslation.FillBinaryXCZACustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObjectXCZRXCZA_FieldIndex.XCZA;
                 }
@@ -1128,6 +1143,11 @@ namespace Mutagen.Bethesda.Starfield
                     return ParseResult.Stop;
             }
         }
+
+        public static partial void FillBinaryXCZACustom(
+            MutagenFrame frame,
+            IPlacedObjectXCZRXCZA item,
+            PreviousParse lastParsed);
 
     }
 

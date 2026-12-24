@@ -3397,6 +3397,30 @@ namespace Mutagen.Bethesda.Fallout4
         
         #endregion
         
+        public override Fallout4MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IFallout4MajorRecordGetter item,
+            IFallout4MajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IMovementTypeGetter ownRhs) return GetEqualsMask((IMovementTypeGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new MovementType.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IMovementTypeGetter ownRhs) return GetEqualsMask((IMovementTypeGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new MovementType.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -3427,6 +3451,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -3612,7 +3637,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)MovementType_FieldIndex.AnimationChangeThresholds);
                 try
                 {
-                    if(rhs.AnimationChangeThresholds is {} rhsAnimationChangeThresholds)
+                    if (!deepCopy && copyMask.TakesPart((int)MovementType_FieldIndex.AnimationChangeThresholds, out var AnimationChangeThresholdsMask) && item.AnimationChangeThresholds is {} itemAnimationChangeThresholds)
+                    {
+                        itemAnimationChangeThresholds.DeepCopyIn(rhs.AnimationChangeThresholds ?? new AnimationChangeThresholds(), errorMask, AnimationChangeThresholdsMask);
+                    }
+                    else if(rhs.AnimationChangeThresholds is {} rhsAnimationChangeThresholds)
                     {
                         item.AnimationChangeThresholds = rhsAnimationChangeThresholds.DeepCopy(
                             errorMask: errorMask,
@@ -4186,7 +4215,7 @@ namespace Mutagen.Bethesda.Fallout4
                 {
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     var dataFrame = frame.SpawnWithLength(contentLength);
-                    if (dataFrame.Remaining < 4) return null;
+                    if (frame.MetaData.FormVersion!.Value >= 105 && dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.Field(dataFrame, "LeftStanding");
                     if (frame.MetaData.FormVersion!.Value >= 105)
                     {
@@ -4201,14 +4230,14 @@ namespace Mutagen.Bethesda.Fallout4
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "LeftRun");
                     item.LeftRun = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
+                    if (frame.MetaData.FormVersion!.Value >= 105 && dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.Field(dataFrame, "LeftSprint");
                     if (frame.MetaData.FormVersion!.Value >= 105)
                     {
                         item.LeftSprint = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     }
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
+                    if (frame.MetaData.FormVersion!.Value >= 105 && dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.Field(dataFrame, "RightStanding");
                     if (frame.MetaData.FormVersion!.Value >= 105)
                     {
@@ -4223,14 +4252,14 @@ namespace Mutagen.Bethesda.Fallout4
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "RightRun");
                     item.RightRun = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
+                    if (frame.MetaData.FormVersion!.Value >= 105 && dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.Field(dataFrame, "RightSprint");
                     if (frame.MetaData.FormVersion!.Value >= 105)
                     {
                         item.RightSprint = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     }
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
+                    if (frame.MetaData.FormVersion!.Value >= 105 && dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.Field(dataFrame, "ForwardStanding");
                     if (frame.MetaData.FormVersion!.Value >= 105)
                     {
@@ -4245,14 +4274,14 @@ namespace Mutagen.Bethesda.Fallout4
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ForwardRun");
                     item.ForwardRun = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
+                    if (frame.MetaData.FormVersion!.Value >= 105 && dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.Field(dataFrame, "ForwardSprint");
                     if (frame.MetaData.FormVersion!.Value >= 105)
                     {
                         item.ForwardSprint = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     }
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
+                    if (frame.MetaData.FormVersion!.Value >= 105 && dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.Field(dataFrame, "BackStanding");
                     if (frame.MetaData.FormVersion!.Value >= 105)
                     {
@@ -4267,14 +4296,14 @@ namespace Mutagen.Bethesda.Fallout4
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "BackRun");
                     item.BackRun = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
+                    if (frame.MetaData.FormVersion!.Value < 105 && dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 105)) ValuePositionRecorder.Field(dataFrame, "Unknown1");
                     if (frame.MetaData.FormVersion!.Value < 105)
                     {
                         item.Unknown1 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     }
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 105)) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
+                    if (frame.MetaData.FormVersion!.Value < 105 && dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 105)) ValuePositionRecorder.Field(dataFrame, "Unknown2");
                     if (frame.MetaData.FormVersion!.Value < 105)
                     {
@@ -4287,7 +4316,7 @@ namespace Mutagen.Bethesda.Fallout4
                         item.SPEDDataTypeState |= MovementType.SPEDDataType.Break1;
                         return (int)MovementType_FieldIndex.Unknown2;
                     }
-                    if (dataFrame.Remaining < 4) return null;
+                    if (frame.MetaData.FormVersion!.Value < 105 && dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 105)) ValuePositionRecorder.Field(dataFrame, "Unknown3");
                     if (frame.MetaData.FormVersion!.Value < 105)
                     {
@@ -4299,56 +4328,56 @@ namespace Mutagen.Bethesda.Fallout4
                         item.SPEDDataTypeState |= MovementType.SPEDDataType.Break1;
                         return (int)MovementType_FieldIndex.Unknown3;
                     }
-                    if (dataFrame.Remaining < 4) return null;
+                    if (frame.MetaData.FormVersion!.Value < 105 && dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 105)) ValuePositionRecorder.Field(dataFrame, "Unknown4");
                     if (frame.MetaData.FormVersion!.Value < 105)
                     {
                         item.Unknown4 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     }
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 105)) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
+                    if (frame.MetaData.FormVersion!.Value < 105 && dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 105)) ValuePositionRecorder.Field(dataFrame, "Unknown5");
                     if (frame.MetaData.FormVersion!.Value < 105)
                     {
                         item.Unknown5 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     }
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 105)) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
+                    if (frame.MetaData.FormVersion!.Value < 105 && dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 105)) ValuePositionRecorder.Field(dataFrame, "Unknown6");
                     if (frame.MetaData.FormVersion!.Value < 105)
                     {
                         item.Unknown6 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     }
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 105)) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
+                    if (frame.MetaData.FormVersion!.Value < 105 && dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 105)) ValuePositionRecorder.Field(dataFrame, "Unknown7");
                     if (frame.MetaData.FormVersion!.Value < 105)
                     {
                         item.Unknown7 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     }
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 105)) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
+                    if (frame.MetaData.FormVersion!.Value < 105 && dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 105)) ValuePositionRecorder.Field(dataFrame, "Unknown8");
                     if (frame.MetaData.FormVersion!.Value < 105)
                     {
                         item.Unknown8 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     }
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 105)) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
+                    if (frame.MetaData.FormVersion!.Value < 105 && dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 105)) ValuePositionRecorder.Field(dataFrame, "Unknown9");
                     if (frame.MetaData.FormVersion!.Value < 105)
                     {
                         item.Unknown9 = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     }
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value < 105)) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
+                    if (frame.MetaData.FormVersion!.Value >= 105 && dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.Field(dataFrame, "BackSprint");
                     if (frame.MetaData.FormVersion!.Value >= 105)
                     {
                         item.BackSprint = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     }
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
+                    if (frame.MetaData.FormVersion!.Value >= 105 && dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.Field(dataFrame, "PitchStanding", true);
                     if (frame.MetaData.FormVersion!.Value >= 105)
                     {
@@ -4358,7 +4387,7 @@ namespace Mutagen.Bethesda.Fallout4
                             divisor: null);
                     }
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
+                    if (frame.MetaData.FormVersion!.Value >= 105 && dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.Field(dataFrame, "PitchWalk", true);
                     if (frame.MetaData.FormVersion!.Value >= 105)
                     {
@@ -4368,7 +4397,7 @@ namespace Mutagen.Bethesda.Fallout4
                             divisor: null);
                     }
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
+                    if (frame.MetaData.FormVersion!.Value >= 105 && dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.Field(dataFrame, "PitchRun", true);
                     if (frame.MetaData.FormVersion!.Value >= 105)
                     {
@@ -4378,7 +4407,7 @@ namespace Mutagen.Bethesda.Fallout4
                             divisor: null);
                     }
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
+                    if (frame.MetaData.FormVersion!.Value >= 105 && dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.Field(dataFrame, "PitchSprint", true);
                     if (frame.MetaData.FormVersion!.Value >= 105)
                     {
@@ -4388,7 +4417,7 @@ namespace Mutagen.Bethesda.Fallout4
                             divisor: null);
                     }
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
+                    if (frame.MetaData.FormVersion!.Value >= 105 && dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.Field(dataFrame, "RollStanding", true);
                     if (frame.MetaData.FormVersion!.Value >= 105)
                     {
@@ -4398,7 +4427,7 @@ namespace Mutagen.Bethesda.Fallout4
                             divisor: null);
                     }
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
+                    if (frame.MetaData.FormVersion!.Value >= 105 && dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.Field(dataFrame, "RollWalk", true);
                     if (frame.MetaData.FormVersion!.Value >= 105)
                     {
@@ -4408,7 +4437,7 @@ namespace Mutagen.Bethesda.Fallout4
                             divisor: null);
                     }
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
+                    if (frame.MetaData.FormVersion!.Value >= 105 && dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.Field(dataFrame, "RollRun", true);
                     if (frame.MetaData.FormVersion!.Value >= 105)
                     {
@@ -4418,7 +4447,7 @@ namespace Mutagen.Bethesda.Fallout4
                             divisor: null);
                     }
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
+                    if (frame.MetaData.FormVersion!.Value >= 105 && dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.Field(dataFrame, "RollSprint", true);
                     if (frame.MetaData.FormVersion!.Value >= 105)
                     {
@@ -4428,7 +4457,7 @@ namespace Mutagen.Bethesda.Fallout4
                             divisor: null);
                     }
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
+                    if (frame.MetaData.FormVersion!.Value >= 105 && dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.Field(dataFrame, "YawStanding", true);
                     if (frame.MetaData.FormVersion!.Value >= 105)
                     {
@@ -4438,7 +4467,7 @@ namespace Mutagen.Bethesda.Fallout4
                             divisor: null);
                     }
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
+                    if (frame.MetaData.FormVersion!.Value >= 105 && dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.Field(dataFrame, "YawWalk", true);
                     if (frame.MetaData.FormVersion!.Value >= 105)
                     {
@@ -4448,7 +4477,7 @@ namespace Mutagen.Bethesda.Fallout4
                             divisor: null);
                     }
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
+                    if (frame.MetaData.FormVersion!.Value >= 105 && dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.Field(dataFrame, "YawRun", true);
                     if (frame.MetaData.FormVersion!.Value >= 105)
                     {
@@ -4458,7 +4487,7 @@ namespace Mutagen.Bethesda.Fallout4
                             divisor: null);
                     }
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
+                    if (frame.MetaData.FormVersion!.Value >= 105 && dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 105)) ValuePositionRecorder.Field(dataFrame, "YawSprint", true);
                     if (frame.MetaData.FormVersion!.Value >= 105)
                     {

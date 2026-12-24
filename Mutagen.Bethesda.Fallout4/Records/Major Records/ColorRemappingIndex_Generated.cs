@@ -814,6 +814,18 @@ namespace Mutagen.Bethesda.Fallout4
             yield break;
         }
         
+        public override AColorRecordData.Mask<bool> GetEqualsMaskByClass(
+            IAColorRecordDataGetter item,
+            IAColorRecordDataGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IColorRemappingIndexGetter ownRhs) return GetEqualsMask((IColorRemappingIndexGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new ColorRemappingIndex.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -829,6 +841,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (IAColorRecordData)item,
                 (IAColorRecordDataGetter)rhs,

@@ -645,6 +645,18 @@ namespace Mutagen.Bethesda.Fallout4
             yield break;
         }
         
+        public override AObjectModProperty.Mask<bool> GetEqualsMaskByClass(
+            IAObjectModPropertyGetter<T> item,
+            IAObjectModPropertyGetter<T> rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IObjectModIntPropertyGetter<T> ownRhs) return GetEqualsMask((IObjectModIntPropertyGetter<T>)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new ObjectModIntProperty.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -661,6 +673,7 @@ namespace Mutagen.Bethesda.Fallout4
             bool deepCopy)
             where T : struct, Enum
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn<T>(
                 (IAObjectModProperty<T>)item,
                 (IAObjectModPropertyGetter<T>)rhs,

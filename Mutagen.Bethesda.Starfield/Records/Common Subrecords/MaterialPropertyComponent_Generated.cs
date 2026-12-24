@@ -873,6 +873,18 @@ namespace Mutagen.Bethesda.Starfield
             yield break;
         }
         
+        public override AComponent.Mask<bool> GetEqualsMaskByClass(
+            IAComponentGetter item,
+            IAComponentGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IMaterialPropertyComponentGetter ownRhs) return GetEqualsMask((IMaterialPropertyComponentGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new MaterialPropertyComponent.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -888,6 +900,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (IAComponent)item,
                 (IAComponentGetter)rhs,
@@ -899,7 +912,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)MaterialPropertyComponent_FieldIndex.Reflection);
                 try
                 {
-                    if(rhs.Reflection is {} rhsReflection)
+                    if (!deepCopy && copyMask.TakesPart((int)MaterialPropertyComponent_FieldIndex.Reflection, out var ReflectionMask) && item.Reflection is {} itemReflection)
+                    {
+                        itemReflection.DeepCopyIn(rhs.Reflection ?? new Reflection(), errorMask, ReflectionMask);
+                    }
+                    else if(rhs.Reflection is {} rhsReflection)
                     {
                         item.Reflection = rhsReflection.DeepCopy(
                             errorMask: errorMask,

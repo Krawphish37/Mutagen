@@ -970,6 +970,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)MovementRotationData_FieldIndex.Unused1) ?? true))
             {
                 item.Unused1 = rhs.Unused1;

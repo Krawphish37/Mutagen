@@ -247,8 +247,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.RegionAreas.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -537,7 +537,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.GetCrystal(ret);
                 ret.Add((MapColor, null));
-                ret.Add((RegionAreas == null ? DefaultOn : !RegionAreas.GetCrystal().CopyNothing, RegionAreas?.GetCrystal()));
+                ret.Add((RegionAreas == null ? DefaultOn : !RegionAreas.GetCrystal().CopyNothing, RegionAreas?.GetCrystal().OfEntries()));
                 ret.Add((Weather != null ? Weather.OnOverall : DefaultOn, Weather?.GetCrystal()));
                 ret.Add((Sounds != null ? Sounds.OnOverall : DefaultOn, Sounds?.GetCrystal()));
             }
@@ -1373,6 +1373,30 @@ namespace Mutagen.Bethesda.Starfield
         
         #endregion
         
+        public override StarfieldMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IStarfieldMajorRecordGetter item,
+            IStarfieldMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IRegionGetter ownRhs) return GetEqualsMask((IRegionGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Region.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IRegionGetter ownRhs) return GetEqualsMask((IRegionGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Region.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1403,6 +1427,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -1464,7 +1489,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Region_FieldIndex.Weather);
                 try
                 {
-                    if(rhs.Weather is {} rhsWeather)
+                    if (!deepCopy && copyMask.TakesPart((int)Region_FieldIndex.Weather, out var WeatherMask) && item.Weather is {} itemWeather)
+                    {
+                        itemWeather.DeepCopyIn(rhs.Weather ?? new RegionWeather(), errorMask, WeatherMask);
+                    }
+                    else if(rhs.Weather is {} rhsWeather)
                     {
                         item.Weather = rhsWeather.DeepCopy(
                             errorMask: errorMask,
@@ -1490,7 +1519,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Region_FieldIndex.Sounds);
                 try
                 {
-                    if(rhs.Sounds is {} rhsSounds)
+                    if (!deepCopy && copyMask.TakesPart((int)Region_FieldIndex.Sounds, out var SoundsMask) && item.Sounds is {} itemSounds)
+                    {
+                        itemSounds.DeepCopyIn(rhs.Sounds ?? new RegionSounds(), errorMask, SoundsMask);
+                    }
+                    else if(rhs.Sounds is {} rhsSounds)
                     {
                         item.Sounds = rhsSounds.DeepCopy(
                             errorMask: errorMask,

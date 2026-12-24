@@ -297,8 +297,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.Conditions.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -653,7 +653,7 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 base.GetCrystal(ret);
                 ret.Add((Description, null));
-                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
+                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal().OfEntries()));
                 ret.Add((LoadingScreenNif, null));
                 ret.Add((Transform, null));
                 ret.Add((Rotation != null ? Rotation.OnOverall : DefaultOn, Rotation?.GetCrystal()));
@@ -1262,10 +1262,11 @@ namespace Mutagen.Bethesda.Fallout4
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.Description = object.Equals(item.Description, rhs.Description);
-            ret.Conditions = item.Conditions.CollectionEqualsHelper(
+            ret.Conditions = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Conditions,
                 rhs.Conditions,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             ret.LoadingScreenNif = item.LoadingScreenNif.Equals(rhs.LoadingScreenNif);
             ret.Transform = item.Transform.Equals(rhs.Transform);
             ret.Rotation = EqualsMaskHelper.EqualsHelper(
@@ -1607,6 +1608,30 @@ namespace Mutagen.Bethesda.Fallout4
         
         #endregion
         
+        public override Fallout4MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IFallout4MajorRecordGetter item,
+            IFallout4MajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ILoadScreenGetter ownRhs) return GetEqualsMask((ILoadScreenGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new LoadScreen.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ILoadScreenGetter ownRhs) return GetEqualsMask((ILoadScreenGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new LoadScreen.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1637,6 +1662,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -1706,7 +1732,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)LoadScreen_FieldIndex.Rotation);
                 try
                 {
-                    if(rhs.Rotation is {} rhsRotation)
+                    if (!deepCopy && copyMask.TakesPart((int)LoadScreen_FieldIndex.Rotation, out var RotationMask) && item.Rotation is {} itemRotation)
+                    {
+                        itemRotation.DeepCopyIn(rhs.Rotation ?? new LoadScreenRotation(), errorMask, RotationMask);
+                    }
+                    else if(rhs.Rotation is {} rhsRotation)
                     {
                         item.Rotation = rhsRotation.DeepCopy(
                             errorMask: errorMask,
@@ -1732,7 +1762,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)LoadScreen_FieldIndex.Zoom);
                 try
                 {
-                    if(rhs.Zoom is {} rhsZoom)
+                    if (!deepCopy && copyMask.TakesPart((int)LoadScreen_FieldIndex.Zoom, out var ZoomMask) && item.Zoom is {} itemZoom)
+                    {
+                        itemZoom.DeepCopyIn(rhs.Zoom ?? new LoadScreenZoom(), errorMask, ZoomMask);
+                    }
+                    else if(rhs.Zoom is {} rhsZoom)
                     {
                         item.Zoom = rhsZoom.DeepCopy(
                             errorMask: errorMask,

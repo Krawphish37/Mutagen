@@ -777,7 +777,11 @@ namespace Mutagen.Bethesda.Fallout3
             PackageLocation.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.Location = MaskItemExt.Factory(item.Location.GetEqualsMask(rhs.Location, include), include);
+            ret.Location = MutagenEqualsMaskHelper.EqualsHelper(
+                item.Location,
+                rhs.Location,
+                (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
+                include: include);
             ret.Radius = item.Radius == rhs.Radius;
         }
         
@@ -899,12 +903,23 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)PackageLocation_FieldIndex.Location) ?? true))
             {
                 errorMask?.PushIndex((int)PackageLocation_FieldIndex.Location);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)PackageLocation_FieldIndex.Location) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)PackageLocation_FieldIndex.Location, out var LocationMask) && item.Location is {} itemLocation)
+                    {
+                        if (!PartialCopy.IsSameClass(itemLocation, rhs.Location))
+                        {
+                            // It becomes one of the source's class; the fields that both classes have stay
+                            item.Location = rhs.Location.DeepCopy(errorMask, LocationMask);
+                            APackageLocationSetterTranslationCommon.Instance.DeepCopyIn(item.Location, itemLocation, errorMask, copyMask: null, deepCopy: deepCopy);
+                        }
+                        item.Location.DeepCopyIn(rhs.Location, errorMask, LocationMask);
+                    }
+                    else
                     {
                         item.Location = rhs.Location.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)PackageLocation_FieldIndex.Location),

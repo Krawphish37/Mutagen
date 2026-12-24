@@ -225,8 +225,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Sounds.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -492,7 +492,7 @@ namespace Mutagen.Bethesda.Starfield
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((Sounds == null ? DefaultOn : !Sounds.GetCrystal().CopyNothing, Sounds?.GetCrystal()));
+                ret.Add((Sounds == null ? DefaultOn : !Sounds.GetCrystal().CopyNothing, Sounds?.GetCrystal().OfEntries()));
                 ret.Add((MergeBehavior, null));
                 ret.Add((WallaExterior != null ? WallaExterior.OnOverall : DefaultOn, WallaExterior?.GetCrystal()));
             }
@@ -1316,6 +1316,30 @@ namespace Mutagen.Bethesda.Starfield
         
         #endregion
         
+        public override StarfieldMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IStarfieldMajorRecordGetter item,
+            IStarfieldMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IAmbienceSetGetter ownRhs) return GetEqualsMask((IAmbienceSetGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new AmbienceSet.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IAmbienceSetGetter ownRhs) return GetEqualsMask((IAmbienceSetGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new AmbienceSet.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1346,6 +1370,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -1415,7 +1440,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)AmbienceSet_FieldIndex.WallaExterior);
                 try
                 {
-                    if(rhs.WallaExterior is {} rhsWallaExterior)
+                    if (!deepCopy && copyMask.TakesPart((int)AmbienceSet_FieldIndex.WallaExterior, out var WallaExteriorMask) && item.WallaExterior is {} itemWallaExterior)
+                    {
+                        itemWallaExterior.DeepCopyIn(rhs.WallaExterior ?? new SoundReference(), errorMask, WallaExteriorMask);
+                    }
+                    else if(rhs.WallaExterior is {} rhsWallaExterior)
                     {
                         item.WallaExterior = rhsWallaExterior.DeepCopy(
                             errorMask: errorMask,

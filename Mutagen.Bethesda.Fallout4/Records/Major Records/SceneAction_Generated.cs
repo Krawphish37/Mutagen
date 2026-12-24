@@ -898,8 +898,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.StartScenes.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -918,7 +918,7 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.NpcHeadtrackingActorIds.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -938,7 +938,7 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.Packages.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -960,7 +960,7 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.PlayerHeadTrackingActorIds.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -2233,7 +2233,7 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((SetParentQuestStage, null));
                 ret.Add((TimerMinSeconds, null));
                 ret.Add((STSC, null));
-                ret.Add((StartScenes == null ? DefaultOn : !StartScenes.GetCrystal().CopyNothing, StartScenes?.GetCrystal()));
+                ret.Add((StartScenes == null ? DefaultOn : !StartScenes.GetCrystal().CopyNothing, StartScenes?.GetCrystal().OfEntries()));
                 ret.Add((PlayerPositiveResponse, null));
                 ret.Add((PlayerNegativeResponse, null));
                 ret.Add((PlayerNeutralResponse, null));
@@ -2922,7 +2922,11 @@ namespace Mutagen.Bethesda.Fallout4
             SceneAction.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.Type = MaskItemExt.Factory(item.Type.GetEqualsMask(rhs.Type, include), include);
+            ret.Type = MutagenEqualsMaskHelper.EqualsHelper(
+                item.Type,
+                rhs.Type,
+                (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
+                include: include);
             ret.Name = string.Equals(item.Name, rhs.Name);
             ret.AliasID = item.AliasID == rhs.AliasID;
             ret.Index = item.Index == rhs.Index;
@@ -3702,12 +3706,23 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)SceneAction_FieldIndex.Type) ?? true))
             {
                 errorMask?.PushIndex((int)SceneAction_FieldIndex.Type);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)SceneAction_FieldIndex.Type) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)SceneAction_FieldIndex.Type, out var TypeMask) && item.Type is {} itemType)
+                    {
+                        if (!PartialCopy.IsSameClass(itemType, rhs.Type))
+                        {
+                            // It becomes one of the source's class; the fields that both classes have stay
+                            item.Type = rhs.Type.DeepCopy(errorMask, TypeMask);
+                            ASceneActionTypeSetterTranslationCommon.Instance.DeepCopyIn(item.Type, itemType, errorMask, copyMask: null, deepCopy: deepCopy);
+                        }
+                        item.Type.DeepCopyIn(rhs.Type, errorMask, TypeMask);
+                    }
+                    else
                     {
                         item.Type = rhs.Type.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)SceneAction_FieldIndex.Type),
@@ -3929,7 +3944,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)SceneAction_FieldIndex.Camera);
                 try
                 {
-                    if(rhs.Camera is {} rhsCamera)
+                    if (!deepCopy && copyMask.TakesPart((int)SceneAction_FieldIndex.Camera, out var CameraMask) && item.Camera is {} itemCamera)
+                    {
+                        itemCamera.DeepCopyIn(rhs.Camera ?? new SceneCamera(), errorMask, CameraMask);
+                    }
+                    else if(rhs.Camera is {} rhsCamera)
                     {
                         item.Camera = rhsCamera.DeepCopy(
                             errorMask: errorMask,
@@ -4001,7 +4020,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)SceneAction_FieldIndex.Unused);
                 try
                 {
-                    if(rhs.Unused is {} rhsUnused)
+                    if (!deepCopy && copyMask.TakesPart((int)SceneAction_FieldIndex.Unused, out var UnusedMask) && item.Unused is {} itemUnused)
+                    {
+                        itemUnused.DeepCopyIn(rhs.Unused ?? new ScenePhaseUnusedData(), errorMask, UnusedMask);
+                    }
+                    else if(rhs.Unused is {} rhsUnused)
                     {
                         item.Unused = rhsUnused.DeepCopy(
                             errorMask: errorMask,

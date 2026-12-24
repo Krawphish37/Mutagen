@@ -390,7 +390,7 @@ namespace Mutagen.Bethesda.Starfield
             IAColorRecordDataGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            return ((AColorRecordDataCommon)((IAColorRecordDataGetter)item).CommonInstance()!).GetEqualsMask(
+            return ((AColorRecordDataCommon)((IAColorRecordDataGetter)item).CommonInstance()!).GetEqualsMaskByClass(
                 item: item,
                 rhs: rhs,
                 include: include);
@@ -739,6 +739,14 @@ namespace Mutagen.Bethesda.Starfield
             yield break;
         }
         
+        public virtual AColorRecordData.Mask<bool> GetEqualsMaskByClass(
+            IAColorRecordDataGetter item,
+            IAColorRecordDataGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            return GetEqualsMask(item, rhs, include);
+        }
+        
         #endregion
         
     }
@@ -754,6 +762,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             DeepCopyInCustom(
                 item: item,
                 rhs: rhs,

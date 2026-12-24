@@ -998,6 +998,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)RadioData_FieldIndex.RangeRadius) ?? true))
             {
                 item.RangeRadius = rhs.RangeRadius;

@@ -563,8 +563,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.Phases.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -575,8 +575,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.Actors.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -587,8 +587,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.Actions.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -615,7 +615,7 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.Keywords.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -626,8 +626,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.Conditions.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1400,9 +1400,9 @@ namespace Mutagen.Bethesda.Fallout4
                 base.GetCrystal(ret);
                 ret.Add((VirtualMachineAdapter != null ? VirtualMachineAdapter.OnOverall : DefaultOn, VirtualMachineAdapter?.GetCrystal()));
                 ret.Add((Flags, null));
-                ret.Add((Phases == null ? DefaultOn : !Phases.GetCrystal().CopyNothing, Phases?.GetCrystal()));
-                ret.Add((Actors == null ? DefaultOn : !Actors.GetCrystal().CopyNothing, Actors?.GetCrystal()));
-                ret.Add((Actions == null ? DefaultOn : !Actions.GetCrystal().CopyNothing, Actions?.GetCrystal()));
+                ret.Add((Phases == null ? DefaultOn : !Phases.GetCrystal().CopyNothing, Phases?.GetCrystal().OfEntries()));
+                ret.Add((Actors == null ? DefaultOn : !Actors.GetCrystal().CopyNothing, Actors?.GetCrystal().OfEntries()));
+                ret.Add((Actions == null ? DefaultOn : !Actions.GetCrystal().CopyNothing, Actions?.GetCrystal().OfEntries()));
                 ret.Add((Unused != null ? Unused.OnOverall : DefaultOn, Unused?.GetCrystal()));
                 ret.Add((Unused2 != null ? Unused2.OnOverall : DefaultOn, Unused2?.GetCrystal()));
                 ret.Add((Quest, null));
@@ -1412,7 +1412,7 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((DialogueDistanceOverride, null));
                 ret.Add((FovOverride, null));
                 ret.Add((Keywords, null));
-                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
+                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal().OfEntries()));
                 ret.Add((SetParentQuestStage != null ? SetParentQuestStage.OnOverall : DefaultOn, SetParentQuestStage?.GetCrystal()));
                 ret.Add((Notes, null));
                 ret.Add((Template, null));
@@ -2138,10 +2138,11 @@ namespace Mutagen.Bethesda.Fallout4
                 rhs.Keywords,
                 (l, r) => object.Equals(l, r),
                 include);
-            ret.Conditions = item.Conditions.CollectionEqualsHelper(
+            ret.Conditions = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Conditions,
                 rhs.Conditions,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             ret.SetParentQuestStage = EqualsMaskHelper.EqualsHelper(
                 item.SetParentQuestStage,
                 rhs.SetParentQuestStage,
@@ -2696,6 +2697,30 @@ namespace Mutagen.Bethesda.Fallout4
         
         #endregion
         
+        public override Fallout4MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IFallout4MajorRecordGetter item,
+            IFallout4MajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ISceneGetter ownRhs) return GetEqualsMask((ISceneGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Scene.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ISceneGetter ownRhs) return GetEqualsMask((ISceneGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Scene.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -2726,6 +2751,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -2759,7 +2785,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)Scene_FieldIndex.VirtualMachineAdapter);
                 try
                 {
-                    if(rhs.VirtualMachineAdapter is {} rhsVirtualMachineAdapter)
+                    if (!deepCopy && copyMask.TakesPart((int)Scene_FieldIndex.VirtualMachineAdapter, out var VirtualMachineAdapterMask) && item.VirtualMachineAdapter is {} itemVirtualMachineAdapter)
+                    {
+                        itemVirtualMachineAdapter.DeepCopyIn(rhs.VirtualMachineAdapter ?? new SceneAdapter(), errorMask, VirtualMachineAdapterMask);
+                    }
+                    else if(rhs.VirtualMachineAdapter is {} rhsVirtualMachineAdapter)
                     {
                         item.VirtualMachineAdapter = rhsVirtualMachineAdapter.DeepCopy(
                             errorMask: errorMask,
@@ -2861,7 +2891,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)Scene_FieldIndex.Unused);
                 try
                 {
-                    if(rhs.Unused is {} rhsUnused)
+                    if (!deepCopy && copyMask.TakesPart((int)Scene_FieldIndex.Unused, out var UnusedMask) && item.Unused is {} itemUnused)
+                    {
+                        itemUnused.DeepCopyIn(rhs.Unused ?? new ScenePhaseUnusedData(), errorMask, UnusedMask);
+                    }
+                    else if(rhs.Unused is {} rhsUnused)
                     {
                         item.Unused = rhsUnused.DeepCopy(
                             errorMask: errorMask,
@@ -2887,7 +2921,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)Scene_FieldIndex.Unused2);
                 try
                 {
-                    if(rhs.Unused2 is {} rhsUnused2)
+                    if (!deepCopy && copyMask.TakesPart((int)Scene_FieldIndex.Unused2, out var Unused2Mask) && item.Unused2 is {} itemUnused2)
+                    {
+                        itemUnused2.DeepCopyIn(rhs.Unused2 ?? new ScenePhaseUnusedData(), errorMask, Unused2Mask);
+                    }
+                    else if(rhs.Unused2 is {} rhsUnused2)
                     {
                         item.Unused2 = rhsUnused2.DeepCopy(
                             errorMask: errorMask,
@@ -2995,7 +3033,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)Scene_FieldIndex.SetParentQuestStage);
                 try
                 {
-                    if(rhs.SetParentQuestStage is {} rhsSetParentQuestStage)
+                    if (!deepCopy && copyMask.TakesPart((int)Scene_FieldIndex.SetParentQuestStage, out var SetParentQuestStageMask) && item.SetParentQuestStage is {} itemSetParentQuestStage)
+                    {
+                        itemSetParentQuestStage.DeepCopyIn(rhs.SetParentQuestStage ?? new SceneSetParentQuestStage(), errorMask, SetParentQuestStageMask);
+                    }
+                    else if(rhs.SetParentQuestStage is {} rhsSetParentQuestStage)
                     {
                         item.SetParentQuestStage = rhsSetParentQuestStage.DeepCopy(
                             errorMask: errorMask,

@@ -839,6 +839,18 @@ namespace Mutagen.Bethesda.Fallout4
             yield break;
         }
         
+        public override AMagicEffectArchetype.Mask<bool> GetEqualsMaskByClass(
+            IAMagicEffectArchetypeGetter item,
+            IAMagicEffectArchetypeGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IMagicEffectEnhanceWeaponArchetypeGetter ownRhs) return GetEqualsMask((IMagicEffectEnhanceWeaponArchetypeGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new MagicEffectEnhanceWeaponArchetype.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -854,6 +866,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (IAMagicEffectArchetype)item,
                 (IAMagicEffectArchetypeGetter)rhs,

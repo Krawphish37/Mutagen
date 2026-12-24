@@ -1086,6 +1086,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)CloudLayer_FieldIndex.Enabled) ?? true))
             {
                 item.Enabled = rhs.Enabled;
@@ -1103,7 +1104,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)CloudLayer_FieldIndex.Colors);
                 try
                 {
-                    if(rhs.Colors is {} rhsColors)
+                    if (!deepCopy && copyMask.TakesPart((int)CloudLayer_FieldIndex.Colors, out var ColorsMask) && item.Colors is {} itemColors)
+                    {
+                        itemColors.DeepCopyIn(rhs.Colors ?? new WeatherColor(), errorMask, ColorsMask);
+                    }
+                    else if(rhs.Colors is {} rhsColors)
                     {
                         item.Colors = rhsColors.DeepCopy(
                             errorMask: errorMask,
@@ -1129,7 +1134,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)CloudLayer_FieldIndex.Alphas);
                 try
                 {
-                    if(rhs.Alphas is {} rhsAlphas)
+                    if (!deepCopy && copyMask.TakesPart((int)CloudLayer_FieldIndex.Alphas, out var AlphasMask) && item.Alphas is {} itemAlphas)
+                    {
+                        itemAlphas.DeepCopyIn(rhs.Alphas ?? new WeatherAlpha(), errorMask, AlphasMask);
+                    }
+                    else if(rhs.Alphas is {} rhsAlphas)
                     {
                         item.Alphas = rhsAlphas.DeepCopy(
                             errorMask: errorMask,

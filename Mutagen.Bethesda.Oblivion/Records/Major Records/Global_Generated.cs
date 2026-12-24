@@ -433,7 +433,7 @@ namespace Mutagen.Bethesda.Oblivion
             IGlobalGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            return ((GlobalCommon)((IGlobalGetter)item).CommonInstance()!).GetEqualsMask(
+            return ((GlobalCommon)((IGlobalGetter)item).CommonInstance()!).GetEqualsMaskByClass(
                 item: item,
                 rhs: rhs,
                 include: include);
@@ -966,6 +966,38 @@ namespace Mutagen.Bethesda.Oblivion
         
         #endregion
         
+        public virtual Global.Mask<bool> GetEqualsMaskByClass(
+            IGlobalGetter item,
+            IGlobalGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            return GetEqualsMask(item, rhs, include);
+        }
+        
+        public override OblivionMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IOblivionMajorRecordGetter item,
+            IOblivionMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IGlobalGetter ownRhs) return GetEqualsMask((IGlobalGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Global.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IGlobalGetter ownRhs) return GetEqualsMask((IGlobalGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Global.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -996,6 +1028,7 @@ namespace Mutagen.Bethesda.Oblivion
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(

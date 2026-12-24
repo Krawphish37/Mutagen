@@ -241,7 +241,7 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.AttenuationCurve.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -890,7 +890,7 @@ namespace Mutagen.Bethesda.Fallout3
         public void Clear(ISoundDataExtended item)
         {
             ClearPartial();
-            item.AttenuationCurve.Reset();
+            AttenuationCurveCustomClear(item);
             item.ReverbAttenuationControl = default(Int16);
             item.Priority = SoundDataExtended.PriorityDefault;
             item.LoopBegin = default(Int32);
@@ -1156,6 +1156,18 @@ namespace Mutagen.Bethesda.Fallout3
             yield break;
         }
         
+        public override SoundData.Mask<bool> GetEqualsMaskByClass(
+            ISoundDataGetter item,
+            ISoundDataGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ISoundDataExtendedGetter ownRhs) return GetEqualsMask((ISoundDataExtendedGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new SoundDataExtended.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1171,6 +1183,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (ISoundData)item,
                 (ISoundDataGetter)rhs,

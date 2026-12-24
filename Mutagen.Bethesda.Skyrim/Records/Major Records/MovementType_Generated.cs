@@ -1775,6 +1775,30 @@ namespace Mutagen.Bethesda.Skyrim
         
         #endregion
         
+        public override SkyrimMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            ISkyrimMajorRecordGetter item,
+            ISkyrimMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IMovementTypeGetter ownRhs) return GetEqualsMask((IMovementTypeGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new MovementType.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IMovementTypeGetter ownRhs) return GetEqualsMask((IMovementTypeGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new MovementType.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1805,6 +1829,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -1886,7 +1911,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)MovementType_FieldIndex.AnimationChangeThresholds);
                 try
                 {
-                    if(rhs.AnimationChangeThresholds is {} rhsAnimationChangeThresholds)
+                    if (!deepCopy && copyMask.TakesPart((int)MovementType_FieldIndex.AnimationChangeThresholds, out var AnimationChangeThresholdsMask) && item.AnimationChangeThresholds is {} itemAnimationChangeThresholds)
+                    {
+                        itemAnimationChangeThresholds.DeepCopyIn(rhs.AnimationChangeThresholds ?? new AnimationChangeThresholds(), errorMask, AnimationChangeThresholdsMask);
+                    }
+                    else if(rhs.AnimationChangeThresholds is {} rhsAnimationChangeThresholds)
                     {
                         item.AnimationChangeThresholds = rhsAnimationChangeThresholds.DeepCopy(
                             errorMask: errorMask,

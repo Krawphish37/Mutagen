@@ -1028,6 +1028,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)OrbitedData_FieldIndex.GravityWell) ?? true))
             {
                 item.GravityWell = rhs.GravityWell;

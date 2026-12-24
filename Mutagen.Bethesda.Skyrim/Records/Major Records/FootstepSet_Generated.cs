@@ -314,7 +314,7 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.WalkForwardFootsteps.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -325,7 +325,7 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.RunForwardFootsteps.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -336,7 +336,7 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.SprintFootsteps.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -347,7 +347,7 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.SneakFootsteps.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -358,7 +358,7 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.SwimFootsteps.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1759,6 +1759,30 @@ namespace Mutagen.Bethesda.Skyrim
         
         #endregion
         
+        public override SkyrimMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            ISkyrimMajorRecordGetter item,
+            ISkyrimMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IFootstepSetGetter ownRhs) return GetEqualsMask((IFootstepSetGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new FootstepSet.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IFootstepSetGetter ownRhs) return GetEqualsMask((IFootstepSetGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new FootstepSet.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1789,6 +1813,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(

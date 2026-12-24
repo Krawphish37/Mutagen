@@ -1147,6 +1147,30 @@ namespace Mutagen.Bethesda.Fallout3
         
         #endregion
         
+        public override Fallout3MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IFallout3MajorRecordGetter item,
+            IFallout3MajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IMenuIconGetter ownRhs) return GetEqualsMask((IMenuIconGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new MenuIcon.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IMenuIconGetter ownRhs) return GetEqualsMask((IMenuIconGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new MenuIcon.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1177,6 +1201,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -1210,7 +1235,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)MenuIcon_FieldIndex.Icons);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)MenuIcon_FieldIndex.Icons) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)MenuIcon_FieldIndex.Icons, out var IconsMask))
+                    {
+                        item.Icons.DeepCopyIn(rhs.Icons, errorMask, IconsMask);
+                    }
+                    else
                     {
                         item.Icons = rhs.Icons.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)MenuIcon_FieldIndex.Icons),

@@ -609,7 +609,7 @@ namespace Mutagen.Bethesda.Fallout3
             IFallout3MajorRecordGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            return ((Fallout3MajorRecordCommon)((IFallout3MajorRecordGetter)item).CommonInstance()!).GetEqualsMask(
+            return ((Fallout3MajorRecordCommon)((IFallout3MajorRecordGetter)item).CommonInstance()!).GetEqualsMaskByClass(
                 item: item,
                 rhs: rhs,
                 include: include);
@@ -1509,6 +1509,26 @@ namespace Mutagen.Bethesda.Fallout3
         
         #endregion
         
+        public virtual Fallout3MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IFallout3MajorRecordGetter item,
+            IFallout3MajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            return GetEqualsMask(item, rhs, include);
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IFallout3MajorRecordGetter ownRhs) return GetEqualsMask((IFallout3MajorRecordGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Fallout3MajorRecord.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1539,6 +1559,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(

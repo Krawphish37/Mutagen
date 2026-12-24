@@ -398,7 +398,7 @@ namespace Mutagen.Bethesda.Fallout3
             IAPackageLocationGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            return ((APackageLocationCommon)((IAPackageLocationGetter)item).CommonInstance()!).GetEqualsMask(
+            return ((APackageLocationCommon)((IAPackageLocationGetter)item).CommonInstance()!).GetEqualsMaskByClass(
                 item: item,
                 rhs: rhs,
                 include: include);
@@ -747,6 +747,14 @@ namespace Mutagen.Bethesda.Fallout3
             yield break;
         }
         
+        public virtual APackageLocation.Mask<bool> GetEqualsMaskByClass(
+            IAPackageLocationGetter item,
+            IAPackageLocationGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            return GetEqualsMask(item, rhs, include);
+        }
+        
         #endregion
         
     }
@@ -762,6 +770,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             DeepCopyInCustom(
                 item: item,
                 rhs: rhs,

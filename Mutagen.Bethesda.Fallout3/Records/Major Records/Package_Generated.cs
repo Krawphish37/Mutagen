@@ -92,16 +92,19 @@ namespace Mutagen.Bethesda.Fallout3
         IPackageLocationGetter? IPackageGetter.Location2 => this.Location2;
         #endregion
         #region ScheduleMonth
-        public SByte ScheduleMonth { get; set; } = default(SByte);
+        public static readonly SByte ScheduleMonthDefault = -1;
+        public SByte ScheduleMonth { get; set; } = ScheduleMonthDefault;
         #endregion
         #region ScheduleDayOfWeek
-        public Package.DayOfWeek ScheduleDayOfWeek { get; set; } = default(Package.DayOfWeek);
+        public static readonly Package.DayOfWeek ScheduleDayOfWeekDefault = Package.DayOfWeek.Any;
+        public Package.DayOfWeek ScheduleDayOfWeek { get; set; } = ScheduleDayOfWeekDefault;
         #endregion
         #region ScheduleDate
         public Byte ScheduleDate { get; set; } = default(Byte);
         #endregion
         #region ScheduleTime
-        public SByte ScheduleTime { get; set; } = default(SByte);
+        public static readonly SByte ScheduleTimeDefault = -1;
+        public SByte ScheduleTime { get; set; } = ScheduleTimeDefault;
         #endregion
         #region Duration
         public Int32 Duration { get; set; } = default(Int32);
@@ -648,8 +651,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.Conditions.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1482,7 +1485,7 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.Add((ScheduleTime, null));
                 ret.Add((Duration, null));
                 ret.Add((Target != null ? Target.OnOverall : DefaultOn, Target?.GetCrystal()));
-                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
+                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal().OfEntries()));
                 ret.Add((IdleAnimations != null ? IdleAnimations.OnOverall : DefaultOn, IdleAnimations?.GetCrystal()));
                 ret.Add((CombatStyle, null));
                 ret.Add((IsEatMarker, null));
@@ -2045,10 +2048,10 @@ namespace Mutagen.Bethesda.Fallout3
             item.Unused2 = default;
             item.Location = null;
             item.Location2 = null;
-            item.ScheduleMonth = default(SByte);
-            item.ScheduleDayOfWeek = default(Package.DayOfWeek);
+            item.ScheduleMonth = Package.ScheduleMonthDefault;
+            item.ScheduleDayOfWeek = Package.ScheduleDayOfWeekDefault;
             item.ScheduleDate = default(Byte);
-            item.ScheduleTime = default(SByte);
+            item.ScheduleTime = Package.ScheduleTimeDefault;
             item.Duration = default(Int32);
             item.Target = null;
             item.Conditions.Clear();
@@ -2166,11 +2169,11 @@ namespace Mutagen.Bethesda.Fallout3
             ret.GeneralFlags = item.GeneralFlags == rhs.GeneralFlags;
             ret.Unused = item.Unused == rhs.Unused;
             ret.BehaviorFlags = item.BehaviorFlags == rhs.BehaviorFlags;
-            ret.Flags = EqualsMaskHelper.EqualsHelper(
+            ret.Flags = MutagenEqualsMaskHelper.EqualsHelper(
                 item.Flags,
                 rhs.Flags,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
-                include);
+                include: include);
             ret.Unused2 = item.Unused2 == rhs.Unused2;
             ret.Location = EqualsMaskHelper.EqualsHelper(
                 item.Location,
@@ -2913,6 +2916,30 @@ namespace Mutagen.Bethesda.Fallout3
         
         #endregion
         
+        public override Fallout3MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IFallout3MajorRecordGetter item,
+            IFallout3MajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IPackageGetter ownRhs) return GetEqualsMask((IPackageGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Package.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IPackageGetter ownRhs) return GetEqualsMask((IPackageGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Package.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -2943,6 +2970,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -2988,7 +3016,18 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)Package_FieldIndex.Flags);
                 try
                 {
-                    if(rhs.Flags is {} rhsFlags)
+                    if (!deepCopy && copyMask.TakesPart((int)Package_FieldIndex.Flags, out var FlagsMask) && item.Flags is {} itemFlags)
+                    {
+                        var fromFlags = rhs.Flags ?? PartialCopy.Emptied((APackageFlags)itemFlags.DeepCopy());
+                        if (!PartialCopy.IsSameClass(itemFlags, fromFlags))
+                        {
+                            // It becomes one of the source's class; the fields that both classes have stay
+                            item.Flags = fromFlags.DeepCopy(errorMask, FlagsMask);
+                            APackageFlagsSetterTranslationCommon.Instance.DeepCopyIn(item.Flags, itemFlags, errorMask, copyMask: null, deepCopy: deepCopy);
+                        }
+                        item.Flags.DeepCopyIn(fromFlags, errorMask, FlagsMask);
+                    }
+                    else if(rhs.Flags is {} rhsFlags)
                     {
                         item.Flags = rhsFlags.DeepCopy(
                             errorMask: errorMask,
@@ -3018,7 +3057,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)Package_FieldIndex.Location);
                 try
                 {
-                    if(rhs.Location is {} rhsLocation)
+                    if (!deepCopy && copyMask.TakesPart((int)Package_FieldIndex.Location, out var LocationMask) && item.Location is {} itemLocation)
+                    {
+                        itemLocation.DeepCopyIn(rhs.Location ?? new PackageLocation(), errorMask, LocationMask);
+                    }
+                    else if(rhs.Location is {} rhsLocation)
                     {
                         item.Location = rhsLocation.DeepCopy(
                             errorMask: errorMask,
@@ -3044,7 +3087,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)Package_FieldIndex.Location2);
                 try
                 {
-                    if(rhs.Location2 is {} rhsLocation2)
+                    if (!deepCopy && copyMask.TakesPart((int)Package_FieldIndex.Location2, out var Location2Mask) && item.Location2 is {} itemLocation2)
+                    {
+                        itemLocation2.DeepCopyIn(rhs.Location2 ?? new PackageLocation(), errorMask, Location2Mask);
+                    }
+                    else if(rhs.Location2 is {} rhsLocation2)
                     {
                         item.Location2 = rhsLocation2.DeepCopy(
                             errorMask: errorMask,
@@ -3090,7 +3137,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)Package_FieldIndex.Target);
                 try
                 {
-                    if(rhs.Target is {} rhsTarget)
+                    if (!deepCopy && copyMask.TakesPart((int)Package_FieldIndex.Target, out var TargetMask) && item.Target is {} itemTarget)
+                    {
+                        itemTarget.DeepCopyIn(rhs.Target ?? new PackageTarget(), errorMask, TargetMask);
+                    }
+                    else if(rhs.Target is {} rhsTarget)
                     {
                         item.Target = rhsTarget.DeepCopy(
                             errorMask: errorMask,
@@ -3140,7 +3191,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)Package_FieldIndex.IdleAnimations);
                 try
                 {
-                    if(rhs.IdleAnimations is {} rhsIdleAnimations)
+                    if (!deepCopy && copyMask.TakesPart((int)Package_FieldIndex.IdleAnimations, out var IdleAnimationsMask) && item.IdleAnimations is {} itemIdleAnimations)
+                    {
+                        itemIdleAnimations.DeepCopyIn(rhs.IdleAnimations ?? new PackageIdles(), errorMask, IdleAnimationsMask);
+                    }
+                    else if(rhs.IdleAnimations is {} rhsIdleAnimations)
                     {
                         item.IdleAnimations = rhsIdleAnimations.DeepCopy(
                             errorMask: errorMask,
@@ -3186,7 +3241,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)Package_FieldIndex.WeaponData);
                 try
                 {
-                    if(rhs.WeaponData is {} rhsWeaponData)
+                    if (!deepCopy && copyMask.TakesPart((int)Package_FieldIndex.WeaponData, out var WeaponDataMask) && item.WeaponData is {} itemWeaponData)
+                    {
+                        itemWeaponData.DeepCopyIn(rhs.WeaponData ?? new PackageWeaponData(), errorMask, WeaponDataMask);
+                    }
+                    else if(rhs.WeaponData is {} rhsWeaponData)
                     {
                         item.WeaponData = rhsWeaponData.DeepCopy(
                             errorMask: errorMask,
@@ -3212,7 +3271,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)Package_FieldIndex.Target2);
                 try
                 {
-                    if(rhs.Target2 is {} rhsTarget2)
+                    if (!deepCopy && copyMask.TakesPart((int)Package_FieldIndex.Target2, out var Target2Mask) && item.Target2 is {} itemTarget2)
+                    {
+                        itemTarget2.DeepCopyIn(rhs.Target2 ?? new PackageTarget(), errorMask, Target2Mask);
+                    }
+                    else if(rhs.Target2 is {} rhsTarget2)
                     {
                         item.Target2 = rhsTarget2.DeepCopy(
                             errorMask: errorMask,
@@ -3246,7 +3309,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)Package_FieldIndex.DialogueData);
                 try
                 {
-                    if(rhs.DialogueData is {} rhsDialogueData)
+                    if (!deepCopy && copyMask.TakesPart((int)Package_FieldIndex.DialogueData, out var DialogueDataMask) && item.DialogueData is {} itemDialogueData)
+                    {
+                        itemDialogueData.DeepCopyIn(rhs.DialogueData ?? new PackageDialogueData(), errorMask, DialogueDataMask);
+                    }
+                    else if(rhs.DialogueData is {} rhsDialogueData)
                     {
                         item.DialogueData = rhsDialogueData.DeepCopy(
                             errorMask: errorMask,
@@ -3272,7 +3339,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)Package_FieldIndex.DialogueLocation);
                 try
                 {
-                    if(rhs.DialogueLocation is {} rhsDialogueLocation)
+                    if (!deepCopy && copyMask.TakesPart((int)Package_FieldIndex.DialogueLocation, out var DialogueLocationMask) && item.DialogueLocation is {} itemDialogueLocation)
+                    {
+                        itemDialogueLocation.DeepCopyIn(rhs.DialogueLocation ?? new PackageLocation(), errorMask, DialogueLocationMask);
+                    }
+                    else if(rhs.DialogueLocation is {} rhsDialogueLocation)
                     {
                         item.DialogueLocation = rhsDialogueLocation.DeepCopy(
                             errorMask: errorMask,
@@ -3298,7 +3369,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)Package_FieldIndex.OnBegin);
                 try
                 {
-                    if(rhs.OnBegin is {} rhsOnBegin)
+                    if (!deepCopy && copyMask.TakesPart((int)Package_FieldIndex.OnBegin, out var OnBeginMask) && item.OnBegin is {} itemOnBegin)
+                    {
+                        itemOnBegin.DeepCopyIn(rhs.OnBegin ?? new PackageEvent(), errorMask, OnBeginMask);
+                    }
+                    else if(rhs.OnBegin is {} rhsOnBegin)
                     {
                         item.OnBegin = rhsOnBegin.DeepCopy(
                             errorMask: errorMask,
@@ -3324,7 +3399,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)Package_FieldIndex.OnEnd);
                 try
                 {
-                    if(rhs.OnEnd is {} rhsOnEnd)
+                    if (!deepCopy && copyMask.TakesPart((int)Package_FieldIndex.OnEnd, out var OnEndMask) && item.OnEnd is {} itemOnEnd)
+                    {
+                        itemOnEnd.DeepCopyIn(rhs.OnEnd ?? new PackageEvent(), errorMask, OnEndMask);
+                    }
+                    else if(rhs.OnEnd is {} rhsOnEnd)
                     {
                         item.OnEnd = rhsOnEnd.DeepCopy(
                             errorMask: errorMask,
@@ -3350,7 +3429,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)Package_FieldIndex.OnChange);
                 try
                 {
-                    if(rhs.OnChange is {} rhsOnChange)
+                    if (!deepCopy && copyMask.TakesPart((int)Package_FieldIndex.OnChange, out var OnChangeMask) && item.OnChange is {} itemOnChange)
+                    {
+                        itemOnChange.DeepCopyIn(rhs.OnChange ?? new PackageEvent(), errorMask, OnChangeMask);
+                    }
+                    else if(rhs.OnChange is {} rhsOnChange)
                     {
                         item.OnChange = rhsOnChange.DeepCopy(
                             errorMask: errorMask,
@@ -4116,12 +4199,12 @@ namespace Mutagen.Bethesda.Fallout3
         #region ScheduleMonth
         private int _ScheduleMonthLocation => _PSDTLocation!.Value.Min;
         private bool _ScheduleMonth_IsSet => _PSDTLocation.HasValue && _PSDTLocation!.Value.Max - _ScheduleMonthLocation + 1 >= 1;
-        public SByte ScheduleMonth => _ScheduleMonth_IsSet ? (sbyte)_recordData.Slice(_ScheduleMonthLocation, 1)[0] : default(SByte);
+        public SByte ScheduleMonth => _ScheduleMonth_IsSet ? (sbyte)_recordData.Slice(_ScheduleMonthLocation, 1)[0] : Package.ScheduleMonthDefault;
         #endregion
         #region ScheduleDayOfWeek
         private int _ScheduleDayOfWeekLocation => _PSDTLocation!.Value.Min + 0x1;
         private bool _ScheduleDayOfWeek_IsSet => _PSDTLocation.HasValue && _PSDTLocation!.Value.Max - _ScheduleDayOfWeekLocation + 1 >= 1;
-        public Package.DayOfWeek ScheduleDayOfWeek => _ScheduleDayOfWeek_IsSet ? EnumBinaryTranslation<Package.DayOfWeek, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_ScheduleDayOfWeekLocation, 0x1)[0], 1) : default(Package.DayOfWeek);
+        public Package.DayOfWeek ScheduleDayOfWeek => _ScheduleDayOfWeek_IsSet ? EnumBinaryTranslation<Package.DayOfWeek, MutagenFrame, MutagenWriter>.ConvertNarrow(_recordData.Span.Slice(_ScheduleDayOfWeekLocation, 0x1)[0], 1) : Package.ScheduleDayOfWeekDefault;
         #endregion
         #region ScheduleDate
         private int _ScheduleDateLocation => _PSDTLocation!.Value.Min + 0x2;
@@ -4131,7 +4214,7 @@ namespace Mutagen.Bethesda.Fallout3
         #region ScheduleTime
         private int _ScheduleTimeLocation => _PSDTLocation!.Value.Min + 0x3;
         private bool _ScheduleTime_IsSet => _PSDTLocation.HasValue && _PSDTLocation!.Value.Max - _ScheduleTimeLocation + 1 >= 1;
-        public SByte ScheduleTime => _ScheduleTime_IsSet ? (sbyte)_recordData.Slice(_ScheduleTimeLocation, 1)[0] : default(SByte);
+        public SByte ScheduleTime => _ScheduleTime_IsSet ? (sbyte)_recordData.Slice(_ScheduleTimeLocation, 1)[0] : Package.ScheduleTimeDefault;
         #endregion
         #region Duration
         private int _DurationLocation => _PSDTLocation!.Value.Min + 0x4;

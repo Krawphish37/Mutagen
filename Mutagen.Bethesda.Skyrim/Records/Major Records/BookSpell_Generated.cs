@@ -836,6 +836,18 @@ namespace Mutagen.Bethesda.Skyrim
             yield break;
         }
         
+        public override BookTeachTarget.Mask<bool> GetEqualsMaskByClass(
+            IBookTeachTargetGetter item,
+            IBookTeachTargetGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IBookSpellGetter ownRhs) return GetEqualsMask((IBookSpellGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new BookSpell.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -851,6 +863,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (IBookTeachTarget)item,
                 (IBookTeachTargetGetter)rhs,

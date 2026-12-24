@@ -791,6 +791,18 @@ namespace Mutagen.Bethesda.Fallout4
             yield break;
         }
         
+        public override AVirtualMachineAdapter.Mask<bool> GetEqualsMaskByClass(
+            IAVirtualMachineAdapterGetter item,
+            IAVirtualMachineAdapterGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IVirtualMachineAdapterGetter ownRhs) return GetEqualsMask((IVirtualMachineAdapterGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new VirtualMachineAdapter.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -806,6 +818,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (IAVirtualMachineAdapter)item,
                 (IAVirtualMachineAdapterGetter)rhs,

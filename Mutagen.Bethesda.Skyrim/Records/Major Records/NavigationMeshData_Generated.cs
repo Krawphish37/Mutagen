@@ -386,7 +386,7 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Vertices.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -397,8 +397,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Triangles.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -409,8 +409,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.EdgeLinks.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -421,8 +421,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.DoorTriangles.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1054,9 +1054,9 @@ namespace Mutagen.Bethesda.Skyrim
                 ret.Add((CrcHash, null));
                 ret.Add((Parent != null ? Parent.OnOverall : DefaultOn, Parent?.GetCrystal()));
                 ret.Add((Vertices, null));
-                ret.Add((Triangles == null ? DefaultOn : !Triangles.GetCrystal().CopyNothing, Triangles?.GetCrystal()));
-                ret.Add((EdgeLinks == null ? DefaultOn : !EdgeLinks.GetCrystal().CopyNothing, EdgeLinks?.GetCrystal()));
-                ret.Add((DoorTriangles == null ? DefaultOn : !DoorTriangles.GetCrystal().CopyNothing, DoorTriangles?.GetCrystal()));
+                ret.Add((Triangles == null ? DefaultOn : !Triangles.GetCrystal().CopyNothing, Triangles?.GetCrystal().OfEntries()));
+                ret.Add((EdgeLinks == null ? DefaultOn : !EdgeLinks.GetCrystal().CopyNothing, EdgeLinks?.GetCrystal().OfEntries()));
+                ret.Add((DoorTriangles == null ? DefaultOn : !DoorTriangles.GetCrystal().CopyNothing, DoorTriangles?.GetCrystal().OfEntries()));
                 ret.Add((NavmeshGridDivisor, null));
                 ret.Add((GridCellSizeX, null));
                 ret.Add((GridCellSizeY, null));
@@ -1520,7 +1520,11 @@ namespace Mutagen.Bethesda.Skyrim
         {
             ret.NavmeshVersion = item.NavmeshVersion == rhs.NavmeshVersion;
             ret.CrcHash = item.CrcHash == rhs.CrcHash;
-            ret.Parent = MaskItemExt.Factory(item.Parent.GetEqualsMask(rhs.Parent, include), include);
+            ret.Parent = MutagenEqualsMaskHelper.EqualsHelper(
+                item.Parent,
+                rhs.Parent,
+                (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
+                include: include);
             ret.Vertices = item.Vertices.CollectionEqualsHelper(
                 rhs.Vertices,
                 (l, r) => l.Equals(r),
@@ -1822,6 +1826,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)NavigationMeshData_FieldIndex.NavmeshVersion) ?? true))
             {
                 item.NavmeshVersion = rhs.NavmeshVersion;
@@ -1835,7 +1840,17 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)NavigationMeshData_FieldIndex.Parent);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)NavigationMeshData_FieldIndex.Parent) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)NavigationMeshData_FieldIndex.Parent, out var ParentMask) && item.Parent is {} itemParent)
+                    {
+                        if (!PartialCopy.IsSameClass(itemParent, rhs.Parent))
+                        {
+                            // It becomes one of the source's class; the fields that both classes have stay
+                            item.Parent = rhs.Parent.DeepCopy(errorMask, ParentMask);
+                            ANavmeshParentSetterTranslationCommon.Instance.DeepCopyIn(item.Parent, itemParent, errorMask, copyMask: null, deepCopy: deepCopy);
+                        }
+                        item.Parent.DeepCopyIn(rhs.Parent, errorMask, ParentMask);
+                    }
+                    else
                     {
                         item.Parent = rhs.Parent.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)NavigationMeshData_FieldIndex.Parent),

@@ -937,6 +937,7 @@ namespace Mutagen.Bethesda.Oblivion
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)SigilStoneData_FieldIndex.Uses) ?? true))
             {
                 item.Uses = rhs.Uses;

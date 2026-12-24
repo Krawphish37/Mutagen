@@ -1129,8 +1129,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Factions.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1145,7 +1145,7 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.ActorEffect.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1164,8 +1164,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Attacks.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1180,8 +1180,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Perks.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1192,8 +1192,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Items.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1209,7 +1209,7 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Packages.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1220,7 +1220,7 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Keywords.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1239,7 +1239,7 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.HeadParts.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1278,8 +1278,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.TintLayers.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2760,7 +2760,7 @@ namespace Mutagen.Bethesda.Skyrim
                 ret.Add((VirtualMachineAdapter != null ? VirtualMachineAdapter.OnOverall : DefaultOn, VirtualMachineAdapter?.GetCrystal()));
                 ret.Add((ObjectBounds != null ? ObjectBounds.OnOverall : DefaultOn, ObjectBounds?.GetCrystal()));
                 ret.Add((Configuration != null ? Configuration.OnOverall : DefaultOn, Configuration?.GetCrystal()));
-                ret.Add((Factions == null ? DefaultOn : !Factions.GetCrystal().CopyNothing, Factions?.GetCrystal()));
+                ret.Add((Factions == null ? DefaultOn : !Factions.GetCrystal().CopyNothing, Factions?.GetCrystal().OfEntries()));
                 ret.Add((DeathItem, null));
                 ret.Add((Voice, null));
                 ret.Add((Template, null));
@@ -2770,13 +2770,13 @@ namespace Mutagen.Bethesda.Skyrim
                 ret.Add((WornArmor, null));
                 ret.Add((FarAwayModel, null));
                 ret.Add((AttackRace, null));
-                ret.Add((Attacks == null ? DefaultOn : !Attacks.GetCrystal().CopyNothing, Attacks?.GetCrystal()));
+                ret.Add((Attacks == null ? DefaultOn : !Attacks.GetCrystal().CopyNothing, Attacks?.GetCrystal().OfEntries()));
                 ret.Add((SpectatorOverridePackageList, null));
                 ret.Add((ObserveDeadBodyOverridePackageList, null));
                 ret.Add((GuardWarnOverridePackageList, null));
                 ret.Add((CombatOverridePackageList, null));
-                ret.Add((Perks == null ? DefaultOn : !Perks.GetCrystal().CopyNothing, Perks?.GetCrystal()));
-                ret.Add((Items == null ? DefaultOn : !Items.GetCrystal().CopyNothing, Items?.GetCrystal()));
+                ret.Add((Perks == null ? DefaultOn : !Perks.GetCrystal().CopyNothing, Perks?.GetCrystal().OfEntries()));
+                ret.Add((Items == null ? DefaultOn : !Items.GetCrystal().CopyNothing, Items?.GetCrystal().OfEntries()));
                 ret.Add((AIData != null ? AIData.OnOverall : DefaultOn, AIData?.GetCrystal()));
                 ret.Add((Packages, null));
                 ret.Add((Keywords, null));
@@ -2801,7 +2801,7 @@ namespace Mutagen.Bethesda.Skyrim
                 ret.Add((TextureLighting, null));
                 ret.Add((FaceMorph != null ? FaceMorph.OnOverall : DefaultOn, FaceMorph?.GetCrystal()));
                 ret.Add((FaceParts != null ? FaceParts.OnOverall : DefaultOn, FaceParts?.GetCrystal()));
-                ret.Add((TintLayers == null ? DefaultOn : !TintLayers.GetCrystal().CopyNothing, TintLayers?.GetCrystal()));
+                ret.Add((TintLayers == null ? DefaultOn : !TintLayers.GetCrystal().CopyNothing, TintLayers?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -3798,11 +3798,11 @@ namespace Mutagen.Bethesda.Skyrim
             ret.Height = item.Height.EqualsWithin(rhs.Height);
             ret.Weight = item.Weight.EqualsWithin(rhs.Weight);
             ret.SoundLevel = item.SoundLevel == rhs.SoundLevel;
-            ret.Sound = EqualsMaskHelper.EqualsHelper(
+            ret.Sound = MutagenEqualsMaskHelper.EqualsHelper(
                 item.Sound,
                 rhs.Sound,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
-                include);
+                include: include);
             ret.DefaultOutfit = item.DefaultOutfit.Equals(rhs.DefaultOutfit);
             ret.SleepingOutfit = item.SleepingOutfit.Equals(rhs.SleepingOutfit);
             ret.DefaultPackageList = item.DefaultPackageList.Equals(rhs.DefaultPackageList);
@@ -4811,6 +4811,30 @@ namespace Mutagen.Bethesda.Skyrim
         
         #endregion
         
+        public override SkyrimMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            ISkyrimMajorRecordGetter item,
+            ISkyrimMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is INpcGetter ownRhs) return GetEqualsMask((INpcGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Npc.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is INpcGetter ownRhs) return GetEqualsMask((INpcGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Npc.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -4841,6 +4865,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -4874,7 +4899,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)Npc_FieldIndex.VirtualMachineAdapter);
                 try
                 {
-                    if(rhs.VirtualMachineAdapter is {} rhsVirtualMachineAdapter)
+                    if (!deepCopy && copyMask.TakesPart((int)Npc_FieldIndex.VirtualMachineAdapter, out var VirtualMachineAdapterMask) && item.VirtualMachineAdapter is {} itemVirtualMachineAdapter)
+                    {
+                        itemVirtualMachineAdapter.DeepCopyIn(rhs.VirtualMachineAdapter ?? new VirtualMachineAdapter(), errorMask, VirtualMachineAdapterMask);
+                    }
+                    else if(rhs.VirtualMachineAdapter is {} rhsVirtualMachineAdapter)
                     {
                         item.VirtualMachineAdapter = rhsVirtualMachineAdapter.DeepCopy(
                             errorMask: errorMask,
@@ -4900,7 +4929,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)Npc_FieldIndex.ObjectBounds);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)Npc_FieldIndex.ObjectBounds) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)Npc_FieldIndex.ObjectBounds, out var ObjectBoundsMask))
+                    {
+                        item.ObjectBounds.DeepCopyIn(rhs.ObjectBounds, errorMask, ObjectBoundsMask);
+                    }
+                    else
                     {
                         item.ObjectBounds = rhs.ObjectBounds.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)Npc_FieldIndex.ObjectBounds),
@@ -4922,7 +4955,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)Npc_FieldIndex.Configuration);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)Npc_FieldIndex.Configuration) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)Npc_FieldIndex.Configuration, out var ConfigurationMask))
+                    {
+                        item.Configuration.DeepCopyIn(rhs.Configuration, errorMask, ConfigurationMask);
+                    }
+                    else
                     {
                         item.Configuration = rhs.Configuration.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)Npc_FieldIndex.Configuration),
@@ -5011,7 +5048,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)Npc_FieldIndex.Destructible);
                 try
                 {
-                    if(rhs.Destructible is {} rhsDestructible)
+                    if (!deepCopy && copyMask.TakesPart((int)Npc_FieldIndex.Destructible, out var DestructibleMask) && item.Destructible is {} itemDestructible)
+                    {
+                        itemDestructible.DeepCopyIn(rhs.Destructible ?? new Destructible(), errorMask, DestructibleMask);
+                    }
+                    else if(rhs.Destructible is {} rhsDestructible)
                     {
                         item.Destructible = rhsDestructible.DeepCopy(
                             errorMask: errorMask,
@@ -5153,7 +5194,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)Npc_FieldIndex.AIData);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)Npc_FieldIndex.AIData) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)Npc_FieldIndex.AIData, out var AIDataMask))
+                    {
+                        item.AIData.DeepCopyIn(rhs.AIData, errorMask, AIDataMask);
+                    }
+                    else
                     {
                         item.AIData = rhs.AIData.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)Npc_FieldIndex.AIData),
@@ -5233,7 +5278,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)Npc_FieldIndex.PlayerSkills);
                 try
                 {
-                    if(rhs.PlayerSkills is {} rhsPlayerSkills)
+                    if (!deepCopy && copyMask.TakesPart((int)Npc_FieldIndex.PlayerSkills, out var PlayerSkillsMask) && item.PlayerSkills is {} itemPlayerSkills)
+                    {
+                        itemPlayerSkills.DeepCopyIn(rhs.PlayerSkills ?? new PlayerSkills(), errorMask, PlayerSkillsMask);
+                    }
+                    else if(rhs.PlayerSkills is {} rhsPlayerSkills)
                     {
                         item.PlayerSkills = rhsPlayerSkills.DeepCopy(
                             errorMask: errorMask,
@@ -5306,7 +5355,18 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)Npc_FieldIndex.Sound);
                 try
                 {
-                    if(rhs.Sound is {} rhsSound)
+                    if (!deepCopy && copyMask.TakesPart((int)Npc_FieldIndex.Sound, out var SoundMask) && item.Sound is {} itemSound)
+                    {
+                        var fromSound = rhs.Sound ?? PartialCopy.Emptied((ANpcSoundDefinition)itemSound.DeepCopy());
+                        if (!PartialCopy.IsSameClass(itemSound, fromSound))
+                        {
+                            // It becomes one of the source's class; the fields that both classes have stay
+                            item.Sound = fromSound.DeepCopy(errorMask, SoundMask);
+                            ANpcSoundDefinitionSetterTranslationCommon.Instance.DeepCopyIn(item.Sound, itemSound, errorMask, copyMask: null, deepCopy: deepCopy);
+                        }
+                        item.Sound.DeepCopyIn(fromSound, errorMask, SoundMask);
+                    }
+                    else if(rhs.Sound is {} rhsSound)
                     {
                         item.Sound = rhsSound.DeepCopy(
                             errorMask: errorMask,
@@ -5356,7 +5416,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)Npc_FieldIndex.FaceMorph);
                 try
                 {
-                    if(rhs.FaceMorph is {} rhsFaceMorph)
+                    if (!deepCopy && copyMask.TakesPart((int)Npc_FieldIndex.FaceMorph, out var FaceMorphMask) && item.FaceMorph is {} itemFaceMorph)
+                    {
+                        itemFaceMorph.DeepCopyIn(rhs.FaceMorph ?? new NpcFaceMorph(), errorMask, FaceMorphMask);
+                    }
+                    else if(rhs.FaceMorph is {} rhsFaceMorph)
                     {
                         item.FaceMorph = rhsFaceMorph.DeepCopy(
                             errorMask: errorMask,
@@ -5382,7 +5446,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)Npc_FieldIndex.FaceParts);
                 try
                 {
-                    if(rhs.FaceParts is {} rhsFaceParts)
+                    if (!deepCopy && copyMask.TakesPart((int)Npc_FieldIndex.FaceParts, out var FacePartsMask) && item.FaceParts is {} itemFaceParts)
+                    {
+                        itemFaceParts.DeepCopyIn(rhs.FaceParts ?? new NpcFaceParts(), errorMask, FacePartsMask);
+                    }
+                    else if(rhs.FaceParts is {} rhsFaceParts)
                     {
                         item.FaceParts = rhsFaceParts.DeepCopy(
                             errorMask: errorMask,

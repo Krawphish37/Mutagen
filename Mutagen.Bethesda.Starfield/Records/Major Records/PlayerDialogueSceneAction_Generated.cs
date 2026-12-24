@@ -300,8 +300,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.DialogueList.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -648,7 +648,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((WED0 != null ? WED0.OnOverall : DefaultOn, WED0?.GetCrystal()));
                 ret.Add((HNAM != null ? HNAM.OnOverall : DefaultOn, HNAM?.GetCrystal()));
                 ret.Add((DialogueTargetActor, null));
-                ret.Add((DialogueList == null ? DefaultOn : !DialogueList.GetCrystal().CopyNothing, DialogueList?.GetCrystal()));
+                ret.Add((DialogueList == null ? DefaultOn : !DialogueList.GetCrystal().CopyNothing, DialogueList?.GetCrystal().OfEntries()));
                 ret.Add((ATTR, null));
                 ret.Add((ACBS, null));
                 ret.Add((JAIL, null));
@@ -1338,6 +1338,18 @@ namespace Mutagen.Bethesda.Starfield
             yield break;
         }
         
+        public override ASceneAction.Mask<bool> GetEqualsMaskByClass(
+            IASceneActionGetter item,
+            IASceneActionGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IPlayerDialogueSceneActionGetter ownRhs) return GetEqualsMask((IPlayerDialogueSceneActionGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new PlayerDialogueSceneAction.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1353,6 +1365,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (IASceneAction)item,
                 (IASceneActionGetter)rhs,
@@ -1364,7 +1377,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)PlayerDialogueSceneAction_FieldIndex.WED0);
                 try
                 {
-                    if(rhs.WED0 is {} rhsWED0)
+                    if (!deepCopy && copyMask.TakesPart((int)PlayerDialogueSceneAction_FieldIndex.WED0, out var WED0Mask) && item.WED0 is {} itemWED0)
+                    {
+                        itemWED0.DeepCopyIn(rhs.WED0 ?? new SoundReference(), errorMask, WED0Mask);
+                    }
+                    else if(rhs.WED0 is {} rhsWED0)
                     {
                         item.WED0 = rhsWED0.DeepCopy(
                             errorMask: errorMask,
@@ -1390,7 +1407,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)PlayerDialogueSceneAction_FieldIndex.HNAM);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)PlayerDialogueSceneAction_FieldIndex.HNAM) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)PlayerDialogueSceneAction_FieldIndex.HNAM, out var HNAMMask))
+                    {
+                        item.HNAM.DeepCopyIn(rhs.HNAM, errorMask, HNAMMask);
+                    }
+                    else
                     {
                         item.HNAM = rhs.HNAM.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)PlayerDialogueSceneAction_FieldIndex.HNAM),

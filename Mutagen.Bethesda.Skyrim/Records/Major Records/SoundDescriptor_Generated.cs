@@ -376,7 +376,7 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.SoundFiles.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -389,8 +389,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Conditions.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -923,7 +923,7 @@ namespace Mutagen.Bethesda.Skyrim
                 ret.Add((SoundFiles, null));
                 ret.Add((OutputModel, null));
                 ret.Add((Unknown, null));
-                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
+                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal().OfEntries()));
                 ret.Add((LoopAndRumble != null ? LoopAndRumble.OnOverall : DefaultOn, LoopAndRumble?.GetCrystal()));
                 ret.Add((PercentFrequencyShift, null));
                 ret.Add((PercentFrequencyVariance, null));
@@ -1557,10 +1557,11 @@ namespace Mutagen.Bethesda.Skyrim
                 include);
             ret.OutputModel = item.OutputModel.Equals(rhs.OutputModel);
             ret.Unknown = item.Unknown == rhs.Unknown;
-            ret.Conditions = item.Conditions.CollectionEqualsHelper(
+            ret.Conditions = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Conditions,
                 rhs.Conditions,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             ret.LoopAndRumble = EqualsMaskHelper.EqualsHelper(
                 item.LoopAndRumble,
                 rhs.LoopAndRumble,
@@ -1968,6 +1969,30 @@ namespace Mutagen.Bethesda.Skyrim
         
         #endregion
         
+        public override SkyrimMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            ISkyrimMajorRecordGetter item,
+            ISkyrimMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ISoundDescriptorGetter ownRhs) return GetEqualsMask((ISoundDescriptorGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new SoundDescriptor.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ISoundDescriptorGetter ownRhs) return GetEqualsMask((ISoundDescriptorGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new SoundDescriptor.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1998,6 +2023,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -2094,7 +2120,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)SoundDescriptor_FieldIndex.LoopAndRumble);
                 try
                 {
-                    if(rhs.LoopAndRumble is {} rhsLoopAndRumble)
+                    if (!deepCopy && copyMask.TakesPart((int)SoundDescriptor_FieldIndex.LoopAndRumble, out var LoopAndRumbleMask) && item.LoopAndRumble is {} itemLoopAndRumble)
+                    {
+                        itemLoopAndRumble.DeepCopyIn(rhs.LoopAndRumble ?? new SoundLoopAndRumble(), errorMask, LoopAndRumbleMask);
+                    }
+                    else if(rhs.LoopAndRumble is {} rhsLoopAndRumble)
                     {
                         item.LoopAndRumble = rhsLoopAndRumble.DeepCopy(
                             errorMask: errorMask,

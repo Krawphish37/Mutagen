@@ -989,6 +989,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)QuestData_FieldIndex.Flags) ?? true))
             {
                 item.Flags = rhs.Flags;

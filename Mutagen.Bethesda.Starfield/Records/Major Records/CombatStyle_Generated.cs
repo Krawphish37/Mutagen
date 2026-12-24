@@ -6433,6 +6433,30 @@ namespace Mutagen.Bethesda.Starfield
         
         #endregion
         
+        public override StarfieldMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IStarfieldMajorRecordGetter item,
+            IStarfieldMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ICombatStyleGetter ownRhs) return GetEqualsMask((ICombatStyleGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new CombatStyle.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ICombatStyleGetter ownRhs) return GetEqualsMask((ICombatStyleGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new CombatStyle.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -6463,6 +6487,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -6872,7 +6897,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)CombatStyle_FieldIndex.SpaceGeneralPowerWeighting);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.SpaceGeneralPowerWeighting) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)CombatStyle_FieldIndex.SpaceGeneralPowerWeighting, out var SpaceGeneralPowerWeightingMask))
+                    {
+                        item.SpaceGeneralPowerWeighting.DeepCopyIn(rhs.SpaceGeneralPowerWeighting, errorMask, SpaceGeneralPowerWeightingMask);
+                    }
+                    else
                     {
                         item.SpaceGeneralPowerWeighting = rhs.SpaceGeneralPowerWeighting.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)CombatStyle_FieldIndex.SpaceGeneralPowerWeighting),
@@ -6894,7 +6923,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)CombatStyle_FieldIndex.SpaceManeuverTypesMaxTime);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.SpaceManeuverTypesMaxTime) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)CombatStyle_FieldIndex.SpaceManeuverTypesMaxTime, out var SpaceManeuverTypesMaxTimeMask))
+                    {
+                        item.SpaceManeuverTypesMaxTime.DeepCopyIn(rhs.SpaceManeuverTypesMaxTime, errorMask, SpaceManeuverTypesMaxTimeMask);
+                    }
+                    else
                     {
                         item.SpaceManeuverTypesMaxTime = rhs.SpaceManeuverTypesMaxTime.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)CombatStyle_FieldIndex.SpaceManeuverTypesMaxTime),
@@ -6916,7 +6949,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)CombatStyle_FieldIndex.SpaceManeuverTypesReentryDelays);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.SpaceManeuverTypesReentryDelays) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)CombatStyle_FieldIndex.SpaceManeuverTypesReentryDelays, out var SpaceManeuverTypesReentryDelaysMask))
+                    {
+                        item.SpaceManeuverTypesReentryDelays.DeepCopyIn(rhs.SpaceManeuverTypesReentryDelays, errorMask, SpaceManeuverTypesReentryDelaysMask);
+                    }
+                    else
                     {
                         item.SpaceManeuverTypesReentryDelays = rhs.SpaceManeuverTypesReentryDelays.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)CombatStyle_FieldIndex.SpaceManeuverTypesReentryDelays),
@@ -6950,7 +6987,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)CombatStyle_FieldIndex.SpaceRepairInClosePowerWeightingTables);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.SpaceRepairInClosePowerWeightingTables) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)CombatStyle_FieldIndex.SpaceRepairInClosePowerWeightingTables, out var SpaceRepairInClosePowerWeightingTablesMask))
+                    {
+                        item.SpaceRepairInClosePowerWeightingTables.DeepCopyIn(rhs.SpaceRepairInClosePowerWeightingTables, errorMask, SpaceRepairInClosePowerWeightingTablesMask);
+                    }
+                    else
                     {
                         item.SpaceRepairInClosePowerWeightingTables = rhs.SpaceRepairInClosePowerWeightingTables.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)CombatStyle_FieldIndex.SpaceRepairInClosePowerWeightingTables),
@@ -6972,7 +7013,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)CombatStyle_FieldIndex.SpaceRepairFarawayPowerWeightingTables);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.SpaceRepairFarawayPowerWeightingTables) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)CombatStyle_FieldIndex.SpaceRepairFarawayPowerWeightingTables, out var SpaceRepairFarawayPowerWeightingTablesMask))
+                    {
+                        item.SpaceRepairFarawayPowerWeightingTables.DeepCopyIn(rhs.SpaceRepairFarawayPowerWeightingTables, errorMask, SpaceRepairFarawayPowerWeightingTablesMask);
+                    }
+                    else
                     {
                         item.SpaceRepairFarawayPowerWeightingTables = rhs.SpaceRepairFarawayPowerWeightingTables.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)CombatStyle_FieldIndex.SpaceRepairFarawayPowerWeightingTables),
@@ -6998,7 +7043,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)CombatStyle_FieldIndex.SpaceApproachingWeighting);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)CombatStyle_FieldIndex.SpaceApproachingWeighting) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)CombatStyle_FieldIndex.SpaceApproachingWeighting, out var SpaceApproachingWeightingMask))
+                    {
+                        item.SpaceApproachingWeighting.DeepCopyIn(rhs.SpaceApproachingWeighting, errorMask, SpaceApproachingWeightingMask);
+                    }
+                    else
                     {
                         item.SpaceApproachingWeighting = rhs.SpaceApproachingWeighting.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)CombatStyle_FieldIndex.SpaceApproachingWeighting),
@@ -7051,7 +7100,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)CombatStyle_FieldIndex.Templates);
                 try
                 {
-                    if(rhs.Templates is {} rhsTemplates)
+                    if (!deepCopy && copyMask.TakesPart((int)CombatStyle_FieldIndex.Templates, out var TemplatesMask) && item.Templates is {} itemTemplates)
+                    {
+                        itemTemplates.DeepCopyIn(rhs.Templates ?? new CombatStyleTemplates(), errorMask, TemplatesMask);
+                    }
+                    else if(rhs.Templates is {} rhsTemplates)
                     {
                         item.Templates = rhsTemplates.DeepCopy(
                             errorMask: errorMask,

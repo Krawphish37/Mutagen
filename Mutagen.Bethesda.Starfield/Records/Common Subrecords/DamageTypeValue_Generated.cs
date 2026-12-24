@@ -949,6 +949,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)DamageTypeValue_FieldIndex.DamageType) ?? true))
             {
                 item.DamageType.SetTo(rhs.DamageType.FormKey);

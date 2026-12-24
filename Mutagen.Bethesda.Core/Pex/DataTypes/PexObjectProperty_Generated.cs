@@ -1151,7 +1151,11 @@ namespace Mutagen.Bethesda.Pex
                 errorMask?.PushIndex((int)PexObjectProperty_FieldIndex.ReadHandler);
                 try
                 {
-                    if(rhs.ReadHandler is {} rhsReadHandler)
+                    if (!deepCopy && copyMask.TakesPart((int)PexObjectProperty_FieldIndex.ReadHandler, out var ReadHandlerMask) && item.ReadHandler is {} itemReadHandler)
+                    {
+                        itemReadHandler.DeepCopyIn(rhs.ReadHandler ?? new PexObjectFunction(), errorMask, ReadHandlerMask);
+                    }
+                    else if(rhs.ReadHandler is {} rhsReadHandler)
                     {
                         item.ReadHandler = rhsReadHandler.DeepCopy(
                             errorMask: errorMask,
@@ -1177,7 +1181,11 @@ namespace Mutagen.Bethesda.Pex
                 errorMask?.PushIndex((int)PexObjectProperty_FieldIndex.WriteHandler);
                 try
                 {
-                    if(rhs.WriteHandler is {} rhsWriteHandler)
+                    if (!deepCopy && copyMask.TakesPart((int)PexObjectProperty_FieldIndex.WriteHandler, out var WriteHandlerMask) && item.WriteHandler is {} itemWriteHandler)
+                    {
+                        itemWriteHandler.DeepCopyIn(rhs.WriteHandler ?? new PexObjectFunction(), errorMask, WriteHandlerMask);
+                    }
+                    else if(rhs.WriteHandler is {} rhsWriteHandler)
                     {
                         item.WriteHandler = rhsWriteHandler.DeepCopy(
                             errorMask: errorMask,

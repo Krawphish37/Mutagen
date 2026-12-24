@@ -928,6 +928,30 @@ namespace Mutagen.Bethesda.Starfield
             yield break;
         }
         
+        public override APerkEntryPointEffect.Mask<bool> GetEqualsMaskByClass(
+            IAPerkEntryPointEffectGetter item,
+            IAPerkEntryPointEffectGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IPerkEntryPointSelectSpellGetter ownRhs) return GetEqualsMask((IPerkEntryPointSelectSpellGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new PerkEntryPointSelectSpell.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override APerkEffect.Mask<bool> GetEqualsMaskByClass(
+            IAPerkEffectGetter item,
+            IAPerkEffectGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IPerkEntryPointSelectSpellGetter ownRhs) return GetEqualsMask((IPerkEntryPointSelectSpellGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new PerkEntryPointSelectSpell.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -943,6 +967,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (IAPerkEntryPointEffect)item,
                 (IAPerkEntryPointEffectGetter)rhs,

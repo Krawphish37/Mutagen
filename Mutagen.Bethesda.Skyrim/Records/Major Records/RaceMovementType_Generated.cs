@@ -930,6 +930,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)RaceMovementType_FieldIndex.MovementType) ?? true))
             {
                 item.MovementType.SetTo(rhs.MovementType.FormKeyNullable);
@@ -939,7 +940,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)RaceMovementType_FieldIndex.Overrides);
                 try
                 {
-                    if(rhs.Overrides is {} rhsOverrides)
+                    if (!deepCopy && copyMask.TakesPart((int)RaceMovementType_FieldIndex.Overrides, out var OverridesMask) && item.Overrides is {} itemOverrides)
+                    {
+                        itemOverrides.DeepCopyIn(rhs.Overrides ?? new SpeedOverrides(), errorMask, OverridesMask);
+                    }
+                    else if(rhs.Overrides is {} rhsOverrides)
                     {
                         item.Overrides = rhsOverrides.DeepCopy(
                             errorMask: errorMask,

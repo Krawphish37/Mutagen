@@ -226,8 +226,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.Conditions.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -533,7 +533,7 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.Add((Target, null));
                 ret.Add((CompassMarkerIgnoresLocks, null));
                 ret.Add((Unused, null));
-                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
+                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1105,6 +1105,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)QuestObjectiveTarget_FieldIndex.Target) ?? true))
             {
                 item.Target.SetTo(rhs.Target.FormKey);

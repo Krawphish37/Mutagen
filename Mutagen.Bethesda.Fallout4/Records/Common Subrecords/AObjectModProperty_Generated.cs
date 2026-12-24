@@ -182,7 +182,7 @@ namespace Mutagen.Bethesda.Fallout4
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
             where T : struct, Enum
         {
-            return ((AObjectModPropertyCommon<T>)((IAObjectModPropertyGetter<T>)item).CommonInstance(typeof(T))!).GetEqualsMask(
+            return ((AObjectModPropertyCommon<T>)((IAObjectModPropertyGetter<T>)item).CommonInstance(typeof(T))!).GetEqualsMaskByClass(
                 item: item,
                 rhs: rhs,
                 include: include);
@@ -592,6 +592,14 @@ namespace Mutagen.Bethesda.Fallout4
             yield break;
         }
         
+        public virtual AObjectModProperty.Mask<bool> GetEqualsMaskByClass(
+            IAObjectModPropertyGetter<T> item,
+            IAObjectModPropertyGetter<T> rhs,
+            EqualsMaskHelper.Include include)
+        {
+            return GetEqualsMask(item, rhs, include);
+        }
+        
         #endregion
         
     }
@@ -608,6 +616,7 @@ namespace Mutagen.Bethesda.Fallout4
             bool deepCopy)
             where T : struct, Enum
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)AObjectModProperty_FieldIndex.Property) ?? true))
             {
                 item.Property = rhs.Property;

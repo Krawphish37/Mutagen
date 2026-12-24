@@ -746,11 +746,11 @@ namespace Mutagen.Bethesda.Starfield
             DialogResponsesAdapter.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.ScriptFragments = EqualsMaskHelper.EqualsHelper(
+            ret.ScriptFragments = MutagenEqualsMaskHelper.EqualsHelper(
                 item.ScriptFragments,
                 rhs.ScriptFragments,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
-                include);
+                include: include);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -893,6 +893,18 @@ namespace Mutagen.Bethesda.Starfield
             yield break;
         }
         
+        public override AVirtualMachineAdapter.Mask<bool> GetEqualsMaskByClass(
+            IAVirtualMachineAdapterGetter item,
+            IAVirtualMachineAdapterGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IDialogResponsesAdapterGetter ownRhs) return GetEqualsMask((IDialogResponsesAdapterGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new DialogResponsesAdapter.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -908,6 +920,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (IAVirtualMachineAdapter)item,
                 (IAVirtualMachineAdapterGetter)rhs,
@@ -919,7 +932,18 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)DialogResponsesAdapter_FieldIndex.ScriptFragments);
                 try
                 {
-                    if(rhs.ScriptFragments is {} rhsScriptFragments)
+                    if (!deepCopy && copyMask.TakesPart((int)DialogResponsesAdapter_FieldIndex.ScriptFragments, out var ScriptFragmentsMask) && item.ScriptFragments is {} itemScriptFragments)
+                    {
+                        var fromScriptFragments = rhs.ScriptFragments ?? PartialCopy.Emptied((ScriptFragments)itemScriptFragments.DeepCopy());
+                        if (!PartialCopy.IsSameClass(itemScriptFragments, fromScriptFragments))
+                        {
+                            // It becomes one of the source's class; the fields that both classes have stay
+                            item.ScriptFragments = fromScriptFragments.DeepCopy(errorMask, ScriptFragmentsMask);
+                            ScriptFragmentsSetterTranslationCommon.Instance.DeepCopyIn(item.ScriptFragments, itemScriptFragments, errorMask, copyMask: null, deepCopy: deepCopy);
+                        }
+                        item.ScriptFragments.DeepCopyIn(fromScriptFragments, errorMask, ScriptFragmentsMask);
+                    }
+                    else if(rhs.ScriptFragments is {} rhsScriptFragments)
                     {
                         item.ScriptFragments = rhsScriptFragments.DeepCopy(
                             errorMask: errorMask,

@@ -225,8 +225,8 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         foreach (var item in this.Conditions.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -533,7 +533,7 @@ namespace Mutagen.Bethesda.Oblivion
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((Flags, null));
-                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
+                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal().OfEntries()));
                 ret.Add((Entry, null));
                 ret.Add((ResultScript != null ? ResultScript.OnOverall : DefaultOn, ResultScript?.GetCrystal()));
             }
@@ -1133,6 +1133,7 @@ namespace Mutagen.Bethesda.Oblivion
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)LogEntry_FieldIndex.Flags) ?? true))
             {
                 item.Flags = rhs.Flags;
@@ -1170,7 +1171,11 @@ namespace Mutagen.Bethesda.Oblivion
                 errorMask?.PushIndex((int)LogEntry_FieldIndex.ResultScript);
                 try
                 {
-                    if(rhs.ResultScript is {} rhsResultScript)
+                    if (!deepCopy && copyMask.TakesPart((int)LogEntry_FieldIndex.ResultScript, out var ResultScriptMask) && item.ResultScript is {} itemResultScript)
+                    {
+                        itemResultScript.DeepCopyIn(rhs.ResultScript ?? new ScriptFields(), errorMask, ResultScriptMask);
+                    }
+                    else if(rhs.ResultScript is {} rhsResultScript)
                     {
                         item.ResultScript = rhsResultScript.DeepCopy(
                             errorMask: errorMask,

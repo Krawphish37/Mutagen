@@ -777,7 +777,11 @@ namespace Mutagen.Bethesda.Skyrim
             LocationTargetRadius.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.Target = MaskItemExt.Factory(item.Target.GetEqualsMask(rhs.Target, include), include);
+            ret.Target = MutagenEqualsMaskHelper.EqualsHelper(
+                item.Target,
+                rhs.Target,
+                (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
+                include: include);
             ret.Radius = item.Radius == rhs.Radius;
         }
         
@@ -899,12 +903,23 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)LocationTargetRadius_FieldIndex.Target) ?? true))
             {
                 errorMask?.PushIndex((int)LocationTargetRadius_FieldIndex.Target);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)LocationTargetRadius_FieldIndex.Target) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)LocationTargetRadius_FieldIndex.Target, out var TargetMask) && item.Target is {} itemTarget)
+                    {
+                        if (!PartialCopy.IsSameClass(itemTarget, rhs.Target))
+                        {
+                            // It becomes one of the source's class; the fields that both classes have stay
+                            item.Target = rhs.Target.DeepCopy(errorMask, TargetMask);
+                            ALocationTargetSetterTranslationCommon.Instance.DeepCopyIn(item.Target, itemTarget, errorMask, copyMask: null, deepCopy: deepCopy);
+                        }
+                        item.Target.DeepCopyIn(rhs.Target, errorMask, TargetMask);
+                    }
+                    else
                     {
                         item.Target = rhs.Target.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)LocationTargetRadius_FieldIndex.Target),

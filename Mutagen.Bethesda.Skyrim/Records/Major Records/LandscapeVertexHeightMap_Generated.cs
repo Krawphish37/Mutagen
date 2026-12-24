@@ -197,7 +197,7 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.HeightMap.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -893,10 +893,11 @@ namespace Mutagen.Bethesda.Skyrim
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.Offset = item.Offset.EqualsWithin(rhs.Offset);
-            ret.HeightMap = item.HeightMap.Array2dEqualsHelper(
+            ret.HeightMap = MutagenEqualsMaskHelper.Array2dEqualsHelper(
+                item.HeightMap,
                 rhs.HeightMap,
                 (l, r) => l == r,
-                include);
+                include: include);
             ret.Unknown = item.Unknown.Equals(rhs.Unknown);
         }
         
@@ -1030,6 +1031,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)LandscapeVertexHeightMap_FieldIndex.Offset) ?? true))
             {
                 item.Offset = rhs.Offset;

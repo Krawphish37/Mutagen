@@ -1122,6 +1122,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)VendorValues_FieldIndex.StartHour) ?? true))
             {
                 item.StartHour = rhs.StartHour;

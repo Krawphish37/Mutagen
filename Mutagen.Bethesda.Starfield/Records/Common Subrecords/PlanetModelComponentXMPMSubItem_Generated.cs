@@ -970,6 +970,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)PlanetModelComponentXMPMSubItem_FieldIndex.ResourceID) ?? true))
             {
                 item.ResourceID = rhs.ResourceID;

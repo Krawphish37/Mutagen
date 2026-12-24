@@ -949,6 +949,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)ResearchProjectRequiredPerk_FieldIndex.Perk) ?? true))
             {
                 item.Perk.SetTo(rhs.Perk.FormKey);

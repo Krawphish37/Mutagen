@@ -1035,6 +1035,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)DebrisModel_FieldIndex.Percentage) ?? true))
             {
                 item.Percentage = rhs.Percentage;

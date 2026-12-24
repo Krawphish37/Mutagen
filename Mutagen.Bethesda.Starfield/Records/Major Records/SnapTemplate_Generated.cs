@@ -373,8 +373,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Components.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -386,8 +386,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Nodes.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -398,8 +398,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.ParentNodes.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -410,7 +410,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.BNAM.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -424,8 +424,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.SnapTemplateRnamTraversal.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -990,15 +990,15 @@ namespace Mutagen.Bethesda.Starfield
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((Components == null ? DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal()));
+                ret.Add((Components == null ? DefaultOn : Components.GetCrystal().Crystal.Length == 0 ? Components.DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal().OfEntries()));
                 ret.Add((Parent, null));
-                ret.Add((Nodes == null ? DefaultOn : !Nodes.GetCrystal().CopyNothing, Nodes?.GetCrystal()));
-                ret.Add((ParentNodes == null ? DefaultOn : !ParentNodes.GetCrystal().CopyNothing, ParentNodes?.GetCrystal()));
+                ret.Add((Nodes == null ? DefaultOn : !Nodes.GetCrystal().CopyNothing, Nodes?.GetCrystal().OfEntries()));
+                ret.Add((ParentNodes == null ? DefaultOn : !ParentNodes.GetCrystal().CopyNothing, ParentNodes?.GetCrystal().OfEntries()));
                 ret.Add((BNAM, null));
                 ret.Add((NextNodeID, null));
                 ret.Add((STPT, null));
                 ret.Add((CNAM, null));
-                ret.Add((SnapTemplateRnamTraversal == null ? DefaultOn : !SnapTemplateRnamTraversal.GetCrystal().CopyNothing, SnapTemplateRnamTraversal?.GetCrystal()));
+                ret.Add((SnapTemplateRnamTraversal == null ? DefaultOn : !SnapTemplateRnamTraversal.GetCrystal().CopyNothing, SnapTemplateRnamTraversal?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1598,10 +1598,11 @@ namespace Mutagen.Bethesda.Starfield
             SnapTemplate.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.Components = item.Components.CollectionEqualsHelper(
+            ret.Components = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Components,
                 rhs.Components,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             ret.Parent = item.Parent.Equals(rhs.Parent);
             ret.Nodes = item.Nodes.CollectionEqualsHelper(
                 rhs.Nodes,
@@ -2022,6 +2023,30 @@ namespace Mutagen.Bethesda.Starfield
         
         #endregion
         
+        public override StarfieldMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IStarfieldMajorRecordGetter item,
+            IStarfieldMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ISnapTemplateGetter ownRhs) return GetEqualsMask((ISnapTemplateGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new SnapTemplate.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ISnapTemplateGetter ownRhs) return GetEqualsMask((ISnapTemplateGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new SnapTemplate.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -2052,6 +2077,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(

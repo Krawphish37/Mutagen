@@ -506,7 +506,7 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.AttachParentSlots.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -517,8 +517,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.Items.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -529,8 +529,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.Includes.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -541,7 +541,7 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.TargetOmodKeywords.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -552,7 +552,7 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.FilterKeywords.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1259,8 +1259,8 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((LevelTierScaledOffset, null));
                 ret.Add((AttachPoint, null));
                 ret.Add((AttachParentSlots, null));
-                ret.Add((Items == null ? DefaultOn : !Items.GetCrystal().CopyNothing, Items?.GetCrystal()));
-                ret.Add((Includes == null ? DefaultOn : !Includes.GetCrystal().CopyNothing, Includes?.GetCrystal()));
+                ret.Add((Items == null ? DefaultOn : !Items.GetCrystal().CopyNothing, Items?.GetCrystal().OfEntries()));
+                ret.Add((Includes == null ? DefaultOn : !Includes.GetCrystal().CopyNothing, Includes?.GetCrystal().OfEntries()));
                 ret.Add((TargetOmodKeywords, null));
                 ret.Add((FilterKeywords, null));
                 ret.Add((LooseMod, null));
@@ -1508,7 +1508,7 @@ namespace Mutagen.Bethesda.Fallout4
             IAObjectModificationGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            return ((AObjectModificationCommon)((IAObjectModificationGetter)item).CommonInstance()!).GetEqualsMask(
+            return ((AObjectModificationCommon)((IAObjectModificationGetter)item).CommonInstance()!).GetEqualsMaskByClass(
                 item: item,
                 rhs: rhs,
                 include: include);
@@ -2438,6 +2438,38 @@ namespace Mutagen.Bethesda.Fallout4
         
         #endregion
         
+        public virtual AObjectModification.Mask<bool> GetEqualsMaskByClass(
+            IAObjectModificationGetter item,
+            IAObjectModificationGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            return GetEqualsMask(item, rhs, include);
+        }
+        
+        public override Fallout4MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IFallout4MajorRecordGetter item,
+            IFallout4MajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IAObjectModificationGetter ownRhs) return GetEqualsMask((IAObjectModificationGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new AObjectModification.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IAObjectModificationGetter ownRhs) return GetEqualsMask((IAObjectModificationGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new AObjectModification.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -2468,6 +2500,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -2509,7 +2542,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)AObjectModification_FieldIndex.Model);
                 try
                 {
-                    if(rhs.Model is {} rhsModel)
+                    if (!deepCopy && copyMask.TakesPart((int)AObjectModification_FieldIndex.Model, out var ModelMask) && item.Model is {} itemModel)
+                    {
+                        itemModel.DeepCopyIn(rhs.Model ?? new Model(), errorMask, ModelMask);
+                    }
+                    else if(rhs.Model is {} rhsModel)
                     {
                         item.Model = rhsModel.DeepCopy(
                             errorMask: errorMask,

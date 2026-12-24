@@ -509,8 +509,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.Properties.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -531,8 +531,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.DistantLods.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1063,14 +1063,14 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((PreviewTransform, null));
                 ret.Add((ForcedLocRefType, null));
                 ret.Add((Model != null ? Model.OnOverall : DefaultOn, Model?.GetCrystal()));
-                ret.Add((Properties == null ? DefaultOn : !Properties.GetCrystal().CopyNothing, Properties?.GetCrystal()));
+                ret.Add((Properties == null ? DefaultOn : !Properties.GetCrystal().CopyNothing, Properties?.GetCrystal().OfEntries()));
                 ret.Add((Name, null));
                 ret.Add((MaxAngle, null));
                 ret.Add((Material, null));
                 ret.Add((LeafAmplitude, null));
                 ret.Add((LeafFrequency, null));
                 ret.Add((NavmeshGeometry != null ? NavmeshGeometry.OnOverall : DefaultOn, NavmeshGeometry?.GetCrystal()));
-                ret.Add((DistantLods == null ? DefaultOn : !DistantLods.GetCrystal().CopyNothing, DistantLods?.GetCrystal()));
+                ret.Add((DistantLods == null ? DefaultOn : !DistantLods.GetCrystal().CopyNothing, DistantLods?.GetCrystal().OfEntries()));
                 ret.Add((DNAMDataTypeState, null));
             }
 
@@ -2276,6 +2276,30 @@ namespace Mutagen.Bethesda.Fallout4
         
         #endregion
         
+        public override Fallout4MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IFallout4MajorRecordGetter item,
+            IFallout4MajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IStaticGetter ownRhs) return GetEqualsMask((IStaticGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Static.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IStaticGetter ownRhs) return GetEqualsMask((IStaticGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Static.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -2306,6 +2330,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -2339,7 +2364,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)Static_FieldIndex.VirtualMachineAdapter);
                 try
                 {
-                    if(rhs.VirtualMachineAdapter is {} rhsVirtualMachineAdapter)
+                    if (!deepCopy && copyMask.TakesPart((int)Static_FieldIndex.VirtualMachineAdapter, out var VirtualMachineAdapterMask) && item.VirtualMachineAdapter is {} itemVirtualMachineAdapter)
+                    {
+                        itemVirtualMachineAdapter.DeepCopyIn(rhs.VirtualMachineAdapter ?? new VirtualMachineAdapter(), errorMask, VirtualMachineAdapterMask);
+                    }
+                    else if(rhs.VirtualMachineAdapter is {} rhsVirtualMachineAdapter)
                     {
                         item.VirtualMachineAdapter = rhsVirtualMachineAdapter.DeepCopy(
                             errorMask: errorMask,
@@ -2365,7 +2394,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)Static_FieldIndex.ObjectBounds);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)Static_FieldIndex.ObjectBounds) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)Static_FieldIndex.ObjectBounds, out var ObjectBoundsMask))
+                    {
+                        item.ObjectBounds.DeepCopyIn(rhs.ObjectBounds, errorMask, ObjectBoundsMask);
+                    }
+                    else
                     {
                         item.ObjectBounds = rhs.ObjectBounds.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)Static_FieldIndex.ObjectBounds),
@@ -2395,7 +2428,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)Static_FieldIndex.Model);
                 try
                 {
-                    if(rhs.Model is {} rhsModel)
+                    if (!deepCopy && copyMask.TakesPart((int)Static_FieldIndex.Model, out var ModelMask) && item.Model is {} itemModel)
+                    {
+                        itemModel.DeepCopyIn(rhs.Model ?? new Model(), errorMask, ModelMask);
+                    }
+                    else if(rhs.Model is {} rhsModel)
                     {
                         item.Model = rhsModel.DeepCopy(
                             errorMask: errorMask,
@@ -2473,7 +2510,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)Static_FieldIndex.NavmeshGeometry);
                 try
                 {
-                    if(rhs.NavmeshGeometry is {} rhsNavmeshGeometry)
+                    if (!deepCopy && copyMask.TakesPart((int)Static_FieldIndex.NavmeshGeometry, out var NavmeshGeometryMask) && item.NavmeshGeometry is {} itemNavmeshGeometry)
+                    {
+                        itemNavmeshGeometry.DeepCopyIn(rhs.NavmeshGeometry ?? new NavmeshGeometry(), errorMask, NavmeshGeometryMask);
+                    }
+                    else if(rhs.NavmeshGeometry is {} rhsNavmeshGeometry)
                     {
                         item.NavmeshGeometry = rhsNavmeshGeometry.DeepCopy(
                             errorMask: errorMask,

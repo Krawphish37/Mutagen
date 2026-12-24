@@ -379,7 +379,7 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.Vertices.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -390,8 +390,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.Triangles.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -402,7 +402,7 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.CoverTriangles.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -413,8 +413,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.DoorLinks.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -430,8 +430,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.EdgeLinks.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -976,11 +976,11 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.Add((Version, null));
                 ret.Add((Data != null ? Data.OnOverall : DefaultOn, Data?.GetCrystal()));
                 ret.Add((Vertices, null));
-                ret.Add((Triangles == null ? DefaultOn : !Triangles.GetCrystal().CopyNothing, Triangles?.GetCrystal()));
+                ret.Add((Triangles == null ? DefaultOn : !Triangles.GetCrystal().CopyNothing, Triangles?.GetCrystal().OfEntries()));
                 ret.Add((CoverTriangles, null));
-                ret.Add((DoorLinks == null ? DefaultOn : !DoorLinks.GetCrystal().CopyNothing, DoorLinks?.GetCrystal()));
+                ret.Add((DoorLinks == null ? DefaultOn : !DoorLinks.GetCrystal().CopyNothing, DoorLinks?.GetCrystal().OfEntries()));
                 ret.Add((NavmeshGrid != null ? NavmeshGrid.OnOverall : DefaultOn, NavmeshGrid?.GetCrystal()));
-                ret.Add((EdgeLinks == null ? DefaultOn : !EdgeLinks.GetCrystal().CopyNothing, EdgeLinks?.GetCrystal()));
+                ret.Add((EdgeLinks == null ? DefaultOn : !EdgeLinks.GetCrystal().CopyNothing, EdgeLinks?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1459,7 +1459,7 @@ namespace Mutagen.Bethesda.Fallout3
         public void Clear(INavigationMeshInternal item)
         {
             ClearPartial();
-            item.Version = default;
+            VersionCustomClear(item);
             item.Data = null;
             item.Vertices = null;
             item.Triangles = null;
@@ -1989,6 +1989,30 @@ namespace Mutagen.Bethesda.Fallout3
         
         #endregion
         
+        public override Fallout3MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IFallout3MajorRecordGetter item,
+            IFallout3MajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is INavigationMeshGetter ownRhs) return GetEqualsMask((INavigationMeshGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new NavigationMesh.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is INavigationMeshGetter ownRhs) return GetEqualsMask((INavigationMeshGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new NavigationMesh.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -2019,6 +2043,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -2056,7 +2081,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)NavigationMesh_FieldIndex.Data);
                 try
                 {
-                    if(rhs.Data is {} rhsData)
+                    if (!deepCopy && copyMask.TakesPart((int)NavigationMesh_FieldIndex.Data, out var DataMask) && item.Data is {} itemData)
+                    {
+                        itemData.DeepCopyIn(rhs.Data ?? new NavigationMeshData(), errorMask, DataMask);
+                    }
+                    else if(rhs.Data is {} rhsData)
                     {
                         item.Data = rhsData.DeepCopy(
                             errorMask: errorMask,
@@ -2198,7 +2227,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)NavigationMesh_FieldIndex.NavmeshGrid);
                 try
                 {
-                    if(rhs.NavmeshGrid is {} rhsNavmeshGrid)
+                    if (!deepCopy && copyMask.TakesPart((int)NavigationMesh_FieldIndex.NavmeshGrid, out var NavmeshGridMask) && item.NavmeshGrid is {} itemNavmeshGrid)
+                    {
+                        itemNavmeshGrid.DeepCopyIn(rhs.NavmeshGrid ?? new NavmeshGrid(), errorMask, NavmeshGridMask);
+                    }
+                    else if(rhs.NavmeshGrid is {} rhsNavmeshGrid)
                     {
                         item.NavmeshGrid = rhsNavmeshGrid.DeepCopy(
                             errorMask: errorMask,

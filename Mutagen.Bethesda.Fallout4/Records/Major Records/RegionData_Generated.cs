@@ -550,7 +550,7 @@ namespace Mutagen.Bethesda.Fallout4
             IRegionDataGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            return ((RegionDataCommon)((IRegionDataGetter)item).CommonInstance()!).GetEqualsMask(
+            return ((RegionDataCommon)((IRegionDataGetter)item).CommonInstance()!).GetEqualsMaskByClass(
                 item: item,
                 rhs: rhs,
                 include: include);
@@ -999,6 +999,14 @@ namespace Mutagen.Bethesda.Fallout4
             yield break;
         }
         
+        public virtual RegionData.Mask<bool> GetEqualsMaskByClass(
+            IRegionDataGetter item,
+            IRegionDataGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            return GetEqualsMask(item, rhs, include);
+        }
+        
         #endregion
         
     }
@@ -1014,6 +1022,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)RegionData_FieldIndex.Flags) ?? true))
             {
                 item.Flags = rhs.Flags;
@@ -1027,7 +1036,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)RegionData_FieldIndex.Icons);
                 try
                 {
-                    if(rhs.Icons is {} rhsIcons)
+                    if (!deepCopy && copyMask.TakesPart((int)RegionData_FieldIndex.Icons, out var IconsMask) && item.Icons is {} itemIcons)
+                    {
+                        itemIcons.DeepCopyIn(rhs.Icons ?? new Icons(), errorMask, IconsMask);
+                    }
+                    else if(rhs.Icons is {} rhsIcons)
                     {
                         item.Icons = rhsIcons.DeepCopy(
                             errorMask: errorMask,

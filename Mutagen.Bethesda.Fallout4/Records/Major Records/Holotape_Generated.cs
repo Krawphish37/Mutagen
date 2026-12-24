@@ -1553,11 +1553,11 @@ namespace Mutagen.Bethesda.Fallout4
             ret.PutDownSound = item.PutDownSound.Equals(rhs.PutDownSound);
             ret.Value = item.Value == rhs.Value;
             ret.Weight = item.Weight.EqualsWithin(rhs.Weight);
-            ret.Data = EqualsMaskHelper.EqualsHelper(
+            ret.Data = MutagenEqualsMaskHelper.EqualsHelper(
                 item.Data,
                 rhs.Data,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
-                include);
+                include: include);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -1970,6 +1970,30 @@ namespace Mutagen.Bethesda.Fallout4
         
         #endregion
         
+        public override Fallout4MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IFallout4MajorRecordGetter item,
+            IFallout4MajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IHolotapeGetter ownRhs) return GetEqualsMask((IHolotapeGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Holotape.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IHolotapeGetter ownRhs) return GetEqualsMask((IHolotapeGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Holotape.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -2000,6 +2024,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -2033,7 +2058,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)Holotape_FieldIndex.VirtualMachineAdapter);
                 try
                 {
-                    if(rhs.VirtualMachineAdapter is {} rhsVirtualMachineAdapter)
+                    if (!deepCopy && copyMask.TakesPart((int)Holotape_FieldIndex.VirtualMachineAdapter, out var VirtualMachineAdapterMask) && item.VirtualMachineAdapter is {} itemVirtualMachineAdapter)
+                    {
+                        itemVirtualMachineAdapter.DeepCopyIn(rhs.VirtualMachineAdapter ?? new VirtualMachineAdapter(), errorMask, VirtualMachineAdapterMask);
+                    }
+                    else if(rhs.VirtualMachineAdapter is {} rhsVirtualMachineAdapter)
                     {
                         item.VirtualMachineAdapter = rhsVirtualMachineAdapter.DeepCopy(
                             errorMask: errorMask,
@@ -2059,7 +2088,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)Holotape_FieldIndex.ObjectBounds);
                 try
                 {
-                    if(rhs.ObjectBounds is {} rhsObjectBounds)
+                    if (!deepCopy && copyMask.TakesPart((int)Holotape_FieldIndex.ObjectBounds, out var ObjectBoundsMask) && item.ObjectBounds is {} itemObjectBounds)
+                    {
+                        itemObjectBounds.DeepCopyIn(rhs.ObjectBounds ?? new ObjectBounds(), errorMask, ObjectBoundsMask);
+                    }
+                    else if(rhs.ObjectBounds is {} rhsObjectBounds)
                     {
                         item.ObjectBounds = rhsObjectBounds.DeepCopy(
                             errorMask: errorMask,
@@ -2093,7 +2126,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)Holotape_FieldIndex.Model);
                 try
                 {
-                    if(rhs.Model is {} rhsModel)
+                    if (!deepCopy && copyMask.TakesPart((int)Holotape_FieldIndex.Model, out var ModelMask) && item.Model is {} itemModel)
+                    {
+                        itemModel.DeepCopyIn(rhs.Model ?? new Model(), errorMask, ModelMask);
+                    }
+                    else if(rhs.Model is {} rhsModel)
                     {
                         item.Model = rhsModel.DeepCopy(
                             errorMask: errorMask,
@@ -2119,7 +2156,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)Holotape_FieldIndex.Icons);
                 try
                 {
-                    if(rhs.Icons is {} rhsIcons)
+                    if (!deepCopy && copyMask.TakesPart((int)Holotape_FieldIndex.Icons, out var IconsMask) && item.Icons is {} itemIcons)
+                    {
+                        itemIcons.DeepCopyIn(rhs.Icons ?? new Icons(), errorMask, IconsMask);
+                    }
+                    else if(rhs.Icons is {} rhsIcons)
                     {
                         item.Icons = rhsIcons.DeepCopy(
                             errorMask: errorMask,
@@ -2161,7 +2202,18 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)Holotape_FieldIndex.Data);
                 try
                 {
-                    if(rhs.Data is {} rhsData)
+                    if (!deepCopy && copyMask.TakesPart((int)Holotape_FieldIndex.Data, out var DataMask) && item.Data is {} itemData)
+                    {
+                        var fromData = rhs.Data ?? PartialCopy.Emptied((AHolotapeData)itemData.DeepCopy());
+                        if (!PartialCopy.IsSameClass(itemData, fromData))
+                        {
+                            // It becomes one of the source's class; the fields that both classes have stay
+                            item.Data = fromData.DeepCopy(errorMask, DataMask);
+                            AHolotapeDataSetterTranslationCommon.Instance.DeepCopyIn(item.Data, itemData, errorMask, copyMask: null, deepCopy: deepCopy);
+                        }
+                        item.Data.DeepCopyIn(fromData, errorMask, DataMask);
+                    }
+                    else if(rhs.Data is {} rhsData)
                     {
                         item.Data = rhsData.DeepCopy(
                             errorMask: errorMask,

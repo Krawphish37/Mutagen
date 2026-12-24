@@ -201,8 +201,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Animations.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -423,7 +423,7 @@ namespace Mutagen.Bethesda.Starfield
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((Animations == null ? DefaultOn : !Animations.GetCrystal().CopyNothing, Animations?.GetCrystal()));
+                ret.Add((Animations == null ? DefaultOn : !Animations.GetCrystal().CopyNothing, Animations?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1002,6 +1002,18 @@ namespace Mutagen.Bethesda.Starfield
             yield break;
         }
         
+        public override ASceneAction.Mask<bool> GetEqualsMaskByClass(
+            IASceneActionGetter item,
+            IASceneActionGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IAnimationSceneActionGetter ownRhs) return GetEqualsMask((IAnimationSceneActionGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new AnimationSceneAction.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1017,6 +1029,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (IASceneAction)item,
                 (IASceneActionGetter)rhs,

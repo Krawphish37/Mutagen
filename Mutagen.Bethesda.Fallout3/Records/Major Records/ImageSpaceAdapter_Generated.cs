@@ -2087,8 +2087,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.BlurRadius.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2099,8 +2099,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.DoubleVisionStrength.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2111,8 +2111,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.TintColor.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2123,8 +2123,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.FadeColor.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2135,8 +2135,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.RadialBlurStrength.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2147,8 +2147,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.RadialBlurRampUp.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2159,8 +2159,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.RadialBlurStart.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2171,8 +2171,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.RadialBlurRampDown.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2183,8 +2183,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.RadialBlurDownStart.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2195,8 +2195,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.DepthOfFieldStrength.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2207,8 +2207,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.DepthOfFieldDistance.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2219,8 +2219,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.DepthOfFieldRange.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2231,8 +2231,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.MotionBlurStrength.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2243,8 +2243,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.HdrEyeAdaptSpeedMult.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2255,8 +2255,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.HdrEyeAdaptSpeedAdd.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2267,8 +2267,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.HdrBlurRadiusMult.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2279,8 +2279,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.HdrBlurRadiusAdd.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2291,8 +2291,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.HdrSkinDimmerMult.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2303,8 +2303,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.HdrSkinDimmerAdd.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2315,8 +2315,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.HdrEmissiveMultMult.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2327,8 +2327,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.HdrEmissiveMultAdd.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2339,8 +2339,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.HdrTargetLumMult.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2351,8 +2351,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.HdrTargetLumAdd.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2363,8 +2363,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.HdrUpperLumClampMult.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2375,8 +2375,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.HdrUpperLumClampAdd.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2387,8 +2387,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.HdrBrightScaleMult.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2399,8 +2399,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.HdrBrightScaleAdd.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2411,8 +2411,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.HdrBrightClampMult.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2423,8 +2423,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.HdrBrightClampAdd.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2435,8 +2435,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.HdrLumRampNoTexMult.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2447,8 +2447,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.HdrLumRampNoTexAdd.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2459,8 +2459,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.HdrLumRampMinMult.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2471,8 +2471,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.HdrLumRampMinAdd.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2483,8 +2483,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.HdrLumRampMaxMult.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2495,8 +2495,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.HdrLumRampMaxAdd.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2507,8 +2507,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.HdrSunlightDimmerMult.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2519,8 +2519,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.HdrSunlightDimmerAdd.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2531,8 +2531,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.HdrGrassDimmerMult.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2543,8 +2543,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.HdrGrassDimmerAdd.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2555,8 +2555,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.HdrTreeDimmerMult.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2567,8 +2567,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.HdrTreeDimmerAdd.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2579,8 +2579,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.BloomBlurRadiusMult.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2591,8 +2591,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.BloomBlurRadiusAdd.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2603,8 +2603,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.BloomAlphaMultInteriorMult.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2615,8 +2615,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.BloomAlphaMultInteriorAdd.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2627,8 +2627,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.BloomAlphaMultExteriorMult.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2639,8 +2639,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.BloomAlphaMultExteriorAdd.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2651,8 +2651,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.CinematicSaturationMult.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2663,8 +2663,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.CinematicSaturationAdd.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2675,8 +2675,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.CinematicContrastMult.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2687,8 +2687,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.CinematicContrastAdd.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2699,8 +2699,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.CinematicContrastAvgLumMult.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2711,8 +2711,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.CinematicContrastAvgLumAdd.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2723,8 +2723,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.CinematicBrightnessMult.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2735,8 +2735,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.CinematicBrightnessAdd.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -6633,61 +6633,61 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.Add((DepthOfFieldUseTarget, null));
                 ret.Add((DepthOfFieldFlags, null));
                 ret.Add((Unused, null));
-                ret.Add((BlurRadius == null ? DefaultOn : !BlurRadius.GetCrystal().CopyNothing, BlurRadius?.GetCrystal()));
-                ret.Add((DoubleVisionStrength == null ? DefaultOn : !DoubleVisionStrength.GetCrystal().CopyNothing, DoubleVisionStrength?.GetCrystal()));
-                ret.Add((TintColor == null ? DefaultOn : !TintColor.GetCrystal().CopyNothing, TintColor?.GetCrystal()));
-                ret.Add((FadeColor == null ? DefaultOn : !FadeColor.GetCrystal().CopyNothing, FadeColor?.GetCrystal()));
-                ret.Add((RadialBlurStrength == null ? DefaultOn : !RadialBlurStrength.GetCrystal().CopyNothing, RadialBlurStrength?.GetCrystal()));
-                ret.Add((RadialBlurRampUp == null ? DefaultOn : !RadialBlurRampUp.GetCrystal().CopyNothing, RadialBlurRampUp?.GetCrystal()));
-                ret.Add((RadialBlurStart == null ? DefaultOn : !RadialBlurStart.GetCrystal().CopyNothing, RadialBlurStart?.GetCrystal()));
-                ret.Add((RadialBlurRampDown == null ? DefaultOn : !RadialBlurRampDown.GetCrystal().CopyNothing, RadialBlurRampDown?.GetCrystal()));
-                ret.Add((RadialBlurDownStart == null ? DefaultOn : !RadialBlurDownStart.GetCrystal().CopyNothing, RadialBlurDownStart?.GetCrystal()));
-                ret.Add((DepthOfFieldStrength == null ? DefaultOn : !DepthOfFieldStrength.GetCrystal().CopyNothing, DepthOfFieldStrength?.GetCrystal()));
-                ret.Add((DepthOfFieldDistance == null ? DefaultOn : !DepthOfFieldDistance.GetCrystal().CopyNothing, DepthOfFieldDistance?.GetCrystal()));
-                ret.Add((DepthOfFieldRange == null ? DefaultOn : !DepthOfFieldRange.GetCrystal().CopyNothing, DepthOfFieldRange?.GetCrystal()));
-                ret.Add((MotionBlurStrength == null ? DefaultOn : !MotionBlurStrength.GetCrystal().CopyNothing, MotionBlurStrength?.GetCrystal()));
-                ret.Add((HdrEyeAdaptSpeedMult == null ? DefaultOn : !HdrEyeAdaptSpeedMult.GetCrystal().CopyNothing, HdrEyeAdaptSpeedMult?.GetCrystal()));
-                ret.Add((HdrEyeAdaptSpeedAdd == null ? DefaultOn : !HdrEyeAdaptSpeedAdd.GetCrystal().CopyNothing, HdrEyeAdaptSpeedAdd?.GetCrystal()));
-                ret.Add((HdrBlurRadiusMult == null ? DefaultOn : !HdrBlurRadiusMult.GetCrystal().CopyNothing, HdrBlurRadiusMult?.GetCrystal()));
-                ret.Add((HdrBlurRadiusAdd == null ? DefaultOn : !HdrBlurRadiusAdd.GetCrystal().CopyNothing, HdrBlurRadiusAdd?.GetCrystal()));
-                ret.Add((HdrSkinDimmerMult == null ? DefaultOn : !HdrSkinDimmerMult.GetCrystal().CopyNothing, HdrSkinDimmerMult?.GetCrystal()));
-                ret.Add((HdrSkinDimmerAdd == null ? DefaultOn : !HdrSkinDimmerAdd.GetCrystal().CopyNothing, HdrSkinDimmerAdd?.GetCrystal()));
-                ret.Add((HdrEmissiveMultMult == null ? DefaultOn : !HdrEmissiveMultMult.GetCrystal().CopyNothing, HdrEmissiveMultMult?.GetCrystal()));
-                ret.Add((HdrEmissiveMultAdd == null ? DefaultOn : !HdrEmissiveMultAdd.GetCrystal().CopyNothing, HdrEmissiveMultAdd?.GetCrystal()));
-                ret.Add((HdrTargetLumMult == null ? DefaultOn : !HdrTargetLumMult.GetCrystal().CopyNothing, HdrTargetLumMult?.GetCrystal()));
-                ret.Add((HdrTargetLumAdd == null ? DefaultOn : !HdrTargetLumAdd.GetCrystal().CopyNothing, HdrTargetLumAdd?.GetCrystal()));
-                ret.Add((HdrUpperLumClampMult == null ? DefaultOn : !HdrUpperLumClampMult.GetCrystal().CopyNothing, HdrUpperLumClampMult?.GetCrystal()));
-                ret.Add((HdrUpperLumClampAdd == null ? DefaultOn : !HdrUpperLumClampAdd.GetCrystal().CopyNothing, HdrUpperLumClampAdd?.GetCrystal()));
-                ret.Add((HdrBrightScaleMult == null ? DefaultOn : !HdrBrightScaleMult.GetCrystal().CopyNothing, HdrBrightScaleMult?.GetCrystal()));
-                ret.Add((HdrBrightScaleAdd == null ? DefaultOn : !HdrBrightScaleAdd.GetCrystal().CopyNothing, HdrBrightScaleAdd?.GetCrystal()));
-                ret.Add((HdrBrightClampMult == null ? DefaultOn : !HdrBrightClampMult.GetCrystal().CopyNothing, HdrBrightClampMult?.GetCrystal()));
-                ret.Add((HdrBrightClampAdd == null ? DefaultOn : !HdrBrightClampAdd.GetCrystal().CopyNothing, HdrBrightClampAdd?.GetCrystal()));
-                ret.Add((HdrLumRampNoTexMult == null ? DefaultOn : !HdrLumRampNoTexMult.GetCrystal().CopyNothing, HdrLumRampNoTexMult?.GetCrystal()));
-                ret.Add((HdrLumRampNoTexAdd == null ? DefaultOn : !HdrLumRampNoTexAdd.GetCrystal().CopyNothing, HdrLumRampNoTexAdd?.GetCrystal()));
-                ret.Add((HdrLumRampMinMult == null ? DefaultOn : !HdrLumRampMinMult.GetCrystal().CopyNothing, HdrLumRampMinMult?.GetCrystal()));
-                ret.Add((HdrLumRampMinAdd == null ? DefaultOn : !HdrLumRampMinAdd.GetCrystal().CopyNothing, HdrLumRampMinAdd?.GetCrystal()));
-                ret.Add((HdrLumRampMaxMult == null ? DefaultOn : !HdrLumRampMaxMult.GetCrystal().CopyNothing, HdrLumRampMaxMult?.GetCrystal()));
-                ret.Add((HdrLumRampMaxAdd == null ? DefaultOn : !HdrLumRampMaxAdd.GetCrystal().CopyNothing, HdrLumRampMaxAdd?.GetCrystal()));
-                ret.Add((HdrSunlightDimmerMult == null ? DefaultOn : !HdrSunlightDimmerMult.GetCrystal().CopyNothing, HdrSunlightDimmerMult?.GetCrystal()));
-                ret.Add((HdrSunlightDimmerAdd == null ? DefaultOn : !HdrSunlightDimmerAdd.GetCrystal().CopyNothing, HdrSunlightDimmerAdd?.GetCrystal()));
-                ret.Add((HdrGrassDimmerMult == null ? DefaultOn : !HdrGrassDimmerMult.GetCrystal().CopyNothing, HdrGrassDimmerMult?.GetCrystal()));
-                ret.Add((HdrGrassDimmerAdd == null ? DefaultOn : !HdrGrassDimmerAdd.GetCrystal().CopyNothing, HdrGrassDimmerAdd?.GetCrystal()));
-                ret.Add((HdrTreeDimmerMult == null ? DefaultOn : !HdrTreeDimmerMult.GetCrystal().CopyNothing, HdrTreeDimmerMult?.GetCrystal()));
-                ret.Add((HdrTreeDimmerAdd == null ? DefaultOn : !HdrTreeDimmerAdd.GetCrystal().CopyNothing, HdrTreeDimmerAdd?.GetCrystal()));
-                ret.Add((BloomBlurRadiusMult == null ? DefaultOn : !BloomBlurRadiusMult.GetCrystal().CopyNothing, BloomBlurRadiusMult?.GetCrystal()));
-                ret.Add((BloomBlurRadiusAdd == null ? DefaultOn : !BloomBlurRadiusAdd.GetCrystal().CopyNothing, BloomBlurRadiusAdd?.GetCrystal()));
-                ret.Add((BloomAlphaMultInteriorMult == null ? DefaultOn : !BloomAlphaMultInteriorMult.GetCrystal().CopyNothing, BloomAlphaMultInteriorMult?.GetCrystal()));
-                ret.Add((BloomAlphaMultInteriorAdd == null ? DefaultOn : !BloomAlphaMultInteriorAdd.GetCrystal().CopyNothing, BloomAlphaMultInteriorAdd?.GetCrystal()));
-                ret.Add((BloomAlphaMultExteriorMult == null ? DefaultOn : !BloomAlphaMultExteriorMult.GetCrystal().CopyNothing, BloomAlphaMultExteriorMult?.GetCrystal()));
-                ret.Add((BloomAlphaMultExteriorAdd == null ? DefaultOn : !BloomAlphaMultExteriorAdd.GetCrystal().CopyNothing, BloomAlphaMultExteriorAdd?.GetCrystal()));
-                ret.Add((CinematicSaturationMult == null ? DefaultOn : !CinematicSaturationMult.GetCrystal().CopyNothing, CinematicSaturationMult?.GetCrystal()));
-                ret.Add((CinematicSaturationAdd == null ? DefaultOn : !CinematicSaturationAdd.GetCrystal().CopyNothing, CinematicSaturationAdd?.GetCrystal()));
-                ret.Add((CinematicContrastMult == null ? DefaultOn : !CinematicContrastMult.GetCrystal().CopyNothing, CinematicContrastMult?.GetCrystal()));
-                ret.Add((CinematicContrastAdd == null ? DefaultOn : !CinematicContrastAdd.GetCrystal().CopyNothing, CinematicContrastAdd?.GetCrystal()));
-                ret.Add((CinematicContrastAvgLumMult == null ? DefaultOn : !CinematicContrastAvgLumMult.GetCrystal().CopyNothing, CinematicContrastAvgLumMult?.GetCrystal()));
-                ret.Add((CinematicContrastAvgLumAdd == null ? DefaultOn : !CinematicContrastAvgLumAdd.GetCrystal().CopyNothing, CinematicContrastAvgLumAdd?.GetCrystal()));
-                ret.Add((CinematicBrightnessMult == null ? DefaultOn : !CinematicBrightnessMult.GetCrystal().CopyNothing, CinematicBrightnessMult?.GetCrystal()));
-                ret.Add((CinematicBrightnessAdd == null ? DefaultOn : !CinematicBrightnessAdd.GetCrystal().CopyNothing, CinematicBrightnessAdd?.GetCrystal()));
+                ret.Add((BlurRadius == null ? DefaultOn : !BlurRadius.GetCrystal().CopyNothing, BlurRadius?.GetCrystal().OfEntries()));
+                ret.Add((DoubleVisionStrength == null ? DefaultOn : !DoubleVisionStrength.GetCrystal().CopyNothing, DoubleVisionStrength?.GetCrystal().OfEntries()));
+                ret.Add((TintColor == null ? DefaultOn : !TintColor.GetCrystal().CopyNothing, TintColor?.GetCrystal().OfEntries()));
+                ret.Add((FadeColor == null ? DefaultOn : !FadeColor.GetCrystal().CopyNothing, FadeColor?.GetCrystal().OfEntries()));
+                ret.Add((RadialBlurStrength == null ? DefaultOn : !RadialBlurStrength.GetCrystal().CopyNothing, RadialBlurStrength?.GetCrystal().OfEntries()));
+                ret.Add((RadialBlurRampUp == null ? DefaultOn : !RadialBlurRampUp.GetCrystal().CopyNothing, RadialBlurRampUp?.GetCrystal().OfEntries()));
+                ret.Add((RadialBlurStart == null ? DefaultOn : !RadialBlurStart.GetCrystal().CopyNothing, RadialBlurStart?.GetCrystal().OfEntries()));
+                ret.Add((RadialBlurRampDown == null ? DefaultOn : !RadialBlurRampDown.GetCrystal().CopyNothing, RadialBlurRampDown?.GetCrystal().OfEntries()));
+                ret.Add((RadialBlurDownStart == null ? DefaultOn : !RadialBlurDownStart.GetCrystal().CopyNothing, RadialBlurDownStart?.GetCrystal().OfEntries()));
+                ret.Add((DepthOfFieldStrength == null ? DefaultOn : !DepthOfFieldStrength.GetCrystal().CopyNothing, DepthOfFieldStrength?.GetCrystal().OfEntries()));
+                ret.Add((DepthOfFieldDistance == null ? DefaultOn : !DepthOfFieldDistance.GetCrystal().CopyNothing, DepthOfFieldDistance?.GetCrystal().OfEntries()));
+                ret.Add((DepthOfFieldRange == null ? DefaultOn : !DepthOfFieldRange.GetCrystal().CopyNothing, DepthOfFieldRange?.GetCrystal().OfEntries()));
+                ret.Add((MotionBlurStrength == null ? DefaultOn : !MotionBlurStrength.GetCrystal().CopyNothing, MotionBlurStrength?.GetCrystal().OfEntries()));
+                ret.Add((HdrEyeAdaptSpeedMult == null ? DefaultOn : !HdrEyeAdaptSpeedMult.GetCrystal().CopyNothing, HdrEyeAdaptSpeedMult?.GetCrystal().OfEntries()));
+                ret.Add((HdrEyeAdaptSpeedAdd == null ? DefaultOn : !HdrEyeAdaptSpeedAdd.GetCrystal().CopyNothing, HdrEyeAdaptSpeedAdd?.GetCrystal().OfEntries()));
+                ret.Add((HdrBlurRadiusMult == null ? DefaultOn : !HdrBlurRadiusMult.GetCrystal().CopyNothing, HdrBlurRadiusMult?.GetCrystal().OfEntries()));
+                ret.Add((HdrBlurRadiusAdd == null ? DefaultOn : !HdrBlurRadiusAdd.GetCrystal().CopyNothing, HdrBlurRadiusAdd?.GetCrystal().OfEntries()));
+                ret.Add((HdrSkinDimmerMult == null ? DefaultOn : !HdrSkinDimmerMult.GetCrystal().CopyNothing, HdrSkinDimmerMult?.GetCrystal().OfEntries()));
+                ret.Add((HdrSkinDimmerAdd == null ? DefaultOn : !HdrSkinDimmerAdd.GetCrystal().CopyNothing, HdrSkinDimmerAdd?.GetCrystal().OfEntries()));
+                ret.Add((HdrEmissiveMultMult == null ? DefaultOn : !HdrEmissiveMultMult.GetCrystal().CopyNothing, HdrEmissiveMultMult?.GetCrystal().OfEntries()));
+                ret.Add((HdrEmissiveMultAdd == null ? DefaultOn : !HdrEmissiveMultAdd.GetCrystal().CopyNothing, HdrEmissiveMultAdd?.GetCrystal().OfEntries()));
+                ret.Add((HdrTargetLumMult == null ? DefaultOn : !HdrTargetLumMult.GetCrystal().CopyNothing, HdrTargetLumMult?.GetCrystal().OfEntries()));
+                ret.Add((HdrTargetLumAdd == null ? DefaultOn : !HdrTargetLumAdd.GetCrystal().CopyNothing, HdrTargetLumAdd?.GetCrystal().OfEntries()));
+                ret.Add((HdrUpperLumClampMult == null ? DefaultOn : !HdrUpperLumClampMult.GetCrystal().CopyNothing, HdrUpperLumClampMult?.GetCrystal().OfEntries()));
+                ret.Add((HdrUpperLumClampAdd == null ? DefaultOn : !HdrUpperLumClampAdd.GetCrystal().CopyNothing, HdrUpperLumClampAdd?.GetCrystal().OfEntries()));
+                ret.Add((HdrBrightScaleMult == null ? DefaultOn : !HdrBrightScaleMult.GetCrystal().CopyNothing, HdrBrightScaleMult?.GetCrystal().OfEntries()));
+                ret.Add((HdrBrightScaleAdd == null ? DefaultOn : !HdrBrightScaleAdd.GetCrystal().CopyNothing, HdrBrightScaleAdd?.GetCrystal().OfEntries()));
+                ret.Add((HdrBrightClampMult == null ? DefaultOn : !HdrBrightClampMult.GetCrystal().CopyNothing, HdrBrightClampMult?.GetCrystal().OfEntries()));
+                ret.Add((HdrBrightClampAdd == null ? DefaultOn : !HdrBrightClampAdd.GetCrystal().CopyNothing, HdrBrightClampAdd?.GetCrystal().OfEntries()));
+                ret.Add((HdrLumRampNoTexMult == null ? DefaultOn : !HdrLumRampNoTexMult.GetCrystal().CopyNothing, HdrLumRampNoTexMult?.GetCrystal().OfEntries()));
+                ret.Add((HdrLumRampNoTexAdd == null ? DefaultOn : !HdrLumRampNoTexAdd.GetCrystal().CopyNothing, HdrLumRampNoTexAdd?.GetCrystal().OfEntries()));
+                ret.Add((HdrLumRampMinMult == null ? DefaultOn : !HdrLumRampMinMult.GetCrystal().CopyNothing, HdrLumRampMinMult?.GetCrystal().OfEntries()));
+                ret.Add((HdrLumRampMinAdd == null ? DefaultOn : !HdrLumRampMinAdd.GetCrystal().CopyNothing, HdrLumRampMinAdd?.GetCrystal().OfEntries()));
+                ret.Add((HdrLumRampMaxMult == null ? DefaultOn : !HdrLumRampMaxMult.GetCrystal().CopyNothing, HdrLumRampMaxMult?.GetCrystal().OfEntries()));
+                ret.Add((HdrLumRampMaxAdd == null ? DefaultOn : !HdrLumRampMaxAdd.GetCrystal().CopyNothing, HdrLumRampMaxAdd?.GetCrystal().OfEntries()));
+                ret.Add((HdrSunlightDimmerMult == null ? DefaultOn : !HdrSunlightDimmerMult.GetCrystal().CopyNothing, HdrSunlightDimmerMult?.GetCrystal().OfEntries()));
+                ret.Add((HdrSunlightDimmerAdd == null ? DefaultOn : !HdrSunlightDimmerAdd.GetCrystal().CopyNothing, HdrSunlightDimmerAdd?.GetCrystal().OfEntries()));
+                ret.Add((HdrGrassDimmerMult == null ? DefaultOn : !HdrGrassDimmerMult.GetCrystal().CopyNothing, HdrGrassDimmerMult?.GetCrystal().OfEntries()));
+                ret.Add((HdrGrassDimmerAdd == null ? DefaultOn : !HdrGrassDimmerAdd.GetCrystal().CopyNothing, HdrGrassDimmerAdd?.GetCrystal().OfEntries()));
+                ret.Add((HdrTreeDimmerMult == null ? DefaultOn : !HdrTreeDimmerMult.GetCrystal().CopyNothing, HdrTreeDimmerMult?.GetCrystal().OfEntries()));
+                ret.Add((HdrTreeDimmerAdd == null ? DefaultOn : !HdrTreeDimmerAdd.GetCrystal().CopyNothing, HdrTreeDimmerAdd?.GetCrystal().OfEntries()));
+                ret.Add((BloomBlurRadiusMult == null ? DefaultOn : !BloomBlurRadiusMult.GetCrystal().CopyNothing, BloomBlurRadiusMult?.GetCrystal().OfEntries()));
+                ret.Add((BloomBlurRadiusAdd == null ? DefaultOn : !BloomBlurRadiusAdd.GetCrystal().CopyNothing, BloomBlurRadiusAdd?.GetCrystal().OfEntries()));
+                ret.Add((BloomAlphaMultInteriorMult == null ? DefaultOn : !BloomAlphaMultInteriorMult.GetCrystal().CopyNothing, BloomAlphaMultInteriorMult?.GetCrystal().OfEntries()));
+                ret.Add((BloomAlphaMultInteriorAdd == null ? DefaultOn : !BloomAlphaMultInteriorAdd.GetCrystal().CopyNothing, BloomAlphaMultInteriorAdd?.GetCrystal().OfEntries()));
+                ret.Add((BloomAlphaMultExteriorMult == null ? DefaultOn : !BloomAlphaMultExteriorMult.GetCrystal().CopyNothing, BloomAlphaMultExteriorMult?.GetCrystal().OfEntries()));
+                ret.Add((BloomAlphaMultExteriorAdd == null ? DefaultOn : !BloomAlphaMultExteriorAdd.GetCrystal().CopyNothing, BloomAlphaMultExteriorAdd?.GetCrystal().OfEntries()));
+                ret.Add((CinematicSaturationMult == null ? DefaultOn : !CinematicSaturationMult.GetCrystal().CopyNothing, CinematicSaturationMult?.GetCrystal().OfEntries()));
+                ret.Add((CinematicSaturationAdd == null ? DefaultOn : !CinematicSaturationAdd.GetCrystal().CopyNothing, CinematicSaturationAdd?.GetCrystal().OfEntries()));
+                ret.Add((CinematicContrastMult == null ? DefaultOn : !CinematicContrastMult.GetCrystal().CopyNothing, CinematicContrastMult?.GetCrystal().OfEntries()));
+                ret.Add((CinematicContrastAdd == null ? DefaultOn : !CinematicContrastAdd.GetCrystal().CopyNothing, CinematicContrastAdd?.GetCrystal().OfEntries()));
+                ret.Add((CinematicContrastAvgLumMult == null ? DefaultOn : !CinematicContrastAvgLumMult.GetCrystal().CopyNothing, CinematicContrastAvgLumMult?.GetCrystal().OfEntries()));
+                ret.Add((CinematicContrastAvgLumAdd == null ? DefaultOn : !CinematicContrastAvgLumAdd.GetCrystal().CopyNothing, CinematicContrastAvgLumAdd?.GetCrystal().OfEntries()));
+                ret.Add((CinematicBrightnessMult == null ? DefaultOn : !CinematicBrightnessMult.GetCrystal().CopyNothing, CinematicBrightnessMult?.GetCrystal().OfEntries()));
+                ret.Add((CinematicBrightnessAdd == null ? DefaultOn : !CinematicBrightnessAdd.GetCrystal().CopyNothing, CinematicBrightnessAdd?.GetCrystal().OfEntries()));
                 ret.Add((SoundIntro, null));
                 ret.Add((SoundOutro, null));
                 ret.Add((DNAMDataTypeState, null));
@@ -9527,6 +9527,30 @@ namespace Mutagen.Bethesda.Fallout3
         
         #endregion
         
+        public override Fallout3MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IFallout3MajorRecordGetter item,
+            IFallout3MajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IImageSpaceAdapterGetter ownRhs) return GetEqualsMask((IImageSpaceAdapterGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new ImageSpaceAdapter.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IImageSpaceAdapterGetter ownRhs) return GetEqualsMask((IImageSpaceAdapterGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new ImageSpaceAdapter.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -9557,6 +9581,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(

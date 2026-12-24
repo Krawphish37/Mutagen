@@ -962,6 +962,18 @@ namespace Mutagen.Bethesda.Oblivion
             yield break;
         }
         
+        public override SoundData.Mask<bool> GetEqualsMaskByClass(
+            ISoundDataInternalGetter item,
+            ISoundDataInternalGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ISoundDataExtendedInternalGetter ownRhs) return GetEqualsMask((ISoundDataExtendedInternalGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new SoundDataExtended.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -992,6 +1004,7 @@ namespace Mutagen.Bethesda.Oblivion
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (ISoundData)item,
                 (ISoundDataGetter)rhs,

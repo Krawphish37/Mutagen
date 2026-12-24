@@ -1650,7 +1650,7 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.ActorEffect.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1667,7 +1667,7 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.Keywords.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1678,8 +1678,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.Properties.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1690,7 +1690,7 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.AttachParentSlots.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1745,7 +1745,7 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.MovementTypeNames.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1764,8 +1764,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.Attacks.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1805,8 +1805,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.MovementDataOverrides.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1818,8 +1818,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.EquipmentSlots.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1847,8 +1847,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.Subgraphs.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1861,8 +1861,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.MorphValues.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -4479,7 +4479,7 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((Skin, null));
                 ret.Add((BipedBodyTemplate != null ? BipedBodyTemplate.OnOverall : DefaultOn, BipedBodyTemplate?.GetCrystal()));
                 ret.Add((Keywords, null));
-                ret.Add((Properties == null ? DefaultOn : !Properties.GetCrystal().CopyNothing, Properties?.GetCrystal()));
+                ret.Add((Properties == null ? DefaultOn : !Properties.GetCrystal().CopyNothing, Properties?.GetCrystal().OfEntries()));
                 ret.Add((AttachParentSlots, null));
                 ret.Add(GenderedItem.GetCrystal(Height, DefaultOn));
                 ret.Add(GenderedItem.GetCrystalMask(DefaultWeight, DefaultOn, m => m.OnOverall));
@@ -4528,7 +4528,7 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((FacegenMainClamp, null));
                 ret.Add((FacegenFaceClamp, null));
                 ret.Add((AttackRace, null));
-                ret.Add((Attacks == null ? DefaultOn : !Attacks.GetCrystal().CopyNothing, Attacks?.GetCrystal()));
+                ret.Add((Attacks == null ? DefaultOn : !Attacks.GetCrystal().CopyNothing, Attacks?.GetCrystal().OfEntries()));
                 ret.Add(GenderedItem.GetCrystalMask(BodyData, DefaultOn, m => m.OnOverall));
                 ret.Add((BodyPartData, null));
                 ret.Add(GenderedItem.GetCrystalMask(BehaviorGraph, DefaultOn, m => m.OnOverall));
@@ -4539,10 +4539,10 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((CollarTextureSet, null));
                 ret.Add((SoundOpenCorpse, null));
                 ret.Add((SoundCloseCorpse, null));
-                ret.Add((BipedObjects != null || DefaultOn, BipedObjects?.GetCrystal()));
-                ret.Add((MovementDataOverrides == null ? DefaultOn : !MovementDataOverrides.GetCrystal().CopyNothing, MovementDataOverrides?.GetCrystal()));
+                ret.Add((BipedObjects == null ? DefaultOn : !BipedObjects.GetCrystal().CopyNothing, BipedObjects?.GetCrystal()));
+                ret.Add((MovementDataOverrides == null ? DefaultOn : !MovementDataOverrides.GetCrystal().CopyNothing, MovementDataOverrides?.GetCrystal().OfEntries()));
                 ret.Add((EquipmentFlags, null));
-                ret.Add((EquipmentSlots == null ? DefaultOn : !EquipmentSlots.GetCrystal().CopyNothing, EquipmentSlots?.GetCrystal()));
+                ret.Add((EquipmentSlots == null ? DefaultOn : !EquipmentSlots.GetCrystal().CopyNothing, EquipmentSlots?.GetCrystal().OfEntries()));
                 ret.Add((UnarmedWeapon, null));
                 ret.Add((FaceFxPhonemes != null ? FaceFxPhonemes.OnOverall : DefaultOn, FaceFxPhonemes?.GetCrystal()));
                 ret.Add((BaseMovementDefault, null));
@@ -4554,10 +4554,10 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((ArmorRace, null));
                 ret.Add((SubgraphTemplateRace, null));
                 ret.Add((SubgraphAdditiveRace, null));
-                ret.Add((Subgraphs == null ? DefaultOn : !Subgraphs.GetCrystal().CopyNothing, Subgraphs?.GetCrystal()));
+                ret.Add((Subgraphs == null ? DefaultOn : !Subgraphs.GetCrystal().CopyNothing, Subgraphs?.GetCrystal().OfEntries()));
                 ret.Add((IdleChatterTimeMin, null));
                 ret.Add((IdleChatterTimeMax, null));
-                ret.Add((MorphValues == null ? DefaultOn : !MorphValues.GetCrystal().CopyNothing, MorphValues?.GetCrystal()));
+                ret.Add((MorphValues == null ? DefaultOn : !MorphValues.GetCrystal().CopyNothing, MorphValues?.GetCrystal().OfEntries()));
                 ret.Add((MorphValuesLastIndex, null));
                 ret.Add((HairColorLookupTexture, null));
                 ret.Add((HairColorExtendedLookupTexture, null));
@@ -5416,15 +5416,13 @@ namespace Mutagen.Bethesda.Fallout4
             item.Keywords = null;
             item.Properties = null;
             item.AttachParentSlots = null;
-            item.Height.Male = default(Single);
-            item.Height.Female = default(Single);
-            item.DefaultWeight.Male.Clear();
-            item.DefaultWeight.Female.Clear();
+            HeightCustomClear(item);
+            DefaultWeightCustomClear(item);
             item.Flags = default(Race.Flag);
             item.AccelerationRate = Race.AccelerationRateDefault;
             item.DecelerationRate = Race.DecelerationRateDefault;
             item.Size = default(Size);
-            item.Unknown = new byte[8];
+            UnknownCustomClear(item);
             item.InjuredHealthPercent = default(Single);
             item.ShieldBipedObject = Race.ShieldBipedObjectDefault;
             item.BeardBipedObject = Race.BeardBipedObjectDefault;
@@ -5479,7 +5477,7 @@ namespace Mutagen.Bethesda.Fallout4
             item.CollarTextureSet.Clear();
             item.SoundOpenCorpse.Clear();
             item.SoundCloseCorpse.Clear();
-            item.BipedObjects.Clear();
+            BipedObjectsCustomClear(item);
             item.MovementDataOverrides.Clear();
             item.EquipmentFlags = default;
             item.EquipmentSlots.Clear();
@@ -5769,7 +5767,7 @@ namespace Mutagen.Bethesda.Fallout4
             ret.SkeletalModel = GenderedItem.EqualityMaskHelper(
                 lhs: item.SkeletalModel,
                 rhs: rhs.SkeletalModel,
-                maskGetter: (l, r, i) => EqualsMaskHelper.EqualsHelper(l, r, (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl), i),
+                maskGetter: (l, r, i) => MutagenEqualsMaskHelper.EqualsHelper(l, r, (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl), i),
                 include: include);
             ret.MovementTypeNames = item.MovementTypeNames.CollectionEqualsHelper(
                 rhs.MovementTypeNames,
@@ -7323,6 +7321,30 @@ namespace Mutagen.Bethesda.Fallout4
         
         #endregion
         
+        public override Fallout4MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IFallout4MajorRecordGetter item,
+            IFallout4MajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IRaceGetter ownRhs) return GetEqualsMask((IRaceGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Race.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IRaceGetter ownRhs) return GetEqualsMask((IRaceGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Race.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -7353,6 +7375,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -7429,7 +7452,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)Race_FieldIndex.BipedBodyTemplate);
                 try
                 {
-                    if(rhs.BipedBodyTemplate is {} rhsBipedBodyTemplate)
+                    if (!deepCopy && copyMask.TakesPart((int)Race_FieldIndex.BipedBodyTemplate, out var BipedBodyTemplateMask) && item.BipedBodyTemplate is {} itemBipedBodyTemplate)
+                    {
+                        itemBipedBodyTemplate.DeepCopyIn(rhs.BipedBodyTemplate ?? new BipedBodyTemplate(), errorMask, BipedBodyTemplateMask);
+                    }
+                    else if(rhs.BipedBodyTemplate is {} rhsBipedBodyTemplate)
                     {
                         item.BipedBodyTemplate = rhsBipedBodyTemplate.DeepCopy(
                             errorMask: errorMask,
@@ -7552,14 +7579,28 @@ namespace Mutagen.Bethesda.Fallout4
                 var DefaultWeightCrystal = copyMask?.GetSubCrystal((int)Race_FieldIndex.DefaultWeight);
                 item.DefaultWeight = new GenderedItem<RaceWeight>(
                     male: (DefaultWeightCrystal?.GetShouldTranslate(0) ?? true)
-                        ? rhs.DefaultWeight.Male.DeepCopy(
-                            errorMask: errorMask,
-                            DefaultWeightCrystal?.GetSubCrystal(0))
+                        ? GenderedItem.CopyPart(
+                            item.DefaultWeight.Male,
+                            rhs.DefaultWeight.Male,
+                            DefaultWeightCrystal,
+                            MaleFemaleGender.Male,
+                            errorMask,
+                            static (l, r, e, m) => l.DeepCopyIn(r ?? new RaceWeight(), e, m))
+                            ?? rhs.DefaultWeight.Male.DeepCopy(
+                                errorMask: errorMask,
+                                DefaultWeightCrystal?.GetSubCrystal(0))
                         : item.DefaultWeight.Male,
                     female: (DefaultWeightCrystal?.GetShouldTranslate(1) ?? true)
-                        ? rhs.DefaultWeight.Female.DeepCopy(
-                            errorMask: errorMask,
-                            DefaultWeightCrystal?.GetSubCrystal(1))
+                        ? GenderedItem.CopyPart(
+                            item.DefaultWeight.Female,
+                            rhs.DefaultWeight.Female,
+                            DefaultWeightCrystal,
+                            MaleFemaleGender.Female,
+                            errorMask,
+                            static (l, r, e, m) => l.DeepCopyIn(r ?? new RaceWeight(), e, m))
+                            ?? rhs.DefaultWeight.Female.DeepCopy(
+                                errorMask: errorMask,
+                                DefaultWeightCrystal?.GetSubCrystal(1))
                         : item.DefaultWeight.Female);
             }
             if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.Flags) ?? true))
@@ -7717,20 +7758,36 @@ namespace Mutagen.Bethesda.Fallout4
                 {
                     item.SkeletalModel = GenderedItem.CopyAbsent(
                         item.SkeletalModel,
-                        SkeletalModelCrystal);
+                        SkeletalModelCrystal,
+                        errorMask: errorMask,
+                        copyPart: static (l, e, m) => l!.DeepCopyIn(new SimpleModel(), e, m));
                 }
                 else
                 {
                     item.SkeletalModel = new GenderedItem<SimpleModel?>(
                         male: (SkeletalModelCrystal?.GetShouldTranslate(0) ?? true)
-                            ? rhsSkeletalModelitem.Male?.DeepCopy(
-                                errorMask: errorMask,
-                                SkeletalModelCrystal?.GetSubCrystal(0))
+                            ? GenderedItem.CopyPart(
+                                item.SkeletalModel?.Male,
+                                rhsSkeletalModelitem.Male,
+                                SkeletalModelCrystal,
+                                MaleFemaleGender.Male,
+                                errorMask,
+                                static (l, r, e, m) => l.DeepCopyIn(r ?? new SimpleModel(), e, m))
+                                ?? rhsSkeletalModelitem.Male?.DeepCopy(
+                                    errorMask: errorMask,
+                                    SkeletalModelCrystal?.GetSubCrystal(0))
                             : item.SkeletalModel?.Male,
                         female: (SkeletalModelCrystal?.GetShouldTranslate(1) ?? true)
-                            ? rhsSkeletalModelitem.Female?.DeepCopy(
-                                errorMask: errorMask,
-                                SkeletalModelCrystal?.GetSubCrystal(1))
+                            ? GenderedItem.CopyPart(
+                                item.SkeletalModel?.Female,
+                                rhsSkeletalModelitem.Female,
+                                SkeletalModelCrystal,
+                                MaleFemaleGender.Female,
+                                errorMask,
+                                static (l, r, e, m) => l.DeepCopyIn(r ?? new SimpleModel(), e, m))
+                                ?? rhsSkeletalModelitem.Female?.DeepCopy(
+                                    errorMask: errorMask,
+                                    SkeletalModelCrystal?.GetSubCrystal(1))
                             : item.SkeletalModel?.Female);
                 }
             }
@@ -7828,14 +7885,28 @@ namespace Mutagen.Bethesda.Fallout4
                 var BodyDataCrystal = copyMask?.GetSubCrystal((int)Race_FieldIndex.BodyData);
                 item.BodyData = new GenderedItem<BodyData?>(
                     male: (BodyDataCrystal?.GetShouldTranslate(0) ?? true)
-                        ? rhs.BodyData.Male?.DeepCopy(
-                            errorMask: errorMask,
-                            BodyDataCrystal?.GetSubCrystal(0))
+                        ? GenderedItem.CopyPart(
+                            item.BodyData.Male,
+                            rhs.BodyData.Male,
+                            BodyDataCrystal,
+                            MaleFemaleGender.Male,
+                            errorMask,
+                            static (l, r, e, m) => l.DeepCopyIn(r ?? new BodyData(), e, m))
+                            ?? rhs.BodyData.Male?.DeepCopy(
+                                errorMask: errorMask,
+                                BodyDataCrystal?.GetSubCrystal(0))
                         : item.BodyData.Male,
                     female: (BodyDataCrystal?.GetShouldTranslate(1) ?? true)
-                        ? rhs.BodyData.Female?.DeepCopy(
-                            errorMask: errorMask,
-                            BodyDataCrystal?.GetSubCrystal(1))
+                        ? GenderedItem.CopyPart(
+                            item.BodyData.Female,
+                            rhs.BodyData.Female,
+                            BodyDataCrystal,
+                            MaleFemaleGender.Female,
+                            errorMask,
+                            static (l, r, e, m) => l.DeepCopyIn(r ?? new BodyData(), e, m))
+                            ?? rhs.BodyData.Female?.DeepCopy(
+                                errorMask: errorMask,
+                                BodyDataCrystal?.GetSubCrystal(1))
                         : item.BodyData.Female);
             }
             if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.BodyPartData) ?? true))
@@ -7847,14 +7918,28 @@ namespace Mutagen.Bethesda.Fallout4
                 var BehaviorGraphCrystal = copyMask?.GetSubCrystal((int)Race_FieldIndex.BehaviorGraph);
                 item.BehaviorGraph = new GenderedItem<Model?>(
                     male: (BehaviorGraphCrystal?.GetShouldTranslate(0) ?? true)
-                        ? rhs.BehaviorGraph.Male?.DeepCopy(
-                            errorMask: errorMask,
-                            BehaviorGraphCrystal?.GetSubCrystal(0))
+                        ? GenderedItem.CopyPart(
+                            item.BehaviorGraph.Male,
+                            rhs.BehaviorGraph.Male,
+                            BehaviorGraphCrystal,
+                            MaleFemaleGender.Male,
+                            errorMask,
+                            static (l, r, e, m) => l.DeepCopyIn(r ?? new Model(), e, m))
+                            ?? rhs.BehaviorGraph.Male?.DeepCopy(
+                                errorMask: errorMask,
+                                BehaviorGraphCrystal?.GetSubCrystal(0))
                         : item.BehaviorGraph.Male,
                     female: (BehaviorGraphCrystal?.GetShouldTranslate(1) ?? true)
-                        ? rhs.BehaviorGraph.Female?.DeepCopy(
-                            errorMask: errorMask,
-                            BehaviorGraphCrystal?.GetSubCrystal(1))
+                        ? GenderedItem.CopyPart(
+                            item.BehaviorGraph.Female,
+                            rhs.BehaviorGraph.Female,
+                            BehaviorGraphCrystal,
+                            MaleFemaleGender.Female,
+                            errorMask,
+                            static (l, r, e, m) => l.DeepCopyIn(r ?? new Model(), e, m))
+                            ?? rhs.BehaviorGraph.Female?.DeepCopy(
+                                errorMask: errorMask,
+                                BehaviorGraphCrystal?.GetSubCrystal(1))
                         : item.BehaviorGraph.Female);
             }
             if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.ImpactMaterialType) ?? true))
@@ -7885,17 +7970,28 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.SoundCloseCorpse.SetTo(rhs.SoundCloseCorpse.FormKeyNullable);
             }
-            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.BipedObjects) ?? true))
+            if (!deepCopy && copyMask.TakesPart((int)Race_FieldIndex.BipedObjects, out var BipedObjectsMask))
             {
-                item.BipedObjects.SetTo(
-                    rhs.BipedObjects
-                        .Select((r) =>
-                        {
-                            var value = r.Value.DeepCopy(
-                                errorMask: errorMask,
-                                default(TranslationCrystal));
-                            return new KeyValuePair<BipedObject, BipedObjectData>(r.Key, value);
-                        }));
+                foreach (var key in item.BipedObjects.Keys.Union(rhs.BipedObjects.Keys).ToArray())
+                {
+                    if (!item.BipedObjects.TryGetValue(key, out var value)) item.BipedObjects[key] = value = new BipedObjectData();
+                    value.DeepCopyIn(rhs.BipedObjects.TryGetValue(key, out var rhsValue) ? rhsValue : new BipedObjectData(), errorMask, BipedObjectsMask);
+                }
+            }
+            else
+            {
+                if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.BipedObjects) ?? true))
+                {
+                    item.BipedObjects.SetTo(
+                        rhs.BipedObjects
+                            .Select((r) =>
+                            {
+                                var value = r.Value.DeepCopy(
+                                    errorMask: errorMask,
+                                    default(TranslationCrystal));
+                                return new KeyValuePair<BipedObject, BipedObjectData>(r.Key, value);
+                            }));
+                }
             }
             if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.MovementDataOverrides) ?? true))
             {
@@ -7958,7 +8054,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)Race_FieldIndex.FaceFxPhonemes);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.FaceFxPhonemes) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)Race_FieldIndex.FaceFxPhonemes, out var FaceFxPhonemesMask))
+                    {
+                        item.FaceFxPhonemes.DeepCopyIn(rhs.FaceFxPhonemes, errorMask, FaceFxPhonemesMask);
+                    }
+                    else
                     {
                         item.FaceFxPhonemes = rhs.FaceFxPhonemes.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)Race_FieldIndex.FaceFxPhonemes),
@@ -7998,20 +8098,36 @@ namespace Mutagen.Bethesda.Fallout4
                 {
                     item.HeadData = GenderedItem.CopyAbsent(
                         item.HeadData,
-                        HeadDataCrystal);
+                        HeadDataCrystal,
+                        errorMask: errorMask,
+                        copyPart: static (l, e, m) => l!.DeepCopyIn(new HeadData(), e, m));
                 }
                 else
                 {
                     item.HeadData = new GenderedItem<HeadData?>(
                         male: (HeadDataCrystal?.GetShouldTranslate(0) ?? true)
-                            ? rhsHeadDataitem.Male?.DeepCopy(
-                                errorMask: errorMask,
-                                HeadDataCrystal?.GetSubCrystal(0))
+                            ? GenderedItem.CopyPart(
+                                item.HeadData?.Male,
+                                rhsHeadDataitem.Male,
+                                HeadDataCrystal,
+                                MaleFemaleGender.Male,
+                                errorMask,
+                                static (l, r, e, m) => l.DeepCopyIn(r ?? new HeadData(), e, m))
+                                ?? rhsHeadDataitem.Male?.DeepCopy(
+                                    errorMask: errorMask,
+                                    HeadDataCrystal?.GetSubCrystal(0))
                             : item.HeadData?.Male,
                         female: (HeadDataCrystal?.GetShouldTranslate(1) ?? true)
-                            ? rhsHeadDataitem.Female?.DeepCopy(
-                                errorMask: errorMask,
-                                HeadDataCrystal?.GetSubCrystal(1))
+                            ? GenderedItem.CopyPart(
+                                item.HeadData?.Female,
+                                rhsHeadDataitem.Female,
+                                HeadDataCrystal,
+                                MaleFemaleGender.Female,
+                                errorMask,
+                                static (l, r, e, m) => l.DeepCopyIn(r ?? new HeadData(), e, m))
+                                ?? rhsHeadDataitem.Female?.DeepCopy(
+                                    errorMask: errorMask,
+                                    HeadDataCrystal?.GetSubCrystal(1))
                             : item.HeadData?.Female);
                 }
             }
@@ -9116,7 +9232,7 @@ namespace Mutagen.Bethesda.Fallout4
                         frame: frame,
                         transl: FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 24) return null;
+                    if (frame.MetaData.FormVersion!.Value >= 109 && dataFrame.Remaining < 24) return null;
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 109)) ValuePositionRecorder.Field(dataFrame, "DefaultWeight");
                     if (frame.MetaData.FormVersion!.Value >= 109)
                     {
@@ -9157,7 +9273,7 @@ namespace Mutagen.Bethesda.Fallout4
                         reader: dataFrame,
                         length: 4);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
+                    if (frame.MetaData.FormVersion!.Value >= 124 && dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 124)) ValuePositionRecorder.Field(dataFrame, "BeardBipedObject");
                     if (frame.MetaData.FormVersion!.Value >= 124)
                     {
@@ -9255,63 +9371,63 @@ namespace Mutagen.Bethesda.Fallout4
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(dataFrame, "ExplodableImpactDataSet");
                     item.ExplodableImpactDataSet.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
+                    if (frame.MetaData.FormVersion!.Value >= 96 && dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 96)) ValuePositionRecorder.Field(dataFrame, "OnCrippleDebrisScale");
                     if (frame.MetaData.FormVersion!.Value >= 96)
                     {
                         item.OnCrippleDebrisScale = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     }
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 96)) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 1) return null;
+                    if (frame.MetaData.FormVersion!.Value >= 96 && dataFrame.Remaining < 1) return null;
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 96)) ValuePositionRecorder.Field(dataFrame, "OnCrippleDebrisCount");
                     if (frame.MetaData.FormVersion!.Value >= 96)
                     {
                         item.OnCrippleDebrisCount = dataFrame.ReadUInt8();
                     }
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 96)) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 1) return null;
+                    if (frame.MetaData.FormVersion!.Value >= 96 && dataFrame.Remaining < 1) return null;
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 96)) ValuePositionRecorder.Field(dataFrame, "OnCrippleDecalCount");
                     if (frame.MetaData.FormVersion!.Value >= 96)
                     {
                         item.OnCrippleDecalCount = dataFrame.ReadUInt8();
                     }
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 96)) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
+                    if (frame.MetaData.FormVersion!.Value >= 96 && dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 96)) ValuePositionRecorder.Field(dataFrame, "OnCrippleExplosion");
                     if (frame.MetaData.FormVersion!.Value >= 96)
                     {
                         item.OnCrippleExplosion.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     }
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 96)) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
+                    if (frame.MetaData.FormVersion!.Value >= 96 && dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 96)) ValuePositionRecorder.Field(dataFrame, "OnCrippleDebris");
                     if (frame.MetaData.FormVersion!.Value >= 96)
                     {
                         item.OnCrippleDebris.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     }
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 96)) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
+                    if (frame.MetaData.FormVersion!.Value >= 96 && dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 96)) ValuePositionRecorder.Field(dataFrame, "OnCrippleImpactDataSet");
                     if (frame.MetaData.FormVersion!.Value >= 96)
                     {
                         item.OnCrippleImpactDataSet.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     }
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 96)) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
+                    if (frame.MetaData.FormVersion!.Value >= 118 && dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 118)) ValuePositionRecorder.Field(dataFrame, "ExplodableSubsegmentExplosion");
                     if (frame.MetaData.FormVersion!.Value >= 118)
                     {
                         item.ExplodableSubsegmentExplosion.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     }
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 118)) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
+                    if (frame.MetaData.FormVersion!.Value >= 98 && dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 98)) ValuePositionRecorder.Field(dataFrame, "OrientationLimitsPitch");
                     if (frame.MetaData.FormVersion!.Value >= 98)
                     {
                         item.OrientationLimitsPitch = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame);
                     }
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 98)) ValuePositionRecorder.End(dataFrame);
-                    if (dataFrame.Remaining < 4) return null;
+                    if (frame.MetaData.FormVersion!.Value >= 98 && dataFrame.Remaining < 4) return null;
                     if (ValuePositionRecorder.On && (frame.MetaData.FormVersion!.Value >= 98)) ValuePositionRecorder.Field(dataFrame, "OrientationLimitsRoll");
                     if (frame.MetaData.FormVersion!.Value >= 98)
                     {

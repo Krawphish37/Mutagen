@@ -517,7 +517,7 @@ namespace Mutagen.Bethesda.Fallout4
             IConditionGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            return ((ConditionCommon)((IConditionGetter)item).CommonInstance()!).GetEqualsMask(
+            return ((ConditionCommon)((IConditionGetter)item).CommonInstance()!).GetEqualsMaskByClass(
                 item: item,
                 rhs: rhs,
                 include: include);
@@ -924,6 +924,14 @@ namespace Mutagen.Bethesda.Fallout4
             yield break;
         }
         
+        public virtual Condition.Mask<bool> GetEqualsMaskByClass(
+            IConditionGetter item,
+            IConditionGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            return GetEqualsMask(item, rhs, include);
+        }
+        
         #endregion
         
     }
@@ -939,6 +947,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)Condition_FieldIndex.CompareOperator) ?? true))
             {
                 item.CompareOperator = rhs.CompareOperator;

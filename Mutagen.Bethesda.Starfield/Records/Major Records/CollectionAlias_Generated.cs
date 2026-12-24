@@ -1022,6 +1022,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)CollectionAlias_FieldIndex.ID) ?? true))
             {
                 item.ID = rhs.ID;
@@ -1039,7 +1040,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)CollectionAlias_FieldIndex.ReferenceAlias);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)CollectionAlias_FieldIndex.ReferenceAlias) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)CollectionAlias_FieldIndex.ReferenceAlias, out var ReferenceAliasMask))
+                    {
+                        item.ReferenceAlias.DeepCopyIn(rhs.ReferenceAlias, errorMask, ReferenceAliasMask);
+                    }
+                    else
                     {
                         item.ReferenceAlias = rhs.ReferenceAlias.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)CollectionAlias_FieldIndex.ReferenceAlias),

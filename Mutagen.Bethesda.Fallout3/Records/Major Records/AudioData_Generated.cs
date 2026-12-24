@@ -1072,6 +1072,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)AudioData_FieldIndex.LocationName) ?? true))
             {
                 item.LocationName = rhs.LocationName;

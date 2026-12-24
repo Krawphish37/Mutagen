@@ -1038,6 +1038,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)MagicEffectSound_FieldIndex.Versioning) ?? true))
             {
                 item.Versioning = rhs.Versioning;
@@ -1051,7 +1052,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)MagicEffectSound_FieldIndex.Sound);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)MagicEffectSound_FieldIndex.Sound) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)MagicEffectSound_FieldIndex.Sound, out var SoundMask))
+                    {
+                        item.Sound.DeepCopyIn(rhs.Sound, errorMask, SoundMask);
+                    }
+                    else
                     {
                         item.Sound = rhs.Sound.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)MagicEffectSound_FieldIndex.Sound),

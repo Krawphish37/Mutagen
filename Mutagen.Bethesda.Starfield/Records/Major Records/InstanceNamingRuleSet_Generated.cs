@@ -664,6 +664,7 @@ namespace Mutagen.Bethesda.Starfield
             bool deepCopy)
             where T : struct, Enum
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)InstanceNamingRuleSet_FieldIndex.Names) ?? true))
             {
                 errorMask?.PushIndex((int)InstanceNamingRuleSet_FieldIndex.Names);
@@ -1158,8 +1159,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Names.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1399,7 +1400,7 @@ namespace Mutagen.Bethesda.Starfield
         
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((Names == null ? DefaultOn : !Names.GetCrystal().CopyNothing, Names?.GetCrystal()));
+                ret.Add((Names == null ? DefaultOn : !Names.GetCrystal().CopyNothing, Names?.GetCrystal().OfEntries()));
             }
         
             public static implicit operator TranslationMask(bool defaultOn)

@@ -1327,6 +1327,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)AttackData_FieldIndex.DamageMult) ?? true))
             {
                 item.DamageMult = rhs.DamageMult;

@@ -211,8 +211,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Fragments.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -493,7 +493,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 ret.Add((ExtraBindDataVersion, null));
                 ret.Add((Script != null ? Script.OnOverall : DefaultOn, Script?.GetCrystal()));
-                ret.Add((Fragments == null ? DefaultOn : !Fragments.GetCrystal().CopyNothing, Fragments?.GetCrystal()));
+                ret.Add((Fragments == null ? DefaultOn : !Fragments.GetCrystal().CopyNothing, Fragments?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1044,6 +1044,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)PerkScriptFragments_FieldIndex.ExtraBindDataVersion) ?? true))
             {
                 item.ExtraBindDataVersion = rhs.ExtraBindDataVersion;
@@ -1053,7 +1054,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)PerkScriptFragments_FieldIndex.Script);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)PerkScriptFragments_FieldIndex.Script) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)PerkScriptFragments_FieldIndex.Script, out var ScriptMask))
+                    {
+                        item.Script.DeepCopyIn(rhs.Script, errorMask, ScriptMask);
+                    }
+                    else
                     {
                         item.Script = rhs.Script.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)PerkScriptFragments_FieldIndex.Script),

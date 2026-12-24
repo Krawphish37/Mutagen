@@ -1169,6 +1169,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)LightBarndoors_FieldIndex.Left) ?? true))
             {
                 item.Left = rhs.Left;

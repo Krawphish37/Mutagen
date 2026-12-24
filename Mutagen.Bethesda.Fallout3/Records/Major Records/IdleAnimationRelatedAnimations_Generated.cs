@@ -913,6 +913,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)IdleAnimationRelatedAnimations_FieldIndex.Parent) ?? true))
             {
                 item.Parent.SetTo(rhs.Parent.FormKey);

@@ -1081,6 +1081,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)NpcTint_FieldIndex.TintType) ?? true))
             {
                 item.TintType = rhs.TintType;

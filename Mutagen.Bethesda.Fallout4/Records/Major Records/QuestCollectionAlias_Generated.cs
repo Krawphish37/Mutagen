@@ -178,8 +178,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.Collection.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -400,7 +400,7 @@ namespace Mutagen.Bethesda.Fallout4
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((Collection == null ? DefaultOn : !Collection.GetCrystal().CopyNothing, Collection?.GetCrystal()));
+                ret.Add((Collection == null ? DefaultOn : !Collection.GetCrystal().CopyNothing, Collection?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -923,6 +923,18 @@ namespace Mutagen.Bethesda.Fallout4
             yield break;
         }
         
+        public override AQuestAlias.Mask<bool> GetEqualsMaskByClass(
+            IAQuestAliasGetter item,
+            IAQuestAliasGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IQuestCollectionAliasGetter ownRhs) return GetEqualsMask((IQuestCollectionAliasGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new QuestCollectionAlias.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -938,6 +950,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (IAQuestAlias)item,
                 (IAQuestAliasGetter)rhs,

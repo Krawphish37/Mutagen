@@ -1028,6 +1028,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)FactionHerd_FieldIndex.SearchRadius) ?? true))
             {
                 item.SearchRadius = rhs.SearchRadius;

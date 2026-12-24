@@ -981,6 +981,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)WeatherCloudSpeeds_FieldIndex.Layer0Speed) ?? true))
             {
                 item.Layer0Speed = rhs.Layer0Speed;

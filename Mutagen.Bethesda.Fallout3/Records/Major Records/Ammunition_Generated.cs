@@ -496,7 +496,7 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.AmmoEffects.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -2234,6 +2234,30 @@ namespace Mutagen.Bethesda.Fallout3
         
         #endregion
         
+        public override Fallout3MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IFallout3MajorRecordGetter item,
+            IFallout3MajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IAmmunitionGetter ownRhs) return GetEqualsMask((IAmmunitionGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Ammunition.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IAmmunitionGetter ownRhs) return GetEqualsMask((IAmmunitionGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Ammunition.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -2264,6 +2288,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -2297,7 +2322,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)Ammunition_FieldIndex.ObjectBounds);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)Ammunition_FieldIndex.ObjectBounds) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)Ammunition_FieldIndex.ObjectBounds, out var ObjectBoundsMask))
+                    {
+                        item.ObjectBounds.DeepCopyIn(rhs.ObjectBounds, errorMask, ObjectBoundsMask);
+                    }
+                    else
                     {
                         item.ObjectBounds = rhs.ObjectBounds.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)Ammunition_FieldIndex.ObjectBounds),
@@ -2323,7 +2352,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)Ammunition_FieldIndex.Model);
                 try
                 {
-                    if(rhs.Model is {} rhsModel)
+                    if (!deepCopy && copyMask.TakesPart((int)Ammunition_FieldIndex.Model, out var ModelMask) && item.Model is {} itemModel)
+                    {
+                        itemModel.DeepCopyIn(rhs.Model ?? new Model(), errorMask, ModelMask);
+                    }
+                    else if(rhs.Model is {} rhsModel)
                     {
                         item.Model = rhsModel.DeepCopy(
                             errorMask: errorMask,
@@ -2349,7 +2382,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)Ammunition_FieldIndex.Icons);
                 try
                 {
-                    if(rhs.Icons is {} rhsIcons)
+                    if (!deepCopy && copyMask.TakesPart((int)Ammunition_FieldIndex.Icons, out var IconsMask) && item.Icons is {} itemIcons)
+                    {
+                        itemIcons.DeepCopyIn(rhs.Icons ?? new Icons(), errorMask, IconsMask);
+                    }
+                    else if(rhs.Icons is {} rhsIcons)
                     {
                         item.Icons = rhsIcons.DeepCopy(
                             errorMask: errorMask,
@@ -2379,7 +2416,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)Ammunition_FieldIndex.Destructible);
                 try
                 {
-                    if(rhs.Destructible is {} rhsDestructible)
+                    if (!deepCopy && copyMask.TakesPart((int)Ammunition_FieldIndex.Destructible, out var DestructibleMask) && item.Destructible is {} itemDestructible)
+                    {
+                        itemDestructible.DeepCopyIn(rhs.Destructible ?? new Destructible(), errorMask, DestructibleMask);
+                    }
+                    else if(rhs.Destructible is {} rhsDestructible)
                     {
                         item.Destructible = rhsDestructible.DeepCopy(
                             errorMask: errorMask,
@@ -2429,7 +2470,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)Ammunition_FieldIndex.ExtraData);
                 try
                 {
-                    if(rhs.ExtraData is {} rhsExtraData)
+                    if (!deepCopy && copyMask.TakesPart((int)Ammunition_FieldIndex.ExtraData, out var ExtraDataMask) && item.ExtraData is {} itemExtraData)
+                    {
+                        itemExtraData.DeepCopyIn(rhs.ExtraData ?? new AmmunitionExtraData(), errorMask, ExtraDataMask);
+                    }
+                    else if(rhs.ExtraData is {} rhsExtraData)
                     {
                         item.ExtraData = rhsExtraData.DeepCopy(
                             errorMask: errorMask,

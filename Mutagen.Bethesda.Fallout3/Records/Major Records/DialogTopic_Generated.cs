@@ -423,8 +423,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.AssociatedQuests.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -435,7 +435,7 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.RemovedQuests.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -451,7 +451,7 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.InfoOrderMastersOnly.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -462,7 +462,7 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.InfoOrderAllPreviousModules.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -475,8 +475,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.Responses.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1134,7 +1134,7 @@ namespace Mutagen.Bethesda.Fallout3
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((AssociatedQuests == null ? DefaultOn : !AssociatedQuests.GetCrystal().CopyNothing, AssociatedQuests?.GetCrystal()));
+                ret.Add((AssociatedQuests == null ? DefaultOn : !AssociatedQuests.GetCrystal().CopyNothing, AssociatedQuests?.GetCrystal().OfEntries()));
                 ret.Add((RemovedQuests, null));
                 ret.Add((Name, null));
                 ret.Add((Priority, null));
@@ -1145,7 +1145,7 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.Add((InfoOrderAllPreviousModules, null));
                 ret.Add((Timestamp, null));
                 ret.Add((Unknown, null));
-                ret.Add((Responses == null ? DefaultOn : !Responses.GetCrystal().CopyNothing, Responses?.GetCrystal()));
+                ret.Add((Responses == null ? DefaultOn : !Responses.GetCrystal().CopyNothing, Responses?.GetCrystal().OfEntries()));
                 ret.Add((DATADataTypeState, null));
             }
 
@@ -2868,6 +2868,30 @@ namespace Mutagen.Bethesda.Fallout3
         
         #endregion
         
+        public override Fallout3MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IFallout3MajorRecordGetter item,
+            IFallout3MajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IDialogTopicGetter ownRhs) return GetEqualsMask((IDialogTopicGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new DialogTopic.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IDialogTopicGetter ownRhs) return GetEqualsMask((IDialogTopicGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new DialogTopic.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -2898,6 +2922,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(

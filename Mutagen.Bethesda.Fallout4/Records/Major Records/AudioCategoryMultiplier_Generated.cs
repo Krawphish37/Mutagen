@@ -904,6 +904,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)AudioCategoryMultiplier_FieldIndex.Category) ?? true))
             {
                 item.Category.SetTo(rhs.Category.FormKey);

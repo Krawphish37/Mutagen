@@ -290,7 +290,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.SuspensionBoneModifiers.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1320,6 +1320,18 @@ namespace Mutagen.Bethesda.Starfield
             yield break;
         }
         
+        public override AComponent.Mask<bool> GetEqualsMaskByClass(
+            IAComponentGetter item,
+            IAComponentGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IVehicleConfigComponentGetter ownRhs) return GetEqualsMask((IVehicleConfigComponentGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new VehicleConfigComponent.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1335,6 +1347,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (IAComponent)item,
                 (IAComponentGetter)rhs,
@@ -1373,7 +1386,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)VehicleConfigComponent_FieldIndex.Config);
                 try
                 {
-                    if(rhs.Config is {} rhsConfig)
+                    if (!deepCopy && copyMask.TakesPart((int)VehicleConfigComponent_FieldIndex.Config, out var ConfigMask) && item.Config is {} itemConfig)
+                    {
+                        itemConfig.DeepCopyIn(rhs.Config ?? new VehicleConfigData(), errorMask, ConfigMask);
+                    }
+                    else if(rhs.Config is {} rhsConfig)
                     {
                         item.Config = rhsConfig.DeepCopy(
                             errorMask: errorMask,
@@ -1403,7 +1420,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)VehicleConfigComponent_FieldIndex.Weapon);
                 try
                 {
-                    if(rhs.Weapon is {} rhsWeapon)
+                    if (!deepCopy && copyMask.TakesPart((int)VehicleConfigComponent_FieldIndex.Weapon, out var WeaponMask) && item.Weapon is {} itemWeapon)
+                    {
+                        itemWeapon.DeepCopyIn(rhs.Weapon ?? new VehicleWeaponData(), errorMask, WeaponMask);
+                    }
+                    else if(rhs.Weapon is {} rhsWeapon)
                     {
                         item.Weapon = rhsWeapon.DeepCopy(
                             errorMask: errorMask,
@@ -1429,7 +1450,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)VehicleConfigComponent_FieldIndex.WWise);
                 try
                 {
-                    if(rhs.WWise is {} rhsWWise)
+                    if (!deepCopy && copyMask.TakesPart((int)VehicleConfigComponent_FieldIndex.WWise, out var WWiseMask) && item.WWise is {} itemWWise)
+                    {
+                        itemWWise.DeepCopyIn(rhs.WWise ?? new VehicleWWiseData(), errorMask, WWiseMask);
+                    }
+                    else if(rhs.WWise is {} rhsWWise)
                     {
                         item.WWise = rhsWWise.DeepCopy(
                             errorMask: errorMask,
@@ -1455,7 +1480,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)VehicleConfigComponent_FieldIndex.Material);
                 try
                 {
-                    if(rhs.Material is {} rhsMaterial)
+                    if (!deepCopy && copyMask.TakesPart((int)VehicleConfigComponent_FieldIndex.Material, out var MaterialMask) && item.Material is {} itemMaterial)
+                    {
+                        itemMaterial.DeepCopyIn(rhs.Material ?? new VehicleMaterialTable(), errorMask, MaterialMask);
+                    }
+                    else if(rhs.Material is {} rhsMaterial)
                     {
                         item.Material = rhsMaterial.DeepCopy(
                             errorMask: errorMask,

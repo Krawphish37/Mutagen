@@ -1421,12 +1421,17 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)WeatherColors_FieldIndex.SkyUpper) ?? true))
             {
                 errorMask?.PushIndex((int)WeatherColors_FieldIndex.SkyUpper);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)WeatherColors_FieldIndex.SkyUpper) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)WeatherColors_FieldIndex.SkyUpper, out var SkyUpperMask))
+                    {
+                        item.SkyUpper.DeepCopyIn(rhs.SkyUpper, errorMask, SkyUpperMask);
+                    }
+                    else
                     {
                         item.SkyUpper = rhs.SkyUpper.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)WeatherColors_FieldIndex.SkyUpper),
@@ -1448,7 +1453,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)WeatherColors_FieldIndex.Fog);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)WeatherColors_FieldIndex.Fog) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)WeatherColors_FieldIndex.Fog, out var FogMask))
+                    {
+                        item.Fog.DeepCopyIn(rhs.Fog, errorMask, FogMask);
+                    }
+                    else
                     {
                         item.Fog = rhs.Fog.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)WeatherColors_FieldIndex.Fog),
@@ -1470,7 +1479,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)WeatherColors_FieldIndex.UnusedA);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)WeatherColors_FieldIndex.UnusedA) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)WeatherColors_FieldIndex.UnusedA, out var UnusedAMask))
+                    {
+                        item.UnusedA.DeepCopyIn(rhs.UnusedA, errorMask, UnusedAMask);
+                    }
+                    else
                     {
                         item.UnusedA = rhs.UnusedA.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)WeatherColors_FieldIndex.UnusedA),
@@ -1492,7 +1505,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)WeatherColors_FieldIndex.Ambient);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)WeatherColors_FieldIndex.Ambient) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)WeatherColors_FieldIndex.Ambient, out var AmbientMask))
+                    {
+                        item.Ambient.DeepCopyIn(rhs.Ambient, errorMask, AmbientMask);
+                    }
+                    else
                     {
                         item.Ambient = rhs.Ambient.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)WeatherColors_FieldIndex.Ambient),
@@ -1514,7 +1531,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)WeatherColors_FieldIndex.Sunlight);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)WeatherColors_FieldIndex.Sunlight) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)WeatherColors_FieldIndex.Sunlight, out var SunlightMask))
+                    {
+                        item.Sunlight.DeepCopyIn(rhs.Sunlight, errorMask, SunlightMask);
+                    }
+                    else
                     {
                         item.Sunlight = rhs.Sunlight.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)WeatherColors_FieldIndex.Sunlight),
@@ -1536,7 +1557,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)WeatherColors_FieldIndex.Sun);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)WeatherColors_FieldIndex.Sun) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)WeatherColors_FieldIndex.Sun, out var SunMask))
+                    {
+                        item.Sun.DeepCopyIn(rhs.Sun, errorMask, SunMask);
+                    }
+                    else
                     {
                         item.Sun = rhs.Sun.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)WeatherColors_FieldIndex.Sun),
@@ -1558,7 +1583,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)WeatherColors_FieldIndex.Stars);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)WeatherColors_FieldIndex.Stars) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)WeatherColors_FieldIndex.Stars, out var StarsMask))
+                    {
+                        item.Stars.DeepCopyIn(rhs.Stars, errorMask, StarsMask);
+                    }
+                    else
                     {
                         item.Stars = rhs.Stars.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)WeatherColors_FieldIndex.Stars),
@@ -1580,7 +1609,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)WeatherColors_FieldIndex.SkyLower);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)WeatherColors_FieldIndex.SkyLower) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)WeatherColors_FieldIndex.SkyLower, out var SkyLowerMask))
+                    {
+                        item.SkyLower.DeepCopyIn(rhs.SkyLower, errorMask, SkyLowerMask);
+                    }
+                    else
                     {
                         item.SkyLower = rhs.SkyLower.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)WeatherColors_FieldIndex.SkyLower),
@@ -1602,7 +1635,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)WeatherColors_FieldIndex.Horizon);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)WeatherColors_FieldIndex.Horizon) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)WeatherColors_FieldIndex.Horizon, out var HorizonMask))
+                    {
+                        item.Horizon.DeepCopyIn(rhs.Horizon, errorMask, HorizonMask);
+                    }
+                    else
                     {
                         item.Horizon = rhs.Horizon.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)WeatherColors_FieldIndex.Horizon),
@@ -1624,7 +1661,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)WeatherColors_FieldIndex.UnusedB);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)WeatherColors_FieldIndex.UnusedB) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)WeatherColors_FieldIndex.UnusedB, out var UnusedBMask))
+                    {
+                        item.UnusedB.DeepCopyIn(rhs.UnusedB, errorMask, UnusedBMask);
+                    }
+                    else
                     {
                         item.UnusedB = rhs.UnusedB.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)WeatherColors_FieldIndex.UnusedB),

@@ -207,8 +207,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Scripts.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -492,7 +492,7 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 ret.Add((Version, null));
                 ret.Add((ObjectFormat, null));
-                ret.Add((Scripts == null ? DefaultOn : !Scripts.GetCrystal().CopyNothing, Scripts?.GetCrystal()));
+                ret.Add((Scripts == null ? DefaultOn : !Scripts.GetCrystal().CopyNothing, Scripts?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -596,7 +596,7 @@ namespace Mutagen.Bethesda.Skyrim
             IAVirtualMachineAdapterGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            return ((AVirtualMachineAdapterCommon)((IAVirtualMachineAdapterGetter)item).CommonInstance()!).GetEqualsMask(
+            return ((AVirtualMachineAdapterCommon)((IAVirtualMachineAdapterGetter)item).CommonInstance()!).GetEqualsMaskByClass(
                 item: item,
                 rhs: rhs,
                 include: include);
@@ -1046,6 +1046,14 @@ namespace Mutagen.Bethesda.Skyrim
             yield break;
         }
         
+        public virtual AVirtualMachineAdapter.Mask<bool> GetEqualsMaskByClass(
+            IAVirtualMachineAdapterGetter item,
+            IAVirtualMachineAdapterGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            return GetEqualsMask(item, rhs, include);
+        }
+        
         #endregion
         
     }
@@ -1061,6 +1069,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)AVirtualMachineAdapter_FieldIndex.Version) ?? true))
             {
                 item.Version = rhs.Version;

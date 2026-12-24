@@ -712,10 +712,11 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.Includes,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
-            ret.Properties = item.Properties.CollectionEqualsHelper(
+            ret.Properties = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Properties,
                 rhs.Properties,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
         }
         
         public string Print(
@@ -964,6 +965,7 @@ namespace Mutagen.Bethesda.Starfield
             bool deepCopy)
             where T : struct, Enum
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)ObjectTemplate_FieldIndex.IsEditorOnly) ?? true))
             {
                 item.IsEditorOnly = rhs.IsEditorOnly;
@@ -1697,7 +1699,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Keywords.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1710,8 +1712,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Includes.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1722,8 +1724,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Properties.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2272,8 +2274,8 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Keywords, null));
                 ret.Add((MinLevelForRanks, null));
                 ret.Add((AltLevelsPerTier, null));
-                ret.Add((Includes == null ? DefaultOn : !Includes.GetCrystal().CopyNothing, Includes?.GetCrystal()));
-                ret.Add((Properties == null ? DefaultOn : !Properties.GetCrystal().CopyNothing, Properties?.GetCrystal()));
+                ret.Add((Includes == null ? DefaultOn : !Includes.GetCrystal().CopyNothing, Includes?.GetCrystal().OfEntries()));
+                ret.Add((Properties == null ? DefaultOn : !Properties.GetCrystal().CopyNothing, Properties?.GetCrystal().OfEntries()));
             }
         
             public static implicit operator TranslationMask(bool defaultOn)

@@ -1398,7 +1398,7 @@
     <Property name="Texture" type="IFormLink&lt;ILandscapeTextureGetter&gt;" field="FormLink" nullable="false" binary="Normal" offset="0" length="4" />
     <Property name="Quadrant" type="Quadrant" field="Enum" nullable="false" binary="Normal" offset="4" length="1" />
     <Property name="Unused" type="Byte" field="UInt8" nullable="false" binary="Normal" offset="5" length="1" />
-    <Property name="LayerNumber" type="UInt16" field="UInt16" nullable="false" binary="Normal" offset="6" length="2" />
+    <Property name="LayerNumber" type="Int16" field="Int16" nullable="false" binary="Normal" offset="6" length="2" />
   </Object>
   <Object name="LeveledCreature" baseClass="Fallout3MajorRecord" objType="Record" recordTypes="LVLC">
     <Property name="ObjectBounds" type="ObjectBounds" field="Loqui" nullable="false" binary="Normal" subrecords="OBND" />

@@ -1292,7 +1292,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Keywords.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1307,8 +1307,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Clouds.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1414,7 +1414,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.NAM4.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1460,7 +1460,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.SkyStatics.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -5627,6 +5627,30 @@ namespace Mutagen.Bethesda.Starfield
         
         #endregion
         
+        public override StarfieldMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IStarfieldMajorRecordGetter item,
+            IStarfieldMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IWeatherGetter ownRhs) return GetEqualsMask((IWeatherGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Weather.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IWeatherGetter ownRhs) return GetEqualsMask((IWeatherGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Weather.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -5657,6 +5681,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -5735,23 +5760,37 @@ namespace Mutagen.Bethesda.Starfield
                     item.CLDC = default;
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)Weather_FieldIndex.Clouds) ?? true))
+            if (!deepCopy && copyMask.TakesPart((int)Weather_FieldIndex.Clouds, out var CloudsMask))
             {
-                item.Clouds.SetTo(
-                    rhs.Clouds
-                    .Select(r =>
-                    {
-                        return r.DeepCopy(
-                            errorMask: errorMask,
-                            default(TranslationCrystal));
-                    }));
+                for (int i = 0; i < item.Clouds.Length; i++)
+                {
+                    item.Clouds[i].DeepCopyIn(rhs.Clouds[i], errorMask, CloudsMask);
+                }
+            }
+            else
+            {
+                if ((copyMask?.GetShouldTranslate((int)Weather_FieldIndex.Clouds) ?? true))
+                {
+                    item.Clouds.SetTo(
+                        rhs.Clouds
+                        .Select(r =>
+                        {
+                            return r.DeepCopy(
+                                errorMask: errorMask,
+                                default(TranslationCrystal));
+                        }));
+                }
             }
             if ((copyMask?.GetShouldTranslate((int)Weather_FieldIndex.SkyUpperColor) ?? true))
             {
                 errorMask?.PushIndex((int)Weather_FieldIndex.SkyUpperColor);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)Weather_FieldIndex.SkyUpperColor) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)Weather_FieldIndex.SkyUpperColor, out var SkyUpperColorMask))
+                    {
+                        item.SkyUpperColor.DeepCopyIn(rhs.SkyUpperColor, errorMask, SkyUpperColorMask);
+                    }
+                    else
                     {
                         item.SkyUpperColor = rhs.SkyUpperColor.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)Weather_FieldIndex.SkyUpperColor),
@@ -5773,7 +5812,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Weather_FieldIndex.FogNearColor);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)Weather_FieldIndex.FogNearColor) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)Weather_FieldIndex.FogNearColor, out var FogNearColorMask))
+                    {
+                        item.FogNearColor.DeepCopyIn(rhs.FogNearColor, errorMask, FogNearColorMask);
+                    }
+                    else
                     {
                         item.FogNearColor = rhs.FogNearColor.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)Weather_FieldIndex.FogNearColor),
@@ -5795,7 +5838,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Weather_FieldIndex.UnknownColor);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)Weather_FieldIndex.UnknownColor) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)Weather_FieldIndex.UnknownColor, out var UnknownColorMask))
+                    {
+                        item.UnknownColor.DeepCopyIn(rhs.UnknownColor, errorMask, UnknownColorMask);
+                    }
+                    else
                     {
                         item.UnknownColor = rhs.UnknownColor.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)Weather_FieldIndex.UnknownColor),
@@ -5817,7 +5864,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Weather_FieldIndex.AmbientColor);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)Weather_FieldIndex.AmbientColor) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)Weather_FieldIndex.AmbientColor, out var AmbientColorMask))
+                    {
+                        item.AmbientColor.DeepCopyIn(rhs.AmbientColor, errorMask, AmbientColorMask);
+                    }
+                    else
                     {
                         item.AmbientColor = rhs.AmbientColor.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)Weather_FieldIndex.AmbientColor),
@@ -5839,7 +5890,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Weather_FieldIndex.SunlightColor);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)Weather_FieldIndex.SunlightColor) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)Weather_FieldIndex.SunlightColor, out var SunlightColorMask))
+                    {
+                        item.SunlightColor.DeepCopyIn(rhs.SunlightColor, errorMask, SunlightColorMask);
+                    }
+                    else
                     {
                         item.SunlightColor = rhs.SunlightColor.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)Weather_FieldIndex.SunlightColor),
@@ -5861,7 +5916,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Weather_FieldIndex.SunColor);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)Weather_FieldIndex.SunColor) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)Weather_FieldIndex.SunColor, out var SunColorMask))
+                    {
+                        item.SunColor.DeepCopyIn(rhs.SunColor, errorMask, SunColorMask);
+                    }
+                    else
                     {
                         item.SunColor = rhs.SunColor.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)Weather_FieldIndex.SunColor),
@@ -5883,7 +5942,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Weather_FieldIndex.StarsColor);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)Weather_FieldIndex.StarsColor) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)Weather_FieldIndex.StarsColor, out var StarsColorMask))
+                    {
+                        item.StarsColor.DeepCopyIn(rhs.StarsColor, errorMask, StarsColorMask);
+                    }
+                    else
                     {
                         item.StarsColor = rhs.StarsColor.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)Weather_FieldIndex.StarsColor),
@@ -5905,7 +5968,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Weather_FieldIndex.SkyLowerColor);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)Weather_FieldIndex.SkyLowerColor) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)Weather_FieldIndex.SkyLowerColor, out var SkyLowerColorMask))
+                    {
+                        item.SkyLowerColor.DeepCopyIn(rhs.SkyLowerColor, errorMask, SkyLowerColorMask);
+                    }
+                    else
                     {
                         item.SkyLowerColor = rhs.SkyLowerColor.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)Weather_FieldIndex.SkyLowerColor),
@@ -5927,7 +5994,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Weather_FieldIndex.HorizonColor);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)Weather_FieldIndex.HorizonColor) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)Weather_FieldIndex.HorizonColor, out var HorizonColorMask))
+                    {
+                        item.HorizonColor.DeepCopyIn(rhs.HorizonColor, errorMask, HorizonColorMask);
+                    }
+                    else
                     {
                         item.HorizonColor = rhs.HorizonColor.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)Weather_FieldIndex.HorizonColor),
@@ -5949,7 +6020,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Weather_FieldIndex.EffectLightingColor);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)Weather_FieldIndex.EffectLightingColor) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)Weather_FieldIndex.EffectLightingColor, out var EffectLightingColorMask))
+                    {
+                        item.EffectLightingColor.DeepCopyIn(rhs.EffectLightingColor, errorMask, EffectLightingColorMask);
+                    }
+                    else
                     {
                         item.EffectLightingColor = rhs.EffectLightingColor.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)Weather_FieldIndex.EffectLightingColor),
@@ -5971,7 +6046,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Weather_FieldIndex.CloudLodDiffuseColor);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)Weather_FieldIndex.CloudLodDiffuseColor) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)Weather_FieldIndex.CloudLodDiffuseColor, out var CloudLodDiffuseColorMask))
+                    {
+                        item.CloudLodDiffuseColor.DeepCopyIn(rhs.CloudLodDiffuseColor, errorMask, CloudLodDiffuseColorMask);
+                    }
+                    else
                     {
                         item.CloudLodDiffuseColor = rhs.CloudLodDiffuseColor.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)Weather_FieldIndex.CloudLodDiffuseColor),
@@ -5993,7 +6072,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Weather_FieldIndex.CloudLodAmbientColor);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)Weather_FieldIndex.CloudLodAmbientColor) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)Weather_FieldIndex.CloudLodAmbientColor, out var CloudLodAmbientColorMask))
+                    {
+                        item.CloudLodAmbientColor.DeepCopyIn(rhs.CloudLodAmbientColor, errorMask, CloudLodAmbientColorMask);
+                    }
+                    else
                     {
                         item.CloudLodAmbientColor = rhs.CloudLodAmbientColor.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)Weather_FieldIndex.CloudLodAmbientColor),
@@ -6015,7 +6098,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Weather_FieldIndex.FogFarColor);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)Weather_FieldIndex.FogFarColor) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)Weather_FieldIndex.FogFarColor, out var FogFarColorMask))
+                    {
+                        item.FogFarColor.DeepCopyIn(rhs.FogFarColor, errorMask, FogFarColorMask);
+                    }
+                    else
                     {
                         item.FogFarColor = rhs.FogFarColor.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)Weather_FieldIndex.FogFarColor),
@@ -6037,7 +6124,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Weather_FieldIndex.SkyStaticsColor);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)Weather_FieldIndex.SkyStaticsColor) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)Weather_FieldIndex.SkyStaticsColor, out var SkyStaticsColorMask))
+                    {
+                        item.SkyStaticsColor.DeepCopyIn(rhs.SkyStaticsColor, errorMask, SkyStaticsColorMask);
+                    }
+                    else
                     {
                         item.SkyStaticsColor = rhs.SkyStaticsColor.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)Weather_FieldIndex.SkyStaticsColor),
@@ -6059,7 +6150,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Weather_FieldIndex.WaterMultiplierColor);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)Weather_FieldIndex.WaterMultiplierColor) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)Weather_FieldIndex.WaterMultiplierColor, out var WaterMultiplierColorMask))
+                    {
+                        item.WaterMultiplierColor.DeepCopyIn(rhs.WaterMultiplierColor, errorMask, WaterMultiplierColorMask);
+                    }
+                    else
                     {
                         item.WaterMultiplierColor = rhs.WaterMultiplierColor.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)Weather_FieldIndex.WaterMultiplierColor),
@@ -6081,7 +6176,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Weather_FieldIndex.SunGlareColor);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)Weather_FieldIndex.SunGlareColor) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)Weather_FieldIndex.SunGlareColor, out var SunGlareColorMask))
+                    {
+                        item.SunGlareColor.DeepCopyIn(rhs.SunGlareColor, errorMask, SunGlareColorMask);
+                    }
+                    else
                     {
                         item.SunGlareColor = rhs.SunGlareColor.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)Weather_FieldIndex.SunGlareColor),
@@ -6103,7 +6202,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Weather_FieldIndex.MoonGlareColor);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)Weather_FieldIndex.MoonGlareColor) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)Weather_FieldIndex.MoonGlareColor, out var MoonGlareColorMask))
+                    {
+                        item.MoonGlareColor.DeepCopyIn(rhs.MoonGlareColor, errorMask, MoonGlareColorMask);
+                    }
+                    else
                     {
                         item.MoonGlareColor = rhs.MoonGlareColor.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)Weather_FieldIndex.MoonGlareColor),
@@ -6125,7 +6228,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Weather_FieldIndex.FogNearHigh);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)Weather_FieldIndex.FogNearHigh) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)Weather_FieldIndex.FogNearHigh, out var FogNearHighMask))
+                    {
+                        item.FogNearHigh.DeepCopyIn(rhs.FogNearHigh, errorMask, FogNearHighMask);
+                    }
+                    else
                     {
                         item.FogNearHigh = rhs.FogNearHigh.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)Weather_FieldIndex.FogNearHigh),
@@ -6147,7 +6254,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Weather_FieldIndex.FogFarHigh);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)Weather_FieldIndex.FogFarHigh) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)Weather_FieldIndex.FogFarHigh, out var FogFarHighMask))
+                    {
+                        item.FogFarHigh.DeepCopyIn(rhs.FogFarHigh, errorMask, FogFarHighMask);
+                    }
+                    else
                     {
                         item.FogFarHigh = rhs.FogFarHigh.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)Weather_FieldIndex.FogFarHigh),
@@ -6364,7 +6475,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Weather_FieldIndex.HNAM);
                 try
                 {
-                    if(rhs.HNAM is {} rhsHNAM)
+                    if (!deepCopy && copyMask.TakesPart((int)Weather_FieldIndex.HNAM, out var HNAMMask) && item.HNAM is {} itemHNAM)
+                    {
+                        itemHNAM.DeepCopyIn(rhs.HNAM ?? new WeatherHNAM(), errorMask, HNAMMask);
+                    }
+                    else if(rhs.HNAM is {} rhsHNAM)
                     {
                         item.HNAM = rhsHNAM.DeepCopy(
                             errorMask: errorMask,
@@ -6390,7 +6505,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Weather_FieldIndex.DirectionalAmbientLightingColors);
                 try
                 {
-                    if(rhs.DirectionalAmbientLightingColors is {} rhsDirectionalAmbientLightingColors)
+                    if (!deepCopy && copyMask.TakesPart((int)Weather_FieldIndex.DirectionalAmbientLightingColors, out var DirectionalAmbientLightingColorsMask) && item.DirectionalAmbientLightingColors is {} itemDirectionalAmbientLightingColors)
+                    {
+                        itemDirectionalAmbientLightingColors.DeepCopyIn(rhs.DirectionalAmbientLightingColors ?? new WeatherAmbientColorSet(), errorMask, DirectionalAmbientLightingColorsMask);
+                    }
+                    else if(rhs.DirectionalAmbientLightingColors is {} rhsDirectionalAmbientLightingColors)
                     {
                         item.DirectionalAmbientLightingColors = rhsDirectionalAmbientLightingColors.DeepCopy(
                             errorMask: errorMask,
@@ -6416,7 +6535,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Weather_FieldIndex.Aurora);
                 try
                 {
-                    if(rhs.Aurora is {} rhsAurora)
+                    if (!deepCopy && copyMask.TakesPart((int)Weather_FieldIndex.Aurora, out var AuroraMask) && item.Aurora is {} itemAurora)
+                    {
+                        itemAurora.DeepCopyIn(rhs.Aurora ?? new Model(), errorMask, AuroraMask);
+                    }
+                    else if(rhs.Aurora is {} rhsAurora)
                     {
                         item.Aurora = rhsAurora.DeepCopy(
                             errorMask: errorMask,
@@ -6446,7 +6569,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Weather_FieldIndex.Magic);
                 try
                 {
-                    if(rhs.Magic is {} rhsMagic)
+                    if (!deepCopy && copyMask.TakesPart((int)Weather_FieldIndex.Magic, out var MagicMask) && item.Magic is {} itemMagic)
+                    {
+                        itemMagic.DeepCopyIn(rhs.Magic ?? new WeatherMagic(), errorMask, MagicMask);
+                    }
+                    else if(rhs.Magic is {} rhsMagic)
                     {
                         item.Magic = rhsMagic.DeepCopy(
                             errorMask: errorMask,

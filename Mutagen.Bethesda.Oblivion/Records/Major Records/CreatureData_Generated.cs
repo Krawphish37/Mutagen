@@ -1498,6 +1498,7 @@ namespace Mutagen.Bethesda.Oblivion
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)CreatureData_FieldIndex.Type) ?? true))
             {
                 item.Type = rhs.Type;

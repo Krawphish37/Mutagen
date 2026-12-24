@@ -319,8 +319,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Conditions.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -714,7 +714,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((BTXT, null));
                 ret.Add((FLMV, null));
                 ret.Add((WED0 != null ? WED0.OnOverall : DefaultOn, WED0?.GetCrystal()));
-                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
+                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal().OfEntries()));
                 ret.Add((BIPL, null));
                 ret.Add((LVLO, null));
             }
@@ -1174,10 +1174,11 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.WED0,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.Conditions = item.Conditions.CollectionEqualsHelper(
+            ret.Conditions = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Conditions,
                 rhs.Conditions,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             ret.BIPL = item.BIPL.Equals(rhs.BIPL);
             ret.LVLO = item.LVLO == rhs.LVLO;
             base.FillEqualsMask(item, rhs, ret, include);
@@ -1425,6 +1426,18 @@ namespace Mutagen.Bethesda.Starfield
             yield break;
         }
         
+        public override ASceneAction.Mask<bool> GetEqualsMaskByClass(
+            IASceneActionGetter item,
+            IASceneActionGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IFxSceneActionGetter ownRhs) return GetEqualsMask((IFxSceneActionGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new FxSceneAction.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1440,6 +1453,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (IASceneAction)item,
                 (IASceneActionGetter)rhs,
@@ -1471,7 +1485,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)FxSceneAction_FieldIndex.WED0);
                 try
                 {
-                    if(rhs.WED0 is {} rhsWED0)
+                    if (!deepCopy && copyMask.TakesPart((int)FxSceneAction_FieldIndex.WED0, out var WED0Mask) && item.WED0 is {} itemWED0)
+                    {
+                        itemWED0.DeepCopyIn(rhs.WED0 ?? new SoundReference(), errorMask, WED0Mask);
+                    }
+                    else if(rhs.WED0 is {} rhsWED0)
                     {
                         item.WED0 = rhsWED0.DeepCopy(
                             errorMask: errorMask,

@@ -756,8 +756,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.LargeReferences.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -828,8 +828,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.SubCells.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1765,7 +1765,7 @@ namespace Mutagen.Bethesda.Fallout4
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((LargeReferences == null ? DefaultOn : !LargeReferences.GetCrystal().CopyNothing, LargeReferences?.GetCrystal()));
+                ret.Add((LargeReferences == null ? DefaultOn : !LargeReferences.GetCrystal().CopyNothing, LargeReferences?.GetCrystal().OfEntries()));
                 ret.Add((MaxHeight != null ? MaxHeight.OnOverall : DefaultOn, MaxHeight?.GetCrystal()));
                 ret.Add((Name, null));
                 ret.Add((FixedDimensionsCenterCell, null));
@@ -1798,7 +1798,7 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((TopCell != null ? TopCell.OnOverall : DefaultOn, TopCell?.GetCrystal()));
                 ret.Add((SubCellsTimestamp, null));
                 ret.Add((SubCellsUnknown, null));
-                ret.Add((SubCells == null ? DefaultOn : !SubCells.GetCrystal().CopyNothing, SubCells?.GetCrystal()));
+                ret.Add((SubCells == null ? DefaultOn : !SubCells.GetCrystal().CopyNothing, SubCells?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -4797,6 +4797,30 @@ namespace Mutagen.Bethesda.Fallout4
         
         #endregion
         
+        public override Fallout4MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IFallout4MajorRecordGetter item,
+            IFallout4MajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IWorldspaceGetter ownRhs) return GetEqualsMask((IWorldspaceGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Worldspace.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IWorldspaceGetter ownRhs) return GetEqualsMask((IWorldspaceGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Worldspace.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -4827,6 +4851,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -4884,7 +4909,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)Worldspace_FieldIndex.MaxHeight);
                 try
                 {
-                    if(rhs.MaxHeight is {} rhsMaxHeight)
+                    if (!deepCopy && copyMask.TakesPart((int)Worldspace_FieldIndex.MaxHeight, out var MaxHeightMask) && item.MaxHeight is {} itemMaxHeight)
+                    {
+                        itemMaxHeight.DeepCopyIn(rhs.MaxHeight ?? new WorldspaceMaxHeight(), errorMask, MaxHeightMask);
+                    }
+                    else if(rhs.MaxHeight is {} rhsMaxHeight)
                     {
                         item.MaxHeight = rhsMaxHeight.DeepCopy(
                             errorMask: errorMask,
@@ -4930,7 +4959,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)Worldspace_FieldIndex.Parent);
                 try
                 {
-                    if(rhs.Parent is {} rhsParent)
+                    if (!deepCopy && copyMask.TakesPart((int)Worldspace_FieldIndex.Parent, out var ParentMask) && item.Parent is {} itemParent)
+                    {
+                        itemParent.DeepCopyIn(rhs.Parent ?? new WorldspaceParent(), errorMask, ParentMask);
+                    }
+                    else if(rhs.Parent is {} rhsParent)
                     {
                         item.Parent = rhsParent.DeepCopy(
                             errorMask: errorMask,
@@ -4972,7 +5005,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)Worldspace_FieldIndex.LandDefaults);
                 try
                 {
-                    if(rhs.LandDefaults is {} rhsLandDefaults)
+                    if (!deepCopy && copyMask.TakesPart((int)Worldspace_FieldIndex.LandDefaults, out var LandDefaultsMask) && item.LandDefaults is {} itemLandDefaults)
+                    {
+                        itemLandDefaults.DeepCopyIn(rhs.LandDefaults ?? new WorldspaceLandDefaults(), errorMask, LandDefaultsMask);
+                    }
+                    else if(rhs.LandDefaults is {} rhsLandDefaults)
                     {
                         item.LandDefaults = rhsLandDefaults.DeepCopy(
                             errorMask: errorMask,
@@ -5002,7 +5039,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)Worldspace_FieldIndex.CloudModel);
                 try
                 {
-                    if(rhs.CloudModel is {} rhsCloudModel)
+                    if (!deepCopy && copyMask.TakesPart((int)Worldspace_FieldIndex.CloudModel, out var CloudModelMask) && item.CloudModel is {} itemCloudModel)
+                    {
+                        itemCloudModel.DeepCopyIn(rhs.CloudModel ?? new Model(), errorMask, CloudModelMask);
+                    }
+                    else if(rhs.CloudModel is {} rhsCloudModel)
                     {
                         item.CloudModel = rhsCloudModel.DeepCopy(
                             errorMask: errorMask,
@@ -5028,7 +5069,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)Worldspace_FieldIndex.MapData);
                 try
                 {
-                    if(rhs.MapData is {} rhsMapData)
+                    if (!deepCopy && copyMask.TakesPart((int)Worldspace_FieldIndex.MapData, out var MapDataMask) && item.MapData is {} itemMapData)
+                    {
+                        itemMapData.DeepCopyIn(rhs.MapData ?? new WorldspaceMap(), errorMask, MapDataMask);
+                    }
+                    else if(rhs.MapData is {} rhsMapData)
                     {
                         item.MapData = rhsMapData.DeepCopy(
                             errorMask: errorMask,
@@ -5098,7 +5143,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)Worldspace_FieldIndex.DefaultLevelData);
                 try
                 {
-                    if(rhs.DefaultLevelData is {} rhsDefaultLevelData)
+                    if (!deepCopy && copyMask.TakesPart((int)Worldspace_FieldIndex.DefaultLevelData, out var DefaultLevelDataMask) && item.DefaultLevelData is {} itemDefaultLevelData)
+                    {
+                        itemDefaultLevelData.DeepCopyIn(rhs.DefaultLevelData ?? new WorldDefaultLevelData(), errorMask, DefaultLevelDataMask);
+                    }
+                    else if(rhs.DefaultLevelData is {} rhsDefaultLevelData)
                     {
                         item.DefaultLevelData = rhsDefaultLevelData.DeepCopy(
                             errorMask: errorMask,
@@ -5146,7 +5195,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)Worldspace_FieldIndex.TopCell);
                 try
                 {
-                    if(rhs.TopCell is {} rhsTopCell)
+                    if (!deepCopy && copyMask.TakesPart((int)Worldspace_FieldIndex.TopCell, out var TopCellMask) && item.TopCell is {} itemTopCell)
+                    {
+                        itemTopCell.DeepCopyIn(rhs.TopCell ?? PartialCopy.Emptied((Cell)itemTopCell.DeepCopy()), errorMask, TopCellMask);
+                    }
+                    else if(rhs.TopCell is {} rhsTopCell)
                     {
                         item.TopCell = (Cell)rhsTopCell.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)Worldspace_FieldIndex.TopCell),

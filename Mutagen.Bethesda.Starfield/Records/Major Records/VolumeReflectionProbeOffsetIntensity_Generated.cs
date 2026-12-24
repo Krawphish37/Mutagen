@@ -981,6 +981,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)VolumeReflectionProbeOffsetIntensity_FieldIndex.Float1) ?? true))
             {
                 item.Float1 = rhs.Float1;

@@ -515,8 +515,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.Relations.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -539,8 +539,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.Ranks.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -563,8 +563,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.Conditions.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1178,7 +1178,7 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 base.GetCrystal(ret);
                 ret.Add((Name, null));
-                ret.Add((Relations == null ? DefaultOn : !Relations.GetCrystal().CopyNothing, Relations?.GetCrystal()));
+                ret.Add((Relations == null ? DefaultOn : !Relations.GetCrystal().CopyNothing, Relations?.GetCrystal().OfEntries()));
                 ret.Add((Flags, null));
                 ret.Add((ExteriorJailMarker, null));
                 ret.Add((FollowerWaitMarker, null));
@@ -1187,12 +1187,12 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((SharedCrimeFactionList, null));
                 ret.Add((JailOutfit, null));
                 ret.Add((CrimeValues != null ? CrimeValues.OnOverall : DefaultOn, CrimeValues?.GetCrystal()));
-                ret.Add((Ranks == null ? DefaultOn : !Ranks.GetCrystal().CopyNothing, Ranks?.GetCrystal()));
+                ret.Add((Ranks == null ? DefaultOn : !Ranks.GetCrystal().CopyNothing, Ranks?.GetCrystal().OfEntries()));
                 ret.Add((VendorBuySellList, null));
                 ret.Add((MerchantContainer, null));
                 ret.Add((VendorValues != null ? VendorValues.OnOverall : DefaultOn, VendorValues?.GetCrystal()));
                 ret.Add((VendorLocation != null ? VendorLocation.OnOverall : DefaultOn, VendorLocation?.GetCrystal()));
-                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
+                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1893,10 +1893,11 @@ namespace Mutagen.Bethesda.Fallout4
                 rhs.VendorLocation,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.Conditions = item.Conditions.CollectionEqualsHelper(
+            ret.Conditions = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Conditions,
                 rhs.Conditions,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -2382,6 +2383,30 @@ namespace Mutagen.Bethesda.Fallout4
         
         #endregion
         
+        public override Fallout4MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IFallout4MajorRecordGetter item,
+            IFallout4MajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IFactionGetter ownRhs) return GetEqualsMask((IFactionGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Faction.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IFactionGetter ownRhs) return GetEqualsMask((IFactionGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Faction.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -2412,6 +2437,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -2501,7 +2527,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)Faction_FieldIndex.CrimeValues);
                 try
                 {
-                    if(rhs.CrimeValues is {} rhsCrimeValues)
+                    if (!deepCopy && copyMask.TakesPart((int)Faction_FieldIndex.CrimeValues, out var CrimeValuesMask) && item.CrimeValues is {} itemCrimeValues)
+                    {
+                        itemCrimeValues.DeepCopyIn(rhs.CrimeValues ?? new CrimeValues(), errorMask, CrimeValuesMask);
+                    }
+                    else if(rhs.CrimeValues is {} rhsCrimeValues)
                     {
                         item.CrimeValues = rhsCrimeValues.DeepCopy(
                             errorMask: errorMask,
@@ -2559,7 +2589,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)Faction_FieldIndex.VendorValues);
                 try
                 {
-                    if(rhs.VendorValues is {} rhsVendorValues)
+                    if (!deepCopy && copyMask.TakesPart((int)Faction_FieldIndex.VendorValues, out var VendorValuesMask) && item.VendorValues is {} itemVendorValues)
+                    {
+                        itemVendorValues.DeepCopyIn(rhs.VendorValues ?? new VendorValues(), errorMask, VendorValuesMask);
+                    }
+                    else if(rhs.VendorValues is {} rhsVendorValues)
                     {
                         item.VendorValues = rhsVendorValues.DeepCopy(
                             errorMask: errorMask,
@@ -2585,7 +2619,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)Faction_FieldIndex.VendorLocation);
                 try
                 {
-                    if(rhs.VendorLocation is {} rhsVendorLocation)
+                    if (!deepCopy && copyMask.TakesPart((int)Faction_FieldIndex.VendorLocation, out var VendorLocationMask) && item.VendorLocation is {} itemVendorLocation)
+                    {
+                        itemVendorLocation.DeepCopyIn(rhs.VendorLocation ?? new LocationTargetRadius(), errorMask, VendorLocationMask);
+                    }
+                    else if(rhs.VendorLocation is {} rhsVendorLocation)
                     {
                         item.VendorLocation = rhsVendorLocation.DeepCopy(
                             errorMask: errorMask,

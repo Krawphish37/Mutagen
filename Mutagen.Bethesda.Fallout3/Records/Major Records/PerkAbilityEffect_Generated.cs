@@ -869,6 +869,18 @@ namespace Mutagen.Bethesda.Fallout3
             yield break;
         }
         
+        public override APerkEffect.Mask<bool> GetEqualsMaskByClass(
+            IAPerkEffectGetter item,
+            IAPerkEffectGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IPerkAbilityEffectGetter ownRhs) return GetEqualsMask((IPerkAbilityEffectGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new PerkAbilityEffect.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -884,6 +896,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (IAPerkEffect)item,
                 (IAPerkEffectGetter)rhs,

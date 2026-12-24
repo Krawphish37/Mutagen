@@ -1216,6 +1216,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)RagdollPoseMatchingData_FieldIndex.MatchBone1) ?? true))
             {
                 item.MatchBone1 = rhs.MatchBone1;

@@ -981,6 +981,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)NpcFaceParts_FieldIndex.Nose) ?? true))
             {
                 item.Nose = rhs.Nose;

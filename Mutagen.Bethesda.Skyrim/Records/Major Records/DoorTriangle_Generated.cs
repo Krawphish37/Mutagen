@@ -941,6 +941,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)DoorTriangle_FieldIndex.TriangleBeforeDoor) ?? true))
             {
                 item.TriangleBeforeDoor = rhs.TriangleBeforeDoor;

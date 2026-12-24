@@ -236,8 +236,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Properties.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -480,7 +480,7 @@ namespace Mutagen.Bethesda.Starfield
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((Properties == null ? DefaultOn : !Properties.GetCrystal().CopyNothing, Properties?.GetCrystal()));
+                ret.Add((Properties == null ? DefaultOn : !Properties.GetCrystal().CopyNothing, Properties?.GetCrystal().OfEntries()));
                 ret.Add((ObjectModificationTargetName, null));
             }
 
@@ -1050,10 +1050,11 @@ namespace Mutagen.Bethesda.Starfield
             UnknownObjectModification.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.Properties = item.Properties.CollectionEqualsHelper(
+            ret.Properties = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Properties,
                 rhs.Properties,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             ret.ObjectModificationTargetName = string.Equals(item.ObjectModificationTargetName, rhs.ObjectModificationTargetName);
             base.FillEqualsMask(item, rhs, ret, include);
         }
@@ -1389,6 +1390,42 @@ namespace Mutagen.Bethesda.Starfield
         
         #endregion
         
+        public override AObjectModification.Mask<bool> GetEqualsMaskByClass(
+            IAObjectModificationGetter item,
+            IAObjectModificationGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IUnknownObjectModificationGetter ownRhs) return GetEqualsMask((IUnknownObjectModificationGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new UnknownObjectModification.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override StarfieldMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IStarfieldMajorRecordGetter item,
+            IStarfieldMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IUnknownObjectModificationGetter ownRhs) return GetEqualsMask((IUnknownObjectModificationGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new UnknownObjectModification.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IUnknownObjectModificationGetter ownRhs) return GetEqualsMask((IUnknownObjectModificationGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new UnknownObjectModification.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1419,6 +1456,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(

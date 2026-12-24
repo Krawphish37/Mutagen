@@ -949,6 +949,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)ObjectProperty_FieldIndex.ActorValue) ?? true))
             {
                 item.ActorValue.SetTo(rhs.ActorValue.FormKey);

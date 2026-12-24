@@ -918,7 +918,11 @@ namespace Mutagen.Bethesda.Pex
                 errorMask?.PushIndex((int)PexObjectVariable_FieldIndex.VariableData);
                 try
                 {
-                    if(rhs.VariableData is {} rhsVariableData)
+                    if (!deepCopy && copyMask.TakesPart((int)PexObjectVariable_FieldIndex.VariableData, out var VariableDataMask) && item.VariableData is {} itemVariableData)
+                    {
+                        itemVariableData.DeepCopyIn(rhs.VariableData ?? new PexObjectVariableData(), errorMask, VariableDataMask);
+                    }
+                    else if(rhs.VariableData is {} rhsVariableData)
                     {
                         item.VariableData = rhsVariableData.DeepCopy(
                             errorMask: errorMask,

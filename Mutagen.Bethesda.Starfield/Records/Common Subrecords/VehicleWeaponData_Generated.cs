@@ -1028,6 +1028,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)VehicleWeaponData_FieldIndex.Offset) ?? true))
             {
                 item.Offset = rhs.Offset;

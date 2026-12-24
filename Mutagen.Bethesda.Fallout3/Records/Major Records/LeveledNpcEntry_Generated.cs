@@ -946,12 +946,17 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)LeveledNpcEntry_FieldIndex.Data) ?? true))
             {
                 errorMask?.PushIndex((int)LeveledNpcEntry_FieldIndex.Data);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)LeveledNpcEntry_FieldIndex.Data) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)LeveledNpcEntry_FieldIndex.Data, out var DataMask))
+                    {
+                        item.Data.DeepCopyIn(rhs.Data, errorMask, DataMask);
+                    }
+                    else
                     {
                         item.Data = rhs.Data.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)LeveledNpcEntry_FieldIndex.Data),
@@ -973,7 +978,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)LeveledNpcEntry_FieldIndex.ExtraData);
                 try
                 {
-                    if(rhs.ExtraData is {} rhsExtraData)
+                    if (!deepCopy && copyMask.TakesPart((int)LeveledNpcEntry_FieldIndex.ExtraData, out var ExtraDataMask) && item.ExtraData is {} itemExtraData)
+                    {
+                        itemExtraData.DeepCopyIn(rhs.ExtraData ?? new ExtraData(), errorMask, ExtraDataMask);
+                    }
+                    else if(rhs.ExtraData is {} rhsExtraData)
                     {
                         item.ExtraData = rhsExtraData.DeepCopy(
                             errorMask: errorMask,

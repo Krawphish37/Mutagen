@@ -196,8 +196,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.ObjectBounds.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -459,7 +459,7 @@ namespace Mutagen.Bethesda.Fallout4
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((Object, null));
-                ret.Add((ObjectBounds == null ? DefaultOn : !ObjectBounds.GetCrystal().CopyNothing, ObjectBounds?.GetCrystal()));
+                ret.Add((ObjectBounds == null ? DefaultOn : !ObjectBounds.GetCrystal().CopyNothing, ObjectBounds?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1001,6 +1001,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)ObjectVisibilityManagerItem_FieldIndex.Object) ?? true))
             {
                 item.Object.SetTo(rhs.Object.FormKeyNullable);

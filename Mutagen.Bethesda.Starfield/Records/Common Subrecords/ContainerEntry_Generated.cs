@@ -946,12 +946,17 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)ContainerEntry_FieldIndex.Item) ?? true))
             {
                 errorMask?.PushIndex((int)ContainerEntry_FieldIndex.Item);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)ContainerEntry_FieldIndex.Item) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)ContainerEntry_FieldIndex.Item, out var ItemMask))
+                    {
+                        item.Item.DeepCopyIn(rhs.Item, errorMask, ItemMask);
+                    }
+                    else
                     {
                         item.Item = rhs.Item.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)ContainerEntry_FieldIndex.Item),
@@ -973,7 +978,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)ContainerEntry_FieldIndex.Data);
                 try
                 {
-                    if(rhs.Data is {} rhsData)
+                    if (!deepCopy && copyMask.TakesPart((int)ContainerEntry_FieldIndex.Data, out var DataMask) && item.Data is {} itemData)
+                    {
+                        itemData.DeepCopyIn(rhs.Data ?? new ExtraData(), errorMask, DataMask);
+                    }
+                    else if(rhs.Data is {} rhsData)
                     {
                         item.Data = rhsData.DeepCopy(
                             errorMask: errorMask,

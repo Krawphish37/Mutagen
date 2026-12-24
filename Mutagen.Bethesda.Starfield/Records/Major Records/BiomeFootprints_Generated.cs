@@ -981,6 +981,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)BiomeFootprints_FieldIndex.Giant) ?? true))
             {
                 item.Giant = rhs.Giant;

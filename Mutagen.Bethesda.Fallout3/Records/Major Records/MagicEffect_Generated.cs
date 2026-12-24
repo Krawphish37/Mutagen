@@ -526,7 +526,7 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.CounterEffects.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1878,7 +1878,11 @@ namespace Mutagen.Bethesda.Fallout3
             ret.AreaSound = item.AreaSound.Equals(rhs.AreaSound);
             ret.ConstantEffectEnchantmentFactor = item.ConstantEffectEnchantmentFactor.EqualsWithin(rhs.ConstantEffectEnchantmentFactor);
             ret.ConstantEffectBarterFactor = item.ConstantEffectBarterFactor.EqualsWithin(rhs.ConstantEffectBarterFactor);
-            ret.Archetype = MaskItemExt.Factory(item.Archetype.GetEqualsMask(rhs.Archetype, include), include);
+            ret.Archetype = MutagenEqualsMaskHelper.EqualsHelper(
+                item.Archetype,
+                rhs.Archetype,
+                (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
+                include: include);
             ret.CounterEffects = item.CounterEffects.CollectionEqualsHelper(
                 rhs.CounterEffects,
                 (l, r) => object.Equals(l, r),
@@ -2349,6 +2353,30 @@ namespace Mutagen.Bethesda.Fallout3
         
         #endregion
         
+        public override Fallout3MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IFallout3MajorRecordGetter item,
+            IFallout3MajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IMagicEffectGetter ownRhs) return GetEqualsMask((IMagicEffectGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new MagicEffect.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IMagicEffectGetter ownRhs) return GetEqualsMask((IMagicEffectGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new MagicEffect.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -2379,6 +2407,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -2424,7 +2453,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)MagicEffect_FieldIndex.Model);
                 try
                 {
-                    if(rhs.Model is {} rhsModel)
+                    if (!deepCopy && copyMask.TakesPart((int)MagicEffect_FieldIndex.Model, out var ModelMask) && item.Model is {} itemModel)
+                    {
+                        itemModel.DeepCopyIn(rhs.Model ?? new Model(), errorMask, ModelMask);
+                    }
+                    else if(rhs.Model is {} rhsModel)
                     {
                         item.Model = rhsModel.DeepCopy(
                             errorMask: errorMask,
@@ -2514,7 +2547,17 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)MagicEffect_FieldIndex.Archetype);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)MagicEffect_FieldIndex.Archetype) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)MagicEffect_FieldIndex.Archetype, out var ArchetypeMask) && item.Archetype is {} itemArchetype)
+                    {
+                        if (!PartialCopy.IsSameClass(itemArchetype, rhs.Archetype))
+                        {
+                            // It becomes one of the source's class; the fields that both classes have stay
+                            item.Archetype = rhs.Archetype.DeepCopy(errorMask, ArchetypeMask);
+                            AMagicEffectArchetypeSetterTranslationCommon.Instance.DeepCopyIn(item.Archetype, itemArchetype, errorMask, copyMask: null, deepCopy: deepCopy);
+                        }
+                        item.Archetype.DeepCopyIn(rhs.Archetype, errorMask, ArchetypeMask);
+                    }
+                    else
                     {
                         item.Archetype = rhs.Archetype.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)MagicEffect_FieldIndex.Archetype),

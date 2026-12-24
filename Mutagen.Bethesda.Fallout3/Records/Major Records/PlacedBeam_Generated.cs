@@ -562,8 +562,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.RagdollData.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -585,8 +585,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.Reflections.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -597,8 +597,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.LinkedDecals.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1380,7 +1380,7 @@ namespace Mutagen.Bethesda.Fallout3
                 base.GetCrystal(ret);
                 ret.Add((Base, null));
                 ret.Add((EncounterZone, null));
-                ret.Add((RagdollData == null ? DefaultOn : !RagdollData.GetCrystal().CopyNothing, RagdollData?.GetCrystal()));
+                ret.Add((RagdollData == null ? DefaultOn : !RagdollData.GetCrystal().CopyNothing, RagdollData?.GetCrystal().OfEntries()));
                 ret.Add((RagdollBipedRotation, null));
                 ret.Add((Patrol != null ? Patrol.OnOverall : DefaultOn, Patrol?.GetCrystal()));
                 ret.Add((Owner, null));
@@ -1388,8 +1388,8 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.Add((Count, null));
                 ret.Add((Radius, null));
                 ret.Add((Health, null));
-                ret.Add((Reflections == null ? DefaultOn : !Reflections.GetCrystal().CopyNothing, Reflections?.GetCrystal()));
-                ret.Add((LinkedDecals == null ? DefaultOn : !LinkedDecals.GetCrystal().CopyNothing, LinkedDecals?.GetCrystal()));
+                ret.Add((Reflections == null ? DefaultOn : !Reflections.GetCrystal().CopyNothing, Reflections?.GetCrystal().OfEntries()));
+                ret.Add((LinkedDecals == null ? DefaultOn : !LinkedDecals.GetCrystal().CopyNothing, LinkedDecals?.GetCrystal().OfEntries()));
                 ret.Add((LinkedReference, null));
                 ret.Add((LinkedReferenceColor != null ? LinkedReferenceColor.OnOverall : DefaultOn, LinkedReferenceColor?.GetCrystal()));
                 ret.Add((ActivateParents != null ? ActivateParents.OnOverall : DefaultOn, ActivateParents?.GetCrystal()));
@@ -2668,6 +2668,30 @@ namespace Mutagen.Bethesda.Fallout3
         
         #endregion
         
+        public override Fallout3MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IFallout3MajorRecordGetter item,
+            IFallout3MajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IPlacedBeamGetter ownRhs) return GetEqualsMask((IPlacedBeamGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new PlacedBeam.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IPlacedBeamGetter ownRhs) return GetEqualsMask((IPlacedBeamGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new PlacedBeam.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -2698,6 +2722,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -2775,7 +2800,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)PlacedBeam_FieldIndex.Patrol);
                 try
                 {
-                    if(rhs.Patrol is {} rhsPatrol)
+                    if (!deepCopy && copyMask.TakesPart((int)PlacedBeam_FieldIndex.Patrol, out var PatrolMask) && item.Patrol is {} itemPatrol)
+                    {
+                        itemPatrol.DeepCopyIn(rhs.Patrol ?? new PatrolData(), errorMask, PatrolMask);
+                    }
+                    else if(rhs.Patrol is {} rhsPatrol)
                     {
                         item.Patrol = rhsPatrol.DeepCopy(
                             errorMask: errorMask,
@@ -2873,7 +2902,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)PlacedBeam_FieldIndex.LinkedReferenceColor);
                 try
                 {
-                    if(rhs.LinkedReferenceColor is {} rhsLinkedReferenceColor)
+                    if (!deepCopy && copyMask.TakesPart((int)PlacedBeam_FieldIndex.LinkedReferenceColor, out var LinkedReferenceColorMask) && item.LinkedReferenceColor is {} itemLinkedReferenceColor)
+                    {
+                        itemLinkedReferenceColor.DeepCopyIn(rhs.LinkedReferenceColor ?? new LinkedReferenceColor(), errorMask, LinkedReferenceColorMask);
+                    }
+                    else if(rhs.LinkedReferenceColor is {} rhsLinkedReferenceColor)
                     {
                         item.LinkedReferenceColor = rhsLinkedReferenceColor.DeepCopy(
                             errorMask: errorMask,
@@ -2899,7 +2932,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)PlacedBeam_FieldIndex.ActivateParents);
                 try
                 {
-                    if(rhs.ActivateParents is {} rhsActivateParents)
+                    if (!deepCopy && copyMask.TakesPart((int)PlacedBeam_FieldIndex.ActivateParents, out var ActivateParentsMask) && item.ActivateParents is {} itemActivateParents)
+                    {
+                        itemActivateParents.DeepCopyIn(rhs.ActivateParents ?? new ActivateParents(), errorMask, ActivateParentsMask);
+                    }
+                    else if(rhs.ActivateParents is {} rhsActivateParents)
                     {
                         item.ActivateParents = rhsActivateParents.DeepCopy(
                             errorMask: errorMask,
@@ -2929,7 +2966,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)PlacedBeam_FieldIndex.EnableParent);
                 try
                 {
-                    if(rhs.EnableParent is {} rhsEnableParent)
+                    if (!deepCopy && copyMask.TakesPart((int)PlacedBeam_FieldIndex.EnableParent, out var EnableParentMask) && item.EnableParent is {} itemEnableParent)
+                    {
+                        itemEnableParent.DeepCopyIn(rhs.EnableParent ?? new EnableParent(), errorMask, EnableParentMask);
+                    }
+                    else if(rhs.EnableParent is {} rhsEnableParent)
                     {
                         item.EnableParent = rhsEnableParent.DeepCopy(
                             errorMask: errorMask,

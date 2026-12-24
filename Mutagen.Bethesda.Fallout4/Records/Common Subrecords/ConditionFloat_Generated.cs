@@ -778,7 +778,11 @@ namespace Mutagen.Bethesda.Fallout4
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.ComparisonValue = item.ComparisonValue.EqualsWithin(rhs.ComparisonValue);
-            ret.Data = MaskItemExt.Factory(item.Data.GetEqualsMask(rhs.Data, include), include);
+            ret.Data = MutagenEqualsMaskHelper.EqualsHelper(
+                item.Data,
+                rhs.Data,
+                (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
+                include: include);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -923,6 +927,18 @@ namespace Mutagen.Bethesda.Fallout4
             yield break;
         }
         
+        public override Condition.Mask<bool> GetEqualsMaskByClass(
+            IConditionGetter item,
+            IConditionGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IConditionFloatGetter ownRhs) return GetEqualsMask((IConditionFloatGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new ConditionFloat.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -938,6 +954,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (ICondition)item,
                 (IConditionGetter)rhs,
@@ -953,7 +970,17 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)ConditionFloat_FieldIndex.Data);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)ConditionFloat_FieldIndex.Data) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)ConditionFloat_FieldIndex.Data, out var DataMask) && item.Data is {} itemData)
+                    {
+                        if (!PartialCopy.IsSameClass(itemData, rhs.Data))
+                        {
+                            // It becomes one of the source's class; the fields that both classes have stay
+                            item.Data = rhs.Data.DeepCopy(errorMask, DataMask);
+                            ConditionDataSetterTranslationCommon.Instance.DeepCopyIn(item.Data, itemData, errorMask, copyMask: null, deepCopy: deepCopy);
+                        }
+                        item.Data.DeepCopyIn(rhs.Data, errorMask, DataMask);
+                    }
+                    else
                     {
                         item.Data = rhs.Data.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)ConditionFloat_FieldIndex.Data),

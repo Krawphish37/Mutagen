@@ -241,8 +241,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Conditions.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -570,7 +570,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 ret.Add((ENAM, null));
                 ret.Add((BaseObject, null));
-                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
+                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal().OfEntries()));
                 ret.Add((SnapTemplateNode, null));
                 ret.Add((Keyword, null));
             }
@@ -1006,10 +1006,11 @@ namespace Mutagen.Bethesda.Starfield
         {
             ret.ENAM = item.ENAM == rhs.ENAM;
             ret.BaseObject = item.BaseObject.Equals(rhs.BaseObject);
-            ret.Conditions = item.Conditions.CollectionEqualsHelper(
+            ret.Conditions = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Conditions,
                 rhs.Conditions,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             ret.SnapTemplateNode = item.SnapTemplateNode.Equals(rhs.SnapTemplateNode);
             ret.Keyword = item.Keyword.Equals(rhs.Keyword);
         }
@@ -1175,6 +1176,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)SnapTemplateBehaviorItem_FieldIndex.ENAM) ?? true))
             {
                 item.ENAM = rhs.ENAM;

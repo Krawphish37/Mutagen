@@ -1973,8 +1973,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.BlurRadius.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1985,8 +1985,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.DoubleVisionStrength.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1997,8 +1997,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.TintColor.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2009,8 +2009,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.FadeColor.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2021,8 +2021,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.RadialBlurStrength.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2033,8 +2033,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.RadialBlurRampUp.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2045,8 +2045,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.RadialBlurStart.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2057,8 +2057,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.RadialBlurRampDown.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2069,8 +2069,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.RadialBlurDownStart.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2081,8 +2081,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.DepthOfFieldStrength.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2093,8 +2093,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.DepthOfFieldDistance.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2105,8 +2105,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.DepthOfFieldRange.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2117,8 +2117,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.MotionBlurStrength.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2129,8 +2129,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.HdrEyeAdaptSpeedMult.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2141,8 +2141,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.HdrEyeAdaptSpeedAdd.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2153,8 +2153,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.HdrBloomBlurRadiusMult.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2165,8 +2165,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.HdrBloomBlurRadiusAdd.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2177,8 +2177,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.HdrBloomThresholdMult.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2189,8 +2189,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.HdrBloomThresholdAdd.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2201,8 +2201,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.HdrBloomScaleMult.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2213,8 +2213,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.HdrBloomScaleAdd.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2225,8 +2225,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.HdrTargetLumMinMult.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2237,8 +2237,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.HdrTargetLumMinAdd.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2249,8 +2249,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.HdrTargetLumMaxMult.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2261,8 +2261,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.HdrTargetLumMaxAdd.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2273,8 +2273,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.HdrSunlightScaleMult.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2285,8 +2285,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.HdrSunlightScaleAdd.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2297,8 +2297,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.HdrSkyScaleMult.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2309,8 +2309,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.HdrSkyScaleAdd.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2321,8 +2321,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Unknown08.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2333,8 +2333,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Unknown48.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2345,8 +2345,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Unknown09.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2357,8 +2357,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Unknown49.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2369,8 +2369,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Unknown0A.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2381,8 +2381,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Unknown4A.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2393,8 +2393,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Unknown0B.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2405,8 +2405,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Unknown4B.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2417,8 +2417,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Unknown0C.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2429,8 +2429,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Unknown4C.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2441,8 +2441,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Unknown0D.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2453,8 +2453,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Unknown4D.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2465,8 +2465,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Unknown0E.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2477,8 +2477,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Unknown4E.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2489,8 +2489,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Unknown0F.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2501,8 +2501,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Unknown4F.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2513,8 +2513,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Unknown10.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2525,8 +2525,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Unknown50.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2537,8 +2537,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.CinematicSaturationMult.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2549,8 +2549,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.CinematicSaturationAdd.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2561,8 +2561,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.CinematicBrightnessMult.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2573,8 +2573,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.CinematicBrightnessAdd.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2585,8 +2585,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.CinematicContrastMult.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2597,8 +2597,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.CinematicContrastAdd.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2609,8 +2609,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Unknown14.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2621,8 +2621,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Unknown54.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -6409,61 +6409,61 @@ namespace Mutagen.Bethesda.Skyrim
                 ret.Add((RadialBlurUseTarget, null));
                 ret.Add((RadialBlurCenter, null));
                 ret.Add((DepthOfFieldFlags, null));
-                ret.Add((BlurRadius == null ? DefaultOn : !BlurRadius.GetCrystal().CopyNothing, BlurRadius?.GetCrystal()));
-                ret.Add((DoubleVisionStrength == null ? DefaultOn : !DoubleVisionStrength.GetCrystal().CopyNothing, DoubleVisionStrength?.GetCrystal()));
-                ret.Add((TintColor == null ? DefaultOn : !TintColor.GetCrystal().CopyNothing, TintColor?.GetCrystal()));
-                ret.Add((FadeColor == null ? DefaultOn : !FadeColor.GetCrystal().CopyNothing, FadeColor?.GetCrystal()));
-                ret.Add((RadialBlurStrength == null ? DefaultOn : !RadialBlurStrength.GetCrystal().CopyNothing, RadialBlurStrength?.GetCrystal()));
-                ret.Add((RadialBlurRampUp == null ? DefaultOn : !RadialBlurRampUp.GetCrystal().CopyNothing, RadialBlurRampUp?.GetCrystal()));
-                ret.Add((RadialBlurStart == null ? DefaultOn : !RadialBlurStart.GetCrystal().CopyNothing, RadialBlurStart?.GetCrystal()));
-                ret.Add((RadialBlurRampDown == null ? DefaultOn : !RadialBlurRampDown.GetCrystal().CopyNothing, RadialBlurRampDown?.GetCrystal()));
-                ret.Add((RadialBlurDownStart == null ? DefaultOn : !RadialBlurDownStart.GetCrystal().CopyNothing, RadialBlurDownStart?.GetCrystal()));
-                ret.Add((DepthOfFieldStrength == null ? DefaultOn : !DepthOfFieldStrength.GetCrystal().CopyNothing, DepthOfFieldStrength?.GetCrystal()));
-                ret.Add((DepthOfFieldDistance == null ? DefaultOn : !DepthOfFieldDistance.GetCrystal().CopyNothing, DepthOfFieldDistance?.GetCrystal()));
-                ret.Add((DepthOfFieldRange == null ? DefaultOn : !DepthOfFieldRange.GetCrystal().CopyNothing, DepthOfFieldRange?.GetCrystal()));
-                ret.Add((MotionBlurStrength == null ? DefaultOn : !MotionBlurStrength.GetCrystal().CopyNothing, MotionBlurStrength?.GetCrystal()));
-                ret.Add((HdrEyeAdaptSpeedMult == null ? DefaultOn : !HdrEyeAdaptSpeedMult.GetCrystal().CopyNothing, HdrEyeAdaptSpeedMult?.GetCrystal()));
-                ret.Add((HdrEyeAdaptSpeedAdd == null ? DefaultOn : !HdrEyeAdaptSpeedAdd.GetCrystal().CopyNothing, HdrEyeAdaptSpeedAdd?.GetCrystal()));
-                ret.Add((HdrBloomBlurRadiusMult == null ? DefaultOn : !HdrBloomBlurRadiusMult.GetCrystal().CopyNothing, HdrBloomBlurRadiusMult?.GetCrystal()));
-                ret.Add((HdrBloomBlurRadiusAdd == null ? DefaultOn : !HdrBloomBlurRadiusAdd.GetCrystal().CopyNothing, HdrBloomBlurRadiusAdd?.GetCrystal()));
-                ret.Add((HdrBloomThresholdMult == null ? DefaultOn : !HdrBloomThresholdMult.GetCrystal().CopyNothing, HdrBloomThresholdMult?.GetCrystal()));
-                ret.Add((HdrBloomThresholdAdd == null ? DefaultOn : !HdrBloomThresholdAdd.GetCrystal().CopyNothing, HdrBloomThresholdAdd?.GetCrystal()));
-                ret.Add((HdrBloomScaleMult == null ? DefaultOn : !HdrBloomScaleMult.GetCrystal().CopyNothing, HdrBloomScaleMult?.GetCrystal()));
-                ret.Add((HdrBloomScaleAdd == null ? DefaultOn : !HdrBloomScaleAdd.GetCrystal().CopyNothing, HdrBloomScaleAdd?.GetCrystal()));
-                ret.Add((HdrTargetLumMinMult == null ? DefaultOn : !HdrTargetLumMinMult.GetCrystal().CopyNothing, HdrTargetLumMinMult?.GetCrystal()));
-                ret.Add((HdrTargetLumMinAdd == null ? DefaultOn : !HdrTargetLumMinAdd.GetCrystal().CopyNothing, HdrTargetLumMinAdd?.GetCrystal()));
-                ret.Add((HdrTargetLumMaxMult == null ? DefaultOn : !HdrTargetLumMaxMult.GetCrystal().CopyNothing, HdrTargetLumMaxMult?.GetCrystal()));
-                ret.Add((HdrTargetLumMaxAdd == null ? DefaultOn : !HdrTargetLumMaxAdd.GetCrystal().CopyNothing, HdrTargetLumMaxAdd?.GetCrystal()));
-                ret.Add((HdrSunlightScaleMult == null ? DefaultOn : !HdrSunlightScaleMult.GetCrystal().CopyNothing, HdrSunlightScaleMult?.GetCrystal()));
-                ret.Add((HdrSunlightScaleAdd == null ? DefaultOn : !HdrSunlightScaleAdd.GetCrystal().CopyNothing, HdrSunlightScaleAdd?.GetCrystal()));
-                ret.Add((HdrSkyScaleMult == null ? DefaultOn : !HdrSkyScaleMult.GetCrystal().CopyNothing, HdrSkyScaleMult?.GetCrystal()));
-                ret.Add((HdrSkyScaleAdd == null ? DefaultOn : !HdrSkyScaleAdd.GetCrystal().CopyNothing, HdrSkyScaleAdd?.GetCrystal()));
-                ret.Add((Unknown08 == null ? DefaultOn : !Unknown08.GetCrystal().CopyNothing, Unknown08?.GetCrystal()));
-                ret.Add((Unknown48 == null ? DefaultOn : !Unknown48.GetCrystal().CopyNothing, Unknown48?.GetCrystal()));
-                ret.Add((Unknown09 == null ? DefaultOn : !Unknown09.GetCrystal().CopyNothing, Unknown09?.GetCrystal()));
-                ret.Add((Unknown49 == null ? DefaultOn : !Unknown49.GetCrystal().CopyNothing, Unknown49?.GetCrystal()));
-                ret.Add((Unknown0A == null ? DefaultOn : !Unknown0A.GetCrystal().CopyNothing, Unknown0A?.GetCrystal()));
-                ret.Add((Unknown4A == null ? DefaultOn : !Unknown4A.GetCrystal().CopyNothing, Unknown4A?.GetCrystal()));
-                ret.Add((Unknown0B == null ? DefaultOn : !Unknown0B.GetCrystal().CopyNothing, Unknown0B?.GetCrystal()));
-                ret.Add((Unknown4B == null ? DefaultOn : !Unknown4B.GetCrystal().CopyNothing, Unknown4B?.GetCrystal()));
-                ret.Add((Unknown0C == null ? DefaultOn : !Unknown0C.GetCrystal().CopyNothing, Unknown0C?.GetCrystal()));
-                ret.Add((Unknown4C == null ? DefaultOn : !Unknown4C.GetCrystal().CopyNothing, Unknown4C?.GetCrystal()));
-                ret.Add((Unknown0D == null ? DefaultOn : !Unknown0D.GetCrystal().CopyNothing, Unknown0D?.GetCrystal()));
-                ret.Add((Unknown4D == null ? DefaultOn : !Unknown4D.GetCrystal().CopyNothing, Unknown4D?.GetCrystal()));
-                ret.Add((Unknown0E == null ? DefaultOn : !Unknown0E.GetCrystal().CopyNothing, Unknown0E?.GetCrystal()));
-                ret.Add((Unknown4E == null ? DefaultOn : !Unknown4E.GetCrystal().CopyNothing, Unknown4E?.GetCrystal()));
-                ret.Add((Unknown0F == null ? DefaultOn : !Unknown0F.GetCrystal().CopyNothing, Unknown0F?.GetCrystal()));
-                ret.Add((Unknown4F == null ? DefaultOn : !Unknown4F.GetCrystal().CopyNothing, Unknown4F?.GetCrystal()));
-                ret.Add((Unknown10 == null ? DefaultOn : !Unknown10.GetCrystal().CopyNothing, Unknown10?.GetCrystal()));
-                ret.Add((Unknown50 == null ? DefaultOn : !Unknown50.GetCrystal().CopyNothing, Unknown50?.GetCrystal()));
-                ret.Add((CinematicSaturationMult == null ? DefaultOn : !CinematicSaturationMult.GetCrystal().CopyNothing, CinematicSaturationMult?.GetCrystal()));
-                ret.Add((CinematicSaturationAdd == null ? DefaultOn : !CinematicSaturationAdd.GetCrystal().CopyNothing, CinematicSaturationAdd?.GetCrystal()));
-                ret.Add((CinematicBrightnessMult == null ? DefaultOn : !CinematicBrightnessMult.GetCrystal().CopyNothing, CinematicBrightnessMult?.GetCrystal()));
-                ret.Add((CinematicBrightnessAdd == null ? DefaultOn : !CinematicBrightnessAdd.GetCrystal().CopyNothing, CinematicBrightnessAdd?.GetCrystal()));
-                ret.Add((CinematicContrastMult == null ? DefaultOn : !CinematicContrastMult.GetCrystal().CopyNothing, CinematicContrastMult?.GetCrystal()));
-                ret.Add((CinematicContrastAdd == null ? DefaultOn : !CinematicContrastAdd.GetCrystal().CopyNothing, CinematicContrastAdd?.GetCrystal()));
-                ret.Add((Unknown14 == null ? DefaultOn : !Unknown14.GetCrystal().CopyNothing, Unknown14?.GetCrystal()));
-                ret.Add((Unknown54 == null ? DefaultOn : !Unknown54.GetCrystal().CopyNothing, Unknown54?.GetCrystal()));
+                ret.Add((BlurRadius == null ? DefaultOn : !BlurRadius.GetCrystal().CopyNothing, BlurRadius?.GetCrystal().OfEntries()));
+                ret.Add((DoubleVisionStrength == null ? DefaultOn : !DoubleVisionStrength.GetCrystal().CopyNothing, DoubleVisionStrength?.GetCrystal().OfEntries()));
+                ret.Add((TintColor == null ? DefaultOn : !TintColor.GetCrystal().CopyNothing, TintColor?.GetCrystal().OfEntries()));
+                ret.Add((FadeColor == null ? DefaultOn : !FadeColor.GetCrystal().CopyNothing, FadeColor?.GetCrystal().OfEntries()));
+                ret.Add((RadialBlurStrength == null ? DefaultOn : !RadialBlurStrength.GetCrystal().CopyNothing, RadialBlurStrength?.GetCrystal().OfEntries()));
+                ret.Add((RadialBlurRampUp == null ? DefaultOn : !RadialBlurRampUp.GetCrystal().CopyNothing, RadialBlurRampUp?.GetCrystal().OfEntries()));
+                ret.Add((RadialBlurStart == null ? DefaultOn : !RadialBlurStart.GetCrystal().CopyNothing, RadialBlurStart?.GetCrystal().OfEntries()));
+                ret.Add((RadialBlurRampDown == null ? DefaultOn : !RadialBlurRampDown.GetCrystal().CopyNothing, RadialBlurRampDown?.GetCrystal().OfEntries()));
+                ret.Add((RadialBlurDownStart == null ? DefaultOn : !RadialBlurDownStart.GetCrystal().CopyNothing, RadialBlurDownStart?.GetCrystal().OfEntries()));
+                ret.Add((DepthOfFieldStrength == null ? DefaultOn : !DepthOfFieldStrength.GetCrystal().CopyNothing, DepthOfFieldStrength?.GetCrystal().OfEntries()));
+                ret.Add((DepthOfFieldDistance == null ? DefaultOn : !DepthOfFieldDistance.GetCrystal().CopyNothing, DepthOfFieldDistance?.GetCrystal().OfEntries()));
+                ret.Add((DepthOfFieldRange == null ? DefaultOn : !DepthOfFieldRange.GetCrystal().CopyNothing, DepthOfFieldRange?.GetCrystal().OfEntries()));
+                ret.Add((MotionBlurStrength == null ? DefaultOn : !MotionBlurStrength.GetCrystal().CopyNothing, MotionBlurStrength?.GetCrystal().OfEntries()));
+                ret.Add((HdrEyeAdaptSpeedMult == null ? DefaultOn : !HdrEyeAdaptSpeedMult.GetCrystal().CopyNothing, HdrEyeAdaptSpeedMult?.GetCrystal().OfEntries()));
+                ret.Add((HdrEyeAdaptSpeedAdd == null ? DefaultOn : !HdrEyeAdaptSpeedAdd.GetCrystal().CopyNothing, HdrEyeAdaptSpeedAdd?.GetCrystal().OfEntries()));
+                ret.Add((HdrBloomBlurRadiusMult == null ? DefaultOn : !HdrBloomBlurRadiusMult.GetCrystal().CopyNothing, HdrBloomBlurRadiusMult?.GetCrystal().OfEntries()));
+                ret.Add((HdrBloomBlurRadiusAdd == null ? DefaultOn : !HdrBloomBlurRadiusAdd.GetCrystal().CopyNothing, HdrBloomBlurRadiusAdd?.GetCrystal().OfEntries()));
+                ret.Add((HdrBloomThresholdMult == null ? DefaultOn : !HdrBloomThresholdMult.GetCrystal().CopyNothing, HdrBloomThresholdMult?.GetCrystal().OfEntries()));
+                ret.Add((HdrBloomThresholdAdd == null ? DefaultOn : !HdrBloomThresholdAdd.GetCrystal().CopyNothing, HdrBloomThresholdAdd?.GetCrystal().OfEntries()));
+                ret.Add((HdrBloomScaleMult == null ? DefaultOn : !HdrBloomScaleMult.GetCrystal().CopyNothing, HdrBloomScaleMult?.GetCrystal().OfEntries()));
+                ret.Add((HdrBloomScaleAdd == null ? DefaultOn : !HdrBloomScaleAdd.GetCrystal().CopyNothing, HdrBloomScaleAdd?.GetCrystal().OfEntries()));
+                ret.Add((HdrTargetLumMinMult == null ? DefaultOn : !HdrTargetLumMinMult.GetCrystal().CopyNothing, HdrTargetLumMinMult?.GetCrystal().OfEntries()));
+                ret.Add((HdrTargetLumMinAdd == null ? DefaultOn : !HdrTargetLumMinAdd.GetCrystal().CopyNothing, HdrTargetLumMinAdd?.GetCrystal().OfEntries()));
+                ret.Add((HdrTargetLumMaxMult == null ? DefaultOn : !HdrTargetLumMaxMult.GetCrystal().CopyNothing, HdrTargetLumMaxMult?.GetCrystal().OfEntries()));
+                ret.Add((HdrTargetLumMaxAdd == null ? DefaultOn : !HdrTargetLumMaxAdd.GetCrystal().CopyNothing, HdrTargetLumMaxAdd?.GetCrystal().OfEntries()));
+                ret.Add((HdrSunlightScaleMult == null ? DefaultOn : !HdrSunlightScaleMult.GetCrystal().CopyNothing, HdrSunlightScaleMult?.GetCrystal().OfEntries()));
+                ret.Add((HdrSunlightScaleAdd == null ? DefaultOn : !HdrSunlightScaleAdd.GetCrystal().CopyNothing, HdrSunlightScaleAdd?.GetCrystal().OfEntries()));
+                ret.Add((HdrSkyScaleMult == null ? DefaultOn : !HdrSkyScaleMult.GetCrystal().CopyNothing, HdrSkyScaleMult?.GetCrystal().OfEntries()));
+                ret.Add((HdrSkyScaleAdd == null ? DefaultOn : !HdrSkyScaleAdd.GetCrystal().CopyNothing, HdrSkyScaleAdd?.GetCrystal().OfEntries()));
+                ret.Add((Unknown08 == null ? DefaultOn : !Unknown08.GetCrystal().CopyNothing, Unknown08?.GetCrystal().OfEntries()));
+                ret.Add((Unknown48 == null ? DefaultOn : !Unknown48.GetCrystal().CopyNothing, Unknown48?.GetCrystal().OfEntries()));
+                ret.Add((Unknown09 == null ? DefaultOn : !Unknown09.GetCrystal().CopyNothing, Unknown09?.GetCrystal().OfEntries()));
+                ret.Add((Unknown49 == null ? DefaultOn : !Unknown49.GetCrystal().CopyNothing, Unknown49?.GetCrystal().OfEntries()));
+                ret.Add((Unknown0A == null ? DefaultOn : !Unknown0A.GetCrystal().CopyNothing, Unknown0A?.GetCrystal().OfEntries()));
+                ret.Add((Unknown4A == null ? DefaultOn : !Unknown4A.GetCrystal().CopyNothing, Unknown4A?.GetCrystal().OfEntries()));
+                ret.Add((Unknown0B == null ? DefaultOn : !Unknown0B.GetCrystal().CopyNothing, Unknown0B?.GetCrystal().OfEntries()));
+                ret.Add((Unknown4B == null ? DefaultOn : !Unknown4B.GetCrystal().CopyNothing, Unknown4B?.GetCrystal().OfEntries()));
+                ret.Add((Unknown0C == null ? DefaultOn : !Unknown0C.GetCrystal().CopyNothing, Unknown0C?.GetCrystal().OfEntries()));
+                ret.Add((Unknown4C == null ? DefaultOn : !Unknown4C.GetCrystal().CopyNothing, Unknown4C?.GetCrystal().OfEntries()));
+                ret.Add((Unknown0D == null ? DefaultOn : !Unknown0D.GetCrystal().CopyNothing, Unknown0D?.GetCrystal().OfEntries()));
+                ret.Add((Unknown4D == null ? DefaultOn : !Unknown4D.GetCrystal().CopyNothing, Unknown4D?.GetCrystal().OfEntries()));
+                ret.Add((Unknown0E == null ? DefaultOn : !Unknown0E.GetCrystal().CopyNothing, Unknown0E?.GetCrystal().OfEntries()));
+                ret.Add((Unknown4E == null ? DefaultOn : !Unknown4E.GetCrystal().CopyNothing, Unknown4E?.GetCrystal().OfEntries()));
+                ret.Add((Unknown0F == null ? DefaultOn : !Unknown0F.GetCrystal().CopyNothing, Unknown0F?.GetCrystal().OfEntries()));
+                ret.Add((Unknown4F == null ? DefaultOn : !Unknown4F.GetCrystal().CopyNothing, Unknown4F?.GetCrystal().OfEntries()));
+                ret.Add((Unknown10 == null ? DefaultOn : !Unknown10.GetCrystal().CopyNothing, Unknown10?.GetCrystal().OfEntries()));
+                ret.Add((Unknown50 == null ? DefaultOn : !Unknown50.GetCrystal().CopyNothing, Unknown50?.GetCrystal().OfEntries()));
+                ret.Add((CinematicSaturationMult == null ? DefaultOn : !CinematicSaturationMult.GetCrystal().CopyNothing, CinematicSaturationMult?.GetCrystal().OfEntries()));
+                ret.Add((CinematicSaturationAdd == null ? DefaultOn : !CinematicSaturationAdd.GetCrystal().CopyNothing, CinematicSaturationAdd?.GetCrystal().OfEntries()));
+                ret.Add((CinematicBrightnessMult == null ? DefaultOn : !CinematicBrightnessMult.GetCrystal().CopyNothing, CinematicBrightnessMult?.GetCrystal().OfEntries()));
+                ret.Add((CinematicBrightnessAdd == null ? DefaultOn : !CinematicBrightnessAdd.GetCrystal().CopyNothing, CinematicBrightnessAdd?.GetCrystal().OfEntries()));
+                ret.Add((CinematicContrastMult == null ? DefaultOn : !CinematicContrastMult.GetCrystal().CopyNothing, CinematicContrastMult?.GetCrystal().OfEntries()));
+                ret.Add((CinematicContrastAdd == null ? DefaultOn : !CinematicContrastAdd.GetCrystal().CopyNothing, CinematicContrastAdd?.GetCrystal().OfEntries()));
+                ret.Add((Unknown14 == null ? DefaultOn : !Unknown14.GetCrystal().CopyNothing, Unknown14?.GetCrystal().OfEntries()));
+                ret.Add((Unknown54 == null ? DefaultOn : !Unknown54.GetCrystal().CopyNothing, Unknown54?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -9179,6 +9179,30 @@ namespace Mutagen.Bethesda.Skyrim
         
         #endregion
         
+        public override SkyrimMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            ISkyrimMajorRecordGetter item,
+            ISkyrimMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IImageSpaceAdapterGetter ownRhs) return GetEqualsMask((IImageSpaceAdapterGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new ImageSpaceAdapter.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IImageSpaceAdapterGetter ownRhs) return GetEqualsMask((IImageSpaceAdapterGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new ImageSpaceAdapter.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -9209,6 +9233,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(

@@ -398,7 +398,7 @@ namespace Mutagen.Bethesda.Starfield
             IAInstanceNamingRulesGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            return ((AInstanceNamingRulesCommon)((IAInstanceNamingRulesGetter)item).CommonInstance()!).GetEqualsMask(
+            return ((AInstanceNamingRulesCommon)((IAInstanceNamingRulesGetter)item).CommonInstance()!).GetEqualsMaskByClass(
                 item: item,
                 rhs: rhs,
                 include: include);
@@ -754,6 +754,14 @@ namespace Mutagen.Bethesda.Starfield
             yield break;
         }
         
+        public virtual AInstanceNamingRules.Mask<bool> GetEqualsMaskByClass(
+            IAInstanceNamingRulesGetter item,
+            IAInstanceNamingRulesGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            return GetEqualsMask(item, rhs, include);
+        }
+        
         #endregion
         
     }
@@ -769,6 +777,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             DeepCopyInCustom(
                 item: item,
                 rhs: rhs,

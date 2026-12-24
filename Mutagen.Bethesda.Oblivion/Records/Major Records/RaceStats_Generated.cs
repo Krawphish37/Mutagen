@@ -1158,6 +1158,7 @@ namespace Mutagen.Bethesda.Oblivion
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)RaceStats_FieldIndex.Strength) ?? true))
             {
                 item.Strength = rhs.Strength;

@@ -374,8 +374,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.HeadParts.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -391,7 +391,7 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.RacePresets.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -402,7 +402,7 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.AvailableHairColors.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -413,7 +413,7 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.FaceDetails.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -425,8 +425,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.TintMasks.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -996,13 +996,13 @@ namespace Mutagen.Bethesda.Skyrim
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((HeadParts == null ? DefaultOn : !HeadParts.GetCrystal().CopyNothing, HeadParts?.GetCrystal()));
+                ret.Add((HeadParts == null ? DefaultOn : !HeadParts.GetCrystal().CopyNothing, HeadParts?.GetCrystal().OfEntries()));
                 ret.Add((AvailableMorphs != null ? AvailableMorphs.OnOverall : DefaultOn, AvailableMorphs?.GetCrystal()));
                 ret.Add((RacePresets, null));
                 ret.Add((AvailableHairColors, null));
                 ret.Add((FaceDetails, null));
                 ret.Add((DefaultFaceTexture, null));
-                ret.Add((TintMasks == null ? DefaultOn : !TintMasks.GetCrystal().CopyNothing, TintMasks?.GetCrystal()));
+                ret.Add((TintMasks == null ? DefaultOn : !TintMasks.GetCrystal().CopyNothing, TintMasks?.GetCrystal().OfEntries()));
                 ret.Add((Model != null ? Model.OnOverall : DefaultOn, Model?.GetCrystal()));
             }
 
@@ -1817,6 +1817,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)HeadData_FieldIndex.HeadParts) ?? true))
             {
                 errorMask?.PushIndex((int)HeadData_FieldIndex.HeadParts);
@@ -1846,7 +1847,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)HeadData_FieldIndex.AvailableMorphs);
                 try
                 {
-                    if(rhs.AvailableMorphs is {} rhsAvailableMorphs)
+                    if (!deepCopy && copyMask.TakesPart((int)HeadData_FieldIndex.AvailableMorphs, out var AvailableMorphsMask) && item.AvailableMorphs is {} itemAvailableMorphs)
+                    {
+                        itemAvailableMorphs.DeepCopyIn(rhs.AvailableMorphs ?? new AvailableMorphs(), errorMask, AvailableMorphsMask);
+                    }
+                    else if(rhs.AvailableMorphs is {} rhsAvailableMorphs)
                     {
                         item.AvailableMorphs = rhsAvailableMorphs.DeepCopy(
                             errorMask: errorMask,
@@ -1957,7 +1962,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)HeadData_FieldIndex.Model);
                 try
                 {
-                    if(rhs.Model is {} rhsModel)
+                    if (!deepCopy && copyMask.TakesPart((int)HeadData_FieldIndex.Model, out var ModelMask) && item.Model is {} itemModel)
+                    {
+                        itemModel.DeepCopyIn(rhs.Model ?? new Model(), errorMask, ModelMask);
+                    }
+                    else if(rhs.Model is {} rhsModel)
                     {
                         item.Model = rhsModel.DeepCopy(
                             errorMask: errorMask,

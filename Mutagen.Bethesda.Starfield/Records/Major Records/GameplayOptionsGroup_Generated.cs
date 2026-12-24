@@ -965,11 +965,11 @@ namespace Mutagen.Bethesda.Starfield
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.Name = object.Equals(item.Name, rhs.Name);
-            ret.Options = EqualsMaskHelper.EqualsHelper(
+            ret.Options = MutagenEqualsMaskHelper.EqualsHelper(
                 item.Options,
                 rhs.Options,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
-                include);
+                include: include);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -1213,6 +1213,30 @@ namespace Mutagen.Bethesda.Starfield
         
         #endregion
         
+        public override StarfieldMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IStarfieldMajorRecordGetter item,
+            IStarfieldMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IGameplayOptionsGroupGetter ownRhs) return GetEqualsMask((IGameplayOptionsGroupGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new GameplayOptionsGroup.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IGameplayOptionsGroupGetter ownRhs) return GetEqualsMask((IGameplayOptionsGroupGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new GameplayOptionsGroup.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1243,6 +1267,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -1280,7 +1305,18 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)GameplayOptionsGroup_FieldIndex.Options);
                 try
                 {
-                    if(rhs.Options is {} rhsOptions)
+                    if (!deepCopy && copyMask.TakesPart((int)GameplayOptionsGroup_FieldIndex.Options, out var OptionsMask) && item.Options is {} itemOptions)
+                    {
+                        var fromOptions = rhs.Options ?? PartialCopy.Emptied((AGameplayOptionsNode)itemOptions.DeepCopy());
+                        if (!PartialCopy.IsSameClass(itemOptions, fromOptions))
+                        {
+                            // It becomes one of the source's class; the fields that both classes have stay
+                            item.Options = fromOptions.DeepCopy(errorMask, OptionsMask);
+                            AGameplayOptionsNodeSetterTranslationCommon.Instance.DeepCopyIn(item.Options, itemOptions, errorMask, copyMask: null, deepCopy: deepCopy);
+                        }
+                        item.Options.DeepCopyIn(fromOptions, errorMask, OptionsMask);
+                    }
+                    else if(rhs.Options is {} rhsOptions)
                     {
                         item.Options = rhsOptions.DeepCopy(
                             errorMask: errorMask,

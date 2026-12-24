@@ -955,11 +955,11 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.VirtualMachineAdapter,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.Rules = EqualsMaskHelper.EqualsHelper(
+            ret.Rules = MutagenEqualsMaskHelper.EqualsHelper(
                 item.Rules,
                 rhs.Rules,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
-                include);
+                include: include);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -1214,6 +1214,30 @@ namespace Mutagen.Bethesda.Starfield
         
         #endregion
         
+        public override StarfieldMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IStarfieldMajorRecordGetter item,
+            IStarfieldMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IInstanceNamingRulesGetter ownRhs) return GetEqualsMask((IInstanceNamingRulesGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new InstanceNamingRules.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IInstanceNamingRulesGetter ownRhs) return GetEqualsMask((IInstanceNamingRulesGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new InstanceNamingRules.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1244,6 +1268,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -1277,7 +1302,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)InstanceNamingRules_FieldIndex.VirtualMachineAdapter);
                 try
                 {
-                    if(rhs.VirtualMachineAdapter is {} rhsVirtualMachineAdapter)
+                    if (!deepCopy && copyMask.TakesPart((int)InstanceNamingRules_FieldIndex.VirtualMachineAdapter, out var VirtualMachineAdapterMask) && item.VirtualMachineAdapter is {} itemVirtualMachineAdapter)
+                    {
+                        itemVirtualMachineAdapter.DeepCopyIn(rhs.VirtualMachineAdapter ?? new VirtualMachineAdapter(), errorMask, VirtualMachineAdapterMask);
+                    }
+                    else if(rhs.VirtualMachineAdapter is {} rhsVirtualMachineAdapter)
                     {
                         item.VirtualMachineAdapter = rhsVirtualMachineAdapter.DeepCopy(
                             errorMask: errorMask,
@@ -1303,7 +1332,18 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)InstanceNamingRules_FieldIndex.Rules);
                 try
                 {
-                    if(rhs.Rules is {} rhsRules)
+                    if (!deepCopy && copyMask.TakesPart((int)InstanceNamingRules_FieldIndex.Rules, out var RulesMask) && item.Rules is {} itemRules)
+                    {
+                        var fromRules = rhs.Rules ?? PartialCopy.Emptied((AInstanceNamingRules)itemRules.DeepCopy());
+                        if (!PartialCopy.IsSameClass(itemRules, fromRules))
+                        {
+                            // It becomes one of the source's class; the fields that both classes have stay
+                            item.Rules = fromRules.DeepCopy(errorMask, RulesMask);
+                            AInstanceNamingRulesSetterTranslationCommon.Instance.DeepCopyIn(item.Rules, itemRules, errorMask, copyMask: null, deepCopy: deepCopy);
+                        }
+                        item.Rules.DeepCopyIn(fromRules, errorMask, RulesMask);
+                    }
+                    else if(rhs.Rules is {} rhsRules)
                     {
                         item.Rules = rhsRules.DeepCopy(
                             errorMask: errorMask,

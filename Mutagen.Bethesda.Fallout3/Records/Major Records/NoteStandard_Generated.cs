@@ -946,6 +946,18 @@ namespace Mutagen.Bethesda.Fallout3
             yield break;
         }
         
+        public override ANoteData.Mask<bool> GetEqualsMaskByClass(
+            IANoteDataGetter item,
+            IANoteDataGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is INoteStandardGetter ownRhs) return GetEqualsMask((INoteStandardGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new NoteStandard.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -961,6 +973,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (IANoteData)item,
                 (IANoteDataGetter)rhs,

@@ -793,7 +793,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Keywords.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -805,7 +805,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Flora.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -816,7 +816,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.ResourceGeneration.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -827,8 +827,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.ProceduralObjectGeneration.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -839,7 +839,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.ObjectSwaps.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -850,7 +850,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.MaterialSwaps.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -880,8 +880,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.MarkerObjectKeywords.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -892,8 +892,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Terrain.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2097,7 +2097,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((FilterString, null));
                 ret.Add((Flora, null));
                 ret.Add((ResourceGeneration, null));
-                ret.Add((ProceduralObjectGeneration == null ? DefaultOn : !ProceduralObjectGeneration.GetCrystal().CopyNothing, ProceduralObjectGeneration?.GetCrystal()));
+                ret.Add((ProceduralObjectGeneration == null ? DefaultOn : !ProceduralObjectGeneration.GetCrystal().CopyNothing, ProceduralObjectGeneration?.GetCrystal().OfEntries()));
                 ret.Add((ObjectSwaps, null));
                 ret.Add((MaterialSwaps, null));
                 ret.Add((Climate, null));
@@ -2115,8 +2115,8 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((SurfaceColor2, null));
                 ret.Add((RockTint, null));
                 ret.Add((Type, null));
-                ret.Add((MarkerObjectKeywords == null ? DefaultOn : !MarkerObjectKeywords.GetCrystal().CopyNothing, MarkerObjectKeywords?.GetCrystal()));
-                ret.Add((Terrain == null ? DefaultOn : !Terrain.GetCrystal().CopyNothing, Terrain?.GetCrystal()));
+                ret.Add((MarkerObjectKeywords == null ? DefaultOn : !MarkerObjectKeywords.GetCrystal().CopyNothing, MarkerObjectKeywords?.GetCrystal().OfEntries()));
+                ret.Add((Terrain == null ? DefaultOn : !Terrain.GetCrystal().CopyNothing, Terrain?.GetCrystal().OfEntries()));
                 ret.Add((GroundLayerNormal, null));
                 ret.Add((BTPS != null ? BTPS.OnOverall : DefaultOn, BTPS?.GetCrystal()));
                 ret.Add((DistantView != null ? DistantView.OnOverall : DefaultOn, DistantView?.GetCrystal()));
@@ -3646,6 +3646,30 @@ namespace Mutagen.Bethesda.Starfield
         
         #endregion
         
+        public override StarfieldMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IStarfieldMajorRecordGetter item,
+            IStarfieldMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IBiomeGetter ownRhs) return GetEqualsMask((IBiomeGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Biome.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IBiomeGetter ownRhs) return GetEqualsMask((IBiomeGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Biome.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -3676,6 +3700,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -3856,7 +3881,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Biome_FieldIndex.Water);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)Biome_FieldIndex.Water) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)Biome_FieldIndex.Water, out var WaterMask))
+                    {
+                        item.Water.DeepCopyIn(rhs.Water, errorMask, WaterMask);
+                    }
+                    else
                     {
                         item.Water = rhs.Water.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)Biome_FieldIndex.Water),
@@ -3982,7 +4011,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Biome_FieldIndex.BTPS);
                 try
                 {
-                    if(rhs.BTPS is {} rhsBTPS)
+                    if (!deepCopy && copyMask.TakesPart((int)Biome_FieldIndex.BTPS, out var BTPSMask) && item.BTPS is {} itemBTPS)
+                    {
+                        itemBTPS.DeepCopyIn(rhs.BTPS ?? new BiomeBTPS(), errorMask, BTPSMask);
+                    }
+                    else if(rhs.BTPS is {} rhsBTPS)
                     {
                         item.BTPS = rhsBTPS.DeepCopy(
                             errorMask: errorMask,
@@ -4008,7 +4041,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Biome_FieldIndex.DistantView);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)Biome_FieldIndex.DistantView) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)Biome_FieldIndex.DistantView, out var DistantViewMask))
+                    {
+                        item.DistantView.DeepCopyIn(rhs.DistantView, errorMask, DistantViewMask);
+                    }
+                    else
                     {
                         item.DistantView = rhs.DistantView.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)Biome_FieldIndex.DistantView),

@@ -290,7 +290,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.MaterialSwaps.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -301,7 +301,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.MaterialSwaps2.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1475,6 +1475,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)Model_FieldIndex.File) ?? true))
             {
                 item.File = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.File, rhs.File);

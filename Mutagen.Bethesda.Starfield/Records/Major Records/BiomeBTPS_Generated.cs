@@ -1189,12 +1189,17 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)BiomeBTPS_FieldIndex.Base) ?? true))
             {
                 errorMask?.PushIndex((int)BiomeBTPS_FieldIndex.Base);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)BiomeBTPS_FieldIndex.Base) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)BiomeBTPS_FieldIndex.Base, out var BaseMask))
+                    {
+                        item.Base.DeepCopyIn(rhs.Base, errorMask, BaseMask);
+                    }
+                    else
                     {
                         item.Base = rhs.Base.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)BiomeBTPS_FieldIndex.Base),
@@ -1216,7 +1221,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)BiomeBTPS_FieldIndex.Flow);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)BiomeBTPS_FieldIndex.Flow) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)BiomeBTPS_FieldIndex.Flow, out var FlowMask))
+                    {
+                        item.Flow.DeepCopyIn(rhs.Flow, errorMask, FlowMask);
+                    }
+                    else
                     {
                         item.Flow = rhs.Flow.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)BiomeBTPS_FieldIndex.Flow),
@@ -1238,7 +1247,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)BiomeBTPS_FieldIndex.FlatOuter);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)BiomeBTPS_FieldIndex.FlatOuter) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)BiomeBTPS_FieldIndex.FlatOuter, out var FlatOuterMask))
+                    {
+                        item.FlatOuter.DeepCopyIn(rhs.FlatOuter, errorMask, FlatOuterMask);
+                    }
+                    else
                     {
                         item.FlatOuter = rhs.FlatOuter.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)BiomeBTPS_FieldIndex.FlatOuter),
@@ -1260,7 +1273,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)BiomeBTPS_FieldIndex.FlatInner);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)BiomeBTPS_FieldIndex.FlatInner) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)BiomeBTPS_FieldIndex.FlatInner, out var FlatInnerMask))
+                    {
+                        item.FlatInner.DeepCopyIn(rhs.FlatInner, errorMask, FlatInnerMask);
+                    }
+                    else
                     {
                         item.FlatInner = rhs.FlatInner.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)BiomeBTPS_FieldIndex.FlatInner),
@@ -1282,7 +1299,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)BiomeBTPS_FieldIndex.Talus);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)BiomeBTPS_FieldIndex.Talus) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)BiomeBTPS_FieldIndex.Talus, out var TalusMask))
+                    {
+                        item.Talus.DeepCopyIn(rhs.Talus, errorMask, TalusMask);
+                    }
+                    else
                     {
                         item.Talus = rhs.Talus.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)BiomeBTPS_FieldIndex.Talus),
@@ -1304,7 +1325,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)BiomeBTPS_FieldIndex.Solid);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)BiomeBTPS_FieldIndex.Solid) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)BiomeBTPS_FieldIndex.Solid, out var SolidMask))
+                    {
+                        item.Solid.DeepCopyIn(rhs.Solid, errorMask, SolidMask);
+                    }
+                    else
                     {
                         item.Solid = rhs.Solid.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)BiomeBTPS_FieldIndex.Solid),
@@ -1326,7 +1351,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)BiomeBTPS_FieldIndex.Path);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)BiomeBTPS_FieldIndex.Path) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)BiomeBTPS_FieldIndex.Path, out var PathMask))
+                    {
+                        item.Path.DeepCopyIn(rhs.Path, errorMask, PathMask);
+                    }
+                    else
                     {
                         item.Path = rhs.Path.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)BiomeBTPS_FieldIndex.Path),

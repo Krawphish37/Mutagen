@@ -191,8 +191,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Members.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -413,7 +413,7 @@ namespace Mutagen.Bethesda.Starfield
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((Members == null ? DefaultOn : !Members.GetCrystal().CopyNothing, Members?.GetCrystal()));
+                ret.Add((Members == null ? DefaultOn : !Members.GetCrystal().CopyNothing, Members?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -945,6 +945,18 @@ namespace Mutagen.Bethesda.Starfield
             yield break;
         }
         
+        public override ScriptProperty.Mask<bool> GetEqualsMaskByClass(
+            IScriptPropertyGetter item,
+            IScriptPropertyGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IScriptStructPropertyGetter ownRhs) return GetEqualsMask((IScriptStructPropertyGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new ScriptStructProperty.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -960,6 +972,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (IScriptProperty)item,
                 (IScriptPropertyGetter)rhs,

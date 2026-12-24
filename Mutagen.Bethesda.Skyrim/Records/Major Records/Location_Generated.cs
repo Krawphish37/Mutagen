@@ -859,8 +859,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.PersistentActorReferencesAdded.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -871,8 +871,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.PersistentActorReferencesStatic.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -883,7 +883,7 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.PersistentActorReferencesRemoved.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -894,8 +894,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.UniqueActorReferencesAdded.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -906,8 +906,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.UniqueActorReferencesStatic.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -918,7 +918,7 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.UniqueActorReferencesRemoved.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -929,8 +929,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.LocationRefTypeReferencesAdded.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -941,8 +941,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.LocationRefTypeReferencesStatic.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -953,7 +953,7 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.LocationRefTypeReferencesRemoved.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -964,8 +964,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.WorldspaceCellsAdded.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -976,8 +976,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.WorldspaceCellsStatic.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -988,8 +988,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.WorldspaceCellsRemoved.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1000,7 +1000,7 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.InitiallyDisabledReferencesAdded.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1011,7 +1011,7 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.InitiallyDisabledReferencesStatic.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1022,8 +1022,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.EnableParentReferencesAdded.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1034,8 +1034,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.EnableParentReferencesStatic.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1047,7 +1047,7 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Keywords.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -2491,22 +2491,22 @@ namespace Mutagen.Bethesda.Skyrim
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((PersistentActorReferencesAdded == null ? DefaultOn : !PersistentActorReferencesAdded.GetCrystal().CopyNothing, PersistentActorReferencesAdded?.GetCrystal()));
-                ret.Add((PersistentActorReferencesStatic == null ? DefaultOn : !PersistentActorReferencesStatic.GetCrystal().CopyNothing, PersistentActorReferencesStatic?.GetCrystal()));
+                ret.Add((PersistentActorReferencesAdded == null ? DefaultOn : !PersistentActorReferencesAdded.GetCrystal().CopyNothing, PersistentActorReferencesAdded?.GetCrystal().OfEntries()));
+                ret.Add((PersistentActorReferencesStatic == null ? DefaultOn : !PersistentActorReferencesStatic.GetCrystal().CopyNothing, PersistentActorReferencesStatic?.GetCrystal().OfEntries()));
                 ret.Add((PersistentActorReferencesRemoved, null));
-                ret.Add((UniqueActorReferencesAdded == null ? DefaultOn : !UniqueActorReferencesAdded.GetCrystal().CopyNothing, UniqueActorReferencesAdded?.GetCrystal()));
-                ret.Add((UniqueActorReferencesStatic == null ? DefaultOn : !UniqueActorReferencesStatic.GetCrystal().CopyNothing, UniqueActorReferencesStatic?.GetCrystal()));
+                ret.Add((UniqueActorReferencesAdded == null ? DefaultOn : !UniqueActorReferencesAdded.GetCrystal().CopyNothing, UniqueActorReferencesAdded?.GetCrystal().OfEntries()));
+                ret.Add((UniqueActorReferencesStatic == null ? DefaultOn : !UniqueActorReferencesStatic.GetCrystal().CopyNothing, UniqueActorReferencesStatic?.GetCrystal().OfEntries()));
                 ret.Add((UniqueActorReferencesRemoved, null));
-                ret.Add((LocationRefTypeReferencesAdded == null ? DefaultOn : !LocationRefTypeReferencesAdded.GetCrystal().CopyNothing, LocationRefTypeReferencesAdded?.GetCrystal()));
-                ret.Add((LocationRefTypeReferencesStatic == null ? DefaultOn : !LocationRefTypeReferencesStatic.GetCrystal().CopyNothing, LocationRefTypeReferencesStatic?.GetCrystal()));
+                ret.Add((LocationRefTypeReferencesAdded == null ? DefaultOn : !LocationRefTypeReferencesAdded.GetCrystal().CopyNothing, LocationRefTypeReferencesAdded?.GetCrystal().OfEntries()));
+                ret.Add((LocationRefTypeReferencesStatic == null ? DefaultOn : !LocationRefTypeReferencesStatic.GetCrystal().CopyNothing, LocationRefTypeReferencesStatic?.GetCrystal().OfEntries()));
                 ret.Add((LocationRefTypeReferencesRemoved, null));
-                ret.Add((WorldspaceCellsAdded == null ? DefaultOn : !WorldspaceCellsAdded.GetCrystal().CopyNothing, WorldspaceCellsAdded?.GetCrystal()));
-                ret.Add((WorldspaceCellsStatic == null ? DefaultOn : !WorldspaceCellsStatic.GetCrystal().CopyNothing, WorldspaceCellsStatic?.GetCrystal()));
-                ret.Add((WorldspaceCellsRemoved == null ? DefaultOn : !WorldspaceCellsRemoved.GetCrystal().CopyNothing, WorldspaceCellsRemoved?.GetCrystal()));
+                ret.Add((WorldspaceCellsAdded == null ? DefaultOn : !WorldspaceCellsAdded.GetCrystal().CopyNothing, WorldspaceCellsAdded?.GetCrystal().OfEntries()));
+                ret.Add((WorldspaceCellsStatic == null ? DefaultOn : !WorldspaceCellsStatic.GetCrystal().CopyNothing, WorldspaceCellsStatic?.GetCrystal().OfEntries()));
+                ret.Add((WorldspaceCellsRemoved == null ? DefaultOn : !WorldspaceCellsRemoved.GetCrystal().CopyNothing, WorldspaceCellsRemoved?.GetCrystal().OfEntries()));
                 ret.Add((InitiallyDisabledReferencesAdded, null));
                 ret.Add((InitiallyDisabledReferencesStatic, null));
-                ret.Add((EnableParentReferencesAdded == null ? DefaultOn : !EnableParentReferencesAdded.GetCrystal().CopyNothing, EnableParentReferencesAdded?.GetCrystal()));
-                ret.Add((EnableParentReferencesStatic == null ? DefaultOn : !EnableParentReferencesStatic.GetCrystal().CopyNothing, EnableParentReferencesStatic?.GetCrystal()));
+                ret.Add((EnableParentReferencesAdded == null ? DefaultOn : !EnableParentReferencesAdded.GetCrystal().CopyNothing, EnableParentReferencesAdded?.GetCrystal().OfEntries()));
+                ret.Add((EnableParentReferencesStatic == null ? DefaultOn : !EnableParentReferencesStatic.GetCrystal().CopyNothing, EnableParentReferencesStatic?.GetCrystal().OfEntries()));
                 ret.Add((Name, null));
                 ret.Add((Keywords, null));
                 ret.Add((ParentLocation, null));
@@ -4133,6 +4133,30 @@ namespace Mutagen.Bethesda.Skyrim
         
         #endregion
         
+        public override SkyrimMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            ISkyrimMajorRecordGetter item,
+            ISkyrimMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ILocationGetter ownRhs) return GetEqualsMask((ILocationGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Location.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ILocationGetter ownRhs) return GetEqualsMask((ILocationGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Location.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -4163,6 +4187,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(

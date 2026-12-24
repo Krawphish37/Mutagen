@@ -959,12 +959,17 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)LeveledNpcEntry_FieldIndex.Data) ?? true))
             {
                 errorMask?.PushIndex((int)LeveledNpcEntry_FieldIndex.Data);
                 try
                 {
-                    if(rhs.Data is {} rhsData)
+                    if (!deepCopy && copyMask.TakesPart((int)LeveledNpcEntry_FieldIndex.Data, out var DataMask) && item.Data is {} itemData)
+                    {
+                        itemData.DeepCopyIn(rhs.Data ?? new LeveledNpcEntryData(), errorMask, DataMask);
+                    }
+                    else if(rhs.Data is {} rhsData)
                     {
                         item.Data = rhsData.DeepCopy(
                             errorMask: errorMask,
@@ -990,7 +995,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)LeveledNpcEntry_FieldIndex.ExtraData);
                 try
                 {
-                    if(rhs.ExtraData is {} rhsExtraData)
+                    if (!deepCopy && copyMask.TakesPart((int)LeveledNpcEntry_FieldIndex.ExtraData, out var ExtraDataMask) && item.ExtraData is {} itemExtraData)
+                    {
+                        itemExtraData.DeepCopyIn(rhs.ExtraData ?? new ExtraData(), errorMask, ExtraDataMask);
+                    }
+                    else if(rhs.ExtraData is {} rhsExtraData)
                     {
                         item.ExtraData = rhsExtraData.DeepCopy(
                             errorMask: errorMask,

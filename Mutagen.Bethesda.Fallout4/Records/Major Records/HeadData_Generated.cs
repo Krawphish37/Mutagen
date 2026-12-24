@@ -425,8 +425,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.HeadParts.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -437,7 +437,7 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.RacePresets.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -448,7 +448,7 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.AvailableHairColors.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -459,7 +459,7 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.FaceDetails.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -471,8 +471,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.TintLayers.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -483,8 +483,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.MorphGroups.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -495,8 +495,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.FaceMorphs.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1194,14 +1194,14 @@ namespace Mutagen.Bethesda.Fallout4
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((NeckFatAdjustmentsScale != null ? NeckFatAdjustmentsScale.OnOverall : DefaultOn, NeckFatAdjustmentsScale?.GetCrystal()));
-                ret.Add((HeadParts == null ? DefaultOn : !HeadParts.GetCrystal().CopyNothing, HeadParts?.GetCrystal()));
+                ret.Add((HeadParts == null ? DefaultOn : !HeadParts.GetCrystal().CopyNothing, HeadParts?.GetCrystal().OfEntries()));
                 ret.Add((RacePresets, null));
                 ret.Add((AvailableHairColors, null));
                 ret.Add((FaceDetails, null));
                 ret.Add((DefaultFaceTexture, null));
-                ret.Add((TintLayers == null ? DefaultOn : !TintLayers.GetCrystal().CopyNothing, TintLayers?.GetCrystal()));
-                ret.Add((MorphGroups == null ? DefaultOn : !MorphGroups.GetCrystal().CopyNothing, MorphGroups?.GetCrystal()));
-                ret.Add((FaceMorphs == null ? DefaultOn : !FaceMorphs.GetCrystal().CopyNothing, FaceMorphs?.GetCrystal()));
+                ret.Add((TintLayers == null ? DefaultOn : !TintLayers.GetCrystal().CopyNothing, TintLayers?.GetCrystal().OfEntries()));
+                ret.Add((MorphGroups == null ? DefaultOn : !MorphGroups.GetCrystal().CopyNothing, MorphGroups?.GetCrystal().OfEntries()));
+                ret.Add((FaceMorphs == null ? DefaultOn : !FaceMorphs.GetCrystal().CopyNothing, FaceMorphs?.GetCrystal().OfEntries()));
                 ret.Add((MaleWrinkleMapPath, null));
             }
 
@@ -2081,12 +2081,17 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)HeadData_FieldIndex.NeckFatAdjustmentsScale) ?? true))
             {
                 errorMask?.PushIndex((int)HeadData_FieldIndex.NeckFatAdjustmentsScale);
                 try
                 {
-                    if(rhs.NeckFatAdjustmentsScale is {} rhsNeckFatAdjustmentsScale)
+                    if (!deepCopy && copyMask.TakesPart((int)HeadData_FieldIndex.NeckFatAdjustmentsScale, out var NeckFatAdjustmentsScaleMask) && item.NeckFatAdjustmentsScale is {} itemNeckFatAdjustmentsScale)
+                    {
+                        itemNeckFatAdjustmentsScale.DeepCopyIn(rhs.NeckFatAdjustmentsScale ?? new NeckFatAdjustmentsScale(), errorMask, NeckFatAdjustmentsScaleMask);
+                    }
+                    else if(rhs.NeckFatAdjustmentsScale is {} rhsNeckFatAdjustmentsScale)
                     {
                         item.NeckFatAdjustmentsScale = rhsNeckFatAdjustmentsScale.DeepCopy(
                             errorMask: errorMask,

@@ -426,7 +426,7 @@ namespace Mutagen.Bethesda.Fallout4
             IAAudioEffectGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            return ((AAudioEffectCommon)((IAAudioEffectGetter)item).CommonInstance()!).GetEqualsMask(
+            return ((AAudioEffectCommon)((IAAudioEffectGetter)item).CommonInstance()!).GetEqualsMaskByClass(
                 item: item,
                 rhs: rhs,
                 include: include);
@@ -792,6 +792,14 @@ namespace Mutagen.Bethesda.Fallout4
             yield break;
         }
         
+        public virtual AAudioEffect.Mask<bool> GetEqualsMaskByClass(
+            IAAudioEffectGetter item,
+            IAAudioEffectGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            return GetEqualsMask(item, rhs, include);
+        }
+        
         #endregion
         
     }
@@ -807,6 +815,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)AAudioEffect_FieldIndex.Enabled) ?? true))
             {
                 item.Enabled = rhs.Enabled;

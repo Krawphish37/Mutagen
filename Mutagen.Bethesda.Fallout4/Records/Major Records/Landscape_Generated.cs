@@ -359,7 +359,7 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.VertexNormals.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -375,7 +375,7 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.VertexColors.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -386,8 +386,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.Layers.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -398,7 +398,7 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.Textures.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -409,8 +409,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.MPCDs.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -942,9 +942,9 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((VertexNormals, null));
                 ret.Add((VertexHeightMap != null ? VertexHeightMap.OnOverall : DefaultOn, VertexHeightMap?.GetCrystal()));
                 ret.Add((VertexColors, null));
-                ret.Add((Layers == null ? DefaultOn : !Layers.GetCrystal().CopyNothing, Layers?.GetCrystal()));
+                ret.Add((Layers == null ? DefaultOn : !Layers.GetCrystal().CopyNothing, Layers?.GetCrystal().OfEntries()));
                 ret.Add((Textures, null));
-                ret.Add((MPCDs == null ? DefaultOn : !MPCDs.GetCrystal().CopyNothing, MPCDs?.GetCrystal()));
+                ret.Add((MPCDs == null ? DefaultOn : !MPCDs.GetCrystal().CopyNothing, MPCDs?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1503,23 +1503,26 @@ namespace Mutagen.Bethesda.Fallout4
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.DATA = MemorySliceExt.SequenceEqual(item.DATA, rhs.DATA);
-            ret.VertexNormals = item.VertexNormals.Array2dEqualsHelper(
+            ret.VertexNormals = MutagenEqualsMaskHelper.Array2dEqualsHelper(
+                item.VertexNormals,
                 rhs.VertexNormals,
                 (l, r) => l.Equals(r),
-                include);
+                include: include);
             ret.VertexHeightMap = EqualsMaskHelper.EqualsHelper(
                 item.VertexHeightMap,
                 rhs.VertexHeightMap,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.VertexColors = item.VertexColors.Array2dEqualsHelper(
+            ret.VertexColors = MutagenEqualsMaskHelper.Array2dEqualsHelper(
+                item.VertexColors,
                 rhs.VertexColors,
                 (l, r) => l.Equals(r),
-                include);
-            ret.Layers = item.Layers.CollectionEqualsHelper(
+                include: include);
+            ret.Layers = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Layers,
                 rhs.Layers,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             ret.Textures = item.Textures.CollectionEqualsHelper(
                 rhs.Textures,
                 (l, r) => object.Equals(l, r),
@@ -1899,6 +1902,30 @@ namespace Mutagen.Bethesda.Fallout4
         
         #endregion
         
+        public override Fallout4MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IFallout4MajorRecordGetter item,
+            IFallout4MajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ILandscapeGetter ownRhs) return GetEqualsMask((ILandscapeGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Landscape.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ILandscapeGetter ownRhs) return GetEqualsMask((ILandscapeGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Landscape.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1929,6 +1956,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -1998,7 +2026,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)Landscape_FieldIndex.VertexHeightMap);
                 try
                 {
-                    if(rhs.VertexHeightMap is {} rhsVertexHeightMap)
+                    if (!deepCopy && copyMask.TakesPart((int)Landscape_FieldIndex.VertexHeightMap, out var VertexHeightMapMask) && item.VertexHeightMap is {} itemVertexHeightMap)
+                    {
+                        itemVertexHeightMap.DeepCopyIn(rhs.VertexHeightMap ?? new LandscapeVertexHeightMap(), errorMask, VertexHeightMapMask);
+                    }
+                    else if(rhs.VertexHeightMap is {} rhsVertexHeightMap)
                     {
                         item.VertexHeightMap = rhsVertexHeightMap.DeepCopy(
                             errorMask: errorMask,

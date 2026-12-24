@@ -398,7 +398,7 @@ namespace Mutagen.Bethesda.Fallout3
             IAScriptReferenceGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            return ((AScriptReferenceCommon)((IAScriptReferenceGetter)item).CommonInstance()!).GetEqualsMask(
+            return ((AScriptReferenceCommon)((IAScriptReferenceGetter)item).CommonInstance()!).GetEqualsMaskByClass(
                 item: item,
                 rhs: rhs,
                 include: include);
@@ -755,6 +755,14 @@ namespace Mutagen.Bethesda.Fallout3
             yield break;
         }
         
+        public virtual AScriptReference.Mask<bool> GetEqualsMaskByClass(
+            IAScriptReferenceGetter item,
+            IAScriptReferenceGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            return GetEqualsMask(item, rhs, include);
+        }
+        
         #endregion
         
     }
@@ -770,6 +778,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             DeepCopyInCustom(
                 item: item,
                 rhs: rhs,

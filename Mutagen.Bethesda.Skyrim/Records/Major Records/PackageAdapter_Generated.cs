@@ -877,6 +877,18 @@ namespace Mutagen.Bethesda.Skyrim
             yield break;
         }
         
+        public override AVirtualMachineAdapter.Mask<bool> GetEqualsMaskByClass(
+            IAVirtualMachineAdapterGetter item,
+            IAVirtualMachineAdapterGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IPackageAdapterGetter ownRhs) return GetEqualsMask((IPackageAdapterGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new PackageAdapter.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -892,6 +904,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (IAVirtualMachineAdapter)item,
                 (IAVirtualMachineAdapterGetter)rhs,
@@ -903,7 +916,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)PackageAdapter_FieldIndex.ScriptFragments);
                 try
                 {
-                    if(rhs.ScriptFragments is {} rhsScriptFragments)
+                    if (!deepCopy && copyMask.TakesPart((int)PackageAdapter_FieldIndex.ScriptFragments, out var ScriptFragmentsMask) && item.ScriptFragments is {} itemScriptFragments)
+                    {
+                        itemScriptFragments.DeepCopyIn(rhs.ScriptFragments ?? new PackageScriptFragments(), errorMask, ScriptFragmentsMask);
+                    }
+                    else if(rhs.ScriptFragments is {} rhsScriptFragments)
                     {
                         item.ScriptFragments = rhsScriptFragments.DeepCopy(
                             errorMask: errorMask,

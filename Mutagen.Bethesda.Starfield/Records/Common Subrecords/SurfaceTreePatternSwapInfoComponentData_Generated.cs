@@ -196,8 +196,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Data.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -459,7 +459,7 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((Data == null ? DefaultOn : !Data.GetCrystal().CopyNothing, Data?.GetCrystal()));
+                ret.Add((Data == null ? DefaultOn : !Data.GetCrystal().CopyNothing, Data?.GetCrystal().OfEntries()));
                 ret.Add((Unknown, null));
             }
 
@@ -1001,6 +1001,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)SurfaceTreePatternSwapInfoComponentData_FieldIndex.Data) ?? true))
             {
                 errorMask?.PushIndex((int)SurfaceTreePatternSwapInfoComponentData_FieldIndex.Data);

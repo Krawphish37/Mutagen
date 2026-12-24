@@ -295,8 +295,8 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         foreach (var item in this.Conditions.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -593,7 +593,7 @@ namespace Mutagen.Bethesda.Oblivion
                 ret.Add((Location != null ? Location.OnOverall : DefaultOn, Location?.GetCrystal()));
                 ret.Add((Schedule != null ? Schedule.OnOverall : DefaultOn, Schedule?.GetCrystal()));
                 ret.Add((Target != null ? Target.OnOverall : DefaultOn, Target?.GetCrystal()));
-                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
+                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1461,6 +1461,30 @@ namespace Mutagen.Bethesda.Oblivion
         
         #endregion
         
+        public override OblivionMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IOblivionMajorRecordGetter item,
+            IOblivionMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IAIPackageGetter ownRhs) return GetEqualsMask((IAIPackageGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new AIPackage.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IAIPackageGetter ownRhs) return GetEqualsMask((IAIPackageGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new AIPackage.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1491,6 +1515,7 @@ namespace Mutagen.Bethesda.Oblivion
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -1524,7 +1549,11 @@ namespace Mutagen.Bethesda.Oblivion
                 errorMask?.PushIndex((int)AIPackage_FieldIndex.Data);
                 try
                 {
-                    if(rhs.Data is {} rhsData)
+                    if (!deepCopy && copyMask.TakesPart((int)AIPackage_FieldIndex.Data, out var DataMask) && item.Data is {} itemData)
+                    {
+                        itemData.DeepCopyIn(rhs.Data ?? new AIPackageData(), errorMask, DataMask);
+                    }
+                    else if(rhs.Data is {} rhsData)
                     {
                         item.Data = rhsData.DeepCopy(
                             errorMask: errorMask,
@@ -1550,7 +1579,11 @@ namespace Mutagen.Bethesda.Oblivion
                 errorMask?.PushIndex((int)AIPackage_FieldIndex.Location);
                 try
                 {
-                    if(rhs.Location is {} rhsLocation)
+                    if (!deepCopy && copyMask.TakesPart((int)AIPackage_FieldIndex.Location, out var LocationMask) && item.Location is {} itemLocation)
+                    {
+                        itemLocation.DeepCopyIn(rhs.Location ?? new AIPackageLocation(), errorMask, LocationMask);
+                    }
+                    else if(rhs.Location is {} rhsLocation)
                     {
                         item.Location = rhsLocation.DeepCopy(
                             errorMask: errorMask,
@@ -1576,7 +1609,11 @@ namespace Mutagen.Bethesda.Oblivion
                 errorMask?.PushIndex((int)AIPackage_FieldIndex.Schedule);
                 try
                 {
-                    if(rhs.Schedule is {} rhsSchedule)
+                    if (!deepCopy && copyMask.TakesPart((int)AIPackage_FieldIndex.Schedule, out var ScheduleMask) && item.Schedule is {} itemSchedule)
+                    {
+                        itemSchedule.DeepCopyIn(rhs.Schedule ?? new AIPackageSchedule(), errorMask, ScheduleMask);
+                    }
+                    else if(rhs.Schedule is {} rhsSchedule)
                     {
                         item.Schedule = rhsSchedule.DeepCopy(
                             errorMask: errorMask,
@@ -1602,7 +1639,11 @@ namespace Mutagen.Bethesda.Oblivion
                 errorMask?.PushIndex((int)AIPackage_FieldIndex.Target);
                 try
                 {
-                    if(rhs.Target is {} rhsTarget)
+                    if (!deepCopy && copyMask.TakesPart((int)AIPackage_FieldIndex.Target, out var TargetMask) && item.Target is {} itemTarget)
+                    {
+                        itemTarget.DeepCopyIn(rhs.Target ?? new AIPackageTarget(), errorMask, TargetMask);
+                    }
+                    else if(rhs.Target is {} rhsTarget)
                     {
                         item.Target = rhsTarget.DeepCopy(
                             errorMask: errorMask,

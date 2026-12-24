@@ -1254,6 +1254,30 @@ namespace Mutagen.Bethesda.Fallout3
         
         #endregion
         
+        public override Fallout3MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IFallout3MajorRecordGetter item,
+            IFallout3MajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IEffectShaderGetter ownRhs) return GetEqualsMask((IEffectShaderGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new EffectShader.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IEffectShaderGetter ownRhs) return GetEqualsMask((IEffectShaderGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new EffectShader.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1284,6 +1308,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -1329,7 +1354,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)EffectShader_FieldIndex.Data);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)EffectShader_FieldIndex.Data) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)EffectShader_FieldIndex.Data, out var DataMask))
+                    {
+                        item.Data.DeepCopyIn(rhs.Data, errorMask, DataMask);
+                    }
+                    else
                     {
                         item.Data = rhs.Data.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)EffectShader_FieldIndex.Data),

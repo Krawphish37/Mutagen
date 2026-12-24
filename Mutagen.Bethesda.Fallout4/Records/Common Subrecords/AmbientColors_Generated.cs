@@ -1160,6 +1160,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)AmbientColors_FieldIndex.DirectionalXPlus) ?? true))
             {
                 item.DirectionalXPlus = rhs.DirectionalXPlus;

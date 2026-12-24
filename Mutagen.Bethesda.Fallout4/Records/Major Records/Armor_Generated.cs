@@ -826,7 +826,7 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.Keywords.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -839,8 +839,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.Armatures.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -858,8 +858,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.Resistances.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -871,7 +871,7 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.AttachParentSlots.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -882,8 +882,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.ObjectTemplates.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1903,7 +1903,7 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((Keywords, null));
                 ret.Add((Description, null));
                 ret.Add((InstanceNaming, null));
-                ret.Add((Armatures == null ? DefaultOn : !Armatures.GetCrystal().CopyNothing, Armatures?.GetCrystal()));
+                ret.Add((Armatures == null ? DefaultOn : !Armatures.GetCrystal().CopyNothing, Armatures?.GetCrystal().OfEntries()));
                 ret.Add((Value, null));
                 ret.Add((Weight, null));
                 ret.Add((Health, null));
@@ -1911,10 +1911,10 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((BaseAddonIndex, null));
                 ret.Add((StaggerRating, null));
                 ret.Add((Unused, null));
-                ret.Add((Resistances == null ? DefaultOn : !Resistances.GetCrystal().CopyNothing, Resistances?.GetCrystal()));
+                ret.Add((Resistances == null ? DefaultOn : !Resistances.GetCrystal().CopyNothing, Resistances?.GetCrystal().OfEntries()));
                 ret.Add((TemplateArmor, null));
                 ret.Add((AttachParentSlots, null));
-                ret.Add((ObjectTemplates == null ? DefaultOn : !ObjectTemplates.GetCrystal().CopyNothing, ObjectTemplates?.GetCrystal()));
+                ret.Add((ObjectTemplates == null ? DefaultOn : !ObjectTemplates.GetCrystal().CopyNothing, ObjectTemplates?.GetCrystal().OfEntries()));
                 ret.Add((FNAMDataTypeState, null));
             }
 
@@ -3576,6 +3576,30 @@ namespace Mutagen.Bethesda.Fallout4
         
         #endregion
         
+        public override Fallout4MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IFallout4MajorRecordGetter item,
+            IFallout4MajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IArmorGetter ownRhs) return GetEqualsMask((IArmorGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Armor.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IArmorGetter ownRhs) return GetEqualsMask((IArmorGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Armor.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -3606,6 +3630,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -3639,7 +3664,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)Armor_FieldIndex.VirtualMachineAdapter);
                 try
                 {
-                    if(rhs.VirtualMachineAdapter is {} rhsVirtualMachineAdapter)
+                    if (!deepCopy && copyMask.TakesPart((int)Armor_FieldIndex.VirtualMachineAdapter, out var VirtualMachineAdapterMask) && item.VirtualMachineAdapter is {} itemVirtualMachineAdapter)
+                    {
+                        itemVirtualMachineAdapter.DeepCopyIn(rhs.VirtualMachineAdapter ?? new VirtualMachineAdapter(), errorMask, VirtualMachineAdapterMask);
+                    }
+                    else if(rhs.VirtualMachineAdapter is {} rhsVirtualMachineAdapter)
                     {
                         item.VirtualMachineAdapter = rhsVirtualMachineAdapter.DeepCopy(
                             errorMask: errorMask,
@@ -3665,7 +3694,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)Armor_FieldIndex.ObjectBounds);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)Armor_FieldIndex.ObjectBounds) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)Armor_FieldIndex.ObjectBounds, out var ObjectBoundsMask))
+                    {
+                        item.ObjectBounds.DeepCopyIn(rhs.ObjectBounds, errorMask, ObjectBoundsMask);
+                    }
+                    else
                     {
                         item.ObjectBounds = rhs.ObjectBounds.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)Armor_FieldIndex.ObjectBounds),
@@ -3701,20 +3734,36 @@ namespace Mutagen.Bethesda.Fallout4
                 {
                     item.WorldModel = GenderedItem.CopyAbsent(
                         item.WorldModel,
-                        WorldModelCrystal);
+                        WorldModelCrystal,
+                        errorMask: errorMask,
+                        copyPart: static (l, e, m) => l!.DeepCopyIn(new ArmorModel(), e, m));
                 }
                 else
                 {
                     item.WorldModel = new GenderedItem<ArmorModel?>(
                         male: (WorldModelCrystal?.GetShouldTranslate(0) ?? true)
-                            ? rhsWorldModelitem.Male?.DeepCopy(
-                                errorMask: errorMask,
-                                WorldModelCrystal?.GetSubCrystal(0))
+                            ? GenderedItem.CopyPart(
+                                item.WorldModel?.Male,
+                                rhsWorldModelitem.Male,
+                                WorldModelCrystal,
+                                MaleFemaleGender.Male,
+                                errorMask,
+                                static (l, r, e, m) => l.DeepCopyIn(r ?? new ArmorModel(), e, m))
+                                ?? rhsWorldModelitem.Male?.DeepCopy(
+                                    errorMask: errorMask,
+                                    WorldModelCrystal?.GetSubCrystal(0))
                             : item.WorldModel?.Male,
                         female: (WorldModelCrystal?.GetShouldTranslate(1) ?? true)
-                            ? rhsWorldModelitem.Female?.DeepCopy(
-                                errorMask: errorMask,
-                                WorldModelCrystal?.GetSubCrystal(1))
+                            ? GenderedItem.CopyPart(
+                                item.WorldModel?.Female,
+                                rhsWorldModelitem.Female,
+                                WorldModelCrystal,
+                                MaleFemaleGender.Female,
+                                errorMask,
+                                static (l, r, e, m) => l.DeepCopyIn(r ?? new ArmorModel(), e, m))
+                                ?? rhsWorldModelitem.Female?.DeepCopy(
+                                    errorMask: errorMask,
+                                    WorldModelCrystal?.GetSubCrystal(1))
                             : item.WorldModel?.Female);
                 }
             }
@@ -3723,7 +3772,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)Armor_FieldIndex.BipedBodyTemplate);
                 try
                 {
-                    if(rhs.BipedBodyTemplate is {} rhsBipedBodyTemplate)
+                    if (!deepCopy && copyMask.TakesPart((int)Armor_FieldIndex.BipedBodyTemplate, out var BipedBodyTemplateMask) && item.BipedBodyTemplate is {} itemBipedBodyTemplate)
+                    {
+                        itemBipedBodyTemplate.DeepCopyIn(rhs.BipedBodyTemplate ?? new BipedBodyTemplate(), errorMask, BipedBodyTemplateMask);
+                    }
+                    else if(rhs.BipedBodyTemplate is {} rhsBipedBodyTemplate)
                     {
                         item.BipedBodyTemplate = rhsBipedBodyTemplate.DeepCopy(
                             errorMask: errorMask,
@@ -3749,7 +3802,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)Armor_FieldIndex.Destructible);
                 try
                 {
-                    if(rhs.Destructible is {} rhsDestructible)
+                    if (!deepCopy && copyMask.TakesPart((int)Armor_FieldIndex.Destructible, out var DestructibleMask) && item.Destructible is {} itemDestructible)
+                    {
+                        itemDestructible.DeepCopyIn(rhs.Destructible ?? new Destructible(), errorMask, DestructibleMask);
+                    }
+                    else if(rhs.Destructible is {} rhsDestructible)
                     {
                         item.Destructible = rhsDestructible.DeepCopy(
                             errorMask: errorMask,

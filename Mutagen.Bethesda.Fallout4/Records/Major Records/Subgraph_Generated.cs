@@ -274,7 +274,7 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.ActorKeywords.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -285,7 +285,7 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.TargetKeywords.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -296,7 +296,7 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.AnimationPaths.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1424,6 +1424,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)Subgraph_FieldIndex.BehaviorGraph) ?? true))
             {
                 item.BehaviorGraph = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.BehaviorGraph, rhs.BehaviorGraph);

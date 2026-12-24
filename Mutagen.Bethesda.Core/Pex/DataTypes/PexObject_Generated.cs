@@ -324,8 +324,8 @@ namespace Mutagen.Bethesda.Pex
                     {
                         foreach (var item in this.StructInfos.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -336,8 +336,8 @@ namespace Mutagen.Bethesda.Pex
                     {
                         foreach (var item in this.Variables.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -348,8 +348,8 @@ namespace Mutagen.Bethesda.Pex
                     {
                         foreach (var item in this.Properties.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -360,8 +360,8 @@ namespace Mutagen.Bethesda.Pex
                     {
                         foreach (var item in this.States.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -925,10 +925,10 @@ namespace Mutagen.Bethesda.Pex
                 ret.Add((IsConst, null));
                 ret.Add((RawUserFlags, null));
                 ret.Add((AutoStateName, null));
-                ret.Add((StructInfos == null ? DefaultOn : !StructInfos.GetCrystal().CopyNothing, StructInfos?.GetCrystal()));
-                ret.Add((Variables == null ? DefaultOn : !Variables.GetCrystal().CopyNothing, Variables?.GetCrystal()));
-                ret.Add((Properties == null ? DefaultOn : !Properties.GetCrystal().CopyNothing, Properties?.GetCrystal()));
-                ret.Add((States == null ? DefaultOn : !States.GetCrystal().CopyNothing, States?.GetCrystal()));
+                ret.Add((StructInfos == null ? DefaultOn : !StructInfos.GetCrystal().CopyNothing, StructInfos?.GetCrystal().OfEntries()));
+                ret.Add((Variables == null ? DefaultOn : !Variables.GetCrystal().CopyNothing, Variables?.GetCrystal().OfEntries()));
+                ret.Add((Properties == null ? DefaultOn : !Properties.GetCrystal().CopyNothing, Properties?.GetCrystal().OfEntries()));
+                ret.Add((States == null ? DefaultOn : !States.GetCrystal().CopyNothing, States?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)

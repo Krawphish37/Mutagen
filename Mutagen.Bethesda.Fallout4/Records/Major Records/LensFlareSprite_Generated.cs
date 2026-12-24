@@ -1016,6 +1016,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)LensFlareSprite_FieldIndex.LensFlareSpriteId) ?? true))
             {
                 item.LensFlareSpriteId = rhs.LensFlareSpriteId;
@@ -1029,7 +1030,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)LensFlareSprite_FieldIndex.Data);
                 try
                 {
-                    if(rhs.Data is {} rhsData)
+                    if (!deepCopy && copyMask.TakesPart((int)LensFlareSprite_FieldIndex.Data, out var DataMask) && item.Data is {} itemData)
+                    {
+                        itemData.DeepCopyIn(rhs.Data ?? new LensFlareSpriteData(), errorMask, DataMask);
+                    }
+                    else if(rhs.Data is {} rhsData)
                     {
                         item.Data = rhsData.DeepCopy(
                             errorMask: errorMask,

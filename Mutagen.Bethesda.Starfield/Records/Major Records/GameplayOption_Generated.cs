@@ -315,8 +315,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Rewards.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -327,7 +327,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Keywords.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -679,7 +679,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Name, null));
                 ret.Add((Description, null));
                 ret.Add((Data != null ? Data.OnOverall : DefaultOn, Data?.GetCrystal()));
-                ret.Add((Rewards == null ? DefaultOn : !Rewards.GetCrystal().CopyNothing, Rewards?.GetCrystal()));
+                ret.Add((Rewards == null ? DefaultOn : !Rewards.GetCrystal().CopyNothing, Rewards?.GetCrystal().OfEntries()));
                 ret.Add((Keywords, null));
             }
 
@@ -1256,11 +1256,11 @@ namespace Mutagen.Bethesda.Starfield
         {
             ret.Name = object.Equals(item.Name, rhs.Name);
             ret.Description = object.Equals(item.Description, rhs.Description);
-            ret.Data = EqualsMaskHelper.EqualsHelper(
+            ret.Data = MutagenEqualsMaskHelper.EqualsHelper(
                 item.Data,
                 rhs.Data,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
-                include);
+                include: include);
             ret.Rewards = item.Rewards.CollectionEqualsHelper(
                 rhs.Rewards,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
@@ -1573,6 +1573,30 @@ namespace Mutagen.Bethesda.Starfield
         
         #endregion
         
+        public override StarfieldMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IStarfieldMajorRecordGetter item,
+            IStarfieldMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IGameplayOptionGetter ownRhs) return GetEqualsMask((IGameplayOptionGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new GameplayOption.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IGameplayOptionGetter ownRhs) return GetEqualsMask((IGameplayOptionGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new GameplayOption.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1603,6 +1627,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -1644,7 +1669,18 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)GameplayOption_FieldIndex.Data);
                 try
                 {
-                    if(rhs.Data is {} rhsData)
+                    if (!deepCopy && copyMask.TakesPart((int)GameplayOption_FieldIndex.Data, out var DataMask) && item.Data is {} itemData)
+                    {
+                        var fromData = rhs.Data ?? PartialCopy.Emptied((AGameplayOptionData)itemData.DeepCopy());
+                        if (!PartialCopy.IsSameClass(itemData, fromData))
+                        {
+                            // It becomes one of the source's class; the fields that both classes have stay
+                            item.Data = fromData.DeepCopy(errorMask, DataMask);
+                            AGameplayOptionDataSetterTranslationCommon.Instance.DeepCopyIn(item.Data, itemData, errorMask, copyMask: null, deepCopy: deepCopy);
+                        }
+                        item.Data.DeepCopyIn(fromData, errorMask, DataMask);
+                    }
+                    else if(rhs.Data is {} rhsData)
                     {
                         item.Data = rhsData.DeepCopy(
                             errorMask: errorMask,

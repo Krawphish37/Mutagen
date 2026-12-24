@@ -928,10 +928,10 @@ namespace Mutagen.Bethesda.Starfield
             item.Offset = default(P3Float);
             item.RotationZ = default(Single);
             item.Keyword.Clear();
-            item.EntryTypes = default(Furniture.EntryParameterType);
-            item.EntryTypesUnknown = new byte[3];
-            item.ExitTypes = default(Furniture.EntryParameterType);
-            item.ExitTypesUnknown = new byte[3];
+            EntryTypesCustomClear(item);
+            EntryTypesUnknownCustomClear(item);
+            ExitTypesCustomClear(item);
+            ExitTypesUnknownCustomClear(item);
         }
         
         #region Mutagen
@@ -1144,6 +1144,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)FurnitureMarkerParameters_FieldIndex.Offset) ?? true))
             {
                 item.Offset = rhs.Offset;

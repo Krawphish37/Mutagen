@@ -934,6 +934,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)GalaxyData_FieldIndex.StarId) ?? true))
             {
                 item.StarId = rhs.StarId;

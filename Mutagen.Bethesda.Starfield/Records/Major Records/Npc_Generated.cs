@@ -1886,8 +1886,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Components.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1909,8 +1909,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Factions.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1932,7 +1932,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.ActorEffect.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1950,8 +1950,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Attacks.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1964,8 +1964,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Perks.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1976,8 +1976,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Properties.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1988,7 +1988,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.ForcedLocations.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -2000,8 +2000,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Items.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2019,7 +2019,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Packages.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -2035,8 +2035,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.RDSAs.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2047,7 +2047,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Keywords.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -2058,7 +2058,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.AttachParentSlots.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -2069,8 +2069,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.ObjectTemplates.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2093,7 +2093,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.HeadParts.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -2113,8 +2113,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Sounds.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2133,8 +2133,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Tints.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2150,8 +2150,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.FaceDialPositions.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2162,8 +2162,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.FaceMorphs.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -2174,8 +2174,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.MorphBlends.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -5073,7 +5073,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((XALG, null));
                 ret.Add((Transforms != null ? Transforms.OnOverall : DefaultOn, Transforms?.GetCrystal()));
                 ret.Add((SnapTemplate, null));
-                ret.Add((Components == null ? DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal()));
+                ret.Add((Components == null ? DefaultOn : Components.GetCrystal().Crystal.Length == 0 ? Components.DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal().OfEntries()));
                 ret.Add((Flags, null));
                 ret.Add((XpValueOffset, null));
                 ret.Add((Level != null ? Level.OnOverall : DefaultOn, Level?.GetCrystal()));
@@ -5081,7 +5081,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((CalcMaxLevel, null));
                 ret.Add((DispositionBase, null));
                 ret.Add((UseTemplateActors, null));
-                ret.Add((Factions == null ? DefaultOn : !Factions.GetCrystal().CopyNothing, Factions?.GetCrystal()));
+                ret.Add((Factions == null ? DefaultOn : !Factions.GetCrystal().CopyNothing, Factions?.GetCrystal().OfEntries()));
                 ret.Add((DeathItem, null));
                 ret.Add((Voice, null));
                 ret.Add((DefaultTemplate, null));
@@ -5093,14 +5093,14 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Destructible != null ? Destructible.OnOverall : DefaultOn, Destructible?.GetCrystal()));
                 ret.Add((Skin, null));
                 ret.Add((AttackRace, null));
-                ret.Add((Attacks == null ? DefaultOn : !Attacks.GetCrystal().CopyNothing, Attacks?.GetCrystal()));
+                ret.Add((Attacks == null ? DefaultOn : !Attacks.GetCrystal().CopyNothing, Attacks?.GetCrystal().OfEntries()));
                 ret.Add((SpectatorOverridePackageList, null));
                 ret.Add((CombatOverridePackageList, null));
-                ret.Add((Perks == null ? DefaultOn : !Perks.GetCrystal().CopyNothing, Perks?.GetCrystal()));
-                ret.Add((Properties == null ? DefaultOn : !Properties.GetCrystal().CopyNothing, Properties?.GetCrystal()));
+                ret.Add((Perks == null ? DefaultOn : !Perks.GetCrystal().CopyNothing, Perks?.GetCrystal().OfEntries()));
+                ret.Add((Properties == null ? DefaultOn : !Properties.GetCrystal().CopyNothing, Properties?.GetCrystal().OfEntries()));
                 ret.Add((ForcedLocations, null));
                 ret.Add((NativeTerminal, null));
-                ret.Add((Items == null ? DefaultOn : !Items.GetCrystal().CopyNothing, Items?.GetCrystal()));
+                ret.Add((Items == null ? DefaultOn : !Items.GetCrystal().CopyNothing, Items?.GetCrystal().OfEntries()));
                 ret.Add((Aggression, null));
                 ret.Add((Confidence, null));
                 ret.Add((EnergyLevel, null));
@@ -5110,10 +5110,10 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((UnknownAIDT, null));
                 ret.Add((Packages, null));
                 ret.Add((FLEE != null ? FLEE.OnOverall : DefaultOn, FLEE?.GetCrystal()));
-                ret.Add((RDSAs == null ? DefaultOn : !RDSAs.GetCrystal().CopyNothing, RDSAs?.GetCrystal()));
+                ret.Add((RDSAs == null ? DefaultOn : !RDSAs.GetCrystal().CopyNothing, RDSAs?.GetCrystal().OfEntries()));
                 ret.Add((Keywords, null));
                 ret.Add((AttachParentSlots, null));
-                ret.Add((ObjectTemplates == null ? DefaultOn : !ObjectTemplates.GetCrystal().CopyNothing, ObjectTemplates?.GetCrystal()));
+                ret.Add((ObjectTemplates == null ? DefaultOn : !ObjectTemplates.GetCrystal().CopyNothing, ObjectTemplates?.GetCrystal().OfEntries()));
                 ret.Add((STOPMarker, null));
                 ret.Add((Class, null));
                 ret.Add((Name, null));
@@ -5132,7 +5132,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((HeightMin, null));
                 ret.Add((HeightMax, null));
                 ret.Add((Weight != null ? Weight.OnOverall : DefaultOn, Weight?.GetCrystal()));
-                ret.Add((Sounds == null ? DefaultOn : !Sounds.GetCrystal().CopyNothing, Sounds?.GetCrystal()));
+                ret.Add((Sounds == null ? DefaultOn : !Sounds.GetCrystal().CopyNothing, Sounds?.GetCrystal().OfEntries()));
                 ret.Add((InheritsSoundsFrom, null));
                 ret.Add((CompanionInfoQuest, null));
                 ret.Add((CompanionInfoDialogue, null));
@@ -5141,11 +5141,11 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((DefaultPackageList, null));
                 ret.Add((CrimeFaction, null));
                 ret.Add((FormationFaction, null));
-                ret.Add((Tints == null ? DefaultOn : !Tints.GetCrystal().CopyNothing, Tints?.GetCrystal()));
+                ret.Add((Tints == null ? DefaultOn : !Tints.GetCrystal().CopyNothing, Tints?.GetCrystal().OfEntries()));
                 ret.Add((BodyMorphRegionValues != null ? BodyMorphRegionValues.OnOverall : DefaultOn, BodyMorphRegionValues?.GetCrystal()));
-                ret.Add((FaceDialPositions == null ? DefaultOn : !FaceDialPositions.GetCrystal().CopyNothing, FaceDialPositions?.GetCrystal()));
-                ret.Add((FaceMorphs == null ? DefaultOn : !FaceMorphs.GetCrystal().CopyNothing, FaceMorphs?.GetCrystal()));
-                ret.Add((MorphBlends == null ? DefaultOn : !MorphBlends.GetCrystal().CopyNothing, MorphBlends?.GetCrystal()));
+                ret.Add((FaceDialPositions == null ? DefaultOn : !FaceDialPositions.GetCrystal().CopyNothing, FaceDialPositions?.GetCrystal().OfEntries()));
+                ret.Add((FaceMorphs == null ? DefaultOn : !FaceMorphs.GetCrystal().CopyNothing, FaceMorphs?.GetCrystal().OfEntries()));
+                ret.Add((MorphBlends == null ? DefaultOn : !MorphBlends.GetCrystal().CopyNothing, MorphBlends?.GetCrystal().OfEntries()));
                 ret.Add((ActivateTextOverride, null));
                 ret.Add((SkinToneIndex, null));
                 ret.Add((EYEC, null));
@@ -6328,13 +6328,18 @@ namespace Mutagen.Bethesda.Starfield
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
             ret.SnapTemplate = item.SnapTemplate.Equals(rhs.SnapTemplate);
-            ret.Components = item.Components.CollectionEqualsHelper(
+            ret.Components = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Components,
                 rhs.Components,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             ret.Flags = item.Flags == rhs.Flags;
             ret.XpValueOffset = item.XpValueOffset == rhs.XpValueOffset;
-            ret.Level = MaskItemExt.Factory(item.Level.GetEqualsMask(rhs.Level, include), include);
+            ret.Level = MutagenEqualsMaskHelper.EqualsHelper(
+                item.Level,
+                rhs.Level,
+                (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
+                include: include);
             ret.CalcMinLevel = item.CalcMinLevel == rhs.CalcMinLevel;
             ret.CalcMaxLevel = item.CalcMaxLevel == rhs.CalcMaxLevel;
             ret.DispositionBase = item.DispositionBase == rhs.DispositionBase;
@@ -8190,6 +8195,30 @@ namespace Mutagen.Bethesda.Starfield
         
         #endregion
         
+        public override StarfieldMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IStarfieldMajorRecordGetter item,
+            IStarfieldMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is INpcGetter ownRhs) return GetEqualsMask((INpcGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Npc.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is INpcGetter ownRhs) return GetEqualsMask((INpcGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Npc.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -8220,6 +8249,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -8253,7 +8283,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Npc_FieldIndex.VirtualMachineAdapter);
                 try
                 {
-                    if(rhs.VirtualMachineAdapter is {} rhsVirtualMachineAdapter)
+                    if (!deepCopy && copyMask.TakesPart((int)Npc_FieldIndex.VirtualMachineAdapter, out var VirtualMachineAdapterMask) && item.VirtualMachineAdapter is {} itemVirtualMachineAdapter)
+                    {
+                        itemVirtualMachineAdapter.DeepCopyIn(rhs.VirtualMachineAdapter ?? new VirtualMachineAdapter(), errorMask, VirtualMachineAdapterMask);
+                    }
+                    else if(rhs.VirtualMachineAdapter is {} rhsVirtualMachineAdapter)
                     {
                         item.VirtualMachineAdapter = rhsVirtualMachineAdapter.DeepCopy(
                             errorMask: errorMask,
@@ -8279,7 +8313,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Npc_FieldIndex.ObjectBounds);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)Npc_FieldIndex.ObjectBounds) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)Npc_FieldIndex.ObjectBounds, out var ObjectBoundsMask))
+                    {
+                        item.ObjectBounds.DeepCopyIn(rhs.ObjectBounds, errorMask, ObjectBoundsMask);
+                    }
+                    else
                     {
                         item.ObjectBounds = rhs.ObjectBounds.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)Npc_FieldIndex.ObjectBounds),
@@ -8305,7 +8343,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Npc_FieldIndex.ObjectPaletteDefaults);
                 try
                 {
-                    if(rhs.ObjectPaletteDefaults is {} rhsObjectPaletteDefaults)
+                    if (!deepCopy && copyMask.TakesPart((int)Npc_FieldIndex.ObjectPaletteDefaults, out var ObjectPaletteDefaultsMask) && item.ObjectPaletteDefaults is {} itemObjectPaletteDefaults)
+                    {
+                        itemObjectPaletteDefaults.DeepCopyIn(rhs.ObjectPaletteDefaults ?? new ObjectPaletteDefaults(), errorMask, ObjectPaletteDefaultsMask);
+                    }
+                    else if(rhs.ObjectPaletteDefaults is {} rhsObjectPaletteDefaults)
                     {
                         item.ObjectPaletteDefaults = rhsObjectPaletteDefaults.DeepCopy(
                             errorMask: errorMask,
@@ -8335,7 +8377,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Npc_FieldIndex.Transforms);
                 try
                 {
-                    if(rhs.Transforms is {} rhsTransforms)
+                    if (!deepCopy && copyMask.TakesPart((int)Npc_FieldIndex.Transforms, out var TransformsMask) && item.Transforms is {} itemTransforms)
+                    {
+                        itemTransforms.DeepCopyIn(rhs.Transforms ?? new Transforms(), errorMask, TransformsMask);
+                    }
+                    else if(rhs.Transforms is {} rhsTransforms)
                     {
                         item.Transforms = rhsTransforms.DeepCopy(
                             errorMask: errorMask,
@@ -8397,7 +8443,17 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Npc_FieldIndex.Level);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)Npc_FieldIndex.Level) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)Npc_FieldIndex.Level, out var LevelMask) && item.Level is {} itemLevel)
+                    {
+                        if (!PartialCopy.IsSameClass(itemLevel, rhs.Level))
+                        {
+                            // It becomes one of the source's class; the fields that both classes have stay
+                            item.Level = rhs.Level.DeepCopy(errorMask, LevelMask);
+                            ANpcLevelSetterTranslationCommon.Instance.DeepCopyIn(item.Level, itemLevel, errorMask, copyMask: null, deepCopy: deepCopy);
+                        }
+                        item.Level.DeepCopyIn(rhs.Level, errorMask, LevelMask);
+                    }
+                    else
                     {
                         item.Level = rhs.Level.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)Npc_FieldIndex.Level),
@@ -8479,7 +8535,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Npc_FieldIndex.TemplateActors);
                 try
                 {
-                    if(rhs.TemplateActors is {} rhsTemplateActors)
+                    if (!deepCopy && copyMask.TakesPart((int)Npc_FieldIndex.TemplateActors, out var TemplateActorsMask) && item.TemplateActors is {} itemTemplateActors)
+                    {
+                        itemTemplateActors.DeepCopyIn(rhs.TemplateActors ?? new TemplateActors(), errorMask, TemplateActorsMask);
+                    }
+                    else if(rhs.TemplateActors is {} rhsTemplateActors)
                     {
                         item.TemplateActors = rhsTemplateActors.DeepCopy(
                             errorMask: errorMask,
@@ -8528,7 +8588,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Npc_FieldIndex.Destructible);
                 try
                 {
-                    if(rhs.Destructible is {} rhsDestructible)
+                    if (!deepCopy && copyMask.TakesPart((int)Npc_FieldIndex.Destructible, out var DestructibleMask) && item.Destructible is {} itemDestructible)
+                    {
+                        itemDestructible.DeepCopyIn(rhs.Destructible ?? new Destructible(), errorMask, DestructibleMask);
+                    }
+                    else if(rhs.Destructible is {} rhsDestructible)
                     {
                         item.Destructible = rhsDestructible.DeepCopy(
                             errorMask: errorMask,
@@ -8768,7 +8832,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Npc_FieldIndex.FLEE);
                 try
                 {
-                    if(rhs.FLEE is {} rhsFLEE)
+                    if (!deepCopy && copyMask.TakesPart((int)Npc_FieldIndex.FLEE, out var FLEEMask) && item.FLEE is {} itemFLEE)
+                    {
+                        itemFLEE.DeepCopyIn(rhs.FLEE ?? new NpcFLEE(), errorMask, FLEEMask);
+                    }
+                    else if(rhs.FLEE is {} rhsFLEE)
                     {
                         item.FLEE = rhsFLEE.DeepCopy(
                             errorMask: errorMask,
@@ -9002,7 +9070,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Npc_FieldIndex.Weight);
                 try
                 {
-                    if(rhs.Weight is {} rhsWeight)
+                    if (!deepCopy && copyMask.TakesPart((int)Npc_FieldIndex.Weight, out var WeightMask) && item.Weight is {} itemWeight)
+                    {
+                        itemWeight.DeepCopyIn(rhs.Weight ?? new NpcWeight(), errorMask, WeightMask);
+                    }
+                    else if(rhs.Weight is {} rhsWeight)
                     {
                         item.Weight = rhsWeight.DeepCopy(
                             errorMask: errorMask,
@@ -9124,7 +9196,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Npc_FieldIndex.BodyMorphRegionValues);
                 try
                 {
-                    if(rhs.BodyMorphRegionValues is {} rhsBodyMorphRegionValues)
+                    if (!deepCopy && copyMask.TakesPart((int)Npc_FieldIndex.BodyMorphRegionValues, out var BodyMorphRegionValuesMask) && item.BodyMorphRegionValues is {} itemBodyMorphRegionValues)
+                    {
+                        itemBodyMorphRegionValues.DeepCopyIn(rhs.BodyMorphRegionValues ?? new NpcBodyMorphRegionValues(), errorMask, BodyMorphRegionValuesMask);
+                    }
+                    else if(rhs.BodyMorphRegionValues is {} rhsBodyMorphRegionValues)
                     {
                         item.BodyMorphRegionValues = rhsBodyMorphRegionValues.DeepCopy(
                             errorMask: errorMask,
@@ -9262,7 +9338,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Npc_FieldIndex.ONA2);
                 try
                 {
-                    if(rhs.ONA2 is {} rhsONA2)
+                    if (!deepCopy && copyMask.TakesPart((int)Npc_FieldIndex.ONA2, out var ONA2Mask) && item.ONA2 is {} itemONA2)
+                    {
+                        itemONA2.DeepCopyIn(rhs.ONA2 ?? new NpcRaceOverride(), errorMask, ONA2Mask);
+                    }
+                    else if(rhs.ONA2 is {} rhsONA2)
                     {
                         item.ONA2 = rhsONA2.DeepCopy(
                             errorMask: errorMask,

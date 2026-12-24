@@ -256,7 +256,7 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.StandardLinks.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -267,7 +267,7 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.PreferredLinks.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -278,7 +278,7 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.DoorLinks.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1295,6 +1295,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)NavigationConnectionInfo_FieldIndex.NavigationMesh) ?? true))
             {
                 item.NavigationMesh.SetTo(rhs.NavigationMesh.FormKey);

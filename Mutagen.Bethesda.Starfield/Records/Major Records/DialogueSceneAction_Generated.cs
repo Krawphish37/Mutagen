@@ -1204,6 +1204,18 @@ namespace Mutagen.Bethesda.Starfield
             yield break;
         }
         
+        public override ASceneAction.Mask<bool> GetEqualsMaskByClass(
+            IASceneActionGetter item,
+            IASceneActionGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IDialogueSceneActionGetter ownRhs) return GetEqualsMask((IDialogueSceneActionGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new DialogueSceneAction.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1219,6 +1231,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (IASceneAction)item,
                 (IASceneActionGetter)rhs,
@@ -1242,7 +1255,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)DialogueSceneAction_FieldIndex.HNAM);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)DialogueSceneAction_FieldIndex.HNAM) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)DialogueSceneAction_FieldIndex.HNAM, out var HNAMMask))
+                    {
+                        item.HNAM.DeepCopyIn(rhs.HNAM, errorMask, HNAMMask);
+                    }
+                    else
                     {
                         item.HNAM = rhs.HNAM.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)DialogueSceneAction_FieldIndex.HNAM),
@@ -1268,7 +1285,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)DialogueSceneAction_FieldIndex.WED0);
                 try
                 {
-                    if(rhs.WED0 is {} rhsWED0)
+                    if (!deepCopy && copyMask.TakesPart((int)DialogueSceneAction_FieldIndex.WED0, out var WED0Mask) && item.WED0 is {} itemWED0)
+                    {
+                        itemWED0.DeepCopyIn(rhs.WED0 ?? new SoundReference(), errorMask, WED0Mask);
+                    }
+                    else if(rhs.WED0 is {} rhsWED0)
                     {
                         item.WED0 = rhsWED0.DeepCopy(
                             errorMask: errorMask,

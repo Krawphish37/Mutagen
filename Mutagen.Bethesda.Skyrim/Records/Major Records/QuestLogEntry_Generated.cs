@@ -274,8 +274,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Conditions.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -647,7 +647,7 @@ namespace Mutagen.Bethesda.Skyrim
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((Flags, null));
-                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
+                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal().OfEntries()));
                 ret.Add((Entry, null));
                 ret.Add((NextQuest, null));
                 ret.Add((SCHR, null));
@@ -1099,10 +1099,11 @@ namespace Mutagen.Bethesda.Skyrim
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.Flags = item.Flags == rhs.Flags;
-            ret.Conditions = item.Conditions.CollectionEqualsHelper(
+            ret.Conditions = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Conditions,
                 rhs.Conditions,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             ret.Entry = object.Equals(item.Entry, rhs.Entry);
             ret.NextQuest = item.NextQuest.Equals(rhs.NextQuest);
             ret.SCHR = MemorySliceExt.SequenceEqual(item.SCHR, rhs.SCHR);
@@ -1303,6 +1304,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)QuestLogEntry_FieldIndex.Flags) ?? true))
             {
                 item.Flags = rhs.Flags;
@@ -1488,11 +1490,9 @@ namespace Mutagen.Bethesda.Skyrim
             MutagenWriter writer,
             TypedWriteParams translationParams)
         {
-            EnumBinaryTranslation<QuestLogEntry.Flag, MutagenFrame, MutagenWriter>.Instance.Write(
-                writer,
-                item.Flags ?? default,
-                length: 1,
-                header: translationParams.ConvertToCustom(RecordTypes.QSDT));
+            QuestLogEntryBinaryWriteTranslation.WriteBinaryFlags(
+                writer: writer,
+                item: item);
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IConditionGetter>.Instance.Write(
                 writer: writer,
                 items: item.Conditions,
@@ -1511,10 +1511,9 @@ namespace Mutagen.Bethesda.Skyrim
                 binaryType: StringBinaryType.NullTerminate,
                 source: StringsSource.DL,
                 allowOverflow: false);
-            FormLinkBinaryTranslation.Instance.WriteNullable(
+            QuestLogEntryBinaryWriteTranslation.WriteBinaryNextQuestParse(
                 writer: writer,
-                item: item.NextQuest,
-                header: translationParams.ConvertToCustom(RecordTypes.NAM0));
+                item: item);
             ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
                 item: item.SCHR,
@@ -1527,6 +1526,32 @@ namespace Mutagen.Bethesda.Skyrim
                 writer: writer,
                 item: item.QNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.QNAM));
+        }
+
+        public static partial void WriteBinaryFlagsCustom(
+            MutagenWriter writer,
+            IQuestLogEntryGetter item);
+
+        public static void WriteBinaryFlags(
+            MutagenWriter writer,
+            IQuestLogEntryGetter item)
+        {
+            WriteBinaryFlagsCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryNextQuestParseCustom(
+            MutagenWriter writer,
+            IQuestLogEntryGetter item);
+
+        public static void WriteBinaryNextQuestParse(
+            MutagenWriter writer,
+            IQuestLogEntryGetter item)
+        {
+            WriteBinaryNextQuestParseCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -1572,11 +1597,11 @@ namespace Mutagen.Bethesda.Skyrim
                 case RecordTypeInts.QSDT:
                 {
                     if (lastParsed.ShortCircuit((int)QuestLogEntry_FieldIndex.Flags, translationParams)) return ParseResult.Stop;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Flags");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.Flags = EnumBinaryTranslation<QuestLogEntry.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
-                        reader: frame,
-                        length: contentLength);
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Flags");
+                    QuestLogEntryBinaryCreateTranslation.FillBinaryFlagsCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)QuestLogEntry_FieldIndex.Flags;
                 }
@@ -1610,11 +1635,12 @@ namespace Mutagen.Bethesda.Skyrim
                 case RecordTypeInts.NAM0:
                 {
                     if (lastParsed.ShortCircuit((int)QuestLogEntry_FieldIndex.NextQuest, translationParams)) return ParseResult.Stop;
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "NextQuest");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.NextQuest.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "NextQuestParse");
+                    return QuestLogEntryBinaryCreateTranslation.FillBinaryNextQuestParseCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)QuestLogEntry_FieldIndex.NextQuest;
                 }
                 case RecordTypeInts.SCHR:
                 {
@@ -1647,6 +1673,16 @@ namespace Mutagen.Bethesda.Skyrim
                     return ParseResult.Stop;
             }
         }
+
+        public static partial void FillBinaryFlagsCustom(
+            MutagenFrame frame,
+            IQuestLogEntry item,
+            PreviousParse lastParsed);
+
+        public static partial ParseResult FillBinaryNextQuestParseCustom(
+            MutagenFrame frame,
+            IQuestLogEntry item,
+            PreviousParse lastParsed);
 
     }
 
@@ -1721,9 +1757,11 @@ namespace Mutagen.Bethesda.Skyrim
         private int? _EntryLocation;
         public ITranslatedStringGetter? Entry => _EntryLocation.HasValue ? StringBinaryTranslation.Instance.Parse(HeaderTranslation.ExtractSubrecordMemory(_recordData, _EntryLocation.Value, _package.MetaData.Constants), StringsSource.DL, parsingBundle: _package.MetaData, eager: false) : default(TranslatedString?);
         #endregion
-        #region NextQuest
-        private int? _NextQuestLocation;
-        public IFormLinkNullableGetter<IQuestGetter> NextQuest => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IQuestGetter>(_package, _recordData, _NextQuestLocation);
+        #region NextQuestParse
+        public partial ParseResult NextQuestParseCustomParse(
+            OverlayStream stream,
+            int offset,
+            PreviousParse lastParsed);
         #endregion
         #region SCHR
         private int? _SCHRLocation;
@@ -1831,8 +1869,10 @@ namespace Mutagen.Bethesda.Skyrim
                 case RecordTypeInts.NAM0:
                 {
                     if (lastParsed.ShortCircuit((int)QuestLogEntry_FieldIndex.NextQuest, translationParams)) return ParseResult.Stop;
-                    _NextQuestLocation = (stream.Position - offset);
-                    return (int)QuestLogEntry_FieldIndex.NextQuest;
+                    return NextQuestParseCustomParse(
+                        stream,
+                        offset,
+                        lastParsed: lastParsed);
                 }
                 case RecordTypeInts.SCHR:
                 {

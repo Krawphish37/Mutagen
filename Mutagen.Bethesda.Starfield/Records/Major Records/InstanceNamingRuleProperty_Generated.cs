@@ -645,6 +645,7 @@ namespace Mutagen.Bethesda.Starfield
             bool deepCopy)
             where T : struct, Enum
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)InstanceNamingRuleProperty_FieldIndex.Value) ?? true))
             {
                 item.Value = rhs.Value;

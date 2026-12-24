@@ -340,7 +340,7 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.StandardLinks.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -351,7 +351,7 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.PreferredLinks.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -362,8 +362,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.LinkedDoors.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -897,7 +897,7 @@ namespace Mutagen.Bethesda.Skyrim
                 ret.Add((PreferredPercent, null));
                 ret.Add((StandardLinks, null));
                 ret.Add((PreferredLinks, null));
-                ret.Add((LinkedDoors == null ? DefaultOn : !LinkedDoors.GetCrystal().CopyNothing, LinkedDoors?.GetCrystal()));
+                ret.Add((LinkedDoors == null ? DefaultOn : !LinkedDoors.GetCrystal().CopyNothing, LinkedDoors?.GetCrystal().OfEntries()));
                 ret.Add((Island != null ? Island.OnOverall : DefaultOn, Island?.GetCrystal()));
                 ret.Add((Unknown2, null));
                 ret.Add((Parent != null ? Parent.OnOverall : DefaultOn, Parent?.GetCrystal()));
@@ -1368,7 +1368,11 @@ namespace Mutagen.Bethesda.Skyrim
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
             ret.Unknown2 = item.Unknown2 == rhs.Unknown2;
-            ret.Parent = MaskItemExt.Factory(item.Parent.GetEqualsMask(rhs.Parent, include), include);
+            ret.Parent = MutagenEqualsMaskHelper.EqualsHelper(
+                item.Parent,
+                rhs.Parent,
+                (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
+                include: include);
         }
         
         public string Print(
@@ -1621,6 +1625,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.NavigationMesh) ?? true))
             {
                 item.NavigationMesh.SetTo(rhs.NavigationMesh.FormKey);
@@ -1704,7 +1709,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)NavigationMapInfo_FieldIndex.Island);
                 try
                 {
-                    if(rhs.Island is {} rhsIsland)
+                    if (!deepCopy && copyMask.TakesPart((int)NavigationMapInfo_FieldIndex.Island, out var IslandMask) && item.Island is {} itemIsland)
+                    {
+                        itemIsland.DeepCopyIn(rhs.Island ?? new IslandData(), errorMask, IslandMask);
+                    }
+                    else if(rhs.Island is {} rhsIsland)
                     {
                         item.Island = rhsIsland.DeepCopy(
                             errorMask: errorMask,
@@ -1734,7 +1743,17 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)NavigationMapInfo_FieldIndex.Parent);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)NavigationMapInfo_FieldIndex.Parent) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)NavigationMapInfo_FieldIndex.Parent, out var ParentMask) && item.Parent is {} itemParent)
+                    {
+                        if (!PartialCopy.IsSameClass(itemParent, rhs.Parent))
+                        {
+                            // It becomes one of the source's class; the fields that both classes have stay
+                            item.Parent = rhs.Parent.DeepCopy(errorMask, ParentMask);
+                            ANavigationMapInfoParentSetterTranslationCommon.Instance.DeepCopyIn(item.Parent, itemParent, errorMask, copyMask: null, deepCopy: deepCopy);
+                        }
+                        item.Parent.DeepCopyIn(rhs.Parent, errorMask, ParentMask);
+                    }
+                    else
                     {
                         item.Parent = rhs.Parent.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)NavigationMapInfo_FieldIndex.Parent),

@@ -304,8 +304,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Conditions.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -715,7 +715,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((ID, null));
                 ret.Add((Lock != null ? Lock.OnOverall : DefaultOn, Lock?.GetCrystal()));
                 ret.Add((Target != null ? Target.OnOverall : DefaultOn, Target?.GetCrystal()));
-                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
+                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1177,11 +1177,16 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.Lock,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.Target = MaskItemExt.Factory(item.Target.GetEqualsMask(rhs.Target, include), include);
-            ret.Conditions = item.Conditions.CollectionEqualsHelper(
+            ret.Target = MutagenEqualsMaskHelper.EqualsHelper(
+                item.Target,
+                rhs.Target,
+                (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
+                include: include);
+            ret.Conditions = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Conditions,
                 rhs.Conditions,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
         }
         
         public string Print(
@@ -1401,6 +1406,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)TerminalMenuItem_FieldIndex.Text) ?? true))
             {
                 item.Text = rhs.Text.DeepCopy();
@@ -1430,7 +1436,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)TerminalMenuItem_FieldIndex.Lock);
                 try
                 {
-                    if(rhs.Lock is {} rhsLock)
+                    if (!deepCopy && copyMask.TakesPart((int)TerminalMenuItem_FieldIndex.Lock, out var LockMask) && item.Lock is {} itemLock)
+                    {
+                        itemLock.DeepCopyIn(rhs.Lock ?? new LockData(), errorMask, LockMask);
+                    }
+                    else if(rhs.Lock is {} rhsLock)
                     {
                         item.Lock = rhsLock.DeepCopy(
                             errorMask: errorMask,
@@ -1456,7 +1466,17 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)TerminalMenuItem_FieldIndex.Target);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)TerminalMenuItem_FieldIndex.Target) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)TerminalMenuItem_FieldIndex.Target, out var TargetMask) && item.Target is {} itemTarget)
+                    {
+                        if (!PartialCopy.IsSameClass(itemTarget, rhs.Target))
+                        {
+                            // It becomes one of the source's class; the fields that both classes have stay
+                            item.Target = rhs.Target.DeepCopy(errorMask, TargetMask);
+                            ATerminalMenuItemTargetSetterTranslationCommon.Instance.DeepCopyIn(item.Target, itemTarget, errorMask, copyMask: null, deepCopy: deepCopy);
+                        }
+                        item.Target.DeepCopyIn(rhs.Target, errorMask, TargetMask);
+                    }
+                    else
                     {
                         item.Target = rhs.Target.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)TerminalMenuItem_FieldIndex.Target),

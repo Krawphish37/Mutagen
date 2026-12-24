@@ -1980,6 +1980,30 @@ namespace Mutagen.Bethesda.Skyrim
         
         #endregion
         
+        public override SkyrimMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            ISkyrimMajorRecordGetter item,
+            ISkyrimMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ILightingTemplateGetter ownRhs) return GetEqualsMask((ILightingTemplateGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new LightingTemplate.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ILightingTemplateGetter ownRhs) return GetEqualsMask((ILightingTemplateGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new LightingTemplate.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -2010,6 +2034,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -2083,7 +2108,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)LightingTemplate_FieldIndex.AmbientColors);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)LightingTemplate_FieldIndex.AmbientColors) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)LightingTemplate_FieldIndex.AmbientColors, out var AmbientColorsMask))
+                    {
+                        item.AmbientColors.DeepCopyIn(rhs.AmbientColors, errorMask, AmbientColorsMask);
+                    }
+                    else
                     {
                         item.AmbientColors = rhs.AmbientColors.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)LightingTemplate_FieldIndex.AmbientColors),
@@ -2125,7 +2154,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)LightingTemplate_FieldIndex.DirectionalAmbientColors);
                 try
                 {
-                    if(rhs.DirectionalAmbientColors is {} rhsDirectionalAmbientColors)
+                    if (!deepCopy && copyMask.TakesPart((int)LightingTemplate_FieldIndex.DirectionalAmbientColors, out var DirectionalAmbientColorsMask) && item.DirectionalAmbientColors is {} itemDirectionalAmbientColors)
+                    {
+                        itemDirectionalAmbientColors.DeepCopyIn(rhs.DirectionalAmbientColors ?? new AmbientColors(), errorMask, DirectionalAmbientColorsMask);
+                    }
+                    else if(rhs.DirectionalAmbientColors is {} rhsDirectionalAmbientColors)
                     {
                         item.DirectionalAmbientColors = rhsDirectionalAmbientColors.DeepCopy(
                             errorMask: errorMask,

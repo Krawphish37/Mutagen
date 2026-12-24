@@ -1028,6 +1028,7 @@ namespace Mutagen.Bethesda.Oblivion
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)AIPackageSchedule_FieldIndex.Month) ?? true))
             {
                 item.Month = rhs.Month;

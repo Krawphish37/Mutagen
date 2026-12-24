@@ -1005,6 +1005,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)LocationRefTypeReference_FieldIndex.LocationRefType) ?? true))
             {
                 item.LocationRefType.SetTo(rhs.LocationRefType.FormKey);

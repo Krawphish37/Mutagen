@@ -1115,6 +1115,18 @@ namespace Mutagen.Bethesda.Starfield
             yield break;
         }
         
+        public override ASceneAction.Mask<bool> GetEqualsMaskByClass(
+            IASceneActionGetter item,
+            IASceneActionGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IRadioSceneActionGetter ownRhs) return GetEqualsMask((IRadioSceneActionGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new RadioSceneAction.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1130,6 +1142,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (IASceneAction)item,
                 (IASceneActionGetter)rhs,
@@ -1145,7 +1158,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)RadioSceneAction_FieldIndex.WED0);
                 try
                 {
-                    if(rhs.WED0 is {} rhsWED0)
+                    if (!deepCopy && copyMask.TakesPart((int)RadioSceneAction_FieldIndex.WED0, out var WED0Mask) && item.WED0 is {} itemWED0)
+                    {
+                        itemWED0.DeepCopyIn(rhs.WED0 ?? new SoundReference(), errorMask, WED0Mask);
+                    }
+                    else if(rhs.WED0 is {} rhsWED0)
                     {
                         item.WED0 = rhsWED0.DeepCopy(
                             errorMask: errorMask,
@@ -1171,7 +1188,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)RadioSceneAction_FieldIndex.WED1);
                 try
                 {
-                    if(rhs.WED1 is {} rhsWED1)
+                    if (!deepCopy && copyMask.TakesPart((int)RadioSceneAction_FieldIndex.WED1, out var WED1Mask) && item.WED1 is {} itemWED1)
+                    {
+                        itemWED1.DeepCopyIn(rhs.WED1 ?? new SoundReference(), errorMask, WED1Mask);
+                    }
+                    else if(rhs.WED1 is {} rhsWED1)
                     {
                         item.WED1 = rhsWED1.DeepCopy(
                             errorMask: errorMask,

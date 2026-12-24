@@ -429,8 +429,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.MasterReferences.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -441,7 +441,7 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.OverriddenForms.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -453,8 +453,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.TransientTypes.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1108,10 +1108,10 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((Deleted, null));
                 ret.Add((Author, null));
                 ret.Add((Description, null));
-                ret.Add((MasterReferences == null ? DefaultOn : !MasterReferences.GetCrystal().CopyNothing, MasterReferences?.GetCrystal()));
+                ret.Add((MasterReferences == null ? DefaultOn : !MasterReferences.GetCrystal().CopyNothing, MasterReferences?.GetCrystal().OfEntries()));
                 ret.Add((OverriddenForms, null));
                 ret.Add((Screenshot, null));
-                ret.Add((TransientTypes == null ? DefaultOn : !TransientTypes.GetCrystal().CopyNothing, TransientTypes?.GetCrystal()));
+                ret.Add((TransientTypes == null ? DefaultOn : !TransientTypes.GetCrystal().CopyNothing, TransientTypes?.GetCrystal().OfEntries()));
                 ret.Add((INTV, null));
                 ret.Add((INCC, null));
             }
@@ -1944,6 +1944,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)Fallout4ModHeader_FieldIndex.Flags) ?? true))
             {
                 item.Flags = rhs.Flags;
@@ -1969,7 +1970,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)Fallout4ModHeader_FieldIndex.Stats);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)Fallout4ModHeader_FieldIndex.Stats) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)Fallout4ModHeader_FieldIndex.Stats, out var StatsMask))
+                    {
+                        item.Stats.DeepCopyIn(rhs.Stats, errorMask, StatsMask);
+                    }
+                    else
                     {
                         item.Stats = rhs.Stats.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)Fallout4ModHeader_FieldIndex.Stats),

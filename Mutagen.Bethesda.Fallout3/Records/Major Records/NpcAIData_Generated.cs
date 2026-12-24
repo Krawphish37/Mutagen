@@ -1373,6 +1373,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)NpcAIData_FieldIndex.Aggression) ?? true))
             {
                 item.Aggression = rhs.Aggression;

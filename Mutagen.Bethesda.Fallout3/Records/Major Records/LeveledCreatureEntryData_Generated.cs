@@ -1045,6 +1045,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)LeveledCreatureEntryData_FieldIndex.Level) ?? true))
             {
                 item.Level = rhs.Level;

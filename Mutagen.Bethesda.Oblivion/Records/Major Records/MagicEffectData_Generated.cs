@@ -1496,6 +1496,7 @@ namespace Mutagen.Bethesda.Oblivion
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)MagicEffectData_FieldIndex.Versioning) ?? true))
             {
                 item.Versioning = rhs.Versioning;
@@ -1549,7 +1550,11 @@ namespace Mutagen.Bethesda.Oblivion
                 errorMask?.PushIndex((int)MagicEffectData_FieldIndex.SubData);
                 try
                 {
-                    if(rhs.SubData is {} rhsSubData)
+                    if (!deepCopy && copyMask.TakesPart((int)MagicEffectData_FieldIndex.SubData, out var SubDataMask) && item.SubData is {} itemSubData)
+                    {
+                        itemSubData.DeepCopyIn(rhs.SubData ?? new MagicEffectSubData(), errorMask, SubDataMask);
+                    }
+                    else if(rhs.SubData is {} rhsSubData)
                     {
                         item.SubData = rhsSubData.DeepCopy(
                             errorMask: errorMask,

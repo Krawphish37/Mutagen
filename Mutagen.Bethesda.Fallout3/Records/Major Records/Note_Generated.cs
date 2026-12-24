@@ -410,7 +410,7 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.Quests.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1488,11 +1488,11 @@ namespace Mutagen.Bethesda.Fallout3
                 (l, r) => object.Equals(l, r),
                 include);
             ret.Texture = string.Equals(item.Texture, rhs.Texture);
-            ret.Data = EqualsMaskHelper.EqualsHelper(
+            ret.Data = MutagenEqualsMaskHelper.EqualsHelper(
                 item.Data,
                 rhs.Data,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
-                include);
+                include: include);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -1875,6 +1875,30 @@ namespace Mutagen.Bethesda.Fallout3
         
         #endregion
         
+        public override Fallout3MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IFallout3MajorRecordGetter item,
+            IFallout3MajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is INoteGetter ownRhs) return GetEqualsMask((INoteGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Note.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is INoteGetter ownRhs) return GetEqualsMask((INoteGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Note.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1905,6 +1929,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -1938,7 +1963,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)Note_FieldIndex.ObjectBounds);
                 try
                 {
-                    if(rhs.ObjectBounds is {} rhsObjectBounds)
+                    if (!deepCopy && copyMask.TakesPart((int)Note_FieldIndex.ObjectBounds, out var ObjectBoundsMask) && item.ObjectBounds is {} itemObjectBounds)
+                    {
+                        itemObjectBounds.DeepCopyIn(rhs.ObjectBounds ?? new ObjectBounds(), errorMask, ObjectBoundsMask);
+                    }
+                    else if(rhs.ObjectBounds is {} rhsObjectBounds)
                     {
                         item.ObjectBounds = rhsObjectBounds.DeepCopy(
                             errorMask: errorMask,
@@ -1968,7 +1997,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)Note_FieldIndex.Model);
                 try
                 {
-                    if(rhs.Model is {} rhsModel)
+                    if (!deepCopy && copyMask.TakesPart((int)Note_FieldIndex.Model, out var ModelMask) && item.Model is {} itemModel)
+                    {
+                        itemModel.DeepCopyIn(rhs.Model ?? new Model(), errorMask, ModelMask);
+                    }
+                    else if(rhs.Model is {} rhsModel)
                     {
                         item.Model = rhsModel.DeepCopy(
                             errorMask: errorMask,
@@ -1994,7 +2027,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)Note_FieldIndex.Icons);
                 try
                 {
-                    if(rhs.Icons is {} rhsIcons)
+                    if (!deepCopy && copyMask.TakesPart((int)Note_FieldIndex.Icons, out var IconsMask) && item.Icons is {} itemIcons)
+                    {
+                        itemIcons.DeepCopyIn(rhs.Icons ?? new Icons(), errorMask, IconsMask);
+                    }
+                    else if(rhs.Icons is {} rhsIcons)
                     {
                         item.Icons = rhsIcons.DeepCopy(
                             errorMask: errorMask,
@@ -2051,7 +2088,18 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)Note_FieldIndex.Data);
                 try
                 {
-                    if(rhs.Data is {} rhsData)
+                    if (!deepCopy && copyMask.TakesPart((int)Note_FieldIndex.Data, out var DataMask) && item.Data is {} itemData)
+                    {
+                        var fromData = rhs.Data ?? PartialCopy.Emptied((ANoteData)itemData.DeepCopy());
+                        if (!PartialCopy.IsSameClass(itemData, fromData))
+                        {
+                            // It becomes one of the source's class; the fields that both classes have stay
+                            item.Data = fromData.DeepCopy(errorMask, DataMask);
+                            ANoteDataSetterTranslationCommon.Instance.DeepCopyIn(item.Data, itemData, errorMask, copyMask: null, deepCopy: deepCopy);
+                        }
+                        item.Data.DeepCopyIn(fromData, errorMask, DataMask);
+                    }
+                    else if(rhs.Data is {} rhsData)
                     {
                         item.Data = rhsData.DeepCopy(
                             errorMask: errorMask,

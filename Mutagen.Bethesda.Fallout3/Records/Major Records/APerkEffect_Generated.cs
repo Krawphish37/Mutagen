@@ -203,8 +203,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.Conditions.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -488,7 +488,7 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 ret.Add((Rank, null));
                 ret.Add((Priority, null));
-                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
+                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -586,7 +586,7 @@ namespace Mutagen.Bethesda.Fallout3
             IAPerkEffectGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            return ((APerkEffectCommon)((IAPerkEffectGetter)item).CommonInstance()!).GetEqualsMask(
+            return ((APerkEffectCommon)((IAPerkEffectGetter)item).CommonInstance()!).GetEqualsMaskByClass(
                 item: item,
                 rhs: rhs,
                 include: include);
@@ -1014,6 +1014,14 @@ namespace Mutagen.Bethesda.Fallout3
             yield break;
         }
         
+        public virtual APerkEffect.Mask<bool> GetEqualsMaskByClass(
+            IAPerkEffectGetter item,
+            IAPerkEffectGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            return GetEqualsMask(item, rhs, include);
+        }
+        
         #endregion
         
     }
@@ -1029,6 +1037,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)APerkEffect_FieldIndex.Rank) ?? true))
             {
                 item.Rank = rhs.Rank;

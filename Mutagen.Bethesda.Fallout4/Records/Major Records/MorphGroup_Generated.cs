@@ -241,8 +241,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.MorphPresets.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -548,7 +548,7 @@ namespace Mutagen.Bethesda.Fallout4
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 ret.Add((Name, null));
-                ret.Add((MorphPresets == null ? DefaultOn : !MorphPresets.GetCrystal().CopyNothing, MorphPresets?.GetCrystal()));
+                ret.Add((MorphPresets == null ? DefaultOn : !MorphPresets.GetCrystal().CopyNothing, MorphPresets?.GetCrystal().OfEntries()));
                 ret.Add((UnknownMPPK, null));
                 ret.Add((UnknownMPGS, null));
             }
@@ -1154,6 +1154,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)MorphGroup_FieldIndex.Name) ?? true))
             {
                 item.Name = rhs.Name;

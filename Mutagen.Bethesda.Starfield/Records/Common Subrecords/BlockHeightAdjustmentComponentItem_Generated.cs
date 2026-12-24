@@ -876,6 +876,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)BlockHeightAdjustmentComponentItem_FieldIndex.TerrainHeight) ?? true))
             {
                 item.TerrainHeight = rhs.TerrainHeight;

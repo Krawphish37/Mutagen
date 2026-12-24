@@ -1158,6 +1158,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)BiomeBTPSItem_FieldIndex.NoiseOffsetU) ?? true))
             {
                 item.NoiseOffsetU = rhs.NoiseOffsetU;

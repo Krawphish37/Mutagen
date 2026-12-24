@@ -916,6 +916,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)ArmorAddonSkinTexture_FieldIndex.Texture) ?? true))
             {
                 item.Texture.SetTo(rhs.Texture.FormKeyNullable);

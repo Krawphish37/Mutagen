@@ -741,7 +741,7 @@ namespace Mutagen.Bethesda.Plugins.Records
             IMajorRecordGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            return ((MajorRecordCommon)((IMajorRecordGetter)item).CommonInstance()!).GetEqualsMask(
+            return ((MajorRecordCommon)((IMajorRecordGetter)item).CommonInstance()!).GetEqualsMaskByClass(
                 item: item,
                 rhs: rhs,
                 include: include);
@@ -1617,6 +1617,14 @@ namespace Mutagen.Bethesda.Plugins.Records
         
         #endregion
         
+        public virtual MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            return GetEqualsMask(item, rhs, include);
+        }
+        
         #endregion
         
     }
@@ -1651,6 +1659,7 @@ namespace Mutagen.Bethesda.Plugins.Records
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(

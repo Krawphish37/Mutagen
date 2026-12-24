@@ -2176,6 +2176,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)CellLighting_FieldIndex.Versioning) ?? true))
             {
                 item.Versioning = rhs.Versioning;
@@ -2225,7 +2226,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)CellLighting_FieldIndex.AmbientColors);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)CellLighting_FieldIndex.AmbientColors) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)CellLighting_FieldIndex.AmbientColors, out var AmbientColorsMask))
+                    {
+                        item.AmbientColors.DeepCopyIn(rhs.AmbientColors, errorMask, AmbientColorsMask);
+                    }
+                    else
                     {
                         item.AmbientColors = rhs.AmbientColors.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)CellLighting_FieldIndex.AmbientColors),

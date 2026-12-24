@@ -1019,6 +1019,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)PlacedObjectMapMarker_FieldIndex.Flags) ?? true))
             {
                 item.Flags = rhs.Flags;

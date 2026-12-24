@@ -1039,6 +1039,18 @@ namespace Mutagen.Bethesda.Skyrim
             yield break;
         }
         
+        public override ConditionData.Mask<bool> GetEqualsMaskByClass(
+            IConditionDataGetter item,
+            IConditionDataGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IIsPlayerMovingIntoNewSpaceConditionDataGetter ownRhs) return GetEqualsMask((IIsPlayerMovingIntoNewSpaceConditionDataGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new IsPlayerMovingIntoNewSpaceConditionData.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1054,6 +1066,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (IConditionData)item,
                 (IConditionDataGetter)rhs,

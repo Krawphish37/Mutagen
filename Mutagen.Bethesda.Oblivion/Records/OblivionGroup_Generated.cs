@@ -964,7 +964,7 @@ namespace Mutagen.Bethesda.Oblivion
         {
             ret.Type = item.Type == rhs.Type;
             ret.LastModified = item.LastModified == rhs.LastModified;
-            ret.RecordCache = EqualsMaskHelper.CacheEqualsHelper(
+            ret.RecordCache = MutagenEqualsMaskHelper.CacheEqualsHelper(
                 lhs: item.RecordCache,
                 rhs: rhs.RecordCache,
                 maskGetter: (k, l, r) => l.GetEqualsMask(r, include),
@@ -1209,6 +1209,7 @@ namespace Mutagen.Bethesda.Oblivion
             where T : class, IOblivionMajorRecordInternal, IBinaryItem
             where TGetter : class, IOblivionMajorRecordGetter, IBinaryItem
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)OblivionGroup_FieldIndex.Type) ?? true))
             {
                 item.Type = rhs.Type;
@@ -2062,7 +2063,7 @@ namespace Mutagen.Bethesda.Oblivion
             {
                 ret.Add((Type, null));
                 ret.Add((LastModified, null));
-                ret.Add((RecordCache != null || DefaultOn, RecordCache?.GetCrystal()));
+                ret.Add((RecordCache == null ? DefaultOn : !RecordCache.GetCrystal().CopyNothing, RecordCache?.GetCrystal().OfEntries()));
             }
         
             public static implicit operator TranslationMask<T_TranslMask>(bool defaultOn)

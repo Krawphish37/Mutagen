@@ -265,8 +265,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.Fragments.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -277,8 +277,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.Aliases.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -626,8 +626,8 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((Versioning, null));
                 ret.Add((ExtraBindDataVersion, null));
                 ret.Add((Script != null ? Script.OnOverall : DefaultOn, Script?.GetCrystal()));
-                ret.Add((Fragments == null ? DefaultOn : !Fragments.GetCrystal().CopyNothing, Fragments?.GetCrystal()));
-                ret.Add((Aliases == null ? DefaultOn : !Aliases.GetCrystal().CopyNothing, Aliases?.GetCrystal()));
+                ret.Add((Fragments == null ? DefaultOn : !Fragments.GetCrystal().CopyNothing, Fragments?.GetCrystal().OfEntries()));
+                ret.Add((Aliases == null ? DefaultOn : !Aliases.GetCrystal().CopyNothing, Aliases?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1287,6 +1287,18 @@ namespace Mutagen.Bethesda.Fallout4
             yield break;
         }
         
+        public override AVirtualMachineAdapter.Mask<bool> GetEqualsMaskByClass(
+            IAVirtualMachineAdapterGetter item,
+            IAVirtualMachineAdapterGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IQuestAdapterGetter ownRhs) return GetEqualsMask((IQuestAdapterGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new QuestAdapter.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1302,6 +1314,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (IAVirtualMachineAdapter)item,
                 (IAVirtualMachineAdapterGetter)rhs,
@@ -1321,7 +1334,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)QuestAdapter_FieldIndex.Script);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)QuestAdapter_FieldIndex.Script) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)QuestAdapter_FieldIndex.Script, out var ScriptMask))
+                    {
+                        item.Script.DeepCopyIn(rhs.Script, errorMask, ScriptMask);
+                    }
+                    else
                     {
                         item.Script = rhs.Script.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)QuestAdapter_FieldIndex.Script),

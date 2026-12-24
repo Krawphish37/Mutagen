@@ -518,7 +518,7 @@ namespace Mutagen.Bethesda.Skyrim
             ISimpleModelGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            return ((SimpleModelCommon)((ISimpleModelGetter)item).CommonInstance()!).GetEqualsMask(
+            return ((SimpleModelCommon)((ISimpleModelGetter)item).CommonInstance()!).GetEqualsMaskByClass(
                 item: item,
                 rhs: rhs,
                 include: include);
@@ -939,6 +939,14 @@ namespace Mutagen.Bethesda.Skyrim
             yield break;
         }
         
+        public virtual SimpleModel.Mask<bool> GetEqualsMaskByClass(
+            ISimpleModelGetter item,
+            ISimpleModelGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            return GetEqualsMask(item, rhs, include);
+        }
+        
         #endregion
         
     }
@@ -954,6 +962,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)SimpleModel_FieldIndex.File) ?? true))
             {
                 item.File.GivenPath = rhs.File.GivenPath;

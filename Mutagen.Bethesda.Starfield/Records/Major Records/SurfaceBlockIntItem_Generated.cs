@@ -876,6 +876,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)SurfaceBlockIntItem_FieldIndex.First) ?? true))
             {
                 item.First = rhs.First;

@@ -398,7 +398,7 @@ namespace Mutagen.Bethesda.Starfield
             IBookTeachTargetGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            return ((BookTeachTargetCommon)((IBookTeachTargetGetter)item).CommonInstance()!).GetEqualsMask(
+            return ((BookTeachTargetCommon)((IBookTeachTargetGetter)item).CommonInstance()!).GetEqualsMaskByClass(
                 item: item,
                 rhs: rhs,
                 include: include);
@@ -747,6 +747,14 @@ namespace Mutagen.Bethesda.Starfield
             yield break;
         }
         
+        public virtual BookTeachTarget.Mask<bool> GetEqualsMaskByClass(
+            IBookTeachTargetGetter item,
+            IBookTeachTargetGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            return GetEqualsMask(item, rhs, include);
+        }
+        
         #endregion
         
     }
@@ -762,6 +770,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             DeepCopyInCustom(
                 item: item,
                 rhs: rhs,

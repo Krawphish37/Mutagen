@@ -1073,6 +1073,18 @@ namespace Mutagen.Bethesda.Starfield
             yield break;
         }
         
+        public override ConditionData.Mask<bool> GetEqualsMaskByClass(
+            IConditionDataGetter item,
+            IConditionDataGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IGetRefTypeAliveCountConditionDataGetter ownRhs) return GetEqualsMask((IGetRefTypeAliveCountConditionDataGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new GetRefTypeAliveCountConditionData.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1088,6 +1100,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (IConditionData)item,
                 (IConditionDataGetter)rhs,

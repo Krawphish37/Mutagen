@@ -1053,6 +1053,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)GameplayOptionReward_FieldIndex.Description) ?? true))
             {
                 item.Description = rhs.Description?.DeepCopy();

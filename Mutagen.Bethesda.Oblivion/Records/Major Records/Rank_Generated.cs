@@ -961,6 +961,7 @@ namespace Mutagen.Bethesda.Oblivion
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)Rank_FieldIndex.RankNumber) ?? true))
             {
                 item.RankNumber = rhs.RankNumber;

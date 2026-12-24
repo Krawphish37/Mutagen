@@ -1059,6 +1059,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)MaterialSubstitution_FieldIndex.OriginalMaterial) ?? true))
             {
                 item.OriginalMaterial = PluginUtilityTranslation.AssetNullableDeepCopyIn(item.OriginalMaterial, rhs.OriginalMaterial);

@@ -1014,6 +1014,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)LinkedOcclusionPlanes_FieldIndex.Right) ?? true))
             {
                 item.Right.SetTo(rhs.Right.FormKey);

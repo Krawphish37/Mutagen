@@ -1070,6 +1070,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)FactionPrisons_FieldIndex.PrisonDoorMarker) ?? true))
             {
                 item.PrisonDoorMarker.SetTo(rhs.PrisonDoorMarker.FormKey);

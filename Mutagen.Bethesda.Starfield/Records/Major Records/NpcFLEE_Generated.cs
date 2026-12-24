@@ -1110,6 +1110,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)NpcFLEE_FieldIndex.UnknownLink1) ?? true))
             {
                 item.UnknownLink1.SetTo(rhs.UnknownLink1.FormKey);

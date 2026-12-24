@@ -223,8 +223,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Scripts.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -527,7 +527,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Property != null ? Property.OnOverall : DefaultOn, Property?.GetCrystal()));
                 ret.Add((Version, null));
                 ret.Add((ObjectFormat, null));
-                ret.Add((Scripts == null ? DefaultOn : !Scripts.GetCrystal().CopyNothing, Scripts?.GetCrystal()));
+                ret.Add((Scripts == null ? DefaultOn : !Scripts.GetCrystal().CopyNothing, Scripts?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1095,12 +1095,17 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)QuestFragmentAlias_FieldIndex.Property) ?? true))
             {
                 errorMask?.PushIndex((int)QuestFragmentAlias_FieldIndex.Property);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)QuestFragmentAlias_FieldIndex.Property) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)QuestFragmentAlias_FieldIndex.Property, out var PropertyMask))
+                    {
+                        item.Property.DeepCopyIn(rhs.Property, errorMask, PropertyMask);
+                    }
+                    else
                     {
                         item.Property = rhs.Property.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)QuestFragmentAlias_FieldIndex.Property),

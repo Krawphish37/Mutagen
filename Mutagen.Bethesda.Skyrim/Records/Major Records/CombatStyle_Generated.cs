@@ -2065,6 +2065,30 @@ namespace Mutagen.Bethesda.Skyrim
         
         #endregion
         
+        public override SkyrimMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            ISkyrimMajorRecordGetter item,
+            ISkyrimMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ICombatStyleGetter ownRhs) return GetEqualsMask((ICombatStyleGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new CombatStyle.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ICombatStyleGetter ownRhs) return GetEqualsMask((ICombatStyleGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new CombatStyle.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -2095,6 +2119,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -2179,7 +2204,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)CombatStyle_FieldIndex.Melee);
                 try
                 {
-                    if(rhs.Melee is {} rhsMelee)
+                    if (!deepCopy && copyMask.TakesPart((int)CombatStyle_FieldIndex.Melee, out var MeleeMask) && item.Melee is {} itemMelee)
+                    {
+                        itemMelee.DeepCopyIn(rhs.Melee ?? new CombatStyleMelee(), errorMask, MeleeMask);
+                    }
+                    else if(rhs.Melee is {} rhsMelee)
                     {
                         item.Melee = rhsMelee.DeepCopy(
                             errorMask: errorMask,
@@ -2205,7 +2234,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)CombatStyle_FieldIndex.CloseRange);
                 try
                 {
-                    if(rhs.CloseRange is {} rhsCloseRange)
+                    if (!deepCopy && copyMask.TakesPart((int)CombatStyle_FieldIndex.CloseRange, out var CloseRangeMask) && item.CloseRange is {} itemCloseRange)
+                    {
+                        itemCloseRange.DeepCopyIn(rhs.CloseRange ?? new CombatStyleCloseRange(), errorMask, CloseRangeMask);
+                    }
+                    else if(rhs.CloseRange is {} rhsCloseRange)
                     {
                         item.CloseRange = rhsCloseRange.DeepCopy(
                             errorMask: errorMask,
@@ -2235,7 +2268,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)CombatStyle_FieldIndex.Flight);
                 try
                 {
-                    if(rhs.Flight is {} rhsFlight)
+                    if (!deepCopy && copyMask.TakesPart((int)CombatStyle_FieldIndex.Flight, out var FlightMask) && item.Flight is {} itemFlight)
+                    {
+                        itemFlight.DeepCopyIn(rhs.Flight ?? new CombatStyleFlight(), errorMask, FlightMask);
+                    }
+                    else if(rhs.Flight is {} rhsFlight)
                     {
                         item.Flight = rhsFlight.DeepCopy(
                             errorMask: errorMask,

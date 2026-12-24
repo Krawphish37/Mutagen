@@ -819,7 +819,7 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Regions.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -853,8 +853,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.NavigationMeshes.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -869,8 +869,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Persistent.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (!(item.Specific?.All(eval) ?? true)) return false;
+                            if (eval(item.Overall)) return true;
+                            if ((item.Specific?.Any(eval) ?? false)) return true;
                         }
                     }
                 }
@@ -883,8 +883,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Temporary.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (!(item.Specific?.All(eval) ?? true)) return false;
+                            if (eval(item.Overall)) return true;
+                            if ((item.Specific?.Any(eval) ?? false)) return true;
                         }
                     }
                 }
@@ -1967,7 +1967,7 @@ namespace Mutagen.Bethesda.Skyrim
                 ret.Add((Music, null));
                 ret.Add((ImageSpace, null));
                 ret.Add((Landscape != null ? Landscape.OnOverall : DefaultOn, Landscape?.GetCrystal()));
-                ret.Add((NavigationMeshes == null ? DefaultOn : !NavigationMeshes.GetCrystal().CopyNothing, NavigationMeshes?.GetCrystal()));
+                ret.Add((NavigationMeshes == null ? DefaultOn : !NavigationMeshes.GetCrystal().CopyNothing, NavigationMeshes?.GetCrystal().OfEntries()));
                 ret.Add((Timestamp, null));
                 ret.Add((UnknownGroupData, null));
                 ret.Add((PersistentTimestamp, null));
@@ -3292,16 +3292,18 @@ namespace Mutagen.Bethesda.Skyrim
             ret.UnknownGroupData = item.UnknownGroupData == rhs.UnknownGroupData;
             ret.PersistentTimestamp = item.PersistentTimestamp == rhs.PersistentTimestamp;
             ret.PersistentUnknownGroupData = item.PersistentUnknownGroupData == rhs.PersistentUnknownGroupData;
-            ret.Persistent = item.Persistent.CollectionEqualsHelper(
+            ret.Persistent = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Persistent,
                 rhs.Persistent,
                 (loqLhs, loqRhs) => (IMask<bool>)loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             ret.TemporaryTimestamp = item.TemporaryTimestamp == rhs.TemporaryTimestamp;
             ret.TemporaryUnknownGroupData = item.TemporaryUnknownGroupData == rhs.TemporaryUnknownGroupData;
-            ret.Temporary = item.Temporary.CollectionEqualsHelper(
+            ret.Temporary = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Temporary,
                 rhs.Temporary,
                 (loqLhs, loqRhs) => (IMask<bool>)loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -4693,6 +4695,30 @@ namespace Mutagen.Bethesda.Skyrim
         
         #endregion
         
+        public override SkyrimMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            ISkyrimMajorRecordGetter item,
+            ISkyrimMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ICellGetter ownRhs) return GetEqualsMask((ICellGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Cell.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ICellGetter ownRhs) return GetEqualsMask((ICellGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Cell.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -4723,6 +4749,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -4764,7 +4791,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)Cell_FieldIndex.Grid);
                 try
                 {
-                    if(rhs.Grid is {} rhsGrid)
+                    if (!deepCopy && copyMask.TakesPart((int)Cell_FieldIndex.Grid, out var GridMask) && item.Grid is {} itemGrid)
+                    {
+                        itemGrid.DeepCopyIn(rhs.Grid ?? new CellGrid(), errorMask, GridMask);
+                    }
+                    else if(rhs.Grid is {} rhsGrid)
                     {
                         item.Grid = rhsGrid.DeepCopy(
                             errorMask: errorMask,
@@ -4790,7 +4821,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)Cell_FieldIndex.Lighting);
                 try
                 {
-                    if(rhs.Lighting is {} rhsLighting)
+                    if (!deepCopy && copyMask.TakesPart((int)Cell_FieldIndex.Lighting, out var LightingMask) && item.Lighting is {} itemLighting)
+                    {
+                        itemLighting.DeepCopyIn(rhs.Lighting ?? new CellLighting(), errorMask, LightingMask);
+                    }
+                    else if(rhs.Lighting is {} rhsLighting)
                     {
                         item.Lighting = rhsLighting.DeepCopy(
                             errorMask: errorMask,
@@ -4827,7 +4862,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)Cell_FieldIndex.MaxHeightData);
                 try
                 {
-                    if(rhs.MaxHeightData is {} rhsMaxHeightData)
+                    if (!deepCopy && copyMask.TakesPart((int)Cell_FieldIndex.MaxHeightData, out var MaxHeightDataMask) && item.MaxHeightData is {} itemMaxHeightData)
+                    {
+                        itemMaxHeightData.DeepCopyIn(rhs.MaxHeightData ?? new CellMaxHeightData(), errorMask, MaxHeightDataMask);
+                    }
+                    else if(rhs.MaxHeightData is {} rhsMaxHeightData)
                     {
                         item.MaxHeightData = rhsMaxHeightData.DeepCopy(
                             errorMask: errorMask,
@@ -4922,7 +4961,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)Cell_FieldIndex.WaterVelocity);
                 try
                 {
-                    if(rhs.WaterVelocity is {} rhsWaterVelocity)
+                    if (!deepCopy && copyMask.TakesPart((int)Cell_FieldIndex.WaterVelocity, out var WaterVelocityMask) && item.WaterVelocity is {} itemWaterVelocity)
+                    {
+                        itemWaterVelocity.DeepCopyIn(rhs.WaterVelocity ?? new CellWaterVelocity(), errorMask, WaterVelocityMask);
+                    }
+                    else if(rhs.WaterVelocity is {} rhsWaterVelocity)
                     {
                         item.WaterVelocity = rhsWaterVelocity.DeepCopy(
                             errorMask: errorMask,
@@ -4988,7 +5031,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)Cell_FieldIndex.Landscape);
                 try
                 {
-                    if(rhs.Landscape is {} rhsLandscape)
+                    if (!deepCopy && copyMask.TakesPart((int)Cell_FieldIndex.Landscape, out var LandscapeMask) && item.Landscape is {} itemLandscape)
+                    {
+                        itemLandscape.DeepCopyIn(rhs.Landscape ?? PartialCopy.Emptied((Landscape)itemLandscape.DeepCopy()), errorMask, LandscapeMask);
+                    }
+                    else if(rhs.Landscape is {} rhsLandscape)
                     {
                         item.Landscape = (Landscape)rhsLandscape.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)Cell_FieldIndex.Landscape),

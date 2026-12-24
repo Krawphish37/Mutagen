@@ -913,6 +913,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)AnimationSoundTag_FieldIndex.Tag) ?? true))
             {
                 item.Tag = rhs.Tag;
@@ -922,7 +923,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)AnimationSoundTag_FieldIndex.Sound);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)AnimationSoundTag_FieldIndex.Sound) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)AnimationSoundTag_FieldIndex.Sound, out var SoundMask))
+                    {
+                        item.Sound.DeepCopyIn(rhs.Sound, errorMask, SoundMask);
+                    }
+                    else
                     {
                         item.Sound = rhs.Sound.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)AnimationSoundTag_FieldIndex.Sound),

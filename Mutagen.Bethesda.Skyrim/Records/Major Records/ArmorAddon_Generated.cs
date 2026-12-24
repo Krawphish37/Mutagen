@@ -411,7 +411,7 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.AdditionalRaces.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -2200,6 +2200,30 @@ namespace Mutagen.Bethesda.Skyrim
         
         #endregion
         
+        public override SkyrimMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            ISkyrimMajorRecordGetter item,
+            ISkyrimMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IArmorAddonGetter ownRhs) return GetEqualsMask((IArmorAddonGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new ArmorAddon.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IArmorAddonGetter ownRhs) return GetEqualsMask((IArmorAddonGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new ArmorAddon.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -2230,6 +2254,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -2263,7 +2288,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)ArmorAddon_FieldIndex.BodyTemplate);
                 try
                 {
-                    if(rhs.BodyTemplate is {} rhsBodyTemplate)
+                    if (!deepCopy && copyMask.TakesPart((int)ArmorAddon_FieldIndex.BodyTemplate, out var BodyTemplateMask) && item.BodyTemplate is {} itemBodyTemplate)
+                    {
+                        itemBodyTemplate.DeepCopyIn(rhs.BodyTemplate ?? new BodyTemplate(), errorMask, BodyTemplateMask);
+                    }
+                    else if(rhs.BodyTemplate is {} rhsBodyTemplate)
                     {
                         item.BodyTemplate = rhsBodyTemplate.DeepCopy(
                             errorMask: errorMask,
@@ -2344,20 +2373,36 @@ namespace Mutagen.Bethesda.Skyrim
                 {
                     item.WorldModel = GenderedItem.CopyAbsent(
                         item.WorldModel,
-                        WorldModelCrystal);
+                        WorldModelCrystal,
+                        errorMask: errorMask,
+                        copyPart: static (l, e, m) => l!.DeepCopyIn(new Model(), e, m));
                 }
                 else
                 {
                     item.WorldModel = new GenderedItem<Model?>(
                         male: (WorldModelCrystal?.GetShouldTranslate(0) ?? true)
-                            ? rhsWorldModelitem.Male?.DeepCopy(
-                                errorMask: errorMask,
-                                WorldModelCrystal?.GetSubCrystal(0))
+                            ? GenderedItem.CopyPart(
+                                item.WorldModel?.Male,
+                                rhsWorldModelitem.Male,
+                                WorldModelCrystal,
+                                MaleFemaleGender.Male,
+                                errorMask,
+                                static (l, r, e, m) => l.DeepCopyIn(r ?? new Model(), e, m))
+                                ?? rhsWorldModelitem.Male?.DeepCopy(
+                                    errorMask: errorMask,
+                                    WorldModelCrystal?.GetSubCrystal(0))
                             : item.WorldModel?.Male,
                         female: (WorldModelCrystal?.GetShouldTranslate(1) ?? true)
-                            ? rhsWorldModelitem.Female?.DeepCopy(
-                                errorMask: errorMask,
-                                WorldModelCrystal?.GetSubCrystal(1))
+                            ? GenderedItem.CopyPart(
+                                item.WorldModel?.Female,
+                                rhsWorldModelitem.Female,
+                                WorldModelCrystal,
+                                MaleFemaleGender.Female,
+                                errorMask,
+                                static (l, r, e, m) => l.DeepCopyIn(r ?? new Model(), e, m))
+                                ?? rhsWorldModelitem.Female?.DeepCopy(
+                                    errorMask: errorMask,
+                                    WorldModelCrystal?.GetSubCrystal(1))
                             : item.WorldModel?.Female);
                 }
             }
@@ -2368,20 +2413,36 @@ namespace Mutagen.Bethesda.Skyrim
                 {
                     item.FirstPersonModel = GenderedItem.CopyAbsent(
                         item.FirstPersonModel,
-                        FirstPersonModelCrystal);
+                        FirstPersonModelCrystal,
+                        errorMask: errorMask,
+                        copyPart: static (l, e, m) => l!.DeepCopyIn(new Model(), e, m));
                 }
                 else
                 {
                     item.FirstPersonModel = new GenderedItem<Model?>(
                         male: (FirstPersonModelCrystal?.GetShouldTranslate(0) ?? true)
-                            ? rhsFirstPersonModelitem.Male?.DeepCopy(
-                                errorMask: errorMask,
-                                FirstPersonModelCrystal?.GetSubCrystal(0))
+                            ? GenderedItem.CopyPart(
+                                item.FirstPersonModel?.Male,
+                                rhsFirstPersonModelitem.Male,
+                                FirstPersonModelCrystal,
+                                MaleFemaleGender.Male,
+                                errorMask,
+                                static (l, r, e, m) => l.DeepCopyIn(r ?? new Model(), e, m))
+                                ?? rhsFirstPersonModelitem.Male?.DeepCopy(
+                                    errorMask: errorMask,
+                                    FirstPersonModelCrystal?.GetSubCrystal(0))
                             : item.FirstPersonModel?.Male,
                         female: (FirstPersonModelCrystal?.GetShouldTranslate(1) ?? true)
-                            ? rhsFirstPersonModelitem.Female?.DeepCopy(
-                                errorMask: errorMask,
-                                FirstPersonModelCrystal?.GetSubCrystal(1))
+                            ? GenderedItem.CopyPart(
+                                item.FirstPersonModel?.Female,
+                                rhsFirstPersonModelitem.Female,
+                                FirstPersonModelCrystal,
+                                MaleFemaleGender.Female,
+                                errorMask,
+                                static (l, r, e, m) => l.DeepCopyIn(r ?? new Model(), e, m))
+                                ?? rhsFirstPersonModelitem.Female?.DeepCopy(
+                                    errorMask: errorMask,
+                                    FirstPersonModelCrystal?.GetSubCrystal(1))
                             : item.FirstPersonModel?.Female);
                 }
             }

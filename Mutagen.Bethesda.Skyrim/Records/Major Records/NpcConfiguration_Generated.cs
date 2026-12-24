@@ -1116,7 +1116,11 @@ namespace Mutagen.Bethesda.Skyrim
             ret.Flags = item.Flags == rhs.Flags;
             ret.MagickaOffset = item.MagickaOffset == rhs.MagickaOffset;
             ret.StaminaOffset = item.StaminaOffset == rhs.StaminaOffset;
-            ret.Level = MaskItemExt.Factory(item.Level.GetEqualsMask(rhs.Level, include), include);
+            ret.Level = MutagenEqualsMaskHelper.EqualsHelper(
+                item.Level,
+                rhs.Level,
+                (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
+                include: include);
             ret.CalcMinLevel = item.CalcMinLevel == rhs.CalcMinLevel;
             ret.CalcMaxLevel = item.CalcMaxLevel == rhs.CalcMaxLevel;
             ret.SpeedMultiplier = item.SpeedMultiplier == rhs.SpeedMultiplier;
@@ -1318,6 +1322,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)NpcConfiguration_FieldIndex.Flags) ?? true))
             {
                 item.Flags = rhs.Flags;
@@ -1335,7 +1340,17 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)NpcConfiguration_FieldIndex.Level);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)NpcConfiguration_FieldIndex.Level) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)NpcConfiguration_FieldIndex.Level, out var LevelMask) && item.Level is {} itemLevel)
+                    {
+                        if (!PartialCopy.IsSameClass(itemLevel, rhs.Level))
+                        {
+                            // It becomes one of the source's class; the fields that both classes have stay
+                            item.Level = rhs.Level.DeepCopy(errorMask, LevelMask);
+                            ANpcLevelSetterTranslationCommon.Instance.DeepCopyIn(item.Level, itemLevel, errorMask, copyMask: null, deepCopy: deepCopy);
+                        }
+                        item.Level.DeepCopyIn(rhs.Level, errorMask, LevelMask);
+                    }
+                    else
                     {
                         item.Level = rhs.Level.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)NpcConfiguration_FieldIndex.Level),

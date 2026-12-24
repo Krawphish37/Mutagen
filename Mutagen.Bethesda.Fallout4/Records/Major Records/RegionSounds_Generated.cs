@@ -235,8 +235,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.Sounds.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -523,7 +523,7 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 base.GetCrystal(ret);
                 ret.Add((Music, null));
-                ret.Add((Sounds == null ? DefaultOn : !Sounds.GetCrystal().CopyNothing, Sounds?.GetCrystal()));
+                ret.Add((Sounds == null ? DefaultOn : !Sounds.GetCrystal().CopyNothing, Sounds?.GetCrystal().OfEntries()));
                 ret.Add((LodDisplayDistanceMultiplier, null));
                 ret.Add((OcclusionAccuracyDist, null));
             }
@@ -1137,6 +1137,18 @@ namespace Mutagen.Bethesda.Fallout4
             yield break;
         }
         
+        public override RegionData.Mask<bool> GetEqualsMaskByClass(
+            IRegionDataGetter item,
+            IRegionDataGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IRegionSoundsGetter ownRhs) return GetEqualsMask((IRegionSoundsGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new RegionSounds.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1152,6 +1164,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (IRegionData)item,
                 (IRegionDataGetter)rhs,

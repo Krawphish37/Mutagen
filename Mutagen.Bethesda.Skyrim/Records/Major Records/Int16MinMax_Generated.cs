@@ -876,6 +876,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)Int16MinMax_FieldIndex.Min) ?? true))
             {
                 item.Min = rhs.Min;

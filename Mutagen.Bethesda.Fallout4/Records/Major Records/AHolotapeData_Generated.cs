@@ -406,7 +406,7 @@ namespace Mutagen.Bethesda.Fallout4
             IAHolotapeDataGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            return ((AHolotapeDataCommon)((IAHolotapeDataGetter)item).CommonInstance()!).GetEqualsMask(
+            return ((AHolotapeDataCommon)((IAHolotapeDataGetter)item).CommonInstance()!).GetEqualsMaskByClass(
                 item: item,
                 rhs: rhs,
                 include: include);
@@ -773,6 +773,14 @@ namespace Mutagen.Bethesda.Fallout4
             yield break;
         }
         
+        public virtual AHolotapeData.Mask<bool> GetEqualsMaskByClass(
+            IAHolotapeDataGetter item,
+            IAHolotapeDataGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            return GetEqualsMask(item, rhs, include);
+        }
+        
         #endregion
         
     }
@@ -788,6 +796,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             DeepCopyInCustom(
                 item: item,
                 rhs: rhs,

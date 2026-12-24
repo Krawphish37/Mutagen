@@ -430,7 +430,7 @@ namespace Mutagen.Bethesda.Fallout3
             IAMagicEffectArchetypeGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            return ((AMagicEffectArchetypeCommon)((IAMagicEffectArchetypeGetter)item).CommonInstance()!).GetEqualsMask(
+            return ((AMagicEffectArchetypeCommon)((IAMagicEffectArchetypeGetter)item).CommonInstance()!).GetEqualsMaskByClass(
                 item: item,
                 rhs: rhs,
                 include: include);
@@ -796,6 +796,14 @@ namespace Mutagen.Bethesda.Fallout3
             yield break;
         }
         
+        public virtual AMagicEffectArchetype.Mask<bool> GetEqualsMaskByClass(
+            IAMagicEffectArchetypeGetter item,
+            IAMagicEffectArchetypeGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            return GetEqualsMask(item, rhs, include);
+        }
+        
         #endregion
         
     }
@@ -811,6 +819,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)AMagicEffectArchetype_FieldIndex.ActorValue) ?? true))
             {
                 item.ActorValue = rhs.ActorValue;

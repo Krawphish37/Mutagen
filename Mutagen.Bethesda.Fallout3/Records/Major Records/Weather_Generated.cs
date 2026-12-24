@@ -552,8 +552,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.Sounds.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1152,7 +1152,7 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.Add((FogDistance != null ? FogDistance.OnOverall : DefaultOn, FogDistance?.GetCrystal()));
                 ret.Add((INAM, null));
                 ret.Add((Data != null ? Data.OnOverall : DefaultOn, Data?.GetCrystal()));
-                ret.Add((Sounds == null ? DefaultOn : !Sounds.GetCrystal().CopyNothing, Sounds?.GetCrystal()));
+                ret.Add((Sounds == null ? DefaultOn : !Sounds.GetCrystal().CopyNothing, Sounds?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -2326,6 +2326,30 @@ namespace Mutagen.Bethesda.Fallout3
         
         #endregion
         
+        public override Fallout3MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IFallout3MajorRecordGetter item,
+            IFallout3MajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IWeatherGetter ownRhs) return GetEqualsMask((IWeatherGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Weather.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IWeatherGetter ownRhs) return GetEqualsMask((IWeatherGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Weather.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -2356,6 +2380,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -2429,7 +2454,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)Weather_FieldIndex.Model);
                 try
                 {
-                    if(rhs.Model is {} rhsModel)
+                    if (!deepCopy && copyMask.TakesPart((int)Weather_FieldIndex.Model, out var ModelMask) && item.Model is {} itemModel)
+                    {
+                        itemModel.DeepCopyIn(rhs.Model ?? new Model(), errorMask, ModelMask);
+                    }
+                    else if(rhs.Model is {} rhsModel)
                     {
                         item.Model = rhsModel.DeepCopy(
                             errorMask: errorMask,
@@ -2459,7 +2488,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)Weather_FieldIndex.CloudSpeeds);
                 try
                 {
-                    if(rhs.CloudSpeeds is {} rhsCloudSpeeds)
+                    if (!deepCopy && copyMask.TakesPart((int)Weather_FieldIndex.CloudSpeeds, out var CloudSpeedsMask) && item.CloudSpeeds is {} itemCloudSpeeds)
+                    {
+                        itemCloudSpeeds.DeepCopyIn(rhs.CloudSpeeds ?? new WeatherCloudSpeeds(), errorMask, CloudSpeedsMask);
+                    }
+                    else if(rhs.CloudSpeeds is {} rhsCloudSpeeds)
                     {
                         item.CloudSpeeds = rhsCloudSpeeds.DeepCopy(
                             errorMask: errorMask,
@@ -2485,7 +2518,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)Weather_FieldIndex.CloudLayerColors);
                 try
                 {
-                    if(rhs.CloudLayerColors is {} rhsCloudLayerColors)
+                    if (!deepCopy && copyMask.TakesPart((int)Weather_FieldIndex.CloudLayerColors, out var CloudLayerColorsMask) && item.CloudLayerColors is {} itemCloudLayerColors)
+                    {
+                        itemCloudLayerColors.DeepCopyIn(rhs.CloudLayerColors ?? new WeatherCloudLayerColors(), errorMask, CloudLayerColorsMask);
+                    }
+                    else if(rhs.CloudLayerColors is {} rhsCloudLayerColors)
                     {
                         item.CloudLayerColors = rhsCloudLayerColors.DeepCopy(
                             errorMask: errorMask,
@@ -2511,7 +2548,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)Weather_FieldIndex.Colors);
                 try
                 {
-                    if(rhs.Colors is {} rhsColors)
+                    if (!deepCopy && copyMask.TakesPart((int)Weather_FieldIndex.Colors, out var ColorsMask) && item.Colors is {} itemColors)
+                    {
+                        itemColors.DeepCopyIn(rhs.Colors ?? new WeatherColors(), errorMask, ColorsMask);
+                    }
+                    else if(rhs.Colors is {} rhsColors)
                     {
                         item.Colors = rhsColors.DeepCopy(
                             errorMask: errorMask,
@@ -2537,7 +2578,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)Weather_FieldIndex.FogDistance);
                 try
                 {
-                    if(rhs.FogDistance is {} rhsFogDistance)
+                    if (!deepCopy && copyMask.TakesPart((int)Weather_FieldIndex.FogDistance, out var FogDistanceMask) && item.FogDistance is {} itemFogDistance)
+                    {
+                        itemFogDistance.DeepCopyIn(rhs.FogDistance ?? new WeatherFogDistance(), errorMask, FogDistanceMask);
+                    }
+                    else if(rhs.FogDistance is {} rhsFogDistance)
                     {
                         item.FogDistance = rhsFogDistance.DeepCopy(
                             errorMask: errorMask,
@@ -2574,7 +2619,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)Weather_FieldIndex.Data);
                 try
                 {
-                    if(rhs.Data is {} rhsData)
+                    if (!deepCopy && copyMask.TakesPart((int)Weather_FieldIndex.Data, out var DataMask) && item.Data is {} itemData)
+                    {
+                        itemData.DeepCopyIn(rhs.Data ?? new WeatherData(), errorMask, DataMask);
+                    }
+                    else if(rhs.Data is {} rhsData)
                     {
                         item.Data = rhsData.DeepCopy(
                             errorMask: errorMask,

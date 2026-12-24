@@ -1216,6 +1216,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)PackageWeaponData_FieldIndex.WeaponFlags) ?? true))
             {
                 item.WeaponFlags = rhs.WeaponFlags;

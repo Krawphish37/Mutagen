@@ -501,7 +501,7 @@ namespace Mutagen.Bethesda.Starfield
             IABoneModifierDataGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            return ((ABoneModifierDataCommon)((IABoneModifierDataGetter)item).CommonInstance()!).GetEqualsMask(
+            return ((ABoneModifierDataCommon)((IABoneModifierDataGetter)item).CommonInstance()!).GetEqualsMaskByClass(
                 item: item,
                 rhs: rhs,
                 include: include);
@@ -891,6 +891,14 @@ namespace Mutagen.Bethesda.Starfield
             yield break;
         }
         
+        public virtual ABoneModifierData.Mask<bool> GetEqualsMaskByClass(
+            IABoneModifierDataGetter item,
+            IABoneModifierDataGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            return GetEqualsMask(item, rhs, include);
+        }
+        
         #endregion
         
     }
@@ -906,6 +914,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)ABoneModifierData_FieldIndex.Driver) ?? true))
             {
                 item.Driver = rhs.Driver;

@@ -186,8 +186,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.AlphaLayerData.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -408,7 +408,7 @@ namespace Mutagen.Bethesda.Skyrim
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((AlphaLayerData == null ? DefaultOn : !AlphaLayerData.GetCrystal().CopyNothing, AlphaLayerData?.GetCrystal()));
+                ret.Add((AlphaLayerData == null ? DefaultOn : !AlphaLayerData.GetCrystal().CopyNothing, AlphaLayerData?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -942,6 +942,18 @@ namespace Mutagen.Bethesda.Skyrim
             yield break;
         }
         
+        public override BaseLayer.Mask<bool> GetEqualsMaskByClass(
+            IBaseLayerGetter item,
+            IBaseLayerGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IAlphaLayerGetter ownRhs) return GetEqualsMask((IAlphaLayerGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new AlphaLayer.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -957,6 +969,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (IBaseLayer)item,
                 (IBaseLayerGetter)rhs,

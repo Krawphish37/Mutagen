@@ -789,8 +789,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Phases.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -801,8 +801,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Actors.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -813,8 +813,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Actions.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -832,8 +832,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Conditions.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -857,7 +857,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.SPMA.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -868,7 +868,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.SPEX.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -884,7 +884,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.SPKW.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -895,7 +895,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.SPPK.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -906,7 +906,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.SPKY.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -2160,9 +2160,9 @@ namespace Mutagen.Bethesda.Starfield
                 base.GetCrystal(ret);
                 ret.Add((VirtualMachineAdapter != null ? VirtualMachineAdapter.OnOverall : DefaultOn, VirtualMachineAdapter?.GetCrystal()));
                 ret.Add((Flags, null));
-                ret.Add((Phases == null ? DefaultOn : !Phases.GetCrystal().CopyNothing, Phases?.GetCrystal()));
-                ret.Add((Actors == null ? DefaultOn : !Actors.GetCrystal().CopyNothing, Actors?.GetCrystal()));
-                ret.Add((Actions == null ? DefaultOn : !Actions.GetCrystal().CopyNothing, Actions?.GetCrystal()));
+                ret.Add((Phases == null ? DefaultOn : !Phases.GetCrystal().CopyNothing, Phases?.GetCrystal().OfEntries()));
+                ret.Add((Actors == null ? DefaultOn : !Actors.GetCrystal().CopyNothing, Actors?.GetCrystal().OfEntries()));
+                ret.Add((Actions == null ? DefaultOn : !Actions.GetCrystal().CopyNothing, Actions?.GetCrystal().OfEntries()));
                 ret.Add((Quest, null));
                 ret.Add((LastActionIndex, null));
                 ret.Add((VNAM1, null));
@@ -2170,7 +2170,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((VNAM3, null));
                 ret.Add((VNAM4, null));
                 ret.Add((VNAM5, null));
-                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
+                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal().OfEntries()));
                 ret.Add((SetParentQuestStage != null ? SetParentQuestStage.OnOverall : DefaultOn, SetParentQuestStage?.GetCrystal()));
                 ret.Add((Notes, null));
                 ret.Add((Template, null));
@@ -2918,10 +2918,11 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.Actors,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
-            ret.Actions = item.Actions.CollectionEqualsHelper(
+            ret.Actions = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Actions,
                 rhs.Actions,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             ret.Quest = item.Quest.Equals(rhs.Quest);
             ret.LastActionIndex = item.LastActionIndex == rhs.LastActionIndex;
             ret.VNAM1 = item.VNAM1 == rhs.VNAM1;
@@ -2929,10 +2930,11 @@ namespace Mutagen.Bethesda.Starfield
             ret.VNAM3 = item.VNAM3 == rhs.VNAM3;
             ret.VNAM4 = item.VNAM4 == rhs.VNAM4;
             ret.VNAM5 = item.VNAM5 == rhs.VNAM5;
-            ret.Conditions = item.Conditions.CollectionEqualsHelper(
+            ret.Conditions = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Conditions,
                 rhs.Conditions,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             ret.SetParentQuestStage = EqualsMaskHelper.EqualsHelper(
                 item.SetParentQuestStage,
                 rhs.SetParentQuestStage,
@@ -3738,6 +3740,30 @@ namespace Mutagen.Bethesda.Starfield
         
         #endregion
         
+        public override StarfieldMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IStarfieldMajorRecordGetter item,
+            IStarfieldMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ISceneGetter ownRhs) return GetEqualsMask((ISceneGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Scene.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ISceneGetter ownRhs) return GetEqualsMask((ISceneGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Scene.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -3768,6 +3794,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -3801,7 +3828,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Scene_FieldIndex.VirtualMachineAdapter);
                 try
                 {
-                    if(rhs.VirtualMachineAdapter is {} rhsVirtualMachineAdapter)
+                    if (!deepCopy && copyMask.TakesPart((int)Scene_FieldIndex.VirtualMachineAdapter, out var VirtualMachineAdapterMask) && item.VirtualMachineAdapter is {} itemVirtualMachineAdapter)
+                    {
+                        itemVirtualMachineAdapter.DeepCopyIn(rhs.VirtualMachineAdapter ?? new SceneAdapter(), errorMask, VirtualMachineAdapterMask);
+                    }
+                    else if(rhs.VirtualMachineAdapter is {} rhsVirtualMachineAdapter)
                     {
                         item.VirtualMachineAdapter = rhsVirtualMachineAdapter.DeepCopy(
                             errorMask: errorMask,
@@ -3963,7 +3994,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Scene_FieldIndex.SetParentQuestStage);
                 try
                 {
-                    if(rhs.SetParentQuestStage is {} rhsSetParentQuestStage)
+                    if (!deepCopy && copyMask.TakesPart((int)Scene_FieldIndex.SetParentQuestStage, out var SetParentQuestStageMask) && item.SetParentQuestStage is {} itemSetParentQuestStage)
+                    {
+                        itemSetParentQuestStage.DeepCopyIn(rhs.SetParentQuestStage ?? new SceneSetParentQuestStage(), errorMask, SetParentQuestStageMask);
+                    }
+                    else if(rhs.SetParentQuestStage is {} rhsSetParentQuestStage)
                     {
                         item.SetParentQuestStage = rhsSetParentQuestStage.DeepCopy(
                             errorMask: errorMask,

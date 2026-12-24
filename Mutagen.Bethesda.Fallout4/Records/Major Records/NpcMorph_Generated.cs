@@ -882,6 +882,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)NpcMorph_FieldIndex.Key) ?? true))
             {
                 item.Key = rhs.Key;

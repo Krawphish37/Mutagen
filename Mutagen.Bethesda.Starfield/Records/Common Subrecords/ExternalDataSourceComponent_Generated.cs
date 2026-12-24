@@ -245,8 +245,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Sources.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -257,7 +257,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.EXASs.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -590,7 +590,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 base.GetCrystal(ret);
                 ret.Add((ExternalBaseTemplate, null));
-                ret.Add((Sources == null ? DefaultOn : !Sources.GetCrystal().CopyNothing, Sources?.GetCrystal()));
+                ret.Add((Sources == null ? DefaultOn : !Sources.GetCrystal().CopyNothing, Sources?.GetCrystal().OfEntries()));
                 ret.Add((EXASs, null));
                 ret.Add((EXBS, null));
             }
@@ -1200,6 +1200,18 @@ namespace Mutagen.Bethesda.Starfield
             yield break;
         }
         
+        public override AComponent.Mask<bool> GetEqualsMaskByClass(
+            IAComponentGetter item,
+            IAComponentGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IExternalDataSourceComponentGetter ownRhs) return GetEqualsMask((IExternalDataSourceComponentGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new ExternalDataSourceComponent.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1215,6 +1227,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (IAComponent)item,
                 (IAComponentGetter)rhs,

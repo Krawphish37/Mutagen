@@ -893,6 +893,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)FilterKeywordChance_FieldIndex.FilterKeyword) ?? true))
             {
                 item.FilterKeyword.SetTo(rhs.FilterKeyword.FormKey);

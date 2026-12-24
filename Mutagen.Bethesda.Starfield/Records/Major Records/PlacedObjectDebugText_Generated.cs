@@ -916,6 +916,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)PlacedObjectDebugText_FieldIndex.String) ?? true))
             {
                 item.String = rhs.String;
@@ -925,7 +926,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)PlacedObjectDebugText_FieldIndex.Format);
                 try
                 {
-                    if(rhs.Format is {} rhsFormat)
+                    if (!deepCopy && copyMask.TakesPart((int)PlacedObjectDebugText_FieldIndex.Format, out var FormatMask) && item.Format is {} itemFormat)
+                    {
+                        itemFormat.DeepCopyIn(rhs.Format ?? new PlacedObjectDebugTextFormat(), errorMask, FormatMask);
+                    }
+                    else if(rhs.Format is {} rhsFormat)
                     {
                         item.Format = rhsFormat.DeepCopy(
                             errorMask: errorMask,

@@ -194,7 +194,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.NodeIDs.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -998,6 +998,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)SnapTemplateRnamTraversal_FieldIndex.Traversal) ?? true))
             {
                 item.Traversal.SetTo(rhs.Traversal.FormKeyNullable);

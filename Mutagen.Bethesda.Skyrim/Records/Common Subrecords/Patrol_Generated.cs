@@ -245,8 +245,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Topics.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -574,7 +574,7 @@ namespace Mutagen.Bethesda.Skyrim
                 ret.Add((Idle, null));
                 ret.Add((SCHR, null));
                 ret.Add((SCTX, null));
-                ret.Add((Topics == null ? DefaultOn : !Topics.GetCrystal().CopyNothing, Topics?.GetCrystal()));
+                ret.Add((Topics == null ? DefaultOn : Topics.GetCrystal().Crystal.Length == 0 ? Topics.DefaultOn : !Topics.GetCrystal().CopyNothing, Topics?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1006,10 +1006,11 @@ namespace Mutagen.Bethesda.Skyrim
             ret.Idle = item.Idle.Equals(rhs.Idle);
             ret.SCHR = MemorySliceExt.SequenceEqual(item.SCHR, rhs.SCHR);
             ret.SCTX = MemorySliceExt.SequenceEqual(item.SCTX, rhs.SCTX);
-            ret.Topics = item.Topics.CollectionEqualsHelper(
+            ret.Topics = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Topics,
                 rhs.Topics,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
         }
         
         public string Print(
@@ -1173,6 +1174,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)Patrol_FieldIndex.IdleTime) ?? true))
             {
                 item.IdleTime = rhs.IdleTime;

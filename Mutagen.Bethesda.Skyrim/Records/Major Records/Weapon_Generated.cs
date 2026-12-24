@@ -834,7 +834,7 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Keywords.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -3417,6 +3417,30 @@ namespace Mutagen.Bethesda.Skyrim
         
         #endregion
         
+        public override SkyrimMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            ISkyrimMajorRecordGetter item,
+            ISkyrimMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IWeaponGetter ownRhs) return GetEqualsMask((IWeaponGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Weapon.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IWeaponGetter ownRhs) return GetEqualsMask((IWeaponGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Weapon.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -3447,6 +3471,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -3480,7 +3505,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)Weapon_FieldIndex.VirtualMachineAdapter);
                 try
                 {
-                    if(rhs.VirtualMachineAdapter is {} rhsVirtualMachineAdapter)
+                    if (!deepCopy && copyMask.TakesPart((int)Weapon_FieldIndex.VirtualMachineAdapter, out var VirtualMachineAdapterMask) && item.VirtualMachineAdapter is {} itemVirtualMachineAdapter)
+                    {
+                        itemVirtualMachineAdapter.DeepCopyIn(rhs.VirtualMachineAdapter ?? new VirtualMachineAdapter(), errorMask, VirtualMachineAdapterMask);
+                    }
+                    else if(rhs.VirtualMachineAdapter is {} rhsVirtualMachineAdapter)
                     {
                         item.VirtualMachineAdapter = rhsVirtualMachineAdapter.DeepCopy(
                             errorMask: errorMask,
@@ -3506,7 +3535,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)Weapon_FieldIndex.ObjectBounds);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)Weapon_FieldIndex.ObjectBounds) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)Weapon_FieldIndex.ObjectBounds, out var ObjectBoundsMask))
+                    {
+                        item.ObjectBounds.DeepCopyIn(rhs.ObjectBounds, errorMask, ObjectBoundsMask);
+                    }
+                    else
                     {
                         item.ObjectBounds = rhs.ObjectBounds.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)Weapon_FieldIndex.ObjectBounds),
@@ -3532,7 +3565,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)Weapon_FieldIndex.Model);
                 try
                 {
-                    if(rhs.Model is {} rhsModel)
+                    if (!deepCopy && copyMask.TakesPart((int)Weapon_FieldIndex.Model, out var ModelMask) && item.Model is {} itemModel)
+                    {
+                        itemModel.DeepCopyIn(rhs.Model ?? new Model(), errorMask, ModelMask);
+                    }
+                    else if(rhs.Model is {} rhsModel)
                     {
                         item.Model = rhsModel.DeepCopy(
                             errorMask: errorMask,
@@ -3558,7 +3595,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)Weapon_FieldIndex.Icons);
                 try
                 {
-                    if(rhs.Icons is {} rhsIcons)
+                    if (!deepCopy && copyMask.TakesPart((int)Weapon_FieldIndex.Icons, out var IconsMask) && item.Icons is {} itemIcons)
+                    {
+                        itemIcons.DeepCopyIn(rhs.Icons ?? new Icons(), errorMask, IconsMask);
+                    }
+                    else if(rhs.Icons is {} rhsIcons)
                     {
                         item.Icons = rhsIcons.DeepCopy(
                             errorMask: errorMask,
@@ -3592,7 +3633,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)Weapon_FieldIndex.Destructible);
                 try
                 {
-                    if(rhs.Destructible is {} rhsDestructible)
+                    if (!deepCopy && copyMask.TakesPart((int)Weapon_FieldIndex.Destructible, out var DestructibleMask) && item.Destructible is {} itemDestructible)
+                    {
+                        itemDestructible.DeepCopyIn(rhs.Destructible ?? new Destructible(), errorMask, DestructibleMask);
+                    }
+                    else if(rhs.Destructible is {} rhsDestructible)
                     {
                         item.Destructible = rhsDestructible.DeepCopy(
                             errorMask: errorMask,
@@ -3669,7 +3714,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)Weapon_FieldIndex.ScopeModel);
                 try
                 {
-                    if(rhs.ScopeModel is {} rhsScopeModel)
+                    if (!deepCopy && copyMask.TakesPart((int)Weapon_FieldIndex.ScopeModel, out var ScopeModelMask) && item.ScopeModel is {} itemScopeModel)
+                    {
+                        itemScopeModel.DeepCopyIn(rhs.ScopeModel ?? new Model(), errorMask, ScopeModelMask);
+                    }
+                    else if(rhs.ScopeModel is {} rhsScopeModel)
                     {
                         item.ScopeModel = rhsScopeModel.DeepCopy(
                             errorMask: errorMask,
@@ -3735,7 +3784,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)Weapon_FieldIndex.BasicStats);
                 try
                 {
-                    if(rhs.BasicStats is {} rhsBasicStats)
+                    if (!deepCopy && copyMask.TakesPart((int)Weapon_FieldIndex.BasicStats, out var BasicStatsMask) && item.BasicStats is {} itemBasicStats)
+                    {
+                        itemBasicStats.DeepCopyIn(rhs.BasicStats ?? new WeaponBasicStats(), errorMask, BasicStatsMask);
+                    }
+                    else if(rhs.BasicStats is {} rhsBasicStats)
                     {
                         item.BasicStats = rhsBasicStats.DeepCopy(
                             errorMask: errorMask,
@@ -3761,7 +3814,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)Weapon_FieldIndex.Data);
                 try
                 {
-                    if(rhs.Data is {} rhsData)
+                    if (!deepCopy && copyMask.TakesPart((int)Weapon_FieldIndex.Data, out var DataMask) && item.Data is {} itemData)
+                    {
+                        itemData.DeepCopyIn(rhs.Data ?? new WeaponData(), errorMask, DataMask);
+                    }
+                    else if(rhs.Data is {} rhsData)
                     {
                         item.Data = rhsData.DeepCopy(
                             errorMask: errorMask,
@@ -3787,7 +3844,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)Weapon_FieldIndex.Critical);
                 try
                 {
-                    if(rhs.Critical is {} rhsCritical)
+                    if (!deepCopy && copyMask.TakesPart((int)Weapon_FieldIndex.Critical, out var CriticalMask) && item.Critical is {} itemCritical)
+                    {
+                        itemCritical.DeepCopyIn(rhs.Critical ?? new CriticalData(), errorMask, CriticalMask);
+                    }
+                    else if(rhs.Critical is {} rhsCritical)
                     {
                         item.Critical = rhsCritical.DeepCopy(
                             errorMask: errorMask,

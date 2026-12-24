@@ -932,12 +932,17 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)Attack_FieldIndex.AttackData) ?? true))
             {
                 errorMask?.PushIndex((int)Attack_FieldIndex.AttackData);
                 try
                 {
-                    if(rhs.AttackData is {} rhsAttackData)
+                    if (!deepCopy && copyMask.TakesPart((int)Attack_FieldIndex.AttackData, out var AttackDataMask) && item.AttackData is {} itemAttackData)
+                    {
+                        itemAttackData.DeepCopyIn(rhs.AttackData ?? new AttackData(), errorMask, AttackDataMask);
+                    }
+                    else if(rhs.AttackData is {} rhsAttackData)
                     {
                         item.AttackData = rhsAttackData.DeepCopy(
                             errorMask: errorMask,

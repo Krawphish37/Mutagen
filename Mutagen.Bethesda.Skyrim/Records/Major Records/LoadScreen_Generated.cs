@@ -329,8 +329,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Conditions.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -725,7 +725,7 @@ namespace Mutagen.Bethesda.Skyrim
                 base.GetCrystal(ret);
                 ret.Add((Icons != null ? Icons.OnOverall : DefaultOn, Icons?.GetCrystal()));
                 ret.Add((Description, null));
-                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
+                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal().OfEntries()));
                 ret.Add((LoadingScreenNif, null));
                 ret.Add((InitialScale, null));
                 ret.Add((InitialRotation, null));
@@ -1367,10 +1367,11 @@ namespace Mutagen.Bethesda.Skyrim
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
             ret.Description = object.Equals(item.Description, rhs.Description);
-            ret.Conditions = item.Conditions.CollectionEqualsHelper(
+            ret.Conditions = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Conditions,
                 rhs.Conditions,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             ret.LoadingScreenNif = item.LoadingScreenNif.Equals(rhs.LoadingScreenNif);
             ret.InitialScale = item.InitialScale.EqualsWithin(rhs.InitialScale);
             ret.InitialRotation = item.InitialRotation.Equals(rhs.InitialRotation);
@@ -1741,6 +1742,30 @@ namespace Mutagen.Bethesda.Skyrim
         
         #endregion
         
+        public override SkyrimMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            ISkyrimMajorRecordGetter item,
+            ISkyrimMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ILoadScreenGetter ownRhs) return GetEqualsMask((ILoadScreenGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new LoadScreen.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ILoadScreenGetter ownRhs) return GetEqualsMask((ILoadScreenGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new LoadScreen.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1771,6 +1796,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -1804,7 +1830,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)LoadScreen_FieldIndex.Icons);
                 try
                 {
-                    if(rhs.Icons is {} rhsIcons)
+                    if (!deepCopy && copyMask.TakesPart((int)LoadScreen_FieldIndex.Icons, out var IconsMask) && item.Icons is {} itemIcons)
+                    {
+                        itemIcons.DeepCopyIn(rhs.Icons ?? new Icons(), errorMask, IconsMask);
+                    }
+                    else if(rhs.Icons is {} rhsIcons)
                     {
                         item.Icons = rhsIcons.DeepCopy(
                             errorMask: errorMask,
@@ -1870,7 +1900,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)LoadScreen_FieldIndex.RotationOffsetConstraints);
                 try
                 {
-                    if(rhs.RotationOffsetConstraints is {} rhsRotationOffsetConstraints)
+                    if (!deepCopy && copyMask.TakesPart((int)LoadScreen_FieldIndex.RotationOffsetConstraints, out var RotationOffsetConstraintsMask) && item.RotationOffsetConstraints is {} itemRotationOffsetConstraints)
+                    {
+                        itemRotationOffsetConstraints.DeepCopyIn(rhs.RotationOffsetConstraints ?? new Int16MinMax(), errorMask, RotationOffsetConstraintsMask);
+                    }
+                    else if(rhs.RotationOffsetConstraints is {} rhsRotationOffsetConstraints)
                     {
                         item.RotationOffsetConstraints = rhsRotationOffsetConstraints.DeepCopy(
                             errorMask: errorMask,

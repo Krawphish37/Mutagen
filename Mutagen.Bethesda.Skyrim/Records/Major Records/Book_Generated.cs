@@ -568,7 +568,7 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Keywords.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1964,11 +1964,11 @@ namespace Mutagen.Bethesda.Skyrim
             ret.Flags = item.Flags == rhs.Flags;
             ret.Type = item.Type == rhs.Type;
             ret.Unused = item.Unused == rhs.Unused;
-            ret.Teaches = EqualsMaskHelper.EqualsHelper(
+            ret.Teaches = MutagenEqualsMaskHelper.EqualsHelper(
                 item.Teaches,
                 rhs.Teaches,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
-                include);
+                include: include);
             ret.Value = item.Value == rhs.Value;
             ret.Weight = item.Weight.EqualsWithin(rhs.Weight);
             ret.InventoryArt = item.InventoryArt.Equals(rhs.InventoryArt);
@@ -2502,6 +2502,30 @@ namespace Mutagen.Bethesda.Skyrim
         
         #endregion
         
+        public override SkyrimMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            ISkyrimMajorRecordGetter item,
+            ISkyrimMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IBookGetter ownRhs) return GetEqualsMask((IBookGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Book.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IBookGetter ownRhs) return GetEqualsMask((IBookGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Book.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -2532,6 +2556,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -2565,7 +2590,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)Book_FieldIndex.VirtualMachineAdapter);
                 try
                 {
-                    if(rhs.VirtualMachineAdapter is {} rhsVirtualMachineAdapter)
+                    if (!deepCopy && copyMask.TakesPart((int)Book_FieldIndex.VirtualMachineAdapter, out var VirtualMachineAdapterMask) && item.VirtualMachineAdapter is {} itemVirtualMachineAdapter)
+                    {
+                        itemVirtualMachineAdapter.DeepCopyIn(rhs.VirtualMachineAdapter ?? new VirtualMachineAdapter(), errorMask, VirtualMachineAdapterMask);
+                    }
+                    else if(rhs.VirtualMachineAdapter is {} rhsVirtualMachineAdapter)
                     {
                         item.VirtualMachineAdapter = rhsVirtualMachineAdapter.DeepCopy(
                             errorMask: errorMask,
@@ -2591,7 +2620,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)Book_FieldIndex.ObjectBounds);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)Book_FieldIndex.ObjectBounds) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)Book_FieldIndex.ObjectBounds, out var ObjectBoundsMask))
+                    {
+                        item.ObjectBounds.DeepCopyIn(rhs.ObjectBounds, errorMask, ObjectBoundsMask);
+                    }
+                    else
                     {
                         item.ObjectBounds = rhs.ObjectBounds.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)Book_FieldIndex.ObjectBounds),
@@ -2617,7 +2650,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)Book_FieldIndex.Model);
                 try
                 {
-                    if(rhs.Model is {} rhsModel)
+                    if (!deepCopy && copyMask.TakesPart((int)Book_FieldIndex.Model, out var ModelMask) && item.Model is {} itemModel)
+                    {
+                        itemModel.DeepCopyIn(rhs.Model ?? new Model(), errorMask, ModelMask);
+                    }
+                    else if(rhs.Model is {} rhsModel)
                     {
                         item.Model = rhsModel.DeepCopy(
                             errorMask: errorMask,
@@ -2643,7 +2680,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)Book_FieldIndex.Icons);
                 try
                 {
-                    if(rhs.Icons is {} rhsIcons)
+                    if (!deepCopy && copyMask.TakesPart((int)Book_FieldIndex.Icons, out var IconsMask) && item.Icons is {} itemIcons)
+                    {
+                        itemIcons.DeepCopyIn(rhs.Icons ?? new Icons(), errorMask, IconsMask);
+                    }
+                    else if(rhs.Icons is {} rhsIcons)
                     {
                         item.Icons = rhsIcons.DeepCopy(
                             errorMask: errorMask,
@@ -2673,7 +2714,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)Book_FieldIndex.Destructible);
                 try
                 {
-                    if(rhs.Destructible is {} rhsDestructible)
+                    if (!deepCopy && copyMask.TakesPart((int)Book_FieldIndex.Destructible, out var DestructibleMask) && item.Destructible is {} itemDestructible)
+                    {
+                        itemDestructible.DeepCopyIn(rhs.Destructible ?? new Destructible(), errorMask, DestructibleMask);
+                    }
+                    else if(rhs.Destructible is {} rhsDestructible)
                     {
                         item.Destructible = rhsDestructible.DeepCopy(
                             errorMask: errorMask,
@@ -2746,7 +2791,18 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)Book_FieldIndex.Teaches);
                 try
                 {
-                    if(rhs.Teaches is {} rhsTeaches)
+                    if (!deepCopy && copyMask.TakesPart((int)Book_FieldIndex.Teaches, out var TeachesMask) && item.Teaches is {} itemTeaches)
+                    {
+                        var fromTeaches = rhs.Teaches ?? PartialCopy.Emptied((BookTeachTarget)itemTeaches.DeepCopy());
+                        if (!PartialCopy.IsSameClass(itemTeaches, fromTeaches))
+                        {
+                            // It becomes one of the source's class; the fields that both classes have stay
+                            item.Teaches = fromTeaches.DeepCopy(errorMask, TeachesMask);
+                            BookTeachTargetSetterTranslationCommon.Instance.DeepCopyIn(item.Teaches, itemTeaches, errorMask, copyMask: null, deepCopy: deepCopy);
+                        }
+                        item.Teaches.DeepCopyIn(fromTeaches, errorMask, TeachesMask);
+                    }
+                    else if(rhs.Teaches is {} rhsTeaches)
                     {
                         item.Teaches = rhsTeaches.DeepCopy(
                             errorMask: errorMask,

@@ -471,7 +471,7 @@ namespace Mutagen.Bethesda.Skyrim
             IAGetVATSValueConditionDataGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            return ((AGetVATSValueConditionDataCommon)((IAGetVATSValueConditionDataGetter)item).CommonInstance()!).GetEqualsMask(
+            return ((AGetVATSValueConditionDataCommon)((IAGetVATSValueConditionDataGetter)item).CommonInstance()!).GetEqualsMaskByClass(
                 item: item,
                 rhs: rhs,
                 include: include);
@@ -901,6 +901,26 @@ namespace Mutagen.Bethesda.Skyrim
             yield break;
         }
         
+        public virtual AGetVATSValueConditionData.Mask<bool> GetEqualsMaskByClass(
+            IAGetVATSValueConditionDataGetter item,
+            IAGetVATSValueConditionDataGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            return GetEqualsMask(item, rhs, include);
+        }
+        
+        public override ConditionData.Mask<bool> GetEqualsMaskByClass(
+            IConditionDataGetter item,
+            IConditionDataGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IAGetVATSValueConditionDataGetter ownRhs) return GetEqualsMask((IAGetVATSValueConditionDataGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new AGetVATSValueConditionData.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -916,6 +936,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (IConditionData)item,
                 (IConditionDataGetter)rhs,

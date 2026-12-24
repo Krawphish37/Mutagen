@@ -1175,6 +1175,7 @@ namespace Mutagen.Bethesda.Oblivion
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)AIData_FieldIndex.Aggression) ?? true))
             {
                 item.Aggression = rhs.Aggression;

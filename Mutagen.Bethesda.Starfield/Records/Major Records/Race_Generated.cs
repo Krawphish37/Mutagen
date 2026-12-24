@@ -1233,8 +1233,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Components.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1247,7 +1247,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.ActorEffect.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1260,7 +1260,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Keywords.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1271,8 +1271,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Properties.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1306,7 +1306,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.MovementTypeNames.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1320,8 +1320,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Attacks.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1362,8 +1362,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.MovementDataOverrides.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1375,8 +1375,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.EquipmentSlots.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1397,8 +1397,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Subgraphs.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1415,8 +1415,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.MannequinSkinSwaps.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -3322,14 +3322,14 @@ namespace Mutagen.Bethesda.Starfield
                 base.GetCrystal(ret);
                 ret.Add((VirtualMachineAdapter != null ? VirtualMachineAdapter.OnOverall : DefaultOn, VirtualMachineAdapter?.GetCrystal()));
                 ret.Add((XALG, null));
-                ret.Add((Components == null ? DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal()));
+                ret.Add((Components == null ? DefaultOn : Components.GetCrystal().Crystal.Length == 0 ? Components.DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal().OfEntries()));
                 ret.Add((Name, null));
                 ret.Add((Description, null));
                 ret.Add((ActorEffect, null));
                 ret.Add((Skin, null));
                 ret.Add((FirstPersonFlags, null));
                 ret.Add((Keywords, null));
-                ret.Add((Properties == null ? DefaultOn : !Properties.GetCrystal().CopyNothing, Properties?.GetCrystal()));
+                ret.Add((Properties == null ? DefaultOn : !Properties.GetCrystal().CopyNothing, Properties?.GetCrystal().OfEntries()));
                 ret.Add((BodyPartData, null));
                 ret.Add(GenderedItem.GetCrystal(Height, DefaultOn));
                 ret.Add(GenderedItem.GetCrystalMask(DefaultWeight, DefaultOn, m => m.OnOverall));
@@ -3353,16 +3353,16 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add(GenderedItem.GetCrystal(Voices, DefaultOn));
                 ret.Add((FacegenMainClamp, null));
                 ret.Add((FacegenFaceClamp, null));
-                ret.Add((Attacks == null ? DefaultOn : !Attacks.GetCrystal().CopyNothing, Attacks?.GetCrystal()));
+                ret.Add((Attacks == null ? DefaultOn : !Attacks.GetCrystal().CopyNothing, Attacks?.GetCrystal().OfEntries()));
                 ret.Add(GenderedItem.GetCrystalMask(BodyData, DefaultOn, m => m.OnOverall));
                 ret.Add((AimAssistPose, null));
                 ret.Add((ImpactMaterialType, null));
                 ret.Add((WED0 != null ? WED0.OnOverall : DefaultOn, WED0?.GetCrystal()));
                 ret.Add((WED1 != null ? WED1.OnOverall : DefaultOn, WED1?.GetCrystal()));
-                ret.Add((BipedObjects != null || DefaultOn, BipedObjects?.GetCrystal()));
-                ret.Add((MovementDataOverrides == null ? DefaultOn : !MovementDataOverrides.GetCrystal().CopyNothing, MovementDataOverrides?.GetCrystal()));
+                ret.Add((BipedObjects == null ? DefaultOn : !BipedObjects.GetCrystal().CopyNothing, BipedObjects?.GetCrystal()));
+                ret.Add((MovementDataOverrides == null ? DefaultOn : !MovementDataOverrides.GetCrystal().CopyNothing, MovementDataOverrides?.GetCrystal().OfEntries()));
                 ret.Add((EquipmentFlags, null));
-                ret.Add((EquipmentSlots == null ? DefaultOn : !EquipmentSlots.GetCrystal().CopyNothing, EquipmentSlots?.GetCrystal()));
+                ret.Add((EquipmentSlots == null ? DefaultOn : !EquipmentSlots.GetCrystal().CopyNothing, EquipmentSlots?.GetCrystal().OfEntries()));
                 ret.Add((UnarmedWeapon, null));
                 ret.Add((BaseMovementDefault, null));
                 ret.Add((BaseMovementSwimDefault, null));
@@ -3371,12 +3371,12 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((NAM8, null));
                 ret.Add((ArmorRace, null));
                 ret.Add((SubgraphTemplateRace, null));
-                ret.Add((Subgraphs == null ? DefaultOn : !Subgraphs.GetCrystal().CopyNothing, Subgraphs?.GetCrystal()));
+                ret.Add((Subgraphs == null ? DefaultOn : !Subgraphs.GetCrystal().CopyNothing, Subgraphs?.GetCrystal().OfEntries()));
                 ret.Add((IdleChatterTimeMin, null));
                 ret.Add((IdleChatterTimeMax, null));
                 ret.Add((DialogueQuest, null));
                 ret.Add(GenderedItem.GetCrystalMask(HeadPartsAndBoneModifiers, DefaultOn, m => m.OnOverall));
-                ret.Add((MannequinSkinSwaps == null ? DefaultOn : !MannequinSkinSwaps.GetCrystal().CopyNothing, MannequinSkinSwaps?.GetCrystal()));
+                ret.Add((MannequinSkinSwaps == null ? DefaultOn : !MannequinSkinSwaps.GetCrystal().CopyNothing, MannequinSkinSwaps?.GetCrystal().OfEntries()));
                 ret.Add((PluralName, null));
             }
 
@@ -4159,7 +4159,7 @@ namespace Mutagen.Bethesda.Starfield
             item.ImpactMaterialType.Clear();
             item.WED0 = null;
             item.WED1 = null;
-            item.BipedObjects.Clear();
+            BipedObjectsCustomClear(item);
             item.MovementDataOverrides.Clear();
             item.EquipmentFlags = default;
             item.EquipmentSlots.Clear();
@@ -4338,10 +4338,11 @@ namespace Mutagen.Bethesda.Starfield
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
             ret.XALG = item.XALG == rhs.XALG;
-            ret.Components = item.Components.CollectionEqualsHelper(
+            ret.Components = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Components,
                 rhs.Components,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             ret.Name = object.Equals(item.Name, rhs.Name);
             ret.Description = object.Equals(item.Description, rhs.Description);
             ret.ActorEffect = item.ActorEffect.CollectionEqualsHelper(
@@ -5583,6 +5584,30 @@ namespace Mutagen.Bethesda.Starfield
         
         #endregion
         
+        public override StarfieldMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IStarfieldMajorRecordGetter item,
+            IStarfieldMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IRaceGetter ownRhs) return GetEqualsMask((IRaceGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Race.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IRaceGetter ownRhs) return GetEqualsMask((IRaceGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Race.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -5613,6 +5638,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -5646,7 +5672,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Race_FieldIndex.VirtualMachineAdapter);
                 try
                 {
-                    if(rhs.VirtualMachineAdapter is {} rhsVirtualMachineAdapter)
+                    if (!deepCopy && copyMask.TakesPart((int)Race_FieldIndex.VirtualMachineAdapter, out var VirtualMachineAdapterMask) && item.VirtualMachineAdapter is {} itemVirtualMachineAdapter)
+                    {
+                        itemVirtualMachineAdapter.DeepCopyIn(rhs.VirtualMachineAdapter ?? new VirtualMachineAdapter(), errorMask, VirtualMachineAdapterMask);
+                    }
+                    else if(rhs.VirtualMachineAdapter is {} rhsVirtualMachineAdapter)
                     {
                         item.VirtualMachineAdapter = rhsVirtualMachineAdapter.DeepCopy(
                             errorMask: errorMask,
@@ -5809,14 +5839,28 @@ namespace Mutagen.Bethesda.Starfield
                 var DefaultWeightCrystal = copyMask?.GetSubCrystal((int)Race_FieldIndex.DefaultWeight);
                 item.DefaultWeight = new GenderedItem<Weight>(
                     male: (DefaultWeightCrystal?.GetShouldTranslate(0) ?? true)
-                        ? rhs.DefaultWeight.Male.DeepCopy(
-                            errorMask: errorMask,
-                            DefaultWeightCrystal?.GetSubCrystal(0))
+                        ? GenderedItem.CopyPart(
+                            item.DefaultWeight.Male,
+                            rhs.DefaultWeight.Male,
+                            DefaultWeightCrystal,
+                            MaleFemaleGender.Male,
+                            errorMask,
+                            static (l, r, e, m) => l.DeepCopyIn(r ?? new Weight(), e, m))
+                            ?? rhs.DefaultWeight.Male.DeepCopy(
+                                errorMask: errorMask,
+                                DefaultWeightCrystal?.GetSubCrystal(0))
                         : item.DefaultWeight.Male,
                     female: (DefaultWeightCrystal?.GetShouldTranslate(1) ?? true)
-                        ? rhs.DefaultWeight.Female.DeepCopy(
-                            errorMask: errorMask,
-                            DefaultWeightCrystal?.GetSubCrystal(1))
+                        ? GenderedItem.CopyPart(
+                            item.DefaultWeight.Female,
+                            rhs.DefaultWeight.Female,
+                            DefaultWeightCrystal,
+                            MaleFemaleGender.Female,
+                            errorMask,
+                            static (l, r, e, m) => l.DeepCopyIn(r ?? new Weight(), e, m))
+                            ?? rhs.DefaultWeight.Female.DeepCopy(
+                                errorMask: errorMask,
+                                DefaultWeightCrystal?.GetSubCrystal(1))
                         : item.DefaultWeight.Female);
             }
             if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.Flags) ?? true))
@@ -5886,20 +5930,36 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     item.SkeletalModel = GenderedItem.CopyAbsent(
                         item.SkeletalModel,
-                        SkeletalModelCrystal);
+                        SkeletalModelCrystal,
+                        errorMask: errorMask,
+                        copyPart: static (l, e, m) => l!.DeepCopyIn(new SkeletalModel(), e, m));
                 }
                 else
                 {
                     item.SkeletalModel = new GenderedItem<SkeletalModel?>(
                         male: (SkeletalModelCrystal?.GetShouldTranslate(0) ?? true)
-                            ? rhsSkeletalModelitem.Male?.DeepCopy(
-                                errorMask: errorMask,
-                                SkeletalModelCrystal?.GetSubCrystal(0))
+                            ? GenderedItem.CopyPart(
+                                item.SkeletalModel?.Male,
+                                rhsSkeletalModelitem.Male,
+                                SkeletalModelCrystal,
+                                MaleFemaleGender.Male,
+                                errorMask,
+                                static (l, r, e, m) => l.DeepCopyIn(r ?? new SkeletalModel(), e, m))
+                                ?? rhsSkeletalModelitem.Male?.DeepCopy(
+                                    errorMask: errorMask,
+                                    SkeletalModelCrystal?.GetSubCrystal(0))
                             : item.SkeletalModel?.Male,
                         female: (SkeletalModelCrystal?.GetShouldTranslate(1) ?? true)
-                            ? rhsSkeletalModelitem.Female?.DeepCopy(
-                                errorMask: errorMask,
-                                SkeletalModelCrystal?.GetSubCrystal(1))
+                            ? GenderedItem.CopyPart(
+                                item.SkeletalModel?.Female,
+                                rhsSkeletalModelitem.Female,
+                                SkeletalModelCrystal,
+                                MaleFemaleGender.Female,
+                                errorMask,
+                                static (l, r, e, m) => l.DeepCopyIn(r ?? new SkeletalModel(), e, m))
+                                ?? rhsSkeletalModelitem.Female?.DeepCopy(
+                                    errorMask: errorMask,
+                                    SkeletalModelCrystal?.GetSubCrystal(1))
                             : item.SkeletalModel?.Female);
                 }
             }
@@ -5968,14 +6028,28 @@ namespace Mutagen.Bethesda.Starfield
                 var BodyDataCrystal = copyMask?.GetSubCrystal((int)Race_FieldIndex.BodyData);
                 item.BodyData = new GenderedItem<BodyData?>(
                     male: (BodyDataCrystal?.GetShouldTranslate(0) ?? true)
-                        ? rhs.BodyData.Male?.DeepCopy(
-                            errorMask: errorMask,
-                            BodyDataCrystal?.GetSubCrystal(0))
+                        ? GenderedItem.CopyPart(
+                            item.BodyData.Male,
+                            rhs.BodyData.Male,
+                            BodyDataCrystal,
+                            MaleFemaleGender.Male,
+                            errorMask,
+                            static (l, r, e, m) => l.DeepCopyIn(r ?? new BodyData(), e, m))
+                            ?? rhs.BodyData.Male?.DeepCopy(
+                                errorMask: errorMask,
+                                BodyDataCrystal?.GetSubCrystal(0))
                         : item.BodyData.Male,
                     female: (BodyDataCrystal?.GetShouldTranslate(1) ?? true)
-                        ? rhs.BodyData.Female?.DeepCopy(
-                            errorMask: errorMask,
-                            BodyDataCrystal?.GetSubCrystal(1))
+                        ? GenderedItem.CopyPart(
+                            item.BodyData.Female,
+                            rhs.BodyData.Female,
+                            BodyDataCrystal,
+                            MaleFemaleGender.Female,
+                            errorMask,
+                            static (l, r, e, m) => l.DeepCopyIn(r ?? new BodyData(), e, m))
+                            ?? rhs.BodyData.Female?.DeepCopy(
+                                errorMask: errorMask,
+                                BodyDataCrystal?.GetSubCrystal(1))
                         : item.BodyData.Female);
             }
             if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.AimAssistPose) ?? true))
@@ -5991,7 +6065,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Race_FieldIndex.WED0);
                 try
                 {
-                    if(rhs.WED0 is {} rhsWED0)
+                    if (!deepCopy && copyMask.TakesPart((int)Race_FieldIndex.WED0, out var WED0Mask) && item.WED0 is {} itemWED0)
+                    {
+                        itemWED0.DeepCopyIn(rhs.WED0 ?? new SoundReference(), errorMask, WED0Mask);
+                    }
+                    else if(rhs.WED0 is {} rhsWED0)
                     {
                         item.WED0 = rhsWED0.DeepCopy(
                             errorMask: errorMask,
@@ -6017,7 +6095,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)Race_FieldIndex.WED1);
                 try
                 {
-                    if(rhs.WED1 is {} rhsWED1)
+                    if (!deepCopy && copyMask.TakesPart((int)Race_FieldIndex.WED1, out var WED1Mask) && item.WED1 is {} itemWED1)
+                    {
+                        itemWED1.DeepCopyIn(rhs.WED1 ?? new SoundReference(), errorMask, WED1Mask);
+                    }
+                    else if(rhs.WED1 is {} rhsWED1)
                     {
                         item.WED1 = rhsWED1.DeepCopy(
                             errorMask: errorMask,
@@ -6038,17 +6120,28 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.BipedObjects) ?? true))
+            if (!deepCopy && copyMask.TakesPart((int)Race_FieldIndex.BipedObjects, out var BipedObjectsMask))
             {
-                item.BipedObjects.SetTo(
-                    rhs.BipedObjects
-                        .Select((r) =>
-                        {
-                            var value = r.Value.DeepCopy(
-                                errorMask: errorMask,
-                                default(TranslationCrystal));
-                            return new KeyValuePair<BipedObject, BipedObjectData>(r.Key, value);
-                        }));
+                foreach (var key in item.BipedObjects.Keys.Union(rhs.BipedObjects.Keys).ToArray())
+                {
+                    if (!item.BipedObjects.TryGetValue(key, out var value)) item.BipedObjects[key] = value = new BipedObjectData();
+                    value.DeepCopyIn(rhs.BipedObjects.TryGetValue(key, out var rhsValue) ? rhsValue : new BipedObjectData(), errorMask, BipedObjectsMask);
+                }
+            }
+            else
+            {
+                if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.BipedObjects) ?? true))
+                {
+                    item.BipedObjects.SetTo(
+                        rhs.BipedObjects
+                            .Select((r) =>
+                            {
+                                var value = r.Value.DeepCopy(
+                                    errorMask: errorMask,
+                                    default(TranslationCrystal));
+                                return new KeyValuePair<BipedObject, BipedObjectData>(r.Key, value);
+                            }));
+                }
             }
             if ((copyMask?.GetShouldTranslate((int)Race_FieldIndex.MovementDataOverrides) ?? true))
             {
@@ -6125,20 +6218,36 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     item.ChargenAndSkintones = GenderedItem.CopyAbsent(
                         item.ChargenAndSkintones,
-                        ChargenAndSkintonesCrystal);
+                        ChargenAndSkintonesCrystal,
+                        errorMask: errorMask,
+                        copyPart: static (l, e, m) => l!.DeepCopyIn(new ChargenAndSkintones(), e, m));
                 }
                 else
                 {
                     item.ChargenAndSkintones = new GenderedItem<ChargenAndSkintones?>(
                         male: (ChargenAndSkintonesCrystal?.GetShouldTranslate(0) ?? true)
-                            ? rhsChargenAndSkintonesitem.Male?.DeepCopy(
-                                errorMask: errorMask,
-                                ChargenAndSkintonesCrystal?.GetSubCrystal(0))
+                            ? GenderedItem.CopyPart(
+                                item.ChargenAndSkintones?.Male,
+                                rhsChargenAndSkintonesitem.Male,
+                                ChargenAndSkintonesCrystal,
+                                MaleFemaleGender.Male,
+                                errorMask,
+                                static (l, r, e, m) => l.DeepCopyIn(r ?? new ChargenAndSkintones(), e, m))
+                                ?? rhsChargenAndSkintonesitem.Male?.DeepCopy(
+                                    errorMask: errorMask,
+                                    ChargenAndSkintonesCrystal?.GetSubCrystal(0))
                             : item.ChargenAndSkintones?.Male,
                         female: (ChargenAndSkintonesCrystal?.GetShouldTranslate(1) ?? true)
-                            ? rhsChargenAndSkintonesitem.Female?.DeepCopy(
-                                errorMask: errorMask,
-                                ChargenAndSkintonesCrystal?.GetSubCrystal(1))
+                            ? GenderedItem.CopyPart(
+                                item.ChargenAndSkintones?.Female,
+                                rhsChargenAndSkintonesitem.Female,
+                                ChargenAndSkintonesCrystal,
+                                MaleFemaleGender.Female,
+                                errorMask,
+                                static (l, r, e, m) => l.DeepCopyIn(r ?? new ChargenAndSkintones(), e, m))
+                                ?? rhsChargenAndSkintonesitem.Female?.DeepCopy(
+                                    errorMask: errorMask,
+                                    ChargenAndSkintonesCrystal?.GetSubCrystal(1))
                             : item.ChargenAndSkintones?.Female);
                 }
             }
@@ -6197,20 +6306,36 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     item.HeadPartsAndBoneModifiers = GenderedItem.CopyAbsent(
                         item.HeadPartsAndBoneModifiers,
-                        HeadPartsAndBoneModifiersCrystal);
+                        HeadPartsAndBoneModifiersCrystal,
+                        errorMask: errorMask,
+                        copyPart: static (l, e, m) => l!.DeepCopyIn(new HeadPartsAndBoneModifiers(), e, m));
                 }
                 else
                 {
                     item.HeadPartsAndBoneModifiers = new GenderedItem<HeadPartsAndBoneModifiers?>(
                         male: (HeadPartsAndBoneModifiersCrystal?.GetShouldTranslate(0) ?? true)
-                            ? rhsHeadPartsAndBoneModifiersitem.Male?.DeepCopy(
-                                errorMask: errorMask,
-                                HeadPartsAndBoneModifiersCrystal?.GetSubCrystal(0))
+                            ? GenderedItem.CopyPart(
+                                item.HeadPartsAndBoneModifiers?.Male,
+                                rhsHeadPartsAndBoneModifiersitem.Male,
+                                HeadPartsAndBoneModifiersCrystal,
+                                MaleFemaleGender.Male,
+                                errorMask,
+                                static (l, r, e, m) => l.DeepCopyIn(r ?? new HeadPartsAndBoneModifiers(), e, m))
+                                ?? rhsHeadPartsAndBoneModifiersitem.Male?.DeepCopy(
+                                    errorMask: errorMask,
+                                    HeadPartsAndBoneModifiersCrystal?.GetSubCrystal(0))
                             : item.HeadPartsAndBoneModifiers?.Male,
                         female: (HeadPartsAndBoneModifiersCrystal?.GetShouldTranslate(1) ?? true)
-                            ? rhsHeadPartsAndBoneModifiersitem.Female?.DeepCopy(
-                                errorMask: errorMask,
-                                HeadPartsAndBoneModifiersCrystal?.GetSubCrystal(1))
+                            ? GenderedItem.CopyPart(
+                                item.HeadPartsAndBoneModifiers?.Female,
+                                rhsHeadPartsAndBoneModifiersitem.Female,
+                                HeadPartsAndBoneModifiersCrystal,
+                                MaleFemaleGender.Female,
+                                errorMask,
+                                static (l, r, e, m) => l.DeepCopyIn(r ?? new HeadPartsAndBoneModifiers(), e, m))
+                                ?? rhsHeadPartsAndBoneModifiersitem.Female?.DeepCopy(
+                                    errorMask: errorMask,
+                                    HeadPartsAndBoneModifiersCrystal?.GetSubCrystal(1))
                             : item.HeadPartsAndBoneModifiers?.Female);
                 }
             }

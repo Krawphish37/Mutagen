@@ -930,6 +930,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)MovementDataOverride_FieldIndex.MovementType) ?? true))
             {
                 item.MovementType.SetTo(rhs.MovementType.FormKeyNullable);
@@ -939,7 +940,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)MovementDataOverride_FieldIndex.MovementData);
                 try
                 {
-                    if(rhs.MovementData is {} rhsMovementData)
+                    if (!deepCopy && copyMask.TakesPart((int)MovementDataOverride_FieldIndex.MovementData, out var MovementDataMask) && item.MovementData is {} itemMovementData)
+                    {
+                        itemMovementData.DeepCopyIn(rhs.MovementData ?? new MovementData(), errorMask, MovementDataMask);
+                    }
+                    else if(rhs.MovementData is {} rhsMovementData)
                     {
                         item.MovementData = rhsMovementData.DeepCopy(
                             errorMask: errorMask,

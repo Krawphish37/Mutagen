@@ -620,8 +620,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.Unknowns.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1187,7 +1187,7 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((R != null ? R.OnOverall : DefaultOn, R?.GetCrystal()));
                 ret.Add((Th != null ? Th.OnOverall : DefaultOn, Th?.GetCrystal()));
                 ret.Add((W != null ? W.OnOverall : DefaultOn, W?.GetCrystal()));
-                ret.Add((Unknowns == null ? DefaultOn : !Unknowns.GetCrystal().CopyNothing, Unknowns?.GetCrystal()));
+                ret.Add((Unknowns == null ? DefaultOn : !Unknowns.GetCrystal().CopyNothing, Unknowns?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -2121,6 +2121,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)FaceFxPhonemes_FieldIndex.ForceNames) ?? true))
             {
                 item.ForceNames = rhs.ForceNames;
@@ -2130,7 +2131,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)FaceFxPhonemes_FieldIndex.Aah_LipBigAah);
                 try
                 {
-                    if(rhs.Aah_LipBigAah is {} rhsAah_LipBigAah)
+                    if (!deepCopy && copyMask.TakesPart((int)FaceFxPhonemes_FieldIndex.Aah_LipBigAah, out var Aah_LipBigAahMask) && item.Aah_LipBigAah is {} itemAah_LipBigAah)
+                    {
+                        itemAah_LipBigAah.DeepCopyIn(rhs.Aah_LipBigAah ?? new Phoneme(), errorMask, Aah_LipBigAahMask);
+                    }
+                    else if(rhs.Aah_LipBigAah is {} rhsAah_LipBigAah)
                     {
                         item.Aah_LipBigAah = rhsAah_LipBigAah.DeepCopy(
                             errorMask: errorMask,
@@ -2156,7 +2161,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)FaceFxPhonemes_FieldIndex.BigAah_LipDST);
                 try
                 {
-                    if(rhs.BigAah_LipDST is {} rhsBigAah_LipDST)
+                    if (!deepCopy && copyMask.TakesPart((int)FaceFxPhonemes_FieldIndex.BigAah_LipDST, out var BigAah_LipDSTMask) && item.BigAah_LipDST is {} itemBigAah_LipDST)
+                    {
+                        itemBigAah_LipDST.DeepCopyIn(rhs.BigAah_LipDST ?? new Phoneme(), errorMask, BigAah_LipDSTMask);
+                    }
+                    else if(rhs.BigAah_LipDST is {} rhsBigAah_LipDST)
                     {
                         item.BigAah_LipDST = rhsBigAah_LipDST.DeepCopy(
                             errorMask: errorMask,
@@ -2182,7 +2191,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)FaceFxPhonemes_FieldIndex.BMP_LipEee);
                 try
                 {
-                    if(rhs.BMP_LipEee is {} rhsBMP_LipEee)
+                    if (!deepCopy && copyMask.TakesPart((int)FaceFxPhonemes_FieldIndex.BMP_LipEee, out var BMP_LipEeeMask) && item.BMP_LipEee is {} itemBMP_LipEee)
+                    {
+                        itemBMP_LipEee.DeepCopyIn(rhs.BMP_LipEee ?? new Phoneme(), errorMask, BMP_LipEeeMask);
+                    }
+                    else if(rhs.BMP_LipEee is {} rhsBMP_LipEee)
                     {
                         item.BMP_LipEee = rhsBMP_LipEee.DeepCopy(
                             errorMask: errorMask,
@@ -2208,7 +2221,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)FaceFxPhonemes_FieldIndex.ChJSh_LipFV);
                 try
                 {
-                    if(rhs.ChJSh_LipFV is {} rhsChJSh_LipFV)
+                    if (!deepCopy && copyMask.TakesPart((int)FaceFxPhonemes_FieldIndex.ChJSh_LipFV, out var ChJSh_LipFVMask) && item.ChJSh_LipFV is {} itemChJSh_LipFV)
+                    {
+                        itemChJSh_LipFV.DeepCopyIn(rhs.ChJSh_LipFV ?? new Phoneme(), errorMask, ChJSh_LipFVMask);
+                    }
+                    else if(rhs.ChJSh_LipFV is {} rhsChJSh_LipFV)
                     {
                         item.ChJSh_LipFV = rhsChJSh_LipFV.DeepCopy(
                             errorMask: errorMask,
@@ -2234,7 +2251,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)FaceFxPhonemes_FieldIndex.DST_LipK);
                 try
                 {
-                    if(rhs.DST_LipK is {} rhsDST_LipK)
+                    if (!deepCopy && copyMask.TakesPart((int)FaceFxPhonemes_FieldIndex.DST_LipK, out var DST_LipKMask) && item.DST_LipK is {} itemDST_LipK)
+                    {
+                        itemDST_LipK.DeepCopyIn(rhs.DST_LipK ?? new Phoneme(), errorMask, DST_LipKMask);
+                    }
+                    else if(rhs.DST_LipK is {} rhsDST_LipK)
                     {
                         item.DST_LipK = rhsDST_LipK.DeepCopy(
                             errorMask: errorMask,
@@ -2260,7 +2281,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)FaceFxPhonemes_FieldIndex.Eee_LipL);
                 try
                 {
-                    if(rhs.Eee_LipL is {} rhsEee_LipL)
+                    if (!deepCopy && copyMask.TakesPart((int)FaceFxPhonemes_FieldIndex.Eee_LipL, out var Eee_LipLMask) && item.Eee_LipL is {} itemEee_LipL)
+                    {
+                        itemEee_LipL.DeepCopyIn(rhs.Eee_LipL ?? new Phoneme(), errorMask, Eee_LipLMask);
+                    }
+                    else if(rhs.Eee_LipL is {} rhsEee_LipL)
                     {
                         item.Eee_LipL = rhsEee_LipL.DeepCopy(
                             errorMask: errorMask,
@@ -2286,7 +2311,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)FaceFxPhonemes_FieldIndex.Eh_LipR);
                 try
                 {
-                    if(rhs.Eh_LipR is {} rhsEh_LipR)
+                    if (!deepCopy && copyMask.TakesPart((int)FaceFxPhonemes_FieldIndex.Eh_LipR, out var Eh_LipRMask) && item.Eh_LipR is {} itemEh_LipR)
+                    {
+                        itemEh_LipR.DeepCopyIn(rhs.Eh_LipR ?? new Phoneme(), errorMask, Eh_LipRMask);
+                    }
+                    else if(rhs.Eh_LipR is {} rhsEh_LipR)
                     {
                         item.Eh_LipR = rhsEh_LipR.DeepCopy(
                             errorMask: errorMask,
@@ -2312,7 +2341,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)FaceFxPhonemes_FieldIndex.FV_LipTh);
                 try
                 {
-                    if(rhs.FV_LipTh is {} rhsFV_LipTh)
+                    if (!deepCopy && copyMask.TakesPart((int)FaceFxPhonemes_FieldIndex.FV_LipTh, out var FV_LipThMask) && item.FV_LipTh is {} itemFV_LipTh)
+                    {
+                        itemFV_LipTh.DeepCopyIn(rhs.FV_LipTh ?? new Phoneme(), errorMask, FV_LipThMask);
+                    }
+                    else if(rhs.FV_LipTh is {} rhsFV_LipTh)
                     {
                         item.FV_LipTh = rhsFV_LipTh.DeepCopy(
                             errorMask: errorMask,
@@ -2338,7 +2371,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)FaceFxPhonemes_FieldIndex.I);
                 try
                 {
-                    if(rhs.I is {} rhsI)
+                    if (!deepCopy && copyMask.TakesPart((int)FaceFxPhonemes_FieldIndex.I, out var IMask) && item.I is {} itemI)
+                    {
+                        itemI.DeepCopyIn(rhs.I ?? new Phoneme(), errorMask, IMask);
+                    }
+                    else if(rhs.I is {} rhsI)
                     {
                         item.I = rhsI.DeepCopy(
                             errorMask: errorMask,
@@ -2364,7 +2401,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)FaceFxPhonemes_FieldIndex.K);
                 try
                 {
-                    if(rhs.K is {} rhsK)
+                    if (!deepCopy && copyMask.TakesPart((int)FaceFxPhonemes_FieldIndex.K, out var KMask) && item.K is {} itemK)
+                    {
+                        itemK.DeepCopyIn(rhs.K ?? new Phoneme(), errorMask, KMask);
+                    }
+                    else if(rhs.K is {} rhsK)
                     {
                         item.K = rhsK.DeepCopy(
                             errorMask: errorMask,
@@ -2390,7 +2431,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)FaceFxPhonemes_FieldIndex.N);
                 try
                 {
-                    if(rhs.N is {} rhsN)
+                    if (!deepCopy && copyMask.TakesPart((int)FaceFxPhonemes_FieldIndex.N, out var NMask) && item.N is {} itemN)
+                    {
+                        itemN.DeepCopyIn(rhs.N ?? new Phoneme(), errorMask, NMask);
+                    }
+                    else if(rhs.N is {} rhsN)
                     {
                         item.N = rhsN.DeepCopy(
                             errorMask: errorMask,
@@ -2416,7 +2461,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)FaceFxPhonemes_FieldIndex.Oh);
                 try
                 {
-                    if(rhs.Oh is {} rhsOh)
+                    if (!deepCopy && copyMask.TakesPart((int)FaceFxPhonemes_FieldIndex.Oh, out var OhMask) && item.Oh is {} itemOh)
+                    {
+                        itemOh.DeepCopyIn(rhs.Oh ?? new Phoneme(), errorMask, OhMask);
+                    }
+                    else if(rhs.Oh is {} rhsOh)
                     {
                         item.Oh = rhsOh.DeepCopy(
                             errorMask: errorMask,
@@ -2442,7 +2491,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)FaceFxPhonemes_FieldIndex.OohQ);
                 try
                 {
-                    if(rhs.OohQ is {} rhsOohQ)
+                    if (!deepCopy && copyMask.TakesPart((int)FaceFxPhonemes_FieldIndex.OohQ, out var OohQMask) && item.OohQ is {} itemOohQ)
+                    {
+                        itemOohQ.DeepCopyIn(rhs.OohQ ?? new Phoneme(), errorMask, OohQMask);
+                    }
+                    else if(rhs.OohQ is {} rhsOohQ)
                     {
                         item.OohQ = rhsOohQ.DeepCopy(
                             errorMask: errorMask,
@@ -2468,7 +2521,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)FaceFxPhonemes_FieldIndex.R);
                 try
                 {
-                    if(rhs.R is {} rhsR)
+                    if (!deepCopy && copyMask.TakesPart((int)FaceFxPhonemes_FieldIndex.R, out var RMask) && item.R is {} itemR)
+                    {
+                        itemR.DeepCopyIn(rhs.R ?? new Phoneme(), errorMask, RMask);
+                    }
+                    else if(rhs.R is {} rhsR)
                     {
                         item.R = rhsR.DeepCopy(
                             errorMask: errorMask,
@@ -2494,7 +2551,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)FaceFxPhonemes_FieldIndex.Th);
                 try
                 {
-                    if(rhs.Th is {} rhsTh)
+                    if (!deepCopy && copyMask.TakesPart((int)FaceFxPhonemes_FieldIndex.Th, out var ThMask) && item.Th is {} itemTh)
+                    {
+                        itemTh.DeepCopyIn(rhs.Th ?? new Phoneme(), errorMask, ThMask);
+                    }
+                    else if(rhs.Th is {} rhsTh)
                     {
                         item.Th = rhsTh.DeepCopy(
                             errorMask: errorMask,
@@ -2520,7 +2581,11 @@ namespace Mutagen.Bethesda.Fallout4
                 errorMask?.PushIndex((int)FaceFxPhonemes_FieldIndex.W);
                 try
                 {
-                    if(rhs.W is {} rhsW)
+                    if (!deepCopy && copyMask.TakesPart((int)FaceFxPhonemes_FieldIndex.W, out var WMask) && item.W is {} itemW)
+                    {
+                        itemW.DeepCopyIn(rhs.W ?? new Phoneme(), errorMask, WMask);
+                    }
+                    else if(rhs.W is {} rhsW)
                     {
                         item.W = rhsW.DeepCopy(
                             errorMask: errorMask,

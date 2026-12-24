@@ -363,8 +363,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.Conditions.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -375,8 +375,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.Stages.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -387,8 +387,8 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         foreach (var item in this.Objectives.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -819,9 +819,9 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.Add((Name, null));
                 ret.Add((Icons != null ? Icons.OnOverall : DefaultOn, Icons?.GetCrystal()));
                 ret.Add((QuestData != null ? QuestData.OnOverall : DefaultOn, QuestData?.GetCrystal()));
-                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
-                ret.Add((Stages == null ? DefaultOn : !Stages.GetCrystal().CopyNothing, Stages?.GetCrystal()));
-                ret.Add((Objectives == null ? DefaultOn : !Objectives.GetCrystal().CopyNothing, Objectives?.GetCrystal()));
+                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal().OfEntries()));
+                ret.Add((Stages == null ? DefaultOn : !Stages.GetCrystal().CopyNothing, Stages?.GetCrystal().OfEntries()));
+                ret.Add((Objectives == null ? DefaultOn : !Objectives.GetCrystal().CopyNothing, Objectives?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1822,6 +1822,30 @@ namespace Mutagen.Bethesda.Fallout3
         
         #endregion
         
+        public override Fallout3MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IFallout3MajorRecordGetter item,
+            IFallout3MajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IQuestGetter ownRhs) return GetEqualsMask((IQuestGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Quest.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IQuestGetter ownRhs) return GetEqualsMask((IQuestGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new Quest.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1852,6 +1876,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -1893,7 +1918,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)Quest_FieldIndex.Icons);
                 try
                 {
-                    if(rhs.Icons is {} rhsIcons)
+                    if (!deepCopy && copyMask.TakesPart((int)Quest_FieldIndex.Icons, out var IconsMask) && item.Icons is {} itemIcons)
+                    {
+                        itemIcons.DeepCopyIn(rhs.Icons ?? new Icons(), errorMask, IconsMask);
+                    }
+                    else if(rhs.Icons is {} rhsIcons)
                     {
                         item.Icons = rhsIcons.DeepCopy(
                             errorMask: errorMask,
@@ -1919,7 +1948,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)Quest_FieldIndex.QuestData);
                 try
                 {
-                    if(rhs.QuestData is {} rhsQuestData)
+                    if (!deepCopy && copyMask.TakesPart((int)Quest_FieldIndex.QuestData, out var QuestDataMask) && item.QuestData is {} itemQuestData)
+                    {
+                        itemQuestData.DeepCopyIn(rhs.QuestData ?? new QuestData(), errorMask, QuestDataMask);
+                    }
+                    else if(rhs.QuestData is {} rhsQuestData)
                     {
                         item.QuestData = rhsQuestData.DeepCopy(
                             errorMask: errorMask,

@@ -942,6 +942,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)WorldspaceMaxHeight_FieldIndex.Min) ?? true))
             {
                 item.Min = rhs.Min;

@@ -850,6 +850,18 @@ namespace Mutagen.Bethesda.Skyrim
             yield break;
         }
         
+        public override APackageData.Mask<bool> GetEqualsMaskByClass(
+            IAPackageDataGetter item,
+            IAPackageDataGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IPackageDataIntGetter ownRhs) return GetEqualsMask((IPackageDataIntGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new PackageDataInt.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -865,6 +877,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (IAPackageData)item,
                 (IAPackageDataGetter)rhs,

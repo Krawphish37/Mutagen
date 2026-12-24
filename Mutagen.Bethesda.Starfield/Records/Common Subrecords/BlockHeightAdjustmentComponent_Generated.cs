@@ -204,8 +204,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.SurfaceBlocks.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -448,7 +448,7 @@ namespace Mutagen.Bethesda.Starfield
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((SurfaceBlocks == null ? DefaultOn : !SurfaceBlocks.GetCrystal().CopyNothing, SurfaceBlocks?.GetCrystal()));
+                ret.Add((SurfaceBlocks == null ? DefaultOn : !SurfaceBlocks.GetCrystal().CopyNothing, SurfaceBlocks?.GetCrystal().OfEntries()));
                 ret.Add((DATA, null));
             }
 
@@ -839,10 +839,11 @@ namespace Mutagen.Bethesda.Starfield
             BlockHeightAdjustmentComponent.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.SurfaceBlocks = item.SurfaceBlocks.Array2dEqualsHelper(
+            ret.SurfaceBlocks = MutagenEqualsMaskHelper.Array2dEqualsHelper(
+                item.SurfaceBlocks,
                 rhs.SurfaceBlocks,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             ret.DATA = MemorySliceExt.SequenceEqual(item.DATA, rhs.DATA);
             base.FillEqualsMask(item, rhs, ret, include);
         }
@@ -992,6 +993,18 @@ namespace Mutagen.Bethesda.Starfield
             yield break;
         }
         
+        public override AComponent.Mask<bool> GetEqualsMaskByClass(
+            IAComponentGetter item,
+            IAComponentGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IBlockHeightAdjustmentComponentGetter ownRhs) return GetEqualsMask((IBlockHeightAdjustmentComponentGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new BlockHeightAdjustmentComponent.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1007,6 +1020,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (IAComponent)item,
                 (IAComponentGetter)rhs,

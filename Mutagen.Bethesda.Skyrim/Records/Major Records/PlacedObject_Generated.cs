@@ -1281,8 +1281,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Portals.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1301,7 +1301,7 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.LinkedRooms.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1316,8 +1316,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.Reflections.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -1328,7 +1328,7 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.LitWater.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1390,7 +1390,7 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.LocationRefTypes.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1412,8 +1412,8 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         foreach (var item in this.LinkedReferences.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -3061,7 +3061,7 @@ namespace Mutagen.Bethesda.Skyrim
                 ret.Add((Primitive != null ? Primitive.OnOverall : DefaultOn, Primitive?.GetCrystal()));
                 ret.Add((XORD, null));
                 ret.Add((OcclusionPlane != null ? OcclusionPlane.OnOverall : DefaultOn, OcclusionPlane?.GetCrystal()));
-                ret.Add((Portals == null ? DefaultOn : !Portals.GetCrystal().CopyNothing, Portals?.GetCrystal()));
+                ret.Add((Portals == null ? DefaultOn : !Portals.GetCrystal().CopyNothing, Portals?.GetCrystal().OfEntries()));
                 ret.Add((RoomPortal != null ? RoomPortal.OnOverall : DefaultOn, RoomPortal?.GetCrystal()));
                 ret.Add((Unknown, null));
                 ret.Add((LightingTemplate, null));
@@ -3071,7 +3071,7 @@ namespace Mutagen.Bethesda.Skyrim
                 ret.Add((RagdollData, null));
                 ret.Add((RagdollBipedData, null));
                 ret.Add((Radius, null));
-                ret.Add((Reflections == null ? DefaultOn : !Reflections.GetCrystal().CopyNothing, Reflections?.GetCrystal()));
+                ret.Add((Reflections == null ? DefaultOn : !Reflections.GetCrystal().CopyNothing, Reflections?.GetCrystal().OfEntries()));
                 ret.Add((LitWater, null));
                 ret.Add((Emittance, null));
                 ret.Add((LightData != null ? LightData.OnOverall : DefaultOn, LightData?.GetCrystal()));
@@ -3104,7 +3104,7 @@ namespace Mutagen.Bethesda.Skyrim
                 ret.Add((Charge, null));
                 ret.Add((LocationReference, null));
                 ret.Add((EnableParent != null ? EnableParent.OnOverall : DefaultOn, EnableParent?.GetCrystal()));
-                ret.Add((LinkedReferences == null ? DefaultOn : !LinkedReferences.GetCrystal().CopyNothing, LinkedReferences?.GetCrystal()));
+                ret.Add((LinkedReferences == null ? DefaultOn : !LinkedReferences.GetCrystal().CopyNothing, LinkedReferences?.GetCrystal().OfEntries()));
                 ret.Add((Patrol != null ? Patrol.OnOverall : DefaultOn, Patrol?.GetCrystal()));
                 ret.Add((Action, null));
                 ret.Add((HeadTrackingWeight, null));
@@ -5322,6 +5322,30 @@ namespace Mutagen.Bethesda.Skyrim
         
         #endregion
         
+        public override SkyrimMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            ISkyrimMajorRecordGetter item,
+            ISkyrimMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IPlacedObjectGetter ownRhs) return GetEqualsMask((IPlacedObjectGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new PlacedObject.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IPlacedObjectGetter ownRhs) return GetEqualsMask((IPlacedObjectGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new PlacedObject.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -5352,6 +5376,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -5385,7 +5410,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)PlacedObject_FieldIndex.VirtualMachineAdapter);
                 try
                 {
-                    if(rhs.VirtualMachineAdapter is {} rhsVirtualMachineAdapter)
+                    if (!deepCopy && copyMask.TakesPart((int)PlacedObject_FieldIndex.VirtualMachineAdapter, out var VirtualMachineAdapterMask) && item.VirtualMachineAdapter is {} itemVirtualMachineAdapter)
+                    {
+                        itemVirtualMachineAdapter.DeepCopyIn(rhs.VirtualMachineAdapter ?? new VirtualMachineAdapter(), errorMask, VirtualMachineAdapterMask);
+                    }
+                    else if(rhs.VirtualMachineAdapter is {} rhsVirtualMachineAdapter)
                     {
                         item.VirtualMachineAdapter = rhsVirtualMachineAdapter.DeepCopy(
                             errorMask: errorMask,
@@ -5419,7 +5448,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)PlacedObject_FieldIndex.Primitive);
                 try
                 {
-                    if(rhs.Primitive is {} rhsPrimitive)
+                    if (!deepCopy && copyMask.TakesPart((int)PlacedObject_FieldIndex.Primitive, out var PrimitiveMask) && item.Primitive is {} itemPrimitive)
+                    {
+                        itemPrimitive.DeepCopyIn(rhs.Primitive ?? new PlacedPrimitive(), errorMask, PrimitiveMask);
+                    }
+                    else if(rhs.Primitive is {} rhsPrimitive)
                     {
                         item.Primitive = rhsPrimitive.DeepCopy(
                             errorMask: errorMask,
@@ -5456,7 +5489,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)PlacedObject_FieldIndex.OcclusionPlane);
                 try
                 {
-                    if(rhs.OcclusionPlane is {} rhsOcclusionPlane)
+                    if (!deepCopy && copyMask.TakesPart((int)PlacedObject_FieldIndex.OcclusionPlane, out var OcclusionPlaneMask) && item.OcclusionPlane is {} itemOcclusionPlane)
+                    {
+                        itemOcclusionPlane.DeepCopyIn(rhs.OcclusionPlane ?? new Bounding(), errorMask, OcclusionPlaneMask);
+                    }
+                    else if(rhs.OcclusionPlane is {} rhsOcclusionPlane)
                     {
                         item.OcclusionPlane = rhsOcclusionPlane.DeepCopy(
                             errorMask: errorMask,
@@ -5514,7 +5551,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)PlacedObject_FieldIndex.RoomPortal);
                 try
                 {
-                    if(rhs.RoomPortal is {} rhsRoomPortal)
+                    if (!deepCopy && copyMask.TakesPart((int)PlacedObject_FieldIndex.RoomPortal, out var RoomPortalMask) && item.RoomPortal is {} itemRoomPortal)
+                    {
+                        itemRoomPortal.DeepCopyIn(rhs.RoomPortal ?? new Bounding(), errorMask, RoomPortalMask);
+                    }
+                    else if(rhs.RoomPortal is {} rhsRoomPortal)
                     {
                         item.RoomPortal = rhsRoomPortal.DeepCopy(
                             errorMask: errorMask,
@@ -5648,7 +5689,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)PlacedObject_FieldIndex.LightData);
                 try
                 {
-                    if(rhs.LightData is {} rhsLightData)
+                    if (!deepCopy && copyMask.TakesPart((int)PlacedObject_FieldIndex.LightData, out var LightDataMask) && item.LightData is {} itemLightData)
+                    {
+                        itemLightData.DeepCopyIn(rhs.LightData ?? new LightData(), errorMask, LightDataMask);
+                    }
+                    else if(rhs.LightData is {} rhsLightData)
                     {
                         item.LightData = rhsLightData.DeepCopy(
                             errorMask: errorMask,
@@ -5674,7 +5719,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)PlacedObject_FieldIndex.Alpha);
                 try
                 {
-                    if(rhs.Alpha is {} rhsAlpha)
+                    if (!deepCopy && copyMask.TakesPart((int)PlacedObject_FieldIndex.Alpha, out var AlphaMask) && item.Alpha is {} itemAlpha)
+                    {
+                        itemAlpha.DeepCopyIn(rhs.Alpha ?? new Alpha(), errorMask, AlphaMask);
+                    }
+                    else if(rhs.Alpha is {} rhsAlpha)
                     {
                         item.Alpha = rhsAlpha.DeepCopy(
                             errorMask: errorMask,
@@ -5700,7 +5749,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)PlacedObject_FieldIndex.TeleportDestination);
                 try
                 {
-                    if(rhs.TeleportDestination is {} rhsTeleportDestination)
+                    if (!deepCopy && copyMask.TakesPart((int)PlacedObject_FieldIndex.TeleportDestination, out var TeleportDestinationMask) && item.TeleportDestination is {} itemTeleportDestination)
+                    {
+                        itemTeleportDestination.DeepCopyIn(rhs.TeleportDestination ?? new TeleportDestination(), errorMask, TeleportDestinationMask);
+                    }
+                    else if(rhs.TeleportDestination is {} rhsTeleportDestination)
                     {
                         item.TeleportDestination = rhsTeleportDestination.DeepCopy(
                             errorMask: errorMask,
@@ -5756,7 +5809,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)PlacedObject_FieldIndex.WaterVelocity);
                 try
                 {
-                    if(rhs.WaterVelocity is {} rhsWaterVelocity)
+                    if (!deepCopy && copyMask.TakesPart((int)PlacedObject_FieldIndex.WaterVelocity, out var WaterVelocityMask) && item.WaterVelocity is {} itemWaterVelocity)
+                    {
+                        itemWaterVelocity.DeepCopyIn(rhs.WaterVelocity ?? new WaterVelocity(), errorMask, WaterVelocityMask);
+                    }
+                    else if(rhs.WaterVelocity is {} rhsWaterVelocity)
                     {
                         item.WaterVelocity = rhsWaterVelocity.DeepCopy(
                             errorMask: errorMask,
@@ -5820,7 +5877,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)PlacedObject_FieldIndex.ActivateParents);
                 try
                 {
-                    if(rhs.ActivateParents is {} rhsActivateParents)
+                    if (!deepCopy && copyMask.TakesPart((int)PlacedObject_FieldIndex.ActivateParents, out var ActivateParentsMask) && item.ActivateParents is {} itemActivateParents)
+                    {
+                        itemActivateParents.DeepCopyIn(rhs.ActivateParents ?? new ActivateParents(), errorMask, ActivateParentsMask);
+                    }
+                    else if(rhs.ActivateParents is {} rhsActivateParents)
                     {
                         item.ActivateParents = rhsActivateParents.DeepCopy(
                             errorMask: errorMask,
@@ -5862,7 +5923,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)PlacedObject_FieldIndex.Lock);
                 try
                 {
-                    if(rhs.Lock is {} rhsLock)
+                    if (!deepCopy && copyMask.TakesPart((int)PlacedObject_FieldIndex.Lock, out var LockMask) && item.Lock is {} itemLock)
+                    {
+                        itemLock.DeepCopyIn(rhs.Lock ?? new LockData(), errorMask, LockMask);
+                    }
+                    else if(rhs.Lock is {} rhsLock)
                     {
                         item.Lock = rhsLock.DeepCopy(
                             errorMask: errorMask,
@@ -5892,7 +5957,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)PlacedObject_FieldIndex.NavigationDoorLink);
                 try
                 {
-                    if(rhs.NavigationDoorLink is {} rhsNavigationDoorLink)
+                    if (!deepCopy && copyMask.TakesPart((int)PlacedObject_FieldIndex.NavigationDoorLink, out var NavigationDoorLinkMask) && item.NavigationDoorLink is {} itemNavigationDoorLink)
+                    {
+                        itemNavigationDoorLink.DeepCopyIn(rhs.NavigationDoorLink ?? new NavigationDoorLink(), errorMask, NavigationDoorLinkMask);
+                    }
+                    else if(rhs.NavigationDoorLink is {} rhsNavigationDoorLink)
                     {
                         item.NavigationDoorLink = rhsNavigationDoorLink.DeepCopy(
                             errorMask: errorMask,
@@ -5969,7 +6038,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)PlacedObject_FieldIndex.EnableParent);
                 try
                 {
-                    if(rhs.EnableParent is {} rhsEnableParent)
+                    if (!deepCopy && copyMask.TakesPart((int)PlacedObject_FieldIndex.EnableParent, out var EnableParentMask) && item.EnableParent is {} itemEnableParent)
+                    {
+                        itemEnableParent.DeepCopyIn(rhs.EnableParent ?? new EnableParent(), errorMask, EnableParentMask);
+                    }
+                    else if(rhs.EnableParent is {} rhsEnableParent)
                     {
                         item.EnableParent = rhsEnableParent.DeepCopy(
                             errorMask: errorMask,
@@ -6019,7 +6092,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)PlacedObject_FieldIndex.Patrol);
                 try
                 {
-                    if(rhs.Patrol is {} rhsPatrol)
+                    if (!deepCopy && copyMask.TakesPart((int)PlacedObject_FieldIndex.Patrol, out var PatrolMask) && item.Patrol is {} itemPatrol)
+                    {
+                        itemPatrol.DeepCopyIn(rhs.Patrol ?? new Patrol(), errorMask, PatrolMask);
+                    }
+                    else if(rhs.Patrol is {} rhsPatrol)
                     {
                         item.Patrol = rhsPatrol.DeepCopy(
                             errorMask: errorMask,
@@ -6061,7 +6138,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)PlacedObject_FieldIndex.MapMarker);
                 try
                 {
-                    if(rhs.MapMarker is {} rhsMapMarker)
+                    if (!deepCopy && copyMask.TakesPart((int)PlacedObject_FieldIndex.MapMarker, out var MapMarkerMask) && item.MapMarker is {} itemMapMarker)
+                    {
+                        itemMapMarker.DeepCopyIn(rhs.MapMarker ?? new MapMarker(), errorMask, MapMarkerMask);
+                    }
+                    else if(rhs.MapMarker is {} rhsMapMarker)
                     {
                         item.MapMarker = rhsMapMarker.DeepCopy(
                             errorMask: errorMask,
@@ -6102,7 +6183,11 @@ namespace Mutagen.Bethesda.Skyrim
                 errorMask?.PushIndex((int)PlacedObject_FieldIndex.Placement);
                 try
                 {
-                    if(rhs.Placement is {} rhsPlacement)
+                    if (!deepCopy && copyMask.TakesPart((int)PlacedObject_FieldIndex.Placement, out var PlacementMask) && item.Placement is {} itemPlacement)
+                    {
+                        itemPlacement.DeepCopyIn(rhs.Placement ?? new Placement(), errorMask, PlacementMask);
+                    }
+                    else if(rhs.Placement is {} rhsPlacement)
                     {
                         item.Placement = rhsPlacement.DeepCopy(
                             errorMask: errorMask,
@@ -6478,10 +6563,9 @@ namespace Mutagen.Bethesda.Skyrim
                 writer: writer,
                 item: item.XCZC,
                 header: translationParams.ConvertToCustom(RecordTypes.XCZC));
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            PlacedObjectBinaryWriteTranslation.WriteBinaryXCZA(
                 writer: writer,
-                item: item.XCZA,
-                header: translationParams.ConvertToCustom(RecordTypes.XCZA));
+                item: item);
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
                 item: item.Scale,
@@ -6655,6 +6739,19 @@ namespace Mutagen.Bethesda.Skyrim
             IPlacedObjectGetter item)
         {
             WriteBinaryXWCNCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryXCZACustom(
+            MutagenWriter writer,
+            IPlacedObjectGetter item);
+
+        public static void WriteBinaryXCZA(
+            MutagenWriter writer,
+            IPlacedObjectGetter item)
+        {
+            WriteBinaryXCZACustom(
                 writer: writer,
                 item: item);
         }
@@ -6961,9 +7058,11 @@ namespace Mutagen.Bethesda.Skyrim
                 }
                 case RecordTypeInts.XCZA:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XCZA");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.XCZA = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "XCZA");
+                    PlacedObjectBinaryCreateTranslation.FillBinaryXCZACustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.XCZA;
                 }
@@ -7224,6 +7323,11 @@ namespace Mutagen.Bethesda.Skyrim
             PreviousParse lastParsed);
 
         public static partial void FillBinaryXWCNCustom(
+            MutagenFrame frame,
+            IPlacedObjectInternal item,
+            PreviousParse lastParsed);
+
+        public static partial void FillBinaryXCZACustom(
             MutagenFrame frame,
             IPlacedObjectInternal item,
             PreviousParse lastParsed);

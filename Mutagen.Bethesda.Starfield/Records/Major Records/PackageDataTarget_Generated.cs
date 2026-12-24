@@ -218,8 +218,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Conditions.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -481,7 +481,7 @@ namespace Mutagen.Bethesda.Starfield
                 base.GetCrystal(ret);
                 ret.Add((Type, null));
                 ret.Add((Target != null ? Target.OnOverall : DefaultOn, Target?.GetCrystal()));
-                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal()));
+                ret.Add((Conditions == null ? DefaultOn : !Conditions.GetCrystal().CopyNothing, Conditions?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -897,11 +897,16 @@ namespace Mutagen.Bethesda.Starfield
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
             ret.Type = item.Type == rhs.Type;
-            ret.Target = MaskItemExt.Factory(item.Target.GetEqualsMask(rhs.Target, include), include);
-            ret.Conditions = item.Conditions.CollectionEqualsHelper(
+            ret.Target = MutagenEqualsMaskHelper.EqualsHelper(
+                item.Target,
+                rhs.Target,
+                (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
+                include: include);
+            ret.Conditions = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Conditions,
                 rhs.Conditions,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -1073,6 +1078,18 @@ namespace Mutagen.Bethesda.Starfield
             yield break;
         }
         
+        public override APackageData.Mask<bool> GetEqualsMaskByClass(
+            IAPackageDataGetter item,
+            IAPackageDataGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IPackageDataTargetGetter ownRhs) return GetEqualsMask((IPackageDataTargetGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new PackageDataTarget.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -1088,6 +1105,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (IAPackageData)item,
                 (IAPackageDataGetter)rhs,
@@ -1103,7 +1121,17 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)PackageDataTarget_FieldIndex.Target);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)PackageDataTarget_FieldIndex.Target) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)PackageDataTarget_FieldIndex.Target, out var TargetMask) && item.Target is {} itemTarget)
+                    {
+                        if (!PartialCopy.IsSameClass(itemTarget, rhs.Target))
+                        {
+                            // It becomes one of the source's class; the fields that both classes have stay
+                            item.Target = rhs.Target.DeepCopy(errorMask, TargetMask);
+                            APackageTargetSetterTranslationCommon.Instance.DeepCopyIn(item.Target, itemTarget, errorMask, copyMask: null, deepCopy: deepCopy);
+                        }
+                        item.Target.DeepCopyIn(rhs.Target, errorMask, TargetMask);
+                    }
+                    else
                     {
                         item.Target = rhs.Target.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)PackageDataTarget_FieldIndex.Target),

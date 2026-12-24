@@ -887,6 +887,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)FurnitureMarkerEntryPoints_FieldIndex.Type) ?? true))
             {
                 item.Type = rhs.Type;

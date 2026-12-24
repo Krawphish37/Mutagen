@@ -831,6 +831,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)Morph_FieldIndex.Data) ?? true))
             {
                 item.Data = rhs.Data.ToArray();

@@ -172,8 +172,8 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.Members.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -413,7 +413,7 @@ namespace Mutagen.Bethesda.Fallout4
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
-                ret.Add((Members == null ? DefaultOn : !Members.GetCrystal().CopyNothing, Members?.GetCrystal()));
+                ret.Add((Members == null ? DefaultOn : !Members.GetCrystal().CopyNothing, Members?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -808,10 +808,11 @@ namespace Mutagen.Bethesda.Fallout4
             ScriptEntryStructs.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.Members = item.Members.CollectionEqualsHelper(
+            ret.Members = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Members,
                 rhs.Members,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
         }
         
         public string Print(
@@ -930,6 +931,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)ScriptEntryStructs_FieldIndex.Members) ?? true))
             {
                 errorMask?.PushIndex((int)ScriptEntryStructs_FieldIndex.Members);

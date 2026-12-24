@@ -887,6 +887,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)Alpha_FieldIndex.Cutoff) ?? true))
             {
                 item.Cutoff = rhs.Cutoff;

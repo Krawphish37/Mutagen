@@ -1100,6 +1100,7 @@ namespace Mutagen.Bethesda.Fallout3
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)PatrolData_FieldIndex.IdleTime) ?? true))
             {
                 item.IdleTime = rhs.IdleTime;
@@ -1117,7 +1118,11 @@ namespace Mutagen.Bethesda.Fallout3
                 errorMask?.PushIndex((int)PatrolData_FieldIndex.EmbeddedScript);
                 try
                 {
-                    if(rhs.EmbeddedScript is {} rhsEmbeddedScript)
+                    if (!deepCopy && copyMask.TakesPart((int)PatrolData_FieldIndex.EmbeddedScript, out var EmbeddedScriptMask) && item.EmbeddedScript is {} itemEmbeddedScript)
+                    {
+                        itemEmbeddedScript.DeepCopyIn(rhs.EmbeddedScript ?? new ScriptFields(), errorMask, EmbeddedScriptMask);
+                    }
+                    else if(rhs.EmbeddedScript is {} rhsEmbeddedScript)
                     {
                         item.EmbeddedScript = rhsEmbeddedScript.DeepCopy(
                             errorMask: errorMask,

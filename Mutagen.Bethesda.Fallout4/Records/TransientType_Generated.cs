@@ -187,7 +187,7 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         foreach (var item in this.Links.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -994,6 +994,7 @@ namespace Mutagen.Bethesda.Fallout4
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)TransientType_FieldIndex.FormType) ?? true))
             {
                 item.FormType = rhs.FormType;

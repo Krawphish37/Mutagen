@@ -261,7 +261,7 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         foreach (var item in this.PrimaryAttributes.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -273,7 +273,7 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         foreach (var item in this.SecondaryAttributes.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1351,6 +1351,7 @@ namespace Mutagen.Bethesda.Oblivion
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)ClassData_FieldIndex.Versioning) ?? true))
             {
                 item.Versioning = rhs.Versioning;
@@ -1380,7 +1381,11 @@ namespace Mutagen.Bethesda.Oblivion
                 errorMask?.PushIndex((int)ClassData_FieldIndex.Training);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)ClassData_FieldIndex.Training) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)ClassData_FieldIndex.Training, out var TrainingMask))
+                    {
+                        item.Training.DeepCopyIn(rhs.Training, errorMask, TrainingMask);
+                    }
+                    else
                     {
                         item.Training = rhs.Training.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)ClassData_FieldIndex.Training),

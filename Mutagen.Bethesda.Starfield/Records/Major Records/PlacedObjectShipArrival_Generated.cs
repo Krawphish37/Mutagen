@@ -842,6 +842,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)PlacedObjectShipArrival_FieldIndex.Data) ?? true))
             {
                 item.Data = rhs.Data.ToArray();

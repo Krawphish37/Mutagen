@@ -189,7 +189,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Data.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -933,6 +933,18 @@ namespace Mutagen.Bethesda.Starfield
             yield break;
         }
         
+        public override ScriptProperty.Mask<bool> GetEqualsMaskByClass(
+            IScriptPropertyGetter item,
+            IScriptPropertyGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is IScriptStringListPropertyGetter ownRhs) return GetEqualsMask((IScriptStringListPropertyGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new ScriptStringListProperty.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -948,6 +960,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             base.DeepCopyIn(
                 (IScriptProperty)item,
                 (IScriptPropertyGetter)rhs,

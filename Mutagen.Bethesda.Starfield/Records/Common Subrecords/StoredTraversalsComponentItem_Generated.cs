@@ -207,8 +207,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Traversals.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -492,7 +492,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 ret.Add((Activator, null));
                 ret.Add((Vector, null));
-                ret.Add((Traversals == null ? DefaultOn : !Traversals.GetCrystal().CopyNothing, Traversals?.GetCrystal()));
+                ret.Add((Traversals == null ? DefaultOn : !Traversals.GetCrystal().CopyNothing, Traversals?.GetCrystal().OfEntries()));
             }
 
             public static implicit operator TranslationMask(bool defaultOn)
@@ -1038,6 +1038,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)StoredTraversalsComponentItem_FieldIndex.Activator) ?? true))
             {
                 item.Activator.SetTo(rhs.Activator.FormKey);

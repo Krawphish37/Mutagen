@@ -427,8 +427,8 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.Components.Specific)
                         {
-                            if (!eval(item.Overall)) return false;
-                            if (item.Specific != null && !item.Specific.All(eval)) return false;
+                            if (eval(item.Overall)) return true;
+                            if (item.Specific != null && item.Specific.Any(eval)) return true;
                         }
                     }
                 }
@@ -450,7 +450,7 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         foreach (var item in this.FNAM.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1062,7 +1062,7 @@ namespace Mutagen.Bethesda.Starfield
             protected override void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
                 base.GetCrystal(ret);
-                ret.Add((Components == null ? DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal()));
+                ret.Add((Components == null ? DefaultOn : Components.GetCrystal().Crystal.Length == 0 ? Components.DefaultOn : !Components.GetCrystal().CopyNothing, Components?.GetCrystal().OfEntries()));
                 ret.Add((ANAM, null));
                 ret.Add((Size != null ? Size.OnOverall : DefaultOn, Size?.GetCrystal()));
                 ret.Add((ENAM != null ? ENAM.OnOverall : DefaultOn, ENAM?.GetCrystal()));
@@ -1714,10 +1714,11 @@ namespace Mutagen.Bethesda.Starfield
             SurfaceBlock.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            ret.Components = item.Components.CollectionEqualsHelper(
+            ret.Components = MutagenEqualsMaskHelper.CollectionEqualsHelper(
+                item.Components,
                 rhs.Components,
                 (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
-                include);
+                include: include);
             ret.ANAM = string.Equals(item.ANAM, rhs.ANAM);
             ret.Size = MaskItemExt.Factory(item.Size.GetEqualsMask(rhs.Size, include), include);
             ret.ENAM = MaskItemExt.Factory(item.ENAM.GetEqualsMask(rhs.ENAM, include), include);
@@ -2201,6 +2202,30 @@ namespace Mutagen.Bethesda.Starfield
         
         #endregion
         
+        public override StarfieldMajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IStarfieldMajorRecordGetter item,
+            IStarfieldMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ISurfaceBlockGetter ownRhs) return GetEqualsMask((ISurfaceBlockGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new SurfaceBlock.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
+        public override MajorRecord.Mask<bool> GetEqualsMaskByClass(
+            IMajorRecordGetter item,
+            IMajorRecordGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            if (rhs is ISurfaceBlockGetter ownRhs) return GetEqualsMask((ISurfaceBlockGetter)item, ownRhs, include);
+            // Of another class: the fields that only this one has are never equal
+            var ret = new SurfaceBlock.Mask<bool>(false);
+            base.FillEqualsMask(item, rhs, ret, include);
+            return ret;
+        }
+        
         #endregion
         
     }
@@ -2231,6 +2256,7 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             try
             {
                 DeepCopyInInternal(
@@ -2292,7 +2318,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)SurfaceBlock_FieldIndex.Size);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.Size) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)SurfaceBlock_FieldIndex.Size, out var SizeMask))
+                    {
+                        item.Size.DeepCopyIn(rhs.Size, errorMask, SizeMask);
+                    }
+                    else
                     {
                         item.Size = rhs.Size.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)SurfaceBlock_FieldIndex.Size),
@@ -2314,7 +2344,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)SurfaceBlock_FieldIndex.ENAM);
                 try
                 {
-                    if ((copyMask?.GetShouldTranslate((int)SurfaceBlock_FieldIndex.ENAM) ?? true))
+                    if (!deepCopy && copyMask.TakesPart((int)SurfaceBlock_FieldIndex.ENAM, out var ENAMMask))
+                    {
+                        item.ENAM.DeepCopyIn(rhs.ENAM, errorMask, ENAMMask);
+                    }
+                    else
                     {
                         item.ENAM = rhs.ENAM.DeepCopy(
                             copyMask: copyMask?.GetSubCrystal((int)SurfaceBlock_FieldIndex.ENAM),
@@ -2398,7 +2432,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)SurfaceBlock_FieldIndex.NAM3);
                 try
                 {
-                    if(rhs.NAM3 is {} rhsNAM3)
+                    if (!deepCopy && copyMask.TakesPart((int)SurfaceBlock_FieldIndex.NAM3, out var NAM3Mask) && item.NAM3 is {} itemNAM3)
+                    {
+                        itemNAM3.DeepCopyIn(rhs.NAM3 ?? new SurfaceBlockIntItem(), errorMask, NAM3Mask);
+                    }
+                    else if(rhs.NAM3 is {} rhsNAM3)
                     {
                         item.NAM3 = rhsNAM3.DeepCopy(
                             errorMask: errorMask,
@@ -2424,7 +2462,11 @@ namespace Mutagen.Bethesda.Starfield
                 errorMask?.PushIndex((int)SurfaceBlock_FieldIndex.NAM4);
                 try
                 {
-                    if(rhs.NAM4 is {} rhsNAM4)
+                    if (!deepCopy && copyMask.TakesPart((int)SurfaceBlock_FieldIndex.NAM4, out var NAM4Mask) && item.NAM4 is {} itemNAM4)
+                    {
+                        itemNAM4.DeepCopyIn(rhs.NAM4 ?? new SurfaceBlockFloatItem(), errorMask, NAM4Mask);
+                    }
+                    else if(rhs.NAM4 is {} rhsNAM4)
                     {
                         item.NAM4 = rhsNAM4.DeepCopy(
                             errorMask: errorMask,

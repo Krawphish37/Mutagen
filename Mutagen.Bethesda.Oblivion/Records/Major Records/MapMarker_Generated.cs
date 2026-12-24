@@ -215,7 +215,7 @@ namespace Mutagen.Bethesda.Oblivion
                     {
                         foreach (var item in this.Types.Specific)
                         {
-                            if (!eval(item.Value)) return false;
+                            if (eval(item.Value)) return true;
                         }
                     }
                 }
@@ -1068,6 +1068,7 @@ namespace Mutagen.Bethesda.Oblivion
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)MapMarker_FieldIndex.Flags) ?? true))
             {
                 item.Flags = rhs.Flags;

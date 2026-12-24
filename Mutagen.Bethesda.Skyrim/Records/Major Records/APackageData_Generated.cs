@@ -530,7 +530,7 @@ namespace Mutagen.Bethesda.Skyrim
             IAPackageDataGetter rhs,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
-            return ((APackageDataCommon)((IAPackageDataGetter)item).CommonInstance()!).GetEqualsMask(
+            return ((APackageDataCommon)((IAPackageDataGetter)item).CommonInstance()!).GetEqualsMaskByClass(
                 item: item,
                 rhs: rhs,
                 include: include);
@@ -924,6 +924,14 @@ namespace Mutagen.Bethesda.Skyrim
             yield break;
         }
         
+        public virtual APackageData.Mask<bool> GetEqualsMaskByClass(
+            IAPackageDataGetter item,
+            IAPackageDataGetter rhs,
+            EqualsMaskHelper.Include include)
+        {
+            return GetEqualsMask(item, rhs, include);
+        }
+        
         #endregion
         
     }
@@ -939,6 +947,7 @@ namespace Mutagen.Bethesda.Skyrim
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)APackageData_FieldIndex.Name) ?? true))
             {
                 item.Name = rhs.Name;

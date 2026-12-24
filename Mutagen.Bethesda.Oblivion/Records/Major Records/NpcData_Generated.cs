@@ -2203,6 +2203,7 @@ namespace Mutagen.Bethesda.Oblivion
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)NpcData_FieldIndex.Armorer) ?? true))
             {
                 item.Armorer = rhs.Armorer;

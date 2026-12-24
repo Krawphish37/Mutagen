@@ -893,6 +893,7 @@ namespace Mutagen.Bethesda.Plugins.Records
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if (ReferenceEquals(item, rhs)) return;
             if ((copyMask?.GetShouldTranslate((int)MasterReference_FieldIndex.Master) ?? true))
             {
                 item.Master = rhs.Master;
