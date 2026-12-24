@@ -185,7 +185,7 @@ public class LookAndSoundTests
         var script = mod.Scripts.AddNew();
         script.Fields.LocalVariables.Add(new LocalVariable { Data = new LocalVariableData { Index = 4 } });
         Subrecord(mod, "SCPT", "SCHR")[12].ShouldBe((byte)4);
-        script.Fields.MetadataSummary.VariableCount = 7;
+        script.Fields.MetadataSummary.LastVariableIndex = 7;
         Subrecord(mod, "SCPT", "SCHR")[12].ShouldBe((byte)7);
     }
 }
