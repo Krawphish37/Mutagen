@@ -224,3 +224,22 @@ placedObject.LinkedReferences.Add(new LinkedReferences
 ## Linked Rooms
 
 `LinkedRooms` on a room marker (Skyrim, Fallout 4, Fallout 3 and New Vegas) joins several markers into one set. One room of each set is its master, and the others join that one. The mark for it is the value 1 in `Unknown`: in Fallout3.esm each of the 105 sets has exactly one such room, in Fallout4.esm 321 of 323, in Skyrim.esm 633 of 643. Set it on one room of every set you make, since nothing else says which one it is.
+
+## Fallout 4: Objects in Combined Meshes
+
+Most cells of Fallout 4 have combined meshes ("precombines"): the shapes of many objects are baked into one mesh, and the game shows that mesh in their place.  A cell lists these objects in `CombinedMeshReferences`.  If you move such an object, or give it another base, nothing changes to the eye, because its old place and shape are in the mesh.
+
+The game goes by dates.  When a plugin holds such an object with a later date than the cell's `PreCombinedFilesTimestamp`, or without one, the combined meshes of the cell are dropped and the objects are shown.  The date is in the low two bytes of the record's `VersionControl`, and an override has the one of the record it was copied from.
+
+`InvalidateCombinedMeshes` takes the date off:
+
+```cs
+if (cell.CombinedMeshReferences?.Any(x => x.Reference.FormKey == placed.FormKey) ?? false)
+{
+    placed.InvalidateCombinedMeshes();
+}
+```
+
+The price: the game draws all objects of that cell one by one from then on, which is slower.  So only call it for a change that has to be seen.  It has no effect on an object that isn't part of a combined mesh, nor on one that another plugin added to the cell.
+
+There is one for `ILandscape`, too.  For the land no list is asked: a changed landscape without a date drops the combined meshes of its cell.
