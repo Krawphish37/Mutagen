@@ -12,9 +12,11 @@ public partial class ImageSpaceAdapter
         ModeFront = 0x0100,
         ModeBack = 0x0200,
         NoSky = 0x0400,
-        BlurRadiusBit2 = 0x0800,
+        // The radius from 0 to 7, as in the image spaces' own number (see ImageSpaceDepthOfField) and in Fallout 4, whose
+        // DoFCapture records name their radius
+        BlurRadiusBit0 = 0x0800,
         BlurRadiusBit1 = 0x1000,
-        BlurRadiusBit0 = 0x2000,
+        BlurRadiusBit2 = 0x2000,
     }
 }
 

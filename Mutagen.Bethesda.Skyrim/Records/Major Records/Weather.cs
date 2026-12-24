@@ -44,9 +44,16 @@ public partial class Weather
         Cloudy = 0x002,
         Rainy = 0x004,
         Snow = 0x008,
-        // By which weathers have it: all 19 with it have an aurora, 42 of the 160 without it; two of the 19 have no sky statics (105941:Skyrim.esm)
+        /// <summary>
+        /// The Aurora model shows at every hour, not only at night. All 19 weathers with this flag have such a model; two
+        /// of them (00105941:Skyrim.esm) have no sky statics
+        /// </summary>
         AuroraAlwaysVisible = 0x010,
-        SkyStaticsFollowsSunPosition = 0x020,
+        /// <summary>
+        /// The Aurora model follows the sun. Set on one weather only, 02006AEC:Dawnguard.esm, whose model is the eclipse
+        /// around the sun
+        /// </summary>
+        AuroraFollowsSunPosition = 0x020,
     }
 }
 

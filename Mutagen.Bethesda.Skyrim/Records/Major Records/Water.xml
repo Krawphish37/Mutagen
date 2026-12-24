@@ -3,14 +3,19 @@
   <Object name="Water" objType="Record" recordType="WATR" baseClass="SkyrimMajorRecord">
     <Fields>
       <String name="Name" recordType="FULL" translated="Normal" />
-      <List name="UnusedNoisemaps">
+      <!-- The noise textures of a water of form version 40 or before: 31 waters of Skyrim.esm have three of these and no
+           NAM2 to NAM4, and Update.esm holds all 31 saved again with the same paths in NAM2 to NAM4
+           (NoiseLayerOneTexture to NoiseLayerThreeTexture). Version 40 has waters of both kinds, and nothing in a water
+           says which it is, so they stay a list of their own -->
+      <List name="OldNoiseTextures">
         <String recordType="NNAM" />
       </List>
       <UInt8 name="Opacity" nullable="False" recordType="ANAM" />
       <Enum name="Flags" enumName="Water.Flag" byteLength="1" recordType="FNAM" />
       <ByteArray name="MNAM" recordType="MNAM" />
       <FormLink name="Material" refName="MaterialType" recordType="TNAM" />
-      <FormLink name="OpenSound" refName="SoundDescriptor" recordType="SNAM" />
+      <!-- What one hears near the water: all 36 links go to one of 4 sounds that loop -->
+      <FormLink name="Sound" refName="SoundDescriptor" recordType="SNAM" />
       <FormLink name="Spell" refName="Spell" recordType="XNAM" />
       <FormLink name="ImageSpace" refName="ImageSpace" recordType="INAM" />
       <UInt16 name="DamagePerSecond" recordType="DATA" />

@@ -26,7 +26,8 @@
           <Float name="FalloffExponent" default="1" />
           <Float name="FOV" default="90" />
           <Float name="NearClip" />
-          <Float name="FlickerPeriod" />
+          <!-- One divided by the period: 0.25 is a flicker of 4 seconds -->
+          <Float name="FlickerFrequency" />
           <Float name="FlickerIntensityAmplitude" />
           <Float name="FlickerMovementAmplitude" />
           <Float name="ShadowOffset" />

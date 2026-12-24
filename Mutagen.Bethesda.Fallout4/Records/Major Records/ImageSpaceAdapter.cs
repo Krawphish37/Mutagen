@@ -13,9 +13,11 @@ public partial class ImageSpaceAdapter
         ModeFront = 0x01,
         ModeBack = 0x02,
         NoSky = 0x04,
-        BlurRadiusBit2 = 0x08,
+        // The radius from 0 to 7: the records named DoFCapture_1_... hold 0x08, DoFCapture_3_... 0x18, DoFCapture_5_...
+        // 0x28 and DoFCapture_7_... 0x38, 30 of each
+        BlurRadiusBit0 = 0x08,
         BlurRadiusBit1 = 0x10,
-        BlurRadiusBit0 = 0x20,
+        BlurRadiusBit2 = 0x20,
     }
 
     // The counts of the two vignette lists stand behind the break: a list that is set needs its count (DNAM, VignetteRadiusCount and VignetteStrengthCount)
