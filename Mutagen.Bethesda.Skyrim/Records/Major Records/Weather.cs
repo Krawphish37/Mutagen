@@ -50,6 +50,47 @@ public partial class Weather
     }
 }
 
+/// <summary>
+/// The older form of the cloud textures and speeds: 0002E7AB:Skyrim.esm (form version 31) names the textures of layers 0
+/// to 3 in DNAM, CNAM, ANAM and BNAM and holds their speeds in ONAM, a byte each. Update.esm holds the same weather saved
+/// again (form version 44): the four paths stand in 00TX, 10TX, 20TX and 30TX, and ONAM's 26 00 00 4C became 92 7F 7F A5
+/// in RNAM, half the byte above 7F, which is standing still. The other 178 weathers of the installed plugins, all of form
+/// version 35 or later, hold today's form.
+/// </summary>
+internal static class OlderWeatherClouds
+{
+    internal const int NumLayers = 4;
+
+    /// <summary>The subrecords of the four textures, by layer</summary>
+    internal static readonly RecordType[] Textures = [RecordTypes.DNAM, RecordTypes.CNAM, RecordTypes.ANAM, RecordTypes.BNAM];
+
+    internal static bool IsOlder(ushort formVersion) => formVersion < 35;
+
+    internal static float ToSpeed(byte b) => b / 2f / 127f / 10f;
+
+    /// <summary>
+    /// ONAM's bytes, or null when the weather isn't of an older form version, has no speeds, or has some that ONAM has no
+    /// place for: a sideways or downward one, or one above layer 3
+    /// </summary>
+    internal static byte[]? SpeedsToWrite(ushort formVersion, ReadOnlySpan<float?> xSpeeds, ReadOnlySpan<float?> ySpeeds)
+    {
+        if (!IsOlder(formVersion)) return null;
+        var ret = new byte[NumLayers];
+        var any = false;
+        for (int i = 0; i < ySpeeds.Length; i++)
+        {
+            if (xSpeeds[i] != null) return null;
+            if (ySpeeds[i] is not { } speed) continue;
+            if (i >= NumLayers) return null;
+            var stored = MathF.Round(speed * 10 * 127 * 2);
+            if (!(stored >= byte.MinValue && stored <= byte.MaxValue)) return null;
+            ret[i] = (byte)stored;
+            any = true;
+        }
+        return any ? ret : null;
+    }
+}
+
 partial class WeatherBinaryCreateTranslation
 {
     public const int NumLayers = 32;
@@ -62,7 +103,8 @@ partial class WeatherBinaryCreateTranslation
 
     public static void FillCloudTexture(MutagenFrame stream, RecordType nextRecordType, IAssetLink<SkyrimTextureAssetType>?[] textures)
     {
-        int layer = nextRecordType.TypeInt - TextureIntBase;
+        int layer = Array.IndexOf(OlderWeatherClouds.Textures, nextRecordType);
+        if (layer < 0) layer = nextRecordType.TypeInt - TextureIntBase;
         if (layer > 29 || layer < 0)
         {
             throw new ArgumentException();
@@ -127,6 +169,16 @@ partial class WeatherBinaryCreateTranslation
         for (int i = 0; i < NumLayers; i++)
         {
             clouds[i].YSpeed = ConvertToSpeed(frame.ReadUInt8());
+        }
+    }
+
+    /// <summary>ONAM, the speeds of layers 0 to 3 in the older form</summary>
+    public static void FillOlderCloudYSpeeds(MutagenFrame frame, CloudLayer[] clouds)
+    {
+        var speeds = frame.ReadSubrecord().Content;
+        for (int i = 0; i < speeds.Length && i < OlderWeatherClouds.NumLayers; i++)
+        {
+            clouds[i].YSpeed = OlderWeatherClouds.ToSpeed(speeds[i]);
         }
     }
 
@@ -214,6 +266,11 @@ partial class WeatherBinaryCreateTranslation
                 contentLength: contentLength,
                 translationParams: translationParams);
         }
+        if (nextRecordType == RecordTypes.ONAM)
+        {
+            WeatherBinaryCreateTranslation.FillOlderCloudYSpeeds(frame, item.Clouds);
+            return default(int?);
+        }
         WeatherBinaryCreateTranslation.FillCloudTexture(frame, nextRecordType, item.CloudTextures);
         return default(int?);
     }
@@ -233,7 +290,10 @@ partial class WeatherBinaryWriteTranslation
         for (int i = 0; i < cloudTex.Count; i++)
         {
             if (cloudTex[i] is not {} tex) continue;
-            using (HeaderExport.Subrecord(writer, new RecordType(WeatherBinaryCreateTranslation.TextureIntBase + i)))
+            var type = i < OlderWeatherClouds.NumLayers && OlderWeatherClouds.IsOlder(item.FormVersion)
+                ? OlderWeatherClouds.Textures[i]
+                : new RecordType(WeatherBinaryCreateTranslation.TextureIntBase + i);
+            using (HeaderExport.Subrecord(writer, type))
             {
                 writer.Write(tex.GivenPath, StringBinaryType.NullTerminate, writer.MetaData.Encodings.NonTranslated);
             }
@@ -276,7 +336,14 @@ partial class WeatherBinaryWriteTranslation
             colors[cloud.Index] = cloud.Item.Colors;
         }
 
-        if (HasAny(ySpeeds)
+        if (OlderWeatherClouds.SpeedsToWrite(version, xSpeeds, ySpeeds) is { } olderSpeeds)
+        {
+            using (HeaderExport.Subrecord(writer, RecordTypes.ONAM))
+            {
+                writer.Write(olderSpeeds);
+            }
+        }
+        else if (HasAny(ySpeeds)
             || HasAny(xSpeeds))
         {
             // Write YSpeeds
@@ -506,6 +573,13 @@ partial class WeatherBinaryOverlay
                 recordParseCount: null,
                 lastParsed: lastParsed,
                 translationParams: translationParams);
+        }
+        if (type == RecordTypes.ONAM)
+        {
+            WeatherBinaryCreateTranslation.FillOlderCloudYSpeeds(
+                new MutagenFrame(new MutagenInterfaceReadStream(stream, _package.MetaData)),
+                _clouds);
+            return default(int?);
         }
         WeatherBinaryCreateTranslation.FillCloudTexture(
             new MutagenFrame(new MutagenInterfaceReadStream(stream, _package.MetaData)),

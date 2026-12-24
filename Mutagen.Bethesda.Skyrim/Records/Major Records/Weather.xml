@@ -6,14 +6,11 @@
         <AssetLink nullable="True" assetType="SkyrimTexture" />
       </Array>
       <CustomLogic name="CloudTexturesParse" isUntypedRecordType="true" />
-      <ByteArray name="DNAM" recordType="DNAM" />
-      <ByteArray name="CNAM" recordType="CNAM" />
-      <ByteArray name="ANAM" recordType="ANAM" />
-      <ByteArray name="BNAM" recordType="BNAM" />
+      <!-- Older weathers name the textures of layers 0 to 3 in DNAM, CNAM, ANAM and BNAM, and hold the speeds of these
+           layers in ONAM, right before RNAM: read by the record fallback, written with CloudTextures and Clouds -->
       <ByteArray name="LNAM" recordType="LNAM" />
       <FormLink name="Precipitation" refName="ShaderParticleGeometry" recordType="MNAM" />
       <FormLink name="VisualEffect" refName="VisualEffect" recordType="NNAM" nullable="False" />
-      <ByteArray name="ONAM" recordType="ONAM" />
       <Array name="Clouds" fixedSize="32" binary="Custom" recordType="RNAM" nullable="False">
         <RefDirect refName="CloudLayer" />
       </Array>
