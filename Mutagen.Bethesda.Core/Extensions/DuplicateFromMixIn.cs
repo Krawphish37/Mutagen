@@ -167,7 +167,8 @@ public static class DuplicateFromMixIn
             if (group == null || !group.RecordCache.ContainsKey(formKey)) continue;
             // By the group's own record type, which the record's class can derive from
             modToDuplicateInto.Remove(formKey, group.ContainedRecordType);
-            group.DuplicateInAsNewUntypedRecord(rec, newFormKey);
+            // What is nested in it follows below, by the same mapping
+            group.AddUntyped(rec.Duplicate(newFormKey));
         }
 
         // Nested records get their new FormKey where they are, as in ModCompactor: so they stay in their parent, and keep what is nested in them

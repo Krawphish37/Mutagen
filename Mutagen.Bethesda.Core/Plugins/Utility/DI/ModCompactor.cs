@@ -229,6 +229,8 @@ public class ModCompactor : IModCompactor
                 continue;
             }
             mod.Remove(rec.Record);
+            // What is nested in it has its new FormKeys already
+            using var _ = NestedRecordDuplication.KeepFormKeys();
             var dup = rec.DuplicateIntoAsNewRecord(mod, remapped[rec.Record.FormKey]);
             // The original is handed back if it could not be removed
             if (!ReferenceEquals(dup, rec.Record))

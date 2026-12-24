@@ -29,7 +29,7 @@ Duplicating a record creates a new record with a new FormKey while copying all t
 - **Override**: Preserves the original FormKey → Modifies an existing record
 
 #### DuplicateInAsNewRecord
-For simple, non-nested records, use the `DuplicateInAsNewRecord` convenience method:
+Use the `DuplicateInAsNewRecord` convenience method:
 
 === "Claim Next FormID"
     ``` { .cs hl_lines=4 }
@@ -59,8 +59,10 @@ For simple, non-nested records, use the `DuplicateInAsNewRecord` convenience met
 
         [:octicons-arrow-right-24: FormID Allocation](FormKey-Allocation-and-Persistence.md#keep-editorids-unique)
 
+Records nested in the duplicated one (the responses of a dialog topic, the topics of a Fallout 4 quest, the cells of a worldspace) get new FormKeys, too, and the links among them and to the original go to the copies.  A worldspace can use up a lot of FormIDs that way.
+
 #### Duplicate + Add Pattern
-For complex nested records or when you need more control, use the `Duplicate()` method followed by `Add()`:
+When you need more control, use the `Duplicate()` method followed by `Add()`.  It gives the new FormKey to the record alone: what is nested in it keeps the FormKeys it has.
 
 ```csharp
 INpcGetter sourceNpc = ...;

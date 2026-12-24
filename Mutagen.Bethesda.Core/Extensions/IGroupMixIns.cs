@@ -116,7 +116,9 @@ public static class IGroupMixIns
     }
 
     /// <summary>
-    /// Duplicates a given record (giving it a new FormID) adding it to the group and returning it.
+    /// Duplicates a given record (giving it a new FormID) adding it to the group and returning it.<br />
+    /// The records nested in it (the lines of a topic, the topics of a quest, the cells of a worldspace) get new FormIDs too, and the links
+    /// among them and to the record follow.
     /// </summary>
     /// <param name="group">Group to add to</param>
     /// <param name="source">Source record to duplicate</param>
@@ -129,7 +131,9 @@ public static class IGroupMixIns
     }
 
     /// <summary>
-    /// Duplicates a given record (giving it a new FormID) adding it to the group and returning it.
+    /// Duplicates a given record (giving it a new FormID) adding it to the group and returning it.<br />
+    /// The records nested in it (the lines of a topic, the topics of a quest, the cells of a worldspace) get new FormIDs too, and the links
+    /// among them and to the record follow.
     /// </summary>
     /// <param name="group">Group to add to</param>
     /// <param name="source">Source record to duplicate</param>
@@ -139,6 +143,7 @@ public static class IGroupMixIns
         try
         {
             var newRec = source.Duplicate(group.SourceMod.GetNextFormKey());
+            NestedRecordDuplication.RenewFormKeys(group.SourceMod, newRec, source.FormKey);
             group.AddUntyped(newRec);
             return newRec;
         }
@@ -150,7 +155,9 @@ public static class IGroupMixIns
     }
 
     /// <summary>
-    /// Duplicates a given record (giving it a new FormID) adding it to the group and returning it.
+    /// Duplicates a given record (giving it a new FormID) adding it to the group and returning it.<br />
+    /// The records nested in it (the lines of a topic, the topics of a quest, the cells of a worldspace) get new FormIDs too, and the links
+    /// among them and to the record follow.
     /// </summary>
     /// <param name="group">Group to add to</param>
     /// <param name="source">Source record to duplicate</param>
@@ -163,6 +170,7 @@ public static class IGroupMixIns
         try
         {
             var newRec = (source.Duplicate(group.SourceMod.GetNextFormKey()) as TMajor)!;
+            NestedRecordDuplication.RenewFormKeys(group.SourceMod, newRec, source.FormKey);
             group.Add(newRec);
             return newRec;
         }
@@ -174,7 +182,9 @@ public static class IGroupMixIns
     }
 
     /// <summary>
-    /// Duplicates a given record (giving it a new FormID) adding it to the group and returning it.
+    /// Duplicates a given record (giving it a new FormID) adding it to the group and returning it.<br />
+    /// The records nested in it (the lines of a topic, the topics of a quest, the cells of a worldspace) get new FormIDs too, and the links
+    /// among them and to the record follow.
     /// </summary>
     /// <param name="group">Group to add to</param>
     /// <param name="source">Source record to duplicate</param>
@@ -189,7 +199,9 @@ public static class IGroupMixIns
     }
 
     /// <summary>
-    /// Duplicates a given record (giving it a new FormID) adding it to the group and returning it.
+    /// Duplicates a given record (giving it a new FormID) adding it to the group and returning it.<br />
+    /// The records nested in it (the lines of a topic, the topics of a quest, the cells of a worldspace) get new FormIDs too, and the links
+    /// among them and to the record follow.
     /// </summary>
     /// <param name="group">Group to add to</param>
     /// <param name="source">Source record to duplicate</param>
@@ -203,7 +215,9 @@ public static class IGroupMixIns
     }
 
     /// <summary>
-    /// Duplicates a given record (giving it a new FormID) adding it to the group and returning it.
+    /// Duplicates a given record (giving it a new FormID) adding it to the group and returning it.<br />
+    /// The records nested in it (the lines of a topic, the topics of a quest, the cells of a worldspace) get new FormIDs too, and the links
+    /// among them and to the record follow.
     /// </summary>
     /// <param name="group">Group to add to</param>
     /// <param name="source">Source record to duplicate</param>
@@ -226,6 +240,7 @@ public static class IGroupMixIns
             {
                 dup.EditorID = edid;
             }
+            NestedRecordDuplication.RenewFormKeys(group.SourceMod, newRec, source.FormKey);
             group.Add(newRec);
             return newRec;
         }
@@ -237,7 +252,9 @@ public static class IGroupMixIns
     }
 
     /// <summary>
-    /// Duplicates a given record (giving it a new FormID) adding it to the group and returning it.
+    /// Duplicates a given record (giving it a new FormID) adding it to the group and returning it.<br />
+    /// The records nested in it (the lines of a topic, the topics of a quest, the cells of a worldspace) get new FormIDs too, and the links
+    /// among them and to the record follow.
     /// </summary>
     /// <param name="group">Group to add to</param>
     /// <param name="source">Source record to duplicate</param>
@@ -252,7 +269,9 @@ public static class IGroupMixIns
     }
 
     /// <summary>
-    /// Duplicates a given record (giving it a new FormID) adding it to the group and returning it.
+    /// Duplicates a given record (giving it a new FormID) adding it to the group and returning it.<br />
+    /// The records nested in it (the lines of a topic, the topics of a quest, the cells of a worldspace) get new FormIDs too, and the links
+    /// among them and to the record follow.
     /// </summary>
     /// <param name="group">Group to add to</param>
     /// <param name="source">Source record to duplicate</param>
@@ -268,6 +287,7 @@ public static class IGroupMixIns
             {
                 newRec.EditorID = edid;
             }
+            NestedRecordDuplication.RenewFormKeys(group.SourceMod, newRec, source.FormKey);
             group.AddUntyped(newRec);
             return newRec;
         }
@@ -279,7 +299,9 @@ public static class IGroupMixIns
     }
 
     /// <summary>
-    /// Duplicates a given record (giving it a new FormID) adding it to the group and returning it.
+    /// Duplicates a given record (giving it a new FormID) adding it to the group and returning it.<br />
+    /// The records nested in it (the lines of a topic, the topics of a quest, the cells of a worldspace) get new FormIDs too, and the links
+    /// among them and to the record follow.
     /// </summary>
     /// <param name="group">Group to add to</param>
     /// <param name="source">Source record to duplicate</param>
