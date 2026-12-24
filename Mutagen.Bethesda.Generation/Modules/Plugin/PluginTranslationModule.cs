@@ -1569,13 +1569,18 @@ public class PluginTranslationModule : BinaryTranslationModule
                     && subField.Field.GetFieldData().Binary == BinaryGenerationType.Normal
                     && subField.Field is not ByteArrayType)
                 {
+                    // A field that the record's form version doesn't have ends nothing: the break behind it may be the end
+                    // (MOVT of version 105 with its first 15 decimals: the two old ones behind them aren't expected)
+                    var held = subField.Field.GetFieldData().HasVersioning
+                        ? $"{VersioningModule.GetVersionIfCheck(subField.Field.GetFieldData(), "frame.MetaData.FormVersion!.Value")} && "
+                        : null;
                     if (subField.Field is LoquiType)
                     {
-                        sb.AppendLine($"if (dataFrame.Complete) return null;");
+                        sb.AppendLine($"if ({held}dataFrame.Complete) return null;");
                     }
                     else
                     {
-                        sb.AppendLine($"if (dataFrame.Remaining < {expLen}) return null;");
+                        sb.AppendLine($"if ({held}dataFrame.Remaining < {expLen}) return null;");
                     }
                 }
                 await GenerateFillSnippet(obj, sb, subField.Field, subGenerator, "dataFrame");
