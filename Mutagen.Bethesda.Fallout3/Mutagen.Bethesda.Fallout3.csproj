@@ -788,6 +788,9 @@
     <Compile Include="Records\Major Records\NavigationMeshInfoMap_Generated.cs">
       <DependentUpon>NavigationMeshInfoMap.xml</DependentUpon>
     </Compile>
+    <Compile Include="Records\Major Records\NavigationMeshInfoMap.cs">
+      <DependentUpon>NavigationMeshInfoMap.xml</DependentUpon>
+    </Compile>
     <Compile Include="Records\Major Records\NavigationMeshInfo.cs">
       <DependentUpon>NavigationMeshInfoMap.xml</DependentUpon>
     </Compile>

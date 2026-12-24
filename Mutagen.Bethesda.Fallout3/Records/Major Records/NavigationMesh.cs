@@ -1,4 +1,5 @@
 using Mutagen.Bethesda.Fallout3.Internals;
+using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
@@ -14,6 +15,17 @@ public partial class NavigationMesh
     public enum MajorFlag : uint
     {
         AutoGen = 0x0400_0000,
+    }
+
+    /// <summary>The layout this library reads and writes: NVER on all 14,872 installed navmeshes with a geometry, and on all maps</summary>
+    internal const uint CurrentVersion = 11;
+
+    partial void CustomCtor()
+    {
+        // Without NVER the game takes a navmesh for version 1: 20 bytes of DATA and links of 46 bytes, where 24 and 10 are written.
+        // Only for a new one: while one is being read it has no FormKey yet, and the deleted ones of BrokenSteel.esm and ThePitt.esm
+        // hold nothing at all. A copy takes what its source holds
+        if (!FormKey.IsNull) Version = CurrentVersion;
     }
 }
 
@@ -38,12 +50,15 @@ partial class NavigationMeshBinaryWriteTranslation
     /// </summary>
     public static partial void WriteBinaryDataCustom(MutagenWriter writer, INavigationMeshGetter item)
     {
-        if (item.Data is not { } data) return;
+        // A navmesh without lists may lack DATA. With them it is needed: without the counts the game has no room for the lists.
+        // Without a cell it takes the one whose group the navmesh stands in
+        var data = item.Data;
+        if (data == null && item.Vertices == null && item.Triangles == null && item.CoverTriangles == null && item.DoorLinks == null && item.EdgeLinks == null) return;
         using (HeaderExport.Subrecord(writer, RecordTypes.DATA))
         {
-            FormLinkBinaryTranslation.Instance.Write(writer, data.Cell);
+            FormLinkBinaryTranslation.Instance.Write(writer, data?.Cell ?? FormLink<ICellGetter>.Null);
             writer.Write((uint)(item.Vertices?.Count ?? 0));
-            writer.Write((uint)(item.Triangles?.Count ?? 0) | (data.TriangleCount & ~(BadNavmesh - 1)));
+            writer.Write((uint)(item.Triangles?.Count ?? 0) | ((data?.TriangleCount ?? 0) & ~(BadNavmesh - 1)));
             writer.Write((uint)(item.EdgeLinks?.Count ?? 0));
             writer.Write((uint)(item.CoverTriangles?.Count ?? 0));
             writer.Write((uint)(item.DoorLinks?.Count ?? 0));
