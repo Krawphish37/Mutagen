@@ -141,7 +141,9 @@
   </Object>
   <Object name="WaterVelocity" objType="Subrecord" recordType="XWCU">
     <Fields>
-      <P3Float name="Offset" />
+      <!-- The speed of the current, as in the water types: 101 of 202 have the very values of one, 61 of them those of
+           RiverWaterFlowBlend (017451:Skyrim.esm) -->
+      <P3Float name="LinearVelocity" />
       <Int32 name="Unknown" />
       <P3Float name="Angle" />
       <ByteArray name="Unknown2" byteLength="20" nullable="False" />

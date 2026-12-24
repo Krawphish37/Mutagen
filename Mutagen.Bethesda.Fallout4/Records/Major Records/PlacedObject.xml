@@ -166,7 +166,8 @@
   </Object>
   <Object name="WaterVelocity" objType="Subrecord" recordType="XWCU">
     <Fields>
-      <P3Float name="Offset" />
+      <!-- The speed of the current, as in the water types: 90 of 356 have the very values of one (0E2547:Fallout4.esm) -->
+      <P3Float name="LinearVelocity" />
       <Int32 name="Unknown" />
       <P3Float name="Angle" />
       <ByteArray name="Unknown2" byteLength="20" nullable="False" />

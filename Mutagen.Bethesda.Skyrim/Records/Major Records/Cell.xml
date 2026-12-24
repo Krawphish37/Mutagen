@@ -101,7 +101,7 @@
   </Object>
   <Object name="CellWaterVelocity" objType="Subrecord" recordType="XWCU">
     <Fields>
-      <P3Float name="Offset" />
+      <P3Float name="LinearVelocity" />
       <Int32 name="Unknown" />
       <P3Float name="Angle" />
       <ByteArray name="Unknown2" nullable="False" />
