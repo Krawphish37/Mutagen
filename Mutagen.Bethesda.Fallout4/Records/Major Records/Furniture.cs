@@ -357,7 +357,7 @@ partial class FurnitureBinaryOverlay
         {
             while (this._markers.Count <= index)
             {
-                this._markers.Add(new FurnitureMarkerParameters());
+                this._markers.Add(FurnitureMarkerParameters.Blank());
             }
             marker = this._markers[^1];
         }
