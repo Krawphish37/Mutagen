@@ -1,3 +1,4 @@
+using Mutagen.Bethesda.Binary;
 using Mutagen.Bethesda.Oblivion.Internals;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
@@ -15,33 +16,92 @@ public partial class Water
     }
 }
 
+public partial class WaterData
+{
+    // The displacement's first three values are in the form of 86 bytes too, which ends in front of Break3
+    partial void VersioningPassedByHand(ref VersioningBreaks passed)
+    {
+        if (DisplacementSimulatorForce != 0 || DisplacementSimulatorVelocity != 0 || DisplacementSimulatorFalloff != 0)
+        {
+            passed |= VersioningBreaks.Break0 | VersioningBreaks.Break1 | VersioningBreaks.Break2;
+        }
+    }
+}
+
 // The data ends early in older records (2, 42, 62 or 86 bytes), and its last 2 bytes are the damage in every length
 partial class WaterDataBinaryCreateTranslation
 {
     private static void Last(MutagenFrame frame, IWaterData item)
     {
-        if (frame.Remaining == 2) item.Damage = frame.ReadUInt16();
+        if (frame.Remaining != 2) return;
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Damage");
+        item.Damage = frame.ReadUInt16();
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
     }
 
-    public static partial void FillBinaryOddExtraBytesCustom(MutagenFrame frame, IWaterData item) => Last(frame, item);
+    // What the form of 86 bytes and the one of 42 have in the place of the later forms' values: 12 bytes, and the damage
+    private const int OldFormLength = 14;
 
-    public static partial void FillBinaryBloodCustomLogicCustom(MutagenFrame frame, IWaterData item) => Last(frame, item);
+    // 86 bytes: behind the rain's force, velocity and falloff those of the displacement, 0.4, 0.6 and 0.985 on both there are (0BE52F and
+    // 06DEC7:Oblivion.esm), as in most of the 102 bytes. There is no dampener and no starting size
+    public static partial void FillBinaryOddExtraBytesCustom(MutagenFrame frame, IWaterData item)
+    {
+        if (frame.Remaining != OldFormLength) return;
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DisplacementSimulatorForce");
+        item.DisplacementSimulatorForce = frame.ReadFloat();
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DisplacementSimulatorVelocity");
+        item.DisplacementSimulatorVelocity = frame.ReadFloat();
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "DisplacementSimulatorFalloff");
+        item.DisplacementSimulatorFalloff = frame.ReadFloat();
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+        Last(frame, item);
+    }
+
+    // 42 bytes: two whole numbers and a color (090DDC and 03AFD4:Oblivion.esm)
+    public static partial void FillBinaryBloodCustomLogicCustom(MutagenFrame frame, IWaterData item)
+    {
+        if (frame.Remaining != OldFormLength) return;
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown2");
+        item.Unknown2 = frame.ReadInt32();
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Unknown3");
+        item.Unknown3 = frame.ReadInt32();
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "UnknownColor");
+        item.UnknownColor = frame.ReadColor(ColorBinaryType.Alpha);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+        Last(frame, item);
+    }
 
     public static partial void FillBinaryOilCustomLogicCustom(MutagenFrame frame, IWaterData item) => Last(frame, item);
 }
 
 partial class WaterDataBinaryWriteTranslation
 {
-    private static void Last(MutagenWriter writer, IWaterDataGetter item, WaterData.VersioningBreaks end)
+    public static partial void WriteBinaryBloodCustomLogicCustom(MutagenWriter writer, IWaterDataGetter item)
     {
-        if (item.Versioning.HasFlag(end)) writer.Write(item.Damage);
+        if (!item.Versioning.HasFlag(WaterData.VersioningBreaks.Break1)) return;
+        writer.Write(item.Unknown2);
+        writer.Write(item.Unknown3);
+        writer.Write(item.UnknownColor, ColorBinaryType.Alpha);
+        writer.Write(item.Damage);
     }
 
-    public static partial void WriteBinaryBloodCustomLogicCustom(MutagenWriter writer, IWaterDataGetter item) => Last(writer, item, WaterData.VersioningBreaks.Break1);
+    public static partial void WriteBinaryOilCustomLogicCustom(MutagenWriter writer, IWaterDataGetter item)
+    {
+        if (item.Versioning.HasFlag(WaterData.VersioningBreaks.Break2)) writer.Write(item.Damage);
+    }
 
-    public static partial void WriteBinaryOilCustomLogicCustom(MutagenWriter writer, IWaterDataGetter item) => Last(writer, item, WaterData.VersioningBreaks.Break2);
-
-    public static partial void WriteBinaryOddExtraBytesCustom(MutagenWriter writer, IWaterDataGetter item) => Last(writer, item, WaterData.VersioningBreaks.Break3);
+    public static partial void WriteBinaryOddExtraBytesCustom(MutagenWriter writer, IWaterDataGetter item)
+    {
+        if (!item.Versioning.HasFlag(WaterData.VersioningBreaks.Break3)) return;
+        writer.Write(item.DisplacementSimulatorForce);
+        writer.Write(item.DisplacementSimulatorVelocity);
+        writer.Write(item.DisplacementSimulatorFalloff);
+        writer.Write(item.Damage);
+    }
 }
 
 partial class WaterBinaryCreateTranslation
