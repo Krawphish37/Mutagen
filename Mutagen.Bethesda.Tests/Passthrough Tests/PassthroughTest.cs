@@ -669,6 +669,8 @@ public abstract class PassthroughTest
             .NoNextFormIDProcessing()
             .NoFormIDUniquenessCheck()
             .NoFormIDCompactnessCheck()
+            .WithOverriddenFormsOption(OverriddenFormsOption.NoCheck)
+            .WithTransientTypesOption(TransientTypesOption.NoCheck)
             .SingleThread();
     }
 
