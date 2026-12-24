@@ -122,4 +122,15 @@ internal static class CellPreCombinedExt
 		cell.PreVisFilesTimestamp = null;
 		cell.InPreVisFileOf.Clear();
 	}
+
+	/// <summary>
+	/// Takes objects that got a new FormID from the list of those that the cell's visibility file knows. The file names them by the old one:
+	/// Vis\DLCCoast.esm\00000B1B.uvd holds the FormIDs of all 68 objects that its nine cells list. By its code the game leaves it to the file whether a listed
+	/// object is seen, and would never draw one that the file doesn't name. Without its entry it is drawn by itself, and the file still serves the others
+	/// </summary>
+	internal static void LeavePreVisReferences(this ICell cell, IReadOnlySet<FormKey> formKeys)
+	{
+		if (cell.PreVisReferences is not { } references) return;
+		if (references.RemoveAll(x => formKeys.Contains(x.FormKey)) > 0 && references.Count == 0) cell.PreVisReferences = null;
+	}
 }

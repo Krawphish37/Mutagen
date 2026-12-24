@@ -30,6 +30,8 @@ public partial class Fallout4Mod : AMod
             if (formKeys.Contains(cell.FormKey)) cell.LeavePreCombinedFiles();
             // Its visibility file is the one of a cell that has another number now
             else if (formKeys.Contains(cell.InPreVisFileOf.FormKey)) cell.LeavePreVisFile();
+            // Its visibility file still fits, but for the objects that have another number now
+            else cell.LeavePreVisReferences(formKeys);
         }
     }
 
