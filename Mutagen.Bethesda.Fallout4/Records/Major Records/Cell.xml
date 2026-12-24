@@ -62,7 +62,9 @@
       <FormLink name="Music" refName="MusicType" recordType="XCMO" />
       <FormLink name="ImageSpace" refName="ImageSpace" recordType="XCIM" />
       <FormLink name="GodRays" refName="GodRays" recordType="XGDR" />
-      <List name="PhysicsReferences" recordType="XPRI">
+      <!-- The cell's objects that its visibility file knows: of 1,224 in the cells of 13 files of DLCCoast.esm (Vis\DLCCoast.esm\00000B1B.uvd and others) the
+           file names 1,221, but only 37 of the 25,399 in combined meshes and 3 of the 5,021 others -->
+      <List name="PreVisReferences" recordType="XPRI">
         <FormLink>
           <Interface>IPlacedThing</Interface>
         </FormLink>
