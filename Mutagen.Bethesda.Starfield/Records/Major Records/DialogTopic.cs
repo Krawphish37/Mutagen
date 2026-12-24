@@ -13,7 +13,7 @@ using Noggog;
 
 namespace Mutagen.Bethesda.Starfield;
 
-public partial class DialogTopic
+public partial class DialogTopic : IPartialFormTarget
 {
     [Flags]
     public enum MajorFlag

@@ -8,12 +8,13 @@ using Mutagen.Bethesda.Plugins.Binary.Translations;
 using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Plugins.Internals;
 using Mutagen.Bethesda.Plugins.Meta;
+using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Starfield.Internals;
 using Noggog;
 
 namespace Mutagen.Bethesda.Starfield;
 
-public partial class Cell
+public partial class Cell : IPartialFormTarget
 {
     [Flags]
     public enum MajorFlag

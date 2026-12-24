@@ -78,4 +78,21 @@ var cell = cellLink.ResolveAll(linkCache)
     .First(c => !c.IsPartialForm());
 ```
 
-`MergeOnto` lays the fields that a partial form holds over an earlier version. What it gives shows what the files say. It isn't the record the game has, and **shouldn't be written to a plugin**: the Creation Kit writes zeros into partial cells, so an interior cell merged this way stops being one.
+An override of a placed object, a cell of a world or a dialogue line, made through its [context](../linkcache/ModContexts.md), takes that version of its parents along by itself.
+
+`MergeOnto` lays a partial form over the version before it. In Fallout 4 and Starfield it goes by the table: a cell, topic or quest comes out as the version before had it, whatever the partial form holds (the Creation Kit writes zeros into partial cells), a worldspace with wider bounds, a location with the lists added up. For a record with several partial forms after one another, start at the version that is whole and merge them one by one, in load order:
+
+``` cs
+var versions = locationLink.ResolveAll(linkCache).ToList();
+var whole = versions.FindIndex(x => !x.IsPartialForm());
+ILocationGetter location = versions[whole];
+for (int i = whole - 1; i >= 0; i--)
+{
+    location = (ILocationGetter)versions[i].MergeOnto(location);
+}
+```
+
+Of Skyrim's cells the code isn't known. There `MergeOnto` lays every field the partial form holds over the version before.
+
+!!! info "Locations add up over full overrides, too"
+    The games also add the special references and unique NPCs of an ordinary override of a location to those they have already. The winning record alone shows fewer than the game has.

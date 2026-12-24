@@ -751,8 +751,8 @@ public class MajorRecordContextEnumerationModule : GenerationModule
                         }
                         args.Add($"modKey: {(obj.GetObjectType() == ObjectType.Mod ? "obj.ModKey" : "modKey")}");
                         args.Add($"parent: {(obj.GetObjectType() == ObjectType.Mod ? "null" : "curContext")}");
-                        args.Add($"getOrAddAsOverride: (m, r) => m.{field.Name}.GetOrAddAsOverride(linkCache.Resolve<{groupTargetGetter}>(r.FormKey))");
-                        args.Add($"duplicateInto: (m, r, e, f) => m.{field.Name}.DuplicateInAsNewRecord(linkCache.Resolve<{groupTargetGetter}>(r.FormKey), e, f)");
+                        args.Add($"getOrAddAsOverride: (m, r) => m.{field.Name}.GetOrAddAsOverride(linkCache.ResolveWhole<{groupTargetGetter}>(r.FormKey))");
+                        args.Add($"duplicateInto: (m, r, e, f) => m.{field.Name}.DuplicateInAsNewRecord(linkCache.ResolveWhole<{groupTargetGetter}>(r.FormKey), e, f)");
                     }
                     using (fieldGen.CurlyBrace())
                     {
@@ -804,7 +804,7 @@ public class MajorRecordContextEnumerationModule : GenerationModule
                         subFg.AppendLine($"getOrAddAsOverride: (m, r) =>");
                         using (subFg.CurlyBrace())
                         {
-                            subFg.AppendLine($"var baseRec = getOrAddAsOverride(m, linkCache.Resolve<{obj.Interface(getter: true)}>(obj.FormKey));");
+                            subFg.AppendLine($"var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<{obj.Interface(getter: true)}>(obj.FormKey));");
                             subFg.AppendLine($"if (baseRec.{loqui.Name} != null) return baseRec.{loqui.Name};");
                             subFg.AppendLine($"var copy = r.DeepCopy(ModContextExt.{loqui.TargetObjectGeneration.Name}CopyMask);");
                             subFg.AppendLine($"baseRec.{loqui.Name} = copy;");
@@ -819,7 +819,7 @@ public class MajorRecordContextEnumerationModule : GenerationModule
                         subFg.AppendLine($"duplicateInto: (m, r, e, f) =>");
                         using (subFg.CurlyBrace())
                         {
-                            subFg.AppendLine($"var baseRec = getOrAddAsOverride(m, linkCache.Resolve<{obj.Interface(getter: true)}>(obj.FormKey));");
+                            subFg.AppendLine($"var baseRec = getOrAddAsOverride(m, linkCache.ResolveWhole<{obj.Interface(getter: true)}>(obj.FormKey));");
                             subFg.AppendLine($"var dupRec = r.Duplicate(f ?? m.GetNextFormKey(e), ModContextExt.{loqui.TargetObjectGeneration.Name}CopyMask);");
                             subFg.AppendLine($"baseRec.{loqui.Name} = dupRec;");
                             subFg.AppendLine($"return dupRec;");
@@ -932,7 +932,7 @@ public class MajorRecordContextEnumerationModule : GenerationModule
                                             subFg.AppendLine($"getOrAddAsOverride: (m, r) =>");
                                             using (subFg.CurlyBrace())
                                             {
-                                                subFg.AppendLine($"var parent = getOrAddAsOverride(m, linkCache.Resolve<{obj.Interface(getter: true)}>(obj.FormKey));");
+                                                subFg.AppendLine($"var parent = getOrAddAsOverride(m, linkCache.ResolveWhole<{obj.Interface(getter: true)}>(obj.FormKey));");
                                                 subFg.AppendLine($"var ret = parent.{cont.Name}.FirstOrDefault(x => x.FormKey == r.FormKey);");
                                                 subFg.AppendLine("if (ret != null) return ret;");
                                                 subFg.AppendLine($"ret = ({contLoqui.TypeName()})(({contLoqui.Interface(getter: true)})r).DeepCopy({copyMask});");
@@ -949,7 +949,7 @@ public class MajorRecordContextEnumerationModule : GenerationModule
                                             using (subFg.CurlyBrace())
                                             {
                                                 subFg.AppendLine($"var dup = ({contLoqui.TypeName()})(({contLoqui.Interface(getter: true)})r).Duplicate(f ?? m.GetNextFormKey(e){(copyMask == null ? null : $", {copyMask}")});");
-                                                subFg.AppendLine($"getOrAddAsOverride(m, linkCache.Resolve<{obj.Interface(getter: true)}>(obj.FormKey)).{cont.Name}.Add(dup);");
+                                                subFg.AppendLine($"getOrAddAsOverride(m, linkCache.ResolveWhole<{obj.Interface(getter: true)}>(obj.FormKey)).{cont.Name}.Add(dup);");
                                                 subFg.AppendLine($"return dup;");
                                             }
                                         });

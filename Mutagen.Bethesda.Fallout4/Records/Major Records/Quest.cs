@@ -14,7 +14,7 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace Mutagen.Bethesda.Fallout4;
 
-partial class Quest
+partial class Quest : IPartialFormTarget
 {
     [Flags]
     public enum MajorFlag

@@ -7,12 +7,13 @@ using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
 using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Plugins.Meta;
+using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Starfield.Internals;
 using Noggog;
 
 namespace Mutagen.Bethesda.Starfield;
 
-partial class Worldspace
+partial class Worldspace : IPartialFormTaker
 {
     [Flags]
     public enum MajorFlag
@@ -31,6 +32,29 @@ partial class Worldspace
         NoSky = 0x20,
         FixedDimensions = 0x40,
         NoGrass = 0x80,
+    }
+}
+
+partial class Worldspace
+{
+    // By the game's code a partial form's NAM0 and NAM9 can only make the area larger, and nothing else of it is read:
+    // 0316B4:SFBGS00D.esm goes from -2, -2 to 3, 3 in SFBGS00D.esm to -5, -3 to 4, 5 in SFBGS050.esm
+    IReadOnlyCollection<int> IPartialFormTaker.TakePartialForm(IMajorRecordGetter partialForm, IReadOnlyCollection<int> held)
+    {
+        var from = (IWorldspaceGetter)partialForm;
+        var taken = new[] { (int)Worldspace_FieldIndex.ObjectBoundsMin, (int)Worldspace_FieldIndex.ObjectBoundsMax }.Where(held.Contains).ToArray();
+        foreach (var field in taken)
+        {
+            if (field == (int)Worldspace_FieldIndex.ObjectBoundsMin)
+            {
+                ObjectBoundsMin = new P2Float(Math.Min(ObjectBoundsMin.X, from.ObjectBoundsMin.X), Math.Min(ObjectBoundsMin.Y, from.ObjectBoundsMin.Y));
+            }
+            else
+            {
+                ObjectBoundsMax = new P2Float(Math.Max(ObjectBoundsMax.X, from.ObjectBoundsMax.X), Math.Max(ObjectBoundsMax.Y, from.ObjectBoundsMax.Y));
+            }
+        }
+        return taken;
     }
 }
 

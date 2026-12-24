@@ -6,12 +6,13 @@ using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
 using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Plugins.Meta;
+using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Plugins.Records.Internals;
 using Noggog;
 
 namespace Mutagen.Bethesda.Fallout4;
 
-partial class Worldspace
+partial class Worldspace : IPartialFormTaker
 {
     [Flags]
     public enum MajorFlag
@@ -30,6 +31,28 @@ partial class Worldspace
         NoSky = 0x20,
         FixedDimensions = 0x40,
         NoGrass = 0x80,
+    }
+}
+
+partial class Worldspace
+{
+    // By the game's code a partial form's NAM0 and NAM9 can only make the area larger, and nothing else of it is read
+    IReadOnlyCollection<int> IPartialFormTaker.TakePartialForm(IMajorRecordGetter partialForm, IReadOnlyCollection<int> held)
+    {
+        var from = (IWorldspaceGetter)partialForm;
+        var taken = new[] { (int)Worldspace_FieldIndex.ObjectBoundsMin, (int)Worldspace_FieldIndex.ObjectBoundsMax }.Where(held.Contains).ToArray();
+        foreach (var field in taken)
+        {
+            if (field == (int)Worldspace_FieldIndex.ObjectBoundsMin && from.ObjectBoundsMin is { } min)
+            {
+                ObjectBoundsMin = ObjectBoundsMin is { } own ? new P2Float(Math.Min(own.X, min.X), Math.Min(own.Y, min.Y)) : min;
+            }
+            if (field == (int)Worldspace_FieldIndex.ObjectBoundsMax && from.ObjectBoundsMax is { } max)
+            {
+                ObjectBoundsMax = ObjectBoundsMax is { } own ? new P2Float(Math.Max(own.X, max.X), Math.Max(own.Y, max.Y)) : max;
+            }
+        }
+        return taken;
     }
 }
 

@@ -13,7 +13,7 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace Mutagen.Bethesda.Fallout4;
 
-partial class DialogTopic
+partial class DialogTopic : IPartialFormTarget
 {
     [Flags]
     public enum MajorFlag

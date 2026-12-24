@@ -15,7 +15,7 @@ using Noggog;
 
 namespace Mutagen.Bethesda.Starfield;
 
-public partial class Quest
+public partial class Quest : IPartialFormTarget
 {
     [Flags]
     public enum MajorFlag
