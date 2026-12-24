@@ -1015,7 +1015,7 @@
   </AnyRecord>
 
   <!-- NAVI: each NVMI is one MapInfos item. Its first fields are read by the generated reader (the navigation mesh,
-       Data's 20 bytes, then four lists each with a uint32 count before it: merged to, preferred merges, linked doors,
+       Data's 20 bytes, then four lists each with a uint32 count before it: standard links, preferred links, linked doors,
        Unknown2); the rest by NavigationMapInfoBinaryCreateTranslation.FillBinaryTailParseCustom and ReadTail (Records/Major
        Records/NavigationMapInfo.cs): a byte saying whether Unknown3 follows, Unknown3 when it isn't 0 (two vectors, then a
        uint32-counted list of three int16 and one of three floats), PathingCell (a uint32, the world, then the cell when
@@ -1025,10 +1025,10 @@
     <SubRepeat sig="NVMI" field="MapInfos">
       <FormID field="NavigationMesh" />
       <Bytes length="20" field="Data" />
-      <U32 name="mergedTo" />
-      <Repeat count="$mergedTo" field="MergedTo"><FormID field="." /></Repeat>
-      <U32 name="preferredMerges" />
-      <Repeat count="$preferredMerges" field="PreferredMerges"><FormID field="." /></Repeat>
+      <U32 name="standardLinks" />
+      <Repeat count="$standardLinks" field="StandardLinks"><FormID field="." /></Repeat>
+      <U32 name="preferredLinks" />
+      <Repeat count="$preferredLinks" field="PreferredLinks"><FormID field="." /></Repeat>
       <U32 name="linkedDoors" />
       <Repeat count="$linkedDoors" field="LinkedDoors"><U32 field="Type" /><FormID field="Door" /></Repeat>
       <IfMore>
@@ -1225,7 +1225,7 @@
         <I32 field="Unknown" />
       </Repeat>
       <U32 name="gridSize" field="GridSize" />
-      <Object field="GridMaxDistance"><F32 field="X" /><F32 field="Y" /></Object>
+      <Object field="GridCellSize"><F32 field="X" /><F32 field="Y" /></Object>
       <P3F32 field="GridMin" />
       <P3F32 field="GridMax" />
       <Repeat count="$gridSize*$gridSize" field="GridArrays">

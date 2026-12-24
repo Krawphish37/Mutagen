@@ -48,8 +48,9 @@
   <Object name="NavmeshGrid" objType="Subrecord" recordType="NVGD">
     <Fields>
       <UInt32 name="Divisor" />
-      <Float name="MaxDistanceX" />
-      <Float name="MaxDistanceY" />
+      <!-- The width and depth of one square of the grid: (Max - Min) / Divisor, on every navmesh of every plugin -->
+      <Float name="CellSizeX" />
+      <Float name="CellSizeY" />
       <P3Float name="Min" />
       <P3Float name="Max" />
       <RefList name="Cells" refName="NavmeshGridCell" binary="Custom" />

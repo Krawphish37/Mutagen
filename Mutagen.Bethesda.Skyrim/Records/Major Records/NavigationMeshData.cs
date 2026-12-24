@@ -94,9 +94,9 @@ partial class NavigationMeshDataBinaryOverlay
 {
     public uint NavmeshGridDivisor => BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(CoverTrianglesLogicEndingPos));
 
-    public float MaxDistanceX => _structData.Slice(CoverTrianglesLogicEndingPos + 4).Float();
+    public float GridCellSizeX => _structData.Slice(CoverTrianglesLogicEndingPos + 4).Float();
 
-    public float MaxDistanceY => _structData.Slice(CoverTrianglesLogicEndingPos + 8).Float();
+    public float GridCellSizeY => _structData.Slice(CoverTrianglesLogicEndingPos + 8).Float();
 
     public P3Float Min => new P3Float(
         _structData.Slice(CoverTrianglesLogicEndingPos + 12).Float(),

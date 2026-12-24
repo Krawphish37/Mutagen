@@ -57,7 +57,7 @@ public class NavmeshVertexFormVersionTests
                     writer.Write(defaults.CoverTriangleMappings.Count);
                     writer.Write(defaults.Waypoints.Count);
                     writer.Write(defaults.GridSize);
-                    P2FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(writer, defaults.GridMaxDistance);
+                    P2FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(writer, defaults.GridCellSize);
                     P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(writer, defaults.GridMin);
                     P3FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(writer, defaults.GridMax);
                 }

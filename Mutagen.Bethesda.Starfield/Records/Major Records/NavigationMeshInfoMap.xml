@@ -11,10 +11,11 @@
     <Fields>
       <FormLink name="NavigationMesh" refName="NavigationMesh" />
       <ByteArray name="Data" byteLength="20" nullable="False" />
-      <List name="MergedTo" counterLength="4">
+      <!-- The neighboring navmeshes, those that EdgeLinks names there: all of them, and then again those that a preferred triangle links to. Named as in Fallout 3 -->
+      <List name="StandardLinks" counterLength="4">
         <FormLink refName="NavigationMesh" />
       </List>
-      <List name="PreferredMerges" counterLength="4">
+      <List name="PreferredLinks" counterLength="4">
         <FormLink refName="NavigationMesh" />
       </List>
       <RefList name="LinkedDoors" refName="LinkedDoor" counterLength="4" />

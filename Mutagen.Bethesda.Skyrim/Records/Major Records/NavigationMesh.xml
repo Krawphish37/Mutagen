@@ -40,8 +40,9 @@
       <RefList name="DoorTriangles" refName="DoorTriangle" counterLength="4" />
       <CustomLogic name="CoverTrianglesLogic" />
       <UInt32 name="NavmeshGridDivisor" binaryOverlay="NoGeneration" />
-      <Float name="MaxDistanceX" binaryOverlay="NoGeneration" />
-      <Float name="MaxDistanceY" binaryOverlay="NoGeneration" />
+      <!-- The width and depth of one square of the grid: (Max - Min) / NavmeshGridDivisor, on every navmesh of every plugin -->
+      <Float name="GridCellSizeX" binaryOverlay="NoGeneration" />
+      <Float name="GridCellSizeY" binaryOverlay="NoGeneration" />
       <P3Float name="Min" binaryOverlay="NoGeneration" />
       <P3Float name="Max" binaryOverlay="NoGeneration" />
       <ByteArray name="NavmeshGrid" binaryOverlay="NoGeneration" binary="Custom" />

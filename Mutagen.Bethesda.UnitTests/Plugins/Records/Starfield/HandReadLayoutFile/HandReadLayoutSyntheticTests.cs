@@ -62,7 +62,7 @@ public class HandReadLayoutSyntheticTests
         "AnyRecordNVNM/SubNVNM/RepeatVertices/Versioning/I32Unknown", "AnyRecordNVNM/SubNVNM/RepeatTriangles/U16CoverFlags",
         "AnyRecordNVNM/SubNVNM/RepeatEdgeLinks/I8Unknown2", "AnyRecordNVNM/SubNVNM/RepeatDoorTriangles/FormIDDoor",
         "AnyRecordNVNM/SubNVNM/RepeatCover/U64Data", "AnyRecordNVNM/SubNVNM/RepeatCoverTriangleMappings/U16TriangleEdge",
-        "AnyRecordNVNM/SubNVNM/RepeatWaypoints/I32Unknown", "AnyRecordNVNM/SubNVNM/ObjectGridMaxDistance/F32Y",
+        "AnyRecordNVNM/SubNVNM/RepeatWaypoints/I32Unknown", "AnyRecordNVNM/SubNVNM/ObjectGridCellSize/F32Y",
         "AnyRecordNVNM/SubNVNM/RepeatGridArrays/RepeatGridCell/I16.", "AnyRecordNVNM/SubNVNM/U32CrcHash",
         "AnyRecordNVNM/SubNVNM/I32Unknown3",
         "RecordSFTR/SubFNAM/RepeatSurfacePatterns/FormID.", "RecordSFTR/SubGNAM/BytesGNAM",
@@ -259,7 +259,7 @@ public class HandReadLayoutSyntheticTests
     {
         NavmeshGeometry Geometry(ANavmeshParent parent, int vertexUnknown)
         {
-            var geometry = new NavmeshGeometry { Parent = parent, GridSize = 2, GridMaxDistance = new P2Float(1.5f, 2.5f), CrcHash = 12, Unknown3 = 3 };
+            var geometry = new NavmeshGeometry { Parent = parent, GridSize = 2, GridCellSize = new P2Float(1.5f, 2.5f), CrcHash = 12, Unknown3 = 3 };
             geometry.Vertices.Add(new NavmeshVertex { Point = new P3Float(1, 2, 3), Unknown = vertexUnknown });
             geometry.Vertices.Add(new NavmeshVertex { Point = new P3Float(4, 5, 6), Unknown = vertexUnknown });
             geometry.Triangles.Add(new NavmeshTriangle { Vertices = new P3Int16(0, 1, 0), EdgeLink_0_1 = -1, Height = 2, Unknown = 3, Flags = NavmeshTriangle.Flag.Door, CoverFlags = 5 });

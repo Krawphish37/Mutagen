@@ -15,7 +15,8 @@
       <RefList name="CoverTriangleMappings" counterLength="4" refName="NavmeshCoverTriangleMap" />
       <RefList name="Waypoints" refName="NavmeshWaypoint" counterLength="4" />
       <UInt32 name="GridSize" max="12" />
-      <P2Float name="GridMaxDistance" />
+      <!-- The width and depth of one square of the grid: (GridMax - GridMin) / GridSize, on every navmesh of every plugin -->
+      <P2Float name="GridCellSize" />
       <P3Float name="GridMin" />
       <P3Float name="GridMax" />
       <!-- GridSize x GridSize arrays, each a 4-byte count and that many Int16. Behind them 000502:StoryWealth-SRD-PlayerHome.esp has 4 bytes more, all 0 -->

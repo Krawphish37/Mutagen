@@ -19,10 +19,11 @@
       <!-- The share of the navmesh's triangles that are Preferred, 0 to 1, as in Fallout 3: on 19,705 of the 19,719 entries whose navmesh
            stands in the same plugin (35 of the 328 triangles of 0A3F44:Skyrim.esm, 0.1067) -->
       <Float name="PreferredPercent" />
-      <List name="MergedTo" counterLength="4">
+      <!-- The neighboring navmeshes, those that EdgeLinks names there: first those that no preferred triangle links to, then the others. Named as in Fallout 3 -->
+      <List name="StandardLinks" counterLength="4">
         <FormLink refName="NavigationMesh" />
       </List>
-      <List name="PreferredMerges" counterLength="4">
+      <List name="PreferredLinks" counterLength="4">
         <FormLink refName="NavigationMesh" />
       </List>
       <RefList name="LinkedDoors" refName="LinkedDoor" counterLength="4" />

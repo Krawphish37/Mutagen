@@ -10,7 +10,9 @@ public partial class NavmeshTriangle
         EdgeLink_2_0 = 0x0004,
         NoLargeCreatures = 0x0010,
         Overlapping = 0x0020,
-        Preferred = 0x0040,
+        // On 2,411,925 of 7,214,682 triangles. Not Skyrim's Preferred: that is bit 0x2 of Unknown, whose share of a navmesh's triangles the map
+        // entry (NVMI) of that navmesh holds
+        Unknown6 = 0x0040,
         Water = 0x0200,
         Door = 0x0400,
         Found = 0x0800,
