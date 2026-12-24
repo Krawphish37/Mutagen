@@ -33,8 +33,12 @@ partial class RegionDataBinaryCreateTranslation
     {
         frame.ReadSubrecordHeader(RecordTypes.RDAT);
         frame.Position += 4;
+        var at = ValuePositionRecorder.Here(frame);
         item.Override = frame.ReadUInt8() != 0;
+        ValuePositionRecorder.Value(frame, nameof(item.Override), at);
+        at = ValuePositionRecorder.Here(frame);
         item.Priority = frame.ReadUInt8();
+        ValuePositionRecorder.Value(frame, nameof(item.Priority), at);
         frame.Position += 2;
         return (int)RegionData_FieldIndex.Priority;
     }

@@ -143,12 +143,35 @@ partial class NpcBinaryCreateTranslation
         item.Intelligence = Attribute(stats, 4);
         item.Agility = Attribute(stats, 5);
         item.Luck = Attribute(stats, 6);
+        var at = ValuePositionRecorder.Here(frame);
+        if (at >= 0) NotePositions(item, at - data.Length, data.Length, stats.Length);
         return (int)Npc_FieldIndex.Luck;
+    }
+
+    private static void NotePositions(INpcInternal item, long at, int length, int stats)
+    {
+        for (int i = 0; i < Math.Min(length - StatsLength, SkillCount * 2); i++)
+        {
+            ValuePositionRecorder.At(i < SkillCount ? $"PlayerSkills.SkillValues[{(Skill)i}]" : $"PlayerSkills.SkillOffsets[{(Skill)(i - SkillCount)}]", at + i, 1);
+        }
+        at += length - stats;
+        if (stats >= 4) ValuePositionRecorder.At(nameof(item.BaseHealth), at, 4);
+        string[] attributes =
+        [
+            nameof(item.Strength), nameof(item.Perception), nameof(item.Endurance), nameof(item.Charisma),
+            nameof(item.Intelligence), nameof(item.Agility), nameof(item.Luck),
+        ];
+        for (int i = 0; 4 + i < stats && i < attributes.Length; i++)
+        {
+            ValuePositionRecorder.At(attributes[i], at + 4 + i, 1);
+        }
     }
 
     public static partial void FillBinaryPlayerSkillsCustom(MutagenFrame frame, INpcInternal item, PreviousParse lastParsed)
     {
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.PlayerSkills));
         item.PlayerSkills = PlayerSkills.CreateFromBinary(frame: frame);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
     }
 }
 

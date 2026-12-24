@@ -17,7 +17,10 @@ partial class ScriptMetaSummaryBinaryCreateTranslation
 {
     public static partial void FillBinaryCompiledSizeCustom(MutagenFrame frame, IScriptMetaSummary item)
     {
+        // The length of the script's compiled code, which the property takes from the code itself
+        var at = ValuePositionRecorder.Here(frame);
         frame.Position += 4;
+        ValuePositionRecorder.Value(frame, nameof(item.CompiledSize), at, converted: true);
     }
 }
 

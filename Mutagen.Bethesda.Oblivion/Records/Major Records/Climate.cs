@@ -80,33 +80,41 @@ partial class ClimateDataBinaryCreateTranslation
 
     public static partial void FillBinarySunriseBeginCustom(MutagenFrame frame, IClimateData item)
     {
+        var at = ValuePositionRecorder.Here(frame);
         if (GetTime(frame.Reader.ReadUInt8(), out var date))
         {
             item.SunriseBegin = date;
+            ValuePositionRecorder.Value(frame, nameof(item.SunriseBegin), at, converted: true);
         }
     }
 
     public static partial void FillBinarySunriseEndCustom(MutagenFrame frame, IClimateData item)
     {
+        var at = ValuePositionRecorder.Here(frame);
         if (GetTime(frame.Reader.ReadUInt8(), out var date))
         {
             item.SunriseEnd = date;
+            ValuePositionRecorder.Value(frame, nameof(item.SunriseEnd), at, converted: true);
         }
     }
 
     public static partial void FillBinarySunsetBeginCustom(MutagenFrame frame, IClimateData item)
     {
+        var at = ValuePositionRecorder.Here(frame);
         if (GetTime(frame.Reader.ReadUInt8(), out var date))
         {
             item.SunsetBegin = date;
+            ValuePositionRecorder.Value(frame, nameof(item.SunsetBegin), at, converted: true);
         }
     }
 
     public static partial void FillBinarySunsetEndCustom(MutagenFrame frame, IClimateData item)
     {
+        var at = ValuePositionRecorder.Here(frame);
         if (GetTime(frame.Reader.ReadUInt8(), out var date))
         {
             item.SunsetEnd = date;
+            ValuePositionRecorder.Value(frame, nameof(item.SunsetEnd), at, converted: true);
         }
     }
 

@@ -227,7 +227,9 @@ partial class WeaponBinaryCreateTranslation
     // DNAM Flags: read 1 byte, store in lower bits of unified flag
     public static partial void FillBinaryFlagsCustom(MutagenFrame frame, IWeaponInternal item)
     {
+        var at = ValuePositionRecorder.Here(frame);
         item.Flags = (Weapon.WeaponFlag)frame.ReadUInt8();
+        ValuePositionRecorder.Value(frame, nameof(item.Flags), at);
     }
 
     // DNAM Flags2: read 4 bytes, shift left 8, merge with existing Flags

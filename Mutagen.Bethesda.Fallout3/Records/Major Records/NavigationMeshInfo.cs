@@ -48,7 +48,9 @@ partial class NavigationMeshInfoBinaryCreateTranslation
 
     public static partial void FillBinaryPreferredPercentCustom(MutagenFrame frame, INavigationMeshInfo item)
     {
+        var at = ValuePositionRecorder.Here(frame);
         item.PreferredPercent = frame.ReadFloat();
+        ValuePositionRecorder.Value(frame, nameof(item.PreferredPercent), at);
     }
 }
 

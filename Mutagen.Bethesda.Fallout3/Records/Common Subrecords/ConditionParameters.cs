@@ -101,20 +101,29 @@ partial class ConditionBinaryCreateTranslation
 
     public static partial void FillBinaryComparisonValueCustom(MutagenFrame frame, ICondition item)
     {
-        if (item.Flags.HasFlag(Condition.Flag.UseGlobal)) item.ComparisonGlobal.FormKey = Link(frame);
+        var at = ValuePositionRecorder.Here(frame);
+        var isRecord = item.Flags.HasFlag(Condition.Flag.UseGlobal);
+        if (isRecord) item.ComparisonGlobal.FormKey = Link(frame);
         else item.ComparisonValue = frame.ReadFloat();
+        ValuePositionRecorder.Value(frame, isRecord ? nameof(item.ComparisonGlobal) : nameof(item.ComparisonValue), at);
     }
 
     public static partial void FillBinaryFirstParameterCustom(MutagenFrame frame, ICondition item)
     {
-        if (Condition.FirstParameterIsRecord(item.Function)) item.FirstParameterRecord.FormKey = Link(frame);
+        var at = ValuePositionRecorder.Here(frame);
+        var isRecord = Condition.FirstParameterIsRecord(item.Function);
+        if (isRecord) item.FirstParameterRecord.FormKey = Link(frame);
         else item.FirstParameter = frame.ReadInt32();
+        ValuePositionRecorder.Value(frame, isRecord ? nameof(item.FirstParameterRecord) : nameof(item.FirstParameter), at);
     }
 
     public static partial void FillBinarySecondParameterCustom(MutagenFrame frame, ICondition item)
     {
-        if (Condition.SecondParameterIsRecord(item.Function, item.FirstParameter)) item.SecondParameterRecord.FormKey = Link(frame);
+        var at = ValuePositionRecorder.Here(frame);
+        var isRecord = Condition.SecondParameterIsRecord(item.Function, item.FirstParameter);
+        if (isRecord) item.SecondParameterRecord.FormKey = Link(frame);
         else item.SecondParameter = frame.ReadInt32();
+        ValuePositionRecorder.Value(frame, isRecord ? nameof(item.SecondParameterRecord) : nameof(item.SecondParameter), at);
     }
 }
 

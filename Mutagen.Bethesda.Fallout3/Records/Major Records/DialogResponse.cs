@@ -17,7 +17,9 @@ partial class DialogResponseBinaryCreateTranslation
         // variable-length TRDT (16, 20, or 24 bytes in FO3).
         var subHeader = frame.ReadSubrecordHeader();
         var structFrame = frame.SpawnWithLength(subHeader.ContentLength);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(structFrame, nameof(item.ResponseData));
         DialogResponseDataBinaryCreateTranslation.FillBinaryStructs(item.ResponseData, structFrame);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(structFrame);
         frame.Position = structFrame.Position;
     }
 }

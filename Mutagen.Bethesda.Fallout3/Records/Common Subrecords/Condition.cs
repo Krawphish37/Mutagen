@@ -1,3 +1,4 @@
+using Mutagen.Bethesda.Plugins.Binary.Translations;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 
@@ -524,9 +525,12 @@ partial class ConditionBinaryCreateTranslation
 
     public static partial void FillBinaryInitialParserCustom(MutagenFrame frame, ICondition item)
     {
+        var at = ValuePositionRecorder.Here(frame);
         byte b = frame.ReadUInt8();
         item.Flags = GetFlag(b);
         item.CompareOperator = GetCompareOperator(b);
+        ValuePositionRecorder.Value(frame, nameof(item.Flags), at, 0x1F);
+        ValuePositionRecorder.Value(frame, nameof(item.CompareOperator), at, Mask, converted: true);
     }
 }
 

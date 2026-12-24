@@ -24,11 +24,22 @@ partial class PackageBinaryCreateTranslation
         // bool byte. Read whichever form is present.
         var content = frame.ReadSubrecord().Content;
         item.IsRepeatable = content[0] > 0;
+        var at = ValuePositionRecorder.Here(frame);
+        if (at >= 0) ValuePositionRecorder.At(nameof(item.IsRepeatable), at - content.Length, 1);
     }
 
     public static partial void FillBinaryFlagsCustom(MutagenFrame frame, IPackageInternal item, PreviousParse lastParsed)
     {
         var c = frame.ReadSubrecord().Content;
+        var at = ValuePositionRecorder.Here(frame);
+        if (at >= 0)
+        {
+            at -= c.Length;
+            ValuePositionRecorder.At(nameof(item.GeneralFlags), at, 4);
+            ValuePositionRecorder.At(nameof(item.Unused), at + 5, 1);
+            ValuePositionRecorder.At(nameof(item.BehaviorFlags), at + 6, 2);
+            if (c.Length >= 12) ValuePositionRecorder.At(nameof(item.Unused2), at + 10, 2);
+        }
         item.GeneralFlags = (Package.Flag)BinaryPrimitives.ReadUInt32LittleEndian(c);
         item.Unused = c[5];
         item.BehaviorFlags = (Package.BehaviorFlag)BinaryPrimitives.ReadUInt16LittleEndian(c.Slice(6));

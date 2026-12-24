@@ -12,12 +12,14 @@ internal partial class DialogResponsesDataBinaryCreateTranslation
     {
         // Flags1 (low byte) is always present. Flags2 (high byte) is an optional trailing byte:
         // FO3 omits it when zero, so the DATA struct is 3 or 4 bytes. Read whichever is present.
+        var at = ValuePositionRecorder.Here(frame);
         ushort value = frame.ReadUInt8();
         if (!frame.Complete)
         {
             value |= (ushort)(frame.ReadUInt8() << 8);
         }
         item.Flags = (DialogResponses.InfoFlag)value;
+        ValuePositionRecorder.Value(frame, nameof(item.Flags), at);
     }
 }
 

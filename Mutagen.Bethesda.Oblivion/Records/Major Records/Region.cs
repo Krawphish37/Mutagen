@@ -13,6 +13,8 @@ partial class RegionBinaryCreateTranslation
     public static partial void FillBinaryIconCustom(MutagenFrame frame, IRegionInternal item, PreviousParse lastParsed)
     {
         var icon = frame.ReadSubrecord(RecordTypes.ICON);
+        var at = ValuePositionRecorder.Here(frame);
+        if (at >= 0) ValuePositionRecorder.At(nameof(item.Icon), at - icon.ContentLength, icon.ContentLength);
         item.Icon = BinaryStringUtility.ProcessWholeToZString(icon.Content, frame.MetaData.Encodings.NonLocalized);
     }
 
@@ -74,13 +76,19 @@ partial class RegionBinaryCreateTranslation
         switch (dataType)
         {
             case RegionData.RegionDataType.Object:
+                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.Objects));
                 item.Objects = RegionObjects.CreateFromBinary(frame.SpawnWithLength(len, checkFraming: false));
+                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                 break;
             case RegionData.RegionDataType.Map:
+                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.MapName));
                 item.MapName = RegionMap.CreateFromBinary(frame.SpawnWithLength(len, checkFraming: false));
+                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                 break;
             case RegionData.RegionDataType.Grass:
+                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.Grasses));
                 item.Grasses = RegionGrasses.CreateFromBinary(frame.SpawnWithLength(len, checkFraming: false));
+                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                 break;
             case RegionData.RegionDataType.Sound:
                 if (frame.Reader.TryGetSubrecordHeader(out var nextRec, offset: len)
@@ -88,18 +96,26 @@ partial class RegionBinaryCreateTranslation
                 {
                     len += nextRec.TotalLength;
                 }
+                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.Sounds));
                 item.Sounds = RegionSounds.CreateFromBinary(frame.SpawnWithLength(len, checkFraming: false));
+                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                 break;
             case RegionData.RegionDataType.Weather:
+                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.Weather));
                 item.Weather = RegionWeather.CreateFromBinary(frame.SpawnWithLength(len, checkFraming: false));
+                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                 break;
             case RegionData.RegionDataType.Icon:
                 // The data header (override, priority) is kept, so the icon is written back as a data entry
                 // (Oblivion.esm 03EAD0, the one region of the game that has an icon)
+                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.IconData));
                 item.IconData = RegionIcon.CreateFromBinary(frame.SpawnWithLength(rdatFrame.TotalLength, checkFraming: false));
+                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                 if (len > rdatFrame.TotalLength)
                 {
                     var icon = frame.ReadSubrecord(RecordTypes.ICON);
+                    var at = ValuePositionRecorder.Here(frame);
+                    if (at >= 0) ValuePositionRecorder.At(item.Icon == null ? nameof(item.Icon) : "IconData.Icon", at - icon.ContentLength, icon.ContentLength);
                     var path = BinaryStringUtility.ProcessWholeToZString(icon.Content, frame.MetaData.Encodings.NonLocalized);
                     if (item.Icon == null) item.Icon = path;
                     else item.IconData.Icon = path;

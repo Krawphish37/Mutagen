@@ -33,7 +33,9 @@ partial class WaterBinaryCreateTranslation
         {
             // Legacy format
             var data = WaterData.CreateFromBinary(frame.SpawnWithLength(subHeader.ContentLength - 2));
+            var at = ValuePositionRecorder.Here(frame);
             data.Damage = frame.ReadUInt16();
+            ValuePositionRecorder.Value(frame, nameof(data.Damage), at);
             // Its visuals end before the noise amplitudes, and for this form the games set them to these three
             // (000018:Fallout3.esm, 0A1A9F:FalloutNV.esm). For a DNAM that ends there, they set none: written as a DNAM,
             // the amplitudes have to be in it
@@ -48,13 +50,17 @@ partial class WaterBinaryCreateTranslation
         }
 
         current ??= new WaterData();
+        var damageAt = ValuePositionRecorder.Here(frame);
         current.Damage = frame.ReadUInt16();
+        ValuePositionRecorder.Value(frame, nameof(current.Damage), damageAt);
         return current;
     }
 
     public static partial ParseResult FillBinaryDataParseCustom(MutagenFrame frame, IWaterInternal item, PreviousParse lastParsed)
     {
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.Data));
         item.Data = ParseDataSubrecord(frame, item.Data);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         return (int)Water_FieldIndex.Data;
     }
 }

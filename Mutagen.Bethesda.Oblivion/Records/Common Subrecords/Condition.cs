@@ -30,6 +30,8 @@ public partial class Condition
             frame: new MutagenFrame(new MutagenMemoryReadStream(newBytes, frame.MetaData, offsetReference: pos)),
             item: out var item,
             translationParams: translationParams);
+        // The older form ends in front of ThirdParameter (029098:Oblivion.esm)
+        if (ValuePositionRecorder.On) ValuePositionRecorder.DropBehind(pos + 0x1A);
         return item;
     }
 }
@@ -50,9 +52,12 @@ partial class ConditionBinaryCreateTranslation
 
     public static partial void FillBinaryInitialParserCustom(MutagenFrame frame, ICondition item)
     {
+        var at = ValuePositionRecorder.Here(frame);
         byte b = frame.ReadUInt8();
         item.Flags = GetFlag(b);
         item.CompareOperator = GetCompareOperator(b);
+        ValuePositionRecorder.Value(frame, nameof(item.Flags), at, 0xF);
+        ValuePositionRecorder.Value(frame, nameof(item.CompareOperator), at, Mask);
     }
 }
 
