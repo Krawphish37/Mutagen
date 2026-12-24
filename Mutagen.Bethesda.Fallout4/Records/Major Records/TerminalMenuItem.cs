@@ -8,7 +8,7 @@ public partial class TerminalMenuItem
         SubmenuReturnToTopLevel = 5,
         SubmenuForceRedraw = 6,
         DisplayText = 8,
-        DisplayImage = 9,
+        DisplayImage = 16,
     }
 
 }

@@ -59,7 +59,10 @@ public partial class APerkEntryPointEffect
         HasFastTravelAlways = 51,
         KnockdownChance = 52,
         ModifyWeaponStrengthReq = 53,
-        ModifyAimingMoveSpeed = 54,
+        /// <summary>
+        /// Run 'n Gun (14609D:FalloutNV.esm): less spread of a gun while walking or running
+        /// </summary>
+        ModifySpreadWhileMoving = 54,
         ModifyLightItems = 55,
         ModifyDamageThresholdDefender = 56,
         ModifyChanceForAmmoItem = 57,
@@ -78,6 +81,9 @@ public partial class APerkEntryPointEffect
         HasImprovedSpotting = 70,
         HasImprovedItemDetection = 71,
         AdjustExplosionRadius = 72,
-        Reserved = 73,
+        /// <summary>
+        /// Heavyweight (011468:DeadMoney.esm): the weight of weapons of 10 pounds or more
+        /// </summary>
+        ModifyHeavyWeaponWeight = 73,
     }
 }

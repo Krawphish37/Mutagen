@@ -90,7 +90,7 @@ public partial class Package
     [Flags]
     public enum GuardFlag : ushort
     {
-        RemainNearReferenceToGuard = 0x0008,
+        RemainNearReferenceToGuard = 0x0004,
     }
 
     [Flags]
@@ -149,14 +149,16 @@ public partial class Package
         Food = 18,
         AllCombatWearable = 19,
         AllWearable = 20,
-        WeaponsRanged = 21,
+        // No weapon is 21, a ranged one 23, as the packages' own names say: LittleBusterUnarmedPractice8x4 (0FE9EF:FalloutNV.esm)
+        // has 21, CitInitiatePracticeRifleBASE (01E576:Fallout3.esm) 23
+        WeaponsNone = 21,
         WeaponsMelee = 22,
-        WeaponsNone = 23,
+        WeaponsRanged = 23,
         ActorEffectsAny = 24,
         ActorEffectsRangeTarget = 25,
         ActorEffectsRangeTouch = 26,
         ActorEffectsRangeSelf = 27,
-        ActorsAny = 29,
+        ActorsAny = 28,
     }
 
     [Flags]

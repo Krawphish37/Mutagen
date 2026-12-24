@@ -16,7 +16,7 @@
           <UInt8 name="LoopingSecondsMin" />
           <UInt8 name="LoopingSecondsMax" />
           <Enum name="Flags" enumName="IdleAnimation.Flag" byteLength="1" />
-          <UInt8 name="AnimationGroupSection" />
+          <UInt8 name="Unknown" />
           <UInt16 name="ReplayDelay" />
         </Fields>
       </Data>

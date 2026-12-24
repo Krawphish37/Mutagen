@@ -27,7 +27,7 @@ public partial class Terminal
         IsPerch = 0x0400_0000,
         MustExitToTalk = 0x0800_0000,
         UseStaticAvoidNode = 0x1000_0000,
-        HasModel = 0x4000_0000,
+        IsSitFurniture = 0x4000_0000,
         IsSleepFurniture = 0x8000_0000
     }
 }

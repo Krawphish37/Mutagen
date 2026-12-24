@@ -38,7 +38,10 @@ partial class Package
         WeaponsUnequipped = 0x0020_0000,
         WeaponDrawn = 0x0080_0000,
         NoCombatAlert = 0x0800_0000,
-        WearSleepOutfit = 0x2000_0000
+        /// <summary>
+        /// Only together with WeaponDrawn: all 195 packages that have it are such ones (combat, guard, flee)
+        /// </summary>
+        WeaponDrawnReady = 0x2000_0000
     }
 
     public enum Interrupt
