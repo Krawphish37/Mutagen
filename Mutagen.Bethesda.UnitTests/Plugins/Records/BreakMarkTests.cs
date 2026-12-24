@@ -112,6 +112,45 @@ public class BreakMarkTests
         light.DATADataTypeState.ShouldBe(Light.DATADataType.Break1);
     }
 
+    /// <summary>
+    /// Value and weight that were read from the end of a light's old form weren't set behind it: the light stays as short as
+    /// it was. Once a program opens it, they go along
+    /// </summary>
+    [Fact]
+    public void WhatTheOldFormHoldsItselfOpensNoBreak()
+    {
+        const Light.DATADataType marks = Light.DATADataType.Break0 | Light.DATADataType.Break1;
+        Light Old() => new(_formKey, Fallout4Release.Fallout4) { Value = 5, Weight = 3, DATADataTypeState = marks };
+        Old().DATADataTypeState.ShouldBe(marks);
+
+        var light = Old();
+        light.Radius = 300;
+        light.DATADataTypeState.ShouldBe(marks);
+
+        light = Old();
+        light.Scalar = 0.5f;
+        light.DATADataTypeState.ShouldBe(default);
+
+        light = Old();
+        light.Value = 7;
+        light.DATADataTypeState.ShouldBe(default);
+
+        light = Old();
+        light.Weight = 0;
+        light.DATADataTypeState.ShouldBe(default);
+    }
+
+    /// <summary>A light of 60 bytes ends in front of its weight</summary>
+    [Fact]
+    public void WeightBehindTheSecondBreakOfALightOpensIt()
+    {
+        var light = new Light(_formKey, Fallout4Release.Fallout4) { Value = 5, DATADataTypeState = Light.DATADataType.Break1 };
+        light.DATADataTypeState.ShouldBe(Light.DATADataType.Break1);
+
+        light.Weight = 3;
+        light.DATADataTypeState.ShouldBe(default);
+    }
+
     [Fact]
     public void ListsLinksAndObjectsCount()
     {
