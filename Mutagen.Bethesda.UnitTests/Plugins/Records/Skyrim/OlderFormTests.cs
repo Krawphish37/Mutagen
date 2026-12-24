@@ -254,6 +254,81 @@ public class OlderFormTests
         }
     }
 
+    private const string EnamOf160 = "00004040 0000E040 9A99193F 0000003F 9A99193E 6666E63F 0000C03F 6666663F 0000C03F CDCC8C3F 00000000 00000000 00000000 00000000";
+    private const string TodaysHdrOf160 = "00004040 0000E040 9A99193F 0000003F 9A99193E 9A99193E 6666E63F 0000C03F 00000000";
+
+    // The same for an output model's FNAM and SNAM (0008F3E3) and an image space's ENAM (00000160)
+    [Fact]
+    public void OlderSubrecordsInLaterFormVersions_OutputModelAndImageSpace()
+    {
+        var kind = ("MNAM", Hex("01000000"));
+        var rows = "6400000064006400 0064000000640064";
+        var model = Record("SOPM", 31, ("FNAM", Hex("01000000")), kind, ("SNAM", Hex(rows)));
+        foreach (var item in new[]
+                 {
+                     Deep<ISoundOutputModelGetter>(model, f => SoundOutputModel.CreateFromBinary(f)),
+                     SoundOutputModelBinaryOverlay.SoundOutputModelFactory(model, Package()),
+                 })
+        {
+            item.Data.ShouldNotBeNull().Flags.ShouldBe(SoundOutputModel.Flag.AttenuatesWithDistance);
+            item.OutputChannels.ShouldNotBeNull().Channel2.R.ShouldBe((byte)100);
+            Write(item).ShouldBe(model);
+            var copy = item.DeepCopy();
+            Write(copy).ShouldBe(model);
+            WriteToAnother(copy).ShouldBe(Record("SOPM", 31, ("NAM1", Hex("01000000")), kind, ("ONAM", Hex("0000000000000000" + rows))));
+            copy.OutputChannels!.Channel0.L = 5;
+            var again = Write(copy);
+            Deep(again, f => SoundOutputModel.CreateFromBinary(f)).OutputChannels!.Channel0.L.ShouldBe((byte)5);
+            SoundOutputModelBinaryOverlay.SoundOutputModelFactory(again, Package()).OutputChannels!.Channel0.L.ShouldBe((byte)5);
+        }
+
+        var space = Record("IMGS", 16, ("ENAM", Hex(EnamOf160)));
+        foreach (var item in new[]
+                 {
+                     Deep<IImageSpaceGetter>(space, f => ImageSpace.CreateFromBinary(f)),
+                     ImageSpaceBinaryOverlay.ImageSpaceFactory(space, Package()),
+                 })
+        {
+            item.Hdr.ShouldNotBeNull().SunlightScale.ShouldBe(1.8f);
+            item.Cinematic.ShouldNotBeNull().Contrast.ShouldBe(1.1f);
+            item.Tint.ShouldNotBeNull();
+            Write(item).ShouldBe(space);
+            var copy = item.DeepCopy();
+            Write(copy).ShouldBe(space);
+            WriteToAnother(copy).ShouldBe(Record("IMGS", 16,
+                ("HNAM", Hex(TodaysHdrOf160)), ("CNAM", Hex("6666663F 0000C03F CDCC8C3F")), ("TNAM", new byte[16])));
+            copy.Hdr!.SunlightScale = MathF.BitIncrement(1.8f);
+            var again = Write(copy);
+            Deep(again, f => ImageSpace.CreateFromBinary(f)).Hdr!.SunlightScale.ShouldBe(MathF.BitIncrement(1.8f));
+            ImageSpaceBinaryOverlay.ImageSpaceFactory(again, Package()).Hdr!.SunlightScale.ShouldBe(MathF.BitIncrement(1.8f));
+        }
+    }
+
+    // Both forms with the same values: neither is dropped, in any form version
+    [Theory]
+    [InlineData(15, true)]
+    [InlineData(15, false)]
+    [InlineData(44, true)]
+    [InlineData(44, false)]
+    public void BothFormsWithTheSameValues(ushort formVersion, bool olderFirst)
+    {
+        (string, byte[])[] Pair((string, byte[]) older, params (string, byte[])[] today) => olderFirst ? [older, .. today] : [.. today, older];
+        var model = Record("SOPM", formVersion, Pair(("FNAM", Hex("01000000")), ("NAM1", Hex("01000000"))));
+        var space = Record("IMGS", formVersion, Pair(("ENAM", Hex(EnamOf160)),
+            ("HNAM", Hex(TodaysHdrOf160)), ("CNAM", Hex("6666663F 0000C03F CDCC8C3F")), ("TNAM", new byte[16])));
+        foreach (var (bytes, item) in new (byte[], IMajorRecordGetter)[]
+                 {
+                     (model, Deep(model, f => SoundOutputModel.CreateFromBinary(f))),
+                     (model, SoundOutputModelBinaryOverlay.SoundOutputModelFactory(model, Package())),
+                     (space, Deep(space, f => ImageSpace.CreateFromBinary(f))),
+                     (space, ImageSpaceBinaryOverlay.ImageSpaceFactory(space, Package())),
+                 })
+        {
+            Write(item).ShouldBe(bytes);
+            Write(item.DeepCopy()).ShouldBe(bytes);
+        }
+    }
+
     // What is read by hand is named under its field, in both forms
     [Theory]
     [InlineData("INFO", 31, "ENAM", "01005505", "Flags.Flags+0:2 Flags.ResetHours+2:2")]
