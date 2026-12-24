@@ -6,13 +6,15 @@
       <RefDirect name="Model" refName="Model" />
       <String name="Icon" recordType="ICON" />
       <FormLink name="Script" refName="Script" recordType="SCRI" />
-      <RefDirect name="Data" refName="MiscellaneousData" />
+      <RefDirect name="Data" refName="MiscellaneousData" binary="Custom" binaryOverlay="Custom" />
     </Fields>
     <LinkInterface>IItem</LinkInterface>
   </Object>
   <Object name="MiscellaneousData" objType="Subrecord" recordType="DATA">
     <Fields>
-      <Int32 name="Value" />
+      <!-- Of an item that stands for a mod's own actor value (see SkillRecord) the value is the item's own FormID: a link too (Miscellaneous.cs) -->
+      <Int32 name="Value" binary="Custom" byteLength="4" generateClassMembers="false" />
+      <FormLink name="ActorValueItem" refName="Miscellaneous" binary="NoGeneration" />
       <Float name="Weight" />
     </Fields>
   </Object>

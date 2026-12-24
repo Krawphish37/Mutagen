@@ -2,7 +2,10 @@
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
   <Object name="SkillRecord" objType="Record" baseClass="OblivionMajorRecord" recordType="SKIL">
     <Fields>
-      <Enum name="Skill" enumName="ActorValue" byteLength="4" recordType="INDX" />
+      <!-- A mod's own skill has the FormID of a misc item in the place of the number, twice (000ED5:GPCrafting.esp, 003ED7:New skill - Unarmored.esp).
+           It is a link then, so that it follows the item when the plugin's masters change (SkillRecord.cs) -->
+      <Enum name="Skill" enumName="ActorValue" byteLength="4" recordType="INDX" binary="Custom" generateClassMembers="false" />
+      <FormLink name="ActorValueItem" refName="Miscellaneous" binary="NoGeneration" nullable="False" />
       <String name="Description" recordType="DESC" nullable="True" />
       <String name="Icon" recordType="ICON" nullable="True" />
       <RefDirect name="Data" refName="SkillData" />
@@ -14,7 +17,8 @@
   </Object>
   <Object name="SkillData" objType="Subrecord" recordType="DATA">
     <Fields>
-      <Enum name="Action" enumName="ActorValue" byteLength="4" />
+      <Enum name="Action" enumName="ActorValue" byteLength="4" binary="Custom" generateClassMembers="false" />
+      <FormLink name="ActorValueItem" refName="Miscellaneous" binary="NoGeneration" />
       <Enum name="Attribute" enumName="ActorValue" byteLength="4" />
       <Enum name="Specialization" enumName="Specialization" byteLength="4" />
       <Float name="UseValueFirst" />

@@ -92,6 +92,15 @@
     <Compile Include="Records\Major Records\Potion.cs">
       <DependentUpon>Potion.xml</DependentUpon>
     </Compile>
+    <Compile Include="Records\Major Records\Miscellaneous.cs">
+      <DependentUpon>Miscellaneous.xml</DependentUpon>
+    </Compile>
+    <Compile Include="Records\Major Records\PlacedNpc.cs">
+      <DependentUpon>PlacedNpc.xml</DependentUpon>
+    </Compile>
+    <Compile Include="Records\Major Records\SkillRecord.cs">
+      <DependentUpon>SkillRecord.xml</DependentUpon>
+    </Compile>
     <Compile Include="Records\Major Records\RegionGrasses.cs">
       <DependentUpon>Region.xml</DependentUpon>
     </Compile>
