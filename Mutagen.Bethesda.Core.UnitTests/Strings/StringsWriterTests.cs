@@ -47,6 +47,35 @@ public class StringsWriterTests
             .ShouldBe(Enumerable.Range(1, count).Select(i => (uint)i));
     }
 
+    /// <summary>The game looks in the files of its own language alone, and shows "LOOKUP FAILED!" for an ID that isn't there</summary>
+    [Theory]
+    [MutagenAutoData]
+    public void FillsTheLanguagesATextLacks(StringsWriter sut)
+    {
+        sut.Register(
+            new TranslatedString(
+                Language.English,
+                new KeyValuePair<Language, string>(Language.English, "Sword"),
+                new KeyValuePair<Language, string>(Language.French, "Epee"),
+                new KeyValuePair<Language, string>(Language.German, "Schwert")),
+            StringsSource.Normal);
+        sut.Register(new TranslatedString(Language.English, "Axe"), StringsSource.Normal);
+        sut.Register(new TranslatedString(Language.German, "Hammer"), StringsSource.Normal);
+        var takenOut = new TranslatedString(
+            Language.English,
+            new KeyValuePair<Language, string>(Language.English, "Bow"),
+            new KeyValuePair<Language, string>(Language.French, "Arc"));
+        takenOut.Set(Language.English, null);
+        sut.Register(takenOut, StringsSource.Normal);
+        sut.Register("By hand", Language.English, StringsSource.Normal);
+        sut.Dispose();
+
+        string InFile(Language language) => string.Join(" ", GetStringOverlay(sut, language, StringsSource.Normal).Select(x => $"{x.Key}:{x.Value}"));
+        InFile(Language.English).ShouldBe("1:Sword 2:Axe 3:Hammer 5:By hand");
+        InFile(Language.French).ShouldBe("1:Epee 2:Axe 3:Hammer 4:Arc");
+        InFile(Language.German).ShouldBe("1:Schwert 2:Axe 3:Hammer");
+    }
+
     public void AssertStringInFile(
         StringsWriter sut,
         Language lang, 

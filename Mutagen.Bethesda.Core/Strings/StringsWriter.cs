@@ -12,6 +12,8 @@ namespace Mutagen.Bethesda.Strings;
 
 /// <summary>
 /// Class for compiling strings of various languages, and exporting them to a .strings file.<br/>
+/// A mod's text that lacks a language another text of the mod has is written there in its own language, then in English, then in any:
+/// the game looks in the files of its own language alone, and shows "LOOKUP FAILED!" for an ID it doesn't find there.<br/>
 /// When the save of a mod that uses it fails, its texts are taken back. Disposing it then writes those of earlier saves that ended
 /// well, and nothing when there was none: the strings files on disk still belong to the plugin on disk.
 /// </summary>
@@ -23,10 +25,19 @@ public sealed class StringsWriter : IDisposable
     public IMutagenEncodingProvider EncodingProvider { get; }
     public IFileSystem FileSystem { get; }
     public StringsLanguageFormat LanguageFormat { get; }
-    private readonly List<ValueTuple<Language, string, uint>[]> _strings = new();
-    private readonly List<ValueTuple<Language, string, uint>[]> _ilStrings = new();
-    private readonly List<ValueTuple<Language, string, uint>[]> _dlStrings = new();
+    private readonly List<Entry> _strings = new();
+    private readonly List<Entry> _ilStrings = new();
+    private readonly List<Entry> _dlStrings = new();
     private uint _index = 0;
+
+    /// <summary>A text in its languages, under its ID</summary>
+    /// <param name="Own">Its own language, which the ones it lacks are filled from; null: they stay without it</param>
+    /// <param name="Missing">Languages that stay without it all the same</param>
+    private readonly record struct Entry(
+        uint Index,
+        KeyValuePair<Language, string>[] Strings,
+        Language? Own = null,
+        IReadOnlyCollection<Language>? Missing = null);
 
     // IDs that stay in the plugin, of texts no strings file had (RegisterOrKeep). No new text gets one of them
     private readonly HashSet<uint> _kept = new();
@@ -39,6 +50,12 @@ public sealed class StringsWriter : IDisposable
     /// another name: no strings file of that name has the ID
     /// </summary>
     internal bool KeepsStringsKeys { get; init; } = true;
+
+    /// <summary>
+    /// Whether a mod's text is written also in the languages of the mod that it lacks. Off for IModExt.Duplicate, whose texts are to be
+    /// those of the mod
+    /// </summary>
+    internal bool FillsLanguages { get; init; } = true;
 
     /// <summary>Whether it stands for files. Off for UnencodableTexts.List, which writes none</summary>
     internal bool WritesFiles { get; init; } = true;
@@ -74,7 +91,13 @@ public sealed class StringsWriter : IDisposable
     {
         // ToDo
         // Add Count member to TranslatedString, or something similar to short circuit array creation if unnecessary
-        return Register(source, str);
+        // As its plugin has it, so that a save of that changes nothing; and a text that code took out of its own language is to be none
+        var text = str as TranslatedString;
+        return Register(
+            source,
+            str,
+            own: text?.IsTakenOut(text.TargetLanguage) ?? false ? null : str.TargetLanguage,
+            missing: text?.MissingInItsTables);
     }
 
     public uint Register(string str, Language language, StringsSource source)
@@ -87,11 +110,18 @@ public sealed class StringsWriter : IDisposable
         return Register(source, (IEnumerable<KeyValuePair<Language, string>>)strs);
     }
 
-    public uint Register(StringsSource source, IEnumerable<KeyValuePair<Language, string>> strs)
+    public uint Register(StringsSource source, IEnumerable<KeyValuePair<Language, string>> strs) =>
+        Register(source, strs, own: null, missing: null);
+
+    private uint Register(
+        StringsSource source,
+        IEnumerable<KeyValuePair<Language, string>> strs,
+        Language? own,
+        IReadOnlyCollection<Language>? missing)
     {
         if (!strs.Any()) return 0;
         foreach (var str in strs) CheckFileName(str.Key);
-        List<ValueTuple<Language, string, uint>[]> strsList = source switch
+        List<Entry> strsList = source switch
         {
             StringsSource.Normal => _strings,
             StringsSource.IL => _ilStrings,
@@ -103,7 +133,7 @@ public sealed class StringsWriter : IDisposable
             var nextIndex = NextIndex();
             lock (strsList)
             {
-                strsList.Add(strs.Select(x => new ValueTuple<Language, string, uint>(x.Key, x.Value, nextIndex)).ToArray());
+                strsList.Add(new Entry(nextIndex, strs.ToArray(), own, missing));
                 return nextIndex;
             }
         }
@@ -223,15 +253,28 @@ public sealed class StringsWriter : IDisposable
             _strings
                 .Concat(_ilStrings)
                 .Concat(_dlStrings)
-                .SelectMany(x => x)
-                .Select(x => x.Item1)
+                .SelectMany(x => x.Strings)
+                .Select(x => x.Key)
                 .ToHashSet();
         WriteStrings(_strings, StringsSource.Normal, languages);
         WriteStrings(_ilStrings, StringsSource.IL, languages);
         WriteStrings(_dlStrings, StringsSource.DL, languages);
     }
 
-    private void WriteStrings(List<ValueTuple<Language, string, uint>[]> strs, StringsSource source, IReadOnlyCollection<Language> requiredLanguages)
+    // The string to write for a text that lacks a language of the mod: its own language's, then English, then any. The first that the
+    // language's encoding holds whole, if there is one
+    private string? ForMissing(Entry entry, Language language, IMutagenEncoding encoding)
+    {
+        if (!FillsLanguages || entry.Own is not { } own || (entry.Missing?.Contains(language) ?? false)) return null;
+        var strings = entry.Strings
+            .OrderBy(x => x.Key == own ? 0 : x.Key == Language.English ? 1 : 2)
+            .ThenBy(x => x.Key)
+            .Select(x => x.Value)
+            .ToArray();
+        return strings.FirstOrDefault(x => TextWriteContext.CanHold(encoding, x)) ?? strings[0];
+    }
+
+    private void WriteStrings(List<Entry> strs, StringsSource source, IReadOnlyCollection<Language> requiredLanguages)
     {
         FileSystem.Directory.CreateDirectory(WriteDir);
 
@@ -242,10 +285,16 @@ public sealed class StringsWriter : IDisposable
         }
         foreach (var item in strs)
         {
-            foreach (var lang in item)
+            foreach (var lang in item.Strings)
             {
-                var list = subLists[lang.Item1];
-                list.Add((lang.Item2, lang.Item3));
+                subLists[lang.Key].Add((lang.Value, item.Index));
+            }
+            if (item.Strings.Length == subLists.Count) continue;
+            foreach (var (language, list) in subLists)
+            {
+                if (item.Strings.Any(x => x.Key == language)) continue;
+                if (ForMissing(item, language, EncodingProvider.GetEncoding(_release, language)) is not { } str) continue;
+                list.Add((str, item.Index));
             }
         }
 

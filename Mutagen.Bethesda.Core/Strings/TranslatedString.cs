@@ -49,6 +49,8 @@ public sealed class TranslatedString : ITranslatedString, IEquatable<TranslatedS
     internal IStringsFolderLookup? StringsLookup;
     internal StringsSource StringsSource;
     private ModKey? _resolvedFromMod;
+    // The languages that the plugin it was read from has a table of, but not this text
+    private List<Language>? _missingInItsTables;
 
     /// <summary>
     /// The ID of this text in its plugin's .strings tables (null for a text without one: a new text, or one read from
@@ -268,6 +270,22 @@ public sealed class TranslatedString : ITranslatedString, IEquatable<TranslatedS
     }
 
     /// <summary>
+    /// The languages that the plugin the text was read from has a table of, but the table not this text: 86 names of armor templates in
+    /// Starfield.esm have none in English (003A77). Copies of the text have them too. Null: none
+    /// </summary>
+    internal IReadOnlyCollection<Language>? MissingInItsTables
+    {
+        get
+        {
+            lock (_lock)
+            {
+                ResolveAllStringSources();
+                return _missingInItsTables;
+            }
+        }
+    }
+
+    /// <summary>
     /// Sets the string for a specific language
     /// </summary>
     /// <param name="language">Language to register the string under</param>
@@ -291,6 +309,8 @@ public sealed class TranslatedString : ITranslatedString, IEquatable<TranslatedS
     {
         lock (_lock)
         {
+            // Now it is code's text, not the one its plugin has
+            if (str != null) _missingInItsTables = null;
             if (_localization == null)
             {
                 if (language == TargetLanguage
@@ -420,6 +440,7 @@ public sealed class TranslatedString : ITranslatedString, IEquatable<TranslatedS
                 else
                 {
                     _localization.Remove(lang);
+                    (_missingInItsTables ??= new()).Add(lang);
                 }
             }
             _resolvedFromMod = StringsMod;
@@ -454,6 +475,7 @@ public sealed class TranslatedString : ITranslatedString, IEquatable<TranslatedS
                 targetLanguage: TargetLanguage,
                 strs: strs);
             if (IsTakenOut(TargetLanguage)) ret._localization![TargetLanguage] = null;
+            ret._missingInItsTables = _missingInItsTables;
             if (strs.Length == 0 && _stringsKey != null)
             {
                 // No strings file had a text for the ID: the copy still says so, for the write that lists it (M106)

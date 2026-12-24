@@ -152,6 +152,20 @@ await mod.BeginWrite
 // - MyMod_Spanish.STRINGS (contains "Duende")
 ```
 
+#### Strings That Lack a Language
+The game looks for a string in the files of its own language only, and shows "LOOKUP FAILED!" if the ID isn't there. So a string that lacks one of the mod's languages is written into that language's files too: in its own default language, else in English, else in any language it has.
+
+```csharp
+// In a mod whose other strings have English, French and German
+npc.Name = "Goblin";
+// All three languages' files get "Goblin". The TranslatedString itself isn't changed: it still has one language
+```
+
+Two kinds of strings are left without it: a string of a plugin whose own files lack it in that language stays as those files have it until you change it, and a string whose default language you set to null is written only in the languages it still has. The strings you register with a `StringsWriter` yourself, by language, are written as you give them.
+
+#### All Three Files of a Language
+A localized plugin needs its `.STRINGS`, `.DLSTRINGS` and `.ILSTRINGS` files, also the empty ones, in the language the game runs in. By the code of Fallout 4 the game doesn't check whether they are there, and a missing one can end it while it loads. Mutagen writes all three for every language that occurs in the mod, but none for a language that doesn't. So a mod with English strings alone is safe in an English game only. Unless you ship translations, leave the `Localized` flag off.
+
 Every export numbers the strings anew, and writes files for the languages the mod's strings have. A strings file from an earlier export stays where it is if its language is no longer in the mod, and its old IDs then stand for other strings. Delete such files yourself.
 
 

@@ -171,7 +171,7 @@ public static class IModExt
             Encodings = encodings,
             StringsWriter = mod.UsingLocalization
                 // A text that wasn't found has no ID in the duplicate, whose name no strings file has
-                ? new StringsWriter(mod.GameRelease, oldModKey, fileSystem.Path.Combine(fileSystemRoot, "Strings"), utf8, fileSystem) { KeepsStringsKeys = false }
+                ? new StringsWriter(mod.GameRelease, oldModKey, fileSystem.Path.Combine(fileSystemRoot, "Strings"), utf8, fileSystem) { KeepsStringsKeys = false, FillsLanguages = false }
                 : null,
             TextLanguages = languages
         });
