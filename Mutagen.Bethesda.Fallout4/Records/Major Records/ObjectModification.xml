@@ -22,7 +22,8 @@
         <FormLink refName="Keyword" />
       </List>
       <FormLink name="LooseMod" refName="MiscItem" recordType="LNAM" />
-      <UInt8 name="Priority" recordType="NAM1" />
+      <!-- Signed: DLC03_mod_Custom_Weapon_M4 (014457:DLCCoast.esm) holds 9C, which is -100 -->
+      <Int8 name="Priority" recordType="NAM1" />
       <String name="Filter" recordType="FLTR" />
     </Fields>
     <LinkInterface>IObjectId</LinkInterface>
