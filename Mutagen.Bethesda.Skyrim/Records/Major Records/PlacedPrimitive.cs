@@ -14,6 +14,11 @@ public partial class PlacedPrimitive
         /// A flat rectangle, X by Z. Y says nothing: as stored it is 0 or 1 in all 10,880 of Skyrim, Fallout 3 and New Vegas
         /// </summary>
         Plane,
+        /// <summary>
+        /// A line along X, for the sound of a shore or a fall: all 422 of Skyrim stand on sound markers, with X from 256 to 48,275
+        /// and with 16 and 16 (303 of them) or 0 and 2 for Y and Z (0B61C7:Skyrim.esm). The 897 that Fallout 4 calls so are the same
+        /// </summary>
+        Line,
     }
 }
 
