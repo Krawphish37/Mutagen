@@ -166,6 +166,23 @@ public partial class PlacedObject
 
 partial class PlacedObjectBinaryWriteTranslation
 {
+    /// <summary>
+    /// A lock with a level is locked: without the bit the game takes it for one that is open, whatever its level. All 3,197 installed
+    /// ones have it (02C868:Starfield.esm); of the 654 without a level 18 do. Those of a terminal's menu have a level and never the bit
+    /// </summary>
+    internal static ILockDataGetter? LockToWrite(IPlacedObjectGetter item)
+    {
+        if (item.Lock is not { } locked
+            || locked.Level == LockLevel.None
+            || locked.Flags.HasFlag(LockData.Flag.Locked))
+        {
+            return item.Lock;
+        }
+        var ret = locked.DeepCopy();
+        ret.Flags |= LockData.Flag.Locked;
+        return ret;
+    }
+
     public static partial void WriteBinaryTraversalsCustom(
         MutagenWriter writer,
         IPlacedObjectGetter item)

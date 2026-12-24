@@ -46,6 +46,7 @@ public class TriggeringRecordModule : GenerationModule
         {
             throw new ArgumentException($"{obj.Name}.{field.Name}: writeIfNullValue is for a Float, UInt8 or an Enum with writeIfNull");
         }
+        data.WriteAs = node.GetAttribute("writeAs");
         // Only these two ask for it (EmptyPlaceGenerationHelper)
         if (node.GetAttribute("emptyIf") != null && (!field.Nullable || field is not (ByteArrayType or ListType)))
         {

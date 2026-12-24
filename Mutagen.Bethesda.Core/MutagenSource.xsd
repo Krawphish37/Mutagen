@@ -365,6 +365,14 @@
               </xs:documentation>
             </xs:annotation>
           </xs:attribute>
+          <xs:attribute name="writeAs" type="xs:string" use="optional" >
+            <xs:annotation>
+              <xs:documentation>
+                For a field with a subrecord of its own whose written value the rest of the object has a say in.  The method named
+                here, written by hand in the object's write translation class, takes the item and gives what is written
+              </xs:documentation>
+            </xs:annotation>
+          </xs:attribute>
           <xs:attribute name="binary" type="MutagenBinaryType" use="optional" >
             <xs:annotation>
               <xs:documentation>

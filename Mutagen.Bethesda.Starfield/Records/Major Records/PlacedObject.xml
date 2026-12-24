@@ -84,7 +84,7 @@
       <RefList name="SnapLinks" refName="SnapLink" recordType="XSL1" counterLength="4" />
       <FormLink name="EncounterZone" recordType="XEZN" refName="Location" />
       <Float name="GeometryDirtinessScale" recordType="XGDS" />
-      <RefDirect name="Lock" refName="LockData" />
+      <RefDirect name="Lock" refName="LockData" writeAs="LockToWrite" />
       <RefList name="Properties" refName="ObjectProperty" recordType="XPPS" />
       <RefDirect name="ExternalEmittance" refName="ExternalEmittance" />
       <Float name="HeadTrackingWeight" recordType="XHTW" />

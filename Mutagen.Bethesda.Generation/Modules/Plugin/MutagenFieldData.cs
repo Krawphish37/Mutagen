@@ -27,6 +27,11 @@ public class MutagenFieldData
     /// The value that <see cref="WriteIfNull"/> writes where it isn't zero: the one the game starts with
     /// </summary>
     public string? WriteIfNullValue { get; set; }
+    /// <summary>
+    /// The name of a method in the object's write translation class, written by hand: it takes the item and gives what is written
+    /// for this field, where the rest of the object has a say in it
+    /// </summary>
+    public string? WriteAs { get; set; }
     public RecordCollection TriggeringRecordTypes { get; } = new();
     public HashSet<string> TriggeringRecordAccessors = new();
     public string TriggeringRecordSetAccessor { get; set; }

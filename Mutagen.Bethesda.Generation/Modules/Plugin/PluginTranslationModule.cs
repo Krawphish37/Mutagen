@@ -3984,7 +3984,9 @@ public class PluginTranslationModule : BinaryTranslationModule
 
                     Func<Task> generate = async () =>
                     {
-                        var accessor = Accessor.FromType(field, "item");
+                        var accessor = fieldData.WriteAs is { } writeAs
+                            ? new Accessor($"{writeAs}(item)")
+                            : Accessor.FromType(field, "item");
                         if (field is DataType dataType)
                         {
                             if (dataType.Optional)
@@ -4037,6 +4039,10 @@ public class PluginTranslationModule : BinaryTranslationModule
                                         }
 
                                         var subData = subField.Field.GetFieldData();
+                                        if (subData.WriteAs != null)
+                                        {
+                                            throw new ArgumentException($"{obj.Name}.{subField.Field.Name}: writeAs is for a field with a subrecord of its own");
+                                        }
                                         if (!subGenerator.ShouldGenerateCopyIn(subField.Field)) continue;
                                         // The break's check opens before the field, whatever its kind: a hand-written field
                                         // after a break was written outside the check, and the closing braces went one too many
