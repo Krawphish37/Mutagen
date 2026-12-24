@@ -94,7 +94,7 @@
       <RefDirect name="AmbientColors" refName="AmbientColors" />
       <Break />
       <Color name="FogFarColor" binaryType="Alpha" />
-      <Float name="FogMax" />
+      <Float name="FogMax" default="1" />
       <Float name="LightFadeBegin" />
       <Float name="LightFadeEnd" />
       <Enum name="Inherits" enumName="CellLighting.Inherit" byteLength="4" />

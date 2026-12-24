@@ -4,6 +4,22 @@ namespace Mutagen.Bethesda.Skyrim;
 
 public partial class WeatherColor
 {
+    /// <summary>
+    /// White at every time of day: what a weather's WaterMultiplierColor starts with. The oldest weathers end in front of it
+    /// (Skyrim.esm, 02E7AB); saved again in Update.esm that one has FF FF FF 00 there
+    /// </summary>
+    internal static WeatherColor White()
+    {
+        var white = Color.FromArgb(0, 255, 255, 255);
+        return new WeatherColor()
+        {
+            Sunrise = white,
+            Day = white,
+            Sunset = white,
+            Night = white,
+        };
+    }
+
     public Color this[TimeOfDay time]
     {
         get => time switch

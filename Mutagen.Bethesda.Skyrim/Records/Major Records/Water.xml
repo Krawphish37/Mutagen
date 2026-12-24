@@ -67,7 +67,7 @@
           <Float name="DepthSpecularLighting" />
           <Float name="SpecularSunSparklePower" />
           <Break />
-          <Float name="NoiseFlowmapScale" />
+          <Float name="NoiseFlowmapScale" default="1" />
         </Fields>
       </Data>
       <ByteArray name="GNAM" recordType="GNAM" />

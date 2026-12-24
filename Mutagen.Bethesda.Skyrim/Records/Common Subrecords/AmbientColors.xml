@@ -10,7 +10,7 @@
       <Color name="DirectionalZMinus" binaryType="Alpha" />
       <Break />
       <Color name="Specular" binaryType="Alpha" />
-      <Float name="Scale" />
+      <Float name="Scale" default="1" />
     </Fields>
   </Object>
 </Loqui>

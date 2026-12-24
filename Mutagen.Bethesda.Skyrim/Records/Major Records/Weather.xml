@@ -38,7 +38,7 @@
           <Break />
           <RefDirect name="SkyStaticsColor" refName="WeatherColor" />
           <Break />
-          <RefDirect name="WaterMultiplierColor" refName="WeatherColor" />
+          <RefDirect name="WaterMultiplierColor" refName="WeatherColor" default="WeatherColor.White()" />
           <RefDirect name="SunGlareColor" refName="WeatherColor" />
           <RefDirect name="MoonGlareColor" refName="WeatherColor" />
         </Fields>

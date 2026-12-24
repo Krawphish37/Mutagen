@@ -8,14 +8,14 @@
           <Float name="DefensiveMult" />
           <Break />
           <Float name="GroupOffensiveMult" />
-          <Float name="EquipmentScoreMultMelee" />
-          <Float name="EquipmentScoreMultMagic" />
-          <Float name="EquipmentScoreMultRanged" />
-          <Float name="EquipmentScoreMultShout" />
-          <Float name="EquipmentScoreMultUnarmed" />
+          <Float name="EquipmentScoreMultMelee" default="1" />
+          <Float name="EquipmentScoreMultMagic" default="1" />
+          <Float name="EquipmentScoreMultRanged" default="1" />
+          <Float name="EquipmentScoreMultShout" default="1" />
+          <Float name="EquipmentScoreMultUnarmed" default="1" />
           <Break />
-          <Float name="EquipmentScoreMultStaff" />
-          <Float name="AvoidThreatChance" />
+          <Float name="EquipmentScoreMultStaff" default="1" />
+          <Float name="AvoidThreatChance" default="0.2f" />
         </Fields>
       </Data>
       <ByteArray name="CSMD" recordType="CSMD" />
@@ -36,7 +36,7 @@
       <Float name="BashAttackMult" />
       <Float name="BashPowerAttackMult" />
       <Break />
-      <Float name="SpecialAttackMult" />
+      <Float name="SpecialAttackMult" default="0.1f" />
     </Fields>
   </Object>
   <Object name="CombatStyleCloseRange" objType="Subrecord" recordType="CSCR">
@@ -44,24 +44,24 @@
       <Float name="CircleMult" />
       <Float name="FallbackMult" />
       <Break />
-      <Float name="FlankDistance" />
-      <Float name="StalkTime" />
+      <Float name="FlankDistance" default="0.2f" />
+      <Float name="StalkTime" default="0.2f" />
     </Fields>
   </Object>
   <Object name="CombatStyleFlight" objType="Subrecord" recordType="CSFL">
     <Fields>
       <Float name="HoverChance" />
       <Break />
-      <Float name="DiveBombChance" />
-      <Float name="GroundAttackChance" />
+      <Float name="DiveBombChance" default="1" />
+      <Float name="GroundAttackChance" default="0.5f" />
       <Break />
-      <Float name="HoverTime" />
-      <Float name="GroundAttackTime" />
+      <Float name="HoverTime" default="0.5f" />
+      <Float name="GroundAttackTime" default="0.5f" />
       <Break />
-      <Float name="PerchAttackChance" />
-      <Float name="PerchAttackTime" />
+      <Float name="PerchAttackChance" default="0.5f" />
+      <Float name="PerchAttackTime" default="0.5f" />
       <Break />
-      <Float name="FlyingAttackChance" />
+      <Float name="FlyingAttackChance" default="0.75f" />
     </Fields>
   </Object>
 </Loqui>

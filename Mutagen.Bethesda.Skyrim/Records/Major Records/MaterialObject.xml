@@ -14,12 +14,12 @@
           <Float name="MaterialUvScale" />
           <P3Float name="ProjectionVector" />
           <Break />
-          <Float name="NormalDampener" />
+          <Float name="NormalDampener" default="1" />
           <Break />
           <Color name="SinglePassColor" binaryType="NoAlphaFloat" />
           <Enum name="Flags" enumName="MaterialObject.Flag" byteLength="4" />
           <Break />
-          <Bool name="HasSnow" byteLength="4" />
+          <Bool name="HasSnow" byteLength="4" default="true" />
         </Fields>
       </Data>
     </Fields>

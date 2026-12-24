@@ -101,7 +101,7 @@
           <Float name="FillColorKey2Time" />
           <Float name="FillColorKey3Time" />
           <Break />
-          <Float name="ColorScale" />
+          <Float name="ColorScale" default="1" />
           <Float name="BirthPositionOffset" />
           <Float name="BirthPositionOffsetRangePlusMinus" />
           <UInt32 name="ParticleAnimatedStartFrame" />
@@ -112,8 +112,8 @@
           <UInt32 name="ParticleAnimatedFrameCount" />
           <UInt32 name="ParticleAnimatedFrameCountVariation" />
           <Enum name="Flags" enumName="EffectShader.Flag" />
-          <Float name="FillTextureScaleU" />
-          <Float name="FillTextureScaleV" />
+          <Float name="FillTextureScaleU" default="1" />
+          <Float name="FillTextureScaleV" default="1" />
           <Break />
           <UInt32 name="SceneGraphEmitDepthLimit" />
         </Fields>
