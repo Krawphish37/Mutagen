@@ -17,7 +17,7 @@
   </Object>
   <Object name="DestructionStage" objType="Subrecord" endMarkerType="DSTF">
     <Fields>
-      <RefDirect name="Data" refName="DestructionStageData" />
+      <RefDirect name="Data" refName="DestructionStageData" writeIfNull="true" />
       <RefDirect name="Model" refName="Model">
         <RecordTypeOverrides>
           <Mapping From="MODL" To="DMDL" />

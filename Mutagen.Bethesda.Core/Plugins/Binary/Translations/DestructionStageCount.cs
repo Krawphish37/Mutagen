@@ -12,7 +12,7 @@ internal static class DestructionStageCount
     /// out, the last one keeps its Index of 2 and still wants a count of 3
     /// </summary>
     /// <param name="stages">The stages, in the order of the list</param>
-    /// <param name="index">A stage's Index, or null for a stage without DSTD</param>
+    /// <param name="index">A stage's Index, or null for a stage without Data (Skyrim), whose DSTD is written blank</param>
     /// <exception cref="OverflowException">More than 255 stages: the count is one byte</exception>
     public static byte Get<TStage>(IReadOnlyList<TStage> stages, Func<TStage, byte?> index)
     {
