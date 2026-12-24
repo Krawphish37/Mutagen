@@ -11,6 +11,7 @@
           <Float name="AngleThreshold" default="15f" />
           <Float name="PlacementRadius" default="16f" />
           <Enum name="SoundLevel" enumName="SoundLevel" byteLength="4" />
+          <!-- Written from the decal: what a program sets here has no effect on a save. An impact without a Decal has it on -->
           <Bool name="NoDecalData" byteLength="4" binary="Custom" />
         </Fields>
       </Data>

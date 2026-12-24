@@ -115,7 +115,7 @@
   </Object>
   <Object name="ScriptFragment" objType="Subrecord">
     <Fields>
-      <!-- 1 on every installed fragment (5,240 of lines); the 3 stands at the head of the whole block, in ScriptFragments -->
+      <!-- 1 on every installed fragment (5,240 of lines) but 130 of the scenes of OWR.esp, which have 27 and no names (002C14:OWR.esp); the 3 stands at the head of the whole block, in ScriptFragments -->
       <UInt8 name="ExtraBindDataVersion" default="1" />
       <String name="ScriptName" binaryType="PrependLengthUShort" />
       <String name="FragmentName" binaryType="PrependLengthUShort" />

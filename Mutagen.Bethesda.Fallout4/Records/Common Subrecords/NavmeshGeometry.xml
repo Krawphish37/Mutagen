@@ -15,7 +15,7 @@
       <RefList name="CoverTriangleMappings" counterLength="4" refName="NavmeshCoverTriangleMap" />
       <RefList name="Waypoints" refName="NavmeshWaypoint" counterLength="4" />
       <UInt32 name="GridSize" max="12" />
-      <!-- The width and depth of one square of the grid: (GridMax - GridMin) / GridSize, on every navmesh of every plugin -->
+      <!-- The width and depth of one square of the grid: (GridMax - GridMin) / GridSize, on every navmesh of every plugin. Not on 50 grids of other records (0A5A23:SS2.esm) -->
       <P2Float name="GridCellSize" />
       <P3Float name="GridMin" />
       <P3Float name="GridMax" />

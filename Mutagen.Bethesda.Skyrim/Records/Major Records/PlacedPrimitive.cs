@@ -11,7 +11,8 @@ public partial class PlacedPrimitive
         Box,
         Sphere,
         /// <summary>
-        /// A flat rectangle, X by Z. Y says nothing: as stored it is 0 or 1 in all 10,880 of Skyrim, Fallout 3 and New Vegas
+        /// A flat rectangle, X by Z, and not only of portals: of those in Skyrim.esm 2,611 stand on the portal marker, 354 on the plane
+        /// marker and 169 on the collision marker. Y says nothing: as stored it is 0 or 1 in all 4,083 installed ones
         /// </summary>
         Plane,
         /// <summary>

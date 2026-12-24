@@ -248,7 +248,7 @@
   </Object>
   <Object name="CollectionAlias" objType="Subrecord" >
     <Fields>
-      <!-- A collection begins with its ALCS, on all 4,814 installed ones -->
+      <!-- A collection begins with its ALCS, on all 4,878 installed ones -->
       <UInt32 name="ID" recordType="ALCS" writeIfNull="true" />
       <UInt8 name="MaxInitialFillCount" recordType="ALMI" nullable="False" />
       <Float name="ALAM" recordType="ALAM" unknown="true" />

@@ -306,7 +306,7 @@ partial class QuestBinaryWriteTranslation
                     locAlias.WriteToBinary(writer);
                     break;
                 case IQuestCollectionAliasGetter collAlias:
-                    // One collection to an alias, as in all 4,564 installed ones: by the game's code a second ALCS in one is a field
+                    // One collection to an alias, as in all 4,878 installed ones: by the game's code a second ALCS in one is a field
                     // of the first
                     foreach (var collection in collAlias.Collection)
                     {

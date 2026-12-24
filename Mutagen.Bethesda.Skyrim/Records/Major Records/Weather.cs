@@ -45,8 +45,8 @@ public partial class Weather
         Rainy = 0x004,
         Snow = 0x008,
         /// <summary>
-        /// The Aurora model shows at every hour, not only at night. All 19 weathers with this flag have such a model; two
-        /// of them (00105941:Skyrim.esm) have no sky statics
+        /// The Aurora model shows at every hour, not only at night. All 19 weathers with this flag have such a model; one
+        /// of them, 105941:Skyrim.esm, which Update.esm holds too, has no sky statics
         /// </summary>
         AuroraAlwaysVisible = 0x010,
         /// <summary>

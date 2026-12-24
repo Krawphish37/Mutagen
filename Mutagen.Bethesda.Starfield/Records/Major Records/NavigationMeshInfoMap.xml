@@ -11,7 +11,8 @@
     <Fields>
       <FormLink name="NavigationMesh" refName="NavigationMesh" />
       <ByteArray name="Data" byteLength="20" nullable="False" />
-      <!-- The neighboring navmeshes, those that EdgeLinks names there: all of them, and then again those that a preferred triangle links to. Named as in Fallout 3 -->
+      <!-- The neighboring navmeshes, those that EdgeLinks names there. StandardLinks holds all of them here, on 110,462 of 110,577 entries, and PreferredLinks
+           once more those that a preferred triangle links to; in Fallout 3, whose names these are, and in Fallout 4 each stands in one of the two -->
       <List name="StandardLinks" counterLength="4">
         <FormLink refName="NavigationMesh" />
       </List>

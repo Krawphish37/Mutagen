@@ -17,7 +17,8 @@
       <FormLink name="Target" recordType="XTRG">
         <Interface>IPlaced</Interface>
       </FormLink>
-      <!-- One byte: the place in the tree's list of seeds, counted from 0. In the older form of 4 bytes the seed itself, which is above 255 on
+      <!-- One byte: the place in the tree's list of seeds, counted from 0. So on 128,667 of the 128,969 whose tree has a list; 302 are past its
+           end, as 000B58:Oblivion.esm, which has 165 with a list of five. In the older form of 4 bytes the seed itself, which is above 255 on
            all 573 (022F1E:Oblivion.esm: 984707, the fifth of its tree 0232DB) -->
       <UInt32 name="SpeedTreeSeed" recordType="XSED" binary="Custom" />
       <RefDirect name="DistantLODData" refName="DistantLODData" />
