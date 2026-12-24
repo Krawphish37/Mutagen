@@ -533,7 +533,7 @@
     <U32 name="propertyCount" />
     <U16 field="LevelMin" />
     <U16 field="LevelMax" />
-    <I16 field="AddonIndex" />
+    <I16 field="ParentTemplateIndex" />
     <U8 field="Default" encoding="bool" />
     <U8 name="keywordCount" />
     <Repeat count="$keywordCount" field="Keywords"><FormID field="FormKey" /></Repeat>

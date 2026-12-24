@@ -26,7 +26,7 @@ partial class ObjectTemplateBinaryCreateTranslation<T>
         frame.Position += 1;
         item.LevelMax = frame.ReadUInt8();
         frame.Position += 1;
-        item.AddonIndex = frame.ReadInt16();
+        item.ParentTemplateIndex = frame.ReadInt16();
         item.Default = BooleanBinaryTranslation<MutagenFrame>.Instance.Parse(frame, 1);
         var keywordCount = frame.ReadUInt8();
         item.Keywords.SetTo(
@@ -153,7 +153,7 @@ partial class ObjectTemplateBinaryWriteTranslation
         writer.Write((byte)0);
         writer.Write(item.LevelMax);
         writer.Write((byte)0);
-        writer.Write(item.AddonIndex);
+        writer.Write(item.ParentTemplateIndex);
         BooleanBinaryTranslation<MutagenFrame>.Instance.Write(writer, item.Default);
         Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IKeywordGetter>>.Instance.Write(
             writer: writer,
@@ -287,7 +287,7 @@ partial class ObjectTemplateBinaryOverlay<T>
 
     public byte LevelMin => _obtsLoc.HasValue ? _recordData[_obtsLoc.Value + 8] : default;
     public byte LevelMax => _obtsLoc.HasValue ? _recordData[_obtsLoc.Value + 10] : default;
-    public short AddonIndex => _obtsLoc.HasValue ? BinaryPrimitives.ReadInt16LittleEndian(_recordData.Slice(_obtsLoc.Value + 12)) : default;
+    public short ParentTemplateIndex => _obtsLoc.HasValue ? BinaryPrimitives.ReadInt16LittleEndian(_recordData.Slice(_obtsLoc.Value + 12)) : default;
     public bool Default => _obtsLoc.HasValue ? (_recordData[_obtsLoc.Value + 14] > 0) : default;
     public IReadOnlyList<IFormLinkGetter<IKeywordGetter>> Keywords { get; private set; } = [];
     IReadOnlyList<IFormLinkGetter<IKeywordCommonGetter>>? IKeywordedGetter.Keywords => Keywords;

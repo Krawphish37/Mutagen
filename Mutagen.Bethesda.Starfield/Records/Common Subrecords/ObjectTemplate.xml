@@ -8,8 +8,9 @@
     <Fields>
       <Bool name="IsEditorOnly" recordType="OBTF" boolAsMarker="True" />
       <String name="Name" recordType="FULL" translated="Normal" />
-      <CustomLogic name="OBTSLogic" recordType="OBTS" fills="LevelMin,LevelMax,AddonIndex,Default,Keywords,MinLevelForRanks,AltLevelsPerTier,Includes,Properties" />
-      <Int16 name="AddonIndex" binary="NoGeneration" default="-1" />
+      <CustomLogic name="OBTSLogic" recordType="OBTS" fills="LevelMin,LevelMax,ParentTemplateIndex,Default,Keywords,MinLevelForRanks,AltLevelsPerTier,Includes,Properties" />
+      <!-- The place in the list of the template that this one builds on, -1 for none -->
+      <Int16 name="ParentTemplateIndex" binary="NoGeneration" default="-1" />
       <UInt16 name="LevelMin" binary="NoGeneration" />
       <UInt16 name="LevelMax" binary="NoGeneration" />
       <Bool name="Default" byteLength="1" binary="NoGeneration" />
