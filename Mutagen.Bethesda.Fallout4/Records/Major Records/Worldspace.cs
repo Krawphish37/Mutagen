@@ -255,7 +255,7 @@ partial class WorldspaceBinaryWriteTranslation
                 writer.Write(obj.SubCellsTimestamp);
                 writer.Write(obj.SubCellsUnknown);
 
-                topCell?.WriteToBinary(writer);
+                PluginUtilityTranslation.WriteTopCell(writer, topCell, static (cell, w) => cell.WriteToBinary(w));
                 ListBinaryTranslation<IWorldspaceBlockGetter>.Instance.Write(
                     writer: writer,
                     items: subCells,

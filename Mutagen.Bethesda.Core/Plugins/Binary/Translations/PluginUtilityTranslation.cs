@@ -998,4 +998,23 @@ internal static class PluginUtilityTranslation
             TextWriteContext.Record = outer;
         }
     }
+
+    /// <summary>
+    /// Writes a world's persistent cell (Worldspace.TopCell) with its header flag Persistent (0x400), also where a program made the cell and didn't
+    /// set it. By the code of Fallout 4 and New Vegas only the flag says which cell it is: without it the cell is the outdoor one at 0, 0.
+    /// All 1,286 installed ones of the six games have it
+    /// </summary>
+    internal static void WriteTopCell<TCell>(MutagenWriter writer, TCell? topCell, Action<TCell, MutagenWriter> write)
+        where TCell : class, IMajorRecordGetter
+    {
+        if (topCell == null) return;
+        var recordAt = writer.Position;
+        write(topCell, writer);
+        const int persistent = 0x400;
+        if ((topCell.MajorRecordFlagsRaw & persistent) != 0) return;
+        var end = writer.Position;
+        writer.Position = recordAt + writer.MetaData.Constants.MajorConstants.FlagLocationOffset;
+        writer.Write(topCell.MajorRecordFlagsRaw | persistent);
+        writer.Position = end;
+    }
 }

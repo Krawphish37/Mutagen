@@ -422,7 +422,7 @@ partial class OblivionModCommon
         worldGroupWriter.Write((int)GroupTypeEnum.WorldChildren);
         worldGroupWriter.Write(worldspace.SubCellsTimestamp);
         road?.WriteToBinary(worldGroupWriter);
-        topCell?.WriteToBinary(worldGroupWriter);
+        PluginUtilityTranslation.WriteTopCell(worldGroupWriter, topCell, static (cell, w) => cell.WriteToBinary(w));
         subStreams[0] = worldGroupTrib;
 
         if (subCells != null)

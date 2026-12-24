@@ -437,7 +437,7 @@ partial class Fallout4ModCommon
         worldGroupWriter.Write((int)GroupTypeEnum.WorldChildren);
         worldGroupWriter.Write(worldspace.SubCellsTimestamp);
         worldGroupWriter.Write(worldspace.SubCellsUnknown);
-        topCell?.WriteToBinary(worldGroupWriter);
+        PluginUtilityTranslation.WriteTopCell(worldGroupWriter, topCell, static (cell, w) => cell.WriteToBinary(w));
         subStreams[0] = worldGroupTrib;
 
         if (subCells != null)
