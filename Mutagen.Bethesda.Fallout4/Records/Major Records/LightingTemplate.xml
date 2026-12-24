@@ -22,17 +22,17 @@
           <Int32 name="Unknown" />
           <Break />
           <Float name="NearHeightMid" />
-          <Float name="NearHeightRange" />
+          <Float name="NearHeightRange" default="10000" />
           <Color name="FogColorHighNear" binaryType="Alpha" />
           <Color name="FogColorHighFar" binaryType="Alpha" />
-          <Float name="HighDensityScale" />
-          <Float name="FogNearScale" />
-          <Float name="FogFarScale" />
-          <Float name="FogHighNearScale" />
-          <Float name="FogHighFarScale" />
+          <Float name="HighDensityScale" default="1" />
+          <Float name="FogNearScale" default="1" />
+          <Float name="FogFarScale" default="1" />
+          <Float name="FogHighNearScale" default="1" />
+          <Float name="FogHighFarScale" default="1" />
           <Break />
           <Float name="FogHeightMid" />
-          <Float name="FogHeightRange" />
+          <Float name="FogHeightRange" default="10000" />
         </Fields>
       </Data>
       <RefDirect name="DirectionalAmbientColors" refName="AmbientColors" recordType="DALC" />

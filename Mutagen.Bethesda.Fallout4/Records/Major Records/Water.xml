@@ -48,9 +48,9 @@
           <CustomLogic name="NoiseLayerParsing" byteLength="60" />
           <Break />
           <Float name="SiltAmount" />
-          <Color name="SiltLightColor" binaryType="Alpha" />
+          <Color name="SiltLightColor" binaryType="Alpha" default="Color.FromArgb(255, 255, 255, 255)" />
           <Color name="SiltDarkColor" binaryType="Alpha" />
-          <Bool name="ScreenSpaceReflections" byteLength="1" />
+          <Bool name="ScreenSpaceReflections" byteLength="1" default="true" />
         </Fields>
       </Data>
       <RefDirect name="NoiseLayerOne" refName="WaterNoiseProperties" binary="NoGeneration" />

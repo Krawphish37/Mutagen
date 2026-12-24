@@ -87,7 +87,8 @@
           <Float name="WindDirection" integerType="Byte" min="0" max="360" multiplier="360" divisor="255" />
           <Float name="WindDirectionRange" integerType="Byte" min="0" max="180" multiplier="180" divisor="255" />
           <Break />
-          <Percent name="WindTurbulance" integerType="Byte" />
+          <!-- A new weather starts without, but a DATA of 19 bytes (00015E:Fallout4.esm) gets 0x33 of 0xFF from the game -->
+          <Percent name="WindTurbulance" integerType="Byte" valueWhenCutOff="Percent.FactoryPutInRange(0x33 / 255d)" />
         </Fields>
       </Data>
       <CustomLogic name="DisabledCloudLayers" recordType="NAM1" />

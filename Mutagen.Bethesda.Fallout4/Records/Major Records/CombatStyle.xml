@@ -31,7 +31,7 @@
           <Float name="MeleeSpecialAttackMult" />
           <Float name="MeleeBlockWhenStaggeredMult" />
           <Break />
-          <Float name="MeleeAttackWhenStaggeredMult" />
+          <Float name="MeleeAttackWhenStaggeredMult" default="1" />
         </Fields>
       </Data>
       <Float name="RangedAccuracyMult" recordType="CSRA" />
@@ -56,9 +56,9 @@
           <Float name="LongRangeAdjustRangeMult" />
           <Float name="LongRangeCrouchMult" />
           <Break />
-          <Float name="LongRangeWaitMult" />
+          <Float name="LongRangeWaitMult" default="0.5f" />
           <Break />
-          <Float name="LongRangeRangeMult" />
+          <Float name="LongRangeRangeMult" default="0.5f" />
         </Fields>
       </Data>
       <Float name="CoverSearchDistanceMult" recordType="CSCV" />

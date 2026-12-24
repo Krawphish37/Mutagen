@@ -113,18 +113,18 @@
       <Enum name="Inherits" enumName="CellLighting.Inherit" byteLength="4" />
       <Break />
       <Float name="NearHeightMid" />
-      <Float name="NearHeightRange" />
+      <Float name="NearHeightRange" default="10000" />
       <Color name="ForColorHighNear" binaryType="Alpha" />
       <Color name="ForColorHighFar" binaryType="Alpha" />
-      <Float name="HighDensityScale" />
+      <Float name="HighDensityScale" default="1" />
       <Break />
-      <Float name="FogNearScale" />
-      <Float name="FogFarScale" />
-      <Float name="FogHighNearScale" />
-      <Float name="FogHighFarScale" />
+      <Float name="FogNearScale" default="1" />
+      <Float name="FogFarScale" default="1" />
+      <Float name="FogHighNearScale" default="1" />
+      <Float name="FogHighFarScale" default="1" />
       <Break />
       <Float name="FarHeightMid" />
-      <Float name="FarHeightRange" />
+      <Float name="FarHeightRange" default="10000" />
     </Fields>
   </Object>
   <Object name="CellWaterVelocity" objType="Subrecord" recordType="XWCU">

@@ -14,7 +14,7 @@
           <Float name="MaterialUvScale" />
           <P3Float name="ProjectionVector" />
           <Break />
-          <Float name="NormalDampener" />
+          <Float name="NormalDampener" default="1" />
           <Break />
           <Color name="SinglePassColor" binaryType="NoAlphaFloat" />
           <Bool name="IsSinglePass" byteLength="4" />

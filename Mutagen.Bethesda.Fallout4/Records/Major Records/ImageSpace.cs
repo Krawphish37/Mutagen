@@ -105,7 +105,10 @@ partial class ImageSpaceBinaryCreateTranslation
         item.HdrTonemapE = frame.ReadFloat();
         item.HdrBloomThreshold = frame.ReadFloat();
         item.HdrBloomScale = frame.ReadFloat();
-        item.HdrAutoExposureMin = frame.ReadFloat();
+        // One number for both ends in the old form; the game takes it for both, and has its own 3 for the middle gray that
+        // the form lacks (000161:Fallout4.esm, the only one)
+        item.HdrAutoExposureMin = item.HdrAutoExposureMax = frame.ReadFloat();
+        item.HdrMiddleGray = 3;
         item.HdrSunlightScale = frame.ReadFloat();
         item.HdrSkyScale = frame.ReadFloat();
         item.CinematicSaturation = frame.ReadFloat();
