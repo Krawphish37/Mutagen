@@ -100,11 +100,11 @@
       <Int32 name="DirectionalRotationXY" nullable="False" />
       <Int32 name="DirectionalRotationZ" nullable="False" />
       <Break />
-      <Float name="DirectionalFade" />
+      <Float name="DirectionalFade" default="1" />
       <Break />
       <Float name="FogClipDistance" />
       <Break />
-      <Float name="FogPower" />
+      <Float name="FogPower" default="1" />
     </Fields>
   </Object>
 </Loqui>

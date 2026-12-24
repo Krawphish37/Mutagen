@@ -174,11 +174,11 @@
           <Float name="RumbleWavelength" />
           <Float name="LimbDamageMult" />
           <Break />
-          <Int32 name="ResistType" />
+          <Int32 name="ResistType" default="-1" />
           <Break />
           <Float name="SightUsage" />
-          <Float name="SemiAutomaticFireDelayMin" />
-          <Float name="SemiAutomaticFireDelayMax" />
+          <Float name="SemiAutomaticFireDelayMin" default="0.1f" />
+          <Float name="SemiAutomaticFireDelayMax" default="0.5f" />
           <Break endsFor="Fallout3" />
           <!-- FNV extended fields -->
           <Float name="DnamUnknownFloat" />

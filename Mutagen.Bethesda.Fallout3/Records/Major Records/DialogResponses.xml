@@ -62,7 +62,7 @@
       <Break />
       <FormLink name="ResponseSound" refName="Sound" />
       <Break />
-      <Bool name="UseEmotionAnimation" byteLength="1" />
+      <Bool name="UseEmotionAnimation" byteLength="1" default="true" />
       <ByteArray name="Unused3" byteLength="3" nullable="False" />
     </Fields>
   </Object>

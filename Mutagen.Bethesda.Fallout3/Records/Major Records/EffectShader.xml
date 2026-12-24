@@ -77,22 +77,22 @@
       <FormLink name="AddonModels" refName="Debris" />
       <Break />
       <Float name="HolesStartTime" />
-      <Float name="HolesEndTime" />
-      <Float name="HolesStartValue" />
+      <Float name="HolesEndTime" default="10" />
+      <Float name="HolesStartValue" default="255" />
       <Float name="HolesEndValue" />
       <Float name="EdgeWidth" />
-      <Color name="EdgeColor" binaryType="Alpha" />
+      <Color name="EdgeColor" binaryType="Alpha" default="Color.FromArgb(0, 255, 255, 255)" />
       <Float name="ExplosionWindSpeed" />
-      <UInt32 name="TextureCountU" />
-      <UInt32 name="TextureCountV" />
+      <UInt32 name="TextureCountU" default="1" />
+      <UInt32 name="TextureCountV" default="1" />
       <Break />
-      <Float name="AddonModelsFadeInTime" />
-      <Float name="AddonModelsFadeOutTime" />
-      <Float name="AddonModelsScaleStart" />
-      <Float name="AddonModelsScaleEnd" />
+      <Float name="AddonModelsFadeInTime" default="1" />
+      <Float name="AddonModelsFadeOutTime" default="1" />
+      <Float name="AddonModelsScaleStart" default="1" />
+      <Float name="AddonModelsScaleEnd" default="1" />
       <Break />
-      <Float name="AddonModelsScaleInTime" />
-      <Float name="AddonModelsScaleOutTime" />
+      <Float name="AddonModelsScaleInTime" default="1" />
+      <Float name="AddonModelsScaleOutTime" default="1" />
     </Fields>
   </Object>
 </Loqui>

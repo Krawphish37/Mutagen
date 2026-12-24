@@ -31,7 +31,7 @@
             <ModHeaderVersioning version="1.32" />
           </P3Float>
           <Break />
-          <Float name="BouncyMult">
+          <Float name="BouncyMult" default="1">
             <ModHeaderVersioning version="1.32" />
           </Float>
         </Fields>
