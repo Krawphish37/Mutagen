@@ -1,5 +1,6 @@
 using Mutagen.Bethesda.Starfield.Internals;
 using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
@@ -26,6 +27,33 @@ partial class AObjectModification
     internal const string StarshipObjectModificationName = "Spaceship_InstanceData";
     internal const string NoneObjectModificationName = " NONE";
 
+    /// <summary>
+    /// The modification's own DATA. The components stand in front of it, and some have a DATA themselves (star data, orbits,
+    /// pattern placements)
+    /// </summary>
+    internal static bool TryFindData(MajorRecordFrame majorRec, out SubrecordPinFrame data)
+    {
+        var inComponent = false;
+        foreach (var subrecord in majorRec.EnumerateSubrecords())
+        {
+            switch (subrecord.RecordTypeInt)
+            {
+                case RecordTypeInts.BFCB:
+                    inComponent = true;
+                    break;
+                case RecordTypeInts.BFCE:
+                    inComponent = false;
+                    break;
+                case RecordTypeInts.DATA when !inComponent:
+                    data = subrecord;
+                    return true;
+            }
+        }
+
+        data = default;
+        return false;
+    }
+
     public static AObjectModification CreateFromBinary(
         MutagenFrame frame,
         TypedParseParams translationParams)
@@ -35,7 +63,7 @@ partial class AObjectModification
         {
             // The type is in DATA: a compressed record is looked into once inflated, as the overlay does
             if (majorMeta.IsCompressed) majorMeta = majorMeta.Decompress(out _);
-            if (!majorMeta.TryFindSubrecord(RecordTypes.DATA, out var data))
+            if (!TryFindData(majorMeta, out var data))
             {
                 // No DATA, deleted or not: read as unknown with no target, like the overlay
                 var ret = UnknownObjectModification.CreateFromBinary(frame);
@@ -411,7 +439,7 @@ partial class AObjectModificationBinaryOverlay
         var majorRec = stream.GetMajorRecord();
         // The type is in DATA: a compressed record is looked into once inflated (the factories below inflate it again)
         if (majorRec.IsCompressed) majorRec = majorRec.Decompress(out _);
-        if (!majorRec.TryFindSubrecord(RecordTypes.DATA, out var data))
+        if (!AObjectModification.TryFindData(majorRec, out var data))
         {
             var unknown = (UnknownObjectModificationBinaryOverlay)UnknownObjectModificationBinaryOverlay.UnknownObjectModificationFactory(stream, package);
             unknown.ObjectModificationTargetName = null;
