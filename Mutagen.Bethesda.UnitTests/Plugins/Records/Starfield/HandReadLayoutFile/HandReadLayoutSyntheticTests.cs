@@ -61,7 +61,7 @@ public class HandReadLayoutSyntheticTests
         "AnyRecordNVNM/SubNVNM/RepeatVertices/Versioning/from", "AnyRecordNVNM/SubNVNM/RepeatVertices/Versioning/below",
         "AnyRecordNVNM/SubNVNM/RepeatVertices/Versioning/I32Unknown", "AnyRecordNVNM/SubNVNM/RepeatTriangles/U16CoverFlags",
         "AnyRecordNVNM/SubNVNM/RepeatEdgeLinks/I8Unknown2", "AnyRecordNVNM/SubNVNM/RepeatDoorTriangles/FormIDDoor",
-        "AnyRecordNVNM/SubNVNM/RepeatCover/U64Data", "AnyRecordNVNM/SubNVNM/RepeatCoverTriangleMappings/U16Triangle",
+        "AnyRecordNVNM/SubNVNM/RepeatCover/U64Data", "AnyRecordNVNM/SubNVNM/RepeatCoverTriangleMappings/U16TriangleEdge",
         "AnyRecordNVNM/SubNVNM/RepeatWaypoints/I32Unknown", "AnyRecordNVNM/SubNVNM/ObjectGridMaxDistance/F32Y",
         "AnyRecordNVNM/SubNVNM/RepeatGridArrays/RepeatGridCell/I16.", "AnyRecordNVNM/SubNVNM/U32CrcHash",
         "AnyRecordNVNM/SubNVNM/I32Unknown3",
@@ -270,7 +270,7 @@ public class HandReadLayoutSyntheticTests
             door.Door.SetTo(target);
             geometry.DoorTriangles.Add(door);
             geometry.Cover.Add(new NavmeshCover { Vertex1 = 0, Vertex2 = 1, Data = 0x0102_0304_0506_0708 });
-            geometry.CoverTriangleMappings.Add(new NavmeshCoverTriangleMap { Cover = 0, Triangle = 0 });
+            geometry.CoverTriangleMappings.Add(new NavmeshCoverTriangleMap { TriangleEdge = 0, Cover = 0 });
             geometry.Waypoints.Add(new NavmeshWaypoint { Location = new P3Float(7, 8, 9), TriangleIndex = 0, Unknown = 4 });
             // GridSize x GridSize arrays, as the game reads them
             for (int i = 0; i < 4; i++)

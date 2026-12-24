@@ -92,8 +92,10 @@
   </Object>
   <Object name="NavmeshCoverTriangleMap" objType="Subrecord">
     <Fields>
+      <!-- The triangle's number x 4 + its edge (0 to 2) -->
+      <UInt16 name="TriangleEdge" />
+      <!-- The number of the cover in Cover: below their count, where TriangleEdge is mostly far above it -->
       <UInt16 name="Cover" />
-      <UInt16 name="Triangle" />
     </Fields>
   </Object>
 </Loqui>
