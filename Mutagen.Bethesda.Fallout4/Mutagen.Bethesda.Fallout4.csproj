@@ -1950,6 +1950,9 @@
     <Compile Include="Records\Major Records\WorldspaceSubBlock_Generated.cs">
       <DependentUpon>Worldspace.xml</DependentUpon>
     </Compile>
+    <Compile Include="Records\Major Records\Landscape.cs">
+      <DependentUpon>Landscape.xml</DependentUpon>
+    </Compile>
     <Compile Include="Records\Major Records\Landscape_Generated.cs">
       <DependentUpon>Landscape.xml</DependentUpon>
     </Compile>

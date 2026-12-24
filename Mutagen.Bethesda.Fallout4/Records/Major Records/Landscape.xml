@@ -2,7 +2,8 @@
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
   <Object name="Landscape" recordType="LAND" objType="Record" baseClass="Fallout4MajorRecord">
     <Fields>
-      <ByteArray name="DATA" recordType="DATA" />
+      <!-- Written with the flags of the parts that are there (Landscape.cs) -->
+      <ByteArray name="DATA" recordType="DATA" binary="Custom" binaryOverlay="Normal" />
       <!-- Signed: read so, every normal of every plugin has the length 127, on hills too -->
       <Array2d name="VertexNormals" recordType="VNML" fixedWidth="33" fixedHeight="33">
         <P3Int8 />
