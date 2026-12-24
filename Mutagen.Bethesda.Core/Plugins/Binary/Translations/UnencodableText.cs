@@ -41,10 +41,17 @@ public sealed record UnencodableText(FormKey? FormKey, Type? RecordType, string?
     /// </summary>
     public Language? LeftOutLanguage { get; init; }
 
+    /// <summary>
+    /// Set where the text has no string in this language, and the strings files of the language get one of its others
+    /// (<see cref="BinaryWriteParameters.StringsFilesForAllLanguages"/>), <see cref="Text"/>, that their encoding has no place for
+    /// </summary>
+    public Language? LackedLanguage { get; init; }
+
     public override string ToString()
     {
         if (MissingStringsKey is { } key) return $"{RecordType?.Name} {EditorID} {FormKey}: no text found for string ID {key:X}";
         var where = FormKey == null ? "the plugin's header" : $"{RecordType?.Name} {EditorID} {FormKey}";
+        if (LackedLanguage is { } lacked) return $"{where}: \"{Text}\" as \"{Written}\" in the {lacked} strings file, as the text has none in {lacked}";
         return LeftOutLanguage is { } language
             ? $"{where}: \"{Text}\" ({language}) left out, written \"{Written}\""
             : $"{where}: \"{Text}\" as \"{Written}\"";
@@ -76,6 +83,9 @@ public sealed class UnencodableTextException : Exception
             : text.LeftOutLanguage != null
             ? $"{text}. A stream has no strings files: give a writer for them ({nameof(BinaryWriteParameters.StringsWriter)}), or a report that lists " +
               $"such texts ({nameof(BinaryWriteParameters.UnencodableTextReport)})."
+            : text.LackedLanguage != null
+            ? $"The strings files of a language have no place for a character of {text}. Give the text a string in that language, or give a " +
+              $"report that lists such texts ({nameof(BinaryWriteParameters.UnencodableTextReport)})."
             : $"The encoding of this write has no place for a character of {text}. Name an encoding " +
                $"({nameof(BinaryWriteParameters.Encodings)}) or, for a text that has a language (a translated name, from Skyrim on), " +
                $"the plugin's language ({nameof(BinaryWriteParameters.TargetLanguageOverride)}). " +
@@ -203,27 +213,30 @@ internal sealed class TextWriteContext
     }
 
     /// <summary>A text that goes to the strings files: each language is written in its own encoding (M85)</summary>
-    public void CheckAll(ITranslatedStringGetter item, IMutagenEncodingProvider encodings, GameRelease release)
+    public void CheckAll(ITranslatedStringGetter item, StringsWriter strings, GameRelease release)
     {
         if (!_refuse && _report == null) return;
-        foreach (var (language, text) in item)
+        foreach (var (language, text) in strings.StringsOf(item))
         {
             if (text.AsSpan().IndexOfAnyExceptInRange('\0', '\x7f') < 0) continue;
-            var encoding = encodings.GetEncoding(release, language);
+            var encoding = strings.EncodingProvider.GetEncoding(release, language);
             var bytes = new byte[encoding.GetByteCount(text)];
             encoding.GetBytes(text, bytes);
-            Check(text, bytes, encoding);
+            Check(text, bytes, encoding, lacked: strings.AllLanguages && !item.TryLookup(language, out _) ? language : null);
         }
     }
 
-    public void Check(ReadOnlySpan<char> text, ReadOnlySpan<byte> written, IMutagenEncoding encoding)
+    public void Check(ReadOnlySpan<char> text, ReadOnlySpan<byte> written, IMutagenEncoding encoding, Language? lacked = null)
     {
         // Every encoding used has ASCII as it is
         if (!_refuse && _report == null) return;
         if (text.IndexOfAnyExceptInRange('\0', '\x7f') < 0) return;
         var back = encoding.GetString(written);
         if (text.SequenceEqual(back)) return;
-        var lost = new UnencodableText(Record?.FormKey, Record?.Registration.GetterType, Record?.EditorID, text.ToString(), back);
+        var lost = new UnencodableText(Record?.FormKey, Record?.Registration.GetterType, Record?.EditorID, text.ToString(), back)
+        {
+            LackedLanguage = lacked
+        };
         if (_refuse) throw new UnencodableTextException(lost);
         _report?.Add(lost);
     }

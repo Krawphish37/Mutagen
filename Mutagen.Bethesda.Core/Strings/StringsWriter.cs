@@ -101,9 +101,36 @@ public sealed class StringsWriter : IDisposable
         var text = str as TranslatedString;
         return Register(
             source,
-            str,
+            StringsOf(str),
             own: text?.IsTakenOut(text.TargetLanguage) ?? false ? null : str.TargetLanguage,
             missing: text?.MissingInItsTables);
+    }
+
+    /// <summary>
+    /// The strings that a mod's text is written with. With <see cref="AllLanguages"/>, a language of the game that it lacks gets the one of
+    /// its own language, else the English one, else any: the first that the language's encoding holds whole, as the game shows
+    /// "LOOKUP FAILED!" for an ID it doesn't find in its own language's files. Where the encoding holds none it is the first of them all the
+    /// same, for <see cref="TextWriteContext.CheckAll"/> to refuse or list: a Russian name in English, which is in Windows-1252
+    /// </summary>
+    internal IEnumerable<KeyValuePair<Language, string>> StringsOf(ITranslatedStringGetter str)
+    {
+        if (!AllLanguages || !str.Any()) return str;
+        // One that code took out of its own language is to be none
+        if (str is TranslatedString text && text.IsTakenOut(text.TargetLanguage)) return str;
+        var ret = str.ToList();
+        var toUse = ret
+            .OrderBy(x => x.Key == str.TargetLanguage ? 0 : x.Key == Language.English ? 1 : 2)
+            .ThenBy(x => x.Key)
+            .Select(x => x.Value)
+            .ToArray();
+        // A string that its plugin's own files lack stays as they have it
+        var gaps = (str as TranslatedString)?.MissingInItsTables ?? [];
+        foreach (var language in GameConstants.Get(_release).StringsLanguages.Except(ret.Select(x => x.Key)).Except(gaps).ToArray())
+        {
+            var encoding = EncodingProvider.GetEncoding(_release, language);
+            ret.Add(new(language, toUse.FirstOrDefault(x => TextWriteContext.CanHold(encoding, x)) ?? toUse[0]));
+        }
+        return ret;
     }
 
     public uint Register(string str, Language language, StringsSource source)
@@ -303,6 +330,7 @@ public sealed class StringsWriter : IDisposable
         }
         if (AllLanguages)
         {
+            // Also for a mod without a text
             foreach (var language in GameConstants.Get(_release).StringsLanguages) subLists.GetOrAdd(language);
         }
         foreach (var item in strs)
@@ -315,16 +343,8 @@ public sealed class StringsWriter : IDisposable
             foreach (var (language, list) in subLists)
             {
                 if (item.Strings.Any(x => x.Key == language)) continue;
-                var text = ForMissing(item, language, EncodingProvider.GetEncoding(_release, language));
-                // An ID that the player's language doesn't have is shown as "LOOKUP FAILED!"
-                if (AllLanguages && !requiredLanguages.Contains(language))
-                {
-                    text ??= item.Strings
-                        .OrderBy(x => x.Key == item.Own ? 0 : x.Key == Language.English ? 1 : 2)
-                        .ThenBy(x => x.Key)
-                        .First().Value;
-                }
-                if (text != null) list.Add((text, item.Index));
+                if (ForMissing(item, language, EncodingProvider.GetEncoding(_release, language)) is not { } str) continue;
+                list.Add((str, item.Index));
             }
         }
 

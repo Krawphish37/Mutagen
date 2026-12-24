@@ -55,6 +55,31 @@ public class StringsWriterTests
         }
     }
 
+    /// <summary>Skyrim SE's English files are in Windows-1252, the others can be UTF-8</summary>
+    [Theory]
+    [MutagenAutoData]
+    public void AllLanguagesTakesTheFirstTextThatTheFilesHold(StringsWriter sut)
+    {
+        const string russian = "\u041C\u0435\u0447";
+        sut.AllLanguages = true;
+        sut.Register(
+            new TranslatedString(
+                Language.Russian,
+                new KeyValuePair<Language, string>(Language.Russian, russian),
+                new KeyValuePair<Language, string>(Language.Polish, "Miecz")),
+            StringsSource.Normal);
+        // The same mod has a text in English and French, so these aren't languages that no text has
+        sut.Register(new TranslatedString(Language.English, "Axe"), StringsSource.Normal);
+        sut.Register(new TranslatedString(Language.French, "Hache"), StringsSource.Normal);
+        sut.Dispose();
+
+        string InFile(Language language) => string.Join(" ", GetStringOverlay(sut, language, StringsSource.Normal).Select(x => $"{x.Key}:{x.Value}"));
+        InFile(Language.English).ShouldBe("1:Miecz 2:Axe 3:Hache");
+        InFile(Language.French).ShouldBe($"1:{russian} 2:Axe 3:Hache");
+        InFile(Language.Polish).ShouldBe("1:Miecz 2:Axe 3:Hache");
+        InFile(Language.German).ShouldBe($"1:{russian} 2:Axe 3:Hache");
+    }
+
     /// <summary>The game finds a text by halving the list of IDs at the head of the file, whatever thread its record was written by</summary>
     [Theory]
     [MutagenAutoData]

@@ -106,8 +106,10 @@ public sealed record BinaryWriteParameters
     public Language? TargetLanguageOverride { get; init; }
 
     /// <summary>
-    /// Whether a localized mod gets its three strings files for every language of the game, also for those its texts don't have: such a
-    /// file holds each text in the text's own language. Without it, files are written for the languages that occur in the mod.
+    /// Whether a localized mod gets its three strings files for every language of the game, also for those its texts don't have. A text
+    /// that lacks one is written there in its own language, else in English, else in any, the first that the language's encoding holds. If it
+    /// holds none, the write does as <see cref="UnencodableText"/> says: English files are in Windows-1252, and hold no Russian letters.
+    /// Without this, files are written for the languages that occur in the mod.
     /// By the game's code, Fallout 4 stops while loading a localized plugin that has no strings files in the player's language
     /// </summary>
     public bool StringsFilesForAllLanguages { get; init; }
@@ -181,7 +183,9 @@ public sealed record BinaryWriteParameters
     /// for (<see cref="Mutagen.Bethesda.Plugins.Binary.Translations.UnencodableText.MissingStringsKey"/>) or that have none in the
     /// language a plugin that isn't localized is written in, each with its record. A localized mod written to a stream without a
     /// <see cref="StringsWriter"/> adds the languages it leaves out
-    /// (<see cref="Mutagen.Bethesda.Plugins.Binary.Translations.UnencodableText.LeftOutLanguage"/>)
+    /// (<see cref="Mutagen.Bethesda.Plugins.Binary.Translations.UnencodableText.LeftOutLanguage"/>), and one written with
+    /// <see cref="StringsFilesForAllLanguages"/> the languages whose files hold none of a text's strings
+    /// (<see cref="Mutagen.Bethesda.Plugins.Binary.Translations.UnencodableText.LackedLanguage"/>)
     /// (<see cref="UnencodableTexts.List"/> runs a write to nowhere for it)
     /// </summary>
     public UnencodableTextReport? UnencodableTextReport { get; init; }

@@ -172,7 +172,7 @@ Every export numbers the strings anew, and writes files for the languages the mo
 #### Files for All Languages
 The plugins of Skyrim, Fallout 4 and Starfield come with strings files in every language of the game.  A game looks in the files of its own language only.  By its code, Fallout 4 stops while it loads a localized plugin that has no files in the player's language.
 
-`WithStringsFilesForAllLanguages` writes all three files for every language of the game, also for those that the mod's strings don't have.  Such a file holds each string in the string's own language:
+`WithStringsFilesForAllLanguages` writes all three files for every language of the game, also for those that the mod's strings don't have:
 ```csharp
 await mod.BeginWrite
     .ToPath(modPath)
@@ -181,7 +181,11 @@ await mod.BeginWrite
     .WriteAsync();
 ```
 
-It is off by default, as it adds up to 33 files beside a mod.  A mod that isn't localized needs no strings files at all.
+A string that lacks a language is written there in its own default language, else in English, else in any it has: the first of these that the encoding of that language's files can hold.
+
+Mutagen writes the English files in Windows-1252, which has no Russian or Japanese letters and only some of the Polish ones.  A name that has only Russian would be question marks there, so the export is refused, as it is for any text that its encoding can't hold.  Give such a mod English strings too.  To export it all the same, give a report (`BinaryWriteParameters.UnencodableTextReport`): it lists each such string, with the language in `LackedLanguage`.  In Skyrim LE each language's files have an encoding of their own: French accents don't fit into the Russian files, for example.
+
+The option is off by default, as it adds up to 33 files beside a mod.  A mod that isn't localized needs no strings files at all.
 
 ### Embedded Export (Localization Off)
 When the `Localized` flag is not set, Mutagen will:
