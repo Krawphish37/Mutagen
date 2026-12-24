@@ -6,11 +6,11 @@
       <RefDirect name="Model" refName="Model" />
       <Data>
         <Fields>
-          <Float name="Duration" />
+          <Float name="Duration" default="0.25f" />
           <Enum name="Orientation" enumName="Impact.OrientationType" byteLength="4" />
-          <Float name="AngleThreshold" />
-          <Float name="PlacementRadius" />
-          <Enum name="SoundLevel" enumName="SoundLevel" byteLength="4" />
+          <Float name="AngleThreshold" default="15f" />
+          <Float name="PlacementRadius" default="16f" />
+          <Enum name="SoundLevel" enumName="SoundLevel" byteLength="4" default="SoundLevel.Normal" />
           <Bool name="NoDecalData" byteLength="1" binary="Custom" />
           <Enum name="Result" enumName="Impact.ResultType" byteLength="1" />
           <Int16 name="Unknown" />

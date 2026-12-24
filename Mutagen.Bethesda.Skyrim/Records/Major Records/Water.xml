@@ -18,13 +18,13 @@
         <Fields>
           <ByteArray name="Unknown" byteLength="16" nullable="False" />
           <Float name="SpecularSunPower" />
-          <Float name="WaterReflectivity" />
-          <Float name="WaterFresnel" />
+          <Float name="WaterReflectivity" default="0.5f" />
+          <Float name="WaterFresnel" default="0.025f" />
           <Int32 name="Unknown2" />
           <Float name="FogAboveWaterDistanceNearPlane" />
           <Float name="FogAboveWaterDistanceFarPlane" />
-          <Color name="ShallowColor" binaryType="Alpha" />
-          <Color name="DeepColor" binaryType="Alpha" />
+          <Color name="ShallowColor" binaryType="Alpha" default="Color.FromArgb(0, 0, 128, 128)" />
+          <Color name="DeepColor" binaryType="Alpha" default="Color.FromArgb(0, 0, 0, 25)" />
           <Color name="ReflectionColor" binaryType="Alpha" />
           <ByteArray name="Unknown3" byteLength="20" nullable="False" />
           <Float name="DisplacementStartingSize" />
@@ -44,17 +44,17 @@
           <Float name="Unknown8" />
           <Float name="FogAboveWaterAmount" />
           <Float name="Unknown6" />
-          <Float name="FogUnderWaterAmount" />
+          <Float name="FogUnderWaterAmount" default="1f" />
           <Float name="FogUnderWaterDistanceNearPlane" />
-          <Float name="FogUnderWaterDistanceFarPlane" />
+          <Float name="FogUnderWaterDistanceFarPlane" default="1000f" />
           <Float name="WaterRefractionMagnitude" />
           <Float name="SpecularPower" />
           <Float name="Unknown7" />
           <Float name="SpecularRadius" />
           <Float name="SpecularBrightness" />
-          <Float name="NoiseLayerOneUvScale" />
-          <Float name="NoiseLayerTwoUvScale" />
-          <Float name="NoiseLayerThreeUvScale" />
+          <Float name="NoiseLayerOneUvScale" default="100f" />
+          <Float name="NoiseLayerTwoUvScale" default="100f" />
+          <Float name="NoiseLayerThreeUvScale" default="100f" />
           <Float name="NoiseLayerOneAmplitudeScale" />
           <Float name="NoiseLayerTwoAmplitudeScale" />
           <Float name="NoiseLayerThreeAmplitudeScale" />

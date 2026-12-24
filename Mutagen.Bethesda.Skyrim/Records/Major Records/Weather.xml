@@ -110,10 +110,10 @@
   </Object>
   <Object name="WeatherAlpha" objType="Subrecord">
     <Fields>
-      <Float name="Sunrise" />
-      <Float name="Day" />
-      <Float name="Sunset" />
-      <Float name="Night" />
+      <Float name="Sunrise" default="1f" />
+      <Float name="Day" default="1f" />
+      <Float name="Sunset" default="1f" />
+      <Float name="Night" default="1f" />
     </Fields>
   </Object>
   <Object name="WeatherSound" objType="Subrecord" recordType="SNAM">

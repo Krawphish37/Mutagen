@@ -8,7 +8,7 @@
           <Enum name="Action" enumName="CameraShot.ActionType" byteLength="4" />
           <Enum name="Location" enumName="CameraShot.LocationType" byteLength="4" />
           <Enum name="Target" enumName="CameraShot.LocationType" byteLength="4" />
-          <Enum name="Flags" enumName="CameraShot.Flag" byteLength="4" />
+          <Enum name="Flags" enumName="CameraShot.Flag" byteLength="4" default="CameraShot.Flag.PositionFollowsLocation | CameraShot.Flag.RotationFollowsTarget" />
           <Float name="TimeMultiplierPlayer" default="1" />
           <Float name="TimeMultiplierTarget" default="1" />
           <Float name="TimeMultiplierGlobal" default="1" />

@@ -33,7 +33,7 @@
       <Data recordType="TRDT">
         <Fields>
           <Enum name="Emotion" enumName="Emotion" byteLength="4" />
-          <UInt32 name="EmotionValue" />
+          <UInt32 name="EmotionValue" default="50" />
           <Int32 name="Unknown" />
           <UInt8 name="ResponseNumber" />
           <ByteArray name="Unknown2" byteLength="3" nullable="False" />

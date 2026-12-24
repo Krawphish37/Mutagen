@@ -3,7 +3,7 @@
   <Object name="MusicTrack" recordType="MUST" objType="Record" baseClass="StarfieldMajorRecord">
     <Fields>
       <RefDirect name="VirtualMachineAdapter" refName="VirtualMachineAdapter" overflowRecordType="XXXX" />
-      <Enum name="Type" recordType="CNAM" enumName="MusicTrack.TypeEnum" byteLength="4" nullable="False" />
+      <Enum name="Type" recordType="CNAM" enumName="MusicTrack.TypeEnum" byteLength="4" nullable="False" default="MusicTrack.TypeEnum.SingleTrack" />
       <Float name="Duration" recordType="FLTV" />
       <Float name="FadeOut" recordType="DNAM" />
       <RefDirect name="MTSH" recordType="MTSH" unknown="true" refName="SoundReference" />
