@@ -28,7 +28,8 @@
       <ByteArray name="OcclusionData" recordType="TVDT" />
       <RefDirect name="MaxHeightData" refName="CellMaxHeightData" />
       <FormLink name="LightingTemplate" refName="LightingTemplate" nullable="False" recordType="LTMP" />
-      <ByteArray name="LNAM" recordType="LNAM" />
+      <!-- The older place of Lighting.Inherits: 000025:Skyrim.esm holds 9F here and, saved again in Dragonborn.esm, there -->
+      <Enum name="LNAM" enumName="CellLighting.Inherit" byteLength="4" recordType="LNAM" nullable="True" />
       <Float name="WaterHeight" recordType="XCLW" />
       <String name="WaterNoiseTexture" recordType="XNAM" />
       <List name="Regions" recordType="XCLR">
