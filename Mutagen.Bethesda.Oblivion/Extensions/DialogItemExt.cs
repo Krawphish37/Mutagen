@@ -6,9 +6,12 @@ public static class DialogItemExt
 {
     /// <summary>
     /// Gives the overridden lines of dialogue that have no PreviousItem the line they stand behind in the load order, or 0 for the
-    /// first one of its quest in the topic, as the Construction Set does. <br/>
+    /// first one of its quest in the topic. <br/>
     /// Fallout 3 and New Vegas put an overridden line without one behind all others of its quest in the topic. What Oblivion does isn't
-    /// known, but each line of its official add-ons has one.
+    /// known, but each line of its official add-ons has one. <br/>
+    /// It is for lines that a program copied into a new mod, not for a mod read from a file, where the end can be the place meant for
+    /// such a line. Where a new line without a PreviousItem stands in front of one, the lines of that quest in the topic are left as they
+    /// are: their order in the mod is then taken as meant, as it is in Fallout 3 (topic 0C6E68:Fallout3.esm in BrokenSteel.esm).
     /// </summary>
     /// <param name="mod">Mod whose overridden lines to look at. Lines that have a PreviousItem keep it</param>
     /// <param name="loadOrder">Mods in the order they are loaded in (ListedOrder). Only those in front of the mod count</param>
@@ -38,9 +41,14 @@ public static class DialogItemExt
         var count = 0;
         foreach (var topic in mod.DialogTopics)
         {
+            var ownOrder = DialogLineOrder.QuestsWithOwnOrder(
+                mod.ModKey,
+                topic.Items
+                    .Where(x => x.PreviousItem.FormKeyNullable == null && !x.IsDeleted)
+                    .Select(x => (x.Quest.FormKey, x.FormKey)));
             foreach (var line in topic.Items)
             {
-                if (Misses(line) && order.Previous(topic.FormKey, line.Quest.FormKey, line.FormKey) is { } previous)
+                if (Misses(line) && !ownOrder.Contains(line.Quest.FormKey) && order.Previous(topic.FormKey, line.Quest.FormKey, line.FormKey) is { } previous)
                 {
                     line.PreviousItem.SetTo(previous);
                     count++;

@@ -34,6 +34,24 @@ internal sealed class DialogLineOrder
     }
 
     /// <summary>
+    /// The quests whose lines a plugin holds in an order of its own within a topic: a new line without a PNAM stands in front of an
+    /// overridden one without a PNAM. Each of them goes to the end in turn, so the order in the file is the one in the game, and a PNAM by
+    /// the master's order would turn it round: BrokenSteel.esm has two new lines in front of 0C6E72, 0C6E73 and 0C6E71:Fallout3.esm
+    /// </summary>
+    /// <param name="linesWithoutPrevious">The plugin's lines in the topic that have no PNAM, in the order it holds them</param>
+    public static IReadOnlySet<FormKey> QuestsWithOwnOrder(ModKey plugin, IEnumerable<(FormKey Quest, FormKey Line)> linesWithoutPrevious)
+    {
+        var withNewLines = new HashSet<FormKey>();
+        var ret = new HashSet<FormKey>();
+        foreach (var (quest, line) in linesWithoutPrevious)
+        {
+            if (line.ModKey == plugin) withNewLines.Add(quest);
+            else if (withNewLines.Contains(quest)) ret.Add(quest);
+        }
+        return ret;
+    }
+
+    /// <summary>
     /// The line in front of one that is loaded already: <see cref="FormKey.Null"/> for the first of its quest.
     /// Null when it has no place in that quest's list of that topic
     /// </summary>

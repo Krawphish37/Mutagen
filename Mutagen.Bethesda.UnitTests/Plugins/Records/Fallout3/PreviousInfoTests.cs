@@ -78,6 +78,26 @@ public class PreviousInfoTests
         unknown.PreviousInfo.FormKeyNullable.ShouldBeNull();
     }
 
+    /// <summary>As topic 0C6E68:Fallout3.esm in BrokenSteel.esm: each line goes to the end in turn, so the new one is first in the game</summary>
+    [Fact]
+    public void ANewLineInFrontOfOverriddenOnesStaysThere()
+    {
+        var first = Line(_master);
+        var second = Line(_master);
+        var other = Line(_master, quest: _otherQuest);
+        var otherSecond = Line(_master, quest: _otherQuest);
+
+        var secondPatched = Line(_patch, second.FormKey);
+        Line(_patch);
+        var firstPatched = Line(_patch, first.FormKey);
+        var otherPatched = Line(_patch, otherSecond.FormKey, quest: _otherQuest);
+
+        _patch.SetMissingPreviousInfos([_master]).ShouldBe(1);
+        secondPatched.PreviousInfo.FormKeyNullable.ShouldBeNull();
+        firstPatched.PreviousInfo.FormKeyNullable.ShouldBeNull();
+        otherPatched.PreviousInfo.FormKeyNullable.ShouldBe(other.FormKey);
+    }
+
     [Fact]
     public void ALineOfThePatchThatWasPutInFrontIsNamed()
     {
