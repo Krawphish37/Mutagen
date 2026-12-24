@@ -118,7 +118,7 @@ partial class WaterBinaryCreateTranslation
                     | WaterData.VersioningBreaks.Break1
                     | WaterData.VersioningBreaks.Break2
                     | WaterData.VersioningBreaks.Break3,
-                Damage = frame.ReadSubrecord().AsUInt16()
+                Damage = ReadDamage(frame)
             };
         }
         else
@@ -127,9 +127,20 @@ partial class WaterBinaryCreateTranslation
         }
     }
 
+    private static ushort ReadDamage(MutagenFrame frame)
+    {
+        frame.ReadSubrecordHeader();
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Damage");
+        var ret = frame.ReadUInt16();
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+        return ret;
+    }
+
     public static partial void FillBinaryDataCustom(MutagenFrame frame, IWaterInternal item, PreviousParse lastParsed)
     {
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Data");
         item.Data = CreateCustom(frame);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
     }
 }
 
