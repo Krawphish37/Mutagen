@@ -83,7 +83,8 @@
   </Object>
   <Object name="ScriptFragment" objType="Subrecord">
     <Fields>
-      <Int8 name="ExtraBindDataVersion" default="2" />
+      <!-- 1 on every installed fragment (9,852); the 2 stands at the head of the whole block, in ScriptFragments -->
+      <Int8 name="ExtraBindDataVersion" default="1" />
       <String name="ScriptName" binaryType="PrependLengthUShort" />
       <String name="FragmentName" binaryType="PrependLengthUShort" />
     </Fields>
