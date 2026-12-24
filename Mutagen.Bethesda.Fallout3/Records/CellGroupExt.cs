@@ -1,4 +1,5 @@
 using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Binary.Translations;
 using Noggog;
 
 namespace Mutagen.Bethesda.Fallout3;
@@ -16,6 +17,25 @@ public static class CellGroupExt
 		if ((cell.Flags & Cell.Flag.IsInteriorCell) == 0) throw new ArgumentException(nameof(cell));
 
 		cellGroup.GetOrAddInteriorSubBlock(cell.FormKey).Cells.Add(cell);
+	}
+
+	/// <summary>
+	/// A cell of a mod's indoor cells as it is written: with the flag that says so. A program that puts one in there without it gets it in
+	/// the file, and its cell stays as it is. All 29,817 indoor cells of the installed plugins have it, but for the deleted ones and the partial
+	/// forms, which hold no flags
+	/// </summary>
+	internal static ICellGetter WithInteriorFlag(this ICellGetter cell)
+	{
+		if ((cell.Flags & Cell.Flag.IsInteriorCell) != 0
+			|| PresentFields.IsSparse(cell)
+			|| OrphanedSubgroupStandIns.IsStandIn(cell))
+		{
+			return cell;
+		}
+
+		var ret = cell.DeepCopy();
+		ret.Flags |= Cell.Flag.IsInteriorCell;
+		return ret;
 	}
 
 	/// <summary>

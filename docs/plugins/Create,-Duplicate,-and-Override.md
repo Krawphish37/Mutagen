@@ -87,6 +87,8 @@ A cell stands in a block and a sub-block of its mod's or its worldspace's groups
 myMod.Cells.AddInteriorCell(cell);
 ```
 
+It takes a cell with the flag `IsInteriorCell`. One that you put into a sub-block of `Cells` yourself is written with that flag, also when your cell object doesn't have it.
+
 !!! warning "Exterior cells"
     There is one cell for each place of a worldspace. A duplicate of an exterior cell has the `Grid` of the cell it was made from: give it another, or the game throws it away and puts its objects into the cell that was there first.
 

@@ -351,7 +351,7 @@ partial class OblivionModCommon
             Parallel.ForEach(cells, parallelWriteParameters.ParallelOptions, (cell, state, counter) =>
             {
                 MemoryTributary trib = new MemoryTributary();
-                cell.WriteToBinary(new MutagenWriter(trib, bundle with {}, dispose: false));
+                cell.WithInteriorFlag().WriteToBinary(new MutagenWriter(trib, bundle with {}, dispose: false));
                 streams[(int)counter + 1] = trib;
             });
         }

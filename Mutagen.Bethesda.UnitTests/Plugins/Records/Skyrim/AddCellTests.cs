@@ -1,6 +1,8 @@
 ﻿using Shouldly;
 using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
+using Mutagen.Bethesda.Testing;
 using Mutagen.Bethesda.Testing.AutoData;
 using Noggog;
 using Noggog.Testing.Extensions;
@@ -63,6 +65,30 @@ public class AddCellTests
 		subBlock.BlockNumber.ShouldBe(0);
 		subBlock.Cells.ShouldHaveCount(1);
 		subBlock.Cells[0].ShouldBe(cell);
+	}
+
+	[Theory]
+	[InlineData(false)]
+	[InlineData(true)]
+	public void InteriorCellWithoutTheFlagIsWrittenWithIt(bool compressed)
+	{
+		var mod = new SkyrimMod(TestConstants.PluginModKey, SkyrimRelease.SkyrimSE);
+		var cell = new Cell(mod) { Flags = Cell.Flag.HasWater, IsCompressed = compressed };
+		cell.Temporary.Add(new PlacedObject(mod));
+		var subBlock = new CellSubBlock { GroupType = GroupTypeEnum.InteriorCellSubBlock };
+		subBlock.Cells.Add(cell);
+		var block = new CellBlock { GroupType = GroupTypeEnum.InteriorCellBlock };
+		block.SubBlocks.Add(subBlock);
+		mod.Cells.Add(block);
+
+		using var stream = new MemoryStream();
+		mod.WriteToBinary(stream);
+		cell.Flags.ShouldBe(Cell.Flag.HasWater);
+		using var read = SkyrimMod.CreateFromBinaryOverlay(new MemoryStream(stream.ToArray()), SkyrimRelease.SkyrimSE, mod.ModKey);
+		var written = read.EnumerateMajorRecords<ICellGetter>().ShouldHaveSingleItem();
+		written.Flags.ShouldBe(Cell.Flag.HasWater | Cell.Flag.IsInteriorCell);
+		written.IsCompressed.ShouldBe(compressed);
+		written.Temporary.ShouldHaveSingleItem().FormKey.ShouldBe(cell.Temporary[0].FormKey);
 	}
 
 	[Theory]

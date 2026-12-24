@@ -348,7 +348,8 @@ public class AlwaysWrittenSubrecordTests
     public void Fallout4_NewCell_HasFlagsAndLightingTemplate(int recordFlags, int times)
     {
         var mod = Fallout4WithCell(c => c.MajorRecordFlagsRaw = recordFlags);
-        Count(mod, "DATA", new byte[2]).ShouldBe(times);
+        // An indoor cell: with the flag that says so
+        Count(mod, "DATA", 1, 0).ShouldBe(times);
         Count(mod, "LTMP", new byte[4]).ShouldBe(times);
     }
 
@@ -405,14 +406,14 @@ public class AlwaysWrittenSubrecordTests
         {
             SubBlocks = { new StarfieldCellSubBlock { Cells = { new StarfieldCell(starfield) } } }
         });
-        Count(starfield, "DATA", new byte[4]).ShouldBe(1);
+        Count(starfield, "DATA", 1, 0, 0, 0).ShouldBe(1);
 
         var oblivion = new OblivionMod(TestConstants.PluginModKey, OblivionRelease.Oblivion);
         oblivion.Cells.Add(new OblivionCellBlock
         {
             SubBlocks = { new OblivionCellSubBlock { Cells = { new OblivionCell(oblivion) } } }
         });
-        Count(oblivion, "DATA", new byte[1]).ShouldBe(1);
+        Count(oblivion, "DATA", 1).ShouldBe(1);
     }
 
     [Fact]
