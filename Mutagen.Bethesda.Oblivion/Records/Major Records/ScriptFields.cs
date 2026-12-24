@@ -56,6 +56,20 @@ partial class ScriptFieldsBinaryWriteTranslation
         return item.CompiledScript is { Length: > 0 } ? count : Math.Max(count, item.MetadataSummary.RefCount);
     }
 
+    /// <summary>
+    /// The last number given to a variable is never below the highest number in the list, in any installed script; it can be above it,
+    /// where a variable was removed (08D302:Oblivion.esm: 15 and 13). A new script that says nothing gets the highest number
+    /// </summary>
+    private static uint LastVariableIndex(IScriptFieldsGetter item)
+    {
+        var last = item.MetadataSummary.LastVariableIndex;
+        foreach (var variable in item.LocalVariables)
+        {
+            if (variable.Data is { Index: > 0 } data && (uint)data.Index > last) last = (uint)data.Index;
+        }
+        return last;
+    }
+
     public static partial void WriteBinaryMetadataSummaryCustom(MutagenWriter writer, IScriptFieldsGetter item)
     {
         var summary = item.MetadataSummary;
@@ -64,8 +78,7 @@ partial class ScriptFieldsBinaryWriteTranslation
             writer.Write(summary.Unknown);
             writer.Write(RefCount(item));
             ScriptMetaSummaryBinaryWriteTranslation.WriteBinaryCompiledSize(writer, summary);
-            // The number of variables isn't the list's: it differs from it in many of the games' own scripts
-            writer.Write(summary.VariableCount);
+            writer.Write(LastVariableIndex(item));
             writer.Write((int)summary.Type);
         }
     }

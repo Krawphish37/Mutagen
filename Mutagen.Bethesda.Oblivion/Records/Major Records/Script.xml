@@ -20,7 +20,9 @@
       <Int32 name="Unknown" />
       <UInt32 name="RefCount" />
       <Int32 name="CompiledSize" derivative="true" binary="Custom" byteLength="4" />
-      <UInt32 name="VariableCount" />
+      <!-- The last number that was given to a variable. A removed variable's number isn't given out again, so it is no count (097609:Oblivion.esm: 5, for
+           one variable) -->
+      <UInt32 name="LastVariableIndex" />
       <Enum name="Type" enumName="ScriptFields.ScriptType" byteLength="4" />
     </Fields>
   </Object>
