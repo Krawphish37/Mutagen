@@ -196,4 +196,30 @@ public class BinaryStringUtilityTests
         }
         reader.Position.ShouldBe(300);
     }
+
+    /// <summary>
+    /// The English strings files of Skyrim's Special Edition hold UTF-8 (0ED08F:Skyrim.esm), those of Fallout 4 and Starfield Windows-1252.
+    /// Inside a plugin English is Windows-1252 in all of them
+    /// </summary>
+    [Theory]
+    [InlineData(GameRelease.SkyrimSE, new byte[] { 0xC3, 0xA9 })]
+    [InlineData(GameRelease.SkyrimLE, new byte[] { 0xE9 })]
+    [InlineData(GameRelease.Fallout4, new byte[] { 0xE9 })]
+    [InlineData(GameRelease.Starfield, new byte[] { 0xE9 })]
+    public void EnglishEncoding(GameRelease release, byte[] inStringsFile)
+    {
+        byte[] Written(IMutagenEncoding encoding)
+        {
+            var bytes = new byte[encoding.GetByteCount("\u00E9")];
+            encoding.GetBytes("\u00E9", bytes);
+            return bytes;
+        }
+
+        var strings = MutagenEncoding.GetEncoding(release, Language.English);
+        Written(strings).ShouldBe(inStringsFile);
+        strings.GetString(inStringsFile).ShouldBe("\u00E9");
+        // Not UTF-8: read as Windows-1252 in either
+        strings.GetString([0x92]).ShouldBe("\u2019");
+        Written(MutagenEncoding.GetEmbeddedEncoding(release, Language.English)).ShouldBe([0xE9]);
+    }
 }

@@ -86,6 +86,15 @@ public static class MutagenEncoding
             case GameRelease.EnderalLE:
             case GameRelease.SkyrimLE:
                 return GetSkyrimLeEncoding(language);
+            // English too: all 17 texts outside ASCII in the Special Edition's own English strings files are UTF-8 (0ED08F:Skyrim.esm,
+            // a book named with French letters). Fallout 4's and Starfield's own files have theirs in Windows-1252. For a text inside a
+            // plugin see GetEmbeddedEncoding
+            case GameRelease.SkyrimSE when language == Language.English:
+            case GameRelease.SkyrimSEGog when language == Language.English:
+            case GameRelease.SkyrimVR when language == Language.English:
+            case GameRelease.EnderalSE when language == Language.English:
+            case GameRelease.EnderalSEGog when language == Language.English:
+                return _utf8_1252;
             case GameRelease.SkyrimSE:
             case GameRelease.SkyrimSEGog:
             case GameRelease.SkyrimVR:
@@ -100,6 +109,13 @@ public static class MutagenEncoding
                 throw new NotImplementedException();
         }
     }
+
+    /// <summary>
+    /// The encoding of a text that stands in the plugin itself. English is Windows-1252 there in every game: that Skyrim's Special Edition
+    /// has it in UTF-8 is shown by strings files alone, as no plugin at hand holds such a text itself
+    /// </summary>
+    internal static IMutagenEncoding GetEmbeddedEncoding(GameRelease release, Language language) =>
+        language == Language.English ? _1252 : GetEncoding(release, language);
 
     private static IMutagenEncoding GetSkyrimLeEncoding(Language language)
     {

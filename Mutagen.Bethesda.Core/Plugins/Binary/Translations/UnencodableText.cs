@@ -145,7 +145,7 @@ internal sealed class TextWriteContext
         if (_languages == null) return true;
         return Fits(language) && (_languages.Count == 1 || Fits(TranslatedString.DefaultLanguage));
 
-        bool Fits(Language l) => CanHold(MutagenEncoding.Default.GetEncoding(release, l), text);
+        bool Fits(Language l) => CanHold(MutagenEncoding.GetEmbeddedEncoding(release, l), text);
     }
 
     /// <summary>

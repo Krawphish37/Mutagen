@@ -146,10 +146,10 @@ public sealed class ParsingMeta
 
         if (stringsReadParameters.NonLocalizedEncodingOverride == null)
         {
-            var encodingProv = stringsReadParameters.EncodingProvider ?? MutagenEncoding.Default;
             Encodings = Encodings with
             {
-                NonLocalized = encodingProv.GetEncoding(Constants.Release, TranslatedTargetLanguage)
+                NonLocalized = stringsReadParameters.EncodingProvider?.GetEncoding(Constants.Release, TranslatedTargetLanguage)
+                    ?? MutagenEncoding.GetEmbeddedEncoding(Constants.Release, TranslatedTargetLanguage)
             };
         }
         else

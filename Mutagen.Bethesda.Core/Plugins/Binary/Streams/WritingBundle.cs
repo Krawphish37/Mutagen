@@ -62,7 +62,7 @@ public sealed record WritingBundle(GameConstants Constants)
 
     /// <summary>The encoding of a text stored in the plugin: the one set, else the game's for the language (M20)</summary>
     internal IMutagenEncoding NonLocalizedEncoding(Language language) =>
-        _encodings?.NonLocalized ?? Mutagen.Bethesda.Strings.DI.MutagenEncoding.Default.GetEncoding(Constants.Release, language);
+        _encodings?.NonLocalized ?? Mutagen.Bethesda.Strings.DI.MutagenEncoding.GetEmbeddedEncoding(Constants.Release, language);
 
     /// <summary>
     /// The content is written only to be compared with a blank record's (PluginUtilityTranslation.IsBlank), and goes to no file
