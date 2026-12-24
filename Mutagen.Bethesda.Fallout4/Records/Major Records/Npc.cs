@@ -250,13 +250,18 @@ partial class NpcBinaryWriteTranslation
             }
         }
         // A key can come without a value (MSDV shorter than MSDK: TheSlogGhoulSettlers.esp): values are written up
-        // to the last one held, so keys without one stay without one
+        // to the last one held, so keys without one stay without one. That is for a compressed record alone, as all 64 such
+        // NPCs are: there the game takes 0 for the rest, in any other what stood in memory. And it takes what stands behind
+        // MSDK for the values, whatever it is, so there is always an MSDV
         var valueCount = 0;
-        for (int i = 0; i < morphs.Count; i++)
+        if (item.IsCompressed)
         {
-            if (morphs[i].Value.HasValue) valueCount = i + 1;
+            for (int i = 0; i < morphs.Count; i++)
+            {
+                if (morphs[i].Value.HasValue) valueCount = i + 1;
+            }
         }
-        if (valueCount == 0) return;
+        if (valueCount == 0) valueCount = morphs.Count;
         using (HeaderExport.Subrecord(writer, RecordTypes.MSDV))
         {
             for (int i = 0; i < valueCount; i++)
