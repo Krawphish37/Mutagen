@@ -1095,7 +1095,7 @@ public sealed class MutableLoadOrderLinkCache : ILinkCache
 
     // An identifier has no more than its FormKey and EditorID: the record says whether it is a stand-in
     private static bool HasStandIn(ILinkCache mod, FormKey formKey, Type type) =>
-        mod.TryResolve(formKey, type, out var record) && OrphanedSubgroupStandIns.IsBlank(record);
+        OrphanedSubgroupStandIns.Any && mod.TryResolve(formKey, type, out var record) && OrphanedSubgroupStandIns.IsBlank(record);
 
     /// <inheritdoc />
     public void Dispose()
@@ -2419,7 +2419,7 @@ public sealed class MutableLoadOrderLinkCache<TMod, TModGetter> : ILinkCache<TMo
 
     // An identifier has no more than its FormKey and EditorID: the record says whether it is a stand-in
     private static bool HasStandIn(ILinkCache mod, FormKey formKey, Type type) =>
-        mod.TryResolve(formKey, type, out var record) && OrphanedSubgroupStandIns.IsBlank(record);
+        OrphanedSubgroupStandIns.Any && mod.TryResolve(formKey, type, out var record) && OrphanedSubgroupStandIns.IsBlank(record);
 
     /// <inheritdoc />
     public void Dispose()

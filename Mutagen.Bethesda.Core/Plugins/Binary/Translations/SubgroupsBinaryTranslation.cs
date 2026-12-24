@@ -78,6 +78,9 @@ internal static class OrphanedSubgroupStandIns
     // Every record written or looked up is asked, and hardly any plugin has one
     private static volatile bool _any;
 
+    /// <summary>Whether any record was made a stand-in at all, for a caller that has to look the record up to ask about it</summary>
+    public static bool Any => _any;
+
     public static void Mark(object record, GameRelease release)
     {
         StandIns.AddOrUpdate(record, new StandIn(release));
