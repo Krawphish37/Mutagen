@@ -189,7 +189,8 @@
           <Float name="ValueAMod2" />
           <Float name="ValueAMod3" />
           <Break />
-          <Enum name="PowerAttackAnimationOverride" enumName="Weapon.PowerAttackAnim" byteLength="4" default="Weapon.PowerAttackAnim.Default" />
+          <!-- A new weapon starts with 255; the loader blanks the block before it reads one, so a DNAM that ends in front has 0 (021367:FalloutNV.esm) -->
+          <Enum name="PowerAttackAnimationOverride" enumName="Weapon.PowerAttackAnim" byteLength="4" default="Weapon.PowerAttackAnim.Default" valueWhenCutOff="default(Weapon.PowerAttackAnim)" />
           <UInt32 name="StrengthReq" />
           <Break />
           <UInt8 name="DnamUnknown1" />
