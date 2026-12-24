@@ -6,7 +6,7 @@
       <UInt8 name="Opacity" nullable="False" recordType="ANAM" />
       <Enum name="Flags" enumName="Water.Flag" byteLength="1" recordType="FNAM" nullable="False" />
       <FormLink name="Material" refName="MaterialType" recordType="TNAM" />
-      <!-- What one hears near the water: all 121 links go to one of 3 sounds that loop -->
+      <!-- What one hears near the water: all 61 links go to one of 3 sounds that loop -->
       <FormLink name="Sound" refName="SoundDescriptor" recordType="SNAM" />
       <FormLink name="ConsumeSpell" refName="Spell" recordType="XNAM" />
       <FormLink name="ContactSpell" refName="Spell" recordType="YNAM" />
