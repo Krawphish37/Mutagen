@@ -4012,7 +4012,26 @@ public class PluginTranslationModule : BinaryTranslationModule
                                         // after a break was written outside the check, and the closing braces went one too many
                                         if (subField.BreakIndex != -1)
                                         {
-                                            sb.AppendLine($"if (!item.{dataType.StateName}.HasFlag({obj.Name}.{dataType.EnumName}.Break{subField.BreakIndex}))");
+                                            var notEnded = $"!item.{dataType.StateName}.HasFlag({obj.Name}.{dataType.EnumName}.Break{subField.BreakIndex})";
+                                            if (dataType.BreaksEndingFor.TryGetValue(subField.BreakIndex, out var endsFor))
+                                            {
+                                                var goesOn = $"{writerAccess}.MetaData.Constants.Release != {nameof(GameRelease)}.{endsFor}".AsEnumerable()
+                                                    .And(BreakMarks.HoldsSomethingBehind(dataType, subField.BreakIndex, "item"))
+                                                    .ToArray();
+                                                sb.AppendLine($"// {endsFor} has nothing behind this: written for it only when something is set there");
+                                                sb.AppendLine($"if ({notEnded}");
+                                                using (sb.IncreaseDepth())
+                                                {
+                                                    for (int i = 0; i < goesOn.Length; i++)
+                                                    {
+                                                        sb.AppendLine($"{(i == 0 ? "&& (" : "    || ")}{goesOn[i]}{(i == goesOn.Length - 1 ? "))" : null)}");
+                                                    }
+                                                }
+                                            }
+                                            else
+                                            {
+                                                sb.AppendLine($"if ({notEnded})");
+                                            }
                                             sb.AppendLine("{");
                                             sb.Depth++;
                                         }

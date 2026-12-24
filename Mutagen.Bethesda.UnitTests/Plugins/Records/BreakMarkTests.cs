@@ -1,7 +1,11 @@
+using System.Buffers.Binary;
 using System.Drawing;
 using System.Reflection;
 using Mutagen.Bethesda.Fallout4;
 using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Binary.Streams;
+using Mutagen.Bethesda.Plugins.Masters;
+using Mutagen.Bethesda.Plugins.Meta;
 using Mutagen.Bethesda.Plugins.Records;
 using Shouldly;
 using Xunit;
@@ -155,6 +159,51 @@ public class BreakMarkTests
         style.Versioning.ShouldBe(OB.CombatStyleData.VersioningBreaks.Break4);
         style.Flags = OB.CombatStyle.Flag.DoNotAcquire;
         style.Versioning.ShouldBe(default);
+    }
+
+    /// <summary>
+    /// A weapon's and an armor's DNAM end earlier in Fallout 3 than in New Vegas. The game written for decides, and what is
+    /// set behind that end is written all the same
+    /// </summary>
+    [Theory]
+    [InlineData(GameRelease.Fallout3, false, 136, 4)]
+    [InlineData(GameRelease.Fallout3, true, 204, 12)]
+    [InlineData(GameRelease.FalloutNV, false, 204, 12)]
+    [InlineData(GameRelease.FalloutNV, true, 204, 12)]
+    public void SubrecordEndsWhereTheGameWrittenForEndsIt(GameRelease release, bool setBehind, int weaponLength, int armorLength)
+    {
+        var weapon = new F3.Weapon(_formKey, F3.Fallout3Release.Fallout3);
+        var armor = new F3.Armor(_formKey, F3.Fallout3Release.Fallout3);
+        if (setBehind)
+        {
+            weapon.SkillReq = 50;
+            armor.DamageThreshold = 5;
+        }
+
+        DnamLength(weapon, release).ShouldBe(weaponLength);
+        DnamLength(armor, release).ShouldBe(armorLength);
+    }
+
+    private static int DnamLength(F3.IFallout3MajorRecordGetter record, GameRelease release)
+    {
+        var constants = GameConstants.Get(release);
+        var masters = new MasterReferenceCollection(_formKey.ModKey);
+        using var stream = new MemoryStream();
+        using (var writer = new MutagenWriter(
+                   stream,
+                   new WritingBundle(constants)
+                   {
+                       MasterReferences = masters,
+                       SeparatedMasterPackage = SeparatedMasterPackage.NotSeparate(masters),
+                       ModHeaderVersion = constants.DefaultModHeaderVersion,
+                   },
+                   dispose: false))
+        {
+            record.WriteToBinary(writer);
+        }
+        var bytes = stream.ToArray();
+        var at = bytes.AsSpan().IndexOf("DNAM"u8);
+        return BinaryPrimitives.ReadUInt16LittleEndian(bytes.AsSpan(at + 4));
     }
 
     private static object Make(Type type)

@@ -179,7 +179,7 @@
           <Float name="SightUsage" />
           <Float name="SemiAutomaticFireDelayMin" />
           <Float name="SemiAutomaticFireDelayMax" />
-          <Break />
+          <Break endsFor="Fallout3" />
           <!-- FNV extended fields -->
           <Float name="DnamUnknownFloat" />
           <Enum name="EffectMod1" enumName="Weapon.ModEffect" byteLength="4" />

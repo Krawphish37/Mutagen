@@ -12,7 +12,13 @@ public class DataType : SetMarkerType
     public const string BREAK = "Break";
     public const string RANGE = "Range";
     public const string MIN = "Min";
+    public const string ENDS_FOR = "endsFor";
     public List<int> BreakIndices = new List<int>();
+    /// <summary>
+    /// The breaks that end the subrecord for one game (xml endsFor="Fallout3"), by the break's index: a plugin written for
+    /// it goes on past the break only when a field behind it holds something
+    /// </summary>
+    public Dictionary<int, GameRelease> BreaksEndingFor = new Dictionary<int, GameRelease>();
     public List<DataTypeRange> RangeIndices = new List<DataTypeRange>();
     public bool HasStateLogic => this.Optional || this.BreakIndices.Count > 0 || this.RangeIndices.Count > 0;
     public string EnumName => $"{this.GetFieldData().RecordType.Value.Type}DataType";
@@ -69,6 +75,10 @@ public class DataType : SetMarkerType
             {
                 if (fieldNode.Name.LocalName.Equals(BREAK))
                 {
+                    if (fieldNode.TryGetAttribute(ENDS_FOR, out var endsFor))
+                    {
+                        BreaksEndingFor.Add(BreakIndices.Count, Enum.Parse<GameRelease>(endsFor.Value));
+                    }
                     BreakIndices.Add(this.SubFields.Count);
                     continue;
                 }

@@ -9472,7 +9472,28 @@ namespace Mutagen.Bethesda.Fallout3
                         FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                             writer: writer,
                             item: item.SemiAutomaticFireDelayMax);
-                        if (!item.DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break2))
+                        // Fallout3 has nothing behind this: written for it only when something is set there
+                        if (!item.DNAMDataTypeState.HasFlag(Weapon.DNAMDataType.Break2)
+                            && (writer.MetaData.Constants.Release != GameRelease.Fallout3
+                                || item.DnamUnknownFloat != default
+                                || item.EffectMod1 != default
+                                || item.EffectMod2 != default
+                                || item.EffectMod3 != default
+                                || item.ValueAMod1 != default
+                                || item.ValueAMod2 != default
+                                || item.ValueAMod3 != default
+                                || item.PowerAttackAnimationOverride != Weapon.PowerAttackAnimationOverrideDefault
+                                || item.StrengthReq != default
+                                || item.DnamUnknown1 != default
+                                || item.ReloadAnimationMod != default
+                                || item.DnamUnknown2 != default
+                                || item.RegenRate != default
+                                || item.KillImpulse != default
+                                || item.ValueBMod1 != default
+                                || item.ValueBMod2 != default
+                                || item.ValueBMod3 != default
+                                || item.ImpulseDist != default
+                                || item.SkillReq != default))
                         {
                             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                                 writer: writer,

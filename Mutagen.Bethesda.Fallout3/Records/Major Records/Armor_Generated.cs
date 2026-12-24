@@ -3829,7 +3829,12 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 writer.Write(item.DamageResistance);
                 writer.Write(item.DnamSlot1);
-                if (!item.DNAMDataTypeState.HasFlag(Armor.DNAMDataType.Break0))
+                // Fallout3 has nothing behind this: written for it only when something is set there
+                if (!item.DNAMDataTypeState.HasFlag(Armor.DNAMDataType.Break0)
+                    && (writer.MetaData.Constants.Release != GameRelease.Fallout3
+                        || item.DamageThreshold != default
+                        || item.DnamSlot2 != default
+                        || item.DnamUnused != default))
                 {
                     FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                         writer: writer,

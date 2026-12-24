@@ -60,7 +60,7 @@
         <Fields>
           <Int16 name="DamageResistance" />
           <UInt16 name="DnamSlot1" />
-          <Break />
+          <Break endsFor="Fallout3" />
           <Float name="DamageThreshold" />
           <UInt16 name="DnamSlot2" />
           <UInt16 name="DnamUnused" />

@@ -116,6 +116,27 @@ public static class BreakMarks
     }
 
     /// <summary>
+    /// The checks of whether any field behind a break of a data subrecord holds something, for a writer: they ask the
+    /// getter, so an overlay too, and don't stop at the marks
+    /// </summary>
+    public static IReadOnlyList<string> HoldsSomethingBehind(DataType dataType, int breakIndex, string item)
+    {
+        var ret = new List<string>();
+        foreach (var field in dataType.IterateFieldsWithMeta().Where(f => f.EncounteredBreaks.Contains(breakIndex)).Select(f => f.Field))
+        {
+            var data = field.GetFieldData();
+            if (field is not TypicalTypeGeneration || data.HasVersioning || data.Binary != BinaryGenerationType.Normal)
+            {
+                throw new NotImplementedException(
+                    $"{field.ObjectGen.Name}.{field.Name} stands behind a break with {DataType.ENDS_FOR}, and only plain values without form version checks are asked there");
+            }
+            var check = HoldsSomething(field, item);
+            if (check != null) ret.Add(check);
+        }
+        return ret;
+    }
+
+    /// <summary>
     /// The form version check of a field, where the class can make it: a record knows its form version, while an object
     /// in one doesn't, and neither knows the version of a plugin's header
     /// </summary>
@@ -131,10 +152,10 @@ public static class BreakMarks
     /// field behind the end of the data. Null for a field that doesn't count. A decimal counts however small it is, so
     /// it isn't asked with the Equals of the generated classes and points, which allow a billionth
     /// </summary>
-    private static string? HoldsSomething(TypeGeneration field)
+    private static string? HoldsSomething(TypeGeneration field, string item = "this")
     {
         if (!field.Enabled || !field.IntegrateField || field.Derivative || !field.GetFieldData().OpensBreak) return null;
-        var accessor = $"this.{field.Name}";
+        var accessor = $"{item}.{field.Name}";
         var check = field switch
         {
             LoquiType { Nullable: true } => $"{accessor} != null",
@@ -153,7 +174,7 @@ public static class BreakMarks
             P2FloatType => $"{accessor}.X != 0 || {accessor}.Y != 0",
             P3FloatType => $"{accessor}.X != 0 || {accessor}.Y != 0 || {accessor}.Z != 0",
             Loqui.Generation.BoolType { HasDefault: false } => accessor,
-            TypicalTypeGeneration typical => $"{accessor} != {(typical.HasDefault ? typical.DefaultValueMemberName : "default")}",
+            TypicalTypeGeneration typical => $"{accessor} != {(typical.HasDefault ? $"{(item == "this" ? null : $"{field.ObjectGen.Name}.")}{typical.DefaultValueMemberName}" : "default")}",
             _ => null,
         };
         if (check == null)
