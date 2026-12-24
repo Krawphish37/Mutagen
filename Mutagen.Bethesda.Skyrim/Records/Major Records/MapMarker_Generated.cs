@@ -1133,7 +1133,7 @@ namespace Mutagen.Bethesda.Skyrim
                 item.Flags,
                 length: 1,
                 header: translationParams.ConvertToCustom(RecordTypes.FNAM));
-            StringBinaryTranslation.Instance.WriteNullable(
+            StringBinaryTranslation.Instance.WriteOrBlank(
                 writer: writer,
                 item: item.Name,
                 header: translationParams.ConvertToCustom(RecordTypes.FULL),

@@ -1188,14 +1188,14 @@ namespace Mutagen.Bethesda.Fallout3
                 item.Flags,
                 length: 1,
                 header: translationParams.ConvertToCustom(RecordTypes.FNAM));
-            StringBinaryTranslation.Instance.WriteNullable(
+            StringBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.Name,
+                item: item.Name ?? string.Empty,
                 header: translationParams.ConvertToCustom(RecordTypes.FULL),
                 binaryType: StringBinaryType.NullTerminate);
-            EnumBinaryTranslation<MapMarker.MarkerType, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+            EnumBinaryTranslation<MapMarker.MarkerType, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
-                item.Type,
+                item.Type ?? default,
                 length: 2,
                 header: translationParams.ConvertToCustom(RecordTypes.TNAM));
             if (writer.MetaData.ModHeaderVersion!.Value >= 1.32f)

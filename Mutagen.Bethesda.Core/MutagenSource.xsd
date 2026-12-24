@@ -327,6 +327,13 @@
               </xs:documentation>
             </xs:annotation>
           </xs:attribute>
+          <xs:attribute name="writeIfNullValue" type="xs:string" use="optional" >
+            <xs:annotation>
+              <xs:documentation>
+                For a Float with writeIfNull: the value written when it is null, where the game starts with another one than 0
+              </xs:documentation>
+            </xs:annotation>
+          </xs:attribute>
           <xs:attribute name="binary" type="MutagenBinaryType" use="optional" >
             <xs:annotation>
               <xs:documentation>

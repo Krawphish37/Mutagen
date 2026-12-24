@@ -42,14 +42,14 @@ public class EnumBinaryTranslationGeneration : BinaryTranslationGeneration
     {
         var eType = typeGen as EnumType;
         var data = typeGen.CustomData[Constants.DataKey] as MutagenFieldData;
-        var nullable = typeGen.Nullable && eType.NullableFallbackInt == null;
+        var nullable = typeGen.Nullable && eType.NullableFallbackInt == null && !data.WriteIfNull;
         using (var args = sb.Call(
                    $"{NamespacePrefix}{GetTranslatorInstance(typeGen, getter: true)}.Write{(nullable ? "Nullable" : null)}"))
         {
             args.Add(writerAccessor.Access);
             if (eType.NullableFallbackInt == null)
             {
-                args.Add($"{itemAccessor}");
+                args.Add($"{itemAccessor}{(data.WriteIfNull ? " ?? default" : null)}");
             }
             else
             {

@@ -1351,20 +1351,20 @@ namespace Mutagen.Bethesda.Starfield
                 writer.Write(item.Type);
                 writer.Write(item.Unknown);
             }
-            UInt16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+            UInt16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.VNAM,
+                item: item.VNAM ?? default,
                 header: translationParams.ConvertToCustom(RecordTypes.VNAM));
-            StringBinaryTranslation.Instance.WriteNullable(
+            StringBinaryTranslation.Instance.WriteOrBlank(
                 writer: writer,
                 item: item.UNAM,
                 header: translationParams.ConvertToCustom(RecordTypes.UNAM),
                 binaryType: StringBinaryType.NullTerminate,
                 source: StringsSource.Normal,
                 allowOverflow: false);
-            ByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+            ByteBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.VISI,
+                item: item.VISI ?? default,
                 header: translationParams.ConvertToCustom(RecordTypes.VISI));
         }
 

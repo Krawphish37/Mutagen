@@ -98,9 +98,11 @@
 
   <Object name="MapMarker" objType="Subrecord">
     <Fields>
+      <!-- The games read a marker as a fixed chain: XMRK, FNAM, FULL, TNAM. At the first one missing they stop, and step over what stands in its
+           place: without TNAM that is DATA, the marker's place. All 593 markers of the two games' own plugins have the four -->
       <Enum name="Flags" enumName="MapMarker.Flag" recordType="FNAM" byteLength="1" nullable="False" />
-      <String name="Name" recordType="FULL" nullable="True" />
-      <Enum name="Type" enumName="MapMarker.MarkerType" recordType="TNAM" byteLength="2" />
+      <String name="Name" recordType="FULL" nullable="True" writeIfNull="true" />
+      <Enum name="Type" enumName="MapMarker.MarkerType" recordType="TNAM" byteLength="2" writeIfNull="true" />
       <FormLink name="Reputation" recordType="WMI1" refName="Reputation">
         <ModHeaderVersioning version="1.32" />
       </FormLink>
@@ -109,11 +111,13 @@
 
   <Object name="AudioData" objType="Subrecord">
     <Fields>
-      <String name="LocationName" recordType="FULL" />
-      <FormLink name="Location" recordType="CNAM" refName="MediaLocationController" />
-      <Bool name="UseControllerValues" recordType="BNAM" byteLength="4" />
-      <Float name="Layer2TriggerPercent" recordType="MNAM" />
-      <Float name="Layer3TriggerPercent" recordType="NNAM" />
+      <!-- Behind MMRK New Vegas reads these five in this order, as a map marker: at the first one missing it stops. All 689 in its own plugins
+           have the five. 0.33 and 0.67 are what the game starts with, and what all 689 hold -->
+      <String name="LocationName" recordType="FULL" writeIfNull="true" />
+      <FormLink name="Location" recordType="CNAM" refName="MediaLocationController" writeIfNull="true" />
+      <Bool name="UseControllerValues" recordType="BNAM" byteLength="4" writeIfNull="true" />
+      <Float name="Layer2TriggerPercent" recordType="MNAM" writeIfNull="true" writeIfNullValue="0.33" />
+      <Float name="Layer3TriggerPercent" recordType="NNAM" writeIfNull="true" writeIfNullValue="0.67" />
     </Fields>
   </Object>
 

@@ -271,9 +271,11 @@
           <UInt8 name="Unknown" />
         </Fields>
       </Data>
-      <UInt16 name="VNAM" recordType="VNAM" unknown="true" />
-      <String name="UNAM" recordType="UNAM" unknown="true" translated="Normal" />
-      <UInt8 name="VISI" recordType="VISI" unknown="true" />
+      <!-- The game reads a marker as a fixed chain up to VISI: at the first one missing it stops, and the rest is lost. All 958 installed markers
+           have all seven, also where these three are 0, an empty text and 0 (00578D:Starfield.esm) -->
+      <UInt16 name="VNAM" recordType="VNAM" unknown="true" writeIfNull="true" />
+      <String name="UNAM" recordType="UNAM" unknown="true" translated="Normal" writeIfNull="true" />
+      <UInt8 name="VISI" recordType="VISI" unknown="true" writeIfNull="true" />
     </Fields>
   </Object>
   <Object name="GroupedPackIn" objType="Subrecord" endMarkerType="XWPK" markerType="XWPK" >

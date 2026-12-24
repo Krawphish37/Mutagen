@@ -34,10 +34,17 @@ public class TriggeringRecordModule : GenerationModule
         }
         data.WriteIfNull = node.GetAttribute<bool>("writeIfNull");
         data.WriteIfNullWith = node.GetAttribute("writeIfNullWith");
+        data.WriteIfNullValue = node.GetAttribute("writeIfNullValue");
         if ((data.WriteIfNull || data.WriteIfNullWith != null)
-            && (!field.Nullable || field is not (LoquiType or FormLinkType or UInt32Type or Fields.FloatType or Fields.StringType)))
+            && (!field.Nullable
+                || field is not (LoquiType or FormLinkType or UInt8Type or UInt16Type or UInt32Type or Fields.FloatType or Fields.StringType or Fields.EnumType)
+                && field is not BoolType { BoolAsMarker: null }))
         {
-            throw new ArgumentException($"{obj.Name}.{field.Name}: writeIfNull is for a nullable object, FormLink, UInt32, Float or String");
+            throw new ArgumentException($"{obj.Name}.{field.Name}: writeIfNull is for a nullable object, FormLink, UInt8, UInt16, UInt32, Float, String, Enum or Bool");
+        }
+        if (data.WriteIfNullValue != null && (field is not Fields.FloatType || !data.WriteIfNull && data.WriteIfNullWith == null))
+        {
+            throw new ArgumentException($"{obj.Name}.{field.Name}: writeIfNullValue is for a Float with writeIfNull");
         }
         // Only these two ask for it (EmptyPlaceGenerationHelper)
         if (node.GetAttribute("emptyIf") != null && (!field.Nullable || field is not (ByteArrayType or ListType)))

@@ -163,7 +163,9 @@
   <Object name="MapMarker" objType="Subrecord">
     <Fields>
       <Enum name="Flags" enumName="MapMarker.Flag" byteLength="1" nullable="False" recordType="FNAM" />
-      <String name="Name" recordType="FULL" nullable="True" translated="Normal" />
+      <!-- On all 494 installed markers. The games before and after read a marker as a fixed chain (XMRK, FNAM, FULL, TNAM): without FULL it has
+           no type either -->
+      <String name="Name" recordType="FULL" nullable="True" translated="Normal" writeIfNull="true" />
       <Enum name="Type" enumName="MapMarker.MarkerType" byteLength="2" nullable="False" recordType="TNAM" />
     </Fields>
   </Object>

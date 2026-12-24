@@ -1215,27 +1215,27 @@ namespace Mutagen.Bethesda.Fallout3
             MutagenWriter writer,
             TypedWriteParams translationParams)
         {
-            StringBinaryTranslation.Instance.WriteNullable(
+            StringBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.LocationName,
+                item: item.LocationName ?? string.Empty,
                 header: translationParams.ConvertToCustom(RecordTypes.FULL),
                 binaryType: StringBinaryType.NullTerminate);
-            FormLinkBinaryTranslation.Instance.WriteNullable(
+            FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.Location,
                 header: translationParams.ConvertToCustom(RecordTypes.CNAM));
-            BooleanBinaryTranslation<MutagenFrame>.Instance.WriteNullable(
+            BooleanBinaryTranslation<MutagenFrame>.Instance.Write(
                 writer: writer,
-                item: item.UseControllerValues,
+                item: item.UseControllerValues ?? default,
                 header: translationParams.ConvertToCustom(RecordTypes.BNAM),
                 byteLength: 4);
-            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Layer2TriggerPercent,
+                item: item.Layer2TriggerPercent ?? 0.33f,
                 header: translationParams.ConvertToCustom(RecordTypes.MNAM));
-            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
                 writer: writer,
-                item: item.Layer3TriggerPercent,
+                item: item.Layer3TriggerPercent ?? 0.67f,
                 header: translationParams.ConvertToCustom(RecordTypes.NNAM));
         }
 

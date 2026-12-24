@@ -23,6 +23,10 @@ public class MutagenFieldData
     /// The name of a Bool of the same object: while it is on, the field is written as with <see cref="WriteIfNull"/>
     /// </summary>
     public string? WriteIfNullWith { get; set; }
+    /// <summary>
+    /// The value that <see cref="WriteIfNull"/> writes where it isn't zero: the one the game starts with
+    /// </summary>
+    public string? WriteIfNullValue { get; set; }
     public RecordCollection TriggeringRecordTypes { get; } = new();
     public HashSet<string> TriggeringRecordAccessors = new();
     public string TriggeringRecordSetAccessor { get; set; }
