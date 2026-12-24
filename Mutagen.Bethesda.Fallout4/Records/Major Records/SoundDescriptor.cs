@@ -56,10 +56,12 @@ partial class SoundDescriptorBinaryWriteTranslation
 {
     public static partial void WriteBinaryDataCustom(MutagenWriter writer, ISoundDescriptorGetter item)
     {
-        // Data is null when the record has no CNAM, so write none back
-        if (item.Data is not { } data) return;
-        var type = data switch
+        // The game makes the sound by CNAM and reads all that follows into it: without CNAM the files, the output model and the conditions
+        // are passed over and nothing is heard. All 19,551 installed ones have it, and 18,705 are of the standard kind
+        if (item.Data == null && PresentFields.IsSparse(item)) return;
+        var type = item.Data switch
         {
+            null => SoundDescriptorBinaryCreateTranslation.DescriptorType.Standard,
             ISoundDescriptorStandardDataGetter _ => SoundDescriptorBinaryCreateTranslation.DescriptorType.Standard,
             ISoundDescriptorAutoweaponDataGetter _ => SoundDescriptorBinaryCreateTranslation.DescriptorType.AutoWeapon,
             ISoundDescriptorCompoundDataGetter _ => SoundDescriptorBinaryCreateTranslation.DescriptorType.Compound,

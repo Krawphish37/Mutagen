@@ -2,7 +2,7 @@
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
   <Object name="SoundDescriptor" objType="Record" recordType="SNDR" baseClass="SkyrimMajorRecord">
     <Fields>
-      <Enum name="Type" enumName="SoundDescriptor.DescriptorType" recordType="CNAM" byteLength="4" />
+      <Enum name="Type" enumName="SoundDescriptor.DescriptorType" recordType="CNAM" byteLength="4" writeIfNull="true" writeIfNullValue="SoundDescriptor.DescriptorType.Standard" />
       <FormLink name="Category" refName="SoundCategory" recordType="GNAM" />
       <FormLink name="AlternateSoundFor" recordType="SNAM" refName="SoundDescriptor" />
       <List name="SoundFiles">

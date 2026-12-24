@@ -56,7 +56,14 @@ internal static class PresentFields
     public static T? ZeroOrNone<T>(IMajorRecordGetter record)
         where T : struct
     {
-        return IsSparse(record) ? null : default(T);
+        return ValueOrNone(record, default(T));
+    }
+
+    /// <summary>As <see cref="ZeroOrNone{T}"/>, for a field that says nothing with zero (writeIfNullValue)</summary>
+    public static T? ValueOrNone<T>(IMajorRecordGetter record, T value)
+        where T : struct
+    {
+        return IsSparse(record) ? null : value;
     }
 
     /// <summary>

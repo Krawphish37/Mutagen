@@ -51,7 +51,10 @@ public class EnumBinaryTranslationGeneration : BinaryTranslationGeneration
             args.Add(writerAccessor.Access);
             if (eType.NullableFallbackInt == null)
             {
-                args.Add($"{itemAccessor}{(ofRecord ? $" ?? PresentFields.ZeroOrNone<{eType.NoNullTypeName}>(item)" : data.WriteIfNull ? " ?? default" : null)}");
+                var ifNull = data.WriteIfNullValue is { } value
+                    ? ofRecord ? $" ?? PresentFields.ValueOrNone(item, {value})" : $" ?? {value}"
+                    : ofRecord ? $" ?? PresentFields.ZeroOrNone<{eType.NoNullTypeName}>(item)" : data.WriteIfNull ? " ?? default" : null;
+                args.Add($"{itemAccessor}{ifNull}");
             }
             else
             {
