@@ -3,7 +3,9 @@
   <Object name="ExtraData" recordType="COED" objType="Subrecord">
     <Fields>
       <RefDirect name="Owner" refName="OwnerTarget" generateClassMembers="false" binary="Custom" byteLength="8" selectedBy="linkTarget" fills="Owner" />
-      <Float name="ItemCondition" />
+      <!-- A share: 1 is whole. 0 is a broken item, which hardly any record holds (4 of 4,141 in New Vegas, none of 2,404 in
+           Fallout 3) -->
+      <Float name="ItemCondition" default="1" />
     </Fields>
   </Object>
   <Object name="OwnerTarget" abstract="true" objType="Subrecord" enteredBy="ExtraData.Owner" />

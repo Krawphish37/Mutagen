@@ -39,7 +39,7 @@ When creating ExtraData, you should know the owner type and use the appropriate 
                 Npc = myNpc.AsLink(),
                 Global = FormLink<IGlobalGetter>.Null
             },
-            ItemCondition = 100f
+            ItemCondition = 1f
         }
     };
     container.Items.Add(entry);
@@ -62,7 +62,7 @@ When creating ExtraData, you should know the owner type and use the appropriate 
                 Faction = myFaction.AsLink(),
                 RequiredRank = 2
             },
-            ItemCondition = 100f
+            ItemCondition = 1f
         }
     };
     container.Items.Add(entry);
