@@ -9,9 +9,11 @@
         <AssetLink recordType="ANAM" assetType="SkyrimSound" />
       </List>
       <FormLink name="OutputModel" recordType="ONAM" refName="SoundOutputModel" />
-      <UInt32 name="String" recordType="FNAM" />
+      <!-- The older form of LoopAndRumble (see SoundDescriptor.cs): its bits without a name. Not null says that the
+           sound holds that form -->
+      <UInt32 name="Unknown" recordType="FNAM" binary="Custom" />
       <RefList name="Conditions" refName="Condition" />
-      <RefDirect name="LoopAndRumble" refName="SoundLoopAndRumble" />
+      <RefDirect name="LoopAndRumble" refName="SoundLoopAndRumble" binary="Custom" />
       <Data recordType="BNAM">
         <Fields>
           <Int8 name="PercentFrequencyShift" />
