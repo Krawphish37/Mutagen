@@ -33,8 +33,10 @@
       <FormLink name="PackageTemplate" recordType="PKCU" refName="Package" nullable="False" binary="Custom" byteLength="8" />
       <Int32 name="DataInputVersion" binary="NoGeneration" byteLength="4" />
       <Dict name="Data" binary="NoGeneration">
+        <!-- An unsigned byte, as everything that points at an input has it (DataInputIndices of a branch, conditions, locations): 0587DC:Skyrim.esm has
+             inputs up to 202 -->
         <Key>
-          <Int8 />
+          <UInt8 />
         </Key>
         <Value>
           <RefDirect refName="APackageData" />

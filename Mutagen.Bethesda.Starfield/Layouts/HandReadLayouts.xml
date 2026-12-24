@@ -258,8 +258,8 @@
        - idles: IDLF, then IDLC (count), IDLT (timer) and IDLA (the idles) in any order; an IDLF alone is common.
        - FillBinaryPackageTemplateCustom and FillPackageData: PKCU (the count of data inputs, then the template and the data
          input version, which the record xml's layout attributes place); one value block per data input, each ANAM (its
-         kind as text, which picks the class) and its value: CNAM (Bool: a byte; Float and ObjectList: a float; Int: a
-         uint32), TPIC (a topic input's TPIC, kept as its bytes), STSC (a scene), PTDA (a target, APackageTarget.CreateFromBinary), CITC and CTDA (a
+         kind as text, which picks the class) and its value: CNAM (Bool: a byte; Float and ObjectList: a float; Int: an
+         int32), TPIC (a topic input's TPIC, kept as its bytes), STSC (a scene), PTDA (a target, APackageTarget.CreateFromBinary), CITC and CTDA (a
          target's conditions, each CTDA with the CIS1 and CIS2 after it; C52), PLDT (a location, its generated reader), PDTO (topics); then UNAM (the input's key) and
          PNAM (its flags) per input: the k-th UNAM's entry takes the k-th block. The entries a template's names add
          later (below) come after these in the dictionary, so the blocks are its first entries (prefix).
@@ -301,7 +301,7 @@
         <Sub sig="CNAM" optional="true">
           <Switch on="dataType">
             <Case value="Bool"><U8 field="Data" encoding="bool" /></Case>
-            <Case value="Int"><U32 field="Data" /></Case>
+            <Case value="Int"><I32 field="Data" /></Case>
             <Case value="Float,ObjectList"><F32 field="Data" /></Case>
           </Switch>
         </Sub>
@@ -320,18 +320,18 @@
         <Default />
       </Switch>
     </Segments>
-    <Segments start="UNAM" field="Data" key="I8" reader="generated" at="cursor">
-      <Sub sig="UNAM"><I8 name="key" /></Sub>
+    <Segments start="UNAM" field="Data" key="U8" reader="generated" at="cursor">
+      <Sub sig="UNAM"><U8 name="key" /></Sub>
       <Sub sig="PNAM" optional="true"><U32 field="Flags" /></Sub>
     </Segments>
-    <Generated sigs="XNAM" />
+    <Sub sig="XNAM"><U8 field="NextDataInputIndex" /></Sub>
     <Segments start="ANAM" field="ProcedureTree" reader="generated" at="cursor">
       <Generated sigs="NNAM,CITC,CTDA,CIS1,CIS2,PRCB,PNAM,FNAM,PKC2" />
       <Sub sig="PFO2" optional="true" field="FlagsOverride"><Use name="PackageFlagsOverride" /></Sub>
       <Sub sig="PFO2" optional="true" at="cursor" field="FlagsOverrideUnused"><Use name="PackageFlagsOverride" /></Sub>
     </Segments>
-    <Segments start="UNAM" field="Data" key="I8" reader="generated" at="cursor">
-      <Sub sig="UNAM"><I8 name="key" /></Sub>
+    <Segments start="UNAM" field="Data" key="U8" reader="generated" at="cursor">
+      <Sub sig="UNAM"><U8 name="key" /></Sub>
       <Sub sig="BNAM" optional="true"><ZString field="Name" /></Sub>
       <Sub sig="PNAM" optional="true"><U32 field="Flags" /></Sub>
     </Segments>

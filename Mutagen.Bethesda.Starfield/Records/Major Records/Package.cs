@@ -175,7 +175,7 @@ partial class PackageBinaryCreateTranslation
         if (at >= 0) ValuePositionRecorder.End(frame);
     }
 
-    public static void FillPackageData(IMutagenReadStream stream, int expectedCount, IDictionary<sbyte, APackageData> data)
+    public static void FillPackageData(IMutagenReadStream stream, int expectedCount, IDictionary<byte, APackageData> data)
     {
         // Retrieve the expected types, then skip rest of data
         var valuesPosition = stream.Position;
@@ -214,17 +214,17 @@ partial class PackageBinaryCreateTranslation
         APackageData? lastPackage = null;
         int itemIndex = 0;
         var packages = new List<APackageData>(expectedCount);
-        var keys = new List<sbyte>(expectedCount);
+        var keys = new List<byte>(expectedCount);
         while (stream.TryGetSubrecord(out var subRecord))
         {
             var subAt = ValuePositionRecorder.Here(stream);
             switch (subRecord.RecordTypeInt)
             {
                 case RecordTypeInts.UNAM:
-                    var index = (sbyte)subRecord.Content[0];
+                    var index = subRecord.Content[0];
                     keys.Add(index);
                     var typeIndex = -1;
-                    lastPackage = data.GetOrAdd<sbyte, APackageData>(
+                    lastPackage = data.GetOrAdd<byte, APackageData>(
                         index,
                         () =>
                         {
@@ -319,7 +319,7 @@ partial class PackageBinaryCreateTranslation
                             if (contentAt >= 0) ValuePositionRecorder.At($"{key}.Data", contentAt, 4);
                             break;
                         case PackageDataInt i:
-                            i.Data = BinaryPrimitives.ReadUInt32LittleEndian(subRecord.Content);
+                            i.Data = BinaryPrimitives.ReadInt32LittleEndian(subRecord.Content);
                             if (contentAt >= 0) ValuePositionRecorder.At($"{key}.Data", contentAt, 4);
                             break;
                         default:
@@ -448,6 +448,14 @@ partial class PackageBinaryCreateTranslation
         stream.Position = end;
     }
 
+    public static partial void FillBinaryNextDataInputIndexCustom(MutagenFrame frame, IPackageInternal item, PreviousParse lastParsed)
+    {
+        var at = ValuePositionRecorder.Here(frame);
+        var xnam = frame.ReadSubrecord();
+        item.NextDataInputIndex = xnam.Content[0];
+        if (at >= 0) ValuePositionRecorder.At(nameof(item.NextDataInputIndex), at + xnam.HeaderLength, 1);
+    }
+
     public static partial void FillBinaryProcedureTreeCustom(MutagenFrame frame, IPackageInternal item, PreviousParse lastParsed)
     {
         if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, nameof(item.ProcedureTree));
@@ -474,11 +482,11 @@ partial class PackageBinaryCreateTranslation
     /// instead (M37); without it, the later values win. keep is given the subrecord's content length, with the stream at its
     /// header.
     /// </summary>
-    public static void AbsorbPackageData(IMutagenReadStream stream, IDictionary<sbyte, APackageData> dict, Action<int>? keep = null)
+    public static void AbsorbPackageData(IMutagenReadStream stream, IDictionary<byte, APackageData> dict, Action<int>? keep = null)
     {
-        var named = new HashSet<sbyte>();
+        var named = new HashSet<byte>();
         var repeat = false;
-        var order = new List<sbyte>();
+        var order = new List<byte>();
         APackageData? lastPackage = null;
         while (stream.TryGetSubrecord(out var subRecord))
         {
@@ -487,19 +495,19 @@ partial class PackageBinaryCreateTranslation
             switch (subRecord.RecordTypeInt)
             {
                 case RecordTypeInts.UNAM:
-                    repeat = keep != null && !named.Add((sbyte)subRecord.Content[0]);
+                    repeat = keep != null && !named.Add(subRecord.Content[0]);
                     if (repeat)
                     {
                         keep!(subRecord.ContentLength);
                         break;
                     }
                     var created = false;
-                    lastPackage = dict.GetOrAdd((sbyte)subRecord.Content[0], () =>
+                    lastPackage = dict.GetOrAdd(subRecord.Content[0], () =>
                     {
                         created = true;
                         return new APackageData();
                     });
-                    order.Add((sbyte)subRecord.Content[0]);
+                    order.Add(subRecord.Content[0]);
                     if (created && contentAt >= 0) ValuePositionRecorder.KeyAt($"Data[{order[^1]}]", contentAt, 1);
                     break;
                 case RecordTypeInts.BNAM:
@@ -542,7 +550,7 @@ partial class PackageBinaryWriteTranslation
             writer.Write(item.DataInputVersion);
         }
 
-        HashSet<sbyte> addedKeys = new HashSet<sbyte>();
+        HashSet<byte> addedKeys = new HashSet<byte>();
         foreach (var kv in data.OrderBy(k => k.Key))
         {
             var val = kv.Value;
@@ -690,8 +698,8 @@ partial class PackageBinaryOverlay
 {
     public IReadOnlyList<IPackageBranchGetter> ProcedureTree { get; private set; } = [];
 
-    private readonly Dictionary<sbyte, APackageData> _packageData = new Dictionary<sbyte, APackageData>();
-    public IReadOnlyDictionary<sbyte, IAPackageDataGetter> Data => _packageData.Covariant<sbyte, APackageData, IAPackageDataGetter>();
+    private readonly Dictionary<byte, APackageData> _packageData = new Dictionary<byte, APackageData>();
+    public IReadOnlyDictionary<byte, IAPackageDataGetter> Data => _packageData.Covariant<byte, APackageData, IAPackageDataGetter>();
 
     public int DataInputVersion { get; private set; }
 

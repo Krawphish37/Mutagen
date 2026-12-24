@@ -118,7 +118,7 @@ partial class PackageBinaryCreateTranslation
         FillPackageData(frame.Reader, dataCount, item.Data);
     }
 
-    public static void FillPackageData(IMutagenReadStream stream, int expectedCount, IDictionary<sbyte, APackageData> data)
+    public static void FillPackageData(IMutagenReadStream stream, int expectedCount, IDictionary<byte, APackageData> data)
     {
         // Retrieve the expected types, then skip rest of data
         var valuesPosition = stream.Position;
@@ -154,8 +154,8 @@ partial class PackageBinaryCreateTranslation
             switch (subRecord.RecordTypeInt)
             {
                 case RecordTypeInts.UNAM:
-                    var index = (sbyte)subRecord.Content[0];
-                    lastPackage = data.GetOrAdd<sbyte, APackageData>(
+                    var index = subRecord.Content[0];
+                    lastPackage = data.GetOrAdd<byte, APackageData>(
                         index,
                         () =>
                         {
@@ -238,7 +238,7 @@ partial class PackageBinaryCreateTranslation
                             f.Data = subRecord.Content.Float();
                             break;
                         case PackageDataInt i:
-                            i.Data = BinaryPrimitives.ReadUInt32LittleEndian(subRecord.Content);
+                            i.Data = BinaryPrimitives.ReadInt32LittleEndian(subRecord.Content);
                             break;
                         default:
                             throw new NotImplementedException();
@@ -340,9 +340,9 @@ partial class PackageBinaryCreateTranslation
     /// instead (M37); without it, the later values win. keep is given the subrecord's content length, with the stream at its
     /// header.
     /// </summary>
-    public static void AbsorbPackageData(IMutagenReadStream stream, IDictionary<sbyte, APackageData> dict, Action<int>? keep = null)
+    public static void AbsorbPackageData(IMutagenReadStream stream, IDictionary<byte, APackageData> dict, Action<int>? keep = null)
     {
-        var named = new HashSet<sbyte>();
+        var named = new HashSet<byte>();
         var repeat = false;
         APackageData? lastPackage = null;
         while (stream.TryGetSubrecord(out var subRecord))
@@ -350,13 +350,13 @@ partial class PackageBinaryCreateTranslation
             switch (subRecord.RecordTypeInt)
             {
                 case RecordTypeInts.UNAM:
-                    repeat = keep != null && !named.Add((sbyte)subRecord.Content[0]);
+                    repeat = keep != null && !named.Add(subRecord.Content[0]);
                     if (repeat)
                     {
                         keep!(subRecord.ContentLength);
                         break;
                     }
-                    lastPackage = dict.GetOrAdd((sbyte)subRecord.Content[0], () => new APackageData());
+                    lastPackage = dict.GetOrAdd(subRecord.Content[0], () => new APackageData());
                     break;
                 case RecordTypeInts.BNAM:
                     if (repeat)
@@ -398,7 +398,7 @@ partial class PackageBinaryWriteTranslation
             writer.Write(item.DataInputVersion);
         }
 
-        HashSet<sbyte> addedKeys = new HashSet<sbyte>();
+        HashSet<byte> addedKeys = new HashSet<byte>();
         foreach (var kv in data.OrderBy(k => k.Key))
         {
             var val = kv.Value;
@@ -493,14 +493,14 @@ partial class PackageBinaryWriteTranslation
     /// <summary>
     /// The XNAM of a package made in code: one byte, as in every file (#748). It is the number for the next input
     /// (Starfield's definition calls it NextDataInputIndex): the highest one + 1, which is what the games' own packages
-    /// without a template hold. The input numbers are bytes without a sign, though the dictionary's keys have one
+    /// without a template hold
     /// </summary>
     private static byte NextDataInputIndex(IPackageGetter item)
     {
         var next = 0;
         foreach (var index in item.Data.Keys)
         {
-            next = Math.Max(next, (byte)index + 1);
+            next = Math.Max(next, index + 1);
         }
         return (byte)Math.Min(next, byte.MaxValue);
     }
@@ -556,8 +556,8 @@ partial class PackageBinaryOverlay
 {
     public IReadOnlyList<IPackageBranchGetter> ProcedureTree { get; private set; } = [];
 
-    private readonly Dictionary<sbyte, APackageData> _packageData = new Dictionary<sbyte, APackageData>();
-    public IReadOnlyDictionary<sbyte, IAPackageDataGetter> Data => _packageData.Covariant<sbyte, APackageData, IAPackageDataGetter>();
+    private readonly Dictionary<byte, APackageData> _packageData = new Dictionary<byte, APackageData>();
+    public IReadOnlyDictionary<byte, IAPackageDataGetter> Data => _packageData.Covariant<byte, APackageData, IAPackageDataGetter>();
 
     public int DataInputVersion { get; private set; }
 

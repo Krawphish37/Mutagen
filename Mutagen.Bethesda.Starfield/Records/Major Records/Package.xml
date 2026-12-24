@@ -34,8 +34,10 @@
       <FormLink name="PackageTemplate" recordType="PKCU" refName="Package" nullable="False" binary="Custom" byteLength="8" layoutOffset="4" fills="PackageTemplate,DataInputVersion,Data" />
       <Int32 name="DataInputVersion" binary="NoGeneration" byteLength="4" layoutSubrecord="PKCU" layoutOffset="8" />
       <Dict name="Data" binary="NoGeneration">
+        <!-- An unsigned byte, as everything that points at an input has it (DataInputIndices of a branch, conditions, locations): 02BB88:Starfield.esm has
+             inputs up to 144 -->
         <Key>
-          <Int8 />
+          <UInt8 />
         </Key>
         <Value>
           <RefDirect refName="APackageData" />
@@ -84,7 +86,8 @@
   </Object>
   <Object name="PackageDataInt" objType="Subrecord" baseClass="APackageData" selectorValue="Int">
     <Fields>
-      <UInt32 name="Data" binary="NoGeneration" />
+      <!-- With a sign: FormationGroup of 0604C6:Starfield.esm is -1, no formation -->
+      <Int32 name="Data" binary="NoGeneration" />
     </Fields>
   </Object>
   <Object name="PackageDataFloat" objType="Subrecord" baseClass="APackageData" selectorValue="Float">

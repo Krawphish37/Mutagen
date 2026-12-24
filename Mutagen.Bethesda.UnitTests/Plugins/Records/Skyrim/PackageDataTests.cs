@@ -34,7 +34,7 @@ public class PackageDataTests
     ///   Phase 1 (types+values): ANAM subrecords with type strings, followed by CNAM with values
     ///   Phase 2 (indexes): UNAM subrecords with index bytes
     /// </summary>
-    private static byte[] WritePackageDataBytes(int headerCount, params (string type, sbyte index)[] entries)
+    private static byte[] WritePackageDataBytes(int headerCount, params (string type, byte index)[] entries)
     {
         var memStream = new MemoryStream();
         using (var writer = new MutagenWriter(memStream, GameConstants.SkyrimSE, dispose: false))
@@ -90,7 +90,7 @@ public class PackageDataTests
             ("Int", 1));
 
         var stream = CreateStream(bytes);
-        var data = new Dictionary<sbyte, APackageData>();
+        var data = new Dictionary<byte, APackageData>();
 
         PackageBinaryCreateTranslation.FillPackageData(stream, expectedCount: 2, data);
 
@@ -108,7 +108,7 @@ public class PackageDataTests
             ("Int", 1));
 
         var stream = CreateStream(bytes);
-        var data = new Dictionary<sbyte, APackageData>();
+        var data = new Dictionary<byte, APackageData>();
 
         PackageBinaryCreateTranslation.FillPackageData(stream, expectedCount: 2, data);
 
@@ -130,7 +130,7 @@ public class PackageDataTests
             ("Int", 1));
 
         var stream = CreateStream(bytes);
-        var data = new Dictionary<sbyte, APackageData>();
+        var data = new Dictionary<byte, APackageData>();
 
         // Should not throw - the parser should use the actual count
         PackageBinaryCreateTranslation.FillPackageData(stream, expectedCount: 3, data);
@@ -150,7 +150,7 @@ public class PackageDataTests
             ("Float", 1));
 
         var stream = CreateStream(bytes);
-        var data = new Dictionary<sbyte, APackageData>();
+        var data = new Dictionary<byte, APackageData>();
 
         // Should not throw
         PackageBinaryCreateTranslation.FillPackageData(stream, expectedCount: 1, data);
@@ -168,7 +168,7 @@ public class PackageDataTests
             ("Float", 0));
 
         var stream = CreateStream(bytes);
-        var data = new Dictionary<sbyte, APackageData>();
+        var data = new Dictionary<byte, APackageData>();
 
         PackageBinaryCreateTranslation.FillPackageData(stream, expectedCount: 1, data);
 
@@ -186,7 +186,7 @@ public class PackageDataTests
             ("Bool", 0));
 
         var stream = CreateStream(bytes);
-        var data = new Dictionary<sbyte, APackageData>();
+        var data = new Dictionary<byte, APackageData>();
 
         PackageBinaryCreateTranslation.FillPackageData(stream, expectedCount: 0, data);
 

@@ -32,8 +32,10 @@
       <FormLink name="PackageTemplate" recordType="PKCU" refName="Package" nullable="False" binary="Custom" byteLength="8" />
       <Int32 name="DataInputVersion" binary="NoGeneration" byteLength="4" />
       <Dict name="Data" binary="NoGeneration">
+        <!-- An unsigned byte, as everything that points at an input has it (DataInputIndices of a branch, conditions, locations): 000F99:FO4 NPCs Travel.esp
+             has an input 135 -->
         <Key>
-          <Int8 />
+          <UInt8 />
         </Key>
         <Value>
           <RefDirect refName="APackageData" />
@@ -84,7 +86,8 @@
   </Object>
   <Object name="PackageDataInt" objType="Subrecord" baseClass="APackageData">
     <Fields>
-      <UInt32 name="Data" binary="NoGeneration" />
+      <!-- With a sign: FormationGroup of 0604C6:Fallout4.esm is -1, no formation -->
+      <Int32 name="Data" binary="NoGeneration" />
     </Fields>
   </Object>
   <Object name="PackageDataFloat" objType="Subrecord" baseClass="APackageData">

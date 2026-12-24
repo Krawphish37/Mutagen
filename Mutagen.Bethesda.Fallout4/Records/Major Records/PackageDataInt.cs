@@ -8,5 +8,5 @@ partial class PackageDataIntBinaryOverlay
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
     string INamedRequiredGetter.Name => this.Name ?? string.Empty;
 
-    public uint Data => throw new NotImplementedException();
+    public int Data => throw new NotImplementedException();
 }
