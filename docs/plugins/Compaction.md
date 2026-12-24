@@ -46,6 +46,11 @@ This alternative will try to compact to `Small`, but will fall back to `Medium` 
 !!! warning "What does not follow"
     Links from other mods to the records that got new FormIDs, and files that are named by FormID (voice files, face geometry), are not changed. The same goes for the save games of players who have used the mod. Only compact a mod that is new, or that nothing else depends on yet.
 
+An interior cell moves to the block and sub-block that its new FormID asks for.
+
+!!! note "Fallout 4: combined meshes and visibility"
+    The files of a cell's combined meshes and of its visibility carry the cell's FormID in their names (`Meshes\PreCombined\MyMod.esm\00000BF4_01B8656E_OC.NIF`, `Vis\MyMod.esm\00000BF4.uvd`). A cell that gets a new FormID loses what refers to them (`CombinedMeshes`, `CombinedMeshReferences`, `PreCombinedFilesTimestamp`, `PreVisFilesTimestamp`, `InPreVisFileOf`, `PreVisReferences`), and the game draws its objects one by one. Make the files anew in the Creation Kit after compacting.
+
 To learn which FormIDs changed, use `ModCompactor`, which has the same calls:
 
 ```cs

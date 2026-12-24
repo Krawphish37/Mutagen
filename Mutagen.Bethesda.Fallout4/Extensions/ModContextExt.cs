@@ -104,6 +104,7 @@ internal static class ModContextExt
                         {
                             // A duplicate is a cell of its own, though the mod may override the one it is made from, and goes where its own FormKey belongs
                             var duplicate = copyCell.Duplicate(newForm ?? mod.GetNextFormKey(edid), CellCopyMask);
+                            if (duplicate.FormKey != copyCell.FormKey) duplicate.LeavePreCombinedFiles();
                             mod.Cells.GetOrAddInteriorSubBlock(duplicate.FormKey).Cells.Add(duplicate);
                             return duplicate;
                         }
@@ -233,6 +234,7 @@ internal static class ModContextExt
                             if (dup)
                             {
                                 cell = copyCell.Duplicate(newForm ?? mod.GetNextFormKey(edid), CellCopyMask);
+                                if (cell.FormKey != formKey) cell.LeavePreCombinedFiles();
                             }
                             else
                             {

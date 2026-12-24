@@ -25,6 +25,12 @@ public partial class Fallout4Mod : AMod
     internal override void FollowNewFormKeys(IReadOnlySet<FormKey> formKeys)
     {
         Cells.MoveInteriorCells(formKeys);
+        foreach (var cell in this.EnumerateMajorRecords<ICell>())
+        {
+            if (formKeys.Contains(cell.FormKey)) cell.LeavePreCombinedFiles();
+            // Its visibility file is the one of a cell that has another number now
+            else if (formKeys.Contains(cell.InPreVisFileOf.FormKey)) cell.LeavePreVisFile();
+        }
     }
 
     public override bool IsMaster

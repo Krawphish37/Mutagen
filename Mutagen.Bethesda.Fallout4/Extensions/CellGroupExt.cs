@@ -99,3 +99,27 @@ public static class CellGroupExt
 		}
 	}
 }
+
+internal static class CellPreCombinedExt
+{
+	/// <summary>
+	/// Takes from a cell what goes with its files of combined meshes and visibility, for a cell that got a new FormID. The names of the files
+	/// carry it (Meshes\PreCombined\DLCCoast.esm\00000BF4_01B8656E_OC.NIF, Vis\DLCCoast.esm\00000B1B.uvd): for the new one there are none,
+	/// and the objects listed as combined would be missing. Without the list the game draws each by itself
+	/// </summary>
+	internal static void LeavePreCombinedFiles(this ICell cell)
+	{
+		cell.CombinedMeshes = null;
+		cell.CombinedMeshReferences = null;
+		cell.PreCombinedFilesTimestamp = null;
+		cell.LeavePreVisFile();
+	}
+
+	/// <summary>Takes from a cell what goes with its visibility file</summary>
+	internal static void LeavePreVisFile(this ICell cell)
+	{
+		cell.PreVisReferences = null;
+		cell.PreVisFilesTimestamp = null;
+		cell.InPreVisFileOf.Clear();
+	}
+}
