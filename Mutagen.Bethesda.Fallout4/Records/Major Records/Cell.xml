@@ -132,7 +132,8 @@
       <P3Float name="LinearVelocity" />
       <Int32 name="Unknown" />
       <P3Float name="Angle" />
-      <ByteArray name="Unknown2" nullable="False" />
+      <!-- To the end. Written up to a whole row of 16 bytes, and to the three rows that every current has at least -->
+      <ByteArray name="Unknown2" nullable="False" binary="Custom" binaryOverlay="Normal" />
     </Fields>
   </Object>
   <Object name="CellMaxHeightData" recordType="MHDT" objType="Subrecord">

@@ -32,6 +32,30 @@ partial class CellWaterVelocityBinaryWriteTranslation
             writer.Write(length / RowLength);
         }
     }
+
+    /// <summary>
+    /// The length that XWCU is written with: whole rows, and three at least. The third row says what shape the current has, by
+    /// which the game finds the next one, so a current that is cut off before its end is read out of what lies behind it
+    /// </summary>
+    internal static int WrittenLength(ICellWaterVelocityGetter current)
+    {
+        var rows = (Unknown2Offset + current.Unknown2.Length + RowLength - 1) / RowLength;
+        return Math.Max(ThreeRows, rows * RowLength);
+    }
+
+    public static partial void WriteBinaryUnknown2Custom(MutagenWriter writer, ICellWaterVelocityGetter item)
+    {
+        writer.Write(item.Unknown2);
+        writer.WriteZeros((uint)(WrittenLength(item) - Unknown2Offset - item.Unknown2.Length));
+    }
+}
+
+partial class CellWaterVelocityBinaryCreateTranslation
+{
+    public static partial void FillBinaryUnknown2Custom(MutagenFrame frame, ICellWaterVelocity item)
+    {
+        item.Unknown2 = frame.ReadRemainingBytes();
+    }
 }
 
 partial class CellBinaryCreateTranslation
@@ -48,9 +72,7 @@ partial class CellBinaryWriteTranslation
     public static partial void WriteBinaryXWCNCustom(MutagenWriter writer, ICellGetter item)
     {
         if (item.WaterVelocity is not { } current) return;
-        CellWaterVelocityBinaryWriteTranslation.WriteRowCount(
-            writer,
-            CellWaterVelocityBinaryWriteTranslation.Unknown2Offset + current.Unknown2.Length);
+        CellWaterVelocityBinaryWriteTranslation.WriteRowCount(writer, CellWaterVelocityBinaryWriteTranslation.WrittenLength(current));
     }
 }
 

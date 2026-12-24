@@ -38,7 +38,8 @@
       <!-- The number of 16-byte rows in XWCU, which stands right behind it. Read as the file has it, and written from the
            current itself (WaterVelocity.cs) -->
       <ByteArray name="XWCN" recordType="XWCN" binary="Custom" binaryOverlay="Normal" />
-      <ByteArray name="XWCS" recordType="XWCS" />
+      <!-- The same number on 20 old cells that have no XWCN (015517:Skyrim.esm), and written the same way -->
+      <ByteArray name="XWCS" recordType="XWCS" binary="Custom" binaryOverlay="Normal" />
       <RefDirect name="WaterVelocity" refName="CellWaterVelocity" />
       <FormLink name="Water" refName="Water" recordType="XCWT" />
       <FormLink name="Owner" recordType="XOWN">
@@ -104,7 +105,8 @@
       <P3Float name="LinearVelocity" />
       <Int32 name="Unknown" />
       <P3Float name="Angle" />
-      <ByteArray name="Unknown2" nullable="False" />
+      <!-- To the end. Written up to a whole row of 16 bytes, and to the three rows that every current has at least -->
+      <ByteArray name="Unknown2" nullable="False" binary="Custom" binaryOverlay="Normal" />
     </Fields>
   </Object>
   <Object name="CellMaxHeightData" recordType="MHDT" objType="Subrecord">
