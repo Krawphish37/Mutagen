@@ -229,6 +229,19 @@ partial class FurnitureBinaryCreateTranslation
 
 partial class FurnitureBinaryWriteTranslation
 {
+    /// <summary>What a marker without entry points is written as when it stands in front of one that has them</summary>
+    private const Furniture.AnimationType NoEntryPointsType = Furniture.AnimationType.Sit;
+
+    /// <summary>The last marker that has entry points: the markers up to it get an FNPR. -1 when none has</summary>
+    private static int LastWithEntryPoints(IReadOnlyList<IFurnitureMarkerGetter> markers)
+    {
+        for (int i = markers.Count - 1; i >= 0; i--)
+        {
+            if (markers[i].EntryPoints != null) return i;
+        }
+        return -1;
+    }
+
     public static partial void WriteBinaryFlagsCustom(MutagenWriter writer, IFurnitureGetter item)
     {
         var flags = (uint)(item.Flags ?? 0);
@@ -258,9 +271,10 @@ partial class FurnitureBinaryWriteTranslation
                 indexToCheck <<= 1;
             }
             // What the furniture is there for goes with the kinds of its markers, on all 551 records that list any
-            foreach (var marker in markers)
+            var lastIndex = LastWithEntryPoints(markers);
+            for (int i = 0; i <= lastIndex; i++)
             {
-                var type = marker.EntryPoints?.Type ?? default;
+                var type = markers[i].EntryPoints?.Type ?? NoEntryPointsType;
                 if (type.HasFlag(Furniture.AnimationType.Sit)) exportFlags |= (uint)Furniture.Flag.IsSitFurniture;
                 if (type.HasFlag(Furniture.AnimationType.Lay)) exportFlags |= (uint)Furniture.Flag.IsSleepFurniture;
                 if (type.HasFlag(Furniture.AnimationType.Lean)) exportFlags |= (uint)Furniture.Flag.IsLeanFurniture;
@@ -308,15 +322,7 @@ partial class FurnitureBinaryWriteTranslation
     {
         var markers = item.Markers;
         if (markers == null) return;
-        // Find last marker that has entry point
-        int lastIndex = -1;
-        for (int i = 0; i < markers.Count; i++)
-        {
-            if (markers[i].EntryPoints != null)
-            {
-                lastIndex = i;
-            }
-        }
+        var lastIndex = LastWithEntryPoints(markers);
         if (lastIndex == -1) return;
 
         // Iterate and export entries up until last not null found
@@ -328,7 +334,7 @@ partial class FurnitureBinaryWriteTranslation
             {
                 using (HeaderExport.Subrecord(writer, RecordTypes.FNPR))
                 {
-                    writer.Write(checked((ushort)Furniture.AnimationType.Sit));
+                    writer.Write(checked((ushort)NoEntryPointsType));
                     writer.WriteZeros(2);
                 }
             }
