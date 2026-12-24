@@ -36,7 +36,9 @@
       <RefDirect name="TeleportDestination" refName="TeleportDestination" />
       <FormLink name="TeleportMessageBox" refName="Message" recordType="XTNM" />
       <FormLink name="MultiBoundReference" refName="PlacedObject" recordType="XMBR" />
-      <ByteArray name="XWCN" recordType="XWCN" />
+      <!-- The number of 16-byte rows in XWCU, which stands right behind it. Read as the file has it, and written from the
+           current itself (WaterVelocity.cs) -->
+      <ByteArray name="XWCN" recordType="XWCN" binary="Custom" binaryOverlay="Normal" />
       <ByteArray name="XWCS" recordType="XWCS" />
       <RefDirect name="WaterVelocity" refName="WaterVelocity" />
       <ByteArray name="XCVL" recordType="XCVL" />

@@ -2893,6 +2893,9 @@
     <Compile Include="Records\Major Records\TeleportDestination_Generated.cs">
       <DependentUpon>PlacedObject.xml</DependentUpon>
     </Compile>
+    <Compile Include="Records\Major Records\WaterVelocity.cs">
+      <DependentUpon>PlacedObject.xml</DependentUpon>
+    </Compile>
     <Compile Include="Records\Major Records\WaterVelocity_Generated.cs">
       <DependentUpon>PlacedObject.xml</DependentUpon>
     </Compile>
