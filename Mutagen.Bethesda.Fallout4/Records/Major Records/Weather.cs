@@ -513,7 +513,7 @@ partial class WeatherBinaryOverlay
     public partial IWeatherColorGetter GetFogFarColorCustom() => ColorAt(12);
     public partial IWeatherColorGetter GetSkyStaticsColorCustom() => ColorAt(13);
     public partial IWeatherColorGetter GetWaterMultiplierColorCustom() => ColorAt(14, WeatherColor.White);
-    public partial IWeatherColorGetter GetSunGlareColorCustom() => ColorAt(15);
+    public partial IWeatherColorGetter GetSunGlareColorCustom() => ColorAt(15, WeatherColor.White);
     public partial IWeatherColorGetter GetMoonGlareColorCustom() => ColorAt(16);
     public partial IWeatherColorGetter GetFogNearHighCustom() => ColorAt(17);
     public partial IWeatherColorGetter GetFogFarHighCustom() => ColorAt(18);

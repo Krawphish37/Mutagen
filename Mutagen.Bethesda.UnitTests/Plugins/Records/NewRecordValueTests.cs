@@ -52,10 +52,11 @@ public class NewRecordValueTests
     }
 
     [Fact]
-    public void Fallout4_NewWeather_HasAWhiteWaterMultiplier()
+    public void Fallout4_NewWeather_HasAWhiteWaterMultiplierAndSunGlare()
     {
         var weather = new FO4.Weather(new FormKey(TestConstants.PluginModKey, 0x800), FO4.Fallout4Release.Fallout4);
-        new[] { weather.WaterMultiplierColor.Day, weather.WaterMultiplierColor.LateSunset }.ShouldAllBe(c => c.R == 255 && c.G == 255 && c.B == 255);
+        new[] { weather.WaterMultiplierColor.Day, weather.WaterMultiplierColor.LateSunset, weather.SunGlareColor.Day, weather.SunGlareColor.LateSunset }
+            .ShouldAllBe(c => c.R == 255 && c.G == 255 && c.B == 255);
         weather.MoonGlareColor.Day.R.ShouldBe((byte)0);
         weather.NAM0DataTypeState = FO4.Weather.NAM0DataType.Break0 | FO4.Weather.NAM0DataType.Break1;
         weather.NAM0DataTypeState.HasFlag(FO4.Weather.NAM0DataType.Break0).ShouldBeTrue();
