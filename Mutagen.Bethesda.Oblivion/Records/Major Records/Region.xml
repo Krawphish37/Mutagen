@@ -70,9 +70,14 @@
   </Object>
   <Object name="RegionGrasses" objType="Subrecord" baseClass="RegionData">
     <Fields>
-      <List name="Grasses" recordType="RDGS">
-        <FormLink refName="Grass" />
-      </List>
+      <RefList name="Grasses" refName="RegionGrass" recordType="RDGS" />
+    </Fields>
+  </Object>
+  <!-- 8 bytes an entry, as in the later games (0009CA:Oblivion.esm: four grasses, each with a 0 behind it) -->
+  <Object name="RegionGrass" objType="Subrecord">
+    <Fields>
+      <FormLink name="Grass" refName="Grass" />
+      <UInt32 name="Unknown" />
     </Fields>
   </Object>
   <Object name="RegionSounds" objType="Subrecord" baseClass="RegionData">
