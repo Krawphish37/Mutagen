@@ -457,6 +457,24 @@ public class WriteOptionsTests
             .WriteAsync();
     }
     
+    /// <summary>Without own records the header's number stays, unless its header version doesn't allow it (1.7: none below 0x800)</summary>
+    [Theory]
+    [InlineData(1.71f, 0x12u, 0x12u)]
+    [InlineData(1.7f, 0x12u, 0x800u)]
+    [InlineData(1.7f, 0x812u, 0x812u)]
+    public void HeldNextFormIDWithoutOwnRecords(float headerVersion, uint held, uint expected)
+    {
+        var fileSystem = new MockFileSystem();
+        var dir = new DirectoryPath(Path.Combine(Path.GetTempPath(), "HeldNextFormID"));
+        fileSystem.Directory.CreateDirectory(dir);
+        var mod = new SkyrimMod(TestConstants.PluginModKey, SkyrimRelease.SkyrimSE, headerVersion: headerVersion);
+        mod.ModHeader.Stats.NextFormID = held;
+        var path = Path.Combine(dir, mod.ModKey.FileName);
+        mod.WriteToBinary(path, new BinaryWriteParameters { FileSystem = fileSystem });
+        using var reimport = SkyrimMod.CreateFromBinaryOverlay(path, SkyrimRelease.SkyrimSE, new BinaryReadParameters { FileSystem = fileSystem });
+        reimport.ModHeader.Stats.NextFormID.ShouldBe(expected);
+    }
+
     [Theory, MutagenModAutoData(GameRelease.Oblivion)]
     public async Task NoSyncOverridesRespected(
         OblivionMod mod,

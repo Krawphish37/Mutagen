@@ -65,7 +65,7 @@ By default, the load order will drive the order of the masters.
 #### Next Form ID
 By default, all records will be iterated in order to find the next FormID available to be marked in the mod header: one above the highest FormID among the mod's own records, or the one the header already holds if that is higher.  It is never lowered, so that the FormID of a record that was removed is not given to a new one.  A held number that the mod's size (Small, Medium) has no room for is counted anew.
 
-A mod without records of its own keeps the number its header holds, or gets 0x800 if it holds none.
+A mod without records of its own keeps the number its header holds.  It gets 0x800 if that is 0, or lower than its header version allows.
 
 `NoNextFormIDProcessing` can be called to disable this logic.
 

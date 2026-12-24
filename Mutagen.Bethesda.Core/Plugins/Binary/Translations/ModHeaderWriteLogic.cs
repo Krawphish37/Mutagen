@@ -378,7 +378,10 @@ internal sealed class ModHeaderWriteLogic
             modHeader.NextFormID = useLowerRange ? lowest : Math.Max(lowest, held);
             return;
         }
-        modHeader.NextFormID = held != 0 ? held : _higherFormIDRange;
+        // The held number counts where the mod's header version allows that ID: FOLIP - New LODs.esp (Fallout 4) is of version
+        // 0.95, which has none below 0x800, and holds 0E
+        var isAllowed = held != 0 && held >= mod.GetDefaultInitialNextFormID(forceUseLowerFormIDRanges: null);
+        modHeader.NextFormID = isAllowed ? held : _higherFormIDRange;
     }
 
     private void SetNumRecords(IModGetter mod, IModHeaderCommon modHeader)
