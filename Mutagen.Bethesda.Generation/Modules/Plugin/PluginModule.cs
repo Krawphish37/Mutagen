@@ -24,6 +24,8 @@ public class PluginModule : GenerationModule
         SubModules.Add(new ModModule());
         SubModules.Add(new ColorTypeModule());
         SubModules.Add(new ContainedFormLinksModule());
+        // Before MajorRecordModule, whose wrap ends the search for one
+        SubModules.Add(new SelfCopyModule());
         SubModules.Add(new MajorRecordModule());
         SubModules.Add(new MajorRecordEnumerationModule());
         SubModules.Add(new ContainerParentModule());
