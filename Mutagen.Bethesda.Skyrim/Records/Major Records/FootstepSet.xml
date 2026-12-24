@@ -9,13 +9,13 @@
       <List name="RunForwardFootsteps" binary="NoGeneration">
         <FormLink refName="Footstep" />
       </List>
-      <List name="WalkForwardAlternateFootsteps" binary="NoGeneration">
+      <List name="SprintFootsteps" binary="NoGeneration">
         <FormLink refName="Footstep" />
       </List>
-      <List name="RunForwardAlternateFootsteps" binary="NoGeneration">
+      <List name="SneakFootsteps" binary="NoGeneration">
         <FormLink refName="Footstep" />
       </List>
-      <List name="WalkForwardAlternateFootsteps2" binary="NoGeneration">
+      <List name="SwimFootsteps" binary="NoGeneration">
         <FormLink refName="Footstep" />
       </List>
     </Fields>

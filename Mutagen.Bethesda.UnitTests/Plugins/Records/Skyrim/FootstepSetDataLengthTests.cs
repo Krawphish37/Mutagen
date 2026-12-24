@@ -120,9 +120,9 @@ public class FootstepSetDataLengthTests
             footstepSet.EditorID.ShouldBe("TestFootstepSet");
             footstepSet.WalkForwardFootsteps.ShouldBeEmpty();
             footstepSet.RunForwardFootsteps.ShouldBeEmpty();
-            footstepSet.WalkForwardAlternateFootsteps.ShouldBeEmpty();
-            footstepSet.RunForwardAlternateFootsteps.ShouldBeEmpty();
-            footstepSet.WalkForwardAlternateFootsteps2.ShouldBeEmpty();
+            footstepSet.SprintFootsteps.ShouldBeEmpty();
+            footstepSet.SneakFootsteps.ShouldBeEmpty();
+            footstepSet.SwimFootsteps.ShouldBeEmpty();
             DataContent(Write(footstepSet)).ShouldBeEmpty();
         }
     }
@@ -142,9 +142,9 @@ public class FootstepSetDataLengthTests
             footstepSet.WalkForwardFootsteps.Select(x => x.FormKey)
                 .ShouldBe(new[] { new FormKey(TestModKey, 0x801) });
             footstepSet.RunForwardFootsteps.ShouldBeEmpty();
-            footstepSet.WalkForwardAlternateFootsteps.ShouldBeEmpty();
-            footstepSet.RunForwardAlternateFootsteps.ShouldBeEmpty();
-            footstepSet.WalkForwardAlternateFootsteps2.ShouldBeEmpty();
+            footstepSet.SprintFootsteps.ShouldBeEmpty();
+            footstepSet.SneakFootsteps.ShouldBeEmpty();
+            footstepSet.SwimFootsteps.ShouldBeEmpty();
             DataContent(Write(footstepSet)).ShouldBe(FormIds(0x801));
         }
     }
@@ -184,12 +184,13 @@ public class FootstepSetDataLengthTests
 
         foreach (var footstepSet in ReadBoth(bytes))
         {
-            footstepSet.WalkForwardFootsteps.Select(x => x.FormKey)
-                .ShouldBe(new[] { new FormKey(TestModKey, 0x801), new FormKey(TestModKey, 0x802) });
+            // DATA holds the lists backwards: swimming first, walking last, and each list's last step first
+            footstepSet.SwimFootsteps.Select(x => x.FormKey)
+                .ShouldBe(new[] { new FormKey(TestModKey, 0x801) });
             footstepSet.RunForwardFootsteps.Select(x => x.FormKey)
-                .ShouldBe(new[] { new FormKey(TestModKey, 0x803) });
-            footstepSet.WalkForwardAlternateFootsteps2.Select(x => x.FormKey)
-                .ShouldBe(new[] { new FormKey(TestModKey, 0x804) });
+                .ShouldBe(new[] { new FormKey(TestModKey, 0x802) });
+            footstepSet.WalkForwardFootsteps.Select(x => x.FormKey)
+                .ShouldBe(new[] { new FormKey(TestModKey, 0x804), new FormKey(TestModKey, 0x803) });
             Write(footstepSet).ShouldBe(bytes);
         }
     }

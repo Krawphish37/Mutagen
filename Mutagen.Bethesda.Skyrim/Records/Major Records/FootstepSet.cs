@@ -13,19 +13,24 @@ partial class FootstepSetBinaryCreateTranslation
     {
         var counts = GetListCounts(frame, frame.Length, out var dataEnd);
 
-        IEnumerable<IFormLinkGetter<IFootstepGetter>> ReadIn(int count)
+        // The list's last footstep comes first in the file (see below)
+        IFormLinkGetter<IFootstepGetter>[] ReadIn(int count)
         {
-            for (int i = 0; i < count; i++)
+            var ret = new IFormLinkGetter<IFootstepGetter>[count];
+            for (int i = count - 1; i >= 0; i--)
             {
-                yield return new FormLink<IFootstepGetter>(FormKeyBinaryTranslation.Instance.Parse(frame));
+                ret[i] = new FormLink<IFootstepGetter>(FormKeyBinaryTranslation.Instance.Parse(frame));
             }
+            return ret;
         }
 
-        item.WalkForwardFootsteps.SetTo(ReadIn(counts[0]));
+        // XCNT counts are Walk ... Swim. DATA holds all the footsteps backwards: Swim's list first, Walk's last,
+        // and each list's last footstep first (DefaultFootstepSet 012F16:Skyrim.esm)
+        item.SwimFootsteps.SetTo(ReadIn(counts[4]));
+        item.SneakFootsteps.SetTo(ReadIn(counts[3]));
+        item.SprintFootsteps.SetTo(ReadIn(counts[2]));
         item.RunForwardFootsteps.SetTo(ReadIn(counts[1]));
-        item.WalkForwardAlternateFootsteps.SetTo(ReadIn(counts[2]));
-        item.RunForwardAlternateFootsteps.SetTo(ReadIn(counts[3]));
-        item.WalkForwardAlternateFootsteps2.SetTo(ReadIn(counts[4]));
+        item.WalkForwardFootsteps.SetTo(ReadIn(counts[0]));
         frame.Position = dataEnd;
 
         return null;
@@ -71,36 +76,37 @@ partial class FootstepSetBinaryWriteTranslation
 {
     public static partial void WriteBinaryCountCustom(MutagenWriter writer, IFootstepSetGetter item)
     {
-        var walkForwardFootsteps = item.WalkForwardFootsteps;
-        var runForwardFootsteps = item.RunForwardFootsteps;
-        var walkAlternateFootsteps = item.WalkForwardAlternateFootsteps;
-        var runAlternateFootsteps = item.RunForwardAlternateFootsteps;
-        var walkAlternateFootsteps2 = item.WalkForwardAlternateFootsteps2;
+        var walk = item.WalkForwardFootsteps;
+        var run = item.RunForwardFootsteps;
+        var sprint = item.SprintFootsteps;
+        var sneak = item.SneakFootsteps;
+        var swim = item.SwimFootsteps;
 
         using (HeaderExport.Subrecord(writer, RecordTypes.XCNT))
         {
-            writer.Write(walkForwardFootsteps.Count);
-            writer.Write(runForwardFootsteps.Count);
-            writer.Write(walkAlternateFootsteps.Count);
-            writer.Write(runAlternateFootsteps.Count);
-            writer.Write(walkAlternateFootsteps2.Count);
+            writer.Write(walk.Count);
+            writer.Write(run.Count);
+            writer.Write(sprint.Count);
+            writer.Write(sneak.Count);
+            writer.Write(swim.Count);
         }
 
         void WriteListOfFormKeys(IReadOnlyList<IFormLinkGetter<IFootstepGetter>> formKeys)
         {
-            foreach (var link in formKeys)
+            for (int i = formKeys.Count - 1; i >= 0; i--)
             {
-                FormLinkBinaryTranslation.Instance.Write(writer, link);
+                FormLinkBinaryTranslation.Instance.Write(writer, formKeys[i]);
             }
         }
 
         using (HeaderExport.Subrecord(writer, RecordTypes.DATA))
         {
-            WriteListOfFormKeys(walkForwardFootsteps);
-            WriteListOfFormKeys(runForwardFootsteps);
-            WriteListOfFormKeys(walkAlternateFootsteps);
-            WriteListOfFormKeys(runAlternateFootsteps);
-            WriteListOfFormKeys(walkAlternateFootsteps2);
+            // Backwards: Swim, Sneak, Sprint, Run, Walk, each list's last footstep first
+            WriteListOfFormKeys(swim);
+            WriteListOfFormKeys(sneak);
+            WriteListOfFormKeys(sprint);
+            WriteListOfFormKeys(run);
+            WriteListOfFormKeys(walk);
         }
     }
 }
@@ -111,11 +117,11 @@ partial class FootstepSetBinaryOverlay
 
     public IReadOnlyList<IFormLinkGetter<IFootstepGetter>> RunForwardFootsteps { get; private set; } = Array.Empty<IFormLinkGetter<IFootstepGetter>>();
 
-    public IReadOnlyList<IFormLinkGetter<IFootstepGetter>> WalkForwardAlternateFootsteps { get; private set; } = Array.Empty<IFormLinkGetter<IFootstepGetter>>();
+    public IReadOnlyList<IFormLinkGetter<IFootstepGetter>> SprintFootsteps { get; private set; } = Array.Empty<IFormLinkGetter<IFootstepGetter>>();
 
-    public IReadOnlyList<IFormLinkGetter<IFootstepGetter>> RunForwardAlternateFootsteps { get; private set; } = Array.Empty<IFormLinkGetter<IFootstepGetter>>();
+    public IReadOnlyList<IFormLinkGetter<IFootstepGetter>> SneakFootsteps { get; private set; } = Array.Empty<IFormLinkGetter<IFootstepGetter>>();
 
-    public IReadOnlyList<IFormLinkGetter<IFootstepGetter>> WalkForwardAlternateFootsteps2 { get; private set; } = Array.Empty<IFormLinkGetter<IFootstepGetter>>();
+    public IReadOnlyList<IFormLinkGetter<IFootstepGetter>> SwimFootsteps { get; private set; } = Array.Empty<IFormLinkGetter<IFootstepGetter>>();
 
     public partial ParseResult CountCustomParse(OverlayStream stream, int offset, PreviousParse lastParsed)
     {
@@ -123,21 +129,22 @@ partial class FootstepSetBinaryOverlay
 
         IReadOnlyList<IFormLinkGetter<IFootstepGetter>> Get(int index)
         {
-            var ret =  BinaryOverlayList.FactoryByCount<IFormLinkGetter<IFootstepGetter>>(
+            var ret = BinaryOverlayList.FactoryByCount<IFormLinkGetter<IFootstepGetter>>(
                 _recordData.Slice(stream.Position - offset, 4 * counts[index]),
                 _package,
                 itemLength: 4,
                 count: checked((uint)counts[index]),
                 getter: (s, p) => FormLinkBinaryTranslation.Instance.OverlayFactory<IFootstepGetter>(p, s));
             stream.Position += 4 * counts[index];
-            return ret;
+            // Each list's last footstep comes first in the file
+            return new ReversedList<IFormLinkGetter<IFootstepGetter>>(ret);
         }
 
-        WalkForwardFootsteps = Get(0);
+        SwimFootsteps = Get(4);
+        SneakFootsteps = Get(3);
+        SprintFootsteps = Get(2);
         RunForwardFootsteps = Get(1);
-        WalkForwardAlternateFootsteps = Get(2);
-        RunForwardAlternateFootsteps = Get(3);
-        WalkForwardAlternateFootsteps2 = Get(4);
+        WalkForwardFootsteps = Get(0);
         stream.Position = checked((int)dataEnd);
 
         return null;

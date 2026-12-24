@@ -95,4 +95,20 @@ public class FootstepSetDataLengthTests
             footstepSet.SwimFootsteps.ShouldBeEmpty();
         }
     }
+
+    [Fact]
+    public void Lists_AreStoredBackwards()
+    {
+        var bytes = MakeFootstepSetBytes(Counts(2, 1, 0, 0, 1), FormIds(0x801, 0x802, 0x803, 0x804));
+
+        foreach (var footstepSet in ReadBoth(bytes))
+        {
+            footstepSet.SwimFootsteps.Select(x => x.FormKey)
+                .ShouldBe(new[] { new FormKey(TestModKey, 0x801) });
+            footstepSet.RunFootsteps.Select(x => x.FormKey)
+                .ShouldBe(new[] { new FormKey(TestModKey, 0x802) });
+            footstepSet.WalkFootsteps.Select(x => x.FormKey)
+                .ShouldBe(new[] { new FormKey(TestModKey, 0x804), new FormKey(TestModKey, 0x803) });
+        }
+    }
 }
