@@ -38,6 +38,108 @@ public class MutagenLoquiType : LoquiType
         return this.TargetObjectGeneration?.GetObjectType();
     }
 
+    /// <summary>
+    /// As Loqui writes it, but a mask that leaves off some of the sub-object's fields copies into the target's sub-object,
+    /// so that those stay as they are, instead of replacing it by a copy that doesn't have them
+    /// </summary>
+    public override void GenerateForCopy(StructuredStringBuilder sb, Accessor accessor, Accessor rhs, Accessor copyMaskAccessor, bool protectedMembers, bool deepCopy)
+    {
+        // A singleton is copied into already
+        if (!deepCopy
+            || this.Singleton
+            || this.RefType != LoquiRefType.Direct
+            || this.TargetObjectGeneration is StructGeneration)
+        {
+            base.GenerateForCopy(sb, accessor, rhs, copyMaskAccessor, protectedMembers, deepCopy);
+            return;
+        }
+
+        if (!this.AlwaysCopy)
+        {
+            sb.AppendLine($"if ({this.GetTranslationIfAccessor(copyMaskAccessor)})");
+        }
+        using (sb.CurlyBrace(doIt: !this.AlwaysCopy))
+        {
+            MaskGenerationUtility.WrapErrorFieldIndexPush(
+                sb,
+                () =>
+                {
+                    GenerateCopyOfPart(sb, accessor, rhs, copyMaskAccessor);
+                    if (this.Nullable)
+                    {
+                        sb.AppendLine($"else if({rhs} is {{}} rhs{this.Name})");
+                        using (sb.CurlyBrace())
+                        {
+                            GenerateTypicalMakeCopy(sb, $"{accessor} = ", $"rhs{this.Name}", copyMaskAccessor, deepCopy, doTranslationMask: true);
+                        }
+                        sb.AppendLine("else");
+                        using (sb.CurlyBrace())
+                        {
+                            sb.AppendLine($"{accessor} = default;");
+                        }
+                    }
+                    else
+                    {
+                        sb.AppendLine("else");
+                        using (sb.CurlyBrace())
+                        {
+                            using (var args = sb.Call($"{accessor} = {rhs}.DeepCopy"))
+                            {
+                                args.Add($"copyMask: {copyMaskAccessor}?.GetSubCrystal({this.IndexEnumInt})");
+                                args.AddPassArg("errorMask");
+                            }
+                        }
+                    }
+                },
+                "errorMask",
+                this.HasIndex ? this.IndexEnumInt : null!,
+                this.CopyNeedsTryCatch);
+        }
+    }
+
+    private void GenerateCopyOfPart(StructuredStringBuilder sb, Accessor accessor, Accessor rhs, Accessor copyMaskAccessor)
+    {
+        var mask = $"{this.Name}Mask";
+        var existing = this.Nullable ? $"item{this.Name}" : accessor.ToString();
+        // A new object (DeepCopy) has nothing to keep
+        sb.AppendLine($"if (!deepCopy && {copyMaskAccessor}.{nameof(PartialCopy.TakesPart)}({this.IndexEnumInt}, out var {mask}){(this.Nullable ? $" && {accessor} is {{}} {existing}" : null)})");
+        using (sb.CurlyBrace())
+        {
+            var target = this.TargetObjectGeneration;
+            var hasOtherClasses = target.Abstract || target.InheritingObjects().GetAwaiter().GetResult().Any();
+            var source = rhs.ToString();
+            if (this.Nullable)
+            {
+                // A source without one has nothing in the fields that are on
+                source = hasOtherClasses || this.GetObjectType() == ObjectType.Record
+                    ? $"{rhs} ?? {nameof(PartialCopy)}.{nameof(PartialCopy.Emptied)}(({this.TypeName(getter: false)}){existing}.DeepCopy())"
+                    : $"{rhs} ?? new {this.TypeName(getter: false)}()";
+            }
+            if (!hasOtherClasses)
+            {
+                sb.AppendLine($"{existing}.DeepCopyIn({source}, errorMask, {mask});");
+                return;
+            }
+            if (this.Nullable)
+            {
+                sb.AppendLine($"var from{this.Name} = {source};");
+                source = $"from{this.Name}";
+            }
+            else
+            {
+                sb.AppendLine($"var item{this.Name} = {accessor};");
+            }
+            sb.AppendLine($"if (!{nameof(PartialCopy)}.{nameof(PartialCopy.IsSameClass)}(item{this.Name}, {source}))");
+            using (sb.CurlyBrace())
+            {
+                sb.AppendLine("// It becomes one of the source's class; the fields that both classes have stay");
+                sb.AppendLine($"{accessor} = {source}.DeepCopy(errorMask, {mask});");
+                sb.AppendLine($"{target.CommonClassName(LoquiInterfaceType.ISetter, MaskType.Translation)}.Instance.DeepCopyIn({accessor}, item{this.Name}, errorMask, copyMask: null, deepCopy: deepCopy);");
+            }
+            sb.AppendLine($"{accessor}.DeepCopyIn({source}, errorMask, {mask});");
+        }
+    }
+
     public override void GenerateTypicalMakeCopy(StructuredStringBuilder sb, Accessor retAccessor, Accessor rhsAccessor, Accessor copyMaskAccessor, bool deepCopy, bool doTranslationMask)
     {
         if (this.GetObjectType() != ObjectType.Record)

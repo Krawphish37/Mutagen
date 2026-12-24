@@ -48,6 +48,7 @@
         <Compile Include="Plugins\Records\ValuePositionMixIn.cs" />
         <Compile Include="Plugins\Records\UnknownSubrecordsWriting.cs" />
         <Compile Include="Plugins\Records\ForeignSubrecords.cs" />
+        <Compile Include="Plugins\Records\PartialCopy.cs" />
         <Compile Include="Plugins\Records\PartialFormMixIn.cs" />
         <Compile Include="Plugins\Binary\Translations\ValuePositionRecorder.cs" />
         <Compile Include="Plugins\Binary\Translations\PresentFields.cs" />

@@ -93,6 +93,11 @@ public class GenderedType : WrapperType
                         args.Add($"{accessor}");
                         args.Add(crystal);
                         if (EmptyItemArgument(getter: false) is { } empty) args.Add(empty);
+                        if (this.SubTypeGeneration is LoquiType loqui)
+                        {
+                            args.AddPassArg("errorMask");
+                            args.Add($"copyPart: static (l, e, m) => l{(string.IsNullOrEmpty(this.SubTypeGeneration.NullChar) ? null : "!")}.DeepCopyIn(new {loqui.TypeName(getter: false)}(), e, m)");
+                        }
                     }
                 }
                 sb.AppendLine("else");
@@ -142,12 +147,27 @@ public class GenderedType : WrapperType
                 {
                     throw new NotImplementedException();
                 }
+                // An item of which only a part is on is copied into, so that the rest of it stays
                 using (var args = sb.Call(
-                           $"? {rhs}.{gender}{this.SubTypeGeneration.NullChar}.DeepCopy{loqui.GetGenericTypes(getter: true, MaskType.Normal, MaskType.NormalGetter)}",
+                           $"? {nameof(GenderedItem)}.{nameof(GenderedItem.CopyPart)}",
                            semiColon: false))
                 {
-                    args.AddPassArg("errorMask");
-                    args.Add($"{crystal}?.GetSubCrystal({index})");
+                    args.Add($"{existing}.{gender}");
+                    args.Add($"{rhs}.{gender}");
+                    args.Add(crystal);
+                    args.Add($"{nameof(MaleFemaleGender)}.{gender}");
+                    args.Add("errorMask");
+                    args.Add($"static (l, r, e, m) => l.DeepCopyIn(r ?? new {loqui.TypeName(getter: false)}(), e, m)");
+                }
+                using (sb.IncreaseDepth())
+                {
+                    using (var args = sb.Call(
+                               $"?? {rhs}.{gender}{this.SubTypeGeneration.NullChar}.DeepCopy{loqui.GetGenericTypes(getter: true, MaskType.Normal, MaskType.NormalGetter)}",
+                               semiColon: false))
+                    {
+                        args.AddPassArg("errorMask");
+                        args.Add($"{crystal}?.GetSubCrystal({index})");
+                    }
                 }
             }
             else

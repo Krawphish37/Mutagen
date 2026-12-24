@@ -42,7 +42,9 @@ var onlyScriptsMask = new Potion.TranslationMask(defaultOn: false)
 
 potion.DeepCopyIn(otherPotion, onlyScriptsMask);
 ```
-This code will replace `potion`'s script data with the values from `otherPotion`.  All other subrecords will remain untouched.
+This code will replace `potion`'s script data with the values from `otherPotion`.  All other subrecords will remain untouched.  The same holds inside a subobject, when its mask has only some of its fields on.
+
+[:octicons-arrow-right-24: Translation Masks](Translation-Masks.md)
 
 ## CopyInFrom[Binary]
 In addition to being able to copy in fields from another object via DeepCopyIn, you can also CopyIn from other serialization sources such as from a Binary file on the disk.

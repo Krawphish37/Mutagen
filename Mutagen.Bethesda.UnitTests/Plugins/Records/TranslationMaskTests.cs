@@ -1,4 +1,6 @@
 using Shouldly;
+using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Testing;
 using Noggog;
@@ -149,5 +151,143 @@ public class TranslationMaskTests
         copy.Name!.String.ShouldBe(Name);
         copy.Destructible.ShouldNotBeNull();
         copy.Destructible!.Stages.ShouldBeEmpty();
+    }
+
+    // A copy into a record that has the sub-object already
+
+    private static readonly FormKey Reference = TestConstants.Form2;
+
+    private static Armor GetArmor(int health, byte count)
+    {
+        return new Armor(TestConstants.Form1, SkyrimRelease.SkyrimSE)
+        {
+            Destructible = new Destructible()
+            {
+                Data = new DestructibleData()
+                {
+                    Health = health,
+                    DESTCount = count,
+                },
+                Stages =
+                {
+                    new DestructionStage()
+                }
+            }
+        };
+    }
+
+    private static Armor.TranslationMask OnlyHealth() => new(defaultOn: false)
+    {
+        Destructible = new Destructible.TranslationMask(defaultOn: false)
+        {
+            Data = new DestructibleData.TranslationMask(defaultOn: false)
+            {
+                Health = true
+            }
+        }
+    };
+
+    [Fact]
+    public void CopyInOfAPartLeavesTheRestOfTheSubobject()
+    {
+        var target = GetArmor(health: 10, count: 1);
+        target.DeepCopyIn(GetArmor(health: 20, count: 2), OnlyHealth());
+        target.Destructible!.Data!.Health.ShouldBe(20);
+        target.Destructible.Data.DESTCount.ShouldBe((byte)1);
+        target.Destructible.Stages.ShouldHaveCount(1);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void CopyInOfAPartThatTheSourceLacksEmptiesOnlyThatPart(bool sourceHasDestructible)
+    {
+        var source = new Armor(TestConstants.Form2, SkyrimRelease.SkyrimSE)
+        {
+            Destructible = sourceHasDestructible ? new Destructible() : null
+        };
+        var target = GetArmor(health: 10, count: 1);
+        target.DeepCopyIn(source, OnlyHealth());
+        target.Destructible!.Data!.Health.ShouldBe(0);
+        target.Destructible.Data.DESTCount.ShouldBe((byte)1);
+        target.Destructible.Stages.ShouldHaveCount(1);
+    }
+
+    [Fact]
+    public void CopyInOfAPartMakesTheSubobjectThatTheTargetLacks()
+    {
+        var target = new Armor(TestConstants.Form1, SkyrimRelease.SkyrimSE);
+        target.DeepCopyIn(GetArmor(health: 20, count: 2), OnlyHealth());
+        target.Destructible!.Data!.Health.ShouldBe(20);
+        target.Destructible.Data.DESTCount.ShouldBe((byte)0);
+        target.Destructible.Stages.ShouldBeEmpty();
+    }
+
+    [Fact]
+    public void CopyInOfTheWholeSubobjectReplacesIt()
+    {
+        var source = GetArmor(health: 20, count: 2);
+        var target = GetArmor(health: 10, count: 1);
+        var was = target.Destructible;
+        target.DeepCopyIn(source, new Armor.TranslationMask(defaultOn: false) { Destructible = true });
+        target.Destructible.ShouldBe(source.Destructible);
+        target.Destructible.ShouldNotBeSameAs(source.Destructible);
+        target.Destructible.ShouldNotBeSameAs(was);
+        target.DeepCopyIn(new Armor(TestConstants.Form2, SkyrimRelease.SkyrimSE), new Armor.TranslationMask(defaultOn: false) { Destructible = true });
+        target.Destructible.ShouldBeNull();
+    }
+
+    [Fact]
+    public void CopyInOfAPartOfOneGenderLeavesTheRest()
+    {
+        static ArmorAddon Get(string male, string female) => new(TestConstants.Form1, SkyrimRelease.SkyrimSE)
+        {
+            WorldModel = new GenderedItem<Model?>(
+                new Model() { File = male, AlternateTextures = new ExtendedList<AlternateTexture>() },
+                new Model() { File = female })
+        };
+        var target = Get("a.nif", "b.nif");
+        var mask = new ArmorAddon.TranslationMask(defaultOn: false)
+        {
+            WorldModel = new GenderedItem<Model.TranslationMask>(new Model.TranslationMask(defaultOn: false) { File = true }, false)
+        };
+        target.DeepCopyIn(Get("c.nif", "d.nif"), mask);
+        target.WorldModel!.Male!.File.GivenPath.ShouldBe("c.nif");
+        target.WorldModel.Male.AlternateTextures.ShouldNotBeNull();
+        target.WorldModel.Female!.File.GivenPath.ShouldBe("b.nif");
+        target.DeepCopyIn(new ArmorAddon(TestConstants.Form2, SkyrimRelease.SkyrimSE), mask);
+        target.WorldModel!.Male!.File.GivenPath.ShouldBeEmpty();
+        target.WorldModel.Male.AlternateTextures.ShouldNotBeNull();
+        target.WorldModel.Female!.File.GivenPath.ShouldBe("b.nif");
+    }
+
+    [Fact]
+    public void CopyInOfAPartOfAnotherClassKeepsWhatBothClassesHave()
+    {
+        var target = new ConditionFloat() { Data = new GetIsIDConditionData() { RunOnType = Condition.RunOnType.Target } };
+        target.Data.Reference.SetTo(Reference);
+        var source = new ConditionFloat() { Data = new GetStageConditionData() { RunOnType = Condition.RunOnType.CombatTarget } };
+        target.DeepCopyIn(source, new ConditionFloat.TranslationMask(defaultOn: false)
+        {
+            Data = new ConditionData.TranslationMask(defaultOn: false) { RunOnType = true }
+        });
+        target.Data.ShouldBeOfType<GetStageConditionData>();
+        target.Data.RunOnType.ShouldBe(Condition.RunOnType.CombatTarget);
+        target.Data.Reference.FormKey.ShouldBe(Reference);
+    }
+
+    [Fact]
+    public void CopyInOfAPartOfFixedPlacesLeavesTheRestOfEach()
+    {
+        var target = new Weather(TestConstants.Form1, SkyrimRelease.SkyrimSE);
+        var source = new Weather(TestConstants.Form2, SkyrimRelease.SkyrimSE);
+        target.Clouds[3].XSpeed = 1;
+        source.Clouds[3].Enabled = true;
+        target.DeepCopyIn(source, new Weather.TranslationMask(defaultOn: false)
+        {
+            Clouds = new CloudLayer.TranslationMask(defaultOn: false) { Enabled = true }
+        });
+        target.Clouds[3].Enabled.ShouldBe(true);
+        target.Clouds[3].XSpeed.ShouldBe(1);
     }
 }

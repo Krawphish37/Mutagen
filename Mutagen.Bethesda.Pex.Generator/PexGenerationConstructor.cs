@@ -18,6 +18,7 @@ public class PexGenerationConstructor : IGenerationConstructor
         gen.Add(gen.MaskModule);
         gen.ReplaceTypeAssociation<Loqui.Generation.ListType, MutagenListType>();
         gen.ReplaceTypeAssociation<Loqui.Generation.ArrayType, MutagenArrayType>();
+        gen.ReplaceTypeAssociation<Loqui.Generation.LoquiType, MutagenLoquiType>();
 
         var dir = new DirectoryInfo("../../../../Mutagen.Bethesda.Core/Pex/DataTypes");
         var pexProto = gen.AddProtocol(

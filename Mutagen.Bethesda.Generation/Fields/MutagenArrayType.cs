@@ -14,6 +14,30 @@ public class MutagenArrayType : ArrayType
 
     public override void GenerateForCopy(StructuredStringBuilder sb, Accessor accessor, Accessor rhs, Accessor copyMaskAccessor, bool protectedMembers, bool deepCopy)
     {
+        if (deepCopy
+            && this.FixedSize.HasValue
+            && !this.Nullable
+            && this.SubTypeGeneration is LoquiType)
+        {
+            // Each item has its place, unlike a list's: with a mask that leaves off some of the items' fields, those stay as they are
+            var mask = $"{this.Name}Mask";
+            sb.AppendLine($"if (!deepCopy && {copyMaskAccessor}.{nameof(PartialCopy.TakesPart)}({this.IndexEnumInt}, out var {mask}))");
+            using (sb.CurlyBrace())
+            {
+                sb.AppendLine($"for (int i = 0; i < {accessor}.Length; i++)");
+                using (sb.CurlyBrace())
+                {
+                    sb.AppendLine($"{accessor}[i].DeepCopyIn({rhs}[i], errorMask, {mask});");
+                }
+            }
+            sb.AppendLine("else");
+            using (sb.CurlyBrace())
+            {
+                base.GenerateForCopy(sb, accessor, rhs, copyMaskAccessor, protectedMembers, deepCopy);
+            }
+            return;
+        }
+
         // Nullable fixed size arrays of links and other items that need duplicating
         if (!this.FixedSize.HasValue
             || !this.Nullable

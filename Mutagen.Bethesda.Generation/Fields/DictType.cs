@@ -23,6 +23,36 @@ public class DictType : Loqui.Generation.DictType
         }
     }
 
+    public override void GenerateForCopy(StructuredStringBuilder sb, Accessor accessor, Accessor rhs, Accessor copyMaskAccessor, bool protectedMembers, bool deepCopy)
+    {
+        if (deepCopy
+            && Mode == DictMode.KeyValue
+            && KeyTypeGen is Loqui.Generation.EnumType
+            && ValueTypeGen is LoquiType value)
+        {
+            // An item for each member of an enum has its place, unlike a list's: with a mask that leaves off some of the items' fields,
+            // those stay as they are
+            var mask = $"{this.Name}Mask";
+            sb.AppendLine($"if (!deepCopy && {copyMaskAccessor}.{nameof(PartialCopy.TakesPart)}({this.IndexEnumInt}, out var {mask}))");
+            using (sb.CurlyBrace())
+            {
+                sb.AppendLine($"foreach (var key in {accessor}.Keys.Union({rhs}.Keys).ToArray())");
+                using (sb.CurlyBrace())
+                {
+                    sb.AppendLine($"if (!{accessor}.TryGetValue(key, out var value)) {accessor}[key] = value = new {value.TypeName(getter: false)}();");
+                    sb.AppendLine($"value.DeepCopyIn({rhs}.TryGetValue(key, out var rhsValue) ? rhsValue : new {value.TypeName(getter: false)}(), errorMask, {mask});");
+                }
+            }
+            sb.AppendLine("else");
+            using (sb.CurlyBrace())
+            {
+                base.GenerateForCopy(sb, accessor, rhs, copyMaskAccessor, protectedMembers, deepCopy);
+            }
+            return;
+        }
+        base.GenerateForCopy(sb, accessor, rhs, copyMaskAccessor, protectedMembers, deepCopy);
+    }
+
     public override string GenerateEqualsSnippet(Accessor accessor, Accessor rhsAccessor, bool negate = false)
     {
         // Keyed value dictionaries (record caches) keep the record order they are written in, so leave them order sensitive

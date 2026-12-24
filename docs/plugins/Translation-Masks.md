@@ -75,7 +75,18 @@ var mask = new Npc.TranslationMask(defaultOn: true)
 };
 ```
 
-The same goes for lists and dictionaries of subobjects: `false` leaves them out, `true` takes them.
+What a submask leaves off is left untouched as well.  After `npc.DeepCopyIn(npc2, mask)` with the mask above, `npc` still has its own `Stages`, at whatever depth the field lies:
+
+- If `npc` has no `Destructible`, it gets a new one with only the fields that are on.
+- If `npc2` has no `Destructible`, the fields that are on are emptied on `npc`, and the others stay.  Only a mask that has every field of the subobject on removes it.
+- If the two hold objects of different classes (the `Data` of a Skyrim `Condition`), `npc` gets one of `npc2`'s class, and the fields that both classes have and the submask leaves off stay.
+
+#### Lists
+A list is copied as a whole.  Its entries have nothing that says which one of them belongs to which entry of the other list, so a submask for them only says whether the list is copied, not which of the entries' fields are.
+
+The exceptions are collections with a fixed place for each entry, such as the cloud layers of a `Weather` or the `BipedObjects` of a Fallout 4 `Race`.  There, `DeepCopyIn` copies the fields that are on from the entry in the same place, and leaves the others untouched.
+
+`false` leaves a list or a dictionary of subobjects out, `true` takes it.
 ```cs
 // Copy nothing but the aliases of a quest
 var mask = new Quest.TranslationMask(defaultOn: false)
@@ -97,7 +108,7 @@ rec.DeepCopy(new Npc.TranslationMask(defaultOn: false)
 });
 ```
 
-This would copy over everything but the `Destructible` member, but is much easier to write
+This copies the `Destructible` member and nothing else, but is much easier to write
 
 ### onOverall Parameter
 This one has a lot more nuance.  It relates to behavior for a nullable subobject, and gives the user more control as to how those are handled.
@@ -140,7 +151,7 @@ The bool `onOverall` gives us the extra control to specify exactly what we want.
 rec.DeepCopy(new Npc.TranslationMask(true)
 {
     Name = false,
-    Destructible = new Destructible.TranslationMask(onOverall: false)
+    Destructible = new Destructible.TranslationMask(defaultOn: false, onOverall: false)
 });
 ```
 So whatever value the `rec.Destructible` had before, it will still have, as it will be not touched or considered at all.
@@ -160,7 +171,7 @@ rec.DeepCopy(new Npc.TranslationMask(true)
 });
 ```
 This setup has `onOverall` of true, and so the mask will be applied and considered during the copy.
-`defaultOn` is false, and so by default it would only copy over the `Stages` member of Destructible, as well as respecting the nullability.  If the source Npc had a null Destructible, the the target will get a null Destructible.
+`defaultOn` is false, and so it only copies over the `Stages` member of Destructible.  If the source Npc has a null Destructible, `DeepCopy` gives a null Destructible as well.  `DeepCopyIn` empties the `Stages` of the target's Destructible then, and leaves its other members untouched.
 
 In summary:
 `onOverall = false` is what we'd set if we did not want it to have any effects, and wanted `Destructible` to not be considered whatsoever.  

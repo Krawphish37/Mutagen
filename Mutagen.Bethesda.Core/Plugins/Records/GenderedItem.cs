@@ -312,6 +312,62 @@ namespace Mutagen.Bethesda.Plugins.Records
             return new GenderedItem<TItem>(male, female);
         }
 
+        /// <summary>
+        /// What a gendered field is after a copy from an object that has none, for items with translation masks of their own:
+        /// one of which only some fields are on keeps the others.
+        /// </summary>
+        /// <param name="item">The field that is copied to</param>
+        /// <param name="crystal">Sub crystal of the field, as GetCrystalMask makes it</param>
+        /// <param name="errorMask">Error mask builder</param>
+        /// <param name="copyPart">Empties the fields of an item that its mask has on</param>
+        /// <param name="empty">The item a gender without a value has</param>
+        internal static IGenderedItem<TItem>? CopyAbsent<TItem>(
+            IGenderedItem<TItem>? item,
+            TranslationCrystal? crystal,
+            ErrorMaskBuilder? errorMask,
+            Action<TItem, ErrorMaskBuilder?, TranslationCrystal> copyPart,
+            TItem empty = default!)
+        {
+            if (item == null) return null;
+            var male = Rest(item.Male, MaleFemaleGender.Male);
+            var female = Rest(item.Female, MaleFemaleGender.Female);
+            if (Equals(male, empty) && Equals(female, empty)) return null;
+            return new GenderedItem<TItem>(male, female);
+
+            TItem Rest(TItem existing, MaleFemaleGender gender)
+            {
+                if (!IsOn(crystal, gender)) return existing;
+                if (existing == null || !crystal.TakesPart((int)gender, out var part)) return empty;
+                copyPart(existing, errorMask, part);
+                return existing;
+            }
+        }
+
+        /// <summary>
+        /// Copies into the item of a gender, when the target has one and its translation mask has only some of its fields on: the others stay.
+        /// </summary>
+        /// <param name="item">The item that is copied to</param>
+        /// <param name="rhs">The item that is copied; null when the source has none</param>
+        /// <param name="crystal">Sub crystal of the field, as GetCrystalMask makes it</param>
+        /// <param name="gender">Which gender's items they are</param>
+        /// <param name="errorMask">Error mask builder</param>
+        /// <param name="copyPart">Copies the fields that the mask has on</param>
+        /// <returns>The target's item; null when the source's is to be copied as a whole</returns>
+        internal static TItem? CopyPart<TItem, TGetter>(
+            TItem? item,
+            TGetter? rhs,
+            TranslationCrystal? crystal,
+            MaleFemaleGender gender,
+            ErrorMaskBuilder? errorMask,
+            Action<TItem, TGetter?, ErrorMaskBuilder?, TranslationCrystal> copyPart)
+            where TItem : class
+            where TGetter : class
+        {
+            if (item == null || !crystal.TakesPart((int)gender, out var part)) return null;
+            copyPart(item, rhs, errorMask, part);
+            return item;
+        }
+
         public static GenderedItem<Exception?>? Combine(GenderedItem<Exception?>? lhs, GenderedItem<Exception?>? rhs)
         {
             if (lhs == null) return rhs;
