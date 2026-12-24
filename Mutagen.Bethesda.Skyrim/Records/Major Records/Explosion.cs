@@ -125,11 +125,31 @@ internal static class ExplosionStoredData
 
 partial class ExplosionBinaryCreateTranslation
 {
-    private static float Float(MutagenFrame frame) => FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+    // Each value notes its own place for GetValuePositions: the older forms hold it elsewhere than where its step stands
+    private static float Float(MutagenFrame frame, string name)
+    {
+        var at = ValuePositionRecorder.Here(frame);
+        var value = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+        ValuePositionRecorder.Value(frame, name, at);
+        return value;
+    }
 
-    private static Explosion.Flag Flags(MutagenFrame frame) => EnumBinaryTranslation<Explosion.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame, length: 4);
+    private static FormKey Link(MutagenFrame frame, string name)
+    {
+        var at = ValuePositionRecorder.Here(frame);
+        var value = FormLinkBinaryTranslation.Instance.Parse(reader: frame);
+        ValuePositionRecorder.Value(frame, name, at);
+        return value;
+    }
 
-    private static SoundLevel SoundLevel(MutagenFrame frame) => EnumBinaryTranslation<SoundLevel, MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame, length: 4);
+    private static T EnumOf<T>(MutagenFrame frame, string name)
+        where T : struct, Enum
+    {
+        var at = ValuePositionRecorder.Here(frame);
+        var value = EnumBinaryTranslation<T, MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame, length: 4);
+        ValuePositionRecorder.Value(frame, name, at);
+        return value;
+    }
 
     // An older form is read whole in Light's reader, but its last bytes past 40 are left for the tail fields' readers
     // to step over, so the generated code marks the breaks from DATA's length, as the overlay does (40 bytes: Break0
@@ -138,11 +158,17 @@ partial class ExplosionBinaryCreateTranslation
     // Whether Light's reader took an older form: the readers up to ISRadius then read nothing
     [ThreadStatic] private static bool _olderForm;
 
-    private static bool StepOverOlderForm(MutagenFrame frame)
+    private static bool StepOverOlderForm(MutagenFrame frame, string name)
     {
         if (_olderFormLeft < 4) return false;
         frame.Position += 4;
         _olderFormLeft -= 4;
+        // These bytes are another value's, noted where it was read: the step begins anew behind them, with none of its own
+        if (ValuePositionRecorder.On)
+        {
+            ValuePositionRecorder.Drop();
+            ValuePositionRecorder.HandRead(frame, name);
+        }
         return true;
     }
 
@@ -157,38 +183,40 @@ partial class ExplosionBinaryCreateTranslation
         switch (ExplosionStoredData.FormOf(item.FormVersion, length))
         {
             case ExplosionStoredData.Form.Old:
-                item.Force = Float(frame);
-                item.Damage = Float(frame);
-                item.Radius = Float(frame);
-                item.Light.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
-                item.Sound1.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
-                item.Flags = Flags(frame);
-                item.ISRadius = Float(frame);
-                item.ImpactDataSet.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
-                item.Sound2.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
-                item.SoundLevel = SoundLevel(frame);
+                item.Force = Float(frame, nameof(item.Force));
+                item.Damage = Float(frame, nameof(item.Damage));
+                item.Radius = Float(frame, nameof(item.Radius));
+                item.Light.SetTo(Link(frame, nameof(item.Light)));
+                item.Sound1.SetTo(Link(frame, nameof(item.Sound1)));
+                item.Flags = EnumOf<Explosion.Flag>(frame, nameof(item.Flags));
+                item.ISRadius = Float(frame, nameof(item.ISRadius));
+                item.ImpactDataSet.SetTo(Link(frame, nameof(item.ImpactDataSet)));
+                item.Sound2.SetTo(Link(frame, nameof(item.Sound2)));
+                item.SoundLevel = EnumOf<SoundLevel>(frame, nameof(item.SoundLevel));
                 // The one value more of the 44 bytes, or nothing
+                var unknownAt = ValuePositionRecorder.Here(frame);
                 item.Unknown = frame.ReadBytes(checked((int)frame.Remaining));
+                if (length > 40) ValuePositionRecorder.Value(frame, nameof(item.Unknown), unknownAt);
                 LeaveTail(frame, start, length);
                 return;
             case ExplosionStoredData.Form.NoVerticalOffset:
-                item.Light.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
-                item.Sound1.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
-                item.Sound2.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
-                item.ImpactDataSet.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
-                item.PlacedObject.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
-                item.SpawnProjectile.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
-                item.Force = Float(frame);
-                item.Damage = Float(frame);
-                item.Radius = Float(frame);
-                item.ISRadius = Float(frame);
-                item.Flags = Flags(frame);
-                item.SoundLevel = SoundLevel(frame);
+                item.Light.SetTo(Link(frame, nameof(item.Light)));
+                item.Sound1.SetTo(Link(frame, nameof(item.Sound1)));
+                item.Sound2.SetTo(Link(frame, nameof(item.Sound2)));
+                item.ImpactDataSet.SetTo(Link(frame, nameof(item.ImpactDataSet)));
+                item.PlacedObject.SetTo(Link(frame, nameof(item.PlacedObject)));
+                item.SpawnProjectile.SetTo(Link(frame, nameof(item.SpawnProjectile)));
+                item.Force = Float(frame, nameof(item.Force));
+                item.Damage = Float(frame, nameof(item.Damage));
+                item.Radius = Float(frame, nameof(item.Radius));
+                item.ISRadius = Float(frame, nameof(item.ISRadius));
+                item.Flags = EnumOf<Explosion.Flag>(frame, nameof(item.Flags));
+                item.SoundLevel = EnumOf<SoundLevel>(frame, nameof(item.SoundLevel));
                 LeaveTail(frame, start, length);
                 return;
         }
         if (frame.Remaining < 4) return;
-        item.Light.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+        item.Light.SetTo(Link(frame, nameof(item.Light)));
     }
 
     private static void LeaveTail(MutagenFrame frame, long start, int length)
@@ -201,73 +229,73 @@ partial class ExplosionBinaryCreateTranslation
     public static partial void FillBinarySound1Custom(MutagenFrame frame, IExplosionInternal item)
     {
         if (_olderForm) return;
-        if (frame.Remaining >= 4) item.Sound1.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+        if (frame.Remaining >= 4) item.Sound1.SetTo(Link(frame, nameof(item.Sound1)));
     }
 
     public static partial void FillBinarySound2Custom(MutagenFrame frame, IExplosionInternal item)
     {
         if (_olderForm) return;
-        if (frame.Remaining >= 4) item.Sound2.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+        if (frame.Remaining >= 4) item.Sound2.SetTo(Link(frame, nameof(item.Sound2)));
     }
 
     public static partial void FillBinaryImpactDataSetCustom(MutagenFrame frame, IExplosionInternal item)
     {
         if (_olderForm) return;
-        if (frame.Remaining >= 4) item.ImpactDataSet.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+        if (frame.Remaining >= 4) item.ImpactDataSet.SetTo(Link(frame, nameof(item.ImpactDataSet)));
     }
 
     public static partial void FillBinaryPlacedObjectCustom(MutagenFrame frame, IExplosionInternal item)
     {
         if (_olderForm) return;
-        if (frame.Remaining >= 4) item.PlacedObject.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+        if (frame.Remaining >= 4) item.PlacedObject.SetTo(Link(frame, nameof(item.PlacedObject)));
     }
 
     public static partial void FillBinarySpawnProjectileCustom(MutagenFrame frame, IExplosionInternal item)
     {
         if (_olderForm) return;
-        if (frame.Remaining >= 4) item.SpawnProjectile.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+        if (frame.Remaining >= 4) item.SpawnProjectile.SetTo(Link(frame, nameof(item.SpawnProjectile)));
     }
 
     public static partial void FillBinaryForceCustom(MutagenFrame frame, IExplosionInternal item)
     {
         if (_olderForm) return;
-        if (frame.Remaining >= 4) item.Force = Float(frame);
+        if (frame.Remaining >= 4) item.Force = Float(frame, nameof(item.Force));
     }
 
     public static partial void FillBinaryDamageCustom(MutagenFrame frame, IExplosionInternal item)
     {
         if (_olderForm) return;
-        if (frame.Remaining >= 4) item.Damage = Float(frame);
+        if (frame.Remaining >= 4) item.Damage = Float(frame, nameof(item.Damage));
     }
 
     public static partial void FillBinaryRadiusCustom(MutagenFrame frame, IExplosionInternal item)
     {
         if (_olderForm) return;
-        if (frame.Remaining >= 4) item.Radius = Float(frame);
+        if (frame.Remaining >= 4) item.Radius = Float(frame, nameof(item.Radius));
     }
 
     public static partial void FillBinaryISRadiusCustom(MutagenFrame frame, IExplosionInternal item)
     {
         if (_olderForm) return;
-        if (frame.Remaining >= 4) item.ISRadius = Float(frame);
+        if (frame.Remaining >= 4) item.ISRadius = Float(frame, nameof(item.ISRadius));
     }
 
     public static partial void FillBinaryVerticalOffsetMultCustom(MutagenFrame frame, IExplosionInternal item)
     {
-        if (StepOverOlderForm(frame)) return;
-        if (frame.Remaining >= 4) item.VerticalOffsetMult = Float(frame);
+        if (StepOverOlderForm(frame, nameof(item.VerticalOffsetMult))) return;
+        if (frame.Remaining >= 4) item.VerticalOffsetMult = Float(frame, nameof(item.VerticalOffsetMult));
     }
 
     public static partial void FillBinaryFlagsCustom(MutagenFrame frame, IExplosionInternal item)
     {
-        if (StepOverOlderForm(frame)) return;
-        if (frame.Remaining >= 4) item.Flags = Flags(frame);
+        if (StepOverOlderForm(frame, nameof(item.Flags))) return;
+        if (frame.Remaining >= 4) item.Flags = EnumOf<Explosion.Flag>(frame, nameof(item.Flags));
     }
 
     public static partial void FillBinarySoundLevelCustom(MutagenFrame frame, IExplosionInternal item)
     {
-        if (StepOverOlderForm(frame)) return;
-        if (frame.Remaining >= 4) item.SoundLevel = SoundLevel(frame);
+        if (StepOverOlderForm(frame, nameof(item.SoundLevel))) return;
+        if (frame.Remaining >= 4) item.SoundLevel = EnumOf<SoundLevel>(frame, nameof(item.SoundLevel));
     }
 }
 
