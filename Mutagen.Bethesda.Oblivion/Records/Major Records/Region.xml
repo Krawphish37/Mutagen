@@ -46,7 +46,8 @@
       <UInt8 name="MinSlope" />
       <UInt8 name="MaxSlope" />
       <Enum name="Flags" enumName="RegionObject.Flag" byteLength="1" />
-      <UInt16 name="RadiusWrtPercent" />
+      <!-- How far beyond its parent's Radius the object may stand, in game units. Without a parent most hold 512 -->
+      <UInt16 name="RadiusWrtParent" />
       <UInt16 name="Radius" />
       <Float name="MinHeight" />
       <Float name="MaxHeight" />
