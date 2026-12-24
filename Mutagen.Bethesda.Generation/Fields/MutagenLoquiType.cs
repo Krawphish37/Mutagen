@@ -127,6 +127,33 @@ public class MutagenLoquiType : LoquiType
         sb.AppendLine($"{accessorPrefix} = {DefaultObject};");
     }
 
+    /// <summary>
+    /// Whether the object can be of a class that the field's type doesn't name
+    /// </summary>
+    public bool IsHeldAsBase => this.RefType != LoquiRefType.Direct
+        || this.TargetObjectGeneration is ClassGeneration { HasDerivativeClasses: true };
+
+    /// <summary>
+    /// The class to call for the equality masks of this object, or of a list of it
+    /// </summary>
+    public string EqualsMaskHelperName => IsHeldAsBase ? "MutagenEqualsMaskHelper" : nameof(EqualsMaskHelper);
+
+    public override void GenerateForEqualsMask(StructuredStringBuilder sb, Accessor accessor, Accessor rhsAccessor, string retAccessor)
+    {
+        if (!IsHeldAsBase || this.TargetObjectGeneration == null)
+        {
+            base.GenerateForEqualsMask(sb, accessor, rhsAccessor, retAccessor);
+            return;
+        }
+        using (var args = sb.Call($"{retAccessor} = {EqualsMaskHelperName}.EqualsHelper"))
+        {
+            args.Add($"{accessor}");
+            args.Add($"{rhsAccessor}");
+            args.Add("(loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl)");
+            args.AddPassArg("include");
+        }
+    }
+
     public override string GetDefault(bool getter) 
     { 
         if (this.Nullable) 

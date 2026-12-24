@@ -45,6 +45,24 @@ public class DictType : Loqui.Generation.DictType
         }
     }
 
+    public override void GenerateForEqualsMask(StructuredStringBuilder sb, Accessor accessor, Accessor rhsAccessor, string retAccessor)
+    {
+        if (this.Nullable
+            || this.ValueTypeGen is not MutagenLoquiType { IsHeldAsBase: true } loqui)
+        {
+            base.GenerateForEqualsMask(sb, accessor, rhsAccessor, retAccessor);
+            return;
+        }
+        using (var args = sb.Call(
+                   $"{retAccessor} = {loqui.EqualsMaskHelperName}.{(Mode == DictMode.KeyValue ? "Dict" : "Cache")}EqualsHelper"))
+        {
+            args.Add($"lhs: {accessor}");
+            args.Add($"rhs: {rhsAccessor}");
+            args.Add("maskGetter: (k, l, r) => l.GetEqualsMask(r, include)");
+            args.AddPassArg("include");
+        }
+    }
+
     public override void GenerateForHash(StructuredStringBuilder sb, Accessor accessor, string hashResultAccessor)
     {
         // Equals compares the entries, so hash the entries rather than the dictionary object itself.

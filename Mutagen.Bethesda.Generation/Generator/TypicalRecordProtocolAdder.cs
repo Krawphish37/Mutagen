@@ -8,7 +8,7 @@ public class TypicalRecordProtocolAdder
     public void Add(LoquiGenerator gen, string name)
     {
         var proto = gen.AddProtocol(
-        new ProtocolGeneration(
+        new MutagenProtocolGeneration(
             gen,
             new ProtocolKey(name),
             new DirectoryInfo($"../../../../Mutagen.Bethesda.{name}/Records"))

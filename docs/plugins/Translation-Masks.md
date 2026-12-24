@@ -75,6 +75,15 @@ var mask = new Npc.TranslationMask(defaultOn: true)
 };
 ```
 
+The same goes for lists and dictionaries of subobjects: `false` leaves them out, `true` takes them.
+```cs
+// Copy nothing but the aliases of a quest
+var mask = new Quest.TranslationMask(defaultOn: false)
+{
+    Aliases = true
+};
+```
+
 #### Implicit Bool Conversion Shorthand
 When dealing with subobjects, the above API can get a bit verbose.  For the basic situations of inclusion/exclusion, Translation Masks are implicitly convertible from `bool`s.  So you can do something like this:
 

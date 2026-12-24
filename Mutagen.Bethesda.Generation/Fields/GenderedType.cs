@@ -192,7 +192,7 @@ public class GenderedType : WrapperType
                 {
                     if (this.ItemNullable)
                     {
-                        args.Add($"maskGetter: (l, r, i) => EqualsMaskHelper.EqualsHelper(l, r, (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl), i)");
+                        args.Add($"maskGetter: (l, r, i) => {(loqui as MutagenLoquiType)?.EqualsMaskHelperName ?? "EqualsMaskHelper"}.EqualsHelper(l, r, (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl), i)");
                     }
                     else
                     {

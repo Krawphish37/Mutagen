@@ -39,6 +39,8 @@ public class RecordGeneratorProvider : IGenerationConstructor
         gen.Add(gen.MaskModule);
         gen.MaskModule.AddTypeAssociation<FormLinkType>(MaskModule.TypicalField);
         gen.MaskModule.AddTypeAssociation<GenderedType>(new GenderedItemMaskGeneration());
+        gen.MaskModule.AddTypeAssociation<Loqui.Generation.ListType>(new ListMaskGeneration());
+        gen.MaskModule.AddTypeAssociation<Loqui.Generation.DictType>(new DictMaskGeneration());
         gen.GenerationModules.Add(new PluginModule());
         gen.Add(new PluginTranslationModule(gen));
         gen.AddTypeAssociation<FormLinkType>("FormLink");
@@ -72,10 +74,10 @@ public class RecordGeneratorProvider : IGenerationConstructor
         gen.ReplaceTypeAssociation<Loqui.Generation.ByteArrayType, MutagenByteArrayType>();
         gen.ReplaceTypeAssociation<Loqui.Generation.ColorType, MutagenColorType>();
         // An inherited lookup would otherwise find the ListType mask generation first
-        gen.MaskModule.AddTypeAssociation<MutagenArray2dType>(new Array2dMaskFieldGeneration());
+        gen.MaskModule.AddTypeAssociation<MutagenArray2dType>(new Array2dMaskGeneration());
 
         var bethesdaProto = gen.AddProtocol(
-            new ProtocolGeneration(
+            new MutagenProtocolGeneration(
                 gen,
                 new ProtocolKey("Bethesda"),
                 new DirectoryInfo("../../../../Mutagen.Bethesda.Core/Plugins/Records"))

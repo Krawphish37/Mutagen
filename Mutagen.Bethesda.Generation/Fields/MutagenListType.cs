@@ -6,6 +6,22 @@ namespace Mutagen.Bethesda.Generation.Fields;
 
 public class MutagenListType : ListType
 {
+    public override void GenerateForEqualsMask(StructuredStringBuilder sb, Accessor accessor, Accessor rhsAccessor, string retAccessor)
+    {
+        if (SubTypeGeneration is not MutagenLoquiType { IsHeldAsBase: true } loqui)
+        {
+            base.GenerateForEqualsMask(sb, accessor, rhsAccessor, retAccessor);
+            return;
+        }
+        using (var args = sb.Call($"{retAccessor} = {loqui.EqualsMaskHelperName}.CollectionEqualsHelper"))
+        {
+            args.Add($"{accessor}");
+            args.Add($"{rhsAccessor}");
+            args.Add($"(loqLhs, loqRhs) => {(loqui.TargetObjectGeneration == null ? "(IMask<bool>)" : null)}loqLhs.GetEqualsMask(loqRhs, include)");
+            args.AddPassArg("include");
+        }
+    }
+
     public override void GenerateForEquals(StructuredStringBuilder sb, Accessor accessor, Accessor rhsAccessor, Accessor maskAccessor)
     {
         if (SubTypeGeneration is not ByteArrayType)

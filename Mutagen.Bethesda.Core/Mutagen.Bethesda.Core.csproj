@@ -43,6 +43,7 @@
         <None Include="Plugins\Manifest\*.xml" Pack="true" PackagePath="loqui\Mutagen.Bethesda.Core\Plugins\Manifest\%(Filename)%(Extension)" />
     </ItemGroup>
     <ItemGroup>
+        <Compile Include="Plugins\Records\MutagenEqualsMaskHelper.cs" />
         <Compile Include="Plugins\Records\ValuePositionMixIn.cs" />
         <Compile Include="Plugins\Records\UnknownSubrecordsWriting.cs" />
         <Compile Include="Plugins\Records\ForeignSubrecords.cs" />

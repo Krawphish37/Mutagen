@@ -45,6 +45,7 @@ public class PluginModule : GenerationModule
         SubModules.Add(new MapsToGetterModule());
         SubModules.Add(new GameEnvironmentStateModule());
         SubModules.Add(new MajorRecordLinkEqualityModule());
+        SubModules.Add(new EqualsMaskModule());
         SubModules.Add(new ImplicitsModule());
         SubModules.Add(new BreakMarkingModule());
         SubModules.Add(new ConditionDataModule());

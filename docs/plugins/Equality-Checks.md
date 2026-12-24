@@ -33,5 +33,17 @@ A user can also check equality and get a Mask back as the return value:
 var equalsMask = npc1.GetEqualsMask(npc2);
 bool isEditorIdEqual = equalsMask.EditorID;
 bool isNameEqual = equalsMask.Name;
-bool allFieldsEqual = equalsMask.AllEqual(isEqualBool => isEqualBool);
+bool allFieldsEqual = equalsMask.All(isEqualBool => isEqualBool);
+bool anyFieldDiffers = equalsMask.Any(isEqualBool => !isEqualBool);
+```
+
+An object that is held as its base class or as an interface is compared by all of its own fields: the level of an Npc (`ANpcLevel`), a condition of a list, two records held as `IMajorRecordGetter`.  Two objects of different classes are never equal.  The mask is then of the object's own class:
+```cs
+IMajorRecordGetter record1 = npc1;
+IMajorRecordGetter record2 = npc2;
+var mask = record1.GetEqualsMask(record2);
+if (mask is Npc.Mask<bool> npcMask)
+{
+    bool isNameEqual = npcMask.Name;
+}
 ```
