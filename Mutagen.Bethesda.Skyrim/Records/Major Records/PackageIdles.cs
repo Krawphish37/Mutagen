@@ -31,6 +31,9 @@ partial class PackageIdlesBinaryCreateTranslation
         byte? count = null;
         for (int i = 0; i < 3; i++)
         {
+            // The frame holds the first of the three alone, so the others are looked for in the reader behind it. The record can end here
+            if (!frame.Reader.TryGetSubrecordHeader(out var next)
+                || next.RecordTypeInt is not (RecordTypeInts.IDLC or RecordTypeInts.IDLA or RecordTypeInts.IDLT)) break;
             var subRecord = frame.GetSubrecord();
             if (subRecord.RecordType == RecordTypes.IDLC)
             {
@@ -133,6 +136,8 @@ partial class PackageIdlesBinaryOverlay
         byte? count = null;
         for (int i = 0; i < 3; i++)
         {
+            if (!stream.TryGetSubrecordHeader(out var next)
+                || next.RecordTypeInt is not (RecordTypeInts.IDLC or RecordTypeInts.IDLA or RecordTypeInts.IDLT)) break;
             var subRecord = stream.GetSubrecord();
             if (subRecord.RecordType == RecordTypes.IDLC)
             {

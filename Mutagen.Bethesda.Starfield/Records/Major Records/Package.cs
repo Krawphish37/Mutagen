@@ -472,7 +472,22 @@ partial class PackageBinaryCreateTranslation
                     return true;
                 }));
         if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-        // This frame holds the XNAM alone; the names after it are read from the record's frame (same reader)
+        AbsorbInputNames(frame, item);
+    }
+
+    /// <summary>
+    /// The inputs' names stand behind the procedures. Without a procedure they follow XNAM, so their UNAM is met by itself
+    /// (the UNAMs in front of XNAM are read with the inputs)
+    /// </summary>
+    public static partial ParseResult FillBinaryInputNamesCustom(MutagenFrame frame, IPackageInternal item, PreviousParse lastParsed)
+    {
+        AbsorbInputNames(frame, item);
+        return (int)Package_FieldIndex.ProcedureTree;
+    }
+
+    private static void AbsorbInputNames(MutagenFrame frame, IPackageInternal item)
+    {
+        // This frame holds the one subrecord alone; the names after it are read from the record's frame (same reader)
         AbsorbPackageData(frame.Reader, item.Data,
             keep: Mutagen.Bethesda.Plugins.Records.MajorRecordUnknownSubrecords.RecordFrame is { } recordFrame
                 ? contentLength => Mutagen.Bethesda.Plugins.Records.MajorRecordUnknownSubrecords.Keep(item, recordFrame, contentLength)
@@ -713,6 +728,11 @@ partial class PackageBinaryWriteTranslation
             }
         }
     }
+
+    public static partial void WriteBinaryInputNamesCustom(MutagenWriter writer, IPackageGetter item)
+    {
+        // Written with the procedures, also when there are none
+    }
 }
 
 partial class PackageBinaryOverlay
@@ -753,6 +773,20 @@ partial class PackageBinaryOverlay
             translationParams: null,
             trigger: RecordTypes.ANAM,
             factory: PackageBranchBinaryOverlay.PackageBranchFactory);
+        AbsorbInputNames(stream, offset);
+    }
+
+    public partial ParseResult InputNamesCustomParse(
+        OverlayStream stream,
+        int offset,
+        PreviousParse lastParsed)
+    {
+        AbsorbInputNames(stream, offset);
+        return (int)Package_FieldIndex.ProcedureTree;
+    }
+
+    private void AbsorbInputNames(OverlayStream stream, int offset)
+    {
         PackageBinaryCreateTranslation.AbsorbPackageData(
             new MutagenInterfaceReadStream(stream, _package.MetaData), _packageData,
             keep: _ => KeepUnknownSubrecord(stream, offset));
