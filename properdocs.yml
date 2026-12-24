@@ -106,6 +106,7 @@ nav:
     - Placed Objects: plugins/specific/Placed.md
     - Order of Dialogue Lines: plugins/specific/Dialogue-Order.md
     - ExtraData: plugins/specific/ExtraData.md
+    - Packages: plugins/specific/Packages.md
     - Oblivion:
       - Oblivion Aspect Interfaces: game-specific/oblivion/Oblivion-Aspect-Interfaces.md
       - Oblivion Link Interfaces: game-specific/oblivion/Oblivion-Link-Interfaces.md

@@ -7,7 +7,7 @@
       <Data recordType="PKDT">
         <Fields>
           <Enum name="Flags" enumName="Package.Flag" byteLength="4" />
-          <Enum name="Type" enumName="Package.Types" byteLength="1" />
+          <Enum name="Type" enumName="Package.Types" byteLength="1" default="Package.Types.Package" />
           <Enum name="InterruptOverride" enumName="Package.Interrupt" byteLength="1" />
           <Enum name="PreferredSpeed" enumName="Package.Speed" byteLength="1" />
           <UInt8 name="Unknown" />
@@ -17,11 +17,14 @@
       </Data>
       <Data recordType="PSDT">
         <Fields>
+          <!-- A new package starts as the game's own: any month and date are 0, any day and hour -1. With 0 in all of them it
+               fitted only on a Sunday at 0:00. With an hour set, a minute of -1 is taken as it stands (19:59 for 20 o'clock): set
+               the minute too -->
           <Int8 name="ScheduleMonth" />
-          <Enum name="ScheduleDayOfWeek" enumName="Package.DayOfWeek" byteLength="1" />
+          <Enum name="ScheduleDayOfWeek" enumName="Package.DayOfWeek" byteLength="1" default="Package.DayOfWeek.Any" />
           <UInt8 name="ScheduleDate" />
-          <Int8 name="ScheduleHour" />
-          <Int8 name="ScheduleMinute" />
+          <Int8 name="ScheduleHour" default="-1" />
+          <Int8 name="ScheduleMinute" default="-1" />
           <ByteArray name="Unknown3" byteLength="3" nullable="False" />
           <Int32 name="ScheduleDurationInMinutes" />
         </Fields>

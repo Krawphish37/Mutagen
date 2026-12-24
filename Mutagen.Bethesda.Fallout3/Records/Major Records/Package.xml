@@ -12,10 +12,12 @@
       <RefDirect name="Location2" refName="PackageLocation" recordType="PLD2" />
       <Data recordType="PSDT">
         <Fields>
-          <Int8 name="ScheduleMonth" />
-          <Enum name="ScheduleDayOfWeek" enumName="Package.DayOfWeek" byteLength="1" />
+          <!-- A new package starts as the game's own: any month, day and time are -1, any date is 0. With 0 in all of them it
+               fitted only in the first hour of a January Sunday -->
+          <Int8 name="ScheduleMonth" default="-1" />
+          <Enum name="ScheduleDayOfWeek" enumName="Package.DayOfWeek" byteLength="1" default="Package.DayOfWeek.Any" />
           <UInt8 name="ScheduleDate" />
-          <Int8 name="ScheduleTime" />
+          <Int8 name="ScheduleTime" default="-1" />
           <Int32 name="Duration" />
         </Fields>
       </Data>
