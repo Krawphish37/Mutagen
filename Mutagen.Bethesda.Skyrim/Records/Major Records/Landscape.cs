@@ -13,9 +13,9 @@ public partial class Landscape
         VertexNormalsHeightMap = 0x0001,
         VertexColors = 0x0002,
         Layers = 0x0004,
-        // On the land of worlds that take their ground from the parent world (050C5F:Skyrim.esm, Solitude) and on 139 of MarkarthWorld,
-        // which once did. None of the 182 has an MPCD, and no other land of Skyrim either
-        FromParentWorld = 0x0400,
+        // On 182 lands of worlds that have a parent world, 139 of them in MarkarthWorld (0228A8:Skyrim.esm). Not a sign of the subrecord
+        // MPCD: none of them has one, nor has any other land of Skyrim
+        Unknown10 = 0x0400,
     }
 }
 
