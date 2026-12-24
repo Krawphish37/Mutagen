@@ -30,6 +30,13 @@
       <Group name="Ingredients" refName="Ingredient" />
       <Group name="Lights" refName="Light" />
       <Group name="MiscItems" refName="MiscItem" />
+      <!-- New Vegas's four new kinds of item stand behind MISC, as in its add-ons (IMOD in LonesomeRoad.esm). The game looks up the base
+           of a placed object as it reads the object: one whose group comes behind CELL and WRLD isn't there yet, and the object is
+           dropped. FalloutNV.esm has the four at its end, but places none of its own -->
+      <Group name="ItemMods" refName="ItemMod" />
+      <Group name="CasinoChips" refName="CasinoChip" />
+      <Group name="CaravanCards" refName="CaravanCard" />
+      <Group name="CaravanMonies" refName="CaravanMoney" />
       <Group name="Statics" refName="Static" />
       <Group name="StaticCollections" refName="StaticCollection" />
       <Group name="MoveableStatics" refName="MoveableStatic" />
@@ -91,19 +98,15 @@
       <Group name="LightingTemplates" refName="LightingTemplate" />
       <Group name="MusicTypes" refName="MusicType" />
       <Group name="FormLists" refName="FormList" />
-      <Group name="ItemMods" refName="ItemMod" />
       <Group name="Reputations" refName="Reputation" />
       <Group name="Recipes" refName="Recipe" />
       <Group name="RecipeCategories" refName="RecipeCategory" />
-      <Group name="CasinoChips" refName="CasinoChip" />
       <Group name="Casinos" refName="Casino" />
       <Group name="LoadScreenTypes" refName="LoadScreenType" />
       <Group name="MediaSets" refName="MediaSet" />
       <Group name="MediaLocationControllers" refName="MediaLocationController" />
       <Group name="Challenges" refName="Challenge" />
       <Group name="AmmoEffects" refName="AmmoEffect" />
-      <Group name="CaravanCards" refName="CaravanCard" />
-      <Group name="CaravanMonies" refName="CaravanMoney" />
       <Group name="CaravanDecks" refName="CaravanDeck" />
       <Group name="DehydrationStages" refName="DehydrationStage" />
       <Group name="HungerStages" refName="HungerStage" />

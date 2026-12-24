@@ -58,6 +58,10 @@ internal class Fallout3MultiModOverlay : IFallout3ModDisposableGetter
     private MergedGroup<IIngredientGetter>? _ingredients;
     private MergedGroup<ILightGetter>? _lights;
     private MergedGroup<IMiscItemGetter>? _miscItems;
+    private MergedGroup<IItemModGetter>? _itemMods;
+    private MergedGroup<ICasinoChipGetter>? _casinoChips;
+    private MergedGroup<ICaravanCardGetter>? _caravanCards;
+    private MergedGroup<ICaravanMoneyGetter>? _caravanMonies;
     private MergedGroup<IStaticGetter>? _statics;
     private MergedGroup<IStaticCollectionGetter>? _staticCollections;
     private MergedGroup<IMoveableStaticGetter>? _moveableStatics;
@@ -115,19 +119,15 @@ internal class Fallout3MultiModOverlay : IFallout3ModDisposableGetter
     private MergedGroup<ILightingTemplateGetter>? _lightingTemplates;
     private MergedGroup<IMusicTypeGetter>? _musicTypes;
     private MergedGroup<IFormListGetter>? _formLists;
-    private MergedGroup<IItemModGetter>? _itemMods;
     private MergedGroup<IReputationGetter>? _reputations;
     private MergedGroup<IRecipeGetter>? _recipes;
     private MergedGroup<IRecipeCategoryGetter>? _recipeCategories;
-    private MergedGroup<ICasinoChipGetter>? _casinoChips;
     private MergedGroup<ICasinoGetter>? _casinos;
     private MergedGroup<ILoadScreenTypeGetter>? _loadScreenTypes;
     private MergedGroup<IMediaSetGetter>? _mediaSets;
     private MergedGroup<IMediaLocationControllerGetter>? _mediaLocationControllers;
     private MergedGroup<IChallengeGetter>? _challenges;
     private MergedGroup<IAmmoEffectGetter>? _ammoEffects;
-    private MergedGroup<ICaravanCardGetter>? _caravanCards;
-    private MergedGroup<ICaravanMoneyGetter>? _caravanMonies;
     private MergedGroup<ICaravanDeckGetter>? _caravanDecks;
     private MergedGroup<IDehydrationStageGetter>? _dehydrationStages;
     private MergedGroup<IHungerStageGetter>? _hungerStages;
@@ -250,6 +250,18 @@ internal class Fallout3MultiModOverlay : IFallout3ModDisposableGetter
     public IFallout3GroupGetter<IMiscItemGetter> MiscItems =>
         _miscItems ??= new MergedGroup<IMiscItemGetter>(
             _sourceMods.Select(m => m.MiscItems));
+    public IFallout3GroupGetter<IItemModGetter> ItemMods =>
+        _itemMods ??= new MergedGroup<IItemModGetter>(
+            _sourceMods.Select(m => m.ItemMods));
+    public IFallout3GroupGetter<ICasinoChipGetter> CasinoChips =>
+        _casinoChips ??= new MergedGroup<ICasinoChipGetter>(
+            _sourceMods.Select(m => m.CasinoChips));
+    public IFallout3GroupGetter<ICaravanCardGetter> CaravanCards =>
+        _caravanCards ??= new MergedGroup<ICaravanCardGetter>(
+            _sourceMods.Select(m => m.CaravanCards));
+    public IFallout3GroupGetter<ICaravanMoneyGetter> CaravanMonies =>
+        _caravanMonies ??= new MergedGroup<ICaravanMoneyGetter>(
+            _sourceMods.Select(m => m.CaravanMonies));
     public IFallout3GroupGetter<IStaticGetter> Statics =>
         _statics ??= new MergedGroup<IStaticGetter>(
             _sourceMods.Select(m => m.Statics));
@@ -421,9 +433,6 @@ internal class Fallout3MultiModOverlay : IFallout3ModDisposableGetter
     public IFallout3GroupGetter<IFormListGetter> FormLists =>
         _formLists ??= new MergedGroup<IFormListGetter>(
             _sourceMods.Select(m => m.FormLists));
-    public IFallout3GroupGetter<IItemModGetter> ItemMods =>
-        _itemMods ??= new MergedGroup<IItemModGetter>(
-            _sourceMods.Select(m => m.ItemMods));
     public IFallout3GroupGetter<IReputationGetter> Reputations =>
         _reputations ??= new MergedGroup<IReputationGetter>(
             _sourceMods.Select(m => m.Reputations));
@@ -433,9 +442,6 @@ internal class Fallout3MultiModOverlay : IFallout3ModDisposableGetter
     public IFallout3GroupGetter<IRecipeCategoryGetter> RecipeCategories =>
         _recipeCategories ??= new MergedGroup<IRecipeCategoryGetter>(
             _sourceMods.Select(m => m.RecipeCategories));
-    public IFallout3GroupGetter<ICasinoChipGetter> CasinoChips =>
-        _casinoChips ??= new MergedGroup<ICasinoChipGetter>(
-            _sourceMods.Select(m => m.CasinoChips));
     public IFallout3GroupGetter<ICasinoGetter> Casinos =>
         _casinos ??= new MergedGroup<ICasinoGetter>(
             _sourceMods.Select(m => m.Casinos));
@@ -454,12 +460,6 @@ internal class Fallout3MultiModOverlay : IFallout3ModDisposableGetter
     public IFallout3GroupGetter<IAmmoEffectGetter> AmmoEffects =>
         _ammoEffects ??= new MergedGroup<IAmmoEffectGetter>(
             _sourceMods.Select(m => m.AmmoEffects));
-    public IFallout3GroupGetter<ICaravanCardGetter> CaravanCards =>
-        _caravanCards ??= new MergedGroup<ICaravanCardGetter>(
-            _sourceMods.Select(m => m.CaravanCards));
-    public IFallout3GroupGetter<ICaravanMoneyGetter> CaravanMonies =>
-        _caravanMonies ??= new MergedGroup<ICaravanMoneyGetter>(
-            _sourceMods.Select(m => m.CaravanMonies));
     public IFallout3GroupGetter<ICaravanDeckGetter> CaravanDecks =>
         _caravanDecks ??= new MergedGroup<ICaravanDeckGetter>(
             _sourceMods.Select(m => m.CaravanDecks));

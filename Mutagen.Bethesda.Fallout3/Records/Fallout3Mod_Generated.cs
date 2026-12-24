@@ -89,6 +89,10 @@ namespace Mutagen.Bethesda.Fallout3
             _Ingredients_Object = new Fallout3Group<Ingredient>(this);
             _Lights_Object = new Fallout3Group<Light>(this);
             _MiscItems_Object = new Fallout3Group<MiscItem>(this);
+            _ItemMods_Object = new Fallout3Group<ItemMod>(this);
+            _CasinoChips_Object = new Fallout3Group<CasinoChip>(this);
+            _CaravanCards_Object = new Fallout3Group<CaravanCard>(this);
+            _CaravanMonies_Object = new Fallout3Group<CaravanMoney>(this);
             _Statics_Object = new Fallout3Group<Static>(this);
             _StaticCollections_Object = new Fallout3Group<StaticCollection>(this);
             _MoveableStatics_Object = new Fallout3Group<MoveableStatic>(this);
@@ -145,19 +149,15 @@ namespace Mutagen.Bethesda.Fallout3
             _LightingTemplates_Object = new Fallout3Group<LightingTemplate>(this);
             _MusicTypes_Object = new Fallout3Group<MusicType>(this);
             _FormLists_Object = new Fallout3Group<FormList>(this);
-            _ItemMods_Object = new Fallout3Group<ItemMod>(this);
             _Reputations_Object = new Fallout3Group<Reputation>(this);
             _Recipes_Object = new Fallout3Group<Recipe>(this);
             _RecipeCategories_Object = new Fallout3Group<RecipeCategory>(this);
-            _CasinoChips_Object = new Fallout3Group<CasinoChip>(this);
             _Casinos_Object = new Fallout3Group<Casino>(this);
             _LoadScreenTypes_Object = new Fallout3Group<LoadScreenType>(this);
             _MediaSets_Object = new Fallout3Group<MediaSet>(this);
             _MediaLocationControllers_Object = new Fallout3Group<MediaLocationController>(this);
             _Challenges_Object = new Fallout3Group<Challenge>(this);
             _AmmoEffects_Object = new Fallout3Group<AmmoEffect>(this);
-            _CaravanCards_Object = new Fallout3Group<CaravanCard>(this);
-            _CaravanMonies_Object = new Fallout3Group<CaravanMoney>(this);
             _CaravanDecks_Object = new Fallout3Group<CaravanDeck>(this);
             _DehydrationStages_Object = new Fallout3Group<DehydrationStage>(this);
             _HungerStages_Object = new Fallout3Group<HungerStage>(this);
@@ -362,6 +362,34 @@ namespace Mutagen.Bethesda.Fallout3
         public Fallout3Group<MiscItem> MiscItems => _MiscItems_Object;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFallout3GroupGetter<IMiscItemGetter> IFallout3ModGetter.MiscItems => _MiscItems_Object;
+        #endregion
+        #region ItemMods
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private Fallout3Group<ItemMod> _ItemMods_Object;
+        public Fallout3Group<ItemMod> ItemMods => _ItemMods_Object;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IFallout3GroupGetter<IItemModGetter> IFallout3ModGetter.ItemMods => _ItemMods_Object;
+        #endregion
+        #region CasinoChips
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private Fallout3Group<CasinoChip> _CasinoChips_Object;
+        public Fallout3Group<CasinoChip> CasinoChips => _CasinoChips_Object;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IFallout3GroupGetter<ICasinoChipGetter> IFallout3ModGetter.CasinoChips => _CasinoChips_Object;
+        #endregion
+        #region CaravanCards
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private Fallout3Group<CaravanCard> _CaravanCards_Object;
+        public Fallout3Group<CaravanCard> CaravanCards => _CaravanCards_Object;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IFallout3GroupGetter<ICaravanCardGetter> IFallout3ModGetter.CaravanCards => _CaravanCards_Object;
+        #endregion
+        #region CaravanMonies
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private Fallout3Group<CaravanMoney> _CaravanMonies_Object;
+        public Fallout3Group<CaravanMoney> CaravanMonies => _CaravanMonies_Object;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IFallout3GroupGetter<ICaravanMoneyGetter> IFallout3ModGetter.CaravanMonies => _CaravanMonies_Object;
         #endregion
         #region Statics
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -762,13 +790,6 @@ namespace Mutagen.Bethesda.Fallout3
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFallout3GroupGetter<IFormListGetter> IFallout3ModGetter.FormLists => _FormLists_Object;
         #endregion
-        #region ItemMods
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Fallout3Group<ItemMod> _ItemMods_Object;
-        public Fallout3Group<ItemMod> ItemMods => _ItemMods_Object;
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFallout3GroupGetter<IItemModGetter> IFallout3ModGetter.ItemMods => _ItemMods_Object;
-        #endregion
         #region Reputations
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         private Fallout3Group<Reputation> _Reputations_Object;
@@ -789,13 +810,6 @@ namespace Mutagen.Bethesda.Fallout3
         public Fallout3Group<RecipeCategory> RecipeCategories => _RecipeCategories_Object;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFallout3GroupGetter<IRecipeCategoryGetter> IFallout3ModGetter.RecipeCategories => _RecipeCategories_Object;
-        #endregion
-        #region CasinoChips
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Fallout3Group<CasinoChip> _CasinoChips_Object;
-        public Fallout3Group<CasinoChip> CasinoChips => _CasinoChips_Object;
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFallout3GroupGetter<ICasinoChipGetter> IFallout3ModGetter.CasinoChips => _CasinoChips_Object;
         #endregion
         #region Casinos
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -838,20 +852,6 @@ namespace Mutagen.Bethesda.Fallout3
         public Fallout3Group<AmmoEffect> AmmoEffects => _AmmoEffects_Object;
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFallout3GroupGetter<IAmmoEffectGetter> IFallout3ModGetter.AmmoEffects => _AmmoEffects_Object;
-        #endregion
-        #region CaravanCards
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Fallout3Group<CaravanCard> _CaravanCards_Object;
-        public Fallout3Group<CaravanCard> CaravanCards => _CaravanCards_Object;
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFallout3GroupGetter<ICaravanCardGetter> IFallout3ModGetter.CaravanCards => _CaravanCards_Object;
-        #endregion
-        #region CaravanMonies
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private Fallout3Group<CaravanMoney> _CaravanMonies_Object;
-        public Fallout3Group<CaravanMoney> CaravanMonies => _CaravanMonies_Object;
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFallout3GroupGetter<ICaravanMoneyGetter> IFallout3ModGetter.CaravanMonies => _CaravanMonies_Object;
         #endregion
         #region CaravanDecks
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -948,6 +948,10 @@ namespace Mutagen.Bethesda.Fallout3
                 this.Ingredients = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(initialValue, new Fallout3Group.Mask<TItem>(initialValue));
                 this.Lights = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(initialValue, new Fallout3Group.Mask<TItem>(initialValue));
                 this.MiscItems = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(initialValue, new Fallout3Group.Mask<TItem>(initialValue));
+                this.ItemMods = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(initialValue, new Fallout3Group.Mask<TItem>(initialValue));
+                this.CasinoChips = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(initialValue, new Fallout3Group.Mask<TItem>(initialValue));
+                this.CaravanCards = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(initialValue, new Fallout3Group.Mask<TItem>(initialValue));
+                this.CaravanMonies = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(initialValue, new Fallout3Group.Mask<TItem>(initialValue));
                 this.Statics = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(initialValue, new Fallout3Group.Mask<TItem>(initialValue));
                 this.StaticCollections = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(initialValue, new Fallout3Group.Mask<TItem>(initialValue));
                 this.MoveableStatics = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(initialValue, new Fallout3Group.Mask<TItem>(initialValue));
@@ -1005,19 +1009,15 @@ namespace Mutagen.Bethesda.Fallout3
                 this.LightingTemplates = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(initialValue, new Fallout3Group.Mask<TItem>(initialValue));
                 this.MusicTypes = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(initialValue, new Fallout3Group.Mask<TItem>(initialValue));
                 this.FormLists = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(initialValue, new Fallout3Group.Mask<TItem>(initialValue));
-                this.ItemMods = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(initialValue, new Fallout3Group.Mask<TItem>(initialValue));
                 this.Reputations = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(initialValue, new Fallout3Group.Mask<TItem>(initialValue));
                 this.Recipes = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(initialValue, new Fallout3Group.Mask<TItem>(initialValue));
                 this.RecipeCategories = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(initialValue, new Fallout3Group.Mask<TItem>(initialValue));
-                this.CasinoChips = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(initialValue, new Fallout3Group.Mask<TItem>(initialValue));
                 this.Casinos = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(initialValue, new Fallout3Group.Mask<TItem>(initialValue));
                 this.LoadScreenTypes = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(initialValue, new Fallout3Group.Mask<TItem>(initialValue));
                 this.MediaSets = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(initialValue, new Fallout3Group.Mask<TItem>(initialValue));
                 this.MediaLocationControllers = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(initialValue, new Fallout3Group.Mask<TItem>(initialValue));
                 this.Challenges = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(initialValue, new Fallout3Group.Mask<TItem>(initialValue));
                 this.AmmoEffects = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(initialValue, new Fallout3Group.Mask<TItem>(initialValue));
-                this.CaravanCards = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(initialValue, new Fallout3Group.Mask<TItem>(initialValue));
-                this.CaravanMonies = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(initialValue, new Fallout3Group.Mask<TItem>(initialValue));
                 this.CaravanDecks = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(initialValue, new Fallout3Group.Mask<TItem>(initialValue));
                 this.DehydrationStages = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(initialValue, new Fallout3Group.Mask<TItem>(initialValue));
                 this.HungerStages = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(initialValue, new Fallout3Group.Mask<TItem>(initialValue));
@@ -1053,6 +1053,10 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem Ingredients,
                 TItem Lights,
                 TItem MiscItems,
+                TItem ItemMods,
+                TItem CasinoChips,
+                TItem CaravanCards,
+                TItem CaravanMonies,
                 TItem Statics,
                 TItem StaticCollections,
                 TItem MoveableStatics,
@@ -1110,19 +1114,15 @@ namespace Mutagen.Bethesda.Fallout3
                 TItem LightingTemplates,
                 TItem MusicTypes,
                 TItem FormLists,
-                TItem ItemMods,
                 TItem Reputations,
                 TItem Recipes,
                 TItem RecipeCategories,
-                TItem CasinoChips,
                 TItem Casinos,
                 TItem LoadScreenTypes,
                 TItem MediaSets,
                 TItem MediaLocationControllers,
                 TItem Challenges,
                 TItem AmmoEffects,
-                TItem CaravanCards,
-                TItem CaravanMonies,
                 TItem CaravanDecks,
                 TItem DehydrationStages,
                 TItem HungerStages,
@@ -1156,6 +1156,10 @@ namespace Mutagen.Bethesda.Fallout3
                 this.Ingredients = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(Ingredients, new Fallout3Group.Mask<TItem>(Ingredients));
                 this.Lights = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(Lights, new Fallout3Group.Mask<TItem>(Lights));
                 this.MiscItems = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(MiscItems, new Fallout3Group.Mask<TItem>(MiscItems));
+                this.ItemMods = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(ItemMods, new Fallout3Group.Mask<TItem>(ItemMods));
+                this.CasinoChips = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(CasinoChips, new Fallout3Group.Mask<TItem>(CasinoChips));
+                this.CaravanCards = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(CaravanCards, new Fallout3Group.Mask<TItem>(CaravanCards));
+                this.CaravanMonies = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(CaravanMonies, new Fallout3Group.Mask<TItem>(CaravanMonies));
                 this.Statics = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(Statics, new Fallout3Group.Mask<TItem>(Statics));
                 this.StaticCollections = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(StaticCollections, new Fallout3Group.Mask<TItem>(StaticCollections));
                 this.MoveableStatics = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(MoveableStatics, new Fallout3Group.Mask<TItem>(MoveableStatics));
@@ -1213,19 +1217,15 @@ namespace Mutagen.Bethesda.Fallout3
                 this.LightingTemplates = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(LightingTemplates, new Fallout3Group.Mask<TItem>(LightingTemplates));
                 this.MusicTypes = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(MusicTypes, new Fallout3Group.Mask<TItem>(MusicTypes));
                 this.FormLists = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(FormLists, new Fallout3Group.Mask<TItem>(FormLists));
-                this.ItemMods = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(ItemMods, new Fallout3Group.Mask<TItem>(ItemMods));
                 this.Reputations = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(Reputations, new Fallout3Group.Mask<TItem>(Reputations));
                 this.Recipes = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(Recipes, new Fallout3Group.Mask<TItem>(Recipes));
                 this.RecipeCategories = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(RecipeCategories, new Fallout3Group.Mask<TItem>(RecipeCategories));
-                this.CasinoChips = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(CasinoChips, new Fallout3Group.Mask<TItem>(CasinoChips));
                 this.Casinos = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(Casinos, new Fallout3Group.Mask<TItem>(Casinos));
                 this.LoadScreenTypes = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(LoadScreenTypes, new Fallout3Group.Mask<TItem>(LoadScreenTypes));
                 this.MediaSets = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(MediaSets, new Fallout3Group.Mask<TItem>(MediaSets));
                 this.MediaLocationControllers = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(MediaLocationControllers, new Fallout3Group.Mask<TItem>(MediaLocationControllers));
                 this.Challenges = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(Challenges, new Fallout3Group.Mask<TItem>(Challenges));
                 this.AmmoEffects = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(AmmoEffects, new Fallout3Group.Mask<TItem>(AmmoEffects));
-                this.CaravanCards = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(CaravanCards, new Fallout3Group.Mask<TItem>(CaravanCards));
-                this.CaravanMonies = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(CaravanMonies, new Fallout3Group.Mask<TItem>(CaravanMonies));
                 this.CaravanDecks = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(CaravanDecks, new Fallout3Group.Mask<TItem>(CaravanDecks));
                 this.DehydrationStages = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(DehydrationStages, new Fallout3Group.Mask<TItem>(DehydrationStages));
                 this.HungerStages = new MaskItem<TItem, Fallout3Group.Mask<TItem>?>(HungerStages, new Fallout3Group.Mask<TItem>(HungerStages));
@@ -1269,6 +1269,10 @@ namespace Mutagen.Bethesda.Fallout3
             public MaskItem<TItem, Fallout3Group.Mask<TItem>?>? Ingredients { get; set; }
             public MaskItem<TItem, Fallout3Group.Mask<TItem>?>? Lights { get; set; }
             public MaskItem<TItem, Fallout3Group.Mask<TItem>?>? MiscItems { get; set; }
+            public MaskItem<TItem, Fallout3Group.Mask<TItem>?>? ItemMods { get; set; }
+            public MaskItem<TItem, Fallout3Group.Mask<TItem>?>? CasinoChips { get; set; }
+            public MaskItem<TItem, Fallout3Group.Mask<TItem>?>? CaravanCards { get; set; }
+            public MaskItem<TItem, Fallout3Group.Mask<TItem>?>? CaravanMonies { get; set; }
             public MaskItem<TItem, Fallout3Group.Mask<TItem>?>? Statics { get; set; }
             public MaskItem<TItem, Fallout3Group.Mask<TItem>?>? StaticCollections { get; set; }
             public MaskItem<TItem, Fallout3Group.Mask<TItem>?>? MoveableStatics { get; set; }
@@ -1326,19 +1330,15 @@ namespace Mutagen.Bethesda.Fallout3
             public MaskItem<TItem, Fallout3Group.Mask<TItem>?>? LightingTemplates { get; set; }
             public MaskItem<TItem, Fallout3Group.Mask<TItem>?>? MusicTypes { get; set; }
             public MaskItem<TItem, Fallout3Group.Mask<TItem>?>? FormLists { get; set; }
-            public MaskItem<TItem, Fallout3Group.Mask<TItem>?>? ItemMods { get; set; }
             public MaskItem<TItem, Fallout3Group.Mask<TItem>?>? Reputations { get; set; }
             public MaskItem<TItem, Fallout3Group.Mask<TItem>?>? Recipes { get; set; }
             public MaskItem<TItem, Fallout3Group.Mask<TItem>?>? RecipeCategories { get; set; }
-            public MaskItem<TItem, Fallout3Group.Mask<TItem>?>? CasinoChips { get; set; }
             public MaskItem<TItem, Fallout3Group.Mask<TItem>?>? Casinos { get; set; }
             public MaskItem<TItem, Fallout3Group.Mask<TItem>?>? LoadScreenTypes { get; set; }
             public MaskItem<TItem, Fallout3Group.Mask<TItem>?>? MediaSets { get; set; }
             public MaskItem<TItem, Fallout3Group.Mask<TItem>?>? MediaLocationControllers { get; set; }
             public MaskItem<TItem, Fallout3Group.Mask<TItem>?>? Challenges { get; set; }
             public MaskItem<TItem, Fallout3Group.Mask<TItem>?>? AmmoEffects { get; set; }
-            public MaskItem<TItem, Fallout3Group.Mask<TItem>?>? CaravanCards { get; set; }
-            public MaskItem<TItem, Fallout3Group.Mask<TItem>?>? CaravanMonies { get; set; }
             public MaskItem<TItem, Fallout3Group.Mask<TItem>?>? CaravanDecks { get; set; }
             public MaskItem<TItem, Fallout3Group.Mask<TItem>?>? DehydrationStages { get; set; }
             public MaskItem<TItem, Fallout3Group.Mask<TItem>?>? HungerStages { get; set; }
@@ -1383,6 +1383,10 @@ namespace Mutagen.Bethesda.Fallout3
                 if (!object.Equals(this.Ingredients, rhs.Ingredients)) return false;
                 if (!object.Equals(this.Lights, rhs.Lights)) return false;
                 if (!object.Equals(this.MiscItems, rhs.MiscItems)) return false;
+                if (!object.Equals(this.ItemMods, rhs.ItemMods)) return false;
+                if (!object.Equals(this.CasinoChips, rhs.CasinoChips)) return false;
+                if (!object.Equals(this.CaravanCards, rhs.CaravanCards)) return false;
+                if (!object.Equals(this.CaravanMonies, rhs.CaravanMonies)) return false;
                 if (!object.Equals(this.Statics, rhs.Statics)) return false;
                 if (!object.Equals(this.StaticCollections, rhs.StaticCollections)) return false;
                 if (!object.Equals(this.MoveableStatics, rhs.MoveableStatics)) return false;
@@ -1440,19 +1444,15 @@ namespace Mutagen.Bethesda.Fallout3
                 if (!object.Equals(this.LightingTemplates, rhs.LightingTemplates)) return false;
                 if (!object.Equals(this.MusicTypes, rhs.MusicTypes)) return false;
                 if (!object.Equals(this.FormLists, rhs.FormLists)) return false;
-                if (!object.Equals(this.ItemMods, rhs.ItemMods)) return false;
                 if (!object.Equals(this.Reputations, rhs.Reputations)) return false;
                 if (!object.Equals(this.Recipes, rhs.Recipes)) return false;
                 if (!object.Equals(this.RecipeCategories, rhs.RecipeCategories)) return false;
-                if (!object.Equals(this.CasinoChips, rhs.CasinoChips)) return false;
                 if (!object.Equals(this.Casinos, rhs.Casinos)) return false;
                 if (!object.Equals(this.LoadScreenTypes, rhs.LoadScreenTypes)) return false;
                 if (!object.Equals(this.MediaSets, rhs.MediaSets)) return false;
                 if (!object.Equals(this.MediaLocationControllers, rhs.MediaLocationControllers)) return false;
                 if (!object.Equals(this.Challenges, rhs.Challenges)) return false;
                 if (!object.Equals(this.AmmoEffects, rhs.AmmoEffects)) return false;
-                if (!object.Equals(this.CaravanCards, rhs.CaravanCards)) return false;
-                if (!object.Equals(this.CaravanMonies, rhs.CaravanMonies)) return false;
                 if (!object.Equals(this.CaravanDecks, rhs.CaravanDecks)) return false;
                 if (!object.Equals(this.DehydrationStages, rhs.DehydrationStages)) return false;
                 if (!object.Equals(this.HungerStages, rhs.HungerStages)) return false;
@@ -1490,6 +1490,10 @@ namespace Mutagen.Bethesda.Fallout3
                 hash.Add(this.Ingredients);
                 hash.Add(this.Lights);
                 hash.Add(this.MiscItems);
+                hash.Add(this.ItemMods);
+                hash.Add(this.CasinoChips);
+                hash.Add(this.CaravanCards);
+                hash.Add(this.CaravanMonies);
                 hash.Add(this.Statics);
                 hash.Add(this.StaticCollections);
                 hash.Add(this.MoveableStatics);
@@ -1547,19 +1551,15 @@ namespace Mutagen.Bethesda.Fallout3
                 hash.Add(this.LightingTemplates);
                 hash.Add(this.MusicTypes);
                 hash.Add(this.FormLists);
-                hash.Add(this.ItemMods);
                 hash.Add(this.Reputations);
                 hash.Add(this.Recipes);
                 hash.Add(this.RecipeCategories);
-                hash.Add(this.CasinoChips);
                 hash.Add(this.Casinos);
                 hash.Add(this.LoadScreenTypes);
                 hash.Add(this.MediaSets);
                 hash.Add(this.MediaLocationControllers);
                 hash.Add(this.Challenges);
                 hash.Add(this.AmmoEffects);
-                hash.Add(this.CaravanCards);
-                hash.Add(this.CaravanMonies);
                 hash.Add(this.CaravanDecks);
                 hash.Add(this.DehydrationStages);
                 hash.Add(this.HungerStages);
@@ -1711,6 +1711,26 @@ namespace Mutagen.Bethesda.Fallout3
                 {
                     if (!eval(this.MiscItems.Overall)) return false;
                     if (this.MiscItems.Specific != null && !this.MiscItems.Specific.All(eval)) return false;
+                }
+                if (ItemMods != null)
+                {
+                    if (!eval(this.ItemMods.Overall)) return false;
+                    if (this.ItemMods.Specific != null && !this.ItemMods.Specific.All(eval)) return false;
+                }
+                if (CasinoChips != null)
+                {
+                    if (!eval(this.CasinoChips.Overall)) return false;
+                    if (this.CasinoChips.Specific != null && !this.CasinoChips.Specific.All(eval)) return false;
+                }
+                if (CaravanCards != null)
+                {
+                    if (!eval(this.CaravanCards.Overall)) return false;
+                    if (this.CaravanCards.Specific != null && !this.CaravanCards.Specific.All(eval)) return false;
+                }
+                if (CaravanMonies != null)
+                {
+                    if (!eval(this.CaravanMonies.Overall)) return false;
+                    if (this.CaravanMonies.Specific != null && !this.CaravanMonies.Specific.All(eval)) return false;
                 }
                 if (Statics != null)
                 {
@@ -1997,11 +2017,6 @@ namespace Mutagen.Bethesda.Fallout3
                     if (!eval(this.FormLists.Overall)) return false;
                     if (this.FormLists.Specific != null && !this.FormLists.Specific.All(eval)) return false;
                 }
-                if (ItemMods != null)
-                {
-                    if (!eval(this.ItemMods.Overall)) return false;
-                    if (this.ItemMods.Specific != null && !this.ItemMods.Specific.All(eval)) return false;
-                }
                 if (Reputations != null)
                 {
                     if (!eval(this.Reputations.Overall)) return false;
@@ -2016,11 +2031,6 @@ namespace Mutagen.Bethesda.Fallout3
                 {
                     if (!eval(this.RecipeCategories.Overall)) return false;
                     if (this.RecipeCategories.Specific != null && !this.RecipeCategories.Specific.All(eval)) return false;
-                }
-                if (CasinoChips != null)
-                {
-                    if (!eval(this.CasinoChips.Overall)) return false;
-                    if (this.CasinoChips.Specific != null && !this.CasinoChips.Specific.All(eval)) return false;
                 }
                 if (Casinos != null)
                 {
@@ -2051,16 +2061,6 @@ namespace Mutagen.Bethesda.Fallout3
                 {
                     if (!eval(this.AmmoEffects.Overall)) return false;
                     if (this.AmmoEffects.Specific != null && !this.AmmoEffects.Specific.All(eval)) return false;
-                }
-                if (CaravanCards != null)
-                {
-                    if (!eval(this.CaravanCards.Overall)) return false;
-                    if (this.CaravanCards.Specific != null && !this.CaravanCards.Specific.All(eval)) return false;
-                }
-                if (CaravanMonies != null)
-                {
-                    if (!eval(this.CaravanMonies.Overall)) return false;
-                    if (this.CaravanMonies.Specific != null && !this.CaravanMonies.Specific.All(eval)) return false;
                 }
                 if (CaravanDecks != null)
                 {
@@ -2228,6 +2228,26 @@ namespace Mutagen.Bethesda.Fallout3
                 {
                     if (eval(this.MiscItems.Overall)) return true;
                     if (this.MiscItems.Specific != null && this.MiscItems.Specific.Any(eval)) return true;
+                }
+                if (ItemMods != null)
+                {
+                    if (eval(this.ItemMods.Overall)) return true;
+                    if (this.ItemMods.Specific != null && this.ItemMods.Specific.Any(eval)) return true;
+                }
+                if (CasinoChips != null)
+                {
+                    if (eval(this.CasinoChips.Overall)) return true;
+                    if (this.CasinoChips.Specific != null && this.CasinoChips.Specific.Any(eval)) return true;
+                }
+                if (CaravanCards != null)
+                {
+                    if (eval(this.CaravanCards.Overall)) return true;
+                    if (this.CaravanCards.Specific != null && this.CaravanCards.Specific.Any(eval)) return true;
+                }
+                if (CaravanMonies != null)
+                {
+                    if (eval(this.CaravanMonies.Overall)) return true;
+                    if (this.CaravanMonies.Specific != null && this.CaravanMonies.Specific.Any(eval)) return true;
                 }
                 if (Statics != null)
                 {
@@ -2514,11 +2534,6 @@ namespace Mutagen.Bethesda.Fallout3
                     if (eval(this.FormLists.Overall)) return true;
                     if (this.FormLists.Specific != null && this.FormLists.Specific.Any(eval)) return true;
                 }
-                if (ItemMods != null)
-                {
-                    if (eval(this.ItemMods.Overall)) return true;
-                    if (this.ItemMods.Specific != null && this.ItemMods.Specific.Any(eval)) return true;
-                }
                 if (Reputations != null)
                 {
                     if (eval(this.Reputations.Overall)) return true;
@@ -2533,11 +2548,6 @@ namespace Mutagen.Bethesda.Fallout3
                 {
                     if (eval(this.RecipeCategories.Overall)) return true;
                     if (this.RecipeCategories.Specific != null && this.RecipeCategories.Specific.Any(eval)) return true;
-                }
-                if (CasinoChips != null)
-                {
-                    if (eval(this.CasinoChips.Overall)) return true;
-                    if (this.CasinoChips.Specific != null && this.CasinoChips.Specific.Any(eval)) return true;
                 }
                 if (Casinos != null)
                 {
@@ -2568,16 +2578,6 @@ namespace Mutagen.Bethesda.Fallout3
                 {
                     if (eval(this.AmmoEffects.Overall)) return true;
                     if (this.AmmoEffects.Specific != null && this.AmmoEffects.Specific.Any(eval)) return true;
-                }
-                if (CaravanCards != null)
-                {
-                    if (eval(this.CaravanCards.Overall)) return true;
-                    if (this.CaravanCards.Specific != null && this.CaravanCards.Specific.Any(eval)) return true;
-                }
-                if (CaravanMonies != null)
-                {
-                    if (eval(this.CaravanMonies.Overall)) return true;
-                    if (this.CaravanMonies.Specific != null && this.CaravanMonies.Specific.Any(eval)) return true;
                 }
                 if (CaravanDecks != null)
                 {
@@ -2641,6 +2641,10 @@ namespace Mutagen.Bethesda.Fallout3
                 obj.Ingredients = this.Ingredients == null ? null : new MaskItem<R, Fallout3Group.Mask<R>?>(eval(this.Ingredients.Overall), this.Ingredients.Specific?.Translate(eval));
                 obj.Lights = this.Lights == null ? null : new MaskItem<R, Fallout3Group.Mask<R>?>(eval(this.Lights.Overall), this.Lights.Specific?.Translate(eval));
                 obj.MiscItems = this.MiscItems == null ? null : new MaskItem<R, Fallout3Group.Mask<R>?>(eval(this.MiscItems.Overall), this.MiscItems.Specific?.Translate(eval));
+                obj.ItemMods = this.ItemMods == null ? null : new MaskItem<R, Fallout3Group.Mask<R>?>(eval(this.ItemMods.Overall), this.ItemMods.Specific?.Translate(eval));
+                obj.CasinoChips = this.CasinoChips == null ? null : new MaskItem<R, Fallout3Group.Mask<R>?>(eval(this.CasinoChips.Overall), this.CasinoChips.Specific?.Translate(eval));
+                obj.CaravanCards = this.CaravanCards == null ? null : new MaskItem<R, Fallout3Group.Mask<R>?>(eval(this.CaravanCards.Overall), this.CaravanCards.Specific?.Translate(eval));
+                obj.CaravanMonies = this.CaravanMonies == null ? null : new MaskItem<R, Fallout3Group.Mask<R>?>(eval(this.CaravanMonies.Overall), this.CaravanMonies.Specific?.Translate(eval));
                 obj.Statics = this.Statics == null ? null : new MaskItem<R, Fallout3Group.Mask<R>?>(eval(this.Statics.Overall), this.Statics.Specific?.Translate(eval));
                 obj.StaticCollections = this.StaticCollections == null ? null : new MaskItem<R, Fallout3Group.Mask<R>?>(eval(this.StaticCollections.Overall), this.StaticCollections.Specific?.Translate(eval));
                 obj.MoveableStatics = this.MoveableStatics == null ? null : new MaskItem<R, Fallout3Group.Mask<R>?>(eval(this.MoveableStatics.Overall), this.MoveableStatics.Specific?.Translate(eval));
@@ -2698,19 +2702,15 @@ namespace Mutagen.Bethesda.Fallout3
                 obj.LightingTemplates = this.LightingTemplates == null ? null : new MaskItem<R, Fallout3Group.Mask<R>?>(eval(this.LightingTemplates.Overall), this.LightingTemplates.Specific?.Translate(eval));
                 obj.MusicTypes = this.MusicTypes == null ? null : new MaskItem<R, Fallout3Group.Mask<R>?>(eval(this.MusicTypes.Overall), this.MusicTypes.Specific?.Translate(eval));
                 obj.FormLists = this.FormLists == null ? null : new MaskItem<R, Fallout3Group.Mask<R>?>(eval(this.FormLists.Overall), this.FormLists.Specific?.Translate(eval));
-                obj.ItemMods = this.ItemMods == null ? null : new MaskItem<R, Fallout3Group.Mask<R>?>(eval(this.ItemMods.Overall), this.ItemMods.Specific?.Translate(eval));
                 obj.Reputations = this.Reputations == null ? null : new MaskItem<R, Fallout3Group.Mask<R>?>(eval(this.Reputations.Overall), this.Reputations.Specific?.Translate(eval));
                 obj.Recipes = this.Recipes == null ? null : new MaskItem<R, Fallout3Group.Mask<R>?>(eval(this.Recipes.Overall), this.Recipes.Specific?.Translate(eval));
                 obj.RecipeCategories = this.RecipeCategories == null ? null : new MaskItem<R, Fallout3Group.Mask<R>?>(eval(this.RecipeCategories.Overall), this.RecipeCategories.Specific?.Translate(eval));
-                obj.CasinoChips = this.CasinoChips == null ? null : new MaskItem<R, Fallout3Group.Mask<R>?>(eval(this.CasinoChips.Overall), this.CasinoChips.Specific?.Translate(eval));
                 obj.Casinos = this.Casinos == null ? null : new MaskItem<R, Fallout3Group.Mask<R>?>(eval(this.Casinos.Overall), this.Casinos.Specific?.Translate(eval));
                 obj.LoadScreenTypes = this.LoadScreenTypes == null ? null : new MaskItem<R, Fallout3Group.Mask<R>?>(eval(this.LoadScreenTypes.Overall), this.LoadScreenTypes.Specific?.Translate(eval));
                 obj.MediaSets = this.MediaSets == null ? null : new MaskItem<R, Fallout3Group.Mask<R>?>(eval(this.MediaSets.Overall), this.MediaSets.Specific?.Translate(eval));
                 obj.MediaLocationControllers = this.MediaLocationControllers == null ? null : new MaskItem<R, Fallout3Group.Mask<R>?>(eval(this.MediaLocationControllers.Overall), this.MediaLocationControllers.Specific?.Translate(eval));
                 obj.Challenges = this.Challenges == null ? null : new MaskItem<R, Fallout3Group.Mask<R>?>(eval(this.Challenges.Overall), this.Challenges.Specific?.Translate(eval));
                 obj.AmmoEffects = this.AmmoEffects == null ? null : new MaskItem<R, Fallout3Group.Mask<R>?>(eval(this.AmmoEffects.Overall), this.AmmoEffects.Specific?.Translate(eval));
-                obj.CaravanCards = this.CaravanCards == null ? null : new MaskItem<R, Fallout3Group.Mask<R>?>(eval(this.CaravanCards.Overall), this.CaravanCards.Specific?.Translate(eval));
-                obj.CaravanMonies = this.CaravanMonies == null ? null : new MaskItem<R, Fallout3Group.Mask<R>?>(eval(this.CaravanMonies.Overall), this.CaravanMonies.Specific?.Translate(eval));
                 obj.CaravanDecks = this.CaravanDecks == null ? null : new MaskItem<R, Fallout3Group.Mask<R>?>(eval(this.CaravanDecks.Overall), this.CaravanDecks.Specific?.Translate(eval));
                 obj.DehydrationStages = this.DehydrationStages == null ? null : new MaskItem<R, Fallout3Group.Mask<R>?>(eval(this.DehydrationStages.Overall), this.DehydrationStages.Specific?.Translate(eval));
                 obj.HungerStages = this.HungerStages == null ? null : new MaskItem<R, Fallout3Group.Mask<R>?>(eval(this.HungerStages.Overall), this.HungerStages.Specific?.Translate(eval));
@@ -2844,6 +2844,22 @@ namespace Mutagen.Bethesda.Fallout3
                     if (printMask?.MiscItems?.Overall ?? true)
                     {
                         MiscItems?.Print(sb);
+                    }
+                    if (printMask?.ItemMods?.Overall ?? true)
+                    {
+                        ItemMods?.Print(sb);
+                    }
+                    if (printMask?.CasinoChips?.Overall ?? true)
+                    {
+                        CasinoChips?.Print(sb);
+                    }
+                    if (printMask?.CaravanCards?.Overall ?? true)
+                    {
+                        CaravanCards?.Print(sb);
+                    }
+                    if (printMask?.CaravanMonies?.Overall ?? true)
+                    {
+                        CaravanMonies?.Print(sb);
                     }
                     if (printMask?.Statics?.Overall ?? true)
                     {
@@ -3073,10 +3089,6 @@ namespace Mutagen.Bethesda.Fallout3
                     {
                         FormLists?.Print(sb);
                     }
-                    if (printMask?.ItemMods?.Overall ?? true)
-                    {
-                        ItemMods?.Print(sb);
-                    }
                     if (printMask?.Reputations?.Overall ?? true)
                     {
                         Reputations?.Print(sb);
@@ -3088,10 +3100,6 @@ namespace Mutagen.Bethesda.Fallout3
                     if (printMask?.RecipeCategories?.Overall ?? true)
                     {
                         RecipeCategories?.Print(sb);
-                    }
-                    if (printMask?.CasinoChips?.Overall ?? true)
-                    {
-                        CasinoChips?.Print(sb);
                     }
                     if (printMask?.Casinos?.Overall ?? true)
                     {
@@ -3116,14 +3124,6 @@ namespace Mutagen.Bethesda.Fallout3
                     if (printMask?.AmmoEffects?.Overall ?? true)
                     {
                         AmmoEffects?.Print(sb);
-                    }
-                    if (printMask?.CaravanCards?.Overall ?? true)
-                    {
-                        CaravanCards?.Print(sb);
-                    }
-                    if (printMask?.CaravanMonies?.Overall ?? true)
-                    {
-                        CaravanMonies?.Print(sb);
                     }
                     if (printMask?.CaravanDecks?.Overall ?? true)
                     {
@@ -3193,6 +3193,10 @@ namespace Mutagen.Bethesda.Fallout3
             public MaskItem<Exception?, Fallout3Group.ErrorMask<Ingredient.ErrorMask>?>? Ingredients;
             public MaskItem<Exception?, Fallout3Group.ErrorMask<Light.ErrorMask>?>? Lights;
             public MaskItem<Exception?, Fallout3Group.ErrorMask<MiscItem.ErrorMask>?>? MiscItems;
+            public MaskItem<Exception?, Fallout3Group.ErrorMask<ItemMod.ErrorMask>?>? ItemMods;
+            public MaskItem<Exception?, Fallout3Group.ErrorMask<CasinoChip.ErrorMask>?>? CasinoChips;
+            public MaskItem<Exception?, Fallout3Group.ErrorMask<CaravanCard.ErrorMask>?>? CaravanCards;
+            public MaskItem<Exception?, Fallout3Group.ErrorMask<CaravanMoney.ErrorMask>?>? CaravanMonies;
             public MaskItem<Exception?, Fallout3Group.ErrorMask<Static.ErrorMask>?>? Statics;
             public MaskItem<Exception?, Fallout3Group.ErrorMask<StaticCollection.ErrorMask>?>? StaticCollections;
             public MaskItem<Exception?, Fallout3Group.ErrorMask<MoveableStatic.ErrorMask>?>? MoveableStatics;
@@ -3250,19 +3254,15 @@ namespace Mutagen.Bethesda.Fallout3
             public MaskItem<Exception?, Fallout3Group.ErrorMask<LightingTemplate.ErrorMask>?>? LightingTemplates;
             public MaskItem<Exception?, Fallout3Group.ErrorMask<MusicType.ErrorMask>?>? MusicTypes;
             public MaskItem<Exception?, Fallout3Group.ErrorMask<FormList.ErrorMask>?>? FormLists;
-            public MaskItem<Exception?, Fallout3Group.ErrorMask<ItemMod.ErrorMask>?>? ItemMods;
             public MaskItem<Exception?, Fallout3Group.ErrorMask<Reputation.ErrorMask>?>? Reputations;
             public MaskItem<Exception?, Fallout3Group.ErrorMask<Recipe.ErrorMask>?>? Recipes;
             public MaskItem<Exception?, Fallout3Group.ErrorMask<RecipeCategory.ErrorMask>?>? RecipeCategories;
-            public MaskItem<Exception?, Fallout3Group.ErrorMask<CasinoChip.ErrorMask>?>? CasinoChips;
             public MaskItem<Exception?, Fallout3Group.ErrorMask<Casino.ErrorMask>?>? Casinos;
             public MaskItem<Exception?, Fallout3Group.ErrorMask<LoadScreenType.ErrorMask>?>? LoadScreenTypes;
             public MaskItem<Exception?, Fallout3Group.ErrorMask<MediaSet.ErrorMask>?>? MediaSets;
             public MaskItem<Exception?, Fallout3Group.ErrorMask<MediaLocationController.ErrorMask>?>? MediaLocationControllers;
             public MaskItem<Exception?, Fallout3Group.ErrorMask<Challenge.ErrorMask>?>? Challenges;
             public MaskItem<Exception?, Fallout3Group.ErrorMask<AmmoEffect.ErrorMask>?>? AmmoEffects;
-            public MaskItem<Exception?, Fallout3Group.ErrorMask<CaravanCard.ErrorMask>?>? CaravanCards;
-            public MaskItem<Exception?, Fallout3Group.ErrorMask<CaravanMoney.ErrorMask>?>? CaravanMonies;
             public MaskItem<Exception?, Fallout3Group.ErrorMask<CaravanDeck.ErrorMask>?>? CaravanDecks;
             public MaskItem<Exception?, Fallout3Group.ErrorMask<DehydrationStage.ErrorMask>?>? DehydrationStages;
             public MaskItem<Exception?, Fallout3Group.ErrorMask<HungerStage.ErrorMask>?>? HungerStages;
@@ -3331,6 +3331,14 @@ namespace Mutagen.Bethesda.Fallout3
                         return Lights;
                     case Fallout3Mod_FieldIndex.MiscItems:
                         return MiscItems;
+                    case Fallout3Mod_FieldIndex.ItemMods:
+                        return ItemMods;
+                    case Fallout3Mod_FieldIndex.CasinoChips:
+                        return CasinoChips;
+                    case Fallout3Mod_FieldIndex.CaravanCards:
+                        return CaravanCards;
+                    case Fallout3Mod_FieldIndex.CaravanMonies:
+                        return CaravanMonies;
                     case Fallout3Mod_FieldIndex.Statics:
                         return Statics;
                     case Fallout3Mod_FieldIndex.StaticCollections:
@@ -3445,16 +3453,12 @@ namespace Mutagen.Bethesda.Fallout3
                         return MusicTypes;
                     case Fallout3Mod_FieldIndex.FormLists:
                         return FormLists;
-                    case Fallout3Mod_FieldIndex.ItemMods:
-                        return ItemMods;
                     case Fallout3Mod_FieldIndex.Reputations:
                         return Reputations;
                     case Fallout3Mod_FieldIndex.Recipes:
                         return Recipes;
                     case Fallout3Mod_FieldIndex.RecipeCategories:
                         return RecipeCategories;
-                    case Fallout3Mod_FieldIndex.CasinoChips:
-                        return CasinoChips;
                     case Fallout3Mod_FieldIndex.Casinos:
                         return Casinos;
                     case Fallout3Mod_FieldIndex.LoadScreenTypes:
@@ -3467,10 +3471,6 @@ namespace Mutagen.Bethesda.Fallout3
                         return Challenges;
                     case Fallout3Mod_FieldIndex.AmmoEffects:
                         return AmmoEffects;
-                    case Fallout3Mod_FieldIndex.CaravanCards:
-                        return CaravanCards;
-                    case Fallout3Mod_FieldIndex.CaravanMonies:
-                        return CaravanMonies;
                     case Fallout3Mod_FieldIndex.CaravanDecks:
                         return CaravanDecks;
                     case Fallout3Mod_FieldIndex.DehydrationStages:
@@ -3572,6 +3572,18 @@ namespace Mutagen.Bethesda.Fallout3
                         break;
                     case Fallout3Mod_FieldIndex.MiscItems:
                         this.MiscItems = new MaskItem<Exception?, Fallout3Group.ErrorMask<MiscItem.ErrorMask>?>(ex, null);
+                        break;
+                    case Fallout3Mod_FieldIndex.ItemMods:
+                        this.ItemMods = new MaskItem<Exception?, Fallout3Group.ErrorMask<ItemMod.ErrorMask>?>(ex, null);
+                        break;
+                    case Fallout3Mod_FieldIndex.CasinoChips:
+                        this.CasinoChips = new MaskItem<Exception?, Fallout3Group.ErrorMask<CasinoChip.ErrorMask>?>(ex, null);
+                        break;
+                    case Fallout3Mod_FieldIndex.CaravanCards:
+                        this.CaravanCards = new MaskItem<Exception?, Fallout3Group.ErrorMask<CaravanCard.ErrorMask>?>(ex, null);
+                        break;
+                    case Fallout3Mod_FieldIndex.CaravanMonies:
+                        this.CaravanMonies = new MaskItem<Exception?, Fallout3Group.ErrorMask<CaravanMoney.ErrorMask>?>(ex, null);
                         break;
                     case Fallout3Mod_FieldIndex.Statics:
                         this.Statics = new MaskItem<Exception?, Fallout3Group.ErrorMask<Static.ErrorMask>?>(ex, null);
@@ -3744,9 +3756,6 @@ namespace Mutagen.Bethesda.Fallout3
                     case Fallout3Mod_FieldIndex.FormLists:
                         this.FormLists = new MaskItem<Exception?, Fallout3Group.ErrorMask<FormList.ErrorMask>?>(ex, null);
                         break;
-                    case Fallout3Mod_FieldIndex.ItemMods:
-                        this.ItemMods = new MaskItem<Exception?, Fallout3Group.ErrorMask<ItemMod.ErrorMask>?>(ex, null);
-                        break;
                     case Fallout3Mod_FieldIndex.Reputations:
                         this.Reputations = new MaskItem<Exception?, Fallout3Group.ErrorMask<Reputation.ErrorMask>?>(ex, null);
                         break;
@@ -3755,9 +3764,6 @@ namespace Mutagen.Bethesda.Fallout3
                         break;
                     case Fallout3Mod_FieldIndex.RecipeCategories:
                         this.RecipeCategories = new MaskItem<Exception?, Fallout3Group.ErrorMask<RecipeCategory.ErrorMask>?>(ex, null);
-                        break;
-                    case Fallout3Mod_FieldIndex.CasinoChips:
-                        this.CasinoChips = new MaskItem<Exception?, Fallout3Group.ErrorMask<CasinoChip.ErrorMask>?>(ex, null);
                         break;
                     case Fallout3Mod_FieldIndex.Casinos:
                         this.Casinos = new MaskItem<Exception?, Fallout3Group.ErrorMask<Casino.ErrorMask>?>(ex, null);
@@ -3776,12 +3782,6 @@ namespace Mutagen.Bethesda.Fallout3
                         break;
                     case Fallout3Mod_FieldIndex.AmmoEffects:
                         this.AmmoEffects = new MaskItem<Exception?, Fallout3Group.ErrorMask<AmmoEffect.ErrorMask>?>(ex, null);
-                        break;
-                    case Fallout3Mod_FieldIndex.CaravanCards:
-                        this.CaravanCards = new MaskItem<Exception?, Fallout3Group.ErrorMask<CaravanCard.ErrorMask>?>(ex, null);
-                        break;
-                    case Fallout3Mod_FieldIndex.CaravanMonies:
-                        this.CaravanMonies = new MaskItem<Exception?, Fallout3Group.ErrorMask<CaravanMoney.ErrorMask>?>(ex, null);
                         break;
                     case Fallout3Mod_FieldIndex.CaravanDecks:
                         this.CaravanDecks = new MaskItem<Exception?, Fallout3Group.ErrorMask<CaravanDeck.ErrorMask>?>(ex, null);
@@ -3888,6 +3888,18 @@ namespace Mutagen.Bethesda.Fallout3
                         break;
                     case Fallout3Mod_FieldIndex.MiscItems:
                         this.MiscItems = (MaskItem<Exception?, Fallout3Group.ErrorMask<MiscItem.ErrorMask>?>?)obj;
+                        break;
+                    case Fallout3Mod_FieldIndex.ItemMods:
+                        this.ItemMods = (MaskItem<Exception?, Fallout3Group.ErrorMask<ItemMod.ErrorMask>?>?)obj;
+                        break;
+                    case Fallout3Mod_FieldIndex.CasinoChips:
+                        this.CasinoChips = (MaskItem<Exception?, Fallout3Group.ErrorMask<CasinoChip.ErrorMask>?>?)obj;
+                        break;
+                    case Fallout3Mod_FieldIndex.CaravanCards:
+                        this.CaravanCards = (MaskItem<Exception?, Fallout3Group.ErrorMask<CaravanCard.ErrorMask>?>?)obj;
+                        break;
+                    case Fallout3Mod_FieldIndex.CaravanMonies:
+                        this.CaravanMonies = (MaskItem<Exception?, Fallout3Group.ErrorMask<CaravanMoney.ErrorMask>?>?)obj;
                         break;
                     case Fallout3Mod_FieldIndex.Statics:
                         this.Statics = (MaskItem<Exception?, Fallout3Group.ErrorMask<Static.ErrorMask>?>?)obj;
@@ -4060,9 +4072,6 @@ namespace Mutagen.Bethesda.Fallout3
                     case Fallout3Mod_FieldIndex.FormLists:
                         this.FormLists = (MaskItem<Exception?, Fallout3Group.ErrorMask<FormList.ErrorMask>?>?)obj;
                         break;
-                    case Fallout3Mod_FieldIndex.ItemMods:
-                        this.ItemMods = (MaskItem<Exception?, Fallout3Group.ErrorMask<ItemMod.ErrorMask>?>?)obj;
-                        break;
                     case Fallout3Mod_FieldIndex.Reputations:
                         this.Reputations = (MaskItem<Exception?, Fallout3Group.ErrorMask<Reputation.ErrorMask>?>?)obj;
                         break;
@@ -4071,9 +4080,6 @@ namespace Mutagen.Bethesda.Fallout3
                         break;
                     case Fallout3Mod_FieldIndex.RecipeCategories:
                         this.RecipeCategories = (MaskItem<Exception?, Fallout3Group.ErrorMask<RecipeCategory.ErrorMask>?>?)obj;
-                        break;
-                    case Fallout3Mod_FieldIndex.CasinoChips:
-                        this.CasinoChips = (MaskItem<Exception?, Fallout3Group.ErrorMask<CasinoChip.ErrorMask>?>?)obj;
                         break;
                     case Fallout3Mod_FieldIndex.Casinos:
                         this.Casinos = (MaskItem<Exception?, Fallout3Group.ErrorMask<Casino.ErrorMask>?>?)obj;
@@ -4092,12 +4098,6 @@ namespace Mutagen.Bethesda.Fallout3
                         break;
                     case Fallout3Mod_FieldIndex.AmmoEffects:
                         this.AmmoEffects = (MaskItem<Exception?, Fallout3Group.ErrorMask<AmmoEffect.ErrorMask>?>?)obj;
-                        break;
-                    case Fallout3Mod_FieldIndex.CaravanCards:
-                        this.CaravanCards = (MaskItem<Exception?, Fallout3Group.ErrorMask<CaravanCard.ErrorMask>?>?)obj;
-                        break;
-                    case Fallout3Mod_FieldIndex.CaravanMonies:
-                        this.CaravanMonies = (MaskItem<Exception?, Fallout3Group.ErrorMask<CaravanMoney.ErrorMask>?>?)obj;
                         break;
                     case Fallout3Mod_FieldIndex.CaravanDecks:
                         this.CaravanDecks = (MaskItem<Exception?, Fallout3Group.ErrorMask<CaravanDeck.ErrorMask>?>?)obj;
@@ -4147,6 +4147,10 @@ namespace Mutagen.Bethesda.Fallout3
                 if (Ingredients != null) return true;
                 if (Lights != null) return true;
                 if (MiscItems != null) return true;
+                if (ItemMods != null) return true;
+                if (CasinoChips != null) return true;
+                if (CaravanCards != null) return true;
+                if (CaravanMonies != null) return true;
                 if (Statics != null) return true;
                 if (StaticCollections != null) return true;
                 if (MoveableStatics != null) return true;
@@ -4204,19 +4208,15 @@ namespace Mutagen.Bethesda.Fallout3
                 if (LightingTemplates != null) return true;
                 if (MusicTypes != null) return true;
                 if (FormLists != null) return true;
-                if (ItemMods != null) return true;
                 if (Reputations != null) return true;
                 if (Recipes != null) return true;
                 if (RecipeCategories != null) return true;
-                if (CasinoChips != null) return true;
                 if (Casinos != null) return true;
                 if (LoadScreenTypes != null) return true;
                 if (MediaSets != null) return true;
                 if (MediaLocationControllers != null) return true;
                 if (Challenges != null) return true;
                 if (AmmoEffects != null) return true;
-                if (CaravanCards != null) return true;
-                if (CaravanMonies != null) return true;
                 if (CaravanDecks != null) return true;
                 if (DehydrationStages != null) return true;
                 if (HungerStages != null) return true;
@@ -4274,6 +4274,10 @@ namespace Mutagen.Bethesda.Fallout3
                 Ingredients?.Print(sb);
                 Lights?.Print(sb);
                 MiscItems?.Print(sb);
+                ItemMods?.Print(sb);
+                CasinoChips?.Print(sb);
+                CaravanCards?.Print(sb);
+                CaravanMonies?.Print(sb);
                 Statics?.Print(sb);
                 StaticCollections?.Print(sb);
                 MoveableStatics?.Print(sb);
@@ -4331,19 +4335,15 @@ namespace Mutagen.Bethesda.Fallout3
                 LightingTemplates?.Print(sb);
                 MusicTypes?.Print(sb);
                 FormLists?.Print(sb);
-                ItemMods?.Print(sb);
                 Reputations?.Print(sb);
                 Recipes?.Print(sb);
                 RecipeCategories?.Print(sb);
-                CasinoChips?.Print(sb);
                 Casinos?.Print(sb);
                 LoadScreenTypes?.Print(sb);
                 MediaSets?.Print(sb);
                 MediaLocationControllers?.Print(sb);
                 Challenges?.Print(sb);
                 AmmoEffects?.Print(sb);
-                CaravanCards?.Print(sb);
-                CaravanMonies?.Print(sb);
                 CaravanDecks?.Print(sb);
                 DehydrationStages?.Print(sb);
                 HungerStages?.Print(sb);
@@ -4384,6 +4384,10 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.Ingredients = this.Ingredients.Combine(rhs.Ingredients, (l, r) => l.Combine(r));
                 ret.Lights = this.Lights.Combine(rhs.Lights, (l, r) => l.Combine(r));
                 ret.MiscItems = this.MiscItems.Combine(rhs.MiscItems, (l, r) => l.Combine(r));
+                ret.ItemMods = this.ItemMods.Combine(rhs.ItemMods, (l, r) => l.Combine(r));
+                ret.CasinoChips = this.CasinoChips.Combine(rhs.CasinoChips, (l, r) => l.Combine(r));
+                ret.CaravanCards = this.CaravanCards.Combine(rhs.CaravanCards, (l, r) => l.Combine(r));
+                ret.CaravanMonies = this.CaravanMonies.Combine(rhs.CaravanMonies, (l, r) => l.Combine(r));
                 ret.Statics = this.Statics.Combine(rhs.Statics, (l, r) => l.Combine(r));
                 ret.StaticCollections = this.StaticCollections.Combine(rhs.StaticCollections, (l, r) => l.Combine(r));
                 ret.MoveableStatics = this.MoveableStatics.Combine(rhs.MoveableStatics, (l, r) => l.Combine(r));
@@ -4441,19 +4445,15 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.LightingTemplates = this.LightingTemplates.Combine(rhs.LightingTemplates, (l, r) => l.Combine(r));
                 ret.MusicTypes = this.MusicTypes.Combine(rhs.MusicTypes, (l, r) => l.Combine(r));
                 ret.FormLists = this.FormLists.Combine(rhs.FormLists, (l, r) => l.Combine(r));
-                ret.ItemMods = this.ItemMods.Combine(rhs.ItemMods, (l, r) => l.Combine(r));
                 ret.Reputations = this.Reputations.Combine(rhs.Reputations, (l, r) => l.Combine(r));
                 ret.Recipes = this.Recipes.Combine(rhs.Recipes, (l, r) => l.Combine(r));
                 ret.RecipeCategories = this.RecipeCategories.Combine(rhs.RecipeCategories, (l, r) => l.Combine(r));
-                ret.CasinoChips = this.CasinoChips.Combine(rhs.CasinoChips, (l, r) => l.Combine(r));
                 ret.Casinos = this.Casinos.Combine(rhs.Casinos, (l, r) => l.Combine(r));
                 ret.LoadScreenTypes = this.LoadScreenTypes.Combine(rhs.LoadScreenTypes, (l, r) => l.Combine(r));
                 ret.MediaSets = this.MediaSets.Combine(rhs.MediaSets, (l, r) => l.Combine(r));
                 ret.MediaLocationControllers = this.MediaLocationControllers.Combine(rhs.MediaLocationControllers, (l, r) => l.Combine(r));
                 ret.Challenges = this.Challenges.Combine(rhs.Challenges, (l, r) => l.Combine(r));
                 ret.AmmoEffects = this.AmmoEffects.Combine(rhs.AmmoEffects, (l, r) => l.Combine(r));
-                ret.CaravanCards = this.CaravanCards.Combine(rhs.CaravanCards, (l, r) => l.Combine(r));
-                ret.CaravanMonies = this.CaravanMonies.Combine(rhs.CaravanMonies, (l, r) => l.Combine(r));
                 ret.CaravanDecks = this.CaravanDecks.Combine(rhs.CaravanDecks, (l, r) => l.Combine(r));
                 ret.DehydrationStages = this.DehydrationStages.Combine(rhs.DehydrationStages, (l, r) => l.Combine(r));
                 ret.HungerStages = this.HungerStages.Combine(rhs.HungerStages, (l, r) => l.Combine(r));
@@ -4509,6 +4509,10 @@ namespace Mutagen.Bethesda.Fallout3
             public Fallout3Group.TranslationMask<Ingredient.TranslationMask>? Ingredients;
             public Fallout3Group.TranslationMask<Light.TranslationMask>? Lights;
             public Fallout3Group.TranslationMask<MiscItem.TranslationMask>? MiscItems;
+            public Fallout3Group.TranslationMask<ItemMod.TranslationMask>? ItemMods;
+            public Fallout3Group.TranslationMask<CasinoChip.TranslationMask>? CasinoChips;
+            public Fallout3Group.TranslationMask<CaravanCard.TranslationMask>? CaravanCards;
+            public Fallout3Group.TranslationMask<CaravanMoney.TranslationMask>? CaravanMonies;
             public Fallout3Group.TranslationMask<Static.TranslationMask>? Statics;
             public Fallout3Group.TranslationMask<StaticCollection.TranslationMask>? StaticCollections;
             public Fallout3Group.TranslationMask<MoveableStatic.TranslationMask>? MoveableStatics;
@@ -4566,19 +4570,15 @@ namespace Mutagen.Bethesda.Fallout3
             public Fallout3Group.TranslationMask<LightingTemplate.TranslationMask>? LightingTemplates;
             public Fallout3Group.TranslationMask<MusicType.TranslationMask>? MusicTypes;
             public Fallout3Group.TranslationMask<FormList.TranslationMask>? FormLists;
-            public Fallout3Group.TranslationMask<ItemMod.TranslationMask>? ItemMods;
             public Fallout3Group.TranslationMask<Reputation.TranslationMask>? Reputations;
             public Fallout3Group.TranslationMask<Recipe.TranslationMask>? Recipes;
             public Fallout3Group.TranslationMask<RecipeCategory.TranslationMask>? RecipeCategories;
-            public Fallout3Group.TranslationMask<CasinoChip.TranslationMask>? CasinoChips;
             public Fallout3Group.TranslationMask<Casino.TranslationMask>? Casinos;
             public Fallout3Group.TranslationMask<LoadScreenType.TranslationMask>? LoadScreenTypes;
             public Fallout3Group.TranslationMask<MediaSet.TranslationMask>? MediaSets;
             public Fallout3Group.TranslationMask<MediaLocationController.TranslationMask>? MediaLocationControllers;
             public Fallout3Group.TranslationMask<Challenge.TranslationMask>? Challenges;
             public Fallout3Group.TranslationMask<AmmoEffect.TranslationMask>? AmmoEffects;
-            public Fallout3Group.TranslationMask<CaravanCard.TranslationMask>? CaravanCards;
-            public Fallout3Group.TranslationMask<CaravanMoney.TranslationMask>? CaravanMonies;
             public Fallout3Group.TranslationMask<CaravanDeck.TranslationMask>? CaravanDecks;
             public Fallout3Group.TranslationMask<DehydrationStage.TranslationMask>? DehydrationStages;
             public Fallout3Group.TranslationMask<HungerStage.TranslationMask>? HungerStages;
@@ -4635,6 +4635,10 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.Add((Ingredients != null ? Ingredients.OnOverall : DefaultOn, Ingredients?.GetCrystal()));
                 ret.Add((Lights != null ? Lights.OnOverall : DefaultOn, Lights?.GetCrystal()));
                 ret.Add((MiscItems != null ? MiscItems.OnOverall : DefaultOn, MiscItems?.GetCrystal()));
+                ret.Add((ItemMods != null ? ItemMods.OnOverall : DefaultOn, ItemMods?.GetCrystal()));
+                ret.Add((CasinoChips != null ? CasinoChips.OnOverall : DefaultOn, CasinoChips?.GetCrystal()));
+                ret.Add((CaravanCards != null ? CaravanCards.OnOverall : DefaultOn, CaravanCards?.GetCrystal()));
+                ret.Add((CaravanMonies != null ? CaravanMonies.OnOverall : DefaultOn, CaravanMonies?.GetCrystal()));
                 ret.Add((Statics != null ? Statics.OnOverall : DefaultOn, Statics?.GetCrystal()));
                 ret.Add((StaticCollections != null ? StaticCollections.OnOverall : DefaultOn, StaticCollections?.GetCrystal()));
                 ret.Add((MoveableStatics != null ? MoveableStatics.OnOverall : DefaultOn, MoveableStatics?.GetCrystal()));
@@ -4692,19 +4696,15 @@ namespace Mutagen.Bethesda.Fallout3
                 ret.Add((LightingTemplates != null ? LightingTemplates.OnOverall : DefaultOn, LightingTemplates?.GetCrystal()));
                 ret.Add((MusicTypes != null ? MusicTypes.OnOverall : DefaultOn, MusicTypes?.GetCrystal()));
                 ret.Add((FormLists != null ? FormLists.OnOverall : DefaultOn, FormLists?.GetCrystal()));
-                ret.Add((ItemMods != null ? ItemMods.OnOverall : DefaultOn, ItemMods?.GetCrystal()));
                 ret.Add((Reputations != null ? Reputations.OnOverall : DefaultOn, Reputations?.GetCrystal()));
                 ret.Add((Recipes != null ? Recipes.OnOverall : DefaultOn, Recipes?.GetCrystal()));
                 ret.Add((RecipeCategories != null ? RecipeCategories.OnOverall : DefaultOn, RecipeCategories?.GetCrystal()));
-                ret.Add((CasinoChips != null ? CasinoChips.OnOverall : DefaultOn, CasinoChips?.GetCrystal()));
                 ret.Add((Casinos != null ? Casinos.OnOverall : DefaultOn, Casinos?.GetCrystal()));
                 ret.Add((LoadScreenTypes != null ? LoadScreenTypes.OnOverall : DefaultOn, LoadScreenTypes?.GetCrystal()));
                 ret.Add((MediaSets != null ? MediaSets.OnOverall : DefaultOn, MediaSets?.GetCrystal()));
                 ret.Add((MediaLocationControllers != null ? MediaLocationControllers.OnOverall : DefaultOn, MediaLocationControllers?.GetCrystal()));
                 ret.Add((Challenges != null ? Challenges.OnOverall : DefaultOn, Challenges?.GetCrystal()));
                 ret.Add((AmmoEffects != null ? AmmoEffects.OnOverall : DefaultOn, AmmoEffects?.GetCrystal()));
-                ret.Add((CaravanCards != null ? CaravanCards.OnOverall : DefaultOn, CaravanCards?.GetCrystal()));
-                ret.Add((CaravanMonies != null ? CaravanMonies.OnOverall : DefaultOn, CaravanMonies?.GetCrystal()));
                 ret.Add((CaravanDecks != null ? CaravanDecks.OnOverall : DefaultOn, CaravanDecks?.GetCrystal()));
                 ret.Add((DehydrationStages != null ? DehydrationStages.OnOverall : DefaultOn, DehydrationStages?.GetCrystal()));
                 ret.Add((HungerStages != null ? HungerStages.OnOverall : DefaultOn, HungerStages?.GetCrystal()));
@@ -4796,6 +4796,10 @@ namespace Mutagen.Bethesda.Fallout3
             _Ingredients_Object = new Fallout3Group<Ingredient>(this);
             _Lights_Object = new Fallout3Group<Light>(this);
             _MiscItems_Object = new Fallout3Group<MiscItem>(this);
+            _ItemMods_Object = new Fallout3Group<ItemMod>(this);
+            _CasinoChips_Object = new Fallout3Group<CasinoChip>(this);
+            _CaravanCards_Object = new Fallout3Group<CaravanCard>(this);
+            _CaravanMonies_Object = new Fallout3Group<CaravanMoney>(this);
             _Statics_Object = new Fallout3Group<Static>(this);
             _StaticCollections_Object = new Fallout3Group<StaticCollection>(this);
             _MoveableStatics_Object = new Fallout3Group<MoveableStatic>(this);
@@ -4852,19 +4856,15 @@ namespace Mutagen.Bethesda.Fallout3
             _LightingTemplates_Object = new Fallout3Group<LightingTemplate>(this);
             _MusicTypes_Object = new Fallout3Group<MusicType>(this);
             _FormLists_Object = new Fallout3Group<FormList>(this);
-            _ItemMods_Object = new Fallout3Group<ItemMod>(this);
             _Reputations_Object = new Fallout3Group<Reputation>(this);
             _Recipes_Object = new Fallout3Group<Recipe>(this);
             _RecipeCategories_Object = new Fallout3Group<RecipeCategory>(this);
-            _CasinoChips_Object = new Fallout3Group<CasinoChip>(this);
             _Casinos_Object = new Fallout3Group<Casino>(this);
             _LoadScreenTypes_Object = new Fallout3Group<LoadScreenType>(this);
             _MediaSets_Object = new Fallout3Group<MediaSet>(this);
             _MediaLocationControllers_Object = new Fallout3Group<MediaLocationController>(this);
             _Challenges_Object = new Fallout3Group<Challenge>(this);
             _AmmoEffects_Object = new Fallout3Group<AmmoEffect>(this);
-            _CaravanCards_Object = new Fallout3Group<CaravanCard>(this);
-            _CaravanMonies_Object = new Fallout3Group<CaravanMoney>(this);
             _CaravanDecks_Object = new Fallout3Group<CaravanDeck>(this);
             _DehydrationStages_Object = new Fallout3Group<DehydrationStage>(this);
             _HungerStages_Object = new Fallout3Group<HungerStage>(this);
@@ -4982,6 +4982,22 @@ namespace Mutagen.Bethesda.Fallout3
             if (mask?.MiscItems ?? true)
             {
                 this.MiscItems.RecordCache.Set(rhsMod.MiscItems.RecordCache.Items);
+            }
+            if (mask?.ItemMods ?? true)
+            {
+                this.ItemMods.RecordCache.Set(rhsMod.ItemMods.RecordCache.Items);
+            }
+            if (mask?.CasinoChips ?? true)
+            {
+                this.CasinoChips.RecordCache.Set(rhsMod.CasinoChips.RecordCache.Items);
+            }
+            if (mask?.CaravanCards ?? true)
+            {
+                this.CaravanCards.RecordCache.Set(rhsMod.CaravanCards.RecordCache.Items);
+            }
+            if (mask?.CaravanMonies ?? true)
+            {
+                this.CaravanMonies.RecordCache.Set(rhsMod.CaravanMonies.RecordCache.Items);
             }
             if (mask?.Statics ?? true)
             {
@@ -5214,10 +5230,6 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 this.FormLists.RecordCache.Set(rhsMod.FormLists.RecordCache.Items);
             }
-            if (mask?.ItemMods ?? true)
-            {
-                this.ItemMods.RecordCache.Set(rhsMod.ItemMods.RecordCache.Items);
-            }
             if (mask?.Reputations ?? true)
             {
                 this.Reputations.RecordCache.Set(rhsMod.Reputations.RecordCache.Items);
@@ -5229,10 +5241,6 @@ namespace Mutagen.Bethesda.Fallout3
             if (mask?.RecipeCategories ?? true)
             {
                 this.RecipeCategories.RecordCache.Set(rhsMod.RecipeCategories.RecordCache.Items);
-            }
-            if (mask?.CasinoChips ?? true)
-            {
-                this.CasinoChips.RecordCache.Set(rhsMod.CasinoChips.RecordCache.Items);
             }
             if (mask?.Casinos ?? true)
             {
@@ -5257,14 +5265,6 @@ namespace Mutagen.Bethesda.Fallout3
             if (mask?.AmmoEffects ?? true)
             {
                 this.AmmoEffects.RecordCache.Set(rhsMod.AmmoEffects.RecordCache.Items);
-            }
-            if (mask?.CaravanCards ?? true)
-            {
-                this.CaravanCards.RecordCache.Set(rhsMod.CaravanCards.RecordCache.Items);
-            }
-            if (mask?.CaravanMonies ?? true)
-            {
-                this.CaravanMonies.RecordCache.Set(rhsMod.CaravanMonies.RecordCache.Items);
             }
             if (mask?.CaravanDecks ?? true)
             {
@@ -5572,6 +5572,10 @@ namespace Mutagen.Bethesda.Fallout3
         new Fallout3Group<Ingredient> Ingredients { get; }
         new Fallout3Group<Light> Lights { get; }
         new Fallout3Group<MiscItem> MiscItems { get; }
+        new Fallout3Group<ItemMod> ItemMods { get; }
+        new Fallout3Group<CasinoChip> CasinoChips { get; }
+        new Fallout3Group<CaravanCard> CaravanCards { get; }
+        new Fallout3Group<CaravanMoney> CaravanMonies { get; }
         new Fallout3Group<Static> Statics { get; }
         new Fallout3Group<StaticCollection> StaticCollections { get; }
         new Fallout3Group<MoveableStatic> MoveableStatics { get; }
@@ -5629,19 +5633,15 @@ namespace Mutagen.Bethesda.Fallout3
         new Fallout3Group<LightingTemplate> LightingTemplates { get; }
         new Fallout3Group<MusicType> MusicTypes { get; }
         new Fallout3Group<FormList> FormLists { get; }
-        new Fallout3Group<ItemMod> ItemMods { get; }
         new Fallout3Group<Reputation> Reputations { get; }
         new Fallout3Group<Recipe> Recipes { get; }
         new Fallout3Group<RecipeCategory> RecipeCategories { get; }
-        new Fallout3Group<CasinoChip> CasinoChips { get; }
         new Fallout3Group<Casino> Casinos { get; }
         new Fallout3Group<LoadScreenType> LoadScreenTypes { get; }
         new Fallout3Group<MediaSet> MediaSets { get; }
         new Fallout3Group<MediaLocationController> MediaLocationControllers { get; }
         new Fallout3Group<Challenge> Challenges { get; }
         new Fallout3Group<AmmoEffect> AmmoEffects { get; }
-        new Fallout3Group<CaravanCard> CaravanCards { get; }
-        new Fallout3Group<CaravanMoney> CaravanMonies { get; }
         new Fallout3Group<CaravanDeck> CaravanDecks { get; }
         new Fallout3Group<DehydrationStage> DehydrationStages { get; }
         new Fallout3Group<HungerStage> HungerStages { get; }
@@ -5693,6 +5693,10 @@ namespace Mutagen.Bethesda.Fallout3
         IFallout3GroupGetter<IIngredientGetter> Ingredients { get; }
         IFallout3GroupGetter<ILightGetter> Lights { get; }
         IFallout3GroupGetter<IMiscItemGetter> MiscItems { get; }
+        IFallout3GroupGetter<IItemModGetter> ItemMods { get; }
+        IFallout3GroupGetter<ICasinoChipGetter> CasinoChips { get; }
+        IFallout3GroupGetter<ICaravanCardGetter> CaravanCards { get; }
+        IFallout3GroupGetter<ICaravanMoneyGetter> CaravanMonies { get; }
         IFallout3GroupGetter<IStaticGetter> Statics { get; }
         IFallout3GroupGetter<IStaticCollectionGetter> StaticCollections { get; }
         IFallout3GroupGetter<IMoveableStaticGetter> MoveableStatics { get; }
@@ -5750,19 +5754,15 @@ namespace Mutagen.Bethesda.Fallout3
         IFallout3GroupGetter<ILightingTemplateGetter> LightingTemplates { get; }
         IFallout3GroupGetter<IMusicTypeGetter> MusicTypes { get; }
         IFallout3GroupGetter<IFormListGetter> FormLists { get; }
-        IFallout3GroupGetter<IItemModGetter> ItemMods { get; }
         IFallout3GroupGetter<IReputationGetter> Reputations { get; }
         IFallout3GroupGetter<IRecipeGetter> Recipes { get; }
         IFallout3GroupGetter<IRecipeCategoryGetter> RecipeCategories { get; }
-        IFallout3GroupGetter<ICasinoChipGetter> CasinoChips { get; }
         IFallout3GroupGetter<ICasinoGetter> Casinos { get; }
         IFallout3GroupGetter<ILoadScreenTypeGetter> LoadScreenTypes { get; }
         IFallout3GroupGetter<IMediaSetGetter> MediaSets { get; }
         IFallout3GroupGetter<IMediaLocationControllerGetter> MediaLocationControllers { get; }
         IFallout3GroupGetter<IChallengeGetter> Challenges { get; }
         IFallout3GroupGetter<IAmmoEffectGetter> AmmoEffects { get; }
-        IFallout3GroupGetter<ICaravanCardGetter> CaravanCards { get; }
-        IFallout3GroupGetter<ICaravanMoneyGetter> CaravanMonies { get; }
         IFallout3GroupGetter<ICaravanDeckGetter> CaravanDecks { get; }
         IFallout3GroupGetter<IDehydrationStageGetter> DehydrationStages { get; }
         IFallout3GroupGetter<IHungerStageGetter> HungerStages { get; }
@@ -6345,76 +6345,76 @@ namespace Mutagen.Bethesda.Fallout3
         Ingredients = 25,
         Lights = 26,
         MiscItems = 27,
-        Statics = 28,
-        StaticCollections = 29,
-        MoveableStatics = 30,
-        PlaceableWaters = 31,
-        Grasses = 32,
-        Trees = 33,
-        Furniture = 34,
-        Weapons = 35,
-        Ammunitions = 36,
-        Npcs = 37,
-        Creatures = 38,
-        LeveledCreatures = 39,
-        LeveledNpcs = 40,
-        Keys = 41,
-        Ingestibles = 42,
-        IdleMarkers = 43,
-        Notes = 44,
-        ConstructibleObjects = 45,
-        Projectiles = 46,
-        LeveledItems = 47,
-        Weather = 48,
-        Climates = 49,
-        Regions = 50,
-        NavigationMeshInfoMaps = 51,
-        Cells = 52,
-        Worldspaces = 53,
-        DialogTopics = 54,
-        Quests = 55,
-        IdleAnimations = 56,
-        Packages = 57,
-        CombatStyles = 58,
-        LoadScreens = 59,
-        AnimatedObjects = 60,
-        Waters = 61,
-        EffectShaders = 62,
-        Explosions = 63,
-        Debris = 64,
-        ImageSpaces = 65,
-        ImageSpaceAdapters = 66,
-        Messages = 67,
-        Perks = 68,
-        BodyParts = 69,
-        AddonNodes = 70,
-        ActorValueInformation = 71,
-        RadiationStages = 72,
-        CameraShots = 73,
-        CameraPaths = 74,
-        VoiceTypes = 75,
-        Impacts = 76,
-        ImpactDataSets = 77,
-        ArmorAddons = 78,
-        EncounterZones = 79,
-        Ragdolls = 80,
-        DefaultObjectManagers = 81,
-        LightingTemplates = 82,
-        MusicTypes = 83,
-        FormLists = 84,
-        ItemMods = 85,
-        Reputations = 86,
-        Recipes = 87,
-        RecipeCategories = 88,
-        CasinoChips = 89,
-        Casinos = 90,
-        LoadScreenTypes = 91,
-        MediaSets = 92,
-        MediaLocationControllers = 93,
-        Challenges = 94,
-        AmmoEffects = 95,
-        CaravanCards = 96,
-        CaravanMonies = 97,
+        ItemMods = 28,
+        CasinoChips = 29,
+        CaravanCards = 30,
+        CaravanMonies = 31,
+        Statics = 32,
+        StaticCollections = 33,
+        MoveableStatics = 34,
+        PlaceableWaters = 35,
+        Grasses = 36,
+        Trees = 37,
+        Furniture = 38,
+        Weapons = 39,
+        Ammunitions = 40,
+        Npcs = 41,
+        Creatures = 42,
+        LeveledCreatures = 43,
+        LeveledNpcs = 44,
+        Keys = 45,
+        Ingestibles = 46,
+        IdleMarkers = 47,
+        Notes = 48,
+        ConstructibleObjects = 49,
+        Projectiles = 50,
+        LeveledItems = 51,
+        Weather = 52,
+        Climates = 53,
+        Regions = 54,
+        NavigationMeshInfoMaps = 55,
+        Cells = 56,
+        Worldspaces = 57,
+        DialogTopics = 58,
+        Quests = 59,
+        IdleAnimations = 60,
+        Packages = 61,
+        CombatStyles = 62,
+        LoadScreens = 63,
+        AnimatedObjects = 64,
+        Waters = 65,
+        EffectShaders = 66,
+        Explosions = 67,
+        Debris = 68,
+        ImageSpaces = 69,
+        ImageSpaceAdapters = 70,
+        Messages = 71,
+        Perks = 72,
+        BodyParts = 73,
+        AddonNodes = 74,
+        ActorValueInformation = 75,
+        RadiationStages = 76,
+        CameraShots = 77,
+        CameraPaths = 78,
+        VoiceTypes = 79,
+        Impacts = 80,
+        ImpactDataSets = 81,
+        ArmorAddons = 82,
+        EncounterZones = 83,
+        Ragdolls = 84,
+        DefaultObjectManagers = 85,
+        LightingTemplates = 86,
+        MusicTypes = 87,
+        FormLists = 88,
+        Reputations = 89,
+        Recipes = 90,
+        RecipeCategories = 91,
+        Casinos = 92,
+        LoadScreenTypes = 93,
+        MediaSets = 94,
+        MediaLocationControllers = 95,
+        Challenges = 96,
+        AmmoEffects = 97,
         CaravanDecks = 98,
         DehydrationStages = 99,
         HungerStages = 100,
@@ -6525,6 +6525,10 @@ namespace Mutagen.Bethesda.Fallout3
             item.Ingredients.Clear();
             item.Lights.Clear();
             item.MiscItems.Clear();
+            item.ItemMods.Clear();
+            item.CasinoChips.Clear();
+            item.CaravanCards.Clear();
+            item.CaravanMonies.Clear();
             item.Statics.Clear();
             item.StaticCollections.Clear();
             item.MoveableStatics.Clear();
@@ -6581,19 +6585,15 @@ namespace Mutagen.Bethesda.Fallout3
             item.LightingTemplates.Clear();
             item.MusicTypes.Clear();
             item.FormLists.Clear();
-            item.ItemMods.Clear();
             item.Reputations.Clear();
             item.Recipes.Clear();
             item.RecipeCategories.Clear();
-            item.CasinoChips.Clear();
             item.Casinos.Clear();
             item.LoadScreenTypes.Clear();
             item.MediaSets.Clear();
             item.MediaLocationControllers.Clear();
             item.Challenges.Clear();
             item.AmmoEffects.Clear();
-            item.CaravanCards.Clear();
-            item.CaravanMonies.Clear();
             item.CaravanDecks.Clear();
             item.DehydrationStages.Clear();
             item.HungerStages.Clear();
@@ -6624,6 +6624,10 @@ namespace Mutagen.Bethesda.Fallout3
             obj.Ingredients.RemapLinks(mapping);
             obj.Lights.RemapLinks(mapping);
             obj.MiscItems.RemapLinks(mapping);
+            obj.ItemMods.RemapLinks(mapping);
+            obj.CasinoChips.RemapLinks(mapping);
+            obj.CaravanCards.RemapLinks(mapping);
+            obj.CaravanMonies.RemapLinks(mapping);
             obj.Statics.RemapLinks(mapping);
             obj.StaticCollections.RemapLinks(mapping);
             obj.MoveableStatics.RemapLinks(mapping);
@@ -6674,15 +6678,11 @@ namespace Mutagen.Bethesda.Fallout3
             obj.Ragdolls.RemapLinks(mapping);
             obj.DefaultObjectManagers.RemapLinks(mapping);
             obj.FormLists.RemapLinks(mapping);
-            obj.ItemMods.RemapLinks(mapping);
             obj.Recipes.RemapLinks(mapping);
-            obj.CasinoChips.RemapLinks(mapping);
             obj.Casinos.RemapLinks(mapping);
             obj.MediaSets.RemapLinks(mapping);
             obj.MediaLocationControllers.RemapLinks(mapping);
             obj.Challenges.RemapLinks(mapping);
-            obj.CaravanCards.RemapLinks(mapping);
-            obj.CaravanMonies.RemapLinks(mapping);
             obj.CaravanDecks.RemapLinks(mapping);
             obj.DehydrationStages.RemapLinks(mapping);
             obj.HungerStages.RemapLinks(mapping);
@@ -6775,6 +6775,10 @@ namespace Mutagen.Bethesda.Fallout3
             obj.Ingredients.Remove(keys);
             obj.Lights.Remove(keys);
             obj.MiscItems.Remove(keys);
+            obj.ItemMods.Remove(keys);
+            obj.CasinoChips.Remove(keys);
+            obj.CaravanCards.Remove(keys);
+            obj.CaravanMonies.Remove(keys);
             obj.Statics.Remove(keys);
             obj.StaticCollections.Remove(keys);
             obj.MoveableStatics.Remove(keys);
@@ -6840,19 +6844,15 @@ namespace Mutagen.Bethesda.Fallout3
             obj.LightingTemplates.Remove(keys);
             obj.MusicTypes.Remove(keys);
             obj.FormLists.Remove(keys);
-            obj.ItemMods.Remove(keys);
             obj.Reputations.Remove(keys);
             obj.Recipes.Remove(keys);
             obj.RecipeCategories.Remove(keys);
-            obj.CasinoChips.Remove(keys);
             obj.Casinos.Remove(keys);
             obj.LoadScreenTypes.Remove(keys);
             obj.MediaSets.Remove(keys);
             obj.MediaLocationControllers.Remove(keys);
             obj.Challenges.Remove(keys);
             obj.AmmoEffects.Remove(keys);
-            obj.CaravanCards.Remove(keys);
-            obj.CaravanMonies.Remove(keys);
             obj.CaravanDecks.Remove(keys);
             obj.DehydrationStages.Remove(keys);
             obj.HungerStages.Remove(keys);
@@ -8114,6 +8114,30 @@ namespace Mutagen.Bethesda.Fallout3
                 }
             }
             {
+                foreach (var item in obj.ItemMods.EnumerateListedAssetLinks(iterateNestedRecords))
+                {
+                    yield return item;
+                }
+            }
+            {
+                foreach (var item in obj.CasinoChips.EnumerateListedAssetLinks(iterateNestedRecords))
+                {
+                    yield return item;
+                }
+            }
+            {
+                foreach (var item in obj.CaravanCards.EnumerateListedAssetLinks(iterateNestedRecords))
+                {
+                    yield return item;
+                }
+            }
+            {
+                foreach (var item in obj.CaravanMonies.EnumerateListedAssetLinks(iterateNestedRecords))
+                {
+                    yield return item;
+                }
+            }
+            {
                 foreach (var item in obj.Trees.EnumerateListedAssetLinks(iterateNestedRecords))
                 {
                     yield return item;
@@ -8188,37 +8212,13 @@ namespace Mutagen.Bethesda.Fallout3
                 }
             }
             {
-                foreach (var item in obj.ItemMods.EnumerateListedAssetLinks(iterateNestedRecords))
-                {
-                    yield return item;
-                }
-            }
-            {
                 foreach (var item in obj.Reputations.EnumerateListedAssetLinks(iterateNestedRecords))
                 {
                     yield return item;
                 }
             }
             {
-                foreach (var item in obj.CasinoChips.EnumerateListedAssetLinks(iterateNestedRecords))
-                {
-                    yield return item;
-                }
-            }
-            {
                 foreach (var item in obj.Challenges.EnumerateListedAssetLinks(iterateNestedRecords))
-                {
-                    yield return item;
-                }
-            }
-            {
-                foreach (var item in obj.CaravanCards.EnumerateListedAssetLinks(iterateNestedRecords))
-                {
-                    yield return item;
-                }
-            }
-            {
-                foreach (var item in obj.CaravanMonies.EnumerateListedAssetLinks(iterateNestedRecords))
                 {
                     yield return item;
                 }
@@ -8241,6 +8241,10 @@ namespace Mutagen.Bethesda.Fallout3
             obj.Ingredients.RemapAssetLinks(mapping, queryCategories, linkCache);
             obj.Lights.RemapAssetLinks(mapping, queryCategories, linkCache);
             obj.MiscItems.RemapAssetLinks(mapping, queryCategories, linkCache);
+            obj.ItemMods.RemapAssetLinks(mapping, queryCategories, linkCache);
+            obj.CasinoChips.RemapAssetLinks(mapping, queryCategories, linkCache);
+            obj.CaravanCards.RemapAssetLinks(mapping, queryCategories, linkCache);
+            obj.CaravanMonies.RemapAssetLinks(mapping, queryCategories, linkCache);
             obj.Trees.RemapAssetLinks(mapping, queryCategories, linkCache);
             obj.Ammunitions.RemapAssetLinks(mapping, queryCategories, linkCache);
             obj.Keys.RemapAssetLinks(mapping, queryCategories, linkCache);
@@ -8253,12 +8257,8 @@ namespace Mutagen.Bethesda.Fallout3
             obj.Quests.RemapAssetLinks(mapping, queryCategories, linkCache);
             obj.Perks.RemapAssetLinks(mapping, queryCategories, linkCache);
             obj.ActorValueInformation.RemapAssetLinks(mapping, queryCategories, linkCache);
-            obj.ItemMods.RemapAssetLinks(mapping, queryCategories, linkCache);
             obj.Reputations.RemapAssetLinks(mapping, queryCategories, linkCache);
-            obj.CasinoChips.RemapAssetLinks(mapping, queryCategories, linkCache);
             obj.Challenges.RemapAssetLinks(mapping, queryCategories, linkCache);
-            obj.CaravanCards.RemapAssetLinks(mapping, queryCategories, linkCache);
-            obj.CaravanMonies.RemapAssetLinks(mapping, queryCategories, linkCache);
         }
         
         #endregion
@@ -8332,6 +8332,10 @@ namespace Mutagen.Bethesda.Fallout3
             ret.Ingredients = MaskItemExt.Factory(item.Ingredients.GetEqualsMask(rhs.Ingredients, include), include);
             ret.Lights = MaskItemExt.Factory(item.Lights.GetEqualsMask(rhs.Lights, include), include);
             ret.MiscItems = MaskItemExt.Factory(item.MiscItems.GetEqualsMask(rhs.MiscItems, include), include);
+            ret.ItemMods = MaskItemExt.Factory(item.ItemMods.GetEqualsMask(rhs.ItemMods, include), include);
+            ret.CasinoChips = MaskItemExt.Factory(item.CasinoChips.GetEqualsMask(rhs.CasinoChips, include), include);
+            ret.CaravanCards = MaskItemExt.Factory(item.CaravanCards.GetEqualsMask(rhs.CaravanCards, include), include);
+            ret.CaravanMonies = MaskItemExt.Factory(item.CaravanMonies.GetEqualsMask(rhs.CaravanMonies, include), include);
             ret.Statics = MaskItemExt.Factory(item.Statics.GetEqualsMask(rhs.Statics, include), include);
             ret.StaticCollections = MaskItemExt.Factory(item.StaticCollections.GetEqualsMask(rhs.StaticCollections, include), include);
             ret.MoveableStatics = MaskItemExt.Factory(item.MoveableStatics.GetEqualsMask(rhs.MoveableStatics, include), include);
@@ -8389,19 +8393,15 @@ namespace Mutagen.Bethesda.Fallout3
             ret.LightingTemplates = MaskItemExt.Factory(item.LightingTemplates.GetEqualsMask(rhs.LightingTemplates, include), include);
             ret.MusicTypes = MaskItemExt.Factory(item.MusicTypes.GetEqualsMask(rhs.MusicTypes, include), include);
             ret.FormLists = MaskItemExt.Factory(item.FormLists.GetEqualsMask(rhs.FormLists, include), include);
-            ret.ItemMods = MaskItemExt.Factory(item.ItemMods.GetEqualsMask(rhs.ItemMods, include), include);
             ret.Reputations = MaskItemExt.Factory(item.Reputations.GetEqualsMask(rhs.Reputations, include), include);
             ret.Recipes = MaskItemExt.Factory(item.Recipes.GetEqualsMask(rhs.Recipes, include), include);
             ret.RecipeCategories = MaskItemExt.Factory(item.RecipeCategories.GetEqualsMask(rhs.RecipeCategories, include), include);
-            ret.CasinoChips = MaskItemExt.Factory(item.CasinoChips.GetEqualsMask(rhs.CasinoChips, include), include);
             ret.Casinos = MaskItemExt.Factory(item.Casinos.GetEqualsMask(rhs.Casinos, include), include);
             ret.LoadScreenTypes = MaskItemExt.Factory(item.LoadScreenTypes.GetEqualsMask(rhs.LoadScreenTypes, include), include);
             ret.MediaSets = MaskItemExt.Factory(item.MediaSets.GetEqualsMask(rhs.MediaSets, include), include);
             ret.MediaLocationControllers = MaskItemExt.Factory(item.MediaLocationControllers.GetEqualsMask(rhs.MediaLocationControllers, include), include);
             ret.Challenges = MaskItemExt.Factory(item.Challenges.GetEqualsMask(rhs.Challenges, include), include);
             ret.AmmoEffects = MaskItemExt.Factory(item.AmmoEffects.GetEqualsMask(rhs.AmmoEffects, include), include);
-            ret.CaravanCards = MaskItemExt.Factory(item.CaravanCards.GetEqualsMask(rhs.CaravanCards, include), include);
-            ret.CaravanMonies = MaskItemExt.Factory(item.CaravanMonies.GetEqualsMask(rhs.CaravanMonies, include), include);
             ret.CaravanDecks = MaskItemExt.Factory(item.CaravanDecks.GetEqualsMask(rhs.CaravanDecks, include), include);
             ret.DehydrationStages = MaskItemExt.Factory(item.DehydrationStages.GetEqualsMask(rhs.DehydrationStages, include), include);
             ret.HungerStages = MaskItemExt.Factory(item.HungerStages.GetEqualsMask(rhs.HungerStages, include), include);
@@ -8561,6 +8561,22 @@ namespace Mutagen.Bethesda.Fallout3
             if (printMask?.MiscItems?.Overall ?? true)
             {
                 item.MiscItems?.Print(sb, "MiscItems");
+            }
+            if (printMask?.ItemMods?.Overall ?? true)
+            {
+                item.ItemMods?.Print(sb, "ItemMods");
+            }
+            if (printMask?.CasinoChips?.Overall ?? true)
+            {
+                item.CasinoChips?.Print(sb, "CasinoChips");
+            }
+            if (printMask?.CaravanCards?.Overall ?? true)
+            {
+                item.CaravanCards?.Print(sb, "CaravanCards");
+            }
+            if (printMask?.CaravanMonies?.Overall ?? true)
+            {
+                item.CaravanMonies?.Print(sb, "CaravanMonies");
             }
             if (printMask?.Statics?.Overall ?? true)
             {
@@ -8790,10 +8806,6 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 item.FormLists?.Print(sb, "FormLists");
             }
-            if (printMask?.ItemMods?.Overall ?? true)
-            {
-                item.ItemMods?.Print(sb, "ItemMods");
-            }
             if (printMask?.Reputations?.Overall ?? true)
             {
                 item.Reputations?.Print(sb, "Reputations");
@@ -8805,10 +8817,6 @@ namespace Mutagen.Bethesda.Fallout3
             if (printMask?.RecipeCategories?.Overall ?? true)
             {
                 item.RecipeCategories?.Print(sb, "RecipeCategories");
-            }
-            if (printMask?.CasinoChips?.Overall ?? true)
-            {
-                item.CasinoChips?.Print(sb, "CasinoChips");
             }
             if (printMask?.Casinos?.Overall ?? true)
             {
@@ -8833,14 +8841,6 @@ namespace Mutagen.Bethesda.Fallout3
             if (printMask?.AmmoEffects?.Overall ?? true)
             {
                 item.AmmoEffects?.Print(sb, "AmmoEffects");
-            }
-            if (printMask?.CaravanCards?.Overall ?? true)
-            {
-                item.CaravanCards?.Print(sb, "CaravanCards");
-            }
-            if (printMask?.CaravanMonies?.Overall ?? true)
-            {
-                item.CaravanMonies?.Print(sb, "CaravanMonies");
             }
             if (printMask?.CaravanDecks?.Overall ?? true)
             {
@@ -9090,6 +9090,38 @@ namespace Mutagen.Bethesda.Fallout3
                     if (!object.Equals(lhsMiscItems, rhsMiscItems)) return false;
                 }
                 else if (!isMiscItemsEqual) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)Fallout3Mod_FieldIndex.ItemMods) ?? true))
+            {
+                if (EqualsMaskHelper.RefEquality(lhs.ItemMods, rhs.ItemMods, out var lhsItemMods, out var rhsItemMods, out var isItemModsEqual))
+                {
+                    if (!object.Equals(lhsItemMods, rhsItemMods)) return false;
+                }
+                else if (!isItemModsEqual) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)Fallout3Mod_FieldIndex.CasinoChips) ?? true))
+            {
+                if (EqualsMaskHelper.RefEquality(lhs.CasinoChips, rhs.CasinoChips, out var lhsCasinoChips, out var rhsCasinoChips, out var isCasinoChipsEqual))
+                {
+                    if (!object.Equals(lhsCasinoChips, rhsCasinoChips)) return false;
+                }
+                else if (!isCasinoChipsEqual) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)Fallout3Mod_FieldIndex.CaravanCards) ?? true))
+            {
+                if (EqualsMaskHelper.RefEquality(lhs.CaravanCards, rhs.CaravanCards, out var lhsCaravanCards, out var rhsCaravanCards, out var isCaravanCardsEqual))
+                {
+                    if (!object.Equals(lhsCaravanCards, rhsCaravanCards)) return false;
+                }
+                else if (!isCaravanCardsEqual) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)Fallout3Mod_FieldIndex.CaravanMonies) ?? true))
+            {
+                if (EqualsMaskHelper.RefEquality(lhs.CaravanMonies, rhs.CaravanMonies, out var lhsCaravanMonies, out var rhsCaravanMonies, out var isCaravanMoniesEqual))
+                {
+                    if (!object.Equals(lhsCaravanMonies, rhsCaravanMonies)) return false;
+                }
+                else if (!isCaravanMoniesEqual) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Fallout3Mod_FieldIndex.Statics) ?? true))
             {
@@ -9547,14 +9579,6 @@ namespace Mutagen.Bethesda.Fallout3
                 }
                 else if (!isFormListsEqual) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)Fallout3Mod_FieldIndex.ItemMods) ?? true))
-            {
-                if (EqualsMaskHelper.RefEquality(lhs.ItemMods, rhs.ItemMods, out var lhsItemMods, out var rhsItemMods, out var isItemModsEqual))
-                {
-                    if (!object.Equals(lhsItemMods, rhsItemMods)) return false;
-                }
-                else if (!isItemModsEqual) return false;
-            }
             if ((equalsMask?.GetShouldTranslate((int)Fallout3Mod_FieldIndex.Reputations) ?? true))
             {
                 if (EqualsMaskHelper.RefEquality(lhs.Reputations, rhs.Reputations, out var lhsReputations, out var rhsReputations, out var isReputationsEqual))
@@ -9578,14 +9602,6 @@ namespace Mutagen.Bethesda.Fallout3
                     if (!object.Equals(lhsRecipeCategories, rhsRecipeCategories)) return false;
                 }
                 else if (!isRecipeCategoriesEqual) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Fallout3Mod_FieldIndex.CasinoChips) ?? true))
-            {
-                if (EqualsMaskHelper.RefEquality(lhs.CasinoChips, rhs.CasinoChips, out var lhsCasinoChips, out var rhsCasinoChips, out var isCasinoChipsEqual))
-                {
-                    if (!object.Equals(lhsCasinoChips, rhsCasinoChips)) return false;
-                }
-                else if (!isCasinoChipsEqual) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Fallout3Mod_FieldIndex.Casinos) ?? true))
             {
@@ -9634,22 +9650,6 @@ namespace Mutagen.Bethesda.Fallout3
                     if (!object.Equals(lhsAmmoEffects, rhsAmmoEffects)) return false;
                 }
                 else if (!isAmmoEffectsEqual) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Fallout3Mod_FieldIndex.CaravanCards) ?? true))
-            {
-                if (EqualsMaskHelper.RefEquality(lhs.CaravanCards, rhs.CaravanCards, out var lhsCaravanCards, out var rhsCaravanCards, out var isCaravanCardsEqual))
-                {
-                    if (!object.Equals(lhsCaravanCards, rhsCaravanCards)) return false;
-                }
-                else if (!isCaravanCardsEqual) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Fallout3Mod_FieldIndex.CaravanMonies) ?? true))
-            {
-                if (EqualsMaskHelper.RefEquality(lhs.CaravanMonies, rhs.CaravanMonies, out var lhsCaravanMonies, out var rhsCaravanMonies, out var isCaravanMoniesEqual))
-                {
-                    if (!object.Equals(lhsCaravanMonies, rhsCaravanMonies)) return false;
-                }
-                else if (!isCaravanMoniesEqual) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Fallout3Mod_FieldIndex.CaravanDecks) ?? true))
             {
@@ -9717,6 +9717,10 @@ namespace Mutagen.Bethesda.Fallout3
             hash.Add(item.Ingredients);
             hash.Add(item.Lights);
             hash.Add(item.MiscItems);
+            hash.Add(item.ItemMods);
+            hash.Add(item.CasinoChips);
+            hash.Add(item.CaravanCards);
+            hash.Add(item.CaravanMonies);
             hash.Add(item.Statics);
             hash.Add(item.StaticCollections);
             hash.Add(item.MoveableStatics);
@@ -9774,19 +9778,15 @@ namespace Mutagen.Bethesda.Fallout3
             hash.Add(item.LightingTemplates);
             hash.Add(item.MusicTypes);
             hash.Add(item.FormLists);
-            hash.Add(item.ItemMods);
             hash.Add(item.Reputations);
             hash.Add(item.Recipes);
             hash.Add(item.RecipeCategories);
-            hash.Add(item.CasinoChips);
             hash.Add(item.Casinos);
             hash.Add(item.LoadScreenTypes);
             hash.Add(item.MediaSets);
             hash.Add(item.MediaLocationControllers);
             hash.Add(item.Challenges);
             hash.Add(item.AmmoEffects);
-            hash.Add(item.CaravanCards);
-            hash.Add(item.CaravanMonies);
             hash.Add(item.CaravanDecks);
             hash.Add(item.DehydrationStages);
             hash.Add(item.HungerStages);
@@ -9972,6 +9972,26 @@ namespace Mutagen.Bethesda.Fallout3
                 case "IMiscItem":
                 case "IMiscItemInternal":
                     return obj.MiscItems;
+                case "ItemMod":
+                case "IItemModGetter":
+                case "IItemMod":
+                case "IItemModInternal":
+                    return obj.ItemMods;
+                case "CasinoChip":
+                case "ICasinoChipGetter":
+                case "ICasinoChip":
+                case "ICasinoChipInternal":
+                    return obj.CasinoChips;
+                case "CaravanCard":
+                case "ICaravanCardGetter":
+                case "ICaravanCard":
+                case "ICaravanCardInternal":
+                    return obj.CaravanCards;
+                case "CaravanMoney":
+                case "ICaravanMoneyGetter":
+                case "ICaravanMoney":
+                case "ICaravanMoneyInternal":
+                    return obj.CaravanMonies;
                 case "Static":
                 case "IStaticGetter":
                 case "IStatic":
@@ -10256,11 +10276,6 @@ namespace Mutagen.Bethesda.Fallout3
                 case "IFormList":
                 case "IFormListInternal":
                     return obj.FormLists;
-                case "ItemMod":
-                case "IItemModGetter":
-                case "IItemMod":
-                case "IItemModInternal":
-                    return obj.ItemMods;
                 case "Reputation":
                 case "IReputationGetter":
                 case "IReputation":
@@ -10276,11 +10291,6 @@ namespace Mutagen.Bethesda.Fallout3
                 case "IRecipeCategory":
                 case "IRecipeCategoryInternal":
                     return obj.RecipeCategories;
-                case "CasinoChip":
-                case "ICasinoChipGetter":
-                case "ICasinoChip":
-                case "ICasinoChipInternal":
-                    return obj.CasinoChips;
                 case "Casino":
                 case "ICasinoGetter":
                 case "ICasino":
@@ -10311,16 +10321,6 @@ namespace Mutagen.Bethesda.Fallout3
                 case "IAmmoEffect":
                 case "IAmmoEffectInternal":
                     return obj.AmmoEffects;
-                case "CaravanCard":
-                case "ICaravanCardGetter":
-                case "ICaravanCard":
-                case "ICaravanCardInternal":
-                    return obj.CaravanCards;
-                case "CaravanMoney":
-                case "ICaravanMoneyGetter":
-                case "ICaravanMoney":
-                case "ICaravanMoneyInternal":
-                    return obj.CaravanMonies;
                 case "CaravanDeck":
                 case "ICaravanDeckGetter":
                 case "ICaravanDeck":
@@ -10415,146 +10415,146 @@ namespace Mutagen.Bethesda.Fallout3
             toDo.Add(() => WriteGroupParallel(item.Lights, 25, outputStreams, writer.MetaData, param.Parallel));
             if (importMask?.MiscItems ?? true)
             toDo.Add(() => WriteGroupParallel(item.MiscItems, 26, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.Statics ?? true)
-            toDo.Add(() => WriteGroupParallel(item.Statics, 27, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.StaticCollections ?? true)
-            toDo.Add(() => WriteGroupParallel(item.StaticCollections, 28, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.MoveableStatics ?? true)
-            toDo.Add(() => WriteGroupParallel(item.MoveableStatics, 29, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.PlaceableWaters ?? true)
-            toDo.Add(() => WriteGroupParallel(item.PlaceableWaters, 30, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.Grasses ?? true)
-            toDo.Add(() => WriteGroupParallel(item.Grasses, 31, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.Trees ?? true)
-            toDo.Add(() => WriteGroupParallel(item.Trees, 32, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.Furniture ?? true)
-            toDo.Add(() => WriteGroupParallel(item.Furniture, 33, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.Weapons ?? true)
-            toDo.Add(() => WriteGroupParallel(item.Weapons, 34, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.Ammunitions ?? true)
-            toDo.Add(() => WriteGroupParallel(item.Ammunitions, 35, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.Npcs ?? true)
-            toDo.Add(() => WriteGroupParallel(item.Npcs, 36, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.Creatures ?? true)
-            toDo.Add(() => WriteGroupParallel(item.Creatures, 37, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.LeveledCreatures ?? true)
-            toDo.Add(() => WriteGroupParallel(item.LeveledCreatures, 38, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.LeveledNpcs ?? true)
-            toDo.Add(() => WriteGroupParallel(item.LeveledNpcs, 39, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.Keys ?? true)
-            toDo.Add(() => WriteGroupParallel(item.Keys, 40, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.Ingestibles ?? true)
-            toDo.Add(() => WriteGroupParallel(item.Ingestibles, 41, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.IdleMarkers ?? true)
-            toDo.Add(() => WriteGroupParallel(item.IdleMarkers, 42, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.Notes ?? true)
-            toDo.Add(() => WriteGroupParallel(item.Notes, 43, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.ConstructibleObjects ?? true)
-            toDo.Add(() => WriteGroupParallel(item.ConstructibleObjects, 44, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.Projectiles ?? true)
-            toDo.Add(() => WriteGroupParallel(item.Projectiles, 45, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.LeveledItems ?? true)
-            toDo.Add(() => WriteGroupParallel(item.LeveledItems, 46, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.Weather ?? true)
-            toDo.Add(() => WriteGroupParallel(item.Weather, 47, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.Climates ?? true)
-            toDo.Add(() => WriteGroupParallel(item.Climates, 48, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.Regions ?? true)
-            toDo.Add(() => WriteGroupParallel(item.Regions, 49, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.NavigationMeshInfoMaps ?? true)
-            toDo.Add(() => WriteGroupParallel(item.NavigationMeshInfoMaps, 50, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.Cells ?? true)
-            toDo.Add(() => WriteCellsParallel(item.Cells, 51, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.Worldspaces ?? true)
-            toDo.Add(() => WriteWorldspacesParallel(item.Worldspaces, 52, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.DialogTopics ?? true)
-            toDo.Add(() => WriteDialogTopicsParallel(item.DialogTopics, 53, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.Quests ?? true)
-            toDo.Add(() => WriteGroupParallel(item.Quests, 54, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.IdleAnimations ?? true)
-            toDo.Add(() => WriteGroupParallel(item.IdleAnimations, 55, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.Packages ?? true)
-            toDo.Add(() => WriteGroupParallel(item.Packages, 56, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.CombatStyles ?? true)
-            toDo.Add(() => WriteGroupParallel(item.CombatStyles, 57, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.LoadScreens ?? true)
-            toDo.Add(() => WriteGroupParallel(item.LoadScreens, 58, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.AnimatedObjects ?? true)
-            toDo.Add(() => WriteGroupParallel(item.AnimatedObjects, 59, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.Waters ?? true)
-            toDo.Add(() => WriteGroupParallel(item.Waters, 60, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.EffectShaders ?? true)
-            toDo.Add(() => WriteGroupParallel(item.EffectShaders, 61, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.Explosions ?? true)
-            toDo.Add(() => WriteGroupParallel(item.Explosions, 62, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.Debris ?? true)
-            toDo.Add(() => WriteGroupParallel(item.Debris, 63, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.ImageSpaces ?? true)
-            toDo.Add(() => WriteGroupParallel(item.ImageSpaces, 64, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.ImageSpaceAdapters ?? true)
-            toDo.Add(() => WriteGroupParallel(item.ImageSpaceAdapters, 65, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.Messages ?? true)
-            toDo.Add(() => WriteGroupParallel(item.Messages, 66, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.Perks ?? true)
-            toDo.Add(() => WriteGroupParallel(item.Perks, 67, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.BodyParts ?? true)
-            toDo.Add(() => WriteGroupParallel(item.BodyParts, 68, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.AddonNodes ?? true)
-            toDo.Add(() => WriteGroupParallel(item.AddonNodes, 69, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.ActorValueInformation ?? true)
-            toDo.Add(() => WriteGroupParallel(item.ActorValueInformation, 70, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.RadiationStages ?? true)
-            toDo.Add(() => WriteGroupParallel(item.RadiationStages, 71, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.CameraShots ?? true)
-            toDo.Add(() => WriteGroupParallel(item.CameraShots, 72, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.CameraPaths ?? true)
-            toDo.Add(() => WriteGroupParallel(item.CameraPaths, 73, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.VoiceTypes ?? true)
-            toDo.Add(() => WriteGroupParallel(item.VoiceTypes, 74, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.Impacts ?? true)
-            toDo.Add(() => WriteGroupParallel(item.Impacts, 75, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.ImpactDataSets ?? true)
-            toDo.Add(() => WriteGroupParallel(item.ImpactDataSets, 76, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.ArmorAddons ?? true)
-            toDo.Add(() => WriteGroupParallel(item.ArmorAddons, 77, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.EncounterZones ?? true)
-            toDo.Add(() => WriteGroupParallel(item.EncounterZones, 78, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.Ragdolls ?? true)
-            toDo.Add(() => WriteGroupParallel(item.Ragdolls, 79, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.DefaultObjectManagers ?? true)
-            toDo.Add(() => WriteGroupParallel(item.DefaultObjectManagers, 80, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.LightingTemplates ?? true)
-            toDo.Add(() => WriteGroupParallel(item.LightingTemplates, 81, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.MusicTypes ?? true)
-            toDo.Add(() => WriteGroupParallel(item.MusicTypes, 82, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.FormLists ?? true)
-            toDo.Add(() => WriteGroupParallel(item.FormLists, 83, outputStreams, writer.MetaData, param.Parallel));
             if (importMask?.ItemMods ?? true)
-            toDo.Add(() => WriteGroupParallel(item.ItemMods, 84, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.Reputations ?? true)
-            toDo.Add(() => WriteGroupParallel(item.Reputations, 85, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.Recipes ?? true)
-            toDo.Add(() => WriteGroupParallel(item.Recipes, 86, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.RecipeCategories ?? true)
-            toDo.Add(() => WriteGroupParallel(item.RecipeCategories, 87, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.ItemMods, 27, outputStreams, writer.MetaData, param.Parallel));
             if (importMask?.CasinoChips ?? true)
-            toDo.Add(() => WriteGroupParallel(item.CasinoChips, 88, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.Casinos ?? true)
-            toDo.Add(() => WriteGroupParallel(item.Casinos, 89, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.LoadScreenTypes ?? true)
-            toDo.Add(() => WriteGroupParallel(item.LoadScreenTypes, 90, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.MediaSets ?? true)
-            toDo.Add(() => WriteGroupParallel(item.MediaSets, 91, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.MediaLocationControllers ?? true)
-            toDo.Add(() => WriteGroupParallel(item.MediaLocationControllers, 92, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.Challenges ?? true)
-            toDo.Add(() => WriteGroupParallel(item.Challenges, 93, outputStreams, writer.MetaData, param.Parallel));
-            if (importMask?.AmmoEffects ?? true)
-            toDo.Add(() => WriteGroupParallel(item.AmmoEffects, 94, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.CasinoChips, 28, outputStreams, writer.MetaData, param.Parallel));
             if (importMask?.CaravanCards ?? true)
-            toDo.Add(() => WriteGroupParallel(item.CaravanCards, 95, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.CaravanCards, 29, outputStreams, writer.MetaData, param.Parallel));
             if (importMask?.CaravanMonies ?? true)
-            toDo.Add(() => WriteGroupParallel(item.CaravanMonies, 96, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.CaravanMonies, 30, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.Statics ?? true)
+            toDo.Add(() => WriteGroupParallel(item.Statics, 31, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.StaticCollections ?? true)
+            toDo.Add(() => WriteGroupParallel(item.StaticCollections, 32, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.MoveableStatics ?? true)
+            toDo.Add(() => WriteGroupParallel(item.MoveableStatics, 33, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.PlaceableWaters ?? true)
+            toDo.Add(() => WriteGroupParallel(item.PlaceableWaters, 34, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.Grasses ?? true)
+            toDo.Add(() => WriteGroupParallel(item.Grasses, 35, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.Trees ?? true)
+            toDo.Add(() => WriteGroupParallel(item.Trees, 36, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.Furniture ?? true)
+            toDo.Add(() => WriteGroupParallel(item.Furniture, 37, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.Weapons ?? true)
+            toDo.Add(() => WriteGroupParallel(item.Weapons, 38, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.Ammunitions ?? true)
+            toDo.Add(() => WriteGroupParallel(item.Ammunitions, 39, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.Npcs ?? true)
+            toDo.Add(() => WriteGroupParallel(item.Npcs, 40, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.Creatures ?? true)
+            toDo.Add(() => WriteGroupParallel(item.Creatures, 41, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.LeveledCreatures ?? true)
+            toDo.Add(() => WriteGroupParallel(item.LeveledCreatures, 42, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.LeveledNpcs ?? true)
+            toDo.Add(() => WriteGroupParallel(item.LeveledNpcs, 43, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.Keys ?? true)
+            toDo.Add(() => WriteGroupParallel(item.Keys, 44, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.Ingestibles ?? true)
+            toDo.Add(() => WriteGroupParallel(item.Ingestibles, 45, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.IdleMarkers ?? true)
+            toDo.Add(() => WriteGroupParallel(item.IdleMarkers, 46, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.Notes ?? true)
+            toDo.Add(() => WriteGroupParallel(item.Notes, 47, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.ConstructibleObjects ?? true)
+            toDo.Add(() => WriteGroupParallel(item.ConstructibleObjects, 48, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.Projectiles ?? true)
+            toDo.Add(() => WriteGroupParallel(item.Projectiles, 49, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.LeveledItems ?? true)
+            toDo.Add(() => WriteGroupParallel(item.LeveledItems, 50, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.Weather ?? true)
+            toDo.Add(() => WriteGroupParallel(item.Weather, 51, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.Climates ?? true)
+            toDo.Add(() => WriteGroupParallel(item.Climates, 52, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.Regions ?? true)
+            toDo.Add(() => WriteGroupParallel(item.Regions, 53, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.NavigationMeshInfoMaps ?? true)
+            toDo.Add(() => WriteGroupParallel(item.NavigationMeshInfoMaps, 54, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.Cells ?? true)
+            toDo.Add(() => WriteCellsParallel(item.Cells, 55, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.Worldspaces ?? true)
+            toDo.Add(() => WriteWorldspacesParallel(item.Worldspaces, 56, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.DialogTopics ?? true)
+            toDo.Add(() => WriteDialogTopicsParallel(item.DialogTopics, 57, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.Quests ?? true)
+            toDo.Add(() => WriteGroupParallel(item.Quests, 58, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.IdleAnimations ?? true)
+            toDo.Add(() => WriteGroupParallel(item.IdleAnimations, 59, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.Packages ?? true)
+            toDo.Add(() => WriteGroupParallel(item.Packages, 60, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.CombatStyles ?? true)
+            toDo.Add(() => WriteGroupParallel(item.CombatStyles, 61, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.LoadScreens ?? true)
+            toDo.Add(() => WriteGroupParallel(item.LoadScreens, 62, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.AnimatedObjects ?? true)
+            toDo.Add(() => WriteGroupParallel(item.AnimatedObjects, 63, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.Waters ?? true)
+            toDo.Add(() => WriteGroupParallel(item.Waters, 64, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.EffectShaders ?? true)
+            toDo.Add(() => WriteGroupParallel(item.EffectShaders, 65, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.Explosions ?? true)
+            toDo.Add(() => WriteGroupParallel(item.Explosions, 66, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.Debris ?? true)
+            toDo.Add(() => WriteGroupParallel(item.Debris, 67, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.ImageSpaces ?? true)
+            toDo.Add(() => WriteGroupParallel(item.ImageSpaces, 68, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.ImageSpaceAdapters ?? true)
+            toDo.Add(() => WriteGroupParallel(item.ImageSpaceAdapters, 69, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.Messages ?? true)
+            toDo.Add(() => WriteGroupParallel(item.Messages, 70, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.Perks ?? true)
+            toDo.Add(() => WriteGroupParallel(item.Perks, 71, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.BodyParts ?? true)
+            toDo.Add(() => WriteGroupParallel(item.BodyParts, 72, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.AddonNodes ?? true)
+            toDo.Add(() => WriteGroupParallel(item.AddonNodes, 73, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.ActorValueInformation ?? true)
+            toDo.Add(() => WriteGroupParallel(item.ActorValueInformation, 74, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.RadiationStages ?? true)
+            toDo.Add(() => WriteGroupParallel(item.RadiationStages, 75, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.CameraShots ?? true)
+            toDo.Add(() => WriteGroupParallel(item.CameraShots, 76, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.CameraPaths ?? true)
+            toDo.Add(() => WriteGroupParallel(item.CameraPaths, 77, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.VoiceTypes ?? true)
+            toDo.Add(() => WriteGroupParallel(item.VoiceTypes, 78, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.Impacts ?? true)
+            toDo.Add(() => WriteGroupParallel(item.Impacts, 79, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.ImpactDataSets ?? true)
+            toDo.Add(() => WriteGroupParallel(item.ImpactDataSets, 80, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.ArmorAddons ?? true)
+            toDo.Add(() => WriteGroupParallel(item.ArmorAddons, 81, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.EncounterZones ?? true)
+            toDo.Add(() => WriteGroupParallel(item.EncounterZones, 82, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.Ragdolls ?? true)
+            toDo.Add(() => WriteGroupParallel(item.Ragdolls, 83, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.DefaultObjectManagers ?? true)
+            toDo.Add(() => WriteGroupParallel(item.DefaultObjectManagers, 84, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.LightingTemplates ?? true)
+            toDo.Add(() => WriteGroupParallel(item.LightingTemplates, 85, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.MusicTypes ?? true)
+            toDo.Add(() => WriteGroupParallel(item.MusicTypes, 86, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.FormLists ?? true)
+            toDo.Add(() => WriteGroupParallel(item.FormLists, 87, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.Reputations ?? true)
+            toDo.Add(() => WriteGroupParallel(item.Reputations, 88, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.Recipes ?? true)
+            toDo.Add(() => WriteGroupParallel(item.Recipes, 89, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.RecipeCategories ?? true)
+            toDo.Add(() => WriteGroupParallel(item.RecipeCategories, 90, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.Casinos ?? true)
+            toDo.Add(() => WriteGroupParallel(item.Casinos, 91, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.LoadScreenTypes ?? true)
+            toDo.Add(() => WriteGroupParallel(item.LoadScreenTypes, 92, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.MediaSets ?? true)
+            toDo.Add(() => WriteGroupParallel(item.MediaSets, 93, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.MediaLocationControllers ?? true)
+            toDo.Add(() => WriteGroupParallel(item.MediaLocationControllers, 94, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.Challenges ?? true)
+            toDo.Add(() => WriteGroupParallel(item.Challenges, 95, outputStreams, writer.MetaData, param.Parallel));
+            if (importMask?.AmmoEffects ?? true)
+            toDo.Add(() => WriteGroupParallel(item.AmmoEffects, 96, outputStreams, writer.MetaData, param.Parallel));
             if (importMask?.CaravanDecks ?? true)
             toDo.Add(() => WriteGroupParallel(item.CaravanDecks, 97, outputStreams, writer.MetaData, param.Parallel));
             if (importMask?.DehydrationStages ?? true)
@@ -10635,6 +10635,10 @@ namespace Mutagen.Bethesda.Fallout3
             count += item.Ingredients.RecordCache.Count > 0 ? 1 : default(uint);
             count += item.Lights.RecordCache.Count > 0 ? 1 : default(uint);
             count += item.MiscItems.RecordCache.Count > 0 ? 1 : default(uint);
+            count += item.ItemMods.RecordCache.Count > 0 ? 1 : default(uint);
+            count += item.CasinoChips.RecordCache.Count > 0 ? 1 : default(uint);
+            count += item.CaravanCards.RecordCache.Count > 0 ? 1 : default(uint);
+            count += item.CaravanMonies.RecordCache.Count > 0 ? 1 : default(uint);
             count += item.Statics.RecordCache.Count > 0 ? 1 : default(uint);
             count += item.StaticCollections.RecordCache.Count > 0 ? 1 : default(uint);
             count += item.MoveableStatics.RecordCache.Count > 0 ? 1 : default(uint);
@@ -10692,19 +10696,15 @@ namespace Mutagen.Bethesda.Fallout3
             count += item.LightingTemplates.RecordCache.Count > 0 ? 1 : default(uint);
             count += item.MusicTypes.RecordCache.Count > 0 ? 1 : default(uint);
             count += item.FormLists.RecordCache.Count > 0 ? 1 : default(uint);
-            count += item.ItemMods.RecordCache.Count > 0 ? 1 : default(uint);
             count += item.Reputations.RecordCache.Count > 0 ? 1 : default(uint);
             count += item.Recipes.RecordCache.Count > 0 ? 1 : default(uint);
             count += item.RecipeCategories.RecordCache.Count > 0 ? 1 : default(uint);
-            count += item.CasinoChips.RecordCache.Count > 0 ? 1 : default(uint);
             count += item.Casinos.RecordCache.Count > 0 ? 1 : default(uint);
             count += item.LoadScreenTypes.RecordCache.Count > 0 ? 1 : default(uint);
             count += item.MediaSets.RecordCache.Count > 0 ? 1 : default(uint);
             count += item.MediaLocationControllers.RecordCache.Count > 0 ? 1 : default(uint);
             count += item.Challenges.RecordCache.Count > 0 ? 1 : default(uint);
             count += item.AmmoEffects.RecordCache.Count > 0 ? 1 : default(uint);
-            count += item.CaravanCards.RecordCache.Count > 0 ? 1 : default(uint);
-            count += item.CaravanMonies.RecordCache.Count > 0 ? 1 : default(uint);
             count += item.CaravanDecks.RecordCache.Count > 0 ? 1 : default(uint);
             count += item.DehydrationStages.RecordCache.Count > 0 ? 1 : default(uint);
             count += item.HungerStages.RecordCache.Count > 0 ? 1 : default(uint);
@@ -10801,6 +10801,22 @@ namespace Mutagen.Bethesda.Fallout3
                 yield return item;
             }
             foreach (var item in obj.MiscItems.EnumerateFormLinks(iterateNestedRecords))
+            {
+                yield return item;
+            }
+            foreach (var item in obj.ItemMods.EnumerateFormLinks(iterateNestedRecords))
+            {
+                yield return item;
+            }
+            foreach (var item in obj.CasinoChips.EnumerateFormLinks(iterateNestedRecords))
+            {
+                yield return item;
+            }
+            foreach (var item in obj.CaravanCards.EnumerateFormLinks(iterateNestedRecords))
+            {
+                yield return item;
+            }
+            foreach (var item in obj.CaravanMonies.EnumerateFormLinks(iterateNestedRecords))
             {
                 yield return item;
             }
@@ -11010,15 +11026,7 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 yield return item;
             }
-            foreach (var item in obj.ItemMods.EnumerateFormLinks(iterateNestedRecords))
-            {
-                yield return item;
-            }
             foreach (var item in obj.Recipes.EnumerateFormLinks(iterateNestedRecords))
-            {
-                yield return item;
-            }
-            foreach (var item in obj.CasinoChips.EnumerateFormLinks(iterateNestedRecords))
             {
                 yield return item;
             }
@@ -11035,14 +11043,6 @@ namespace Mutagen.Bethesda.Fallout3
                 yield return item;
             }
             foreach (var item in obj.Challenges.EnumerateFormLinks(iterateNestedRecords))
-            {
-                yield return item;
-            }
-            foreach (var item in obj.CaravanCards.EnumerateFormLinks(iterateNestedRecords))
-            {
-                yield return item;
-            }
-            foreach (var item in obj.CaravanMonies.EnumerateFormLinks(iterateNestedRecords))
             {
                 yield return item;
             }
@@ -11182,6 +11182,22 @@ namespace Mutagen.Bethesda.Fallout3
                 yield return item;
             }
             foreach (var item in obj.MiscItems.EnumerateMajorRecords())
+            {
+                yield return item;
+            }
+            foreach (var item in obj.ItemMods.EnumerateMajorRecords())
+            {
+                yield return item;
+            }
+            foreach (var item in obj.CasinoChips.EnumerateMajorRecords())
+            {
+                yield return item;
+            }
+            foreach (var item in obj.CaravanCards.EnumerateMajorRecords())
+            {
+                yield return item;
+            }
+            foreach (var item in obj.CaravanMonies.EnumerateMajorRecords())
             {
                 yield return item;
             }
@@ -11413,10 +11429,6 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 yield return item;
             }
-            foreach (var item in obj.ItemMods.EnumerateMajorRecords())
-            {
-                yield return item;
-            }
             foreach (var item in obj.Reputations.EnumerateMajorRecords())
             {
                 yield return item;
@@ -11426,10 +11438,6 @@ namespace Mutagen.Bethesda.Fallout3
                 yield return item;
             }
             foreach (var item in obj.RecipeCategories.EnumerateMajorRecords())
-            {
-                yield return item;
-            }
-            foreach (var item in obj.CasinoChips.EnumerateMajorRecords())
             {
                 yield return item;
             }
@@ -11454,14 +11462,6 @@ namespace Mutagen.Bethesda.Fallout3
                 yield return item;
             }
             foreach (var item in obj.AmmoEffects.EnumerateMajorRecords())
-            {
-                yield return item;
-            }
-            foreach (var item in obj.CaravanCards.EnumerateMajorRecords())
-            {
-                yield return item;
-            }
-            foreach (var item in obj.CaravanMonies.EnumerateMajorRecords())
             {
                 yield return item;
             }
@@ -15304,6 +15304,22 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 yield return item;
             }
+            foreach (var item in obj.ItemMods.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType, iterateNestedRecords: iterateNestedRecords))
+            {
+                yield return item;
+            }
+            foreach (var item in obj.CasinoChips.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType, iterateNestedRecords: iterateNestedRecords))
+            {
+                yield return item;
+            }
+            foreach (var item in obj.CaravanCards.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType, iterateNestedRecords: iterateNestedRecords))
+            {
+                yield return item;
+            }
+            foreach (var item in obj.CaravanMonies.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType, iterateNestedRecords: iterateNestedRecords))
+            {
+                yield return item;
+            }
             foreach (var item in obj.Trees.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType, iterateNestedRecords: iterateNestedRecords))
             {
                 yield return item;
@@ -15358,27 +15374,11 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 yield return item;
             }
-            foreach (var item in obj.ItemMods.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType, iterateNestedRecords: iterateNestedRecords))
-            {
-                yield return item;
-            }
             foreach (var item in obj.Reputations.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType, iterateNestedRecords: iterateNestedRecords))
             {
                 yield return item;
             }
-            foreach (var item in obj.CasinoChips.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType, iterateNestedRecords: iterateNestedRecords))
-            {
-                yield return item;
-            }
             foreach (var item in obj.Challenges.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType, iterateNestedRecords: iterateNestedRecords))
-            {
-                yield return item;
-            }
-            foreach (var item in obj.CaravanCards.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType, iterateNestedRecords: iterateNestedRecords))
-            {
-                yield return item;
-            }
-            foreach (var item in obj.CaravanMonies.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType, iterateNestedRecords: iterateNestedRecords))
             {
                 yield return item;
             }
@@ -15949,6 +15949,86 @@ namespace Mutagen.Bethesda.Fallout3
                         rhs: rhs.MiscItems,
                         errorMask: errorMask,
                         copyMask: copyMask?.GetSubCrystal((int)Fallout3Mod_FieldIndex.MiscItems));
+                }
+                catch (Exception ex)
+                when (errorMask != null)
+                {
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
+                }
+            }
+            if ((copyMask?.GetShouldTranslate((int)Fallout3Mod_FieldIndex.ItemMods) ?? true))
+            {
+                errorMask?.PushIndex((int)Fallout3Mod_FieldIndex.ItemMods);
+                try
+                {
+                    item.ItemMods.DeepCopyIn(
+                        rhs: rhs.ItemMods,
+                        errorMask: errorMask,
+                        copyMask: copyMask?.GetSubCrystal((int)Fallout3Mod_FieldIndex.ItemMods));
+                }
+                catch (Exception ex)
+                when (errorMask != null)
+                {
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
+                }
+            }
+            if ((copyMask?.GetShouldTranslate((int)Fallout3Mod_FieldIndex.CasinoChips) ?? true))
+            {
+                errorMask?.PushIndex((int)Fallout3Mod_FieldIndex.CasinoChips);
+                try
+                {
+                    item.CasinoChips.DeepCopyIn(
+                        rhs: rhs.CasinoChips,
+                        errorMask: errorMask,
+                        copyMask: copyMask?.GetSubCrystal((int)Fallout3Mod_FieldIndex.CasinoChips));
+                }
+                catch (Exception ex)
+                when (errorMask != null)
+                {
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
+                }
+            }
+            if ((copyMask?.GetShouldTranslate((int)Fallout3Mod_FieldIndex.CaravanCards) ?? true))
+            {
+                errorMask?.PushIndex((int)Fallout3Mod_FieldIndex.CaravanCards);
+                try
+                {
+                    item.CaravanCards.DeepCopyIn(
+                        rhs: rhs.CaravanCards,
+                        errorMask: errorMask,
+                        copyMask: copyMask?.GetSubCrystal((int)Fallout3Mod_FieldIndex.CaravanCards));
+                }
+                catch (Exception ex)
+                when (errorMask != null)
+                {
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
+                }
+            }
+            if ((copyMask?.GetShouldTranslate((int)Fallout3Mod_FieldIndex.CaravanMonies) ?? true))
+            {
+                errorMask?.PushIndex((int)Fallout3Mod_FieldIndex.CaravanMonies);
+                try
+                {
+                    item.CaravanMonies.DeepCopyIn(
+                        rhs: rhs.CaravanMonies,
+                        errorMask: errorMask,
+                        copyMask: copyMask?.GetSubCrystal((int)Fallout3Mod_FieldIndex.CaravanMonies));
                 }
                 catch (Exception ex)
                 when (errorMask != null)
@@ -17100,26 +17180,6 @@ namespace Mutagen.Bethesda.Fallout3
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)Fallout3Mod_FieldIndex.ItemMods) ?? true))
-            {
-                errorMask?.PushIndex((int)Fallout3Mod_FieldIndex.ItemMods);
-                try
-                {
-                    item.ItemMods.DeepCopyIn(
-                        rhs: rhs.ItemMods,
-                        errorMask: errorMask,
-                        copyMask: copyMask?.GetSubCrystal((int)Fallout3Mod_FieldIndex.ItemMods));
-                }
-                catch (Exception ex)
-                when (errorMask != null)
-                {
-                    errorMask.ReportException(ex);
-                }
-                finally
-                {
-                    errorMask?.PopIndex();
-                }
-            }
             if ((copyMask?.GetShouldTranslate((int)Fallout3Mod_FieldIndex.Reputations) ?? true))
             {
                 errorMask?.PushIndex((int)Fallout3Mod_FieldIndex.Reputations);
@@ -17169,26 +17229,6 @@ namespace Mutagen.Bethesda.Fallout3
                         rhs: rhs.RecipeCategories,
                         errorMask: errorMask,
                         copyMask: copyMask?.GetSubCrystal((int)Fallout3Mod_FieldIndex.RecipeCategories));
-                }
-                catch (Exception ex)
-                when (errorMask != null)
-                {
-                    errorMask.ReportException(ex);
-                }
-                finally
-                {
-                    errorMask?.PopIndex();
-                }
-            }
-            if ((copyMask?.GetShouldTranslate((int)Fallout3Mod_FieldIndex.CasinoChips) ?? true))
-            {
-                errorMask?.PushIndex((int)Fallout3Mod_FieldIndex.CasinoChips);
-                try
-                {
-                    item.CasinoChips.DeepCopyIn(
-                        rhs: rhs.CasinoChips,
-                        errorMask: errorMask,
-                        copyMask: copyMask?.GetSubCrystal((int)Fallout3Mod_FieldIndex.CasinoChips));
                 }
                 catch (Exception ex)
                 when (errorMask != null)
@@ -17309,46 +17349,6 @@ namespace Mutagen.Bethesda.Fallout3
                         rhs: rhs.AmmoEffects,
                         errorMask: errorMask,
                         copyMask: copyMask?.GetSubCrystal((int)Fallout3Mod_FieldIndex.AmmoEffects));
-                }
-                catch (Exception ex)
-                when (errorMask != null)
-                {
-                    errorMask.ReportException(ex);
-                }
-                finally
-                {
-                    errorMask?.PopIndex();
-                }
-            }
-            if ((copyMask?.GetShouldTranslate((int)Fallout3Mod_FieldIndex.CaravanCards) ?? true))
-            {
-                errorMask?.PushIndex((int)Fallout3Mod_FieldIndex.CaravanCards);
-                try
-                {
-                    item.CaravanCards.DeepCopyIn(
-                        rhs: rhs.CaravanCards,
-                        errorMask: errorMask,
-                        copyMask: copyMask?.GetSubCrystal((int)Fallout3Mod_FieldIndex.CaravanCards));
-                }
-                catch (Exception ex)
-                when (errorMask != null)
-                {
-                    errorMask.ReportException(ex);
-                }
-                finally
-                {
-                    errorMask?.PopIndex();
-                }
-            }
-            if ((copyMask?.GetShouldTranslate((int)Fallout3Mod_FieldIndex.CaravanMonies) ?? true))
-            {
-                errorMask?.PushIndex((int)Fallout3Mod_FieldIndex.CaravanMonies);
-                try
-                {
-                    item.CaravanMonies.DeepCopyIn(
-                        rhs: rhs.CaravanMonies,
-                        errorMask: errorMask,
-                        copyMask: copyMask?.GetSubCrystal((int)Fallout3Mod_FieldIndex.CaravanMonies));
                 }
                 catch (Exception ex)
                 when (errorMask != null)
@@ -17570,6 +17570,10 @@ namespace Mutagen.Bethesda.Fallout3
         public bool Ingredients;
         public bool Lights;
         public bool MiscItems;
+        public bool ItemMods;
+        public bool CasinoChips;
+        public bool CaravanCards;
+        public bool CaravanMonies;
         public bool Statics;
         public bool StaticCollections;
         public bool MoveableStatics;
@@ -17627,19 +17631,15 @@ namespace Mutagen.Bethesda.Fallout3
         public bool LightingTemplates;
         public bool MusicTypes;
         public bool FormLists;
-        public bool ItemMods;
         public bool Reputations;
         public bool Recipes;
         public bool RecipeCategories;
-        public bool CasinoChips;
         public bool Casinos;
         public bool LoadScreenTypes;
         public bool MediaSets;
         public bool MediaLocationControllers;
         public bool Challenges;
         public bool AmmoEffects;
-        public bool CaravanCards;
-        public bool CaravanMonies;
         public bool CaravanDecks;
         public bool DehydrationStages;
         public bool HungerStages;
@@ -17676,6 +17676,10 @@ namespace Mutagen.Bethesda.Fallout3
             Ingredients = defaultValue;
             Lights = defaultValue;
             MiscItems = defaultValue;
+            ItemMods = defaultValue;
+            CasinoChips = defaultValue;
+            CaravanCards = defaultValue;
+            CaravanMonies = defaultValue;
             Statics = defaultValue;
             StaticCollections = defaultValue;
             MoveableStatics = defaultValue;
@@ -17733,19 +17737,15 @@ namespace Mutagen.Bethesda.Fallout3
             LightingTemplates = defaultValue;
             MusicTypes = defaultValue;
             FormLists = defaultValue;
-            ItemMods = defaultValue;
             Reputations = defaultValue;
             Recipes = defaultValue;
             RecipeCategories = defaultValue;
-            CasinoChips = defaultValue;
             Casinos = defaultValue;
             LoadScreenTypes = defaultValue;
             MediaSets = defaultValue;
             MediaLocationControllers = defaultValue;
             Challenges = defaultValue;
             AmmoEffects = defaultValue;
-            CaravanCards = defaultValue;
-            CaravanMonies = defaultValue;
             CaravanDecks = defaultValue;
             DehydrationStages = defaultValue;
             HungerStages = defaultValue;
@@ -18113,6 +18113,50 @@ namespace Mutagen.Bethesda.Fallout3
                 {
                     ((Fallout3GroupBinaryWriteTranslation)((IBinaryItem)MiscItemsItem).BinaryWriteTranslator).Write<IMiscItemGetter>(
                         item: MiscItemsItem,
+                        writer: writer,
+                        translationParams: translationParams);
+                }
+            }
+            if (importMask?.ItemMods ?? true)
+            {
+                var ItemModsItem = item.ItemMods;
+                if (ItemModsItem.RecordCache.Count > 0)
+                {
+                    ((Fallout3GroupBinaryWriteTranslation)((IBinaryItem)ItemModsItem).BinaryWriteTranslator).Write<IItemModGetter>(
+                        item: ItemModsItem,
+                        writer: writer,
+                        translationParams: translationParams);
+                }
+            }
+            if (importMask?.CasinoChips ?? true)
+            {
+                var CasinoChipsItem = item.CasinoChips;
+                if (CasinoChipsItem.RecordCache.Count > 0)
+                {
+                    ((Fallout3GroupBinaryWriteTranslation)((IBinaryItem)CasinoChipsItem).BinaryWriteTranslator).Write<ICasinoChipGetter>(
+                        item: CasinoChipsItem,
+                        writer: writer,
+                        translationParams: translationParams);
+                }
+            }
+            if (importMask?.CaravanCards ?? true)
+            {
+                var CaravanCardsItem = item.CaravanCards;
+                if (CaravanCardsItem.RecordCache.Count > 0)
+                {
+                    ((Fallout3GroupBinaryWriteTranslation)((IBinaryItem)CaravanCardsItem).BinaryWriteTranslator).Write<ICaravanCardGetter>(
+                        item: CaravanCardsItem,
+                        writer: writer,
+                        translationParams: translationParams);
+                }
+            }
+            if (importMask?.CaravanMonies ?? true)
+            {
+                var CaravanMoniesItem = item.CaravanMonies;
+                if (CaravanMoniesItem.RecordCache.Count > 0)
+                {
+                    ((Fallout3GroupBinaryWriteTranslation)((IBinaryItem)CaravanMoniesItem).BinaryWriteTranslator).Write<ICaravanMoneyGetter>(
+                        item: CaravanMoniesItem,
                         writer: writer,
                         translationParams: translationParams);
                 }
@@ -18744,17 +18788,6 @@ namespace Mutagen.Bethesda.Fallout3
                         translationParams: translationParams);
                 }
             }
-            if (importMask?.ItemMods ?? true)
-            {
-                var ItemModsItem = item.ItemMods;
-                if (ItemModsItem.RecordCache.Count > 0)
-                {
-                    ((Fallout3GroupBinaryWriteTranslation)((IBinaryItem)ItemModsItem).BinaryWriteTranslator).Write<IItemModGetter>(
-                        item: ItemModsItem,
-                        writer: writer,
-                        translationParams: translationParams);
-                }
-            }
             if (importMask?.Reputations ?? true)
             {
                 var ReputationsItem = item.Reputations;
@@ -18784,17 +18817,6 @@ namespace Mutagen.Bethesda.Fallout3
                 {
                     ((Fallout3GroupBinaryWriteTranslation)((IBinaryItem)RecipeCategoriesItem).BinaryWriteTranslator).Write<IRecipeCategoryGetter>(
                         item: RecipeCategoriesItem,
-                        writer: writer,
-                        translationParams: translationParams);
-                }
-            }
-            if (importMask?.CasinoChips ?? true)
-            {
-                var CasinoChipsItem = item.CasinoChips;
-                if (CasinoChipsItem.RecordCache.Count > 0)
-                {
-                    ((Fallout3GroupBinaryWriteTranslation)((IBinaryItem)CasinoChipsItem).BinaryWriteTranslator).Write<ICasinoChipGetter>(
-                        item: CasinoChipsItem,
                         writer: writer,
                         translationParams: translationParams);
                 }
@@ -18861,28 +18883,6 @@ namespace Mutagen.Bethesda.Fallout3
                 {
                     ((Fallout3GroupBinaryWriteTranslation)((IBinaryItem)AmmoEffectsItem).BinaryWriteTranslator).Write<IAmmoEffectGetter>(
                         item: AmmoEffectsItem,
-                        writer: writer,
-                        translationParams: translationParams);
-                }
-            }
-            if (importMask?.CaravanCards ?? true)
-            {
-                var CaravanCardsItem = item.CaravanCards;
-                if (CaravanCardsItem.RecordCache.Count > 0)
-                {
-                    ((Fallout3GroupBinaryWriteTranslation)((IBinaryItem)CaravanCardsItem).BinaryWriteTranslator).Write<ICaravanCardGetter>(
-                        item: CaravanCardsItem,
-                        writer: writer,
-                        translationParams: translationParams);
-                }
-            }
-            if (importMask?.CaravanMonies ?? true)
-            {
-                var CaravanMoniesItem = item.CaravanMonies;
-                if (CaravanMoniesItem.RecordCache.Count > 0)
-                {
-                    ((Fallout3GroupBinaryWriteTranslation)((IBinaryItem)CaravanMoniesItem).BinaryWriteTranslator).Write<ICaravanMoneyGetter>(
-                        item: CaravanMoniesItem,
                         writer: writer,
                         translationParams: translationParams);
                 }
@@ -19379,6 +19379,62 @@ namespace Mutagen.Bethesda.Fallout3
                         frame.Position += contentLength;
                     }
                     return (int)Fallout3Mod_FieldIndex.MiscItems;
+                }
+                case RecordTypeInts.IMOD:
+                {
+                    if (importMask?.ItemMods ?? true)
+                    {
+                        item.ItemMods.CopyInFromBinary(
+                            frame: frame,
+                            translationParams: null);
+                    }
+                    else
+                    {
+                        frame.Position += contentLength;
+                    }
+                    return (int)Fallout3Mod_FieldIndex.ItemMods;
+                }
+                case RecordTypeInts.CHIP:
+                {
+                    if (importMask?.CasinoChips ?? true)
+                    {
+                        item.CasinoChips.CopyInFromBinary(
+                            frame: frame,
+                            translationParams: null);
+                    }
+                    else
+                    {
+                        frame.Position += contentLength;
+                    }
+                    return (int)Fallout3Mod_FieldIndex.CasinoChips;
+                }
+                case RecordTypeInts.CCRD:
+                {
+                    if (importMask?.CaravanCards ?? true)
+                    {
+                        item.CaravanCards.CopyInFromBinary(
+                            frame: frame,
+                            translationParams: null);
+                    }
+                    else
+                    {
+                        frame.Position += contentLength;
+                    }
+                    return (int)Fallout3Mod_FieldIndex.CaravanCards;
+                }
+                case RecordTypeInts.CMNY:
+                {
+                    if (importMask?.CaravanMonies ?? true)
+                    {
+                        item.CaravanMonies.CopyInFromBinary(
+                            frame: frame,
+                            translationParams: null);
+                    }
+                    else
+                    {
+                        frame.Position += contentLength;
+                    }
+                    return (int)Fallout3Mod_FieldIndex.CaravanMonies;
                 }
                 case RecordTypeInts.STAT:
                 {
@@ -20178,20 +20234,6 @@ namespace Mutagen.Bethesda.Fallout3
                     }
                     return (int)Fallout3Mod_FieldIndex.FormLists;
                 }
-                case RecordTypeInts.IMOD:
-                {
-                    if (importMask?.ItemMods ?? true)
-                    {
-                        item.ItemMods.CopyInFromBinary(
-                            frame: frame,
-                            translationParams: null);
-                    }
-                    else
-                    {
-                        frame.Position += contentLength;
-                    }
-                    return (int)Fallout3Mod_FieldIndex.ItemMods;
-                }
                 case RecordTypeInts.REPU:
                 {
                     if (importMask?.Reputations ?? true)
@@ -20233,20 +20275,6 @@ namespace Mutagen.Bethesda.Fallout3
                         frame.Position += contentLength;
                     }
                     return (int)Fallout3Mod_FieldIndex.RecipeCategories;
-                }
-                case RecordTypeInts.CHIP:
-                {
-                    if (importMask?.CasinoChips ?? true)
-                    {
-                        item.CasinoChips.CopyInFromBinary(
-                            frame: frame,
-                            translationParams: null);
-                    }
-                    else
-                    {
-                        frame.Position += contentLength;
-                    }
-                    return (int)Fallout3Mod_FieldIndex.CasinoChips;
                 }
                 case RecordTypeInts.CSNO:
                 {
@@ -20331,34 +20359,6 @@ namespace Mutagen.Bethesda.Fallout3
                         frame.Position += contentLength;
                     }
                     return (int)Fallout3Mod_FieldIndex.AmmoEffects;
-                }
-                case RecordTypeInts.CCRD:
-                {
-                    if (importMask?.CaravanCards ?? true)
-                    {
-                        item.CaravanCards.CopyInFromBinary(
-                            frame: frame,
-                            translationParams: null);
-                    }
-                    else
-                    {
-                        frame.Position += contentLength;
-                    }
-                    return (int)Fallout3Mod_FieldIndex.CaravanCards;
-                }
-                case RecordTypeInts.CMNY:
-                {
-                    if (importMask?.CaravanMonies ?? true)
-                    {
-                        item.CaravanMonies.CopyInFromBinary(
-                            frame: frame,
-                            translationParams: null);
-                    }
-                    else
-                    {
-                        frame.Position += contentLength;
-                    }
-                    return (int)Fallout3Mod_FieldIndex.CaravanMonies;
                 }
                 case RecordTypeInts.CDCK:
                 {
@@ -20712,6 +20712,26 @@ namespace Mutagen.Bethesda.Fallout3
         private IFallout3GroupGetter<IMiscItemGetter>? _MiscItems => _MiscItemsLocations != null ? Fallout3GroupBinaryOverlay<IMiscItemGetter>.Fallout3GroupFactory(_stream, _MiscItemsLocations, _package) : default;
         public IFallout3GroupGetter<IMiscItemGetter> MiscItems => _MiscItems ?? new Fallout3Group<MiscItem>(this);
         #endregion
+        #region ItemMods
+        private List<RangeInt64>? _ItemModsLocations;
+        private IFallout3GroupGetter<IItemModGetter>? _ItemMods => _ItemModsLocations != null ? Fallout3GroupBinaryOverlay<IItemModGetter>.Fallout3GroupFactory(_stream, _ItemModsLocations, _package) : default;
+        public IFallout3GroupGetter<IItemModGetter> ItemMods => _ItemMods ?? new Fallout3Group<ItemMod>(this);
+        #endregion
+        #region CasinoChips
+        private List<RangeInt64>? _CasinoChipsLocations;
+        private IFallout3GroupGetter<ICasinoChipGetter>? _CasinoChips => _CasinoChipsLocations != null ? Fallout3GroupBinaryOverlay<ICasinoChipGetter>.Fallout3GroupFactory(_stream, _CasinoChipsLocations, _package) : default;
+        public IFallout3GroupGetter<ICasinoChipGetter> CasinoChips => _CasinoChips ?? new Fallout3Group<CasinoChip>(this);
+        #endregion
+        #region CaravanCards
+        private List<RangeInt64>? _CaravanCardsLocations;
+        private IFallout3GroupGetter<ICaravanCardGetter>? _CaravanCards => _CaravanCardsLocations != null ? Fallout3GroupBinaryOverlay<ICaravanCardGetter>.Fallout3GroupFactory(_stream, _CaravanCardsLocations, _package) : default;
+        public IFallout3GroupGetter<ICaravanCardGetter> CaravanCards => _CaravanCards ?? new Fallout3Group<CaravanCard>(this);
+        #endregion
+        #region CaravanMonies
+        private List<RangeInt64>? _CaravanMoniesLocations;
+        private IFallout3GroupGetter<ICaravanMoneyGetter>? _CaravanMonies => _CaravanMoniesLocations != null ? Fallout3GroupBinaryOverlay<ICaravanMoneyGetter>.Fallout3GroupFactory(_stream, _CaravanMoniesLocations, _package) : default;
+        public IFallout3GroupGetter<ICaravanMoneyGetter> CaravanMonies => _CaravanMonies ?? new Fallout3Group<CaravanMoney>(this);
+        #endregion
         #region Statics
         private List<RangeInt64>? _StaticsLocations;
         private IFallout3GroupGetter<IStaticGetter>? _Statics => _StaticsLocations != null ? Fallout3GroupBinaryOverlay<IStaticGetter>.Fallout3GroupFactory(_stream, _StaticsLocations, _package) : default;
@@ -20997,11 +21017,6 @@ namespace Mutagen.Bethesda.Fallout3
         private IFallout3GroupGetter<IFormListGetter>? _FormLists => _FormListsLocations != null ? Fallout3GroupBinaryOverlay<IFormListGetter>.Fallout3GroupFactory(_stream, _FormListsLocations, _package) : default;
         public IFallout3GroupGetter<IFormListGetter> FormLists => _FormLists ?? new Fallout3Group<FormList>(this);
         #endregion
-        #region ItemMods
-        private List<RangeInt64>? _ItemModsLocations;
-        private IFallout3GroupGetter<IItemModGetter>? _ItemMods => _ItemModsLocations != null ? Fallout3GroupBinaryOverlay<IItemModGetter>.Fallout3GroupFactory(_stream, _ItemModsLocations, _package) : default;
-        public IFallout3GroupGetter<IItemModGetter> ItemMods => _ItemMods ?? new Fallout3Group<ItemMod>(this);
-        #endregion
         #region Reputations
         private List<RangeInt64>? _ReputationsLocations;
         private IFallout3GroupGetter<IReputationGetter>? _Reputations => _ReputationsLocations != null ? Fallout3GroupBinaryOverlay<IReputationGetter>.Fallout3GroupFactory(_stream, _ReputationsLocations, _package) : default;
@@ -21016,11 +21031,6 @@ namespace Mutagen.Bethesda.Fallout3
         private List<RangeInt64>? _RecipeCategoriesLocations;
         private IFallout3GroupGetter<IRecipeCategoryGetter>? _RecipeCategories => _RecipeCategoriesLocations != null ? Fallout3GroupBinaryOverlay<IRecipeCategoryGetter>.Fallout3GroupFactory(_stream, _RecipeCategoriesLocations, _package) : default;
         public IFallout3GroupGetter<IRecipeCategoryGetter> RecipeCategories => _RecipeCategories ?? new Fallout3Group<RecipeCategory>(this);
-        #endregion
-        #region CasinoChips
-        private List<RangeInt64>? _CasinoChipsLocations;
-        private IFallout3GroupGetter<ICasinoChipGetter>? _CasinoChips => _CasinoChipsLocations != null ? Fallout3GroupBinaryOverlay<ICasinoChipGetter>.Fallout3GroupFactory(_stream, _CasinoChipsLocations, _package) : default;
-        public IFallout3GroupGetter<ICasinoChipGetter> CasinoChips => _CasinoChips ?? new Fallout3Group<CasinoChip>(this);
         #endregion
         #region Casinos
         private List<RangeInt64>? _CasinosLocations;
@@ -21051,16 +21061,6 @@ namespace Mutagen.Bethesda.Fallout3
         private List<RangeInt64>? _AmmoEffectsLocations;
         private IFallout3GroupGetter<IAmmoEffectGetter>? _AmmoEffects => _AmmoEffectsLocations != null ? Fallout3GroupBinaryOverlay<IAmmoEffectGetter>.Fallout3GroupFactory(_stream, _AmmoEffectsLocations, _package) : default;
         public IFallout3GroupGetter<IAmmoEffectGetter> AmmoEffects => _AmmoEffects ?? new Fallout3Group<AmmoEffect>(this);
-        #endregion
-        #region CaravanCards
-        private List<RangeInt64>? _CaravanCardsLocations;
-        private IFallout3GroupGetter<ICaravanCardGetter>? _CaravanCards => _CaravanCardsLocations != null ? Fallout3GroupBinaryOverlay<ICaravanCardGetter>.Fallout3GroupFactory(_stream, _CaravanCardsLocations, _package) : default;
-        public IFallout3GroupGetter<ICaravanCardGetter> CaravanCards => _CaravanCards ?? new Fallout3Group<CaravanCard>(this);
-        #endregion
-        #region CaravanMonies
-        private List<RangeInt64>? _CaravanMoniesLocations;
-        private IFallout3GroupGetter<ICaravanMoneyGetter>? _CaravanMonies => _CaravanMoniesLocations != null ? Fallout3GroupBinaryOverlay<ICaravanMoneyGetter>.Fallout3GroupFactory(_stream, _CaravanMoniesLocations, _package) : default;
-        public IFallout3GroupGetter<ICaravanMoneyGetter> CaravanMonies => _CaravanMonies ?? new Fallout3Group<CaravanMoney>(this);
         #endregion
         #region CaravanDecks
         private List<RangeInt64>? _CaravanDecksLocations;
@@ -21317,6 +21317,30 @@ namespace Mutagen.Bethesda.Fallout3
                     _MiscItemsLocations ??= new();
                     _MiscItemsLocations.Add(new RangeInt64((stream.Position - offset), finalPos - offset));
                     return (int)Fallout3Mod_FieldIndex.MiscItems;
+                }
+                case RecordTypeInts.IMOD:
+                {
+                    _ItemModsLocations ??= new();
+                    _ItemModsLocations.Add(new RangeInt64((stream.Position - offset), finalPos - offset));
+                    return (int)Fallout3Mod_FieldIndex.ItemMods;
+                }
+                case RecordTypeInts.CHIP:
+                {
+                    _CasinoChipsLocations ??= new();
+                    _CasinoChipsLocations.Add(new RangeInt64((stream.Position - offset), finalPos - offset));
+                    return (int)Fallout3Mod_FieldIndex.CasinoChips;
+                }
+                case RecordTypeInts.CCRD:
+                {
+                    _CaravanCardsLocations ??= new();
+                    _CaravanCardsLocations.Add(new RangeInt64((stream.Position - offset), finalPos - offset));
+                    return (int)Fallout3Mod_FieldIndex.CaravanCards;
+                }
+                case RecordTypeInts.CMNY:
+                {
+                    _CaravanMoniesLocations ??= new();
+                    _CaravanMoniesLocations.Add(new RangeInt64((stream.Position - offset), finalPos - offset));
+                    return (int)Fallout3Mod_FieldIndex.CaravanMonies;
                 }
                 case RecordTypeInts.STAT:
                 {
@@ -21660,12 +21684,6 @@ namespace Mutagen.Bethesda.Fallout3
                     _FormListsLocations.Add(new RangeInt64((stream.Position - offset), finalPos - offset));
                     return (int)Fallout3Mod_FieldIndex.FormLists;
                 }
-                case RecordTypeInts.IMOD:
-                {
-                    _ItemModsLocations ??= new();
-                    _ItemModsLocations.Add(new RangeInt64((stream.Position - offset), finalPos - offset));
-                    return (int)Fallout3Mod_FieldIndex.ItemMods;
-                }
                 case RecordTypeInts.REPU:
                 {
                     _ReputationsLocations ??= new();
@@ -21683,12 +21701,6 @@ namespace Mutagen.Bethesda.Fallout3
                     _RecipeCategoriesLocations ??= new();
                     _RecipeCategoriesLocations.Add(new RangeInt64((stream.Position - offset), finalPos - offset));
                     return (int)Fallout3Mod_FieldIndex.RecipeCategories;
-                }
-                case RecordTypeInts.CHIP:
-                {
-                    _CasinoChipsLocations ??= new();
-                    _CasinoChipsLocations.Add(new RangeInt64((stream.Position - offset), finalPos - offset));
-                    return (int)Fallout3Mod_FieldIndex.CasinoChips;
                 }
                 case RecordTypeInts.CSNO:
                 {
@@ -21725,18 +21737,6 @@ namespace Mutagen.Bethesda.Fallout3
                     _AmmoEffectsLocations ??= new();
                     _AmmoEffectsLocations.Add(new RangeInt64((stream.Position - offset), finalPos - offset));
                     return (int)Fallout3Mod_FieldIndex.AmmoEffects;
-                }
-                case RecordTypeInts.CCRD:
-                {
-                    _CaravanCardsLocations ??= new();
-                    _CaravanCardsLocations.Add(new RangeInt64((stream.Position - offset), finalPos - offset));
-                    return (int)Fallout3Mod_FieldIndex.CaravanCards;
-                }
-                case RecordTypeInts.CMNY:
-                {
-                    _CaravanMoniesLocations ??= new();
-                    _CaravanMoniesLocations.Add(new RangeInt64((stream.Position - offset), finalPos - offset));
-                    return (int)Fallout3Mod_FieldIndex.CaravanMonies;
                 }
                 case RecordTypeInts.CDCK:
                 {
