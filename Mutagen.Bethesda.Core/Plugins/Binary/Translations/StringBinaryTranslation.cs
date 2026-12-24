@@ -453,6 +453,36 @@ public sealed class StringBinaryTranslation
         Write(writer, item, header, binaryType, source, allowOverflow);
     }
 
+    /// <summary>
+    /// For a text whose subrecord is always there (writeIfNull in the XML). One that is null is written as the games' files have an
+    /// empty one: a closing zero alone, or the string ID 0 in a localized plugin
+    /// </summary>
+    internal void WriteOrBlank(
+        MutagenWriter writer,
+        ITranslatedStringGetter? item,
+        RecordType header,
+        StringBinaryType binaryType,
+        StringsSource source,
+        bool allowOverflow = true)
+    {
+        if (item != null)
+        {
+            Write(writer, item, header, binaryType, source, allowOverflow);
+            return;
+        }
+        using (HeaderExport.Subrecord(writer, header))
+        {
+            if (writer.MetaData.StringsWriter == null)
+            {
+                writer.Write(string.Empty, binaryType, writer.MetaData.Encodings.NonTranslated);
+            }
+            else
+            {
+                writer.Write(0);
+            }
+        }
+    }
+
     public void WriteNullable(
         MutagenWriter writer,
         ITranslatedStringGetter? item,

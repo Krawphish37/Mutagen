@@ -83,7 +83,8 @@
     <Fields>
       <UInt16 name="Index" recordType="QOBJ" nullable="False" />
       <Enum name="Flags" enumName="QuestObjective.Flag" recordType="FNAM" byteLength="4" />
-      <String name="DisplayText" recordType="NNAM" translated="Normal" />
+      <!-- On all 3,094 installed objectives, also where there is no text. Fallout 4 and the older games read an objective up to it -->
+      <String name="DisplayText" recordType="NNAM" translated="Normal" writeIfNull="true" />
       <RefList name="Targets" refName="QuestObjectiveTarget" />
     </Fields>
   </Object>

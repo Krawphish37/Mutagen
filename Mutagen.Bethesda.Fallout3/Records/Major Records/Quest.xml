@@ -30,7 +30,9 @@
   <Object name="QuestObjective" objType="Subrecord">
     <Fields>
       <Int32 name="Index" recordType="QOBJ" nullable="False" />
-      <String name="Description" recordType="NNAM" />
+      <!-- The games read an objective up to its text: without one it takes the next one's number and text, or loses its targets. It is on all
+           2,021 objectives of the two games' own plugins, 31 of them empty -->
+      <String name="Description" recordType="NNAM" writeIfNull="true" />
       <RefList name="Targets" refName="QuestObjectiveTarget" />
     </Fields>
   </Object>

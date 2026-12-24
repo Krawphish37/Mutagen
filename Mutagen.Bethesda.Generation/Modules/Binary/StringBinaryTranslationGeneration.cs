@@ -91,11 +91,15 @@ public class StringBinaryTranslationGeneration : PrimitiveBinaryTranslationGener
             }
             return;
         }
+        // Written without a text too
+        var suffix = data.WriteIfNull
+            ? stringType.Translated.HasValue ? "OrBlank" : null
+            : typeGen.Nullable ? "Nullable" : null;
         using (var args = sb.Call(
-                   $"{this.NamespacePrefix}StringBinaryTranslation.Instance.Write{(typeGen.Nullable ? "Nullable" : null)}"))
+                   $"{this.NamespacePrefix}StringBinaryTranslation.Instance.Write{suffix}"))
         {
             args.Add($"writer: {writerAccessor}");
-            args.Add($"item: {AccessorTransform(typeGen, itemAccessor)}");
+            args.Add($"item: {AccessorTransform(typeGen, itemAccessor)}{(data.WriteIfNull && !stringType.Translated.HasValue ? " ?? string.Empty" : null)}");
             if (this.DoErrorMasks)
             {
                 if (typeGen.HasIndex)

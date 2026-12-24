@@ -1210,9 +1210,9 @@ namespace Mutagen.Bethesda.Fallout3
                 writer: writer,
                 item: item.Index,
                 header: translationParams.ConvertToCustom(RecordTypes.QOBJ));
-            StringBinaryTranslation.Instance.WriteNullable(
+            StringBinaryTranslation.Instance.Write(
                 writer: writer,
-                item: item.Description,
+                item: item.Description ?? string.Empty,
                 header: translationParams.ConvertToCustom(RecordTypes.NNAM),
                 binaryType: StringBinaryType.NullTerminate);
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IQuestObjectiveTargetGetter>.Instance.Write(

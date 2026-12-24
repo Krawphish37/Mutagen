@@ -35,9 +35,9 @@ public class TriggeringRecordModule : GenerationModule
         data.WriteIfNull = node.GetAttribute<bool>("writeIfNull");
         data.WriteIfNullWith = node.GetAttribute("writeIfNullWith");
         if ((data.WriteIfNull || data.WriteIfNullWith != null)
-            && (!field.Nullable || field is not (LoquiType or FormLinkType or UInt32Type or Fields.FloatType)))
+            && (!field.Nullable || field is not (LoquiType or FormLinkType or UInt32Type or Fields.FloatType or Fields.StringType)))
         {
-            throw new ArgumentException($"{obj.Name}.{field.Name}: writeIfNull is for a nullable object, FormLink, UInt32 or Float");
+            throw new ArgumentException($"{obj.Name}.{field.Name}: writeIfNull is for a nullable object, FormLink, UInt32, Float or String");
         }
         // Only these two ask for it (EmptyPlaceGenerationHelper)
         if (node.GetAttribute("emptyIf") != null && (!field.Nullable || field is not (ByteArrayType or ListType)))
