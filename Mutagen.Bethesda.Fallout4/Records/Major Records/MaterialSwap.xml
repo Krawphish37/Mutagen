@@ -11,7 +11,7 @@
   </Object>
   <Object name="MaterialSubstitution" objType="Subrecord">
     <Fields>
-      <AssetLink name="OriginalMaterial" recordType="BNAM" assetType="Fallout4Material" />
+      <AssetLink name="OriginalMaterial" recordType="BNAM" assetType="Fallout4Material" writeIfNull="true" />
       <AssetLink name="ReplacementMaterial" recordType="SNAM" assetType="Fallout4Material" />
       <String name="ObsoleteTreeFolder" recordType="FNAM" binary="Custom" />
       <Float name="ColorRemappingIndex" recordType="CNAM" />

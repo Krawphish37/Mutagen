@@ -74,6 +74,18 @@ public class AlwaysWrittenSubrecordTests
         Count(mod, "PDTO", new byte[8]).ShouldBe(3);
     }
 
+    /// <summary>The game puts a new material on the path of the last BNAM: without its own it changed the pair in front of it</summary>
+    [Fact]
+    public void Fallout4_MaterialSubstitutionWithoutOriginal_HasAnEmptyOne()
+    {
+        var mod = new Fallout4Mod(TestConstants.PluginModKey, Fallout4Release.Fallout4);
+        var substitutions = mod.MaterialSwaps.AddNew().Substitutions;
+        substitutions.Add(new MaterialSubstitution() { OriginalMaterial = "a", ReplacementMaterial = "b" });
+        substitutions.Add(new MaterialSubstitution() { ReplacementMaterial = "c" });
+        Count(mod, "BNAM", (byte)'a', 0).ShouldBe(1);
+        Count(mod, "BNAM", 0).ShouldBe(1);
+    }
+
     [Theory]
     [InlineData(Fallout3Release.Fallout3)]
     [InlineData(Fallout3Release.FalloutNV)]
