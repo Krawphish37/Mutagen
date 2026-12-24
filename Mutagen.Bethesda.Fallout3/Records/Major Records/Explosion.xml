@@ -15,7 +15,8 @@
           <Float name="Radius" />
           <FormLink name="Light" refName="Light" />
           <FormLink name="Sound1" refName="Sound" />
-          <Enum name="Flags" enumName="Explosion.Flag" byteLength="4" />
+          <!-- 0x01 has no name (see Explosion.Flag): every explosion of the installed files has it -->
+          <Enum name="Flags" enumName="Explosion.Flag" byteLength="4" default="(Explosion.Flag)0x01" />
           <Float name="ISRadius" />
           <FormLink name="ImpactDataSet" refName="ImpactDataSet" />
           <FormLink name="Sound2" refName="Sound" />
