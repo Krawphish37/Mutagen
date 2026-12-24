@@ -1585,6 +1585,20 @@ internal static class BinaryReadBuilderHelper
             throw new InvalidOperationException("Cannot use both WithLoadOrder and WithLinkCache. These methods are mutually exclusive.");
         }
 
+        if (p._stream != null && p._streamFactory == null)
+        {
+            // The plugin is looked into more than once (its header, the types of its records), which one stream can't serve.
+            // So its content is taken once, from where the stream stands. The stream itself stays the caller's
+            var content = new MemoryStream();
+            p._stream.CopyTo(content);
+            var length = checked((int)content.Length);
+            p = p with
+            {
+                _stream = null,
+                _streamFactory = () => new MemoryStream(content.GetBuffer(), 0, length, writable: false)
+            };
+        }
+
         var knownSet = new HashSet<ModKey>(p.KnownMasters.Select(x => x.ModKey));
         IReadOnlyCollection<IModMasterStyledGetter>? loadOrder = null;
         // Create LinkCache from load order if needed

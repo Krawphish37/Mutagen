@@ -695,7 +695,11 @@ internal sealed class ModHeaderWriteLogic
                     var keys = modKeys.ToHashSet();
                     keys.Remove(lo.LoadOrder);
                     var modToComplainAbout = keys.First();
-                    throw new MissingModException(modToComplainAbout, $"A referenced mod was not present on the load order being sorted against: {modToComplainAbout}.  This mod was referenced by MajorRecord: {_modKeys[modToComplainAbout]}");
+                    // A master that only the caller names (WithExtraIncludedMasters) is referenced by no record
+                    var referencedBy = _modKeys.TryGetValue(modToComplainAbout, out var record)
+                        ? $"This mod was referenced by MajorRecord: {record}"
+                        : "No record references it: it is one of the masters that were asked for besides";
+                    throw new MissingModException(modToComplainAbout, $"A referenced mod was not present on the load order being sorted against: {modToComplainAbout}.  {referencedBy}");
                 }
                 return;
             default:

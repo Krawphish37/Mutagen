@@ -737,6 +737,8 @@ internal static class PluginUtilityTranslation
         Action<MutagenWriter, BinaryWriteParameters> write)
     {
         param ??= BinaryWriteParameters.Default;
+        // As a write to a path has it. The language and the encodings come with the header (ModHeaderWriteLogic)
+        bundle.CleanNulls = param.CleanNulls;
         if (param.StringsWriter != null && mod.UsingLocalization)
         {
             bundle.StringsWriter = param.StringsWriter;
