@@ -3,6 +3,7 @@ using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Plugins.Internals;
+using Mutagen.Bethesda.Plugins.Masters;
 using Mutagen.Bethesda.Plugins.Meta;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Plugins.Utility;
@@ -897,22 +898,41 @@ internal static class PluginUtilityTranslation
         // Neither goes to the plugin: nothing is registered for the strings files or listed in a report
         var comparing = metaData with { ComparesContent = true, StringsWriter = null, TextWriting = null };
         var content = Content(item, comparing, writeRecordTypes, translationParams);
-        if (HoldsNoMoreThanTheBlank()) return true;
+        // As deleted: some writers refuse a live record without its data (a note)
+        blank.IsDeleted = true;
+        if (item.FormVersion is { } formVersion && blank is IFormVersionSetter versioned) versioned.FormVersion = formVersion;
+        if (PresentFields.HoldsOnlyBlanks(content, Content(made, comparing, writeRecordTypes, translationParams), metaData.Constants)) return true;
         // The overlay of a bare record has 0 where a new object has a value that its constructor gives it (the height of a
-        // Fallout 4 race); cleared, the new one has 0 there too
-        if (blank is not IClearable clearable) return false;
-        clearable.Clear();
-        return HoldsNoMoreThanTheBlank();
+        // Fallout 4 race), and so has a copy of it
+        return ContentOfBareOverlay(item.FormVersion, comparing, writeRecordTypes, translationParams) is { } bare
+            && PresentFields.HoldsOnlyBlanks(content, bare, metaData.Constants);
+    }
 
-        bool HoldsNoMoreThanTheBlank()
+    /// <summary>
+    /// What a record's writer writes for the overlay of a deleted record that is its header alone; null for a type that has no
+    /// overlay of its own, or can't be asked without content (a Fallout 4 global, whose FNAM says what it is)
+    /// </summary>
+    private static byte[]? ContentOfBareOverlay<TMajor>(
+        ushort? formVersion,
+        WritingBundle metaData,
+        Action<TMajor, MutagenWriter, TypedWriteParams> writeRecordTypes,
+        TypedWriteParams translationParams)
+        where TMajor : IMajorRecordGetter
+    {
+        if (!RegistrationCapability.TryGet<IBinaryOverlayFactory<TMajor>, TMajor>(out var factory)) return null;
+        var constants = metaData.Constants;
+        var bytes = new byte[constants.MajorConstants.HeaderLength];
+        var header = new MajorRecordHeaderWritable(constants, bytes) { MajorRecordFlags = Constants.DeletedFlag };
+        if (formVersion != null) header.FormVersion = formVersion;
+        var package = new BinaryOverlayFactoryPackage(new ParsingMeta(constants, ModKey.Null, SeparatedMasterPackage.EmptyNull));
+        try
         {
-            // As deleted: some writers refuse a live record without its data (a note)
-            blank.IsDeleted = true;
-            if (item.FormVersion is { } formVersion && blank is IFormVersionSetter versioned) versioned.FormVersion = formVersion;
-            return PresentFields.HoldsOnlyBlanks(
-                content,
-                Content(made, comparing, writeRecordTypes, translationParams),
-                metaData.Constants);
+            var bare = factory.CreateBinaryOverlay(new OverlayStream(bytes, package.MetaData), package, default);
+            return Content(bare, metaData, writeRecordTypes, translationParams);
+        }
+        catch (MalformedDataException)
+        {
+            return null;
         }
     }
 
