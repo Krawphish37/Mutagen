@@ -18,7 +18,9 @@
       <P2Float name="GridMaxDistance" />
       <P3Float name="GridMin" />
       <P3Float name="GridMax" />
-      <RefDirect name="GridArrays" refName="NavmeshGridArray" />
+      <!-- GridSize x GridSize arrays, each a 4-byte count and that many Int16. Behind them 000502:StoryWealth-SRD-PlayerHome.esp has 4 bytes more, all 0 -->
+      <RefList name="GridArrays" refName="NavmeshGridArray" binary="Custom" />
+      <ByteArray name="Unknown" />
     </Fields>
   </Object>
   <Object name="ANavmeshParent" abstract="true" objType="Subrecord">
@@ -74,7 +76,7 @@
   </Object>
   <Object name="NavmeshGridArray" objType="Subrecord">
     <Fields>
-      <List name="GridCell">
+      <List name="GridCell" counterLength="4">
         <Int16 />
       </List>
     </Fields>

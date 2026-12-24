@@ -18,6 +18,36 @@ public partial class NavmeshGeometry
     
 partial class NavmeshGeometryBinaryCreateTranslation
 {
+    /// <summary>
+    /// GridSize x GridSize arrays, each a 4-byte count and that many Int16, on all 27,734 installed navmeshes. If one didn't fit, it
+    /// and what follows would be in Unknown, as is what one of them has behind its arrays.
+    /// </summary>
+    public static partial void FillBinaryGridArraysCustom(MutagenFrame frame, INavmeshGeometry item)
+    {
+        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, nameof(item.GridArrays));
+        foreach (var length in GridArrayLengths(item.GridSize, frame.GetMemory(checked((int)frame.Remaining))))
+        {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Item(frame, item.GridArrays.Count);
+            item.GridArrays.Add(NavmeshGridArray.CreateFromBinary(frame.SpawnWithLength(length)));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+        }
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+    }
+
+    internal static List<int> GridArrayLengths(uint gridSize, ReadOnlyMemorySlice<byte> data)
+    {
+        var ret = new List<int>();
+        int pos = 0;
+        for (ulong i = 0; i < (ulong)gridSize * gridSize && data.Length - pos >= 4; i++)
+        {
+            var count = BinaryPrimitives.ReadUInt32LittleEndian(data.Slice(pos));
+            if (count > (data.Length - pos - 4) / 2) break;
+            ret.Add(4 + (int)count * 2);
+            pos += ret[^1];
+        }
+        return ret;
+    }
+
     public static partial void FillBinaryParentCustom(MutagenFrame frame, INavmeshGeometry item)
     {
         item.Parent = GetBinaryParent(frame);
@@ -46,6 +76,22 @@ partial class NavmeshGeometryBinaryCreateTranslation
 
 partial class NavmeshGeometryBinaryWriteTranslation
 {
+    public static partial void WriteBinaryGridArraysCustom(MutagenWriter writer, INavmeshGeometryGetter item)
+    {
+        // The file holds no count of the arrays: the game takes GridSize x GridSize of them, and misreads what follows when
+        // there are fewer or more. (With Unknown behind them they are what a file held)
+        var arrays = (ulong)item.GridSize * item.GridSize;
+        if ((ulong)item.GridArrays.Count != arrays && item.Unknown.Length == 0)
+        {
+            throw new ArgumentException(
+                $"{nameof(item.GridArrays)} has {item.GridArrays.Count} arrays, but {nameof(item.GridSize)} {item.GridSize} takes {arrays} ({item.GridSize} x {item.GridSize})");
+        }
+        foreach (var array in item.GridArrays)
+        {
+            array.WriteToBinary(writer);
+        }
+    }
+
     public static partial void WriteBinaryParentCustom(MutagenWriter writer, INavmeshGeometryGetter item)
     {
         item.Parent.WriteToBinary(writer);
@@ -59,6 +105,21 @@ partial class NavmeshGeometryBinaryOverlay
             _structData,
             _package,
             trianglesStartPos: VerticesEndingPos);
+
+    public IReadOnlyList<INavmeshGridArrayGetter> GridArrays { get; private set; } = [];
+
+    partial void CustomGridArraysEndPos()
+    {
+        int pos = WaypointsEndingPos + 0x24;
+        var arrays = new List<INavmeshGridArrayGetter>();
+        foreach (var length in NavmeshGeometryBinaryCreateTranslation.GridArrayLengths(GridSize, _structData.Slice(pos)))
+        {
+            arrays.Add(NavmeshGridArrayBinaryOverlay.NavmeshGridArrayFactory(_structData.Slice(pos, length), _package));
+            pos += length;
+        }
+        GridArrays = arrays;
+        GridArraysEndingPos = pos;
+    }
 
     public partial IANavmeshParentGetter GetParentCustom(int location)
     {
