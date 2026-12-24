@@ -4,7 +4,10 @@
     <Fields>
       <RefDirect name="Model" refName="Model" />
       <RefList name="Conditions" refName="Condition" />
-      <Enum name="AnimationGroupSection" enumName="IdleAnimation.AnimationGroupSectionEnum" byteLength="1" recordType="ANAM" />
+      <Enum name="AnimationGroupSection" enumName="IdleAnimation.AnimationGroupSectionEnum" byteLength="1" recordType="ANAM" binary="Custom" />
+      <!-- The top bit of ANAM: the idle may be chosen though it names no animation file (028270:Oblivion.esm). In the later games' definitions it is
+           MustReturnFile, the other way round -->
+      <Bool name="NoFileRequired" binary="NoGeneration" nullable="False" />
       <!-- The parent and the idle before it: 8 bytes in every file, also when one or both are null -->
       <List name="RelatedIdleAnimations" recordType="DATA" minimumCount="2" maximumCount="2">
         <FormLink refName="IdleAnimation" />
