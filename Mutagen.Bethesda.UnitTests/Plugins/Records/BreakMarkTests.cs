@@ -77,6 +77,41 @@ public class BreakMarkTests
         lighting.Versioning.ShouldBe(all);
     }
 
+    /// <summary>
+    /// What stands behind the end of a short part has the game's start value, and 0 is something else: it was taken for
+    /// "nothing set" and left out
+    /// </summary>
+    [Fact]
+    public void ZeroCountsWhereTheStartValueIsAnother()
+    {
+        const CellLighting.VersioningBreaks all = CellLighting.VersioningBreaks.Break0
+            | CellLighting.VersioningBreaks.Break1
+            | CellLighting.VersioningBreaks.Break2;
+        var lighting = new CellLighting { Versioning = all };
+        lighting.NearHeightRange.ShouldBe(10000);
+        lighting.FogNearScale.ShouldBe(1);
+
+        lighting.NearHeightRange = 0;
+        lighting.Versioning.ShouldBe(CellLighting.VersioningBreaks.Break1 | CellLighting.VersioningBreaks.Break2);
+
+        var weather = new SK.Weather(_formKey, SK.SkyrimRelease.SkyrimSE) { NAM0DataTypeState = SK.Weather.NAM0DataType.Break1 };
+        weather.WaterMultiplierColor.Day.ToArgb().ShouldBe(0x00FFFFFF);
+        weather.WaterMultiplierColor.Day = Color.FromArgb(0, 0, 0, 0);
+        weather.NAM0DataTypeState.ShouldBe(default);
+    }
+
+    /// <summary>The old form of a light ends with value and weight, where today's has Constant and Scalar</summary>
+    [Fact]
+    public void FieldInThePlaceOfAnOlderOneOpensTheBreakBehindIt()
+    {
+        const Light.DATADataType marks = Light.DATADataType.Break0 | Light.DATADataType.Break1;
+        var light = new Light(_formKey, Fallout4Release.Fallout4) { DATADataTypeState = marks };
+        light.DATADataTypeState.ShouldBe(marks);
+
+        light.Scalar = 0.5f;
+        light.DATADataTypeState.ShouldBe(Light.DATADataType.Break1);
+    }
+
     [Fact]
     public void ListsLinksAndObjectsCount()
     {
