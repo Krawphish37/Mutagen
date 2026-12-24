@@ -60,7 +60,7 @@ partial class CellBinaryCreateTranslation
     {
         var at = ValuePositionRecorder.Here(frame);
         var rvis = frame.ReadSubrecord(RecordTypes.RVIS);
-        if (at >= 0) ValuePositionRecorder.At(nameof(item.InPreVisFileOf), at + rvis.HeaderLength, 4);
+        if (at >= 0) ValuePositionRecorder.At(nameof(item.InPreVisFileOf), at + rvis.HeaderLength, 4, converted: true);
         item.InPreVisFileOf.SetTo(InPreVisFileOf(rvis.Content, item.FormKey));
     }
 
