@@ -43,7 +43,10 @@ partial class PlacedObjectBinaryCreateTranslation
 
     public static partial void FillBinarySpeedTreeSeedCustom(MutagenFrame frame, IPlacedObjectInternal item, PreviousParse lastParsed)
     {
-        item.SpeedTreeSeed = ParseSpeedTreeSeed(frame.ReadSubrecord().Content);
+        var length = frame.ReadSubrecordHeader(RecordTypes.XSED).ContentLength;
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "SpeedTreeSeed");
+        item.SpeedTreeSeed = ParseSpeedTreeSeed(frame.ReadMemory(length));
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
     }
 
     // 573 of the 129,582 XSED are the older form, one number of 4 bytes: 532 of them are a seed of the object's own tree. As a byte 022F1E:Oblivion.esm
