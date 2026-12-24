@@ -10,6 +10,13 @@ public partial class Class
 
     internal static void ClearTagSkills(ActorValue[] tagSkills) => tagSkills.AsSpan().Fill(ActorValue.None);
 
+    internal static ActorValue[] StartTagSkills()
+    {
+        var ret = new ActorValue[4];
+        ClearTagSkills(ret);
+        return ret;
+    }
+
     [Flags]
     public enum Flag
     {

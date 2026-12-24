@@ -368,7 +368,8 @@ partial class RaceBinaryWriteTranslation
         }
                 
         using var rbpc = HeaderExport.Subrecord(writer, RecordTypes.RBPC);
-        if (item.FormVersion < 78)
+        // Not for the comparison with a blank record: a deleted one that holds nothing needs no numbers
+        if (item.FormVersion < 78 && !writer.MetaData.ComparesContent)
         {
             var dict = new Dictionary<FormKey, int>();
             for (int i = 0; i < RaceBinaryCreateTranslation.NumBipedObjectNames; i++)

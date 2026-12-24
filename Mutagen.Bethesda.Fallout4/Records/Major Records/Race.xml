@@ -21,12 +21,12 @@
       </List>
       <Data>
         <Fields>
-          <Gendered name="Height" customClear="true">
+          <Gendered name="Height" customClear="true" startValue="Race.StartHeight">
             <Fields>
               <Float />
             </Fields>
           </Gendered>
-          <Gendered name="DefaultWeight" customClear="true">
+          <Gendered name="DefaultWeight" customClear="true" startValue="Race.StartWeight">
             <Versioning formVersion="109" />
             <Fields>
               <RefDirect refName="RaceWeight" />
@@ -38,7 +38,7 @@
           <Float name="AccelerationRate" default="1" />
           <Float name="DecelerationRate" default="1" />
           <Enum name="Size" enumName="Size" byteLength="4" />
-          <ByteArray name="Unknown" byteLength="8" nullable="False" customClear="true" />
+          <ByteArray name="Unknown" byteLength="8" nullable="False" customClear="true" startValue="Race.NoHeadAndHairSlots" />
           <Float name="InjuredHealthPercent" />
           <Enum name="ShieldBipedObject" enumName="BipedObject" byteLength="4" default="BipedObject.None" />
           <Enum name="BeardBipedObject" enumName="BipedObject" byteLength="4" default="BipedObject.None">
