@@ -39,6 +39,7 @@ public static class NestedRecordDuplication
         }
 
         duplicate.RemapLinks(mapping);
+        (mod as AMod)?.FollowNewFormKeysOfNested(nested);
     }
 
     /// <summary>

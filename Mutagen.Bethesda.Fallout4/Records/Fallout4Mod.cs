@@ -35,6 +35,13 @@ public partial class Fallout4Mod : AMod
         }
     }
 
+    internal override void FollowNewFormKeysOfNested(IEnumerable<IMajorRecord> nested)
+    {
+        // Every cell of a duplicated worldspace has a new FormID, and the files carry the old one: the 1,163 of 000B0F:DLCCoast.esm with
+        // combined meshes would list 143,891 of the new objects as part of files that aren't there
+        foreach (var cell in nested.OfType<ICell>()) cell.LeavePreCombinedFiles();
+    }
+
     public override bool IsMaster
     {
         get => this.ModHeader.Flags.HasFlag(Fallout4ModHeader.HeaderFlag.Master);

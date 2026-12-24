@@ -63,6 +63,14 @@ public abstract class AMod : IMod
     {
     }
 
+    /// <summary>
+    /// The same for the records nested in a duplicate, which got new FormKeys before it goes into the mod
+    /// </summary>
+    /// <param name="nested">The nested records, with their new FormKeys</param>
+    internal virtual void FollowNewFormKeysOfNested(IEnumerable<IMajorRecord> nested)
+    {
+    }
+
     #region NonImplemented IMod 
     IEnumerable<IFormLinkGetter> IFormLinkContainerGetter.EnumerateFormLinks(bool iterateNestedRecords) => throw new NotImplementedException();
     void IFormLinkContainer.RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => throw new NotImplementedException();

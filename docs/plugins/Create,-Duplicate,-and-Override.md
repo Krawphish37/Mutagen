@@ -92,7 +92,7 @@ myMod.Cells.AddInteriorCell(cell);
 
     When you change a cell's `Grid`, move the cell to the block and sub-block that fit. Nothing does it for you: written in the wrong block, a cell of a master file isn't found, and its objects are missing.
 
-In Fallout 4 a duplicated cell leaves behind what refers to its files of [combined meshes and visibility](Compaction.md#compacting), as they are named by FormID.
+In Fallout 4 a duplicated cell, and each cell of a duplicated worldspace, leaves behind what refers to its files of [combined meshes and visibility](Compaction.md#compacting), as they are named by FormID.
 
 #### FormLink Behavior
 
