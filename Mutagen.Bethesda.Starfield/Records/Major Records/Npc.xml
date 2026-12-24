@@ -266,7 +266,7 @@
   </Object>
   <Object name="NpcSound" objType="Subrecord">
     <Fields>
-      <!-- One in each of the 983 installed entries, so that there are as many as CS3H says -->
+      <!-- One in each of the 1,046 installed entries, so that there are as many as CS3H says -->
       <RefDirect name="Sound" recordType="CS3S" refName="SoundReference" writeIfNull="true" />
       <!-- Behind the sound in each of the 1,046 installed blocks. All of them have one sound, so no plugin shows whether it belongs to each sound or, as in Fallout 4, to the set of them:
            with several sounds, set it on the last one alone -->
