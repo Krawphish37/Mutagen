@@ -227,7 +227,7 @@ placedObject.LinkedReferences.Add(new LinkedReferences
 
 ## Fallout 4: Objects in Combined Meshes
 
-Most cells of Fallout 4 have combined meshes ("precombines"): the shapes of many objects are baked into one mesh, and the game shows that mesh in their place.  A cell lists these objects in `CombinedMeshReferences`.  If you move such an object, or give it another base, nothing changes to the eye, because its old place and shape are in the mesh.
+Many cells of Fallout 4 have combined meshes ("precombines"): the shapes of many objects are baked into one mesh, and the game shows that mesh in their place.  A cell lists these objects in `CombinedMeshReferences`.  If you move such an object, or give it another base, nothing changes to the eye, because its old place and shape are in the mesh.
 
 The game goes by dates.  When a plugin holds such an object with a later date than the cell's `PreCombinedFilesTimestamp`, or without one, the combined meshes of the cell are dropped and the objects are shown.  The date is in the low two bytes of the record's `VersionControl`, and an override has the one of the record it was copied from.
 
