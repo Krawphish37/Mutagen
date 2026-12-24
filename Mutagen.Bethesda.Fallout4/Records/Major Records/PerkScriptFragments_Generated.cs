@@ -54,7 +54,7 @@ namespace Mutagen.Bethesda.Fallout4
         #endregion
 
         #region ExtraBindDataVersion
-        public static readonly Byte ExtraBindDataVersionDefault = 2;
+        public static readonly Byte ExtraBindDataVersionDefault = 3;
         public Byte ExtraBindDataVersion { get; set; } = ExtraBindDataVersionDefault;
         #endregion
         #region Script

@@ -30,7 +30,9 @@
   </Object>
   <Object name="PerkScriptFragments" objType="Subrecord">
     <Fields>
-      <UInt8 name="ExtraBindDataVersion" default="2" binary="NoGeneration" />
+      <!-- 3: the script itself follows, as it is written here. With 2 the game reads a file name, as in Skyrim. All 78 installed perks with
+           fragments have 3 -->
+      <UInt8 name="ExtraBindDataVersion" default="3" binary="NoGeneration" />
       <RefDirect name="Script" refName="ScriptEntry" binary="NoGeneration" />
       <RefList name="Fragments" refName="PerkScriptFragment" counterLength="2" binary="NoGeneration" />
     </Fields>
