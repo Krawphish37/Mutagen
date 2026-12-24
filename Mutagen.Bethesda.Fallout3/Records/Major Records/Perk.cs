@@ -285,7 +285,7 @@ partial class PerkBinaryWriteTranslation
                             IPerkEntryPointAddActivateChoiceGetter => PerkBinaryCreateTranslation.EntryPointFunction.AddActivateChoice,
                             _ => throw new NotImplementedException()
                         }));
-                        // 0 is one that nobody set: no effect of any plugin has it
+                        // 0 is taken for one that nobody set: none of the 310 installed effects of Fallout 3 and New Vegas has it
                         writer.Write(entryPt.PerkConditionTabCount != 0 ? entryPt.PerkConditionTabCount : APerkEntryPointEffect.TabCountOf(entryPt.EntryPoint));
                     }
                     break;

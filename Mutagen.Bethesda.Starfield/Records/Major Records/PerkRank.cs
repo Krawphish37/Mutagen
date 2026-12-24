@@ -559,8 +559,9 @@ partial class PerkRankBinaryWriteTranslation
                             PerkEntryPointLegendaryGravitational leg => APerkEntryPointEffect.FunctionType.LegendaryGravitational,
                             _ => throw new NotImplementedException()
                         }));
-                        // 0 is one that nobody set: no effect of any plugin has it
-                        writer.Write(entryPt.PerkConditionTabCount != 0 ? entryPt.PerkConditionTabCount : APerkEntryPointEffect.TabCountOf(entryPt.EntryPoint));
+                        // As it is, a 0 too: 8 of the 4,062 installed effects hold one (27BAFD and 2C59DD in
+                        // StarWarsGenesisOverridePatch.esm), so it can't be taken for one that nobody set
+                        writer.Write(entryPt.PerkConditionTabCount);
                         break;
                     default:
                         throw new NotImplementedException();
