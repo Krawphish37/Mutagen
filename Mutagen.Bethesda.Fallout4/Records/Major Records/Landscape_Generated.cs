@@ -69,15 +69,15 @@ namespace Mutagen.Bethesda.Fallout4
         #region VertexNormals
         public static readonly P2Int VertexNormalsFixedSize = new P2Int(33, 33);
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private IArray2d<P3Int8>? _VertexNormals;
-        public IArray2d<P3Int8>? VertexNormals
+        private IArray2d<P3Int16>? _VertexNormals;
+        public IArray2d<P3Int16>? VertexNormals
         {
             get => this._VertexNormals;
             set => this._VertexNormals = value;
         }
         #region Interface Members
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IReadOnlyArray2d<P3Int8>? ILandscapeGetter.VertexNormals => _VertexNormals;
+        IReadOnlyArray2d<P3Int16>? ILandscapeGetter.VertexNormals => _VertexNormals;
         #endregion
 
         #endregion
@@ -1094,7 +1094,7 @@ namespace Mutagen.Bethesda.Fallout4
         IPreCutMapEntryReference
     {
         new MemorySlice<Byte>? DATA { get; set; }
-        new IArray2d<P3Int8>? VertexNormals { get; set; }
+        new IArray2d<P3Int16>? VertexNormals { get; set; }
         new LandscapeVertexHeightMap? VertexHeightMap { get; set; }
         new IArray2d<P3UInt8>? VertexColors { get; set; }
         new ExtendedList<BaseLayer> Layers { get; }
@@ -1120,7 +1120,7 @@ namespace Mutagen.Bethesda.Fallout4
     {
         static new ILoquiRegistration StaticRegistration => Landscape_Registration.Instance;
         ReadOnlyMemorySlice<Byte>? DATA { get; }
-        IReadOnlyArray2d<P3Int8>? VertexNormals { get; }
+        IReadOnlyArray2d<P3Int16>? VertexNormals { get; }
         ILandscapeVertexHeightMapGetter? VertexHeightMap { get; }
         IReadOnlyArray2d<P3UInt8>? VertexColors { get; }
         IReadOnlyList<IBaseLayerGetter> Layers { get; }
@@ -2343,7 +2343,7 @@ namespace Mutagen.Bethesda.Fallout4
             LandscapeBinaryWriteTranslation.WriteBinaryDATA(
                 writer: writer,
                 item: item);
-            Mutagen.Bethesda.Plugins.Binary.Translations.Array2dBinaryTranslation<P3Int8>.Instance.Write(
+            Mutagen.Bethesda.Plugins.Binary.Translations.Array2dBinaryTranslation<P3Int16>.Instance.Write(
                 writer: writer,
                 items: item.VertexNormals,
                 recordType: translationParams.ConvertToCustom(RecordTypes.VNML),
@@ -2488,7 +2488,7 @@ namespace Mutagen.Bethesda.Fallout4
                     if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, "VertexNormals");
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
                     item.VertexNormals = 
-                        Mutagen.Bethesda.Plugins.Binary.Translations.Array2dBinaryTranslation<P3Int8>.Instance.Parse(
+                        Mutagen.Bethesda.Plugins.Binary.Translations.Array2dBinaryTranslation<P3Int16>.Instance.Parse(
                             reader: frame,
                             size: Landscape.VertexNormalsFixedSize,
                             transl: P3Int8BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse)
@@ -2640,7 +2640,7 @@ namespace Mutagen.Bethesda.Fallout4
         private int? _DATALocation;
         public ReadOnlyMemorySlice<Byte>? DATA => _DATALocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _DATALocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
         #endregion
-        public IReadOnlyArray2d<P3Int8>? VertexNormals { get; private set; }
+        public IReadOnlyArray2d<P3Int16>? VertexNormals { get; private set; }
         #region VertexHeightMap
         private RangeInt32? _VertexHeightMapLocation;
         public ILandscapeVertexHeightMapGetter? VertexHeightMap => _VertexHeightMapLocation.HasValue ? LandscapeVertexHeightMapBinaryOverlay.LandscapeVertexHeightMapFactory(_recordData.Slice(_VertexHeightMapLocation!.Value.Min), _package) : default;
@@ -2726,7 +2726,7 @@ namespace Mutagen.Bethesda.Fallout4
                 case RecordTypeInts.VNML:
                 {
                     var subMeta = stream.ReadSubrecordHeader();
-                    this.VertexNormals = BinaryOverlayArray2d.Factory<P3Int8>(
+                    this.VertexNormals = BinaryOverlayArray2d.Factory<P3Int16>(
                         mem: stream.RemainingMemory.Slice(0, subMeta.ContentLength),
                         package: _package,
                         itemLength: 3,

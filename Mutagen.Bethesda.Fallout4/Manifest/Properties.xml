@@ -1737,7 +1737,7 @@
   </Object>
   <Object name="Landscape" baseClass="Fallout4MajorRecord" objType="Record" recordTypes="LAND">
     <Property name="DATA" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Custom" subrecords="DATA" reader="DATA" />
-    <Property name="VertexNormals" type="IArray2d&lt;P3Int8&gt;" field="Array2d" nullable="true" binary="Normal" subrecords="VNML" />
+    <Property name="VertexNormals" type="IArray2d&lt;P3Int16&gt;" field="Array2d" nullable="true" binary="Normal" subrecords="VNML" />
     <Property name="VertexHeightMap" type="LandscapeVertexHeightMap" field="Loqui" nullable="true" binary="Normal" subrecords="VHGT" />
     <Property name="VertexColors" type="IArray2d&lt;P3UInt8&gt;" field="Array2d" nullable="true" binary="Normal" subrecords="VCLR" />
     <Property name="Layers" type="ExtendedList&lt;BaseLayer&gt;" field="List" nullable="false" binary="Normal" subrecords="BTXT,ATXT" />
