@@ -280,7 +280,7 @@ public class EnumBinaryTranslationGeneration : BinaryTranslationGeneration
             }
             else
             {
-                sb.AppendLine($"public {eType.TypeName(getter: true)} {eType.Name} => _{typeGen.Name}_IsSet ? {getType} : {typeGen.ValueWhenAbsent()};");
+                sb.AppendLine($"public {eType.TypeName(getter: true)} {eType.Name} => _{typeGen.Name}_IsSet ? {getType} : {typeGen.ValueWhenAbsent(dataType)};");
             }
         }
 

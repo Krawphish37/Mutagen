@@ -49,7 +49,15 @@ public static class BreakMarks
     /// <summary>The fields behind the breaks of a data subrecord, each with the last break in front of it</summary>
     public static IReadOnlyList<FieldBehindBreaks> FieldsBehindBreaks(DataType dataType)
     {
-        return dataType.IterateFieldsWithMeta()
+        var fields = dataType.IterateFieldsWithMeta().ToArray();
+        // An older form may have something else in the place of the last fields in front of a break (Fallout4.esm, LIGH 001002)
+        var inFront = fields
+            .Where(f => f.Field.GetFieldData().OpensNextBreak)
+            .Select(f => new FieldBehindBreaks(
+                f.Field,
+                fields.First(next => next.FieldIndex > f.FieldIndex && next.BreakIndex != -1).BreakIndex,
+                HandRead: false));
+        return fields
             .Where(f => f.EncounteredBreaks.Any())
             .Select(f => new FieldBehindBreaks(
                 f.Field,
@@ -58,6 +66,7 @@ public static class BreakMarks
             // A field of a data subrecord that is read by hand may hold a value although a break in front of it is set:
             // the older forms of Skyrim's EXPL, whose own writer sees to it
             .Where(f => f.HandRead || f.Field.GetFieldData().Binary != BinaryGenerationType.Custom)
+            .Concat(inFront)
             .ToArray();
     }
 
@@ -169,7 +178,8 @@ public static class BreakMarks
         var check = field switch
         {
             LoquiType { Nullable: true } => $"{accessor} != null",
-            LoquiType loqui => $"!{accessor}.Equals({BlankObject(loqui, accessor)}{FormVersionMask(loqui)})",
+            MutagenLoquiType { DefaultObject: not null } loqui when HasBreaks(loqui.TargetObjectGeneration) => null,
+            LoquiType loqui => $"!{accessor}.Equals({(loqui as MutagenLoquiType)?.DefaultObject ?? BlankObject(loqui, accessor)}{FormVersionMask(loqui)})",
             FormLinkType { FormIDType: FormLinkType.FormIDTypeEnum.EDIDChars } => $"{accessor}.EDID != RecordType.Null",
             FormLinkType => $"!{accessor}.IsNull",
             Loqui.Generation.ArrayType or Array2dType => null,
@@ -179,12 +189,14 @@ public static class BreakMarks
             Fields.StringType { Translated: null } => $"!string.IsNullOrEmpty({accessor})",
             ByteArrayType { Length: not null } => $"{accessor}.Span.ContainsAnyExcept((byte)0)",
             ByteArrayType => $"{accessor}.Length > 0",
+            ColorType { HasDefault: true } color => $"{accessor}.ToArgb() != {DefaultMember(color, item)}.ToArgb()",
             ColorType => $"{accessor}.ToArgb() != 0",
-            Loqui.Generation.PercentType => $"{accessor}.Value != 0",
+            Loqui.Generation.PercentType { HasDefault: false } => $"{accessor}.Value != 0",
+            P2FloatType or P3FloatType when field.HasDefault => null,
             P2FloatType => $"{accessor}.X != 0 || {accessor}.Y != 0",
             P3FloatType => $"{accessor}.X != 0 || {accessor}.Y != 0 || {accessor}.Z != 0",
             Loqui.Generation.BoolType { HasDefault: false } => accessor,
-            TypicalTypeGeneration typical => $"{accessor} != {(typical.HasDefault ? $"{(item == "this" ? null : $"{field.ObjectGen.Name}.")}{typical.DefaultValueMemberName}" : "default")}",
+            TypicalTypeGeneration typical => $"{accessor} != {(typical.HasDefault ? DefaultMember(typical, item) : "default")}",
             _ => null,
         };
         if (check == null)
@@ -192,9 +204,23 @@ public static class BreakMarks
             throw new NotImplementedException(
                 $"{field.ObjectGen.Name}.{field.Name} stands behind a break, and {nameof(BreakMarks)} doesn't know how to tell whether a {field.GetType().Name} holds something");
         }
+        var cutOff = field.GetFieldData().ValueWhenCutOff;
+        if (cutOff != null)
+        {
+            // A new object with the mark set holds its default there, and one that was read what the game has: neither was set.
+            // A plain value of a data subrecord takes the mark away in its setter, so either can be written, too
+            if (check.Contains("||") || field is not TypicalTypeGeneration || !field.ObjectGen.Fields.OfType<DataType>().Any(d => d.SubFields.Contains(field)))
+            {
+                throw new NotImplementedException($"{field.ObjectGen.Name}.{field.Name}: valueWhenCutOff is for a plain value of a data subrecord");
+            }
+            check = $"{check} && {accessor} != {cutOff}";
+        }
         var gate = VersionGate(field.ObjectGen, field);
         return gate == null ? check : $"{gate} && {(check.Contains("||") ? $"({check})" : check)}";
     }
+
+    private static string DefaultMember(TypicalTypeGeneration field, string item) =>
+        $"{(item == "this" ? null : $"{field.ObjectGen.Name}.")}{field.DefaultValueMemberName}";
 
     /// <summary>A new object, with the mark of the one it is compared with: a mark alone is nothing that was set</summary>
     private static string BlankObject(LoquiType loqui, string accessor)

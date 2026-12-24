@@ -55,6 +55,16 @@ public class MutagenFieldData
     /// </summary>
     public bool OpensBreak = true;
     /// <summary>
+    /// For a hand-read field of a data subrecord that stands in front of a break, and whose place the older form that ends
+    /// there gives to something else: a value set in it opens that break. In xml opensNextBreak="true"
+    /// </summary>
+    public bool OpensNextBreak;
+    /// <summary>
+    /// The value the game has for a field of a data subrecord that ends in front of it, where that isn't what a new object
+    /// starts with (its default). Set in xml, valueWhenCutOff
+    /// </summary>
+    public string? ValueWhenCutOff;
+    /// <summary>
     /// For an object that is part of a longer one: when it is written whole, past its own breaks (see <see cref="BreakMarks"/>).
     /// Null: it goes by its own
     /// </summary>

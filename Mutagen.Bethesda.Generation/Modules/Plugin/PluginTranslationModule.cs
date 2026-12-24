@@ -1512,13 +1512,17 @@ public class PluginTranslationModule : BinaryTranslationModule
                     sb.AppendLine($"if (dataFrame.Complete)");
                     using (sb.CurlyBrace())
                     {
-                        // The fields the subrecord leaves out read as their declared defaults, as in the overlay. The class
-                        // can't start them there: Loqui drops the initializer of a field with a set hook (the break flags).
+                        // The fields the subrecord leaves out read as the game has them then, as in the overlay: their
+                        // declared defaults, or another value where the game puts one in for a short subrecord only
                         foreach (var rest in set.IterateFieldsWithMeta().Where(f => f.FieldIndex >= subField.FieldIndex))
                         {
-                            if (rest.Field is not TypicalTypeGeneration { HasDefault: true } typical) continue;
+                            if (rest.Field is not TypicalTypeGeneration typical) continue;
                             if (!typical.Enabled || !typical.IntegrateField) continue;
-                            sb.AppendLine($"item.{typical.Name} = {obj.ObjectName}.{typical.DefaultValueMemberName};");
+                            var cutOff = typical.GetFieldData().ValueWhenCutOff
+                                ?? (typical as MutagenLoquiType)?.DefaultObject
+                                ?? (typical.HasDefault ? $"{obj.ObjectName}.{typical.DefaultValueMemberName}" : null);
+                            if (cutOff == null) continue;
+                            sb.AppendLine($"item.{typical.Name} = {cutOff};");
                         }
                         // Every break from this one on, as the overlay sets them from the subrecord's length
                         for (int b = subField.BreakIndex; b < set.BreakIndices.Count; b++)

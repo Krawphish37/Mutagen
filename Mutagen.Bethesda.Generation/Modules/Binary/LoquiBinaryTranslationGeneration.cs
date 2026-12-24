@@ -539,7 +539,7 @@ public class LoquiBinaryTranslationGeneration : BinaryTranslationGeneration
                     var finalPosParam = loqui.TargetObjectGeneration.IsVariableLengthStruct() ? $".Slice(0, {structDataAccessor}.Length - {passedLengthAccessor})" : null;
                     if (data.IsAfterBreak)
                     {
-                        sb.AppendLine($"public {loqui.Interface(getter: true, internalInterface: true)}{(typeGen.Nullable ? "?" : null)} {typeGen.Name} => {structDataAccessor}.Length > {passedLengthAccessor} ? {this.Module.BinaryOverlayClassName(loqui)}.{loqui.TargetObjectGeneration.Name}Factory({structDataAccessor}{(passedLengthAccessor == null ? null : $".Slice({passedLengthAccessor})")}{finalPosParam}, _package, {recConverter}) : {(typeGen.Nullable ? "null" : $"new {loqui.TargetObjectGeneration.Name}()")};"); 
+                        sb.AppendLine($"public {loqui.Interface(getter: true, internalInterface: true)}{(typeGen.Nullable ? "?" : null)} {typeGen.Name} => {structDataAccessor}.Length > {passedLengthAccessor} ? {this.Module.BinaryOverlayClassName(loqui)}.{loqui.TargetObjectGeneration.Name}Factory({structDataAccessor}{(passedLengthAccessor == null ? null : $".Slice({passedLengthAccessor})")}{finalPosParam}, _package, {recConverter}) : {(typeGen.Nullable ? "null" : (loqui as MutagenLoquiType)?.DefaultObject ?? $"new {loqui.TargetObjectGeneration.Name}()")};"); 
                     }
                     else
                     {
@@ -561,7 +561,7 @@ public class LoquiBinaryTranslationGeneration : BinaryTranslationGeneration
         if (loqui.Singleton
             || isRequiredRecord)
         {
-            sb.AppendLine($"public {loqui.Interface(getter: true, internalInterface: true)} {typeGen.Name} => _{typeGen.Name} ?? new {loqui.DirectTypeName}({(loqui.ThisConstruction ? "this" : null)});");
+            sb.AppendLine($"public {loqui.Interface(getter: true, internalInterface: true)} {typeGen.Name} => _{typeGen.Name} ?? {(loqui as MutagenLoquiType)?.DefaultObject ?? $"new {loqui.DirectTypeName}({(loqui.ThisConstruction ? "this" : null)})"};");
         }
     }
 

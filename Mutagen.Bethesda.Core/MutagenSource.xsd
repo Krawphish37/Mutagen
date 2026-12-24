@@ -233,6 +233,24 @@
               </xs:documentation>
             </xs:annotation>
           </xs:attribute>
+          <xs:attribute name="opensNextBreak" type="xs:boolean" default="false" >
+            <xs:annotation>
+              <xs:documentation>
+                For a binary="Custom" field of a data subrecord in front of a Break, whose place an older form that ends at
+                the Break gives to something else: a value there takes the mark of that Break away, so that today's form is
+                written.
+              </xs:documentation>
+            </xs:annotation>
+          </xs:attribute>
+          <xs:attribute name="valueWhenCutOff" type="xs:string" >
+            <xs:annotation>
+              <xs:documentation>
+                For a plain value behind a Break of a data subrecord (C#): what the game has for it when the file's subrecord
+                ends in front of it. Only needed where that isn't what a new record starts with (default), which both readers
+                give otherwise.
+              </xs:documentation>
+            </xs:annotation>
+          </xs:attribute>
           <xs:attribute name="fills" type="xs:string" >
             <xs:annotation>
               <xs:documentation>

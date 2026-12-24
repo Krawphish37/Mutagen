@@ -12,10 +12,16 @@ public class MutagenLoquiType : LoquiType
 {
     private ObjectType _interfObjectType;
     public bool RequireInterfaceObject = true;
+    /// <summary>
+    /// The object a new one of the class that holds this field starts with, and what both readers give when the file's data
+    /// ends in front of it, where that isn't a blank one: an expression that makes one, from the xml attribute default
+    /// </summary>
+    public string? DefaultObject { get; private set; }
 
     public override async Task Load(XElement node, bool requireName = true)
     {
         await base.Load(node, requireName);
+        DefaultObject = node.GetAttribute("default");
         if (this.RefType == LoquiRefType.Interface)
         {
             if (!node.TryGetAttribute<ObjectType>(Mutagen.Bethesda.Generation.Constants.ObjectType, out _interfObjectType)
@@ -88,6 +94,39 @@ public class MutagenLoquiType : LoquiType
         }
     }
  
+    public override async Task GenerateForClass(StructuredStringBuilder sb)
+    {
+        if (DefaultObject == null)
+        {
+            await base.GenerateForClass(sb);
+            return;
+        }
+        if (this.Nullable || this.Singleton || this.RefType != LoquiRefType.Direct)
+        {
+            throw new ArgumentException($"{this.ObjectGen.Name}.{this.Name}: only an object that is always there can have a default");
+        }
+        // Loqui always starts the property with a blank object
+        var property = new StructuredStringBuilder();
+        await base.GenerateForClass(property);
+        var blank = $"= new {this.DirectTypeName}();";
+        var lines = property.ToString().Split(new[] { "\r\n", "\n" }, StringSplitOptions.RemoveEmptyEntries);
+        if (lines.Count(l => l.EndsWith(blank)) != 1) throw new NotImplementedException($"{this.ObjectGen.Name}.{this.Name}: no place for its default");
+        foreach (var line in lines)
+        {
+            sb.AppendLine(line.EndsWith(blank) ? $"{line.Substring(0, line.Length - blank.Length)}= {DefaultObject};" : line);
+        }
+    }
+
+    public override void GenerateClear(StructuredStringBuilder sb, Accessor accessorPrefix)
+    {
+        if (DefaultObject == null)
+        {
+            base.GenerateClear(sb, accessorPrefix);
+            return;
+        }
+        sb.AppendLine($"{accessorPrefix} = {DefaultObject};");
+    }
+
     public override string GetDefault(bool getter) 
     { 
         if (this.Nullable) 

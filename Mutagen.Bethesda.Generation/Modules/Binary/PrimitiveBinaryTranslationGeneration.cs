@@ -96,7 +96,7 @@ public class PrimitiveBinaryTranslationGeneration<T> : BinaryTranslationGenerati
                 }
             }
         }
-        else if (typeGen.GetFieldData().Length > 1)
+        else if (typeGen.GetFieldData().Length > 1 && typeGen.GetFieldData().Length != _expectedLength)
         {
             sb.AppendLine($"{writerAccessor}.Write({itemAccessor}, length: {typeGen.GetFieldData().Length});");
         }
@@ -311,7 +311,7 @@ public class PrimitiveBinaryTranslationGeneration<T> : BinaryTranslationGenerati
             else
             {
                 DataBinaryTranslationGeneration.GenerateWrapperExtraMembers(sb, dataType, objGen, typeGen, passedLengthAccessor, expectedLength: expectedLen);
-                sb.AppendLine($"public {typeGen.TypeName(getter: true)} {typeGen.Name} => _{typeGen.Name}_IsSet ? {GenerateForTypicalWrapper(objGen, typeGen, $"{recordDataAccessor}.Slice(_{typeGen.Name}Location{(expectedLen.HasValue ? $", {expectedLen.Value}" : null)})", "_package")} : {typeGen.ValueWhenAbsent()};");
+                sb.AppendLine($"public {typeGen.TypeName(getter: true)} {typeGen.Name} => _{typeGen.Name}_IsSet ? {GenerateForTypicalWrapper(objGen, typeGen, $"{recordDataAccessor}.Slice(_{typeGen.Name}Location{(expectedLen.HasValue ? $", {expectedLen.Value}" : null)})", "_package")} : {typeGen.ValueWhenAbsent(dataType)};");
             }
         }
     }
