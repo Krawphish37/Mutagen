@@ -7,6 +7,9 @@ public partial class PlacedPrimitive
         None,
         Box,
         Sphere,
-        PortalBox,
+        /// <summary>
+        /// A flat rectangle, X by Z. Y says nothing: as stored it is 0 or 1 in all 10,880 of Skyrim, Fallout 3 and New Vegas
+        /// </summary>
+        Plane,
     }
 }
