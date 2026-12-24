@@ -17,9 +17,11 @@
   </Object>
   <Object name="IdleAnimationData" objType="Subrecord" recordType="DATA">
     <Fields>
-      <Enum name="AnimationGroupSection" enumName="IdleAnimation.AnimationGroupSection" binary="NoGeneration" />
+      <!-- A new idle starts as the games' own, a special idle that has a file: 2,532 of the 3,542 idles are such ones. Without
+           these two it was an idle of section 0 that needs no file, as 3 are -->
+      <Enum name="AnimationGroupSection" enumName="IdleAnimation.AnimationGroupSection" binary="NoGeneration" default="IdleAnimation.AnimationGroupSection.SpecialIdle" />
       <Bool name="LooseIdle" binary="NoGeneration" />
-      <Bool name="MustReturnFile" binary="NoGeneration" />
+      <Bool name="MustReturnFile" binary="NoGeneration" default="true" />
       <CustomLogic name="GroupSectionParser" byteLength="1" />
       <UInt8 name="LoopingMin" />
       <UInt8 name="LoopingMax" />

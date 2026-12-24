@@ -27,7 +27,9 @@
   </Object>
   <Object name="TerminalMenuItem" objType="Subrecord">
     <Fields>
-      <String name="ItemText" recordType="ITXT" />
+      <!-- Begins the item: without it the games give the rest to the item before, or to none. So it is there without a text as
+           well, as in all 1,775 items of Fallout 3's own plugins -->
+      <String name="ItemText" recordType="ITXT" writeIfNull="true" />
       <String name="ResultText" recordType="RNAM" />
       <Enum name="MenuItemFlags" recordType="ANAM" enumName="TerminalMenuItem.MenuItemFlag" byteLength="1" nullable="False" />
       <FormLink name="DisplayNote" recordType="INAM" refName="Note" />
