@@ -109,7 +109,8 @@
       <Where>Enum</Where>
     </Generic>
     <Fields>
-      <String name="Text" recordType="WNAM" translated="Normal" />
+      <!-- WNAM is what begins a rule in Fallout 4's code, and every installed rule here has one -->
+      <String name="Text" recordType="WNAM" translated="Normal" writeIfNull="true" />
       <List name="Keywords" counterRecType="KSIZ" recordType="KWDA">
         <FormLink refName="Keyword" />
       </List>
