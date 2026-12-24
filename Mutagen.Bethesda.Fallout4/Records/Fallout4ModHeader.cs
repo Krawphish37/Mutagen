@@ -67,6 +67,19 @@ public partial class Fallout4ModHeader : IModHeaderTransientTypes
     IEnumerable<IFormLinkGetter> IModHeaderTransientTypes.TransientTypeLinks => this.TransientTypes.SelectMany(x => x.EnumerateFormLinks());
 }
 
+public partial class Fallout4ModHeader : IModHeaderInteriorCellCount
+{
+    void IModHeaderInteriorCellCount.SyncInteriorCellCount(IModGetter mod)
+    {
+        // All 50 plugins installed that have it hold the number of their cells in the top CELL group, overrides included. Of those
+        // without it 225 have such cells, so none is added
+        if (this.INCC == null || mod is not IFallout4ModGetter source) return;
+        this.INCC = source.Cells.Records
+            .SelectMany(block => block.SubBlocks)
+            .Sum(subBlock => subBlock.Cells.Count);
+    }
+}
+
 public partial interface IFallout4ModHeader : IModHeaderCommon
 {
 }

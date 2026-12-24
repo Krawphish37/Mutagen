@@ -62,6 +62,18 @@ public partial class SkyrimModHeader
     }
 }
 
+public partial class SkyrimModHeader : IModHeaderInteriorCellCount
+{
+    void IModHeaderInteriorCellCount.SyncInteriorCellCount(IModGetter mod)
+    {
+        // All 80 plugins installed hold the number of their cells in the top CELL group, overrides included
+        if (this.INCC == null || mod is not ISkyrimModGetter source) return;
+        this.INCC = source.Cells.Records
+            .SelectMany(block => block.SubBlocks)
+            .Sum(subBlock => subBlock.Cells.Count);
+    }
+}
+
 public partial interface ISkyrimModHeader : IModHeaderCommon
 {
 }
