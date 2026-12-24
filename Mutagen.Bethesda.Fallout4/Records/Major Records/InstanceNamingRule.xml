@@ -13,7 +13,8 @@
   </Object>
   <Object name="InstanceNamingRule" objType="Subrecord">
     <Fields>
-      <String name="Name" recordType="WNAM" translated="Normal" />
+      <!-- WNAM is what begins a rule: without it the game puts the rest into the rule before -->
+      <String name="Name" recordType="WNAM" translated="Normal" writeIfNull="true" />
       <List name="Keywords" counterRecType="KSIZ" recordType="KWDA">
         <FormLink refName="Keyword" />
       </List>
