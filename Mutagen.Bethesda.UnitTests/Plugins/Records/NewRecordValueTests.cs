@@ -52,6 +52,81 @@ public class NewRecordValueTests
     }
 
     [Fact]
+    public void Fallout4_NewWeather_HasAWhiteWaterMultiplier()
+    {
+        var weather = new FO4.Weather(new FormKey(TestConstants.PluginModKey, 0x800), FO4.Fallout4Release.Fallout4);
+        new[] { weather.WaterMultiplierColor.Day, weather.WaterMultiplierColor.LateSunset }.ShouldAllBe(c => c.R == 255 && c.G == 255 && c.B == 255);
+        weather.MoonGlareColor.Day.R.ShouldBe((byte)0);
+        weather.NAM0DataTypeState = FO4.Weather.NAM0DataType.Break0 | FO4.Weather.NAM0DataType.Break1;
+        weather.NAM0DataTypeState.HasFlag(FO4.Weather.NAM0DataType.Break0).ShouldBeTrue();
+        weather.WaterMultiplierColor.Day = System.Drawing.Color.Black;
+        weather.NAM0DataTypeState.HasFlag(FO4.Weather.NAM0DataType.Break0).ShouldBeFalse();
+    }
+
+    [Fact]
+    public void Fallout4_SoundDescriptorWithoutData_IsAStandardOne()
+    {
+        var mod = new FO4.Fallout4Mod(TestConstants.PluginModKey, FO4.Fallout4Release.Fallout4);
+        mod.SoundDescriptors.AddNew();
+        Count(mod, "BNAM", 0, 0, 128, 0, 0, 0).ShouldBe(1);
+    }
+
+    [Fact]
+    public void Starfield_DefaultOfItsOwn_GetsTheBitThatMakesItCount()
+    {
+        var mod = new SF.StarfieldMod(StarfieldKey, SF.StarfieldRelease.Starfield);
+        var value = mod.ActorValueInformation.AddNew();
+        value.DefaultValue = 100;
+        Count(mod, "AVFL", 0, 0x20, 0, 0).ShouldBe(0);
+        value.DefaultValue = 50;
+        Count(mod, "AVFL", 0, 0x20, 0, 0).ShouldBe(1);
+        // The game asks this one first
+        value.Flags = SF.ActorValueInformation.Flag.DefaultToZero;
+        Count(mod, "AVFL", 0, 4, 0, 0).ShouldBe(1);
+    }
+
+    [Fact]
+    public void Starfield_PlacedLockWithALevel_IsLocked()
+    {
+        var mod = new SF.StarfieldMod(StarfieldKey, SF.StarfieldRelease.Starfield);
+        var placed = new SF.PlacedObject(mod) { Lock = new SF.LockData { Level = SF.LockLevel.Expert } };
+        var cell = new SF.Cell(mod) { Flags = SF.Cell.Flag.IsInteriorCell };
+        cell.Temporary.Add(placed);
+        SF.CellGroupExt.AddInteriorCell(mod.Cells, cell);
+        Count(mod, "XLOC", 75, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0).ShouldBe(1);
+        placed.Lock.Level = SF.LockLevel.None;
+        Count(mod, "XLOC", new byte[16]).ShouldBe(1);
+    }
+
+    [Fact]
+    public void Clear_GivesBackWhatTheConstructorSets()
+    {
+        var curve = new FO3.SoundDataExtended();
+        curve.AttenuationCurve[0] = 7;
+        ((IClearable)curve).Clear();
+        curve.AttenuationCurve.ShouldBe(new short[] { 100, 50, 20, 5, 0 });
+
+        var fallout4 = new FO4.FurnitureMarkerParameters { EntryTypes = default };
+        ((IClearable)fallout4).Clear();
+        fallout4.Equals(new FO4.FurnitureMarkerParameters()).ShouldBeTrue();
+
+        var starfield = new SF.FurnitureMarkerParameters { ExitTypes = default };
+        ((IClearable)starfield).Clear();
+        starfield.Equals(new SF.FurnitureMarkerParameters()).ShouldBeTrue();
+
+        var race = new FO4.Race(new FormKey(TestConstants.PluginModKey, 0x800), FO4.Fallout4Release.Fallout4);
+        ((IClearable)race).Clear();
+        race.Height.Male.ShouldBe(1);
+        race.BipedObjects.Count.ShouldBe(32);
+
+        // Another object's start values aren't the same ones
+        var other = new FO3.SoundDataExtended();
+        ((IClearable)other).Clear();
+        curve.AttenuationCurve[1] = 9;
+        other.AttenuationCurve[1].ShouldBe((short)50);
+    }
+
+    [Fact]
     public void Starfield_NextDataInputIndex_IsWorkedOutWhenNotSet()
     {
         var mod = new SF.StarfieldMod(StarfieldKey, SF.StarfieldRelease.Starfield);

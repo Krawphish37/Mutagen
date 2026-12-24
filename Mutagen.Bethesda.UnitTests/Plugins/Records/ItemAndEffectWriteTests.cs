@@ -41,16 +41,32 @@ public class ItemAndEffectWriteTests
     public void EffectWithoutData_HasBlankNumbers()
     {
         var skyrim = new Sk.SkyrimMod(TestConstants.PluginModKey, Sk.SkyrimRelease.SkyrimSE);
-        skyrim.Spells.AddNew().Effects.Add(new Sk.Effect());
+        skyrim.Spells.AddNew().Effects.Add(new Sk.Effect { BaseEffect = { FormKey = new FormKey(TestConstants.PluginModKey, 0x900) } });
         Count(skyrim, "EFIT", new byte[12]).ShouldBe(1);
 
         var fallout4 = new F4.Fallout4Mod(TestConstants.PluginModKey, F4.Fallout4Release.Fallout4);
-        fallout4.Spells.AddNew().Effects.Add(new F4.Effect());
+        fallout4.Spells.AddNew().Effects.Add(new F4.Effect { BaseEffect = { FormKey = new FormKey(TestConstants.PluginModKey, 0x900) } });
         Count(fallout4, "EFIT", new byte[12]).ShouldBe(1);
 
         var starfield = new Sf.StarfieldMod(TestConstants.PluginModKey, Sf.StarfieldRelease.Starfield);
-        starfield.Spells.AddNew().Effects.Add(new Sf.Effect());
+        starfield.Spells.AddNew().Effects.Add(new Sf.Effect { BaseEffect = { FormKey = new FormKey(TestConstants.PluginModKey, 0x900) } });
         Count(starfield, "EFIT", new byte[12]).ShouldBe(1);
+    }
+
+    [Fact]
+    public void EffectWithNothingSet_WritesNothing()
+    {
+        var skyrim = new Sk.SkyrimMod(TestConstants.PluginModKey, Sk.SkyrimRelease.SkyrimSE);
+        skyrim.Spells.AddNew().Effects.Add(new Sk.Effect());
+        Count(skyrim, "EFIT", new byte[12]).ShouldBe(0);
+
+        var fallout4 = new F4.Fallout4Mod(TestConstants.PluginModKey, F4.Fallout4Release.Fallout4);
+        fallout4.Spells.AddNew().Effects.Add(new F4.Effect());
+        Count(fallout4, "EFIT", new byte[12]).ShouldBe(0);
+
+        var starfield = new Sf.StarfieldMod(TestConstants.PluginModKey, Sf.StarfieldRelease.Starfield);
+        starfield.Spells.AddNew().Effects.Add(new Sf.Effect());
+        Count(starfield, "EFIT", new byte[12]).ShouldBe(0);
     }
 
     [Fact]
