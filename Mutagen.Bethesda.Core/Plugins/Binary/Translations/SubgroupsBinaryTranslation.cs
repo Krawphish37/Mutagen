@@ -1,4 +1,5 @@
 ﻿using System.Buffers.Binary;
+using System.Collections.Concurrent;
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
 using Loqui.Internal;
@@ -78,14 +79,26 @@ internal static class OrphanedSubgroupStandIns
     // Every record written or looked up is asked, and hardly any plugin has one
     private static volatile bool _any;
 
-    /// <summary>Whether any record was made a stand-in at all, for a caller that has to look the record up to ask about it</summary>
-    public static bool Any => _any;
+    // The FormKeys stand-ins have or had. Nearly every Fallout 4 load order has a plugin with some (DLCRobot.esm)
+    private static readonly ConcurrentDictionary<FormKey, byte> FormKeys = new();
 
-    public static void Mark(object record, GameRelease release)
+    /// <summary>
+    /// Whether a record under the FormKey was ever made a stand-in, for a caller that has to look the record up to ask about it
+    /// </summary>
+    public static bool MayBe(FormKey formKey) => _any && FormKeys.ContainsKey(formKey);
+
+    public static void Mark(IMajorRecordGetter record, GameRelease release)
     {
         StandIns.AddOrUpdate(record, new StandIn(release));
+        FormKeys.TryAdd(record.FormKey, 0);
         PresentFields.RememberNothingHeld(record);
         _any = true;
+    }
+
+    /// <summary>A record has another FormKey now</summary>
+    public static void Renumbered(IMajorRecordGetter record)
+    {
+        if (IsStandIn(record)) FormKeys.TryAdd(record.FormKey, 0);
     }
 
     /// <summary>A record was copied onto another. Some of its fields only change nothing about what the other is</summary>

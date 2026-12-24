@@ -92,8 +92,10 @@ public partial class MajorRecord : IFormLinkContainer
     {
         var renumbered = AssignedFormKeys.NoteSet(this, _formKey, value);
         _formKey = value;
+        if (!renumbered) return;
         // Again: another thread may have gone through the mod in between and seen the old one
-        if (renumbered) AssignedFormKeys.Note(value, renumbered);
+        AssignedFormKeys.Note(value, renumbered);
+        OrphanedSubgroupStandIns.Renumbered(this);
     }
     #endregion
 

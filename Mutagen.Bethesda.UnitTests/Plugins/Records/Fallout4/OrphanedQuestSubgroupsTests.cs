@@ -1,6 +1,8 @@
 using System.Buffers.Binary;
 using Mutagen.Bethesda.Fallout4;
 using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Cache;
+using Mutagen.Bethesda.Plugins.Records;
 using Shouldly;
 using Xunit;
 using TempFile = Noggog.IO.TempFile;
@@ -37,6 +39,31 @@ public class OrphanedQuestSubgroupsTests
         var quest = mod.Quests.Records.ShouldHaveSingleItem();
         quest.FormKey.ShouldBe(questKey);
         quest.DialogTopics.ShouldHaveSingleItem().FormKey.ShouldBe(topicKey);
+    }
+
+    // The rebuilt quest is no answer where another mod holds the quest itself, also once it has got another FormKey
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void IdentifierLookUpPassesOverRebuiltQuest(bool renumbered)
+    {
+        using var tmp = new TempFile(extraDirectoryPaths: TestPathing.TempFolderPath, suffix: ".esp");
+        var mod = Fallout4Mod.CreateFromBinary(WriteModWithOrphanedQuestSubgroup(tmp, out var questKey, out _), Fallout4Release.Fallout4);
+        if (renumbered)
+        {
+            var rebuilt = mod.Quests.Records.ShouldHaveSingleItem();
+            mod.Quests.Remove(questKey);
+            questKey = new FormKey(questKey.ModKey, questKey.ID + 0x100);
+            ((IMajorRecordInternal)rebuilt).FormKey = questKey;
+            mod.Quests.Add(rebuilt);
+        }
+        var below = new Fallout4Mod(ModKey.FromNameAndExtension("Below.esp"), Fallout4Release.Fallout4);
+        below.Quests.Add(new Quest(questKey, Fallout4Release.Fallout4) { EditorID = "Real" });
+
+        var cache = new IFallout4ModGetter[] { below }.ToMutableLinkCache<IFallout4Mod, IFallout4ModGetter>(mod);
+
+        cache.TryResolveIdentifier(questKey, typeof(IQuestGetter), out var editorId).ShouldBeTrue();
+        editorId.ShouldBe("Real");
     }
 
     private static ModPath WriteModWithOrphanedQuestSubgroup(TempFile tmp, out FormKey questKey, out FormKey topicKey)
