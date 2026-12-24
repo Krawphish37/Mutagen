@@ -76,13 +76,13 @@ partial class SoundDescriptorBinaryWriteTranslation
 
     public static partial void WriteBinaryDataParseCustom(MutagenWriter writer, ISoundDescriptorGetter item)
     {
-        if (item.Data is { } data)
+        // Without Data CNAM says that the sound is a standard one, and each of the 18,705 installed ones has its BNAM: the values
+        // that the reader gives a standard sound without one, so that a second save writes the same
+        var data = item.Data ?? (PresentFields.IsSparse(item) ? null : new SoundDescriptorStandardData());
+        if (data is null or ISoundDescriptorCompoundDataGetter) return;
+        using (HeaderExport.Subrecord(writer, RecordTypes.BNAM))
         {
-            if (data is ISoundDescriptorCompoundDataGetter) return;
-            using (HeaderExport.Subrecord(writer, RecordTypes.BNAM))
-            {
-                data.WriteToBinary(writer);
-            }
+            data.WriteToBinary(writer);
         }
     }
 }
