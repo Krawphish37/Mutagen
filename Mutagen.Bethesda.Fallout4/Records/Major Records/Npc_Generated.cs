@@ -9176,7 +9176,7 @@ namespace Mutagen.Bethesda.Fallout4
                 header: translationParams.ConvertToCustom(RecordTypes.NAM8));
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<INpcSoundGetter>.Instance.WriteWithCounter(
                 writer: writer,
-                items: item.Sounds,
+                items: item.Sounds.NoneIfEmpty(),
                 counterType: RecordTypes.CS2H,
                 counterLength: 4,
                 endMarker: RecordTypes.CS2E,

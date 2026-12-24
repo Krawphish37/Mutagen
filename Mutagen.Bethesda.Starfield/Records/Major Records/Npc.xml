@@ -111,7 +111,9 @@
       <Float name="HeightMin" recordType="NAM6" nullable="False" />
       <Float name="HeightMax" recordType="NAM4" nullable="False" />
       <RefDirect name="Weight" refName="NpcWeight" />
-      <RefList name="Sounds" counterRecType="CS3H" counterLength="4" endMarker="CS3E" refName="NpcSound" />
+      <!-- The game reads on until CS3E, so a count of 0 without it loses the rest of the record. None of the 1,046 installed blocks has one: an
+           actor with sounds of its own (the flag 0x100) that are none has nothing of the block, as 188 do (000007:SFBGS003.esm) -->
+      <RefList name="Sounds" counterRecType="CS3H" counterLength="4" endMarker="CS3E" refName="NpcSound" nothingIfEmpty="true" />
       <FormLink name="InheritsSoundsFrom" recordType="CSCR" refName="Npc" />
       <FormLink name="CompanionInfoQuest" refName="Quest" recordType="QSTA" />
       <FormLink name="CompanionInfoDialogue" refName="DialogBranch" recordType="BNAM" />

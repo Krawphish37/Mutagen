@@ -113,7 +113,9 @@
       <Float name="HeightMax" recordType="NAM4" nullable="False" />
       <RefDirect name="Weight" refName="NpcWeight" />
       <Enum name="SoundLevel" recordType="NAM8" nullable="False" enumName="SoundLevel" />
-      <RefList name="Sounds" counterRecType="CS2H" counterLength="4" endMarker="CS2E" refName="NpcSound" />
+      <!-- An actor with sounds of its own (the flag 0x100) that are none has nothing of the block in the files: 0FF991:Fallout4.esm (MQ101Vertibird).
+           None of the 132 installed blocks has a count of 0, and behind one without CS2E the game doesn't find CS2F -->
+      <RefList name="Sounds" counterRecType="CS2H" counterLength="4" endMarker="CS2E" refName="NpcSound" nothingIfEmpty="true" />
       <ByteArray name="SoundsFinalize" recordType="CS2F" />
       <FormLink name="InheritsSoundsFrom" recordType="CSCR" refName="Npc" />
       <FormLink name="PowerArmorStand" recordType="PFRN" refName="Furniture" />

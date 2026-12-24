@@ -9843,7 +9843,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<INpcSoundGetter>.Instance.WriteWithCounter(
                 writer: writer,
-                items: item.Sounds,
+                items: item.Sounds.NoneIfEmpty(),
                 counterType: RecordTypes.CS3H,
                 counterLength: 4,
                 endMarker: RecordTypes.CS3E,
