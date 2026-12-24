@@ -76,6 +76,28 @@ public class StringsWriterTests
         InFile(Language.German).ShouldBe("1:Schwert 2:Axe 3:Hammer");
     }
 
+    /// <summary>English files are in Windows-1252, which has no Cyrillic letters: no entry there instead of question marks</summary>
+    [Theory]
+    [MutagenAutoData]
+    public void LeavesOutALanguageWhoseEncodingHoldsNoneOfTheStrings(StringsWriter sut)
+    {
+        const string russian = "\u041C\u0435\u0447";
+        sut.Register(new TranslatedString(Language.English, "Axe"), StringsSource.Normal);
+        sut.Register(new TranslatedString(Language.Russian, russian), StringsSource.Normal);
+        sut.Register(
+            new TranslatedString(
+                Language.Russian,
+                new KeyValuePair<Language, string>(Language.Russian, russian),
+                new KeyValuePair<Language, string>(Language.Polish, "Miecz")),
+            StringsSource.Normal);
+        sut.Dispose();
+
+        string InFile(Language language) => string.Join(" ", GetStringOverlay(sut, language, StringsSource.Normal).Select(x => $"{x.Key}:{x.Value}"));
+        InFile(Language.English).ShouldBe("1:Axe 3:Miecz");
+        InFile(Language.Russian).ShouldBe($"1:Axe 2:{russian} 3:{russian}");
+        InFile(Language.Polish).ShouldBe($"1:Axe 2:{russian} 3:Miecz");
+    }
+
     public void AssertStringInFile(
         StringsWriter sut,
         Language lang, 

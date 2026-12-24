@@ -153,7 +153,7 @@ await mod.BeginWrite
 ```
 
 #### Strings That Lack a Language
-The game looks for a string in the files of its own language only, and shows "LOOKUP FAILED!" if the ID isn't there. So a string that lacks one of the mod's languages is written into that language's files too: in its own default language, else in English, else in any language it has.
+The game looks for a string in the files of its own language only, and shows "LOOKUP FAILED!" if the ID isn't there. So a string that lacks one of the mod's languages is written into that language's files too: in its own default language, else in English, else in any language it has, the first of these that the file's encoding can hold. If it can hold none of them, the string stays without that language: a name that has only Russian isn't written into the English files, which are in Windows-1252.
 
 ```csharp
 // In a mod whose other strings have English, French and German

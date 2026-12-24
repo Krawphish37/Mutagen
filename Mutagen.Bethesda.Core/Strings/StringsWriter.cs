@@ -12,8 +12,9 @@ namespace Mutagen.Bethesda.Strings;
 
 /// <summary>
 /// Class for compiling strings of various languages, and exporting them to a .strings file.<br/>
-/// A mod's text that lacks a language another text of the mod has is written there in its own language, then in English, then in any:
-/// the game looks in the files of its own language alone, and shows "LOOKUP FAILED!" for an ID it doesn't find there.<br/>
+/// A mod's text that lacks a language another text of the mod has is written there in its own language, then in English, then in any, the
+/// first that the language's encoding holds: the game looks in the files of its own language alone, and shows "LOOKUP FAILED!" for an ID
+/// it doesn't find there.<br/>
 /// When the save of a mod that uses it fails, its texts are taken back. Disposing it then writes those of earlier saves that ended
 /// well, and nothing when there was none: the strings files on disk still belong to the plugin on disk.
 /// </summary>
@@ -274,16 +275,16 @@ public sealed class StringsWriter : IDisposable
     }
 
     // The string to write for a text that lacks a language of the mod: its own language's, then English, then any. The first that the
-    // language's encoding holds whole, if there is one
+    // language's encoding holds whole. Where it holds none the text stays without the language, as in official: a Russian name in the
+    // English file of Fallout 4 would be question marks, which neither the refusal nor the report sees, as they look at the text's own languages
     private string? ForMissing(Entry entry, Language language, IMutagenEncoding encoding)
     {
         if (!FillsLanguages || entry.Own is not { } own || (entry.Missing?.Contains(language) ?? false)) return null;
-        var strings = entry.Strings
+        return entry.Strings
             .OrderBy(x => x.Key == own ? 0 : x.Key == Language.English ? 1 : 2)
             .ThenBy(x => x.Key)
             .Select(x => x.Value)
-            .ToArray();
-        return strings.FirstOrDefault(x => TextWriteContext.CanHold(encoding, x)) ?? strings[0];
+            .FirstOrDefault(x => TextWriteContext.CanHold(encoding, x));
     }
 
     private void WriteStrings(List<Entry> strs, StringsSource source, IReadOnlyCollection<Language> requiredLanguages)
