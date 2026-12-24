@@ -13,7 +13,8 @@
           <RefDirect name="Level" refName="ANpcLevel" binary="Custom" generateClassMembers="false" byteLength="2" />
           <Int16 name="CalcMinLevel" />
           <Int16 name="CalcMaxLevel" />
-          <Int16 name="DispositionBase" />
+          <!-- The game starts a new one with these values; hardly any installed record holds 0 in one of them -->
+          <Int16 name="DispositionBase" default="35" />
           <Enum name="UseTemplateActors" enumName="Npc.TemplateActorType" byteLength="2" />
           <Int16 name="BleedoutOverride" />
           <Int16 name="Unknown" />
@@ -56,7 +57,7 @@
         <Fields>
           <Enum name="Aggression" enumName="Npc.AggressionType" byteLength="1" />
           <Enum name="Confidence" enumName="Npc.ConfidenceType" byteLength="1" />
-          <UInt8 name="EnergyLevel" />
+          <UInt8 name="EnergyLevel" default="50" />
           <Enum name="Responsibility" enumName="Npc.ResponsibilityType" byteLength="1" />
           <Enum name="Mood" enumName="Npc.MoodType" byteLength="1" />
           <Enum name="Assistance" enumName="Npc.AssistanceType" byteLength="1" />
@@ -108,11 +109,11 @@
       <FormLink name="CombatStyle" refName="CombatStyle" recordType="ZNAM" />
       <FormLink name="GiftFilter" refName="FormList" recordType="GNAM" />
       <ByteArray name="NAM5" recordType="NAM5" />
-      <Float name="HeightMin" recordType="NAM6" nullable="False" />
+      <Float name="HeightMin" recordType="NAM6" nullable="False" default="1" />
       <Float name="NAM7" recordType="NAM7" />
-      <Float name="HeightMax" recordType="NAM4" nullable="False" />
+      <Float name="HeightMax" recordType="NAM4" nullable="False" default="1" />
       <RefDirect name="Weight" refName="NpcWeight" />
-      <Enum name="SoundLevel" recordType="NAM8" nullable="False" enumName="SoundLevel" />
+      <Enum name="SoundLevel" recordType="NAM8" nullable="False" enumName="SoundLevel" default="SoundLevel.Normal" />
       <!-- An actor with sounds of its own (the flag 0x100) that are none has nothing of the block in the files: 0FF991:Fallout4.esm (MQ101Vertibird).
            None of the 132 installed blocks has a count of 0, and behind one without CS2E the game doesn't find CS2F -->
       <RefList name="Sounds" counterRecType="CS2H" counterLength="4" endMarker="CS2E" refName="NpcSound" nothingIfEmpty="true" />
@@ -156,7 +157,7 @@
   <Object name="ANpcLevel" abstract="true" objType="Subrecord" />
   <Object name="NpcLevel" baseClass="ANpcLevel" objType="Subrecord">
     <Fields>
-      <Int16 name="Level" />
+      <Int16 name="Level" default="1" />
     </Fields>
   </Object>
   <Object name="PcLevelMult" baseClass="ANpcLevel" objType="Subrecord">

@@ -13,13 +13,15 @@
       <String name="VatsTarget" recordType="BPNT" nullable="False" />
       <Data recordType="BPND">
         <Fields>
-          <Float name="DamageMult" />
+          <!-- The game starts a new part with these values. None of the 978 installed parts holds a damage of 0; 5 of the 108 with debris a
+               scale of 0 for it -->
+          <Float name="DamageMult" default="1" />
           <FormLink name="ExplodableDebris" refName="Debris" />
           <FormLink name="ExplodableExplosion" refName="Explosion" />
-          <Float name="ExplodableDebrisScale" />
+          <Float name="ExplodableDebrisScale" default="1" />
           <FormLink name="SeverableDebris" refName="Debris" />
           <FormLink name="SeverableExplosion" refName="Explosion" />
-          <Float name="SeverableDebrisScale" />
+          <Float name="SeverableDebrisScale" default="1" />
           <Float name="CutMin" />
           <Float name="CutMax" />
           <Float name="CutRadius" />
@@ -28,7 +30,7 @@
           <Float name="CutTesselation" />
           <FormLink name="SeverableImpactData" refName="ImpactDataSet" />
           <FormLink name="ExplodableImpactData" refName="ImpactDataSet" />
-          <Float name="ExplodableLimbReplacementScale" />
+          <Float name="ExplodableLimbReplacementScale" default="1" />
           <Enum name="Flags" enumName="BodyPart.Flag" byteLength="1" />
           <Enum name="Type" enumName="BodyPart.PartType" byteLength="1" />
           <UInt8 name="HealthPercent" />
@@ -45,7 +47,7 @@
           <FormLink name="OnCrippleDebris" refName="Debris" />
           <FormLink name="OnCrippleExplosion" refName="Explosion" />
           <FormLink name="OnCrippleImpactData" refName="ImpactDataSet" />
-          <Float name="OnCrippleDebrisScale" />
+          <Float name="OnCrippleDebrisScale" default="1" />
           <UInt8 name="OnCrippleDebrisCount" />
           <UInt8 name="OnCrippleDecalCount" />
         </Fields>

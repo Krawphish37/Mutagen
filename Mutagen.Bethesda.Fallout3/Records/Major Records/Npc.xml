@@ -35,14 +35,16 @@
       </List>
       <FormLink name="Class" recordType="CNAM" refName="Class" nullable="False" />
       <CustomLogic name="DataParse" recordType="DATA" />
-      <Int32 name="BaseHealth" binary="NoGeneration" />
-      <UInt8 name="Strength" binary="NoGeneration" />
-      <UInt8 name="Perception" binary="NoGeneration" />
-      <UInt8 name="Endurance" binary="NoGeneration" />
-      <UInt8 name="Charisma" binary="NoGeneration" />
-      <UInt8 name="Intelligence" binary="NoGeneration" />
-      <UInt8 name="Agility" binary="NoGeneration" />
-      <UInt8 name="Luck" binary="NoGeneration" />
+      <!-- The game starts a new person with these values. A base health of 0 means dead from the start (365 of the 6,958 installed
+           people, corpses), and nobody has an attribute of 0 -->
+      <Int32 name="BaseHealth" binary="NoGeneration" default="50" />
+      <UInt8 name="Strength" binary="NoGeneration" default="5" />
+      <UInt8 name="Perception" binary="NoGeneration" default="5" />
+      <UInt8 name="Endurance" binary="NoGeneration" default="5" />
+      <UInt8 name="Charisma" binary="NoGeneration" default="5" />
+      <UInt8 name="Intelligence" binary="NoGeneration" default="5" />
+      <UInt8 name="Agility" binary="NoGeneration" default="5" />
+      <UInt8 name="Luck" binary="NoGeneration" default="5" />
       <RefDirect name="PlayerSkills" refName="PlayerSkills" binary="Custom" />
       <List name="HeadParts">
         <FormLink recordType="PNAM" refName="HeadPart" />
@@ -52,7 +54,7 @@
       <FormLink name="Eyes" recordType="ENAM" refName="Eyes" />
       <Color name="HairColor" recordType="HCLR" binaryType="Alpha" nullable="False" />
       <FormLink name="CombatStyle" recordType="ZNAM" refName="CombatStyle" />
-      <Enum name="ImpactMaterialType" recordType="NAM4" enumName="Npc.ImpactMaterial" byteLength="4" nullable="False" />
+      <Enum name="ImpactMaterialType" recordType="NAM4" enumName="Npc.ImpactMaterial" byteLength="4" nullable="False" default="Npc.ImpactMaterial.Organic" />
       <ByteArray name="FaceGenGeometrySymmetric" recordType="FGGS" />
       <ByteArray name="FaceGenGeometryAsymmetric" recordType="FGGA" />
       <ByteArray name="FaceGenTextureSymmetric" recordType="FGTS" />
@@ -71,12 +73,13 @@
       <Enum name="Flags" enumName="Npc.NpcFlag" byteLength="4" />
       <UInt16 name="Fatigue" />
       <UInt16 name="BarterGold" />
-      <UInt16 name="Level" />
+      <!-- The game starts a new one with these values; hardly any installed record holds 0 in one of them -->
+      <UInt16 name="Level" default="1" />
       <UInt16 name="CalcMin" />
       <UInt16 name="CalcMax" />
-      <UInt16 name="SpeedMultiplier" />
+      <UInt16 name="SpeedMultiplier" default="100" />
       <Float name="Karma" />
-      <Int16 name="DispositionBase" />
+      <Int16 name="DispositionBase" default="35" />
       <Enum name="TemplateFlags" enumName="Npc.TemplateFlag" byteLength="2" />
     </Fields>
   </Object>
@@ -84,8 +87,9 @@
     <Fields>
       <Enum name="Aggression" enumName="Aggression" byteLength="1" />
       <Enum name="Confidence" enumName="Confidence" byteLength="1" />
-      <UInt8 name="EnergyLevel" />
-      <UInt8 name="Responsibility" />
+      <!-- The game starts a new one with these values; hardly any installed record holds 0 in one of them -->
+      <UInt8 name="EnergyLevel" default="50" />
+      <UInt8 name="Responsibility" default="50" />
       <Enum name="Mood" enumName="Mood" byteLength="1" />
       <ByteArray name="Unknown" byteLength="3" nullable="False" />
       <Enum name="BuySellServices" enumName="ServiceFlag" byteLength="4" />

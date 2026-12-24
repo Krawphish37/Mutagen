@@ -1,4 +1,5 @@
 using System.Buffers.Binary;
+using System.Drawing;
 using Mutagen.Bethesda.Fallout3.Internals;
 using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
@@ -10,6 +11,12 @@ namespace Mutagen.Bethesda.Fallout3;
 
 public partial class Npc
 {
+    partial void CustomCtor()
+    {
+        // Brown, as the game starts a new person and as 2,252 of the 6,958 installed ones have it
+        HairColor = Color.FromArgb(0, 0x4B, 0x32, 0x19);
+    }
+
     [Flags]
     public enum MajorFlag
     {

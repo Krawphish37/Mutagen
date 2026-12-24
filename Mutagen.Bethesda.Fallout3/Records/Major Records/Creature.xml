@@ -37,14 +37,15 @@
         <String />
       </List>
       <RefDirect name="Data" refName="CreatureData" nullable="False" />
-      <UInt8 name="AttackReach" recordType="RNAM" nullable="False" />
+      <!-- The game starts a new one with these values; hardly any installed record holds 0 in one of them -->
+      <UInt8 name="AttackReach" recordType="RNAM" nullable="False" default="32" />
       <FormLink name="CombatStyle" recordType="ZNAM" refName="CombatStyle" />
       <FormLink name="BodyPartData" recordType="PNAM" refName="BodyPartData" nullable="False" />
       <Float name="TurningSpeed" recordType="TNAM" nullable="False" />
-      <Float name="BaseScale" recordType="BNAM" nullable="False" />
+      <Float name="BaseScale" recordType="BNAM" nullable="False" default="1" />
       <Float name="FootWeight" recordType="WNAM" nullable="False" />
-      <Enum name="ImpactMaterialType" recordType="NAM4" enumName="Creature.ImpactMaterial" byteLength="4" nullable="False" />
-      <Enum name="SoundLevel" recordType="NAM5" enumName="SoundLevel" byteLength="4" nullable="False" />
+      <Enum name="ImpactMaterialType" recordType="NAM4" enumName="Creature.ImpactMaterial" byteLength="4" nullable="False" default="Creature.ImpactMaterial.Organic" />
+      <Enum name="SoundLevel" recordType="NAM5" enumName="SoundLevel" byteLength="4" nullable="False" default="SoundLevel.Normal" />
       <FormLink name="InheritsSoundFrom" recordType="CSCR" refName="Creature" />
       <RefList name="SoundTypes" refName="CreatureSoundType" />
       <FormLink name="ImpactDataset" recordType="CNAM" refName="ImpactDataSet" />
@@ -61,12 +62,13 @@
       <Enum name="Flags" enumName="Creature.CreatureFlag" byteLength="4" />
       <UInt16 name="Fatigue" />
       <UInt16 name="BarterGold" />
-      <UInt16 name="Level" />
+      <!-- The game starts a new one with these values; hardly any installed record holds 0 in one of them -->
+      <UInt16 name="Level" default="1" />
       <UInt16 name="CalcMin" />
       <UInt16 name="CalcMax" />
-      <UInt16 name="SpeedMultiplier" />
+      <UInt16 name="SpeedMultiplier" default="100" />
       <Float name="Karma" />
-      <Int16 name="DispositionBase" />
+      <Int16 name="DispositionBase" default="35" />
       <Enum name="TemplateFlags" enumName="Creature.TemplateFlag" byteLength="2" />
     </Fields>
   </Object>
@@ -74,8 +76,9 @@
     <Fields>
       <Enum name="Aggression" enumName="Aggression" byteLength="1" />
       <Enum name="Confidence" enumName="Confidence" byteLength="1" />
-      <UInt8 name="EnergyLevel" />
-      <UInt8 name="Responsibility" />
+      <!-- The game starts a new one with these values; hardly any installed record holds 0 in one of them -->
+      <UInt8 name="EnergyLevel" default="2" />
+      <UInt8 name="Responsibility" default="50" />
       <Enum name="Mood" enumName="Mood" byteLength="1" />
       <ByteArray name="Unknown" byteLength="3" nullable="False" />
       <Enum name="BuySellServices" enumName="ServiceFlag" byteLength="4" />
@@ -89,18 +92,20 @@
   <Object name="CreatureData" objType="Subrecord" recordType="DATA">
     <Fields>
       <Enum name="Type" enumName="Creature.CreatureType" byteLength="1" />
-      <UInt8 name="CombatSkill" />
-      <UInt8 name="MagicSkill" />
-      <UInt8 name="StealthSkill" />
-      <Int32 name="Health" />
+      <!-- The game starts a new creature with these values. A health of 0 means dead from the start (137 of the 3,144 installed
+           creatures, corpses); none has a skill or an attribute of 0 -->
+      <UInt8 name="CombatSkill" default="50" />
+      <UInt8 name="MagicSkill" default="50" />
+      <UInt8 name="StealthSkill" default="50" />
+      <Int32 name="Health" default="50" />
       <Int16 name="Damage" />
-      <UInt8 name="Strength" />
-      <UInt8 name="Perception" />
-      <UInt8 name="Endurance" />
-      <UInt8 name="Charisma" />
-      <UInt8 name="Intelligence" />
-      <UInt8 name="Agility" />
-      <UInt8 name="Luck" />
+      <UInt8 name="Strength" default="5" />
+      <UInt8 name="Perception" default="5" />
+      <UInt8 name="Endurance" default="5" />
+      <UInt8 name="Charisma" default="5" />
+      <UInt8 name="Intelligence" default="5" />
+      <UInt8 name="Agility" default="5" />
+      <UInt8 name="Luck" default="5" />
     </Fields>
   </Object>
   <Object name="CreatureSoundType" objType="Subrecord">

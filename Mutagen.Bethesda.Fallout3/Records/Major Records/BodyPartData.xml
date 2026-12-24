@@ -16,22 +16,24 @@
       <String name="IkStartNode" recordType="BPNI" nullable="False" />
       <Data recordType="BPND" nullable="False">
         <Fields>
-          <Float name="DamageMult" />
+          <!-- The game starts a new part with these values. Actor value 0 is Aggression, and a hit on the part would lower it; a scale of 0
+               becomes 0.1. Of the 645 installed parts 7 hold a damage of 0, 12 a health of 0, one a scale of 0, none the actor value -->
+          <Float name="DamageMult" default="1" />
           <Enum name="Flags" enumName="BodyPart.Flag" byteLength="1" />
           <Enum name="Type" enumName="BodyPart.PartType" byteLength="1" />
-          <UInt8 name="HealthPercent" />
-          <Enum name="ActorValue" enumName="ActorValue" byteLength="1" />
+          <UInt8 name="HealthPercent" default="100" />
+          <Enum name="ActorValue" enumName="ActorValue" byteLength="1" default="ActorValue.None" />
           <UInt8 name="ToHitChance" />
           <UInt8 name="ExplosionChance" />
           <UInt16 name="DebrisCount" />
           <FormLink name="Debris" refName="Debris" />
           <FormLink name="Explosion" refName="Explosion" />
           <Float name="TrackingMaxAngle" />
-          <Float name="DebrisScale" />
+          <Float name="DebrisScale" default="1" />
           <Int32 name="SeverableDebrisCount" />
           <FormLink name="SeverableDebris" refName="Debris" />
           <FormLink name="SeverableExplosion" refName="Explosion" />
-          <Float name="SeverableDebrisScale" />
+          <Float name="SeverableDebrisScale" default="1" />
           <P3Float name="GorePositioning" />
           <P3Float name="GoreRotation" />
           <FormLink name="SeverableImpactData" refName="ImpactDataSet" />
@@ -39,7 +41,7 @@
           <UInt8 name="SeverableDecalCount" />
           <UInt8 name="ExplodableDecalCount" />
           <UInt16 name="Unused" />
-          <Float name="LimbReplacementScale" />
+          <Float name="LimbReplacementScale" default="1" />
         </Fields>
       </Data>
       <String name="LimbReplacementModel" recordType="NAM1" nullable="False" />

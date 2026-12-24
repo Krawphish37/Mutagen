@@ -26,8 +26,9 @@
   </Object>
   <Object name="CrimeValues" objType="Subrecord" recordType="CRVA">
     <Fields>
-      <Bool name="Arrest" byteLength="1" />
-      <Bool name="AttackOnSight" byteLength="1" />
+      <!-- The game starts with both on. Of the 1,539 installed factions one has both off -->
+      <Bool name="Arrest" byteLength="1" default="true" />
+      <Bool name="AttackOnSight" byteLength="1" default="true" />
       <UInt16 name="Murder" />
       <UInt16 name="Assault" />
       <UInt16 name="Trespass" />

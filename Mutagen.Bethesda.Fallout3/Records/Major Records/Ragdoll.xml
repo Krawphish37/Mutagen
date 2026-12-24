@@ -31,19 +31,20 @@
   </Object>
   <Object name="RagdollFeedbackData" objType="Subrecord" recordType="RAFD">
     <Fields>
-      <Float name="DynamicKeyframeBlendAmount" />
-      <Float name="HierarchyGain" />
-      <Float name="PositionGain" />
-      <Float name="VelocityGain" />
-      <Float name="AccelerationGain" />
-      <Float name="SnapGain" />
+      <!-- The game starts a new one with these values; one of the 77 installed ragdolls holds 0 in one of them (13808C:FalloutNV.esm) -->
+      <Float name="DynamicKeyframeBlendAmount" default="0.8f" />
+      <Float name="HierarchyGain" default="0.17f" />
+      <Float name="PositionGain" default="0.05f" />
+      <Float name="VelocityGain" default="0.6f" />
+      <Float name="AccelerationGain" default="1" />
+      <Float name="SnapGain" default="0.1f" />
       <Float name="VelocityDamping" />
-      <Float name="SnapMaxLinearVelocity" />
-      <Float name="SnapMaxAngularVelocity" />
-      <Float name="SnapMaxLinearDistance" />
-      <Float name="SnapMaxAngularDistance" />
-      <Float name="PositionMaxVelocityLinear" />
-      <Float name="PositionMaxVelocityAngular" />
+      <Float name="SnapMaxLinearVelocity" default="3" />
+      <Float name="SnapMaxAngularVelocity" default="0.3f" />
+      <Float name="SnapMaxLinearDistance" default="0.3f" />
+      <Float name="SnapMaxAngularDistance" default="3" />
+      <Float name="PositionMaxVelocityLinear" default="14" />
+      <Float name="PositionMaxVelocityAngular" default="18" />
       <Int32 name="ProjectilePositionMaxVelocity" />
       <Int32 name="MeleePositionMaxVelocity" />
     </Fields>

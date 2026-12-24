@@ -18,6 +18,9 @@ var potion = mod.Potions.AddNew();
 !!! into "Claims Next Available FormKey"
     The new record will have the next available `FormKey` from that mod based on the metadata in its header, and automatically be added to the Group it originated from.  
     
+### What a New Record Holds
+A new object starts with 0, off or nothing in every field.  Where that would break the record, it starts with the game's own value instead: a Fallout 4 `Npc` has a height of 1, a Fallout 3 one a base health of 50 (0 is a corpse).  These are the exceptions, so set what matters to you.
+
 ### By Duplication
 Duplicating a record creates a new record with a new FormKey while copying all the data from an existing source record. This differs from overriding, where the original FormKey is preserved. Duplication is useful when you want to create a new, distinct record based on an existing one.
 

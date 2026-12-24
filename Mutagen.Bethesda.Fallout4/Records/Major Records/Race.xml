@@ -33,8 +33,10 @@
             </Fields>
           </Gendered>
           <Enum name="Flags" enumName="Race.Flag" byteLength="4" binary="Custom" />
-          <Float name="AccelerationRate" />
-          <Float name="DecelerationRate" />
+          <!-- The game starts a new race with these values (Height, DefaultWeight and the slots of head and hair: Race.cs). None of the 326
+               installed races holds 0 in one of them, but 6 in AngularTolerance -->
+          <Float name="AccelerationRate" default="1" />
+          <Float name="DecelerationRate" default="1" />
           <Enum name="Size" enumName="Size" byteLength="4" />
           <ByteArray name="Unknown" byteLength="8" nullable="False" />
           <Float name="InjuredHealthPercent" />
@@ -45,8 +47,8 @@
           <Enum name="BodyBipedObject" enumName="BipedObject" byteLength="4" default="BipedObject.None" />
           <Float name="AimAngleTolerance" />
           <Float name="FlightRadius" />
-          <Float name="AngularAccelerationRate" />
-          <Float name="AngularTolerance" />
+          <Float name="AngularAccelerationRate" default="0.25f" />
+          <Float name="AngularTolerance" default="5" />
           <CustomLogic name="Flags2" byteLength="4" />
           <ByteArray name="Unknown2" byteLength="36" nullable="False" />
           <Enum name="PipboyBipedObject" enumName="BipedObject" byteLength="4" default="BipedObject.None" />
@@ -84,10 +86,10 @@
           <FormLink name="ExplodableSubsegmentExplosion" refName="Explosion">
             <Versioning formVersion="118" />
           </FormLink>
-          <Float name="OrientationLimitsPitch">
+          <Float name="OrientationLimitsPitch" default="90">
             <Versioning formVersion="98" />
           </Float>
-          <Float name="OrientationLimitsRoll">
+          <Float name="OrientationLimitsRoll" default="90">
             <Versioning formVersion="98" />
           </Float>
         </Fields>

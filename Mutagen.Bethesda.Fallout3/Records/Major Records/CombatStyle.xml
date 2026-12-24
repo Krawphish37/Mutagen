@@ -9,32 +9,35 @@
           <UInt8 name="StandardManeuverDecisionLeftRightChance" />
           <ByteArray name="StandardUnused1" byteLength="2" nullable="False" />
           <Float name="StandardManeuverDecisionDodgeLRTimerMin" />
-          <Float name="StandardManeuverDecisionDodgeLRTimerMax" />
-          <Float name="StandardManeuverDecisionDodgeForwardTimerMin" />
-          <Float name="StandardManeuverDecisionDodgeForwardTimerMax" />
+          <!-- The game copies its default style (DefaultCombatstyle, 00003D, the same in both games) into a new one. The values given here and
+               below are from it: 0 is on 15 at most of the 189 installed styles in one of them, on none in the flags. Where more hold 0
+               (Block and Dodge chances, the kinds of power attacks, some timers, TakeCoverChance) ours stays 0 -->
+          <Float name="StandardManeuverDecisionDodgeLRTimerMax" default="1.5f" />
+          <Float name="StandardManeuverDecisionDodgeForwardTimerMin" default="0.5f" />
+          <Float name="StandardManeuverDecisionDodgeForwardTimerMax" default="1" />
           <Float name="StandardManeuverDecisionDodgeBackTimerMin" />
-          <Float name="StandardManeuverDecisionDodgeBackTimerMax" />
+          <Float name="StandardManeuverDecisionDodgeBackTimerMax" default="0.75f" />
           <Float name="StandardManeuverDecisionIdleTimerMin" />
-          <Float name="StandardManeuverDecisionIdleTimerMax" />
+          <Float name="StandardManeuverDecisionIdleTimerMax" default="1.5f" />
           <UInt8 name="StandardMeleeDecisionBlockChance" />
-          <UInt8 name="StandardMeleeDecisionAttackChance" />
+          <UInt8 name="StandardMeleeDecisionAttackChance" default="40" />
           <ByteArray name="StandardUnused2" byteLength="2" nullable="False" />
-          <Float name="StandardMeleeDecisionRecoilStaggerBonusToAttack" />
-          <Float name="StandardMeleeDecisionUnconsciousBonusToAttack" />
-          <Float name="StandardMeleeDecisionHandToHandBonusToAttack" />
+          <Float name="StandardMeleeDecisionRecoilStaggerBonusToAttack" default="5" />
+          <Float name="StandardMeleeDecisionUnconsciousBonusToAttack" default="5" />
+          <Float name="StandardMeleeDecisionHandToHandBonusToAttack" default="5" />
           <UInt8 name="StandardMeleeDecisionPowerAttackChance" />
           <ByteArray name="StandardUnused3" byteLength="3" nullable="False" />
-          <Float name="StandardMeleeDecisionRecoilStaggerBonusToPowerAttack" />
-          <Float name="StandardMeleeDecisionUnconsciousBonusToPowerAttack" />
+          <Float name="StandardMeleeDecisionRecoilStaggerBonusToPowerAttack" default="5" />
+          <Float name="StandardMeleeDecisionUnconsciousBonusToPowerAttack" default="5" />
           <UInt8 name="StandardMeleeDecisionPowerAttackNormal" />
           <UInt8 name="StandardMeleeDecisionPowerAttackForward" />
           <UInt8 name="StandardMeleeDecisionPowerAttackBack" />
           <UInt8 name="StandardMeleeDecisionPowerAttackLeft" />
           <UInt8 name="StandardMeleeDecisionPowerAttackRight" />
           <ByteArray name="StandardUnused4" byteLength="3" nullable="False" />
-          <Float name="StandardMeleeDecisionHoldTimerMin" />
-          <Float name="StandardMeleeDecisionHoldTimerMax" />
-          <Enum name="StandardFlags" enumName="CombatStyle.Flag" byteLength="2" />
+          <Float name="StandardMeleeDecisionHoldTimerMin" default="0.5f" />
+          <Float name="StandardMeleeDecisionHoldTimerMax" default="1.5f" />
+          <Enum name="StandardFlags" enumName="CombatStyle.Flag" byteLength="2" default="CombatStyle.Flag.ChooseAttackUsingChance | CombatStyle.Flag.IgnoreDamagingGroup | CombatStyle.Flag.IgnoreDamagingSpectators | CombatStyle.Flag.CannotUseStealthboy" />
           <ByteArray name="StandardUnused5" byteLength="2" nullable="False" />
           <UInt8 name="StandardMeleeDecisionAcrobaticDodgeChance" />
           <UInt8 name="StandardMeleeDecisionRushingAttackChance" />
@@ -45,48 +48,48 @@
 
       <Data recordType="CSAD">
         <Fields>
-          <Float name="AdvancedDodgeFatigueModMult" />
+          <Float name="AdvancedDodgeFatigueModMult" default="-20" />
           <Float name="AdvancedDodgeFatigueModBase" />
-          <Float name="AdvancedEncumbSpeedModBase" />
-          <Float name="AdvancedEncumbSpeedModMult" />
-          <Float name="AdvancedDodgeWhileUnderAttackMult" />
+          <Float name="AdvancedEncumbSpeedModBase" default="-110" />
+          <Float name="AdvancedEncumbSpeedModMult" default="1" />
+          <Float name="AdvancedDodgeWhileUnderAttackMult" default="1" />
           <Float name="AdvancedDodgeNotUnderAttackMult" />
-          <Float name="AdvancedDodgeBackWhileUnderAttackMult" />
+          <Float name="AdvancedDodgeBackWhileUnderAttackMult" default="1" />
           <Float name="AdvancedDodgeBackNotUnderAttackMult" />
-          <Float name="AdvancedDodgeForwardWhileAttackingMult" />
+          <Float name="AdvancedDodgeForwardWhileAttackingMult" default="1" />
           <Float name="AdvancedDodgeForwardNotAttackingMult" />
-          <Float name="AdvancedBlockSkillModifierMult" />
+          <Float name="AdvancedBlockSkillModifierMult" default="20" />
           <Float name="AdvancedBlockSkillModifierBase" />
-          <Float name="AdvancedBlockWhileUnderAttackMult" />
-          <Float name="AdvancedBlockNotUnderAttackMult" />
-          <Float name="AdvancedAttackSkillModifierMult" />
+          <Float name="AdvancedBlockWhileUnderAttackMult" default="2" />
+          <Float name="AdvancedBlockNotUnderAttackMult" default="1" />
+          <Float name="AdvancedAttackSkillModifierMult" default="20" />
           <Float name="AdvancedAttackSkillModifierBase" />
-          <Float name="AdvancedAttackWhileUnderAttackMult" />
-          <Float name="AdvancedAttackNotUnderAttackMult" />
-          <Float name="AdvancedAttackDuringBlockMult" />
-          <Float name="AdvancedPowerAttackFatigueModBase" />
-          <Float name="AdvancedPowerAttackFatigueModMult" />
+          <Float name="AdvancedAttackWhileUnderAttackMult" default="0.75f" />
+          <Float name="AdvancedAttackNotUnderAttackMult" default="1" />
+          <Float name="AdvancedAttackDuringBlockMult" default="0.5f" />
+          <Float name="AdvancedPowerAttackFatigueModBase" default="5" />
+          <Float name="AdvancedPowerAttackFatigueModMult" default="-10" />
         </Fields>
       </Data>
 
       <Data recordType="CSSD">
         <Fields>
-          <Float name="SimpleCoverSearchRadius" />
+          <Float name="SimpleCoverSearchRadius" default="2048" />
           <Float name="SimpleTakeCoverChance" />
           <Float name="SimpleWaitTimerMin" />
-          <Float name="SimpleWaitTimerMax" />
+          <Float name="SimpleWaitTimerMax" default="2" />
           <Float name="SimpleWaitToFireTimerMin" />
-          <Float name="SimpleWaitToFireTimerMax" />
-          <Float name="SimpleFireTimerMin" />
-          <Float name="SimpleFireTimerMax" />
-          <Float name="SimpleRangedWeaponRangeMultMin" />
+          <Float name="SimpleWaitToFireTimerMax" default="10" />
+          <Float name="SimpleFireTimerMin" default="2" />
+          <Float name="SimpleFireTimerMax" default="2" />
+          <Float name="SimpleRangedWeaponRangeMultMin" default="1" />
           <ByteArray name="SimpleUnused" byteLength="4" nullable="False" />
           <Enum name="SimpleWeaponRestrictions" enumName="CombatStyle.WeaponRestriction" byteLength="4" />
-          <Float name="SimpleRangedWeaponRangeMultMax" />
+          <Float name="SimpleRangedWeaponRangeMultMax" default="1" />
           <Float name="SimpleMaxTargetingFov" />
-          <Float name="SimpleCombatRadius" />
-          <Float name="SimpleSemiAutoFiringDelayMultMin" />
-          <Float name="SimpleSemiAutoFiringDelayMultMax" />
+          <Float name="SimpleCombatRadius" default="10000" />
+          <Float name="SimpleSemiAutoFiringDelayMultMin" default="1" />
+          <Float name="SimpleSemiAutoFiringDelayMultMax" default="1" />
         </Fields>
       </Data>
     </Fields>
