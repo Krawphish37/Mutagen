@@ -45,6 +45,24 @@ public partial class Cell
 
 partial class CellBinaryCreateTranslation
 {
+    /// <summary>
+    /// RVIS holds the number of a cell of the plugin that made this one. Its highest byte says nothing: 000BE6:DLCCoast.esm in Wasteland Illumination.esp
+    /// holds 01000BF4 as in DLCCoast.esm, where 01 is another plugin (DLCRobot.esm), and means 000BF4:DLCCoast.esm
+    /// </summary>
+    internal static FormKey InPreVisFileOf(ReadOnlySpan<byte> content, FormKey cell)
+    {
+        var id = BinaryPrimitives.ReadUInt32LittleEndian(content) & 0xFFFFFF;
+        return id == 0 ? FormKey.Null : new FormKey(cell.ModKey, id);
+    }
+
+    public static partial void FillBinaryInPreVisFileOfCustom(MutagenFrame frame, ICellInternal item, PreviousParse lastParsed)
+    {
+        var at = ValuePositionRecorder.Here(frame);
+        var rvis = frame.ReadSubrecord(RecordTypes.RVIS);
+        if (at >= 0) ValuePositionRecorder.At(nameof(item.InPreVisFileOf), at + rvis.HeaderLength, 4);
+        item.InPreVisFileOf.SetTo(InPreVisFileOf(rvis.Content, item.FormKey));
+    }
+
     public static partial ParseResult FillBinaryCombinedMeshLogicCustom(MutagenFrame frame, ICellInternal item, PreviousParse lastParsed)
     {
         frame.ReadSubrecordHeader(RecordTypes.XCRI);
@@ -303,6 +321,11 @@ partial class CellBinaryCreateTranslation
 
 partial class CellBinaryWriteTranslation
 {
+    public static partial void WriteBinaryInPreVisFileOfCustom(MutagenWriter writer, ICellGetter item)
+    {
+        FormKeyBinaryTranslation.Instance.Write(writer, item.InPreVisFileOf, RecordTypes.RVIS);
+    }
+
     public static partial void WriteBinaryCombinedMeshLogicCustom(MutagenWriter writer, ICellGetter item)
     {
         var meshes = item.CombinedMeshes;
@@ -397,6 +420,17 @@ partial class CellBinaryWriteTranslation
 
 partial class CellBinaryOverlay
 {
+    private FormKey? _inPreVisFileOf;
+
+    public partial IFormLinkNullableGetter<ICellGetter> GetInPreVisFileOfCustom() => new FormLinkNullable<ICellGetter>(_inPreVisFileOf);
+
+    private bool GetInPreVisFileOfIsSetCustom() => _inPreVisFileOf != null;
+
+    partial void InPreVisFileOfCustomParse(OverlayStream stream, int finalPos, int offset)
+    {
+        _inPreVisFileOf = CellBinaryCreateTranslation.InPreVisFileOf(stream.ReadSubrecord(RecordTypes.RVIS).Content, FormKey);
+    }
+
     static readonly RecordTriggerSpecs TypicalPlacedTypes = new(
         RecordCollection.Factory(
             RecordTypes.ACHR,

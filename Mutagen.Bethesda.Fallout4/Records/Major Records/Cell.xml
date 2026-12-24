@@ -27,7 +27,10 @@
            lighting (XCLL) only behind DATA -->
       <Enum name="Flags" enumName="Cell.Flag" byteLength="2" recordType="DATA" writeIfNull="true" />
       <UInt16 name="PreVisFilesTimestamp" recordType="VISI" />
-      <FormLink name="InPreVisFileOf" refName="Cell" recordType="RVIS" />
+      <!-- The number of a cell of the plugin that made this one, whatever plugin its highest byte says: the game takes the low three bytes for the
+           name of the file, Vis\DLCCoast.esm\00000BF4.uvd. So read, all 32,901 installed ones name a cell; 000BE6:DLCCoast.esm in Wasteland Illumination.esp
+           still holds the bytes it has in DLCCoast.esm (F4 0B 00 01), where 01 is another plugin (DLCRobot.esm) -->
+      <FormLink name="InPreVisFileOf" refName="Cell" recordType="RVIS" binary="Custom" />
       <UInt16 name="PreCombinedFilesTimestamp" recordType="PCMB" />
       <RefDirect name="Grid" refName="CellGrid" />
       <RefDirect name="Lighting" refName="CellLighting" />
