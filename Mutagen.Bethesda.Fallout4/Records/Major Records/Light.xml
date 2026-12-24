@@ -25,14 +25,15 @@
           <Float name="FlickerPeriod" />
           <Float name="FlickerIntensityAmplitude" />
           <Float name="FlickerMovementAmplitude" />
-          <Float name="Constant" />
-          <Float name="Scalar" />
+          <!-- A DATA of 48 bytes (001002:Fallout4.esm) is Skyrim's and ends with value and weight in this place. The game sets the three itself for it: 0, 1, 2 -->
+          <Float name="Constant" binary="Custom" byteLength="4" opensNextBreak="true" />
+          <Float name="Scalar" binary="Custom" byteLength="4" default="1" opensNextBreak="true" />
           <Break />
-          <Float name="Exponent" />
-          <Float name="GodRaysNearClip" />
-          <UInt32 name="Value" />
+          <Float name="Exponent" default="2" />
+          <Float name="GodRaysNearClip" default="10" />
+          <UInt32 name="Value" binaryOverlay="Custom" byteLength="4" />
           <Break />
-          <Float name="Weight" />
+          <Float name="Weight" binaryOverlay="Custom" byteLength="4" />
         </Fields>
       </Data>
       <Float name="FadeValue" recordType="FNAM" nullable="False" />

@@ -1,3 +1,9 @@
+using Mutagen.Bethesda.Binary;
+using Mutagen.Bethesda.Plugins.Binary.Overlay;
+using Mutagen.Bethesda.Plugins.Binary.Streams;
+using Noggog;
+using System.Buffers.Binary;
+
 namespace Mutagen.Bethesda.Fallout4;
 
 public partial class Light
@@ -28,4 +34,73 @@ public partial class Light
         NoRimLighting = 0x0008_0000,
         AmbientOnly = 0x0010_0000
     }
+}
+
+// The DATA of a light made up to form version 98 may be Skyrim's, 48 bytes: value and weight stand in its last 8, where today's
+// has Constant and Scalar. The game takes nothing from there and has 0, 1 and 2 for Constant, Scalar and Exponent
+// (Fallout4.esm, 001002 and 106 more, all with 0 and 0 at the end). A value set in one of them, or in a field behind
+// them, gives the light today's form
+partial class LightBinaryCreateTranslation
+{
+    internal const int OldEndLength = 8;
+
+    public static partial void FillBinaryConstantCustom(MutagenFrame frame, ILightInternal item)
+    {
+        if (frame.Remaining == OldEndLength)
+        {
+            item.Value = frame.ReadUInt32();
+            item.Weight = frame.ReadFloat();
+        }
+        else
+        {
+            item.Constant = frame.ReadFloat();
+        }
+    }
+
+    public static partial void FillBinaryScalarCustom(MutagenFrame frame, ILightInternal item)
+    {
+        if (frame.Complete) return;
+        item.Scalar = frame.ReadFloat();
+    }
+}
+
+partial class LightBinaryWriteTranslation
+{
+    public static partial void WriteBinaryConstantCustom(MutagenWriter writer, ILightGetter item)
+    {
+        if (item.DATADataTypeState.HasFlag(Light.DATADataType.Break0))
+        {
+            writer.Write(item.Value);
+        }
+        else
+        {
+            writer.Write(item.Constant);
+        }
+    }
+
+    public static partial void WriteBinaryScalarCustom(MutagenWriter writer, ILightGetter item)
+    {
+        writer.Write(item.DATADataTypeState.HasFlag(Light.DATADataType.Break0) ? item.Weight : item.Scalar);
+    }
+}
+
+partial class LightBinaryOverlay
+{
+    private const int ConstantPosition = 0x28, ScalarPosition = 0x2C, ValuePosition = 0x38, WeightPosition = 0x3C;
+
+    // The place in DATA, or null where DATA has none for it
+    private ReadOnlyMemorySlice<byte>? Data(int position) =>
+        _DATALocation is { } data && data.Min + position + 4 <= data.Max + 1
+            ? _recordData.Slice(data.Min + position, 4)
+            : default(ReadOnlyMemorySlice<byte>?);
+
+    private bool HasOldEnd => DATADataTypeState.HasFlag(Light.DATADataType.Break0);
+
+    public partial Single GetConstantCustom() => HasOldEnd ? default : Data(ConstantPosition)?.Float() ?? default;
+
+    public partial Single GetScalarCustom() => HasOldEnd ? Light.ScalarDefault : Data(ScalarPosition)?.Float() ?? Light.ScalarDefault;
+
+    public partial UInt32 GetValueCustom() => Data(HasOldEnd ? ConstantPosition : ValuePosition) is { } value ? BinaryPrimitives.ReadUInt32LittleEndian(value) : default;
+
+    public partial Single GetWeightCustom() => Data(HasOldEnd ? ScalarPosition : WeightPosition)?.Float() ?? default;
 }
