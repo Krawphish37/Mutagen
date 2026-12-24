@@ -1295,7 +1295,14 @@ partial class FunctionConditionDataBinaryCreateTranslation
         var paramTypes = Condition.GetParameterTypes(item.Function);
         var one = frame.ReadInt32();
         var two = frame.ReadInt32();
-        if (paramTypes.First.GetCategory() == Condition.ParameterCategory.Form)
+        if (paramTypes.First == Condition.ParameterType.ActorValue
+            && ActorValueNumbers.HeldBy(frame.MetaData.FormVersion)
+            && ActorValueNumbers.TryGetLink((uint)one, out var actorValue))
+        {
+            // Of the two parameters only the first is one (DeathclawBecomeCrippled, 04A7DB:Fallout4.esm: B4 and B5)
+            item.ParameterOneRecord.FormKey = actorValue;
+        }
+        else if (paramTypes.First.GetCategory() == Condition.ParameterCategory.Form)
         {
             item.ParameterOneRecord.FormKey = FormKey.Factory(frame.MetaData.MasterReferences, new FormID((uint)one), reference: true);
         }
@@ -1351,6 +1358,12 @@ partial class FunctionConditionDataBinaryWriteTranslation
             case Condition.ParameterCategory.Number:
             case Condition.ParameterCategory.String:
                 writer.Write(item.ParameterOneNumber);
+                break;
+            case Condition.ParameterCategory.Form
+                when paramTypes.First == Condition.ParameterType.ActorValue
+                    && ActorValueNumbers.HeldBy(writer.MetaData.FormVersion)
+                    && ActorValueNumbers.TryGetNumber(item.ParameterOneRecord.FormKey, out var number):
+                writer.Write(number);
                 break;
             case Condition.ParameterCategory.Form:
                 FormKeyBinaryTranslation.Instance.Write(writer, item.ParameterOneRecord);
@@ -1483,7 +1496,11 @@ partial class FunctionConditionDataBinaryOverlay
         && !type.HoldsIndex(_flags, BinaryPrimitives.ReadUInt32LittleEndian(stored));
 
     public IFormLinkGetter<IFallout4MajorRecordGetter> ParameterOneRecord => OneIsRecord
-        ? FormLinkBinaryTranslation.Instance.OverlayFactory<IFallout4MajorRecordGetter>(_package, _data2)
+        ? Condition.GetParameterTypes(Function).First == Condition.ParameterType.ActorValue
+          && ActorValueNumbers.HeldBy(_package.FormVersion?.FormVersion)
+          && ActorValueNumbers.TryGetLink(BinaryPrimitives.ReadUInt32LittleEndian(_data2), out var actorValue)
+            ? new FormLink<IFallout4MajorRecordGetter>(actorValue)
+            : FormLinkBinaryTranslation.Instance.OverlayFactory<IFallout4MajorRecordGetter>(_package, _data2)
         : FormLinkGetter<IFallout4MajorRecordGetter>.Null;
 
     public int ParameterOneNumber => OneIsRecord ? 0 : BinaryPrimitives.ReadInt32LittleEndian(_data2);

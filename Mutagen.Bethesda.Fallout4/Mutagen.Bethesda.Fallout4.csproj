@@ -135,6 +135,7 @@
     <Compile Include="Records\Common Subrecords\BodyTemplate.cs">
       <DependentUpon>BodyTemplate.xml</DependentUpon>
     </Compile>
+    <Compile Include="Records\Common Subrecords\ActorValueNumbers.cs" />
     <Compile Include="Records\Common Subrecords\Condition.cs">
       <DependentUpon>Condition.xml</DependentUpon>
     </Compile>

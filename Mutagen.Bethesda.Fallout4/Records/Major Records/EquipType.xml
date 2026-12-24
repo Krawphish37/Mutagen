@@ -6,7 +6,8 @@
         <FormLink refName="EquipType" />
       </List>
       <Enum name="Flag" byteLength="4" recordType="DATA" enumName="EquipType.Flags" />
-      <FormLink name="ConditionActorValue" recordType="ANAM" refName="ActorValueInformation" maxIsNone="true" />
+      <!-- The actor value's old number in records below form version 78 -->
+      <FormLink name="ConditionActorValue" recordType="ANAM" refName="ActorValueInformation" maxIsNone="true" binary="Custom" />
     </Fields>
   </Object>
 </Loqui>
