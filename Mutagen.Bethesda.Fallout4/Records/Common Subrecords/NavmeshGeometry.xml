@@ -84,8 +84,8 @@
   </Object>
   <!-- One piece of a cover, from Vertex1 to Vertex2. A cover that changes on its way stands as several pieces in a row: the first begins at a vertex, the last ends at one, and
        between them the numbers are the places along the whole cover, in 65535ths. Bit 0 of Data says that Vertex1 is such a place, bit 1 that Vertex2 is.
-       By the installed plugins: behind each of the 1,495,901 pieces with bit 1 comes one with bit 0 that begins at the same place (1,425,209) or farther on, never before it, and
-       each of the 886,881 pieces with both begins before it ends (00F7A7:DLCRobot.esm) -->
+       By the installed plugins: behind 1,495,901 of the 1,495,902 pieces with bit 1 comes one with bit 0 that begins at the same place (1,425,209) or farther on, never before it, and
+       each of the 886,881 pieces with both begins before it ends (00F7A7:DLCRobot.esm). The one left is the last piece of 3F1B1A:SS2-Jampads2.esp, which has nothing behind it -->
   <Object name="NavmeshCover" objType="Subrecord">
     <Fields>
       <UInt16 name="Vertex1" />
