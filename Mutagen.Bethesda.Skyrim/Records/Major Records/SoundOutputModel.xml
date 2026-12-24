@@ -2,12 +2,13 @@
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
   <Object name="SoundOutputModel" recordType="SOPM" objType="Record" baseClass="SkyrimMajorRecord">
     <Fields>
-      <RefDirect name="Data" refName="SoundOutputData" />
-      <ByteArray name="FNAM" recordType="FNAM" />
+      <!-- The 4 oldest models hold the flags in FNAM and two of the three channels in SNAM (see SoundOutputModel.cs) -->
+      <RefDirect name="Data" refName="SoundOutputData" binary="Custom" />
+      <CustomLogic name="OlderData" recordType="FNAM" />
       <Enum name="Type" enumName="SoundOutputModel.TypeEnum" byteLength="4" recordType="MNAM" />
       <ByteArray name="CNAM" recordType="CNAM" />
-      <ByteArray name="SNAM" recordType="SNAM" />
-      <RefDirect name="OutputChannels" refName="SoundOutputChannels" />
+      <CustomLogic name="OlderOutputChannels" recordType="SNAM" />
+      <RefDirect name="OutputChannels" refName="SoundOutputChannels" binary="Custom" />
       <RefDirect name="Attenuation" refName="SoundOutputAttenuation" />
     </Fields>
   </Object>
