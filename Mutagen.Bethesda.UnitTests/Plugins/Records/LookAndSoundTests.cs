@@ -8,7 +8,7 @@ using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
 using Mutagen.Bethesda.Testing;
 using Noggog;
-using Noggog.Testing.IO;
+using Noggog.IO;
 using Shouldly;
 using Xunit;
 

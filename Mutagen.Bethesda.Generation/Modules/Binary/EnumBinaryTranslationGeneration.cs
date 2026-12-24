@@ -261,7 +261,10 @@ public class EnumBinaryTranslationGeneration : BinaryTranslationGeneration
         {
             if (typeGen.CanBeNullable(getter: true))
             {
-                sb.AppendLine($"public {eType.TypeName(getter: true)}{(nullable ? "?" : null)} {eType.Name} => {NamespacePrefix}{GetTranslatorInstance(typeGen, getter: true)}.Parse{(data.RecordType.HasValue ? "Record" : null)}{(nullable ? "Nullable" : null)}(_{typeGen.Name}Location, _recordData, _package, {eType.ByteLength});");
+                var parse = $"{NamespacePrefix}{GetTranslatorInstance(typeGen, getter: true)}.Parse{(data.RecordType.HasValue ? "Record" : null)}{(nullable ? "Nullable" : null)}(_{typeGen.Name}Location, _recordData, _package, {eType.ByteLength})";
+                // As the full read, which starts from a new object: a missing subrecord gives the start value, where the field has one
+                if (!nullable && eType.HasDefault) parse = $"_{typeGen.Name}Location.HasValue ? {parse} : {typeGen.ValueWhenAbsent()}";
+                sb.AppendLine($"public {eType.TypeName(getter: true)}{(nullable ? "?" : null)} {eType.Name} => {parse};");
             }
             else
             {
