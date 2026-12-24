@@ -14,7 +14,7 @@ public static class DuplicateFromMixIn
     /// Records from the modKeyToDuplicateFrom that are not within or referenced by records in the target mod are skipped.<br />
     /// <br />
     /// End result will be that all records that the given modToDuplicateInto contains or references that originate from the target modKeyToDuplicateFrom will be duplicated in
-    /// and replace the records they duplicated.  No references to the modKeyToDuplicateFrom will remain. <br />
+    /// and replace the records they duplicated.  No references to the modKeyToDuplicateFrom will remain, but for links to records that it doesn't hold: those stay as they are. <br />
     /// <br />
     /// A record within the target mod is duplicated as the target mod has it, together with the records of the target mod that are nested in it (a cell's placed objects, a topic's responses).
     /// A record that is only referenced brings along the records it is nested in, but not the ones that are nested in it.
@@ -51,7 +51,7 @@ public static class DuplicateFromMixIn
     /// Records from the modKeyToDuplicateFrom that are not within or referenced by records in the target mod are skipped.<br />
     /// <br />
     /// End result will be that all records that the given modToDuplicateInto contains or references that originate from the target modKeyToDuplicateFrom will be duplicated in
-    /// and replace the records they duplicated.  No references to the modKeyToDuplicateFrom will remain. <br />
+    /// and replace the records they duplicated.  No references to the modKeyToDuplicateFrom will remain, but for links to records that it doesn't hold: those stay as they are. <br />
     /// <br />
     /// A record within the target mod is duplicated as the target mod has it, together with the records of the target mod that are nested in it (a cell's placed objects, a topic's responses).
     /// A record that is only referenced brings along the records it is nested in, but not the ones that are nested in it.
@@ -96,12 +96,34 @@ public static class DuplicateFromMixIn
         List<FormKey> identified = new();
         HashSet<FormKey> passed = new();
 
-        IMajorRecord GetOrAdd(IFormLinkGetter link)
+        // The records of the mod to duplicate from, with their types.  Only made for a link that isn't found by its own type
+        Dictionary<FormKey, Type>? held = null;
+
+        Dictionary<FormKey, Type> GetHeld(IFormLinkGetter link)
+        {
+            var source = linkCache.ListedOrder.FirstOrDefault(mod => mod.ModKey == modKeyToDuplicateFrom)
+                ?? throw new KeyNotFoundException($"Could not locate record to make self contained: {link}");
+            var ret = new Dictionary<FormKey, Type>();
+            foreach (var rec in source.EnumerateMajorRecords())
+            {
+                ret.TryAdd(rec.FormKey, rec.Registration.GetterType);
+            }
+            return ret;
+        }
+
+        // Null for a link to a record that its own mod doesn't hold (009A4E:DLCRobot.esm, from 00E017:Fallout4.esm in it): it
+        // stays as it is, as a copy and the compaction of a mod leave it
+        IMajorRecord? GetOrAdd(IFormLinkGetter link)
         {
             if (contained.TryGetValue(link.FormKey, out var rec)) return rec;
             if (!linkCache.TryResolveContext(link.FormKey, link.Type, out var context))
             {
-                throw new KeyNotFoundException($"Could not locate record to make self contained: {link}");
+                held ??= GetHeld(link);
+                if (!held.TryGetValue(link.FormKey, out var type)
+                    || !linkCache.TryResolveContext(link.FormKey, type, out context))
+                {
+                    return null;
+                }
             }
 
             // As an override for now, so that a nested record finds the ones it is in, or adds them, by their FormKeys in the link cache
@@ -126,7 +148,7 @@ public static class DuplicateFromMixIn
                 if (link.FormKey.ModKey != modKeyToDuplicateFrom) continue;
                 if (passed.Contains(link.FormKey)) continue;
                 if (implicits.RecordFormKeys.Contains(link.FormKey)) continue;
-                Inspect(GetOrAdd(link));
+                if (GetOrAdd(link) is { } linked) Inspect(linked);
             }
 
             // What is nested in it goes with it, whatever types were asked for

@@ -119,6 +119,39 @@ public class DuplicateFromTests : IClassFixture<LoquiUse>
     }
 
     [Fact]
+    public void LinkToARecordThatIsNotThereStays()
+    {
+        var modToExtract = new SkyrimMod(TestConstants.PluginModKey, SkyrimRelease.SkyrimSE);
+        var missing = new FormKey(modToExtract.ModKey, 0xABC);
+        var race = modToExtract.Races.AddNew();
+        race.CloseLootSound.SetTo(missing);
+        race.OpenLootSound.SetTo(modToExtract.SoundDescriptors.AddNew());
+
+        var targetMod = new SkyrimMod(TestConstants.PluginModKey2, SkyrimRelease.SkyrimSE);
+        var npc = targetMod.Npcs.AddNew();
+        npc.Race.SetTo(race.FormKey);
+
+        var linkCache = new MutableLoadOrderLinkCache<ISkyrimMod, ISkyrimModGetter>(modToExtract, targetMod);
+
+        targetMod.DuplicateFromOnlyReferenced(linkCache, modToExtract.ModKey, out var mapping);
+        mapping.ShouldHaveCount(2);
+        var newRace = targetMod.Races.ShouldHaveSingleItem();
+        npc.Race.FormKey.ShouldBe(newRace.FormKey);
+        newRace.OpenLootSound.FormKey.ShouldBe(targetMod.SoundDescriptors.ShouldHaveSingleItem().FormKey);
+        newRace.CloseLootSound.FormKey.ShouldBe(missing);
+    }
+
+    [Fact]
+    public void ModThatIsNotInTheCacheThrows()
+    {
+        var targetMod = new SkyrimMod(TestConstants.PluginModKey2, SkyrimRelease.SkyrimSE);
+        targetMod.Npcs.AddNew().Race.SetTo(new FormKey(TestConstants.PluginModKey, 0x800));
+
+        Assert.Throws<KeyNotFoundException>(() =>
+            targetMod.DuplicateFromOnlyReferenced(targetMod.ToMutableLinkCache(), TestConstants.PluginModKey));
+    }
+
+    [Fact]
     public void MistypedExtraction()
     {
         var modToExtract = new SkyrimMod(TestConstants.PluginModKey, SkyrimRelease.SkyrimSE);
