@@ -38,8 +38,8 @@ public partial class SoundDescriptor
 internal static class OlderSoundLoop
 {
     internal const int Length = 4;
-    private const uint Kind = 0x07;
-    private const uint Loops = 0x10;
+    internal const uint Kind = 0x07;
+    internal const uint Loops = 0x10;
 
     internal static SoundLoopAndRumble Read(uint switches) => new()
     {
@@ -77,15 +77,29 @@ partial class SoundDescriptorBinaryCreateTranslation
         {
             return;
         }
-        var switches = frame.ReadSubrecord().AsUInt32();
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.LoopAndRumble));
+        var at = ValuePositionRecorder.Here(frame);
+        var data = frame.ReadSubrecord();
+        var switches = data.AsUInt32();
         item.LoopAndRumble = OlderSoundLoop.Read(switches);
         item.Unknown = OlderSoundLoop.OtherBits(switches);
+        if (at >= 0)
+        {
+            at += data.HeaderLength;
+            ValuePositionRecorder.At(nameof(SoundLoopAndRumble.Unknown), at, 4, OlderSoundLoop.Kind);
+            ValuePositionRecorder.At(nameof(SoundLoopAndRumble.Loop), at, 4, OlderSoundLoop.Loops, converted: true);
+            ValuePositionRecorder.End(frame);
+            // Its bits keep their places in the number, so it isn't what the bits alone read as
+            ValuePositionRecorder.At(nameof(item.Unknown), at, 4, OlderSoundLoop.OtherBits(uint.MaxValue), converted: true);
+        }
     }
 
     public static partial void FillBinaryLoopAndRumbleCustom(MutagenFrame frame, ISoundDescriptorInternal item, PreviousParse lastParsed)
     {
         if (item.Unknown != null && MajorRecordUnknownSubrecords.KeepRepeat(item, frame)) return;
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.LoopAndRumble));
         item.LoopAndRumble = SoundLoopAndRumble.CreateFromBinary(frame);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
     }
 }
 

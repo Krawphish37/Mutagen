@@ -116,7 +116,9 @@ partial class WeatherBinaryCreateTranslation
         {
             throw new ArgumentException();
         }
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(stream, $"{nameof(Weather.CloudTextures)}[{layer}]");
         var subRec = stream.ReadSubrecord();
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(stream);
         textures[layer] = new AssetLink<SkyrimTextureAssetType>(
             BinaryStringUtility.ProcessWholeToZString(subRec.Content, stream.MetaData.Encodings.NonTranslated));
     }
@@ -182,10 +184,13 @@ partial class WeatherBinaryCreateTranslation
     /// <summary>ONAM, the speeds of layers 0 to 3 in the older form</summary>
     public static void FillOlderCloudYSpeeds(MutagenFrame frame, CloudLayer[] clouds)
     {
-        var speeds = frame.ReadSubrecord().Content;
+        var at = ValuePositionRecorder.Here(frame);
+        var subRec = frame.ReadSubrecord();
+        var speeds = subRec.Content;
         for (int i = 0; i < speeds.Length && i < OlderWeatherClouds.NumLayers; i++)
         {
             clouds[i].YSpeed = OlderWeatherClouds.ToSpeed(speeds[i]);
+            if (at >= 0) ValuePositionRecorder.At($"{nameof(Weather.Clouds)}[{i}].{nameof(CloudLayer.YSpeed)}", at + subRec.HeaderLength + i, 1, converted: true);
         }
     }
 

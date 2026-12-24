@@ -67,40 +67,54 @@ partial class LightingTemplateBinaryCreateTranslation
     public static partial void FillBinaryAmbientColorsCustom(MutagenFrame frame, ILightingTemplateInternal item)
     {
         if (frame.Complete) return;
-        if (!LightingTemplateStoredData.IsOlderForm(item.FormVersion, frame.Remaining))
-        {
-            item.AmbientColors = AmbientColors.CreateFromBinary(frame);
-            return;
-        }
+        var older = LightingTemplateStoredData.IsOlderForm(item.FormVersion, frame.Remaining);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.AmbientColors));
+        item.AmbientColors = AmbientColors.CreateFromBinary(older ? frame.SpawnWithLength(LightingTemplateStoredData.OlderAmbientLength) : frame);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+        if (!older) return;
         // The fog is read here too, so DATA ends for the generated code where it ends for the overlay: at Break0
-        item.AmbientColors = AmbientColors.CreateFromBinary(frame.SpawnWithLength(LightingTemplateStoredData.OlderAmbientLength));
-        item.FogFarColor = frame.ReadColor(ColorBinaryType.Alpha);
-        item.FogMax = frame.ReadFloat();
+        FillBinaryFogFarColorCustom(frame, item);
+        FillBinaryFogMaxCustom(frame, item);
     }
 
     public static partial void FillBinaryFogFarColorCustom(MutagenFrame frame, ILightingTemplateInternal item)
     {
-        if (frame.Remaining >= 4) item.FogFarColor = frame.ReadColor(ColorBinaryType.Alpha);
+        if (frame.Remaining < 4) return;
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.FogFarColor));
+        item.FogFarColor = frame.ReadColor(ColorBinaryType.Alpha);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
     }
 
     public static partial void FillBinaryFogMaxCustom(MutagenFrame frame, ILightingTemplateInternal item)
     {
-        if (frame.Remaining >= 4) item.FogMax = frame.ReadFloat();
+        if (frame.Remaining < 4) return;
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.FogMax));
+        item.FogMax = frame.ReadFloat();
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
     }
 
     public static partial void FillBinaryLightFadeStartDistanceCustom(MutagenFrame frame, ILightingTemplateInternal item)
     {
-        if (frame.Remaining >= 4) item.LightFadeStartDistance = frame.ReadFloat();
+        if (frame.Remaining < 4) return;
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.LightFadeStartDistance));
+        item.LightFadeStartDistance = frame.ReadFloat();
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
     }
 
     public static partial void FillBinaryLightFadeEndDistanceCustom(MutagenFrame frame, ILightingTemplateInternal item)
     {
-        if (frame.Remaining >= 4) item.LightFadeEndDistance = frame.ReadFloat();
+        if (frame.Remaining < 4) return;
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.LightFadeEndDistance));
+        item.LightFadeEndDistance = frame.ReadFloat();
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
     }
 
     public static partial void FillBinaryUnknownCustom(MutagenFrame frame, ILightingTemplateInternal item)
     {
-        if (frame.Remaining >= 4) item.Unknown = frame.ReadInt32();
+        if (frame.Remaining < 4) return;
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.Unknown));
+        item.Unknown = frame.ReadInt32();
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
     }
 }
 

@@ -79,14 +79,27 @@ partial class DialogResponsesBinaryCreateTranslation
         {
             return (int)DialogResponses_FieldIndex.Flags;
         }
-        item.Flags = OlderDialogFlags.Read(frame.ReadSubrecord().Content);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.Flags));
+        var at = ValuePositionRecorder.Here(frame);
+        var data = frame.ReadSubrecord();
+        item.Flags = OlderDialogFlags.Read(data.Content);
+        if (at >= 0)
+        {
+            at += data.HeaderLength;
+            ValuePositionRecorder.At(nameof(DialogResponseFlags.Unknown), at, 2);
+            ValuePositionRecorder.At(nameof(DialogResponseFlags.Flags), at + 2, 2);
+            ValuePositionRecorder.At(nameof(DialogResponseFlags.ResetHours), at + 4, 4, converted: true);
+            ValuePositionRecorder.End(frame);
+        }
         return (int)DialogResponses_FieldIndex.Flags;
     }
 
     public static partial void FillBinaryFlagsCustom(MutagenFrame frame, IDialogResponsesInternal item, PreviousParse lastParsed)
     {
         if (item.Flags?.Unknown != null && MajorRecordUnknownSubrecords.KeepRepeat(item, frame)) return;
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.Flags));
         item.Flags = DialogResponseFlags.CreateFromBinary(frame);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
     }
 }
 

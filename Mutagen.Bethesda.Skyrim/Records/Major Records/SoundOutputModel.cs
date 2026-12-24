@@ -65,6 +65,20 @@ internal static class OlderSoundOutput
         BR = data[7],
     };
 
+    /// <summary>For a recording of value positions: where the levels of a row's 8 speakers stand</summary>
+    internal static void NotePositions(string channel, long at)
+    {
+        ReadOnlySpan<string> speakers =
+        [
+            nameof(SoundOutputChannel.L), nameof(SoundOutputChannel.R), nameof(SoundOutputChannel.C), nameof(SoundOutputChannel.LFE),
+            nameof(SoundOutputChannel.RL), nameof(SoundOutputChannel.RR), nameof(SoundOutputChannel.BL), nameof(SoundOutputChannel.BR),
+        ];
+        for (int i = 0; i < speakers.Length; i++)
+        {
+            ValuePositionRecorder.At($"{channel}.{speakers[i]}", at + i, 1);
+        }
+    }
+
     internal static bool WritesFlags(ISoundOutputModelGetter item) => IsOlder(item.FormVersion)
         && item.Data is { Unknown: 0, ReverbSendPercent: 0 };
 
@@ -82,13 +96,23 @@ partial class SoundOutputModelBinaryCreateTranslation
         {
             return null;
         }
-        item.Data = OlderSoundOutput.ReadFlags(frame.ReadSubrecord().Content);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.Data));
+        var at = ValuePositionRecorder.Here(frame);
+        var data = frame.ReadSubrecord();
+        item.Data = OlderSoundOutput.ReadFlags(data.Content);
+        if (at >= 0)
+        {
+            ValuePositionRecorder.At(nameof(SoundOutputData.Flags), at + data.HeaderLength, OlderSoundOutput.FlagsLength);
+            ValuePositionRecorder.End(frame);
+        }
         return (int)SoundOutputModel_FieldIndex.Data;
     }
 
     public static partial void FillBinaryDataCustom(MutagenFrame frame, ISoundOutputModelInternal item, PreviousParse lastParsed)
     {
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.Data));
         item.Data = SoundOutputData.CreateFromBinary(frame);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
     }
 
     public static partial ParseResult FillBinaryOlderOutputChannelsCustom(MutagenFrame frame, ISoundOutputModelInternal item, PreviousParse lastParsed)
@@ -98,13 +122,25 @@ partial class SoundOutputModelBinaryCreateTranslation
         {
             return null;
         }
-        item.OutputChannels = OlderSoundOutput.ReadChannels(frame.ReadSubrecord().Content);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.OutputChannels));
+        var at = ValuePositionRecorder.Here(frame);
+        var data = frame.ReadSubrecord();
+        item.OutputChannels = OlderSoundOutput.ReadChannels(data.Content);
+        if (at >= 0)
+        {
+            at += data.HeaderLength;
+            OlderSoundOutput.NotePositions(nameof(SoundOutputChannels.Channel1), at);
+            OlderSoundOutput.NotePositions(nameof(SoundOutputChannels.Channel2), at + 8);
+            ValuePositionRecorder.End(frame);
+        }
         return (int)SoundOutputModel_FieldIndex.OutputChannels;
     }
 
     public static partial void FillBinaryOutputChannelsCustom(MutagenFrame frame, ISoundOutputModelInternal item, PreviousParse lastParsed)
     {
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.OutputChannels));
         item.OutputChannels = SoundOutputChannels.CreateFromBinary(frame);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
     }
 }
 

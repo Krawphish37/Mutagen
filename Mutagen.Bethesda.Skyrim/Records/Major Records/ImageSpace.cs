@@ -60,6 +60,26 @@ internal static class OlderImageSpace
         Amount = data.Slice(0x28, 4).Float(),
         Color = data.Slice(0x2C, 12).ReadColor(ColorBinaryType.NoAlphaFloat),
     };
+
+    /// <summary>For a recording of value positions: where the values stand, the fifth number being two of them</summary>
+    internal static void NotePositions(long at)
+    {
+        void Note(string part, string value, int offset, int length = 4) => ValuePositionRecorder.At($"{part}.{value}", at + offset, length);
+        const string hdr = nameof(IImageSpaceGetter.Hdr), cinematic = nameof(IImageSpaceGetter.Cinematic), tint = nameof(IImageSpaceGetter.Tint);
+        Note(hdr, nameof(ImageSpaceHdr.EyeAdaptSpeed), 0x0);
+        Note(hdr, nameof(ImageSpaceHdr.BloomBlurRadius), 0x4);
+        Note(hdr, nameof(ImageSpaceHdr.BloomThreshold), 0x8);
+        Note(hdr, nameof(ImageSpaceHdr.BloomScale), 0xC);
+        Note(hdr, nameof(ImageSpaceHdr.ReceiveBloomThreshold), 0x10);
+        Note(hdr, nameof(ImageSpaceHdr.White), 0x10);
+        Note(hdr, nameof(ImageSpaceHdr.SunlightScale), 0x14);
+        Note(hdr, nameof(ImageSpaceHdr.SkyScale), 0x18);
+        Note(cinematic, nameof(ImageSpaceCinematic.Saturation), 0x1C);
+        Note(cinematic, nameof(ImageSpaceCinematic.Brightness), 0x20);
+        Note(cinematic, nameof(ImageSpaceCinematic.Contrast), 0x24);
+        Note(tint, nameof(ImageSpaceTint.Amount), 0x28);
+        Note(tint, nameof(ImageSpaceTint.Color), 0x2C, 12);
+    }
 }
 
 partial class ImageSpaceBinaryCreateTranslation
@@ -73,7 +93,10 @@ partial class ImageSpaceBinaryCreateTranslation
         {
             return null;
         }
-        var data = frame.ReadSubrecord().Content;
+        var at = ValuePositionRecorder.Here(frame);
+        var subrecord = frame.ReadSubrecord();
+        if (at >= 0) OlderImageSpace.NotePositions(at + subrecord.HeaderLength);
+        var data = subrecord.Content;
         item.Hdr = OlderImageSpace.ReadHdr(data);
         item.Cinematic = OlderImageSpace.ReadCinematic(data);
         item.Tint = OlderImageSpace.ReadTint(data);
@@ -82,17 +105,23 @@ partial class ImageSpaceBinaryCreateTranslation
 
     public static partial void FillBinaryHdrCustom(MutagenFrame frame, IImageSpaceInternal item, PreviousParse lastParsed)
     {
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.Hdr));
         item.Hdr = ImageSpaceHdr.CreateFromBinary(frame);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
     }
 
     public static partial void FillBinaryCinematicCustom(MutagenFrame frame, IImageSpaceInternal item, PreviousParse lastParsed)
     {
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.Cinematic));
         item.Cinematic = ImageSpaceCinematic.CreateFromBinary(frame);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
     }
 
     public static partial void FillBinaryTintCustom(MutagenFrame frame, IImageSpaceInternal item, PreviousParse lastParsed)
     {
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.Tint));
         item.Tint = ImageSpaceTint.CreateFromBinary(frame);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
     }
 }
 
