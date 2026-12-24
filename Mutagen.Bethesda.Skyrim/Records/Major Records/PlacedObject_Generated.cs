@@ -365,6 +365,16 @@ namespace Mutagen.Bethesda.Skyrim
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkNullableGetter<IPlacedGetter> IPlacedObjectGetter.XCZR => this.XCZR;
         #endregion
+        #region XCZC
+        private readonly IFormLinkNullable<ICellGetter> _XCZC = new FormLinkNullable<ICellGetter>();
+        public IFormLinkNullable<ICellGetter> XCZC
+        {
+            get => _XCZC;
+            set => _XCZC.SetTo(value);
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IFormLinkNullableGetter<ICellGetter> IPlacedObjectGetter.XCZC => this.XCZC;
+        #endregion
         #region XCZA
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         protected MemorySlice<Byte>? _XCZA;
@@ -375,16 +385,6 @@ namespace Mutagen.Bethesda.Skyrim
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         ReadOnlyMemorySlice<Byte>? IPlacedObjectGetter.XCZA => this.XCZA;
-        #endregion
-        #region XCZC
-        private readonly IFormLinkNullable<ICellGetter> _XCZC = new FormLinkNullable<ICellGetter>();
-        public IFormLinkNullable<ICellGetter> XCZC
-        {
-            get => _XCZC;
-            set => _XCZC.SetTo(value);
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkNullableGetter<ICellGetter> IPlacedObjectGetter.XCZC => this.XCZC;
         #endregion
         #region Scale
         public Single? Scale { get; set; }
@@ -677,8 +677,8 @@ namespace Mutagen.Bethesda.Skyrim
                 this.WaterVelocity = new MaskItem<TItem, WaterVelocity.Mask<TItem>?>(initialValue, new WaterVelocity.Mask<TItem>(initialValue));
                 this.XCVL = initialValue;
                 this.XCZR = initialValue;
-                this.XCZA = initialValue;
                 this.XCZC = initialValue;
+                this.XCZA = initialValue;
                 this.Scale = initialValue;
                 this.SpawnContainer = initialValue;
                 this.ActivateParents = new MaskItem<TItem, ActivateParents.Mask<TItem>?>(initialValue, new ActivateParents.Mask<TItem>(initialValue));
@@ -749,8 +749,8 @@ namespace Mutagen.Bethesda.Skyrim
                 TItem WaterVelocity,
                 TItem XCVL,
                 TItem XCZR,
-                TItem XCZA,
                 TItem XCZC,
+                TItem XCZA,
                 TItem Scale,
                 TItem SpawnContainer,
                 TItem ActivateParents,
@@ -820,8 +820,8 @@ namespace Mutagen.Bethesda.Skyrim
                 this.WaterVelocity = new MaskItem<TItem, WaterVelocity.Mask<TItem>?>(WaterVelocity, new WaterVelocity.Mask<TItem>(WaterVelocity));
                 this.XCVL = XCVL;
                 this.XCZR = XCZR;
-                this.XCZA = XCZA;
                 this.XCZC = XCZC;
+                this.XCZA = XCZA;
                 this.Scale = Scale;
                 this.SpawnContainer = SpawnContainer;
                 this.ActivateParents = new MaskItem<TItem, ActivateParents.Mask<TItem>?>(ActivateParents, new ActivateParents.Mask<TItem>(ActivateParents));
@@ -890,8 +890,8 @@ namespace Mutagen.Bethesda.Skyrim
             public MaskItem<TItem, WaterVelocity.Mask<TItem>?>? WaterVelocity { get; set; }
             public TItem XCVL;
             public TItem XCZR;
-            public TItem XCZA;
             public TItem XCZC;
+            public TItem XCZA;
             public TItem Scale;
             public TItem SpawnContainer;
             public MaskItem<TItem, ActivateParents.Mask<TItem>?>? ActivateParents { get; set; }
@@ -962,8 +962,8 @@ namespace Mutagen.Bethesda.Skyrim
                 if (!object.Equals(this.WaterVelocity, rhs.WaterVelocity)) return false;
                 if (!object.Equals(this.XCVL, rhs.XCVL)) return false;
                 if (!object.Equals(this.XCZR, rhs.XCZR)) return false;
-                if (!object.Equals(this.XCZA, rhs.XCZA)) return false;
                 if (!object.Equals(this.XCZC, rhs.XCZC)) return false;
+                if (!object.Equals(this.XCZA, rhs.XCZA)) return false;
                 if (!object.Equals(this.Scale, rhs.Scale)) return false;
                 if (!object.Equals(this.SpawnContainer, rhs.SpawnContainer)) return false;
                 if (!object.Equals(this.ActivateParents, rhs.ActivateParents)) return false;
@@ -1026,8 +1026,8 @@ namespace Mutagen.Bethesda.Skyrim
                 hash.Add(this.WaterVelocity);
                 hash.Add(this.XCVL);
                 hash.Add(this.XCZR);
-                hash.Add(this.XCZA);
                 hash.Add(this.XCZC);
+                hash.Add(this.XCZA);
                 hash.Add(this.Scale);
                 hash.Add(this.SpawnContainer);
                 hash.Add(this.ActivateParents);
@@ -1169,8 +1169,8 @@ namespace Mutagen.Bethesda.Skyrim
                 }
                 if (!eval(this.XCVL)) return false;
                 if (!eval(this.XCZR)) return false;
-                if (!eval(this.XCZA)) return false;
                 if (!eval(this.XCZC)) return false;
+                if (!eval(this.XCZA)) return false;
                 if (!eval(this.Scale)) return false;
                 if (!eval(this.SpawnContainer)) return false;
                 if (ActivateParents != null)
@@ -1359,8 +1359,8 @@ namespace Mutagen.Bethesda.Skyrim
                 }
                 if (eval(this.XCVL)) return true;
                 if (eval(this.XCZR)) return true;
-                if (eval(this.XCZA)) return true;
                 if (eval(this.XCZC)) return true;
+                if (eval(this.XCZA)) return true;
                 if (eval(this.Scale)) return true;
                 if (eval(this.SpawnContainer)) return true;
                 if (ActivateParents != null)
@@ -1536,8 +1536,8 @@ namespace Mutagen.Bethesda.Skyrim
                 obj.WaterVelocity = this.WaterVelocity == null ? null : new MaskItem<R, WaterVelocity.Mask<R>?>(eval(this.WaterVelocity.Overall), this.WaterVelocity.Specific?.Translate(eval));
                 obj.XCVL = eval(this.XCVL);
                 obj.XCZR = eval(this.XCZR);
-                obj.XCZA = eval(this.XCZA);
                 obj.XCZC = eval(this.XCZC);
+                obj.XCZA = eval(this.XCZA);
                 obj.Scale = eval(this.Scale);
                 obj.SpawnContainer = eval(this.SpawnContainer);
                 obj.ActivateParents = this.ActivateParents == null ? null : new MaskItem<R, ActivateParents.Mask<R>?>(eval(this.ActivateParents.Overall), this.ActivateParents.Specific?.Translate(eval));
@@ -1791,13 +1791,13 @@ namespace Mutagen.Bethesda.Skyrim
                     {
                         sb.AppendItem(XCZR, "XCZR");
                     }
-                    if (printMask?.XCZA ?? true)
-                    {
-                        sb.AppendItem(XCZA, "XCZA");
-                    }
                     if (printMask?.XCZC ?? true)
                     {
                         sb.AppendItem(XCZC, "XCZC");
+                    }
+                    if (printMask?.XCZA ?? true)
+                    {
+                        sb.AppendItem(XCZA, "XCZA");
                     }
                     if (printMask?.Scale ?? true)
                     {
@@ -1983,8 +1983,8 @@ namespace Mutagen.Bethesda.Skyrim
             public MaskItem<Exception?, WaterVelocity.ErrorMask?>? WaterVelocity;
             public Exception? XCVL;
             public Exception? XCZR;
-            public Exception? XCZA;
             public Exception? XCZC;
+            public Exception? XCZA;
             public Exception? Scale;
             public Exception? SpawnContainer;
             public MaskItem<Exception?, ActivateParents.ErrorMask?>? ActivateParents;
@@ -2079,10 +2079,10 @@ namespace Mutagen.Bethesda.Skyrim
                         return XCVL;
                     case PlacedObject_FieldIndex.XCZR:
                         return XCZR;
-                    case PlacedObject_FieldIndex.XCZA:
-                        return XCZA;
                     case PlacedObject_FieldIndex.XCZC:
                         return XCZC;
+                    case PlacedObject_FieldIndex.XCZA:
+                        return XCZA;
                     case PlacedObject_FieldIndex.Scale:
                         return Scale;
                     case PlacedObject_FieldIndex.SpawnContainer:
@@ -2236,11 +2236,11 @@ namespace Mutagen.Bethesda.Skyrim
                     case PlacedObject_FieldIndex.XCZR:
                         this.XCZR = ex;
                         break;
-                    case PlacedObject_FieldIndex.XCZA:
-                        this.XCZA = ex;
-                        break;
                     case PlacedObject_FieldIndex.XCZC:
                         this.XCZC = ex;
+                        break;
+                    case PlacedObject_FieldIndex.XCZA:
+                        this.XCZA = ex;
                         break;
                     case PlacedObject_FieldIndex.Scale:
                         this.Scale = ex;
@@ -2424,11 +2424,11 @@ namespace Mutagen.Bethesda.Skyrim
                     case PlacedObject_FieldIndex.XCZR:
                         this.XCZR = (Exception?)obj;
                         break;
-                    case PlacedObject_FieldIndex.XCZA:
-                        this.XCZA = (Exception?)obj;
-                        break;
                     case PlacedObject_FieldIndex.XCZC:
                         this.XCZC = (Exception?)obj;
+                        break;
+                    case PlacedObject_FieldIndex.XCZA:
+                        this.XCZA = (Exception?)obj;
                         break;
                     case PlacedObject_FieldIndex.Scale:
                         this.Scale = (Exception?)obj;
@@ -2552,8 +2552,8 @@ namespace Mutagen.Bethesda.Skyrim
                 if (WaterVelocity != null) return true;
                 if (XCVL != null) return true;
                 if (XCZR != null) return true;
-                if (XCZA != null) return true;
                 if (XCZC != null) return true;
+                if (XCZA != null) return true;
                 if (Scale != null) return true;
                 if (SpawnContainer != null) return true;
                 if (ActivateParents != null) return true;
@@ -2744,10 +2744,10 @@ namespace Mutagen.Bethesda.Skyrim
                     sb.AppendItem(XCZR, "XCZR");
                 }
                 {
-                    sb.AppendItem(XCZA, "XCZA");
+                    sb.AppendItem(XCZC, "XCZC");
                 }
                 {
-                    sb.AppendItem(XCZC, "XCZC");
+                    sb.AppendItem(XCZA, "XCZA");
                 }
                 {
                     sb.AppendItem(Scale, "Scale");
@@ -2888,8 +2888,8 @@ namespace Mutagen.Bethesda.Skyrim
                 ret.WaterVelocity = this.WaterVelocity.Combine(rhs.WaterVelocity, (l, r) => l.Combine(r));
                 ret.XCVL = this.XCVL.Combine(rhs.XCVL);
                 ret.XCZR = this.XCZR.Combine(rhs.XCZR);
-                ret.XCZA = this.XCZA.Combine(rhs.XCZA);
                 ret.XCZC = this.XCZC.Combine(rhs.XCZC);
+                ret.XCZA = this.XCZA.Combine(rhs.XCZA);
                 ret.Scale = this.Scale.Combine(rhs.Scale);
                 ret.SpawnContainer = this.SpawnContainer.Combine(rhs.SpawnContainer);
                 ret.ActivateParents = this.ActivateParents.Combine(rhs.ActivateParents, (l, r) => l.Combine(r));
@@ -2969,8 +2969,8 @@ namespace Mutagen.Bethesda.Skyrim
             public WaterVelocity.TranslationMask? WaterVelocity;
             public bool XCVL;
             public bool XCZR;
-            public bool XCZA;
             public bool XCZC;
+            public bool XCZA;
             public bool Scale;
             public bool SpawnContainer;
             public ActivateParents.TranslationMask? ActivateParents;
@@ -3026,8 +3026,8 @@ namespace Mutagen.Bethesda.Skyrim
                 this.XWCS = defaultOn;
                 this.XCVL = defaultOn;
                 this.XCZR = defaultOn;
-                this.XCZA = defaultOn;
                 this.XCZC = defaultOn;
+                this.XCZA = defaultOn;
                 this.Scale = defaultOn;
                 this.SpawnContainer = defaultOn;
                 this.LeveledItemBaseObject = defaultOn;
@@ -3084,8 +3084,8 @@ namespace Mutagen.Bethesda.Skyrim
                 ret.Add((WaterVelocity != null ? WaterVelocity.OnOverall : DefaultOn, WaterVelocity?.GetCrystal()));
                 ret.Add((XCVL, null));
                 ret.Add((XCZR, null));
-                ret.Add((XCZA, null));
                 ret.Add((XCZC, null));
+                ret.Add((XCZA, null));
                 ret.Add((Scale, null));
                 ret.Add((SpawnContainer, null));
                 ret.Add((ActivateParents != null ? ActivateParents.OnOverall : DefaultOn, ActivateParents?.GetCrystal()));
@@ -3304,8 +3304,8 @@ namespace Mutagen.Bethesda.Skyrim
         new WaterVelocity? WaterVelocity { get; set; }
         new MemorySlice<Byte>? XCVL { get; set; }
         new IFormLinkNullable<IPlacedGetter> XCZR { get; set; }
-        new MemorySlice<Byte>? XCZA { get; set; }
         new IFormLinkNullable<ICellGetter> XCZC { get; set; }
+        new MemorySlice<Byte>? XCZA { get; set; }
         new Single? Scale { get; set; }
         new IFormLinkNullable<IPlacedObjectGetter> SpawnContainer { get; set; }
         new ActivateParents? ActivateParents { get; set; }
@@ -3393,8 +3393,8 @@ namespace Mutagen.Bethesda.Skyrim
         IWaterVelocityGetter? WaterVelocity { get; }
         ReadOnlyMemorySlice<Byte>? XCVL { get; }
         IFormLinkNullableGetter<IPlacedGetter> XCZR { get; }
-        ReadOnlyMemorySlice<Byte>? XCZA { get; }
         IFormLinkNullableGetter<ICellGetter> XCZC { get; }
+        ReadOnlyMemorySlice<Byte>? XCZA { get; }
         Single? Scale { get; }
         IFormLinkNullableGetter<IPlacedObjectGetter> SpawnContainer { get; }
         IActivateParentsGetter? ActivateParents { get; }
@@ -3631,8 +3631,8 @@ namespace Mutagen.Bethesda.Skyrim
         WaterVelocity = 36,
         XCVL = 37,
         XCZR = 38,
-        XCZA = 39,
-        XCZC = 40,
+        XCZC = 39,
+        XCZA = 40,
         Scale = 41,
         SpawnContainer = 42,
         ActivateParents = 43,
@@ -3736,8 +3736,8 @@ namespace Mutagen.Bethesda.Skyrim
                 RecordTypes.XWCU,
                 RecordTypes.XCVL,
                 RecordTypes.XCZR,
-                RecordTypes.XCZA,
                 RecordTypes.XCZC,
+                RecordTypes.XCZA,
                 RecordTypes.XSCL,
                 RecordTypes.XSPC,
                 RecordTypes.XAPD,
@@ -3839,8 +3839,8 @@ namespace Mutagen.Bethesda.Skyrim
             item.WaterVelocity = null;
             item.XCVL = default;
             item.XCZR.Clear();
-            item.XCZA = default;
             item.XCZC.Clear();
+            item.XCZA = default;
             item.Scale = default;
             item.SpawnContainer.Clear();
             item.ActivateParents = null;
@@ -4080,8 +4080,8 @@ namespace Mutagen.Bethesda.Skyrim
                 include);
             ret.XCVL = MemorySliceExt.SequenceEqual(item.XCVL, rhs.XCVL);
             ret.XCZR = item.XCZR.Equals(rhs.XCZR);
-            ret.XCZA = MemorySliceExt.SequenceEqual(item.XCZA, rhs.XCZA);
             ret.XCZC = item.XCZC.Equals(rhs.XCZC);
+            ret.XCZA = MemorySliceExt.SequenceEqual(item.XCZA, rhs.XCZA);
             ret.Scale = item.Scale.EqualsWithin(rhs.Scale);
             ret.SpawnContainer = item.SpawnContainer.Equals(rhs.SpawnContainer);
             ret.ActivateParents = EqualsMaskHelper.EqualsHelper(
@@ -4367,14 +4367,14 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 sb.AppendItem(item.XCZR.FormKeyNullable, "XCZR");
             }
+            if (printMask?.XCZC ?? true)
+            {
+                sb.AppendItem(item.XCZC.FormKeyNullable, "XCZC");
+            }
             if ((printMask?.XCZA ?? true)
                 && item.XCZA is {} XCZAItem)
             {
                 sb.AppendLine($"XCZA => {SpanExt.ToHexString(XCZAItem)}");
-            }
-            if (printMask?.XCZC ?? true)
-            {
-                sb.AppendItem(item.XCZC.FormKeyNullable, "XCZC");
             }
             if ((printMask?.Scale ?? true)
                 && item.Scale is {} ScaleItem)
@@ -4736,13 +4736,13 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 if (!lhs.XCZR.Equals(rhs.XCZR)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.XCZA) ?? true))
-            {
-                if (!MemorySliceExt.SequenceEqual(lhs.XCZA, rhs.XCZA)) return false;
-            }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.XCZC) ?? true))
             {
                 if (!lhs.XCZC.Equals(rhs.XCZC)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.XCZA) ?? true))
+            {
+                if (!MemorySliceExt.SequenceEqual(lhs.XCZA, rhs.XCZA)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.Scale) ?? true))
             {
@@ -5007,11 +5007,11 @@ namespace Mutagen.Bethesda.Skyrim
                 hash.AddBytes(XCVLItem);
             }
             hash.Add(item.XCZR);
+            hash.Add(item.XCZC);
             if (item.XCZA is {} XCZAItem)
             {
                 hash.AddBytes(XCZAItem);
             }
-            hash.Add(item.XCZC);
             if (item.Scale is {} Scaleitem)
             {
                 hash.Add(Scaleitem);
@@ -5792,6 +5792,10 @@ namespace Mutagen.Bethesda.Skyrim
             {
                 item.XCZR.SetTo(rhs.XCZR.FormKeyNullable);
             }
+            if ((copyMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.XCZC) ?? true))
+            {
+                item.XCZC.SetTo(rhs.XCZC.FormKeyNullable);
+            }
             if ((copyMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.XCZA) ?? true))
             {
                 if(rhs.XCZA is {} XCZArhs)
@@ -5802,10 +5806,6 @@ namespace Mutagen.Bethesda.Skyrim
                 {
                     item.XCZA = default;
                 }
-            }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.XCZC) ?? true))
-            {
-                item.XCZC.SetTo(rhs.XCZC.FormKeyNullable);
             }
             if ((copyMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.Scale) ?? true))
             {
@@ -6475,14 +6475,14 @@ namespace Mutagen.Bethesda.Skyrim
                 writer: writer,
                 item: item.XCZR,
                 header: translationParams.ConvertToCustom(RecordTypes.XCZR));
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                writer: writer,
-                item: item.XCZA,
-                header: translationParams.ConvertToCustom(RecordTypes.XCZA));
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
                 item: item.XCZC,
                 header: translationParams.ConvertToCustom(RecordTypes.XCZC));
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.XCZA,
+                header: translationParams.ConvertToCustom(RecordTypes.XCZA));
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
                 item: item.Scale,
@@ -6937,14 +6937,6 @@ namespace Mutagen.Bethesda.Skyrim
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.XCZR;
                 }
-                case RecordTypeInts.XCZA:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XCZA");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.XCZA = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)PlacedObject_FieldIndex.XCZA;
-                }
                 case RecordTypeInts.XCZC:
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XCZC");
@@ -6952,6 +6944,14 @@ namespace Mutagen.Bethesda.Skyrim
                     item.XCZC.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.XCZC;
+                }
+                case RecordTypeInts.XCZA:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XCZA");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.XCZA = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)PlacedObject_FieldIndex.XCZA;
                 }
                 case RecordTypeInts.XSCL:
                 {
@@ -7350,13 +7350,13 @@ namespace Mutagen.Bethesda.Skyrim
         private int? _XCZRLocation;
         public IFormLinkNullableGetter<IPlacedGetter> XCZR => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IPlacedGetter>(_package, _recordData, _XCZRLocation);
         #endregion
-        #region XCZA
-        private int? _XCZALocation;
-        public ReadOnlyMemorySlice<Byte>? XCZA => _XCZALocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _XCZALocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
-        #endregion
         #region XCZC
         private int? _XCZCLocation;
         public IFormLinkNullableGetter<ICellGetter> XCZC => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ICellGetter>(_package, _recordData, _XCZCLocation);
+        #endregion
+        #region XCZA
+        private int? _XCZALocation;
+        public ReadOnlyMemorySlice<Byte>? XCZA => _XCZALocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _XCZALocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
         #endregion
         #region Scale
         private int? _ScaleLocation;
@@ -7693,15 +7693,15 @@ namespace Mutagen.Bethesda.Skyrim
                     _XCZRLocation = (stream.Position - offset);
                     return (int)PlacedObject_FieldIndex.XCZR;
                 }
-                case RecordTypeInts.XCZA:
-                {
-                    _XCZALocation = (stream.Position - offset);
-                    return (int)PlacedObject_FieldIndex.XCZA;
-                }
                 case RecordTypeInts.XCZC:
                 {
                     _XCZCLocation = (stream.Position - offset);
                     return (int)PlacedObject_FieldIndex.XCZC;
+                }
+                case RecordTypeInts.XCZA:
+                {
+                    _XCZALocation = (stream.Position - offset);
+                    return (int)PlacedObject_FieldIndex.XCZA;
                 }
                 case RecordTypeInts.XSCL:
                 {

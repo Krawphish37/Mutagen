@@ -3074,8 +3074,8 @@
     <Property name="XCVR" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="XCVR" />
     <Property name="XCVL" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="XCVL" />
     <Property name="CurrentZoneReference" type="IFormLinkNullable&lt;IPlacedGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XCZR" />
-    <Property name="XCZA" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="XCZA" />
     <Property name="CurrentZoneCell" type="IFormLinkNullable&lt;ICellGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XCZC" />
+    <Property name="XCZA" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="XCZA" />
     <Property name="Scale" type="Single" field="Float" nullable="true" binary="Normal" subrecords="XSCL" />
     <Property name="DistantLodData" type="ExtendedList&lt;Single&gt;" field="List" nullable="true" binary="Normal" subrecords="XLOD" />
     <Property name="Position" type="P3Float" field="P3Float" nullable="false" binary="Normal" data="DATA" offset="0" length="12" />

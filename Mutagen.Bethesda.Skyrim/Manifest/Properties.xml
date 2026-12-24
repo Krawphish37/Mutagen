@@ -4876,8 +4876,8 @@
     <Property name="WaterVelocity" type="WaterVelocity" field="Loqui" nullable="true" binary="Normal" subrecords="XWCU" />
     <Property name="XCVL" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="XCVL" />
     <Property name="XCZR" type="IFormLinkNullable&lt;IPlacedGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XCZR" />
-    <Property name="XCZA" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="XCZA" />
     <Property name="XCZC" type="IFormLinkNullable&lt;ICellGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XCZC" />
+    <Property name="XCZA" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="true" binary="Normal" subrecords="XCZA" />
     <Property name="Scale" type="Single" field="Float" nullable="true" binary="Normal" subrecords="XSCL" />
     <Property name="SpawnContainer" type="IFormLinkNullable&lt;IPlacedObjectGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="XSPC" />
     <Property name="ActivateParents" type="ActivateParents" field="Loqui" nullable="true" binary="Normal" subrecords="XAPD" />

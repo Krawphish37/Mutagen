@@ -679,6 +679,16 @@ namespace Mutagen.Bethesda.Fallout4
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IFormLinkNullableGetter<IPlacedGetter> IPlacedObjectGetter.CurrentZoneReference => this.CurrentZoneReference;
         #endregion
+        #region CurrentZoneCell
+        private readonly IFormLinkNullable<ICellGetter> _CurrentZoneCell = new FormLinkNullable<ICellGetter>();
+        public IFormLinkNullable<ICellGetter> CurrentZoneCell
+        {
+            get => _CurrentZoneCell;
+            set => _CurrentZoneCell.SetTo(value);
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IFormLinkNullableGetter<ICellGetter> IPlacedObjectGetter.CurrentZoneCell => this.CurrentZoneCell;
+        #endregion
         #region XCZA
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         protected MemorySlice<Byte>? _XCZA;
@@ -689,16 +699,6 @@ namespace Mutagen.Bethesda.Fallout4
         }
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         ReadOnlyMemorySlice<Byte>? IPlacedObjectGetter.XCZA => this.XCZA;
-        #endregion
-        #region CurrentZoneCell
-        private readonly IFormLinkNullable<ICellGetter> _CurrentZoneCell = new FormLinkNullable<ICellGetter>();
-        public IFormLinkNullable<ICellGetter> CurrentZoneCell
-        {
-            get => _CurrentZoneCell;
-            set => _CurrentZoneCell.SetTo(value);
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        IFormLinkNullableGetter<ICellGetter> IPlacedObjectGetter.CurrentZoneCell => this.CurrentZoneCell;
         #endregion
         #region Scale
         public Single? Scale { get; set; }
@@ -821,8 +821,8 @@ namespace Mutagen.Bethesda.Fallout4
                 this.XCVR = initialValue;
                 this.XCVL = initialValue;
                 this.CurrentZoneReference = initialValue;
-                this.XCZA = initialValue;
                 this.CurrentZoneCell = initialValue;
+                this.XCZA = initialValue;
                 this.Scale = initialValue;
                 this.DistantLodData = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.Position = initialValue;
@@ -907,8 +907,8 @@ namespace Mutagen.Bethesda.Fallout4
                 TItem XCVR,
                 TItem XCVL,
                 TItem CurrentZoneReference,
-                TItem XCZA,
                 TItem CurrentZoneCell,
+                TItem XCZA,
                 TItem Scale,
                 TItem DistantLodData,
                 TItem Position,
@@ -992,8 +992,8 @@ namespace Mutagen.Bethesda.Fallout4
                 this.XCVR = XCVR;
                 this.XCVL = XCVL;
                 this.CurrentZoneReference = CurrentZoneReference;
-                this.XCZA = XCZA;
                 this.CurrentZoneCell = CurrentZoneCell;
+                this.XCZA = XCZA;
                 this.Scale = Scale;
                 this.DistantLodData = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(DistantLodData, []);
                 this.Position = Position;
@@ -1076,8 +1076,8 @@ namespace Mutagen.Bethesda.Fallout4
             public TItem XCVR;
             public TItem XCVL;
             public TItem CurrentZoneReference;
-            public TItem XCZA;
             public TItem CurrentZoneCell;
+            public TItem XCZA;
             public TItem Scale;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? DistantLodData;
             public TItem Position;
@@ -1162,8 +1162,8 @@ namespace Mutagen.Bethesda.Fallout4
                 if (!object.Equals(this.XCVR, rhs.XCVR)) return false;
                 if (!object.Equals(this.XCVL, rhs.XCVL)) return false;
                 if (!object.Equals(this.CurrentZoneReference, rhs.CurrentZoneReference)) return false;
-                if (!object.Equals(this.XCZA, rhs.XCZA)) return false;
                 if (!object.Equals(this.CurrentZoneCell, rhs.CurrentZoneCell)) return false;
+                if (!object.Equals(this.XCZA, rhs.XCZA)) return false;
                 if (!object.Equals(this.Scale, rhs.Scale)) return false;
                 if (!object.Equals(this.DistantLodData, rhs.DistantLodData)) return false;
                 if (!object.Equals(this.Position, rhs.Position)) return false;
@@ -1240,8 +1240,8 @@ namespace Mutagen.Bethesda.Fallout4
                 hash.Add(this.XCVR);
                 hash.Add(this.XCVL);
                 hash.Add(this.CurrentZoneReference);
-                hash.Add(this.XCZA);
                 hash.Add(this.CurrentZoneCell);
+                hash.Add(this.XCZA);
                 hash.Add(this.Scale);
                 hash.Add(this.DistantLodData);
                 hash.Add(this.Position);
@@ -1480,8 +1480,8 @@ namespace Mutagen.Bethesda.Fallout4
                 if (!eval(this.XCVR)) return false;
                 if (!eval(this.XCVL)) return false;
                 if (!eval(this.CurrentZoneReference)) return false;
-                if (!eval(this.XCZA)) return false;
                 if (!eval(this.CurrentZoneCell)) return false;
+                if (!eval(this.XCZA)) return false;
                 if (!eval(this.Scale)) return false;
                 if (this.DistantLodData != null)
                 {
@@ -1728,8 +1728,8 @@ namespace Mutagen.Bethesda.Fallout4
                 if (eval(this.XCVR)) return true;
                 if (eval(this.XCVL)) return true;
                 if (eval(this.CurrentZoneReference)) return true;
-                if (eval(this.XCZA)) return true;
                 if (eval(this.CurrentZoneCell)) return true;
+                if (eval(this.XCZA)) return true;
                 if (eval(this.Scale)) return true;
                 if (this.DistantLodData != null)
                 {
@@ -1935,8 +1935,8 @@ namespace Mutagen.Bethesda.Fallout4
                 obj.XCVR = eval(this.XCVR);
                 obj.XCVL = eval(this.XCVL);
                 obj.CurrentZoneReference = eval(this.CurrentZoneReference);
-                obj.XCZA = eval(this.XCZA);
                 obj.CurrentZoneCell = eval(this.CurrentZoneCell);
+                obj.XCZA = eval(this.XCZA);
                 obj.Scale = eval(this.Scale);
                 if (DistantLodData != null)
                 {
@@ -2363,13 +2363,13 @@ namespace Mutagen.Bethesda.Fallout4
                     {
                         sb.AppendItem(CurrentZoneReference, "CurrentZoneReference");
                     }
-                    if (printMask?.XCZA ?? true)
-                    {
-                        sb.AppendItem(XCZA, "XCZA");
-                    }
                     if (printMask?.CurrentZoneCell ?? true)
                     {
                         sb.AppendItem(CurrentZoneCell, "CurrentZoneCell");
+                    }
+                    if (printMask?.XCZA ?? true)
+                    {
+                        sb.AppendItem(XCZA, "XCZA");
                     }
                     if (printMask?.Scale ?? true)
                     {
@@ -2485,8 +2485,8 @@ namespace Mutagen.Bethesda.Fallout4
             public Exception? XCVR;
             public Exception? XCVL;
             public Exception? CurrentZoneReference;
-            public Exception? XCZA;
             public Exception? CurrentZoneCell;
+            public Exception? XCZA;
             public Exception? Scale;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? DistantLodData;
             public Exception? Position;
@@ -2632,10 +2632,10 @@ namespace Mutagen.Bethesda.Fallout4
                         return XCVL;
                     case PlacedObject_FieldIndex.CurrentZoneReference:
                         return CurrentZoneReference;
-                    case PlacedObject_FieldIndex.XCZA:
-                        return XCZA;
                     case PlacedObject_FieldIndex.CurrentZoneCell:
                         return CurrentZoneCell;
+                    case PlacedObject_FieldIndex.XCZA:
+                        return XCZA;
                     case PlacedObject_FieldIndex.Scale:
                         return Scale;
                     case PlacedObject_FieldIndex.DistantLodData:
@@ -2854,11 +2854,11 @@ namespace Mutagen.Bethesda.Fallout4
                     case PlacedObject_FieldIndex.CurrentZoneReference:
                         this.CurrentZoneReference = ex;
                         break;
-                    case PlacedObject_FieldIndex.XCZA:
-                        this.XCZA = ex;
-                        break;
                     case PlacedObject_FieldIndex.CurrentZoneCell:
                         this.CurrentZoneCell = ex;
+                        break;
+                    case PlacedObject_FieldIndex.XCZA:
+                        this.XCZA = ex;
                         break;
                     case PlacedObject_FieldIndex.Scale:
                         this.Scale = ex;
@@ -3084,11 +3084,11 @@ namespace Mutagen.Bethesda.Fallout4
                     case PlacedObject_FieldIndex.CurrentZoneReference:
                         this.CurrentZoneReference = (Exception?)obj;
                         break;
-                    case PlacedObject_FieldIndex.XCZA:
-                        this.XCZA = (Exception?)obj;
-                        break;
                     case PlacedObject_FieldIndex.CurrentZoneCell:
                         this.CurrentZoneCell = (Exception?)obj;
+                        break;
+                    case PlacedObject_FieldIndex.XCZA:
+                        this.XCZA = (Exception?)obj;
                         break;
                     case PlacedObject_FieldIndex.Scale:
                         this.Scale = (Exception?)obj;
@@ -3180,8 +3180,8 @@ namespace Mutagen.Bethesda.Fallout4
                 if (XCVR != null) return true;
                 if (XCVL != null) return true;
                 if (CurrentZoneReference != null) return true;
-                if (XCZA != null) return true;
                 if (CurrentZoneCell != null) return true;
+                if (XCZA != null) return true;
                 if (Scale != null) return true;
                 if (DistantLodData != null) return true;
                 if (Position != null) return true;
@@ -3502,10 +3502,10 @@ namespace Mutagen.Bethesda.Fallout4
                     sb.AppendItem(CurrentZoneReference, "CurrentZoneReference");
                 }
                 {
-                    sb.AppendItem(XCZA, "XCZA");
+                    sb.AppendItem(CurrentZoneCell, "CurrentZoneCell");
                 }
                 {
-                    sb.AppendItem(CurrentZoneCell, "CurrentZoneCell");
+                    sb.AppendItem(XCZA, "XCZA");
                 }
                 {
                     sb.AppendItem(Scale, "Scale");
@@ -3613,8 +3613,8 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.XCVR = this.XCVR.Combine(rhs.XCVR);
                 ret.XCVL = this.XCVL.Combine(rhs.XCVL);
                 ret.CurrentZoneReference = this.CurrentZoneReference.Combine(rhs.CurrentZoneReference);
-                ret.XCZA = this.XCZA.Combine(rhs.XCZA);
                 ret.CurrentZoneCell = this.CurrentZoneCell.Combine(rhs.CurrentZoneCell);
+                ret.XCZA = this.XCZA.Combine(rhs.XCZA);
                 ret.Scale = this.Scale.Combine(rhs.Scale);
                 ret.DistantLodData = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.DistantLodData?.Overall, rhs.DistantLodData?.Overall), Noggog.ExceptionExt.Combine(this.DistantLodData?.Specific, rhs.DistantLodData?.Specific));
                 ret.Position = this.Position.Combine(rhs.Position);
@@ -3708,8 +3708,8 @@ namespace Mutagen.Bethesda.Fallout4
             public bool XCVR;
             public bool XCVL;
             public bool CurrentZoneReference;
-            public bool XCZA;
             public bool CurrentZoneCell;
+            public bool XCZA;
             public bool Scale;
             public bool DistantLodData;
             public bool Position;
@@ -3766,8 +3766,8 @@ namespace Mutagen.Bethesda.Fallout4
                 this.XCVR = defaultOn;
                 this.XCVL = defaultOn;
                 this.CurrentZoneReference = defaultOn;
-                this.XCZA = defaultOn;
                 this.CurrentZoneCell = defaultOn;
+                this.XCZA = defaultOn;
                 this.Scale = defaultOn;
                 this.DistantLodData = defaultOn;
                 this.Position = defaultOn;
@@ -3846,8 +3846,8 @@ namespace Mutagen.Bethesda.Fallout4
                 ret.Add((XCVR, null));
                 ret.Add((XCVL, null));
                 ret.Add((CurrentZoneReference, null));
-                ret.Add((XCZA, null));
                 ret.Add((CurrentZoneCell, null));
+                ret.Add((XCZA, null));
                 ret.Add((Scale, null));
                 ret.Add((DistantLodData, null));
                 ret.Add((Position, null));
@@ -4078,8 +4078,8 @@ namespace Mutagen.Bethesda.Fallout4
         new MemorySlice<Byte>? XCVR { get; set; }
         new MemorySlice<Byte>? XCVL { get; set; }
         new IFormLinkNullable<IPlacedGetter> CurrentZoneReference { get; set; }
-        new MemorySlice<Byte>? XCZA { get; set; }
         new IFormLinkNullable<ICellGetter> CurrentZoneCell { get; set; }
+        new MemorySlice<Byte>? XCZA { get; set; }
         new Single? Scale { get; set; }
         new ExtendedList<Single>? DistantLodData { get; set; }
         new P3Float Position { get; set; }
@@ -4183,8 +4183,8 @@ namespace Mutagen.Bethesda.Fallout4
         ReadOnlyMemorySlice<Byte>? XCVR { get; }
         ReadOnlyMemorySlice<Byte>? XCVL { get; }
         IFormLinkNullableGetter<IPlacedGetter> CurrentZoneReference { get; }
-        ReadOnlyMemorySlice<Byte>? XCZA { get; }
         IFormLinkNullableGetter<ICellGetter> CurrentZoneCell { get; }
+        ReadOnlyMemorySlice<Byte>? XCZA { get; }
         Single? Scale { get; }
         IReadOnlyList<Single>? DistantLodData { get; }
         P3Float Position { get; }
@@ -4435,8 +4435,8 @@ namespace Mutagen.Bethesda.Fallout4
         XCVR = 73,
         XCVL = 74,
         CurrentZoneReference = 75,
-        XCZA = 76,
-        CurrentZoneCell = 77,
+        CurrentZoneCell = 76,
+        XCZA = 77,
         Scale = 78,
         DistantLodData = 79,
         Position = 80,
@@ -4554,8 +4554,8 @@ namespace Mutagen.Bethesda.Fallout4
                 RecordTypes.XCVR,
                 RecordTypes.XCVL,
                 RecordTypes.XCZR,
-                RecordTypes.XCZA,
                 RecordTypes.XCZC,
+                RecordTypes.XCZA,
                 RecordTypes.XSCL,
                 RecordTypes.XLOD,
                 RecordTypes.DATA,
@@ -4670,8 +4670,8 @@ namespace Mutagen.Bethesda.Fallout4
             item.XCVR = default;
             item.XCVL = default;
             item.CurrentZoneReference.Clear();
-            item.XCZA = default;
             item.CurrentZoneCell.Clear();
+            item.XCZA = default;
             item.Scale = default;
             item.DistantLodData = null;
             item.Position = default(P3Float);
@@ -4957,8 +4957,8 @@ namespace Mutagen.Bethesda.Fallout4
             ret.XCVR = MemorySliceExt.SequenceEqual(item.XCVR, rhs.XCVR);
             ret.XCVL = MemorySliceExt.SequenceEqual(item.XCVL, rhs.XCVL);
             ret.CurrentZoneReference = item.CurrentZoneReference.Equals(rhs.CurrentZoneReference);
-            ret.XCZA = MemorySliceExt.SequenceEqual(item.XCZA, rhs.XCZA);
             ret.CurrentZoneCell = item.CurrentZoneCell.Equals(rhs.CurrentZoneCell);
+            ret.XCZA = MemorySliceExt.SequenceEqual(item.XCZA, rhs.XCZA);
             ret.Scale = item.Scale.EqualsWithin(rhs.Scale);
             ret.DistantLodData = item.DistantLodData.CollectionEqualsHelper(
                 rhs.DistantLodData,
@@ -5398,14 +5398,14 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 sb.AppendItem(item.CurrentZoneReference.FormKeyNullable, "CurrentZoneReference");
             }
+            if (printMask?.CurrentZoneCell ?? true)
+            {
+                sb.AppendItem(item.CurrentZoneCell.FormKeyNullable, "CurrentZoneCell");
+            }
             if ((printMask?.XCZA ?? true)
                 && item.XCZA is {} XCZAItem)
             {
                 sb.AppendLine($"XCZA => {SpanExt.ToHexString(XCZAItem)}");
-            }
-            if (printMask?.CurrentZoneCell ?? true)
-            {
-                sb.AppendItem(item.CurrentZoneCell.FormKeyNullable, "CurrentZoneCell");
             }
             if ((printMask?.Scale ?? true)
                 && item.Scale is {} ScaleItem)
@@ -5838,13 +5838,13 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 if (!lhs.CurrentZoneReference.Equals(rhs.CurrentZoneReference)) return false;
             }
-            if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.XCZA) ?? true))
-            {
-                if (!MemorySliceExt.SequenceEqual(lhs.XCZA, rhs.XCZA)) return false;
-            }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.CurrentZoneCell) ?? true))
             {
                 if (!lhs.CurrentZoneCell.Equals(rhs.CurrentZoneCell)) return false;
+            }
+            if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.XCZA) ?? true))
+            {
+                if (!MemorySliceExt.SequenceEqual(lhs.XCZA, rhs.XCZA)) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.Scale) ?? true))
             {
@@ -6098,11 +6098,11 @@ namespace Mutagen.Bethesda.Fallout4
                 hash.AddBytes(XCVLItem);
             }
             hash.Add(item.CurrentZoneReference);
+            hash.Add(item.CurrentZoneCell);
             if (item.XCZA is {} XCZAItem)
             {
                 hash.AddBytes(XCZAItem);
             }
-            hash.Add(item.CurrentZoneCell);
             if (item.Scale is {} Scaleitem)
             {
                 hash.Add(Scaleitem);
@@ -7268,6 +7268,10 @@ namespace Mutagen.Bethesda.Fallout4
             {
                 item.CurrentZoneReference.SetTo(rhs.CurrentZoneReference.FormKeyNullable);
             }
+            if ((copyMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.CurrentZoneCell) ?? true))
+            {
+                item.CurrentZoneCell.SetTo(rhs.CurrentZoneCell.FormKeyNullable);
+            }
             if ((copyMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.XCZA) ?? true))
             {
                 if(rhs.XCZA is {} XCZArhs)
@@ -7278,10 +7282,6 @@ namespace Mutagen.Bethesda.Fallout4
                 {
                     item.XCZA = default;
                 }
-            }
-            if ((copyMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.CurrentZoneCell) ?? true))
-            {
-                item.CurrentZoneCell.SetTo(rhs.CurrentZoneCell.FormKeyNullable);
             }
             if ((copyMask?.GetShouldTranslate((int)PlacedObject_FieldIndex.Scale) ?? true))
             {
@@ -7887,14 +7887,14 @@ namespace Mutagen.Bethesda.Fallout4
                 writer: writer,
                 item: item.CurrentZoneReference,
                 header: translationParams.ConvertToCustom(RecordTypes.XCZR));
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                writer: writer,
-                item: item.XCZA,
-                header: translationParams.ConvertToCustom(RecordTypes.XCZA));
             FormLinkBinaryTranslation.Instance.WriteNullable(
                 writer: writer,
                 item: item.CurrentZoneCell,
                 header: translationParams.ConvertToCustom(RecordTypes.XCZC));
+            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                writer: writer,
+                item: item.XCZA,
+                header: translationParams.ConvertToCustom(RecordTypes.XCZA));
             FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
                 writer: writer,
                 item: item.Scale,
@@ -8559,14 +8559,6 @@ namespace Mutagen.Bethesda.Fallout4
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.CurrentZoneReference;
                 }
-                case RecordTypeInts.XCZA:
-                {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XCZA");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.XCZA = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-                    return (int)PlacedObject_FieldIndex.XCZA;
-                }
                 case RecordTypeInts.XCZC:
                 {
                     if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "CurrentZoneCell");
@@ -8574,6 +8566,14 @@ namespace Mutagen.Bethesda.Fallout4
                     item.CurrentZoneCell.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)PlacedObject_FieldIndex.CurrentZoneCell;
+                }
+                case RecordTypeInts.XCZA:
+                {
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "XCZA");
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.XCZA = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+                    return (int)PlacedObject_FieldIndex.XCZA;
                 }
                 case RecordTypeInts.XSCL:
                 {
@@ -8906,13 +8906,13 @@ namespace Mutagen.Bethesda.Fallout4
         private int? _CurrentZoneReferenceLocation;
         public IFormLinkNullableGetter<IPlacedGetter> CurrentZoneReference => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IPlacedGetter>(_package, _recordData, _CurrentZoneReferenceLocation);
         #endregion
-        #region XCZA
-        private int? _XCZALocation;
-        public ReadOnlyMemorySlice<Byte>? XCZA => _XCZALocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _XCZALocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
-        #endregion
         #region CurrentZoneCell
         private int? _CurrentZoneCellLocation;
         public IFormLinkNullableGetter<ICellGetter> CurrentZoneCell => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<ICellGetter>(_package, _recordData, _CurrentZoneCellLocation);
+        #endregion
+        #region XCZA
+        private int? _XCZALocation;
+        public ReadOnlyMemorySlice<Byte>? XCZA => _XCZALocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _XCZALocation.Value, _package.MetaData.Constants) : default(ReadOnlyMemorySlice<byte>?);
         #endregion
         #region Scale
         private int? _ScaleLocation;
@@ -9417,15 +9417,15 @@ namespace Mutagen.Bethesda.Fallout4
                     _CurrentZoneReferenceLocation = (stream.Position - offset);
                     return (int)PlacedObject_FieldIndex.CurrentZoneReference;
                 }
-                case RecordTypeInts.XCZA:
-                {
-                    _XCZALocation = (stream.Position - offset);
-                    return (int)PlacedObject_FieldIndex.XCZA;
-                }
                 case RecordTypeInts.XCZC:
                 {
                     _CurrentZoneCellLocation = (stream.Position - offset);
                     return (int)PlacedObject_FieldIndex.CurrentZoneCell;
+                }
+                case RecordTypeInts.XCZA:
+                {
+                    _XCZALocation = (stream.Position - offset);
+                    return (int)PlacedObject_FieldIndex.XCZA;
                 }
                 case RecordTypeInts.XSCL:
                 {

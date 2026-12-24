@@ -39,11 +39,12 @@
       <ByteArray name="XWCS" recordType="XWCS" />
       <RefDirect name="WaterVelocity" refName="WaterVelocity" />
       <ByteArray name="XCVL" recordType="XCVL" />
+      <!-- XCZA stands behind the cell (10B00A:Skyrim.esm). Fallout 4 steps over whatever follows XCZR and XCZC, so DATA must not -->
       <FormLink name="XCZR" recordType="XCZR">
         <Interface>IPlaced</Interface>
       </FormLink>
-      <ByteArray name="XCZA" recordType="XCZA" />
       <FormLink name="XCZC" refName="Cell" recordType="XCZC" />
+      <ByteArray name="XCZA" recordType="XCZA" />
       <Float name="Scale" recordType="XSCL" />
       <FormLink name="SpawnContainer" refName="PlacedObject" recordType="XSPC" />
       <RefDirect name="ActivateParents" refName="ActivateParents" />

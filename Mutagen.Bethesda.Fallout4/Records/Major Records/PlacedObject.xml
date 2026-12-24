@@ -82,11 +82,13 @@
       <RefList name="PowerGrids" refName="PowerGrid" />
       <ByteArray name="XCVR" recordType="XCVR" />
       <ByteArray name="XCVL" recordType="XCVL" />
+      <!-- XCZA stands behind the water (031289:DLCCoast.esm) or the cell (0A2935:Fallout4.esm): the game steps over whatever follows
+           XCZR and XCZC, so DATA must not -->
       <FormLink name="CurrentZoneReference" recordType="XCZR">
         <Interface>IPlaced</Interface>
       </FormLink>
-      <ByteArray name="XCZA" recordType="XCZA" />
       <FormLink name="CurrentZoneCell" refName="Cell" recordType="XCZC" />
+      <ByteArray name="XCZA" recordType="XCZA" />
       <Float name="Scale" recordType="XSCL" />
       <List name="DistantLodData" recordType="XLOD">
         <Float />
