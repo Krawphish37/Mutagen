@@ -7,7 +7,9 @@
   </Object>
   <Object name="NavigationMeshObstacleManagerSubObject" objType="Subrecord">
     <Fields>
-      <UInt32 name="Index" recordType="INDX" />
+      <!-- An INDX starts an entry: without it the game puts the rest into the entry before. All 197 entries of 000026:Fallout4.esm and the
+           1,694 of Starfield.esm have one. Fallout 4 counts the entries itself and doesn't look at the number -->
+      <UInt32 name="Index" recordType="INDX" writeIfNull="true" />
       <List name="DATAs" unknown="true" >
         <UInt64 recordType="DATA" />
       </List>
