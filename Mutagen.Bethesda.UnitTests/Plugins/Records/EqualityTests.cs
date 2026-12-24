@@ -44,7 +44,7 @@ public class EqualityTests
             {
                 Damage = 5
             },
-            Unused = "Test",
+            EmbeddedWeaponNode = "Test",
             AttackSound = TestConstants.Form2.ToNullableLink<ISoundDescriptorGetter>()
         };
     }
