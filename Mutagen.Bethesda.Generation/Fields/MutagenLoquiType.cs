@@ -100,13 +100,16 @@ public class MutagenLoquiType : LoquiType
     private void GenerateCopyOfPart(StructuredStringBuilder sb, Accessor accessor, Accessor rhs, Accessor copyMaskAccessor)
     {
         var mask = $"{this.Name}Mask";
-        var existing = this.Nullable ? $"item{this.Name}" : accessor.ToString();
+        var target = this.TargetObjectGeneration;
+        var hasOtherClasses = target.Abstract || target.InheritingObjects().GetAwaiter().GetResult().Any();
+        // One that can be of several classes is null on a new object, also where it isn't nullable, until a program picks
+        // the class (Data of a new Skyrim Condition)
+        var canBeNull = this.Nullable || hasOtherClasses;
+        var existing = canBeNull ? $"item{this.Name}" : accessor.ToString();
         // A new object (DeepCopy) has nothing to keep
-        sb.AppendLine($"if (!deepCopy && {copyMaskAccessor}.{nameof(PartialCopy.TakesPart)}({this.IndexEnumInt}, out var {mask}){(this.Nullable ? $" && {accessor} is {{}} {existing}" : null)})");
+        sb.AppendLine($"if (!deepCopy && {copyMaskAccessor}.{nameof(PartialCopy.TakesPart)}({this.IndexEnumInt}, out var {mask}){(canBeNull ? $" && {accessor} is {{}} {existing}" : null)})");
         using (sb.CurlyBrace())
         {
-            var target = this.TargetObjectGeneration;
-            var hasOtherClasses = target.Abstract || target.InheritingObjects().GetAwaiter().GetResult().Any();
             var source = rhs.ToString();
             if (this.Nullable)
             {
@@ -125,16 +128,12 @@ public class MutagenLoquiType : LoquiType
                 sb.AppendLine($"var from{this.Name} = {source};");
                 source = $"from{this.Name}";
             }
-            else
-            {
-                sb.AppendLine($"var item{this.Name} = {accessor};");
-            }
-            sb.AppendLine($"if (!{nameof(PartialCopy)}.{nameof(PartialCopy.IsSameClass)}(item{this.Name}, {source}))");
+            sb.AppendLine($"if (!{nameof(PartialCopy)}.{nameof(PartialCopy.IsSameClass)}({existing}, {source}))");
             using (sb.CurlyBrace())
             {
                 sb.AppendLine("// It becomes one of the source's class; the fields that both classes have stay");
                 sb.AppendLine($"{accessor} = {source}.DeepCopy(errorMask, {mask});");
-                sb.AppendLine($"{target.CommonClassName(LoquiInterfaceType.ISetter, MaskType.Translation)}.Instance.DeepCopyIn({accessor}, item{this.Name}, errorMask, copyMask: null, deepCopy: deepCopy);");
+                sb.AppendLine($"{target.CommonClassName(LoquiInterfaceType.ISetter, MaskType.Translation)}.Instance.DeepCopyIn({accessor}, {existing}, errorMask, copyMask: null, deepCopy: deepCopy);");
             }
             sb.AppendLine($"{accessor}.DeepCopyIn({source}, errorMask, {mask});");
         }
