@@ -1,3 +1,5 @@
+using Loqui.Internal;
+
 namespace Mutagen.Bethesda.Skyrim;
 
 /// <summary>
@@ -12,13 +14,16 @@ public partial class APerkEntryPointEffect
     /// <summary>
     /// The number of condition tabs of the effect's <see cref="EntryPoint"/>, not of its conditions. Fallout 4 and New Vegas never apply an effect with another one.
     /// Until it is set it is the number that the installed plugins have for the entry point, whichever that is, and 0 for one that none of
-    /// them uses. A number that is set, by a program or from a file, stays as it is, a 0 too.
+    /// them uses. A number that is set, by a program or from a file, stays as it is, a 0 too. A copy of an effect whose number isn't set
+    /// has none set either.
     /// </summary>
     public byte PerkConditionTabCount
     {
         get => _perkConditionTabCount ?? TabCountOf(EntryPoint);
         set => _perkConditionTabCount = value;
     }
+
+    internal bool IsPerkConditionTabCountSet => _perkConditionTabCount != null;
 
     internal void UnsetPerkConditionTabCount() => _perkConditionTabCount = null;
 
@@ -186,5 +191,23 @@ partial class APerkEntryPointEffectSetterCommon
     private static void PerkConditionTabCountCustomClear(IAPerkEntryPointEffect item)
     {
         ((APerkEntryPointEffect)item).UnsetPerkConditionTabCount();
+    }
+}
+
+partial class APerkEntryPointEffectSetterTranslationCommon
+{
+    partial void DeepCopyInCustom(
+        IAPerkEntryPointEffect item,
+        IAPerkEntryPointEffectGetter rhs,
+        ErrorMaskBuilder? errorMask,
+        TranslationCrystal? copyMask,
+        bool deepCopy)
+    {
+        // A number that nobody has set isn't set in the copy either: a copy of a pattern gets its own entry point afterwards
+        if ((copyMask?.GetShouldTranslate((int)APerkEntryPointEffect_FieldIndex.PerkConditionTabCount) ?? true)
+            && rhs is APerkEntryPointEffect { IsPerkConditionTabCountSet: false })
+        {
+            ((APerkEntryPointEffect)item).UnsetPerkConditionTabCount();
+        }
     }
 }

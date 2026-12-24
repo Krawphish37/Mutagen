@@ -247,6 +247,40 @@ public class NewRecordValueTests
     }
 
     [Fact]
+    public void PerkConditionTabCount_OfAPatternsCopyFollowsItsOwnEntryPoint()
+    {
+        const FO4.APerkEntryPointEffect.EntryType Other = FO4.APerkEntryPointEffect.EntryType.ModWeaponAttackDamage;
+        var pattern = new FO4.PerkEntryPointModifyValue { EntryPoint = FO4.APerkEntryPointEffect.EntryType.ModBuyPrices };
+        pattern.PerkConditionTabCount.ShouldBe((byte)2);
+
+        var copy = FO4.PerkEntryPointModifyValueMixIn.DeepCopy(pattern);
+        copy.PerkConditionTabCount.ShouldBe((byte)2);
+        copy.EntryPoint = Other;
+        copy.PerkConditionTabCount.ShouldBe((byte)3);
+        pattern.PerkConditionTabCount.ShouldBe((byte)2);
+
+        var into = new FO4.PerkEntryPointModifyValue { PerkConditionTabCount = 7 };
+        FO4.APerkEffectMixIn.DeepCopyIn(into, pattern, new FO4.APerkEntryPointEffect.TranslationMask(true) { PerkConditionTabCount = false });
+        into.PerkConditionTabCount.ShouldBe((byte)7);
+        FO4.APerkEffectMixIn.DeepCopyIn(into, pattern);
+        into.EntryPoint = Other;
+        into.PerkConditionTabCount.ShouldBe((byte)3);
+
+        var mod = new FO4.Fallout4Mod(TestConstants.PluginModKey, FO4.Fallout4Release.Fallout4);
+        var perk = mod.Perks.AddNew();
+        perk.Effects.Add(pattern);
+        var duplicate = (FO4.PerkEntryPointModifyValue)mod.Perks.DuplicateInAsNewRecord(perk).Effects[0];
+        duplicate.EntryPoint = Other;
+        duplicate.PerkConditionTabCount.ShouldBe((byte)3);
+
+        // One that was set goes over, also when it is the entry point's own
+        pattern.PerkConditionTabCount = 2;
+        copy = FO4.PerkEntryPointModifyValueMixIn.DeepCopy(pattern);
+        copy.EntryPoint = Other;
+        copy.PerkConditionTabCount.ShouldBe((byte)2);
+    }
+
+    [Fact]
     public void Skyrim_FurnitureKinds_GoWithTheMarkersAsTheyAreWritten()
     {
         var mod = new SK.SkyrimMod(TestConstants.PluginModKey, SK.SkyrimRelease.SkyrimSE);
