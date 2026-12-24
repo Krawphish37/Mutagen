@@ -266,7 +266,8 @@
   </Object>
   <Object name="NpcSound" objType="Subrecord">
     <Fields>
-      <RefDirect name="Sound" recordType="CS3S" refName="SoundReference" />
+      <!-- One in each of the 983 installed entries, so that there are as many as CS3H says -->
+      <RefDirect name="Sound" recordType="CS3S" refName="SoundReference" writeIfNull="true" />
       <ByteArray name="CS3F" recordType="CS3F" />
     </Fields>
   </Object>
@@ -297,7 +298,7 @@
   </Object>
   <Object name="NpcFaceMorph" objType="Subrecord">
     <Fields>
-      <UInt32 name="Index" recordType="FMRI" />
+      <UInt32 name="Index" recordType="FMRI" writeIfNull="true" />
       <RefList name="MorphGroups" refName="NpcMorphGroup" />
     </Fields>
   </Object>

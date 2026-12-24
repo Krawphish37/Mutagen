@@ -166,14 +166,16 @@
   </Object>
   <Object name="NpcSoundType" objType="Subrecord">
     <Fields>
-      <Enum name="Type" enumName="NpcSoundType.SoundType" byteLength="4" recordType="CSDT" />
+      <!-- CSDT begins the kind: without it the sounds go to the kind in front -->
+      <Enum name="Type" enumName="NpcSoundType.SoundType" byteLength="4" recordType="CSDT" writeIfNull="true" />
       <RefList name="Sounds" refName="NpcSound" />
     </Fields>
   </Object>
   <Object name="NpcSound" objType="Subrecord">
     <Fields>
       <FormLink name="Sound" recordType="CSDI" refName="SoundDescriptor" />
-      <UInt8 name="SoundChance" recordType="CSDC" />
+      <!-- Always behind CSDI: New Vegas drops the sound without it. 100 on 77 of the 78 installed sounds -->
+      <UInt8 name="SoundChance" recordType="CSDC" writeIfNull="true" writeIfNullValue="100" />
     </Fields>
   </Object>
   <Object name="NpcFaceMorph" objType="Subrecord" recordType="NAM9">

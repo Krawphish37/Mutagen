@@ -42,9 +42,9 @@ public class TriggeringRecordModule : GenerationModule
         {
             throw new ArgumentException($"{obj.Name}.{field.Name}: writeIfNull is for a nullable object, FormLink, ByteArray, UInt8, UInt16, UInt32, Int32, Float, String, Enum or Bool");
         }
-        if (data.WriteIfNullValue != null && (field is not (Fields.FloatType or Fields.EnumType) || !data.WriteIfNull && data.WriteIfNullWith == null))
+        if (data.WriteIfNullValue != null && (field is not (Fields.FloatType or UInt8Type or Fields.EnumType) || !data.WriteIfNull && data.WriteIfNullWith == null))
         {
-            throw new ArgumentException($"{obj.Name}.{field.Name}: writeIfNullValue is for a Float or an Enum with writeIfNull");
+            throw new ArgumentException($"{obj.Name}.{field.Name}: writeIfNullValue is for a Float, UInt8 or an Enum with writeIfNull");
         }
         // Only these two ask for it (EmptyPlaceGenerationHelper)
         if (node.GetAttribute("emptyIf") != null && (!field.Nullable || field is not (ByteArrayType or ListType)))

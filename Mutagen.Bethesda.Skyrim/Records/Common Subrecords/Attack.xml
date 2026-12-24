@@ -3,7 +3,8 @@
   <Object name="Attack" objType="Subrecord">
     <Fields>
       <RefDirect name="AttackData" refName="AttackData" />
-      <String name="AttackEvent" recordType="ATKE" />
+      <!-- All 10,531 installed attacks have it. Fallout 4 takes the subrecord behind ATKD for the name, whatever it is -->
+      <String name="AttackEvent" recordType="ATKE" writeIfNull="true" />
     </Fields>
   </Object>
   <Object name="AttackData" objType="Subrecord" recordType="ATKD">

@@ -17,7 +17,8 @@
   </Object>
   <Object name="RegionArea" objType="Subrecord">
     <Fields>
-      <UInt32 name="EdgeFallOff" recordType="RPLI" />
+      <!-- RPLI begins the area: without it the points go to the area in front -->
+      <UInt32 name="EdgeFallOff" recordType="RPLI" writeIfNull="true" />
       <List name="RegionPointListData" recordType="RPLD">
         <P2Float />
       </List>

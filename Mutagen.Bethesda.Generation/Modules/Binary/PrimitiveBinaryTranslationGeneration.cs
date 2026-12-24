@@ -68,7 +68,7 @@ public class PrimitiveBinaryTranslationGeneration<T> : BinaryTranslationGenerati
                        $"{this.NamespacePrefix}{this.GetTranslatorInstance(typeGen, getter: true)}.Write{(typeGen.Nullable && !data.WriteIfNull ? "Nullable" : null)}"))
             {
                 args.Add($"writer: {writerAccessor}");
-                args.Add($"item: {ItemWriteAccess(typeGen, itemAccessor)}{(data.WriteIfNull ? $" ?? {(data.WriteIfNullValue == null ? "default" : $"{data.WriteIfNullValue}f")}" : null)}");
+                args.Add($"item: {ItemWriteAccess(typeGen, itemAccessor)}{(data.WriteIfNull ? $" ?? {(data.WriteIfNullValue == null ? "default" : typeGen is UInt8Type ? data.WriteIfNullValue : $"{data.WriteIfNullValue}f")}" : null)}");
                 if (this.DoErrorMasks)
                 {
                     if (typeGen.HasIndex)

@@ -2,7 +2,7 @@
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
   <Object name="Bone" objType="Subrecord">
     <Fields>
-      <String name="Name" recordType="BSMB" />
+      <String name="Name" recordType="BSMB" writeIfNull="true" />
       <List name="Values" recordType="BSMS">
         <Float />
       </List>

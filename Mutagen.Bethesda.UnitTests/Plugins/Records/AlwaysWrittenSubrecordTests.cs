@@ -64,6 +64,48 @@ public class AlwaysWrittenSubrecordTests
     }
 
     [Fact]
+    public void Fallout4_AttackWithoutEvent_HasAnEmptyOne()
+    {
+        var mod = new Fallout4Mod(TestConstants.PluginModKey, Fallout4Release.Fallout4);
+        var race = mod.Races.AddNew();
+        race.Attacks.Add(new Mutagen.Bethesda.Fallout4.Attack { AttackData = new Mutagen.Bethesda.Fallout4.AttackData() });
+        race.Attacks.Add(new Mutagen.Bethesda.Fallout4.Attack { AttackData = new Mutagen.Bethesda.Fallout4.AttackData() });
+        Count(mod, "ATKE", 0).ShouldBe(2);
+    }
+
+    [Fact]
+    public void Fallout4_BodyPart_EndsWithItsThreeParts()
+    {
+        var mod = new Fallout4Mod(TestConstants.PluginModKey, Fallout4Release.Fallout4);
+        mod.BodyParts.AddNew().Parts.Add(new Mutagen.Bethesda.Fallout4.BodyPart());
+        Count(mod, "NAM5").ShouldBe(1);
+        Count(mod, "ENAM", 0).ShouldBe(1);
+        Count(mod, "FNAM", 0).ShouldBe(1);
+    }
+
+    [Fact]
+    public void Fallout4_TintGroupWithoutCategory_IsClosed()
+    {
+        var mod = new Fallout4Mod(TestConstants.PluginModKey, Fallout4Release.Fallout4);
+        var head = new Mutagen.Bethesda.Fallout4.HeadData();
+        head.TintLayers.Add(new Mutagen.Bethesda.Fallout4.TintGroup());
+        mod.Races.AddNew().HeadData = new GenderedItem<Mutagen.Bethesda.Fallout4.HeadData?>(head, null);
+        Count(mod, "TTGE", new byte[4]).ShouldBe(1);
+    }
+
+    [Theory]
+    [InlineData(Fallout3Release.Fallout3)]
+    [InlineData(Fallout3Release.FalloutNV)]
+    public void Fallout3_RanksWithoutNumber_StayApart(Fallout3Release release)
+    {
+        var mod = new Fallout3Mod(TestConstants.PluginModKey, release);
+        var faction = mod.Factions.AddNew();
+        faction.Ranks.Add(new Mutagen.Bethesda.Fallout3.Rank { Insignia = "A" });
+        faction.Ranks.Add(new Mutagen.Bethesda.Fallout3.Rank { Insignia = "B" });
+        Count(mod, "RNAM", new byte[4]).ShouldBe(2);
+    }
+
+    [Fact]
     public void Fallout4_PackageEventWithoutTopic_EndsWithNullTopic()
     {
         var mod = new Fallout4Mod(TestConstants.PluginModKey, Fallout4Release.Fallout4);

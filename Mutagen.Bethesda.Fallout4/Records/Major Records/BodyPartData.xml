@@ -52,9 +52,11 @@
       </Data>
       <AssetLink name="LimbReplacementModel" recordType="NAM1" nullable="False" assetType="Fallout4Model" />
       <String name="GoreTargetBone" recordType="NAM4" nullable="False" />
-      <ByteArray name="TextureFilesHashes" recordType="NAM5" />
-      <String name="HitReactionStart" recordType="ENAM" />
-      <String name="HitReactionEnd" recordType="FNAM" />
+      <!-- All 978 installed parts have the three, 718 of them an empty NAM5. The game ends the part where NAM5 should stand, and
+           steps over what stands in the place of ENAM and FNAM -->
+      <ByteArray name="TextureFilesHashes" recordType="NAM5" writeIfNull="true" />
+      <String name="HitReactionStart" recordType="ENAM" writeIfNull="true" />
+      <String name="HitReactionEnd" recordType="FNAM" writeIfNull="true" />
       <FormLink name="GoreEffectsDismemberBloodArt" refName="ArtObject" recordType="BNAM" />
       <FormLink name="GoreEffectsBloodImpactMaterialType" refName="MaterialType" recordType="INAM" />
       <FormLink name="OnCrippleBloodImpactMaterialType" refName="MaterialType" recordType="JNAM" />

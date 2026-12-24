@@ -289,7 +289,7 @@
   </Object>
   <Object name="HeadPartReference" objType="Subrecord">
     <Fields>
-      <Int32 name="Number" recordType="INDX" />
+      <Int32 name="Number" recordType="INDX" writeIfNull="true" />
       <FormLink name="Head" refName="HeadPart" recordType="HEAD" />
     </Fields>
   </Object>

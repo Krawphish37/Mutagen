@@ -93,7 +93,8 @@
   </Object>
   <Object name="HeadPartItem" objType="Subrecord">
     <Fields>
-      <Enum name="HeadPartNumber" recordType="INDX" enumName="Race.HeadPart" byteLength="4" />
+      <!-- INDX begins the part: without it the model goes to the part in front -->
+      <Enum name="HeadPartNumber" recordType="INDX" enumName="Race.HeadPart" byteLength="4" writeIfNull="true" />
       <FormLink name="Head" refName="HeadPart" recordType="HEAD" />
       <RefDirect name="Model" refName="Model" />
       <RefDirect name="Icons" refName="Icons" />

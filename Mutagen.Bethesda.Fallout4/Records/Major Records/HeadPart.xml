@@ -18,7 +18,8 @@
   </Object>
   <Object name="Part" objType="Subrecord">
     <Fields>
-      <Enum name="PartType" enumName="Part.PartTypeEnum" byteLength="4" recordType="NAM0" />
+      <!-- NAM0 begins the part: without it the file goes to the part in front -->
+      <Enum name="PartType" enumName="Part.PartTypeEnum" byteLength="4" recordType="NAM0" writeIfNull="true" />
       <AssetLink name="FileName" recordType="NAM1" assetType="Fallout4DeformedModel" />
     </Fields>
   </Object>

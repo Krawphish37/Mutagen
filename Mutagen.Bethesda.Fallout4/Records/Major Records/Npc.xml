@@ -186,7 +186,8 @@
   <Object name="NpcSound" objType="Subrecord">
     <Fields>
       <FormLink name="Keyword" refName="Keyword" recordType="CS2K" />
-      <FormLink name="Sound" refName="SoundDescriptor" recordType="CS2D" />
+      <!-- One in each of the 140 installed entries, also where there is no sound (0 in 10): the game counts on as many as CS2H says -->
+      <FormLink name="Sound" refName="SoundDescriptor" recordType="CS2D" writeIfNull="true" />
     </Fields>
   </Object>
   <Object name="NpcMorph" objType="Subrecord">
@@ -224,7 +225,8 @@
   </Object>
   <Object name="NpcFaceMorph" objType="Subrecord">
     <Fields>
-      <UInt32 name="Index" recordType="FMRI" />
+      <!-- FMRI begins the morph: the game passes over FMRS without it -->
+      <UInt32 name="Index" recordType="FMRI" writeIfNull="true" />
       <Data recordType="FMRS">
         <Fields>
           <P3Float name="Position" />

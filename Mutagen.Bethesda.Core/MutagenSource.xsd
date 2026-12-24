@@ -351,7 +351,7 @@
           <xs:attribute name="writeIfNullValue" type="xs:string" use="optional" >
             <xs:annotation>
               <xs:documentation>
-                For a Float or an Enum with writeIfNull: the value written when it is null, where the game starts with another one than 0
+                For a Float, UInt8 or an Enum with writeIfNull: the value written when it is null, where the game starts with another one than 0
                 (of an Enum: its member, as "SoundDescriptor.DescriptorType.Standard")
               </xs:documentation>
             </xs:annotation>

@@ -105,7 +105,8 @@
   </Object>
   <Object name="CreatureSoundType" objType="Subrecord">
     <Fields>
-      <Enum name="Type" recordType="CSDT" enumName="Creature.SoundType" byteLength="4" />
+      <!-- CSDT begins the kind: without it the sounds go to the kind in front -->
+      <Enum name="Type" recordType="CSDT" enumName="Creature.SoundType" byteLength="4" writeIfNull="true" />
       <RefList name="Sounds" refName="CreatureSoundItem" />
     </Fields>
   </Object>

@@ -43,7 +43,8 @@
       </Data>
       <String name="LimbReplacementModel" recordType="NAM1" nullable="False" />
       <String name="GoreTargetBone" recordType="NAM4" nullable="False" />
-      <ByteArray name="TextureFilesHashes" recordType="NAM5" />
+      <!-- Closes the part: all 114 installed ones have it -->
+      <ByteArray name="TextureFilesHashes" recordType="NAM5" writeIfNull="true" />
     </Fields>
   </Object>
 </Loqui>

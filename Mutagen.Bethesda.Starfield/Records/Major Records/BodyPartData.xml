@@ -30,8 +30,9 @@
         </Fields>
       </Data>
       <String name="GoreTargetBone" recordType="NAM4" nullable="False" />
-      <String name="HitReactionStart" recordType="ENAM" />
-      <String name="HitReactionEnd" recordType="FNAM" />
+      <!-- All 607 installed parts have both. Fallout 4 steps over what stands in their place -->
+      <String name="HitReactionStart" recordType="ENAM" writeIfNull="true" />
+      <String name="HitReactionEnd" recordType="FNAM" writeIfNull="true" />
       <FormLink name="GoreEffectsBloodImpactMaterialType" refName="MaterialType" recordType="INAM" />
       <FormLink name="OnCrippleBloodImpactMaterialType" refName="MaterialType" recordType="JNAM" />
       <String name="TwistVariablePrefix" recordType="DNAM" />

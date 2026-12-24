@@ -89,7 +89,8 @@
   </Object>
   <Object name="ArmorAddonModel" objType="Subrecord">
     <Fields>
-      <UInt16 name="AddonIndex" recordType="INDX" />
+      <!-- INDX begins the entry: without it the addon has the index of the one in front -->
+      <UInt16 name="AddonIndex" recordType="INDX" writeIfNull="true" />
       <FormLink name="ArmorAddon" recordType="MODL" refName="ArmorAddon" />
     </Fields>
   </Object>

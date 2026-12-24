@@ -142,7 +142,7 @@
   </Object>
   <Object name="EquipmentSlot" objType="Subrecord">
     <Fields>
-      <FormLink name="Slot" recordType="QNAM" refName="EquipType" />
+      <FormLink name="Slot" recordType="QNAM" refName="EquipType" writeIfNull="true" />
       <String name="Node" recordType="ZNAM" />
     </Fields>
   </Object>

@@ -344,15 +344,16 @@
   </Object>
   <Object name="HeadPartReference" objType="Subrecord">
     <Fields>
-      <Int32 name="Number" recordType="INDX" />
+      <Int32 name="Number" recordType="INDX" writeIfNull="true" />
       <FormLink name="Head" refName="HeadPart" recordType="HEAD" />
     </Fields>
   </Object>
   <Object name="TintGroup" objType="Subrecord">
     <Fields>
-      <String name="Name" recordType="TTGP" translated="Normal" />
+      <String name="Name" recordType="TTGP" translated="Normal" writeIfNull="true" />
       <RefList name="Options" refName="TintTemplateOption" />
-      <UInt32 name="CategoryIndex" recordType="TTGE" />
+      <!-- Closes the group: the game reads options until it finds it, and would not end without it -->
+      <UInt32 name="CategoryIndex" recordType="TTGE" writeIfNull="true" />
     </Fields>
   </Object>
   <Object name="TintTemplateOption" objType="Subrecord">
@@ -363,7 +364,8 @@
           <UInt16 name="Index" />
         </Fields>
       </Data>
-      <String name="Name" recordType="TTGP" translated="Normal" />
+      <!-- All 8,270 installed options have it, right behind TETI, where the game wants it -->
+      <String name="Name" recordType="TTGP" translated="Normal" writeIfNull="true" />
       <Enum name="Flags" enumName="TintTemplateOption.Flag" byteLength="2" recordType="TTEF" />
       <RefList name="Conditions" refName="Condition" />
       <List name="Textures">
@@ -387,7 +389,7 @@
   </Object>
   <Object name="MorphGroup" objType="Subrecord">
     <Fields>
-      <String name="Name" recordType="MPGN" />
+      <String name="Name" recordType="MPGN" writeIfNull="true" />
       <RefList name="MorphPresets" refName="MorphPreset" counterRecType="MPPC" />
       <ByteArray name="UnknownMPPK" recordType="MPPK" />
       <ByteArray name="UnknownMPGS" recordType="MPGS" />
@@ -395,7 +397,7 @@
   </Object>
   <Object name="MorphPreset" objType="Subrecord">
     <Fields>
-      <UInt32 name="Index" recordType="MPPI" />
+      <UInt32 name="Index" recordType="MPPI" writeIfNull="true" />
       <String name="Name" recordType="MPPN" translated="Normal" />
       <String name="UnknownMPPM" recordType="MPPM" />
       <FormLink name="Texture" recordType="MPPT" refName="TextureSet" />
@@ -404,7 +406,7 @@
   </Object>
   <Object name="FaceMorph" objType="Subrecord">
     <Fields>
-      <UInt32 name="Index" recordType="FMRI" />
+      <UInt32 name="Index" recordType="FMRI" writeIfNull="true" />
       <String name="Name" recordType="FMRN" translated="Normal" />
     </Fields>
   </Object>
@@ -426,14 +428,14 @@
   </Object>
   <Object name="MorphValue" objType="Subrecord">
     <Fields>
-      <Int32 name="Index" recordType="MSID" />
+      <Int32 name="Index" recordType="MSID" writeIfNull="true" />
       <String name="MinName" recordType="MSM0" />
       <String name="MaxName" recordType="MSM1" />
     </Fields>
   </Object>
   <Object name="EquipmentSlot" objType="Subrecord">
     <Fields>
-      <FormLink name="Slot" recordType="QNAM" refName="EquipType" />
+      <FormLink name="Slot" recordType="QNAM" refName="EquipType" writeIfNull="true" />
       <String name="Node" recordType="ZNAM" />
     </Fields>
   </Object>
