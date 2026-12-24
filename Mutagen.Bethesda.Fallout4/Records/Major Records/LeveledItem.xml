@@ -35,7 +35,14 @@
         <Interface>IItem</Interface>
       </FormLink>
       <Int16 name="Count" />
-      <UInt8 name="ChanceNone" />
+      <!-- Below form version 69 the byte is no chance: 96 of the 128 entries of those versions hold 155 to 210 there (LL_Caps_Reward_Small,
+           01DB79:Fallout4.esm, version 63), no entry of a newer one has more than 100. The game counts it as 0 -->
+      <UInt8 name="ChanceNone">
+        <Versioning formVersion="69" action="Add" />
+      </UInt8>
+      <UInt8 name="Unknown">
+        <Versioning formVersion="69" action="Remove" />
+      </UInt8>
       <Int8 name="Unused2" />
     </Fields>
   </Object>

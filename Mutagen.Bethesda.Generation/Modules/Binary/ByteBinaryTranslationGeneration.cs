@@ -1,5 +1,6 @@
 using Loqui.Generation;
 using Mutagen.Bethesda.Generation.Fields;
+using Mutagen.Bethesda.Generation.Modules.Plugin;
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
@@ -71,6 +72,11 @@ public class ByteBinaryTranslationGeneration : PrimitiveBinaryTranslationGenerat
                 if (data.IsAfterBreak)
                 {
                     sb.AppendLine($"public {typeGen.TypeName(getter: true)} {typeGen.Name} => {structDataAccessor}.Length <= {passedLengthAccessor} ? {typeGen.ValueWhenAbsent()} : {structDataAccessor}.Span[{passedLengthAccessor ?? "0x0"}];");   
+                }
+                else if (data.HasVersioning)
+                {
+                    // Where the form version has no such byte, its place holds the one behind it
+                    sb.AppendLine($"public {typeGen.TypeName(getter: true)} {typeGen.Name} => {VersioningModule.GetVersionIfCheck(data, "_package.FormVersion!.FormVersion!.Value")} ? {structDataAccessor}.Span[{passedLengthAccessor ?? "0x0"}] : {typeGen.ValueWhenAbsent()};");
                 }
                 else
                 {
