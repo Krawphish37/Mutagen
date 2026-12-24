@@ -62,6 +62,38 @@ partial class DialogResponses
     }
 }
 
+partial class DialogResponsesBinaryCreateTranslation
+{
+    public static partial void FillBinaryFlagsCustom(MutagenFrame frame, IDialogResponsesInternal item, PreviousParse lastParsed)
+    {
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.Flags));
+        item.Flags = DialogResponseFlags.CreateFromBinary(frame: frame);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+    }
+}
+
+partial class DialogResponsesBinaryWriteTranslation
+{
+    /// <summary>
+    /// The flag 0x2000 says that a line has an output of its own (WED0). The two stand together on all 2,348 installed lines with
+    /// either, and by Fallout 4's code the output counts only with the flag. So the flag is written with one that a program set; it
+    /// is never taken off
+    /// </summary>
+    public static partial void WriteBinaryFlagsCustom(MutagenWriter writer, IDialogResponsesGetter item)
+    {
+        const short hasOutput = (short)DialogResponses.Flag.AudioOutputOverride;
+        var flags = item.Flags;
+        if (item.WED0 != null && ((flags?.Flags ?? 0) & hasOutput) == 0)
+        {
+            // On a copy, so that the property keeps what was read or set
+            var written = flags?.DeepCopy() ?? new DialogResponseFlags();
+            written.Flags |= hasOutput;
+            flags = written;
+        }
+        flags?.WriteToBinary(writer);
+    }
+}
+
 /// <summary>
 /// A response's WEMFile (TRDA bytes 4-7) is a number whose top byte, in most responses, is the place of a master in the
 /// plugin's master list, as in a FormID: a write renumbers that byte when the master list changes (M42). A value whose

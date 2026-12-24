@@ -4,7 +4,8 @@
     <Fields>
       <RefDirect name="VirtualMachineAdapter" refName="DialogResponsesAdapter" recordType="VMAD" overflowRecordType="XXXX" />
       <ByteArray name="DATA" recordType="DATA" />
-      <RefDirect name="Flags" refName="DialogResponseFlags" />
+      <!-- Written with the flag that says AudioOutputOverride is there (DialogResponses.cs) -->
+      <RefDirect name="Flags" refName="DialogResponseFlags" binary="Custom" binaryOverlay="Normal" />
       <FormLink name="Topic" recordType="TPIC" refName="DialogTopic" />
       <FormLink name="PreviousDialog" recordType="PNAM" refName="DialogResponses" />
       <Enum name="FavorLevel" enumName="FavorLevel" byteLength="1" recordType="CNAM" />

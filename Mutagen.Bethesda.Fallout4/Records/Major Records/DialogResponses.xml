@@ -3,7 +3,8 @@
   <Object name="DialogResponses" recordType="INFO" objType="Record" majorFlag="true" baseClass="Fallout4MajorRecord">
     <Fields>
       <RefDirect name="VirtualMachineAdapter" refName="DialogResponsesAdapter" recordType="VMAD" overflowRecordType="XXXX" />
-      <RefDirect name="Flags" refName="DialogResponseFlags" />
+      <!-- Written with the flag that says AudioOutputOverride is there (DialogResponses.cs) -->
+      <RefDirect name="Flags" refName="DialogResponseFlags" binary="Custom" binaryOverlay="Normal" />
       <FormLink name="Topic" recordType="TPIC" refName="DialogTopic" />
       <FormLink name="PreviousDialog" recordType="PNAM" refName="DialogResponses" />
       <FormLink name="SharedDialog" recordType="DNAM" refName="DialogResponses" />
