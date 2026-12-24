@@ -831,7 +831,7 @@
          read by its generated reader; ALED, written after every alias, is passed over. Any other subrecord ends the list. -->
   <Record sig="QUST" object="Quest">
     <Sub sig="NEXT" optional="true" />
-    <Segments start="CTDA" field="UnusedConditions" reader="generated" at="cursor"><Generated sigs="CIS1,CIS2" /></Segments>
+    <Segments start="CTDA" field="EventConditions" reader="generated" at="cursor"><Generated sigs="CIS1,CIS2" /></Segments>
     <Sub sig="ANAM" optional="true" field="NextAliasID"><U32 field="." /></Sub>
     <Segments start="ALST,ALLS,ALCS,ALMI" end="ALED" field="Aliases" reader="generated" startName="aliasStart">
       <Switch on="aliasStart">

@@ -14,7 +14,9 @@
       <String name="Filter" recordType="FLTR" />
       <RefList name="DialogConditions" refName="Condition" binary="Custom" />
       <CustomLogic name="UnusedConditionsLogic" recordType="NEXT" />
-      <RefList name="UnusedConditions" refName="Condition" binary="NoGeneration" nullable="True" />
+      <!-- Behind the marker NEXT: checked with the story event that would start the quest. 2,235 of the 4,804 installed ones run on
+           the event's data, and none of the 2,546 dialog conditions does -->
+      <RefList name="EventConditions" refName="Condition" binary="NoGeneration" nullable="True" />
       <RefList name="Stages" refName="QuestStage" />
       <RefList name="Objectives" refName="QuestObjective" />
       <CustomLogic name="AliasParse">

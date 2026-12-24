@@ -88,9 +88,9 @@ partial class QuestBinaryCreateTranslation
             throw new ArgumentException("Unexpected NEXT header");
         }
 
-        item.UnusedConditions = new();
-        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, nameof(item.UnusedConditions));
-        ConditionBinaryCreateTranslation.FillConditionsList(item.UnusedConditions, frame);
+        item.EventConditions = new();
+        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, nameof(item.EventConditions));
+        ConditionBinaryCreateTranslation.FillConditionsList(item.EventConditions, frame);
         if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         return null;
     }
@@ -237,10 +237,10 @@ partial class QuestBinaryWriteTranslation
 
     public static partial void WriteBinaryUnusedConditionsLogicCustom(MutagenWriter writer, IQuestGetter item)
     {
-        var unusedConditions = item.UnusedConditions;
-        if (unusedConditions == null) return;
+        var eventConditions = item.EventConditions;
+        if (eventConditions == null) return;
         using (HeaderExport.Subrecord(writer, RecordTypes.NEXT)) { }
-        ConditionBinaryWriteTranslation.WriteConditionsList(unusedConditions, writer);
+        ConditionBinaryWriteTranslation.WriteConditionsList(eventConditions, writer);
     }
 
     public static partial void WriteBinaryAliasParseCustom(MutagenWriter writer, IQuestGetter item)
@@ -368,7 +368,7 @@ partial class QuestBinaryWriteTranslation
 partial class QuestBinaryOverlay
 {
     public IReadOnlyList<IConditionGetter> DialogConditions { get; private set; } = [];
-    public IReadOnlyList<IConditionGetter>? UnusedConditions { get; private set; }
+    public IReadOnlyList<IConditionGetter>? EventConditions { get; private set; }
     public UInt32? NextAliasID { get; private set; }
     public IReadOnlyList<IAQuestAliasGetter>? Aliases { get; private set; }
 
@@ -396,7 +396,7 @@ partial class QuestBinaryOverlay
         {
             throw new ArgumentException("Unexpected NEXT header");
         }
-        UnusedConditions = ConditionBinaryOverlay.ConstructBinayOverlayList(stream, _package);
+        EventConditions = ConditionBinaryOverlay.ConstructBinayOverlayList(stream, _package);
 
         return null;
     }

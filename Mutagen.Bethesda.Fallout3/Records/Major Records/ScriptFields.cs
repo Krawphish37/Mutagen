@@ -71,7 +71,7 @@ partial class ScriptFieldsBinaryWriteTranslation
             writer.Write(RefCount(item));
             ScriptMetaSummaryBinaryWriteTranslation.WriteBinaryCompiledSize(writer, summary);
             // The number of variables isn't the list's: it differs from it in many of the games' own scripts
-            writer.Write(summary.VariableCount);
+            writer.Write(summary.LastVariableIndex);
             writer.Write((ushort)summary.Type);
             writer.Write(summary.Enabled);
         }

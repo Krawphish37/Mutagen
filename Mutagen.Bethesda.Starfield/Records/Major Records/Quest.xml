@@ -21,8 +21,8 @@
       <String name="Filter" recordType="FLTR" />
       <String name="Summary" recordType="NAM3" />
       <RefList name="DialogConditions" refName="Condition" binary="Custom" fills="DialogConditions" />
-      <CustomLogic name="UnusedConditionsLogic" recordType="NEXT" fills="UnusedConditions" />
-      <RefList name="UnusedConditions" refName="Condition" binary="NoGeneration" nullable="True" />
+      <CustomLogic name="UnusedConditionsLogic" recordType="NEXT" fills="EventConditions" />
+      <RefList name="EventConditions" refName="Condition" binary="NoGeneration" nullable="True" />
       <RefList name="Stages" refName="QuestStage" />
       <RefList name="Objectives" refName="QuestObjective" />
       <CustomLogic name="AliasParse" fills="NextAliasID,Aliases">
