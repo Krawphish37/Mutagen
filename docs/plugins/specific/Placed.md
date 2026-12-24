@@ -177,20 +177,7 @@ foreach (var placedContext in loadOrder.PriorityOrder.PlacedObject().WinningCont
 
 An object with an `EnableParent` takes that parent's state, or the opposite of it, once the game has loaded it. Its own `InitiallyDisabled` flag counts for nothing then. So disabling such an object also takes another enable parent: the player, with "opposite of the parent" set, is always on and keeps the object off.
 
-=== "Skyrim"
-    ```cs
-    IPlaced placed = ...;
-
-    // The standard "undelete and disable" procedure: the flag, the enable parent, and a Z position of -30000
-    placed.Disable(IPlaced.DisableType.SafeDisable);
-
-    // The same without the Z position
-    placed.Disable(IPlaced.DisableType.DisableWithoutZOffset);
-
-    // Only the flag. An object with an enable parent still follows that parent
-    placed.Disable();
-    ```
-=== "Fallout 4, Fallout 3 and New Vegas"
+=== "Skyrim, Fallout 4, Fallout 3 and New Vegas"
     ```cs
     IPlaced placed = ...;
 
@@ -204,6 +191,16 @@ An object with an `EnableParent` takes that parent's state, or the opposite of i
     // Only the flag. Change the enable parent of an object that has one yourself
     placed.Disable();
     ```
+
+Skyrim has two more ways:
+
+```cs
+// The standard "undelete and disable" procedure: the flag, the enable parent, and a Z position of -30000
+placed.Disable(IPlaced.DisableType.SafeDisable);
+
+// Only the flag. An object with an enable parent still follows that parent
+placed.Disable(IPlaced.DisableType.JustInitiallyDisabled);
+```
 
 `Disable` answers `false`, and changes nothing, for a deleted record. In Fallout 3 and New Vegas it also does so for an object with an enable parent when neither the object's `FormKey` nor any of its links names a plugin of one of the two games: they share their classes, and the player's `FormKey` differs.
 

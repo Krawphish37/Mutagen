@@ -146,12 +146,28 @@ public class Api
     }
 
     /// <summary>
-    /// With an enable parent the game doesn't go by an object's own flag, so Fallout 4's, Fallout 3's and New Vegas's Disable()
-    /// changes the parent too. The last two share their classes, and only the record's own FormKeys tell which it is for
+    /// With an enable parent the game doesn't go by an object's own flag, so Disable() changes the parent too in Skyrim, Fallout 4,
+    /// Fallout 3 and New Vegas. The last two share their classes, and only the record's own FormKeys tell which it is for
     /// </summary>
     [Fact]
     public void DisableWithEnableParent()
     {
+        foreach (IPlaced placed in new IPlaced[]
+                 {
+                     new PlacedObject(FormKey.Factory("000800:Mine.esp"), SkyrimRelease.SkyrimSE),
+                     new PlacedNpc(FormKey.Factory("000800:Mine.esp"), SkyrimRelease.SkyrimSE),
+                     new PlacedTrap(FormKey.Factory("000800:Mine.esp"), SkyrimRelease.SkyrimSE)
+                 })
+        {
+            placed.Placement = new Placement { Position = new P3Float(1, 2, 3) };
+            placed.EnableParent = new EnableParent { Reference = FormKey.Factory("0142AC:Skyrim.esm").ToLink<IPlacedGetter>() };
+            Assert.True(placed.Disable());
+            Assert.True(Enums.HasFlag(placed.MajorRecordFlagsRaw, Constants.InitiallyDisabled));
+            Assert.Equal(FormKey.Factory("000014:Skyrim.esm"), placed.EnableParent.Reference.FormKey);
+            Assert.Equal(EnableParent.Flag.SetEnableStateToOppositeOfParent, placed.EnableParent.Flags);
+            Assert.Equal(new P3Float(1, 2, 3), placed.Placement.Position);
+        }
+
         var fo4 = new Fallout4.PlacedObject(FormKey.Factory("000800:Mine.esp"), Fallout4.Fallout4Release.Fallout4)
         {
             EnableParent = new Fallout4.EnableParent { Reference = FormKey.Factory("1342C6:Fallout4.esm").ToLink<Fallout4.IPlacedGetter>() }
