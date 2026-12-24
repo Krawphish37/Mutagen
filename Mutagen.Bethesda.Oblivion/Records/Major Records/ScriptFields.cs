@@ -93,9 +93,11 @@ partial class ScriptFieldsBinaryCreateTranslation
 
     public static partial ParseResult FillBinaryMetadataSummaryOldCustom(MutagenFrame frame, IScriptFields item, PreviousParse lastParsed)
     {
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MetadataSummary");
         item.MetadataSummary.CopyInFromBinary(
             frame: frame,
             translationParams: metaConverter);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         return lastParsed;
     }
 
