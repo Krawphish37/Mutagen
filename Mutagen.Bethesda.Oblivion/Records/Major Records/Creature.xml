@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="us-ascii"?>
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
-  <Object name="Creature" objType="Record" baseClass="OblivionMajorRecord" recordType="CREA">
+  <Object name="Creature" objType="Record" baseClass="OblivionMajorRecord" recordType="CREA" majorFlag="true">
     <Fields>
       <String name="Name" recordType="FULL" />
       <RefDirect name="Model" refName="Model" />

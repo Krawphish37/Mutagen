@@ -3,6 +3,16 @@ namespace Mutagen.Bethesda.Oblivion;
 public partial class Creature
 {
     [Flags]
+    public enum MajorFlag
+    {
+        /// <summary>
+        /// Dead from the start. The bit is CantWait on cells and worldspaces only: all 153 people and creatures of the game's plugins whose
+        /// health is 0 have it, and 6 others (037331:Oblivion.esm, RatDead)
+        /// </summary>
+        StartsDead = 0x0008_0000,
+    }
+
+    [Flags]
     public enum CreatureFlag
     {
         Biped = 0x000001,
