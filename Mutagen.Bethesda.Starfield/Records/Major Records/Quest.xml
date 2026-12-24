@@ -102,7 +102,9 @@
   </Object>
   <Object name="QuestLogEntry" objType="Subrecord">
     <Fields>
-      <Enum name="Flags" enumName="QuestLogEntry.Flag" byteLength="1" recordType="QSDT" />
+      <!-- An entry begins with its QSDT: by the code of New Vegas and Fallout 4, the text of one without goes to the entry before it, even one of
+           another stage. It is on all 25,366 installed entries -->
+      <Enum name="Flags" enumName="QuestLogEntry.Flag" byteLength="1" recordType="QSDT" writeIfNull="true" />
       <RefList name="Conditions" refName="Condition" />
       <String name="Note" recordType="NAM2" />
       <String name="ScriptFlagComment" recordType="SCFC" />

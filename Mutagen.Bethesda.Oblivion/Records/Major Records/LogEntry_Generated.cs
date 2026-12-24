@@ -1314,9 +1314,9 @@ namespace Mutagen.Bethesda.Oblivion
             MutagenWriter writer,
             TypedWriteParams translationParams)
         {
-            EnumBinaryTranslation<LogEntry.Flag, MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+            EnumBinaryTranslation<LogEntry.Flag, MutagenFrame, MutagenWriter>.Instance.Write(
                 writer,
-                item.Flags,
+                item.Flags ?? default,
                 length: 1,
                 header: translationParams.ConvertToCustom(RecordTypes.QSDT));
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IConditionGetter>.Instance.Write(
