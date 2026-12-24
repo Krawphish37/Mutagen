@@ -1323,6 +1323,8 @@ internal class MergedWorldspace : IWorldspaceGetter
 
     public IReadOnlyList<IWorldspaceBlockGetter> SubCells => _mergedSubCells.Value;
 
+    public IReadOnlyList<IWorldspaceGridReferenceGetter> LargeReferences => (_allCopies.LastOrDefault(x => x.LargeReferences.Count > 0) ?? _primary).LargeReferences;
+
     public FormKey FormKey => _primary.FormKey;
     public string? EditorID => _primary.EditorID;
     public int MajorRecordFlagsRaw => _primary.MajorRecordFlagsRaw;
@@ -1341,7 +1343,6 @@ internal class MergedWorldspace : IWorldspaceGetter
     Type ILinkIdentifier.Type => typeof(IWorldspaceGetter);
     public bool Equals(IFormLinkGetter? other) => other != null && other.FormKey == FormKey && typeof(IWorldspaceGetter).IsAssignableFrom(other.Type);
 
-    public IReadOnlyList<IWorldspaceGridReferenceGetter> LargeReferences => _primary.LargeReferences;
     public IWorldspaceMaxHeightGetter? MaxHeight => _primary.MaxHeight;
     public ITranslatedStringGetter? Name => _primary.Name;
     public P2Int16? FixedDimensionsCenterCell => _primary.FixedDimensionsCenterCell;

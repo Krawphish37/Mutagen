@@ -1,4 +1,5 @@
 using Mutagen.Bethesda.Plugins.Cache;
+using Mutagen.Bethesda.Plugins.Cache.Internals;
 using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Plugins.Meta;
 using Mutagen.Bethesda.Plugins.Records;
@@ -472,7 +473,14 @@ public class MultiModFileSplitter : IMultiModFileSplitter
                 }
                 else
                 {
-                    record.Context.GetOrAddAsOverride(newMod);
+                    var placed = record.Context.GetOrAddAsOverride(newMod);
+                    // The record stays in its plugin, so it keeps what an override of another plugin's leaves behind: the large
+                    // references of a worldspace (DLCCoast.esm has 167 of 00003C:Fallout4.esm). Only here, not where a worldspace
+                    // comes along with its cells, or they would stand in two files
+                    if (OverrideMaskRegistrations.GetOwnPlugin(placed.Registration.ClassType) is MajorRecord.TranslationMask own)
+                    {
+                        ((IMajorRecordInternal)placed).DeepCopyIn(record.Context.Record, own);
+                    }
                 }
             }
 

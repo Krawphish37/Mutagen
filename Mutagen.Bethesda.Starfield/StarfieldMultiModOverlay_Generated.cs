@@ -1588,6 +1588,8 @@ internal class MergedWorldspace : IWorldspaceGetter
 
     public IReadOnlyList<IWorldspaceBlockGetter> SubCells => _mergedSubCells.Value;
 
+    public IReadOnlyList<IWorldspaceGridReferenceGetter> LargeReferences => (_allCopies.LastOrDefault(x => x.LargeReferences.Count > 0) ?? _primary).LargeReferences;
+
     public FormKey FormKey => _primary.FormKey;
     public string? EditorID => _primary.EditorID;
     public int MajorRecordFlagsRaw => _primary.MajorRecordFlagsRaw;
@@ -1607,7 +1609,6 @@ internal class MergedWorldspace : IWorldspaceGetter
     public bool Equals(IFormLinkGetter? other) => other != null && other.FormKey == FormKey && typeof(IWorldspaceGetter).IsAssignableFrom(other.Type);
 
     public IReadOnlyList<IAComponentGetter> Components => _primary.Components;
-    public IReadOnlyList<IWorldspaceGridReferenceGetter> LargeReferences => _primary.LargeReferences;
     public ITranslatedStringGetter? Name => _primary.Name;
     public IFormLinkNullableGetter<ILocationGetter> EncounterLocation => _primary.EncounterLocation;
     public IFormLinkNullableGetter<ILocationGetter> Location => _primary.Location;

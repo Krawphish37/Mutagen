@@ -704,6 +704,36 @@ public class MultiModFileSplitterTests
     }
 
     [Theory, MutagenModAutoData]
+    public void Split_OverriddenWorldspace_KeepsLargeReferencesInOneFragment(SkyrimMod inputMod)
+    {
+        var skyrimKey = new ModKey("Skyrim", ModType.Master);
+        var worldspace = new Worldspace(new FormKey(skyrimKey, 0x3C), SkyrimRelease.SkyrimSE) { EditorID = "Tamriel" };
+        var gridReference = new WorldspaceGridReference();
+        gridReference.References.Add(new WorldspaceReference() { Reference = new FormKey(skyrimKey, 0x1234).ToLink<IPlacedObjectGetter>() });
+        worldspace.LargeReferences.Add(gridReference);
+        var cell = new Cell(new FormKey(skyrimKey, 0x1000), SkyrimRelease.SkyrimSE) { Grid = new CellGrid { Point = new P2Int(0, 0) } };
+        worldspace.AddCell(cell);
+        for (uint i = 0; i < 15; i++)
+        {
+            cell.Persistent.Add(new PlacedObject(new FormKey(new ModKey($"Placed_{i:D2}", ModType.Plugin), 0x800), SkyrimRelease.SkyrimSE));
+        }
+        inputMod.Worldspaces.Add(worldspace);
+
+        var outputList = new MultiModFileSplitter().Split<ISkyrimMod, ISkyrimModGetter>(inputMod, 5);
+
+        // The later files hold the worldspace too, as the parent of their objects
+        outputList.Count.ShouldBeGreaterThan(1);
+        outputList.ShouldAllBe(m => m.Worldspaces.Count == 1);
+        outputList.Select(m => m.Worldspaces.Single().LargeReferences.Count).ShouldBe(
+            Enumerable.Range(0, outputList.Count).Select(i => i == 0 ? 1 : 0));
+
+        // Read as one mod they are there
+        var overlay = new SkyrimMultiModOverlay(inputMod.ModKey, outputList, Array.Empty<IMasterReferenceGetter>());
+        overlay.Worldspaces.Single().LargeReferences.Single().References.Single().Reference.FormKey
+            .ShouldBe(new FormKey(skyrimKey, 0x1234));
+    }
+
+    [Theory, MutagenModAutoData]
     public void Split_DialogTopicSharedParent_ReservesTopicMastersPerFragment(
         SkyrimMod inputMod, DirectoryPath existingOutputDirectory, IFileSystem fileSystem)
     {

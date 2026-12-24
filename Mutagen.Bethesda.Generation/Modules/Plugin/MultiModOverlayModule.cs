@@ -1323,9 +1323,17 @@ public class MultiModOverlayModule : GenerationModule
             sb.AppendLine("public IReadOnlyList<IWorldspaceBlockGetter> SubCells => _mergedSubCells.Value;");
             sb.AppendLine();
 
+            var skipFields = new HashSet<string> { "SubCells" };
+            // The splitter leaves these in the one file that the worldspace itself was put in; in a later one it is there for its cells
+            if (worldspaceObj.IterateFields().FirstOrDefault(f => f.Name == "LargeReferences") is { } largeReferences)
+            {
+                skipFields.Add(largeReferences.Name);
+                sb.AppendLine($"public {largeReferences.TypeName(getter: true)} {largeReferences.Name} => (_allCopies.LastOrDefault(x => x.{largeReferences.Name}.Count > 0) ?? _primary).{largeReferences.Name};");
+                sb.AppendLine();
+            }
+
             // Delegate all other fields to _primary
-            GenerateMajorRecordDelegation(sb, worldspaceObj, gameName, hasFormVersion, "Worldspace",
-                skipFields: new HashSet<string> { "SubCells" });
+            GenerateMajorRecordDelegation(sb, worldspaceObj, gameName, hasFormVersion, "Worldspace", skipFields);
 
             sb.AppendLine("public IEnumerable<IMajorRecordGetter> EnumerateMajorRecords()");
             using (sb.IncreaseDepth())

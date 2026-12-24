@@ -15,4 +15,12 @@ internal class Fallout4OverrideMaskRegistration : IOverrideMaskRegistration
             yield return (DialogTopic_Registration.Instance, ModContextExt.DialogTopicCopyMask);
         }
     }
+
+    public IEnumerable<(ILoquiRegistration, object)> OwnPluginMasks
+    {
+        get
+        {
+            yield return (Worldspace_Registration.Instance, ModContextExt.WorldspaceOwnPluginMask);
+        }
+    }
 }

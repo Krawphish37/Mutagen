@@ -35,6 +35,12 @@ internal static class ModContextExt
         SubCellsTimestamp = false,
     };
 
+    // Of what WorldspaceCopyMask leaves out, the plugin's own data: kept when the plugin is split over several files
+    public static readonly Worldspace.TranslationMask WorldspaceOwnPluginMask = new(false)
+    {
+        LargeReferences = true,
+    };
+
     public static readonly Landscape.TranslationMask? LandscapeCopyMask = null;
 
     private const string CellObjectKey = Cell_Registration.FullName;
