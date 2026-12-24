@@ -881,6 +881,9 @@
     <Compile Include="Records\Major Records\RadiationStage_Generated.cs">
       <DependentUpon>RadiationStage.xml</DependentUpon>
     </Compile>
+    <Compile Include="Records\Major Records\Ragdoll.cs">
+      <DependentUpon>Ragdoll.xml</DependentUpon>
+    </Compile>
     <Compile Include="Records\Major Records\Ragdoll_Generated.cs">
       <DependentUpon>Ragdoll.xml</DependentUpon>
     </Compile>

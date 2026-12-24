@@ -6,7 +6,8 @@
       <UInt32 name="Version" recordType="NVER" nullable="False" />
       <Data recordType="DATA" nullable="False">
         <Fields>
-          <UInt32 name="DynamicBoneCount" />
+          <!-- Written as the number of FeedbackDynamicBones (Ragdoll.cs) -->
+          <UInt32 name="DynamicBoneCount" binary="Custom" binaryOverlay="Normal" />
           <UInt32 name="Unused" />
           <Bool name="FeedbackEnabled" byteLength="1" />
           <Bool name="FootIkEnabled" byteLength="1" />

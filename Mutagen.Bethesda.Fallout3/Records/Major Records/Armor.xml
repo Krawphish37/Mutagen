@@ -67,7 +67,8 @@
         </Fields>
       </Data>
 
-      <Bool name="OverridesAnimationSounds" recordType="BNAM" byteLength="4">
+      <!-- Written as on while there are AnimationSounds (Armor.cs) -->
+      <Bool name="OverridesAnimationSounds" recordType="BNAM" byteLength="4" binary="Custom" binaryOverlay="Normal">
         <ModHeaderVersioning version="1.32" />
       </Bool>
       <RefList name="AnimationSounds" refName="ArmorAnimationSound" />
