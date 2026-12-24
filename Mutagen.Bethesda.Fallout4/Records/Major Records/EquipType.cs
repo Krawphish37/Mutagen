@@ -24,7 +24,9 @@ partial class EquipTypeBinaryCreateTranslation
 {
     public static partial void FillBinaryConditionActorValueCustom(MutagenFrame frame, IEquipTypeInternal item, PreviousParse lastParsed)
     {
+        var at = ValuePositionRecorder.Here(frame);
         var anam = frame.ReadSubrecord();
+        if (at >= 0) ValuePositionRecorder.At(nameof(item.ConditionActorValue), at + anam.HeaderLength, anam.ContentLength, converted: true);
         item.ConditionActorValue.SetTo(ReadConditionActorValue(anam.Content, item.FormVersion, frame.MetaData));
     }
 
