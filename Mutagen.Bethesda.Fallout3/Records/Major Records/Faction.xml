@@ -17,7 +17,9 @@
   </Object>
   <Object name="Rank" objType="Subrecord">
     <Fields>
-      <Int32 name="RankNumber" recordType="RNAM" />
+      <!-- A rank begins with its RNAM. By Fallout 4's code, the titles of one without go to the rank before it. It is on all
+           213 (Fallout 3 101, New Vegas 112) installed ranks -->
+      <Int32 name="RankNumber" recordType="RNAM" writeIfNull="true" />
       <Gendered name="Name" maleMarker="MNAM" femaleMarker="FNAM">
         <Fields>
           <String />

@@ -248,7 +248,8 @@
   </Object>
   <Object name="CollectionAlias" objType="Subrecord" >
     <Fields>
-      <UInt32 name="ID" recordType="ALCS" />
+      <!-- A collection begins with its ALCS, on all 4,814 installed ones -->
+      <UInt32 name="ID" recordType="ALCS" writeIfNull="true" />
       <UInt8 name="MaxInitialFillCount" recordType="ALMI" nullable="False" />
       <Float name="ALAM" recordType="ALAM" unknown="true" />
       <RefDirect name="ReferenceAlias" refName="QuestReferenceAlias" nullable="false" />

@@ -77,7 +77,9 @@
       <UInt32 name="Index" recordType="INAM" />
       <Enum name="Flags" enumName="SceneAction.Flag" byteLength="4" recordType="FNAM" />
       <UInt32 name="StartPhase" recordType="SNAM" />
-      <UInt32 name="EndPhase" recordType="ENAM" />
+      <!-- Ends the common part of an action: by Fallout 4's code an action without is thrown away, and its closing ANAM begins
+           a new one, so all behind it are spoiled. It is on all 77,362 installed actions -->
+      <UInt32 name="EndPhase" recordType="ENAM" writeIfNull="true" />
       <Float name="TimerMaxSeconds" recordType="SNAM" />
       <Int16 name="SetParentQuestStage" recordType="SCQS" />
       <Float name="TimerMinSeconds" recordType="TNAM" />

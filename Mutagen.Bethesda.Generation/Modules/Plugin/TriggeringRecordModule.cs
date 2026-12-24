@@ -37,10 +37,10 @@ public class TriggeringRecordModule : GenerationModule
         data.WriteIfNullValue = node.GetAttribute("writeIfNullValue");
         if ((data.WriteIfNull || data.WriteIfNullWith != null)
             && (!field.Nullable
-                || field is not (LoquiType or FormLinkType or UInt8Type or UInt16Type or UInt32Type or Fields.FloatType or Fields.StringType or Fields.EnumType)
+                || field is not (LoquiType or FormLinkType or UInt8Type or UInt16Type or UInt32Type or Int32Type or Fields.FloatType or Fields.StringType or Fields.EnumType)
                 && field is not BoolType { BoolAsMarker: null }))
         {
-            throw new ArgumentException($"{obj.Name}.{field.Name}: writeIfNull is for a nullable object, FormLink, UInt8, UInt16, UInt32, Float, String, Enum or Bool");
+            throw new ArgumentException($"{obj.Name}.{field.Name}: writeIfNull is for a nullable object, FormLink, UInt8, UInt16, UInt32, Int32, Float, String, Enum or Bool");
         }
         if (data.WriteIfNullValue != null && (field is not Fields.FloatType || !data.WriteIfNull && data.WriteIfNullWith == null))
         {

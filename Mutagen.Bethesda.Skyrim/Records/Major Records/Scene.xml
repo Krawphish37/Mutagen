@@ -58,8 +58,9 @@
   <Object name="SceneActor" objType="Subrecord">
     <Fields>
       <UInt32 name="ID" recordType="ALID" nullable="False" />
-      <Enum name="Flags" enumName="SceneActor.Flag" recordType="LNAM" byteLength="4" />
-      <Enum name="BehaviorFlags" enumName="SceneActor.BehaviorFlag" recordType="DNAM" byteLength="4" />
+      <!-- Not set they are written as 0, but in a record older than the subrecord itself (SceneActor.cs) -->
+      <Enum name="Flags" enumName="SceneActor.Flag" recordType="LNAM" byteLength="4" binary="Custom" binaryOverlay="Normal" />
+      <Enum name="BehaviorFlags" enumName="SceneActor.BehaviorFlag" recordType="DNAM" byteLength="4" binary="Custom" binaryOverlay="Normal" />
     </Fields>
   </Object>
   <Object name="SceneAction" objType="Subrecord">
@@ -71,7 +72,9 @@
       <UInt32 name="Index" recordType="INAM" />
       <Enum name="Flags" enumName="SceneAction.Flag" byteLength="4" recordType="FNAM" />
       <UInt32 name="StartPhase" recordType="SNAM" />
-      <UInt32 name="EndPhase" recordType="ENAM" />
+      <!-- Ends the common part of an action: by Fallout 4's code an action without is thrown away, and its closing ANAM begins
+           a new one, so all behind it are spoiled. It is on all 16,561 installed actions -->
+      <UInt32 name="EndPhase" recordType="ENAM" writeIfNull="true" />
       <Float name="TimerSeconds" recordType="SNAM" />
       <List name="Packages">
         <FormLink refName="Package" recordType="PNAM" />

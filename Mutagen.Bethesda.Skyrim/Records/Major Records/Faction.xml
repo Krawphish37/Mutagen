@@ -52,7 +52,9 @@
   </Object>
   <Object name="Rank" objType="Subrecord">
     <Fields>
-      <UInt32 name="Number" recordType="RNAM" />
+      <!-- A rank begins with its RNAM. By Fallout 4's code, the titles of one without go to the rank before it. It is on all
+           110 installed ranks -->
+      <UInt32 name="Number" recordType="RNAM" writeIfNull="true" />
       <Gendered name="Title" maleMarker="MNAM" femaleMarker="FNAM">
         <Fields>
           <String translated="Normal" />

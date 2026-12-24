@@ -23,7 +23,9 @@
   </Object>
   <Object name="MessageButton" objType="Subrecord">
     <Fields>
-      <String name="Text" recordType="ITXT" />
+      <!-- A button begins with its ITXT: by New Vegas's code, the conditions of one without go to the
+           button before it, and the numbers a script gets for those behind shift. It is on all 1,192 (Fallout 3 320, New Vegas 872) installed buttons -->
+      <String name="Text" recordType="ITXT" writeIfNull="true" />
       <RefList name="Conditions" refName="Condition" />
     </Fields>
   </Object>

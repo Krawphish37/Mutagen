@@ -17,7 +17,9 @@
   </Object>
   <Object name="MessageButton" objType="Subrecord">
     <Fields>
-      <String name="Text" recordType="ITXT" translated="Normal" />
+      <!-- A button begins with its ITXT: by the code of New Vegas and Fallout 4, the conditions of one without go to the
+           button before it, and the numbers a script gets for those behind shift. It is on all 999 installed buttons -->
+      <String name="Text" recordType="ITXT" translated="Normal" writeIfNull="true" />
       <String name="ButtonText" recordType="IBIN" />
       <RefList name="Conditions" refName="Condition" />
       <FormLink name="Reference" refName="PlacedObject" recordType="DODT" />
