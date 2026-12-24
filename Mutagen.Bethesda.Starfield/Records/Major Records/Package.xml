@@ -46,7 +46,8 @@
           <RefDirect refName="APackageData" />
         </Value>
       </Dict>
-      <UInt8 name="NextDataInputIndex" recordType="XNAM" nullable="false" />
+      <!-- 0 with inputs is one that nobody set: it is worked out on export -->
+      <UInt8 name="NextDataInputIndex" recordType="XNAM" nullable="false" binary="Custom" binaryOverlay="Normal" fills="NextDataInputIndex" />
       <RefList name="ProcedureTree" refName="PackageBranch" recordType="ANAM" binary="Custom" nullable="false" fills="ProcedureTree,Data" />
       <RefDirect name="OnBegin" refName="PackageEvent" markerType="POBA" />
       <RefDirect name="OnEnd" refName="PackageEvent" markerType="POEA" />

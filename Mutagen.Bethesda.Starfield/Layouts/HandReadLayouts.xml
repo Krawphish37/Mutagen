@@ -263,6 +263,7 @@
          target's conditions, each CTDA with the CIS1 and CIS2 after it; C52), PLDT (a location, its generated reader), PDTO (topics); then UNAM (the input's key) and
          PNAM (its flags) per input: the k-th UNAM's entry takes the k-th block. The entries a template's names add
          later (below) come after these in the dictionary, so the blocks are its first entries (prefix).
+       - FillBinaryNextDataInputIndexCustom: XNAM, the number for the next input.
        - FillBinaryProcedureTreeCustom: after XNAM, PackageBranch items each starting at ANAM, each read by its generated
          reader, but for PFO2 (PackageBranchBinaryCreateTranslation.FillBinaryFlagsOverrideCustom, Records/Major
          Records/PackageBranch.cs): the branch's flags override, and when another PFO2 follows it at once, that one is

@@ -659,6 +659,24 @@ partial class PackageBinaryWriteTranslation
         }
     }
 
+    /// <summary>
+    /// XNAM, the number for the next input. A package with inputs and a 0 there is one made in code: of the 5,605 installed
+    /// packages only two hold 0, and they have no input. It gets the highest number + 1, which is what 133 of the 134 templates
+    /// hold, as in Fallout 4 and Skyrim
+    /// </summary>
+    public static partial void WriteBinaryNextDataInputIndexCustom(MutagenWriter writer, IPackageGetter item)
+    {
+        int next = item.NextDataInputIndex;
+        if (next == 0 && item.Data.Count > 0)
+        {
+            next = Math.Min(item.Data.Keys.Max() + 1, byte.MaxValue);
+        }
+        using (HeaderExport.Subrecord(writer, RecordTypes.XNAM))
+        {
+            writer.Write((byte)next);
+        }
+    }
+
     public static partial void WriteBinaryProcedureTreeCustom(MutagenWriter writer, IPackageGetter item)
     {
         foreach (var branch in item.ProcedureTree)
