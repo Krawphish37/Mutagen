@@ -19,7 +19,8 @@
   </Object>
   <Object name="RecipeIngredient" objType="Subrecord">
     <Fields>
-      <FormLink name="Item" recordType="RCIL">
+      <!-- An entry begins with its item: New Vegas gives a quantity without one to the entry before -->
+      <FormLink name="Item" recordType="RCIL" writeIfNull="true">
         <Interface>IRecipeItem</Interface>
       </FormLink>
       <UInt32 name="Quantity" recordType="RCQY" />
@@ -27,7 +28,8 @@
   </Object>
   <Object name="RecipeOutput" objType="Subrecord">
     <Fields>
-      <FormLink name="Item" recordType="RCOD">
+      <!-- As in RecipeIngredient -->
+      <FormLink name="Item" recordType="RCOD" writeIfNull="true">
         <Interface>IRecipeItem</Interface>
       </FormLink>
       <UInt32 name="Quantity" recordType="RCQY" />
