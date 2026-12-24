@@ -266,6 +266,29 @@ partial class FaceFxPhonemesBinaryCreateTranslation
     // The values behind the 16, for which there is no name (2261A4:Fallout4.esm and 76 more races hold 43)
     private const int NamelessSize = 27;
 
+    // The other list of names that races hold (58 of the installed ones), in the order in which it fills the targets and, behind
+    // them, Unknowns: 000019:Fallout4.esm (DefaultRace)
+    private static readonly string[][] OtherNames =
+    [
+        [
+            "IY", "IH", "Eh", "EY", "AE", "AA", "AW", "AY", "AH", "AO", "OY", "OW", "UH", "UW", "ER", "AX", "S", "SH", "Z", "ZH", "F", "Th",
+            "V", "DH", "M", "N", "NG", "L", "R", "W", "Y", "HH", "B", "D", "JH", "G", "P", "T", "K", "CH", "SIL", "SHORTSIL", "FLAP",
+        ],
+    ];
+
+    // The places of names that all stand in one of those lists, each at most once
+    private static Target[]? GetOtherTargets(IReadOnlyList<string> names)
+    {
+        foreach (var list in OtherNames)
+        {
+            var ret = names
+                .Select(name => (Target)Array.FindIndex(list, x => string.Equals(x, name, StringComparison.OrdinalIgnoreCase)))
+                .ToArray();
+            if (ret.All(x => (int)x >= 0) && ret.Distinct().Count() == ret.Length) return ret;
+        }
+        return null;
+    }
+
     // The targets of a race that names its phonemes with the 16 typical names, which can leave some of them out; behind them can
     // stand the 27 without a name.  Null for any other list: it stands in the order of the targets, also where a name is one of
     // the 16 (IY, IH, Eh, EY, ... of 000019:Fallout4.esm), and where one of the 16 has no name (a new Phoneme's is blank).
@@ -315,7 +338,8 @@ partial class FaceFxPhonemesBinaryCreateTranslation
                 frame.Position += subFrame.TotalLength;
                 if (!frame.Reader.TryGetSubrecord(out subFrame)) break;
             }
-            typical = GetTypicalTargets(names);
+            // With a name that no known list has, they stand in the order of the targets
+            typical = GetTypicalTargets(names) ?? GetOtherTargets(names);
             for (int i = 0; i < names.Count; i++)
             {
                 Add(targetAccumulation, typical?[i] ?? (Target)i, names[i]);
@@ -395,13 +419,17 @@ partial class FaceFxPhonemesBinaryWriteTranslation
         var hasAll = phonemes.All(p => p != null);
         if (!hasAll || force)
         {
+            // With one missing, the names say which are there: phonemes made without names get the typical ones
+            var nameless = !hasAll
+                && phonemes.Take(FaceFxPhonemesBinaryCreateTranslation.TargetSize).All(p => string.IsNullOrEmpty(p?.Name));
             for (int i = 0; i < phonemes.Length; i++)
             {
                 var phoneme = phonemes[i];
                 if (phoneme == null) continue;
+                var name = nameless ? ((Target)i).TryGetString(lipMode: false) ?? phoneme.Name : phoneme.Name;
                 using (HeaderExport.Subrecord(writer, RecordTypes.PHTN))
                 {
-                    writer.Write(phoneme.Name, StringBinaryType.NullTerminate, writer.MetaData.Encodings.NonTranslated);
+                    writer.Write(name, StringBinaryType.NullTerminate, writer.MetaData.Encodings.NonTranslated);
                 }
             }
         }

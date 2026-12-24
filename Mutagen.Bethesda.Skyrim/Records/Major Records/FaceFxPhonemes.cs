@@ -257,8 +257,29 @@ partial class FaceFxPhonemesBinaryCreateTranslation
         }
     }
 
+    // The other lists of names that races hold (12 and 3 of the installed ones), in the order in which they fill the targets:
+    // 012E82:Skyrim.esm (DragonRace) and 017F44:Dragonborn.esm (DLC2RieklingRace)
+    private static readonly string[][] OtherNames =
+    [
+        ["LipBigAah", "LipDST", "LipEee", "LipFV", "LipK", "LipL", "LipR", "LipTh"],
+        ["LipAA", "LipDST", "LipEE", "LipFF", "LipK", "LipL", "LipR", "LipTh"],
+    ];
+
+    // The places of names that all stand in one of those lists, each at most once
+    private static Target[]? GetOtherTargets(IReadOnlyList<string> names)
+    {
+        foreach (var list in OtherNames)
+        {
+            var ret = names
+                .Select(name => (Target)Array.FindIndex(list, x => string.Equals(x, name, StringComparison.OrdinalIgnoreCase)))
+                .ToArray();
+            if (ret.All(x => (int)x >= 0) && ret.Distinct().Count() == ret.Length) return ret;
+        }
+        return null;
+    }
+
     // The targets of a race that names its phonemes with the 16 typical names, which can leave some of them out.  Null for any
-    // other set of names: those stand in the order of the targets (LipBigAah, LipDST, ... of 1052A3 and 0E7713:Skyrim.esm).
+    // other set of names.
     private static Target[]? GetTypicalTargets(IReadOnlyList<string> names)
     {
         var ret = new Target[names.Count];
@@ -298,7 +319,8 @@ partial class FaceFxPhonemesBinaryCreateTranslation
                 frame.Position += subFrame.TotalLength;
                 if (!frame.Reader.TryGetSubrecord(out subFrame)) break;
             }
-            var typical = GetTypicalTargets(names);
+            // With a name that no known list has, they stand in the order of the targets
+            var typical = GetTypicalTargets(names) ?? GetOtherTargets(names);
             for (int i = 0; i < names.Count; i++)
             {
                 Add(targetAccumulation, typical?[i] ?? (Target)i, names[i]);
@@ -363,6 +385,8 @@ partial class FaceFxPhonemesBinaryWriteTranslation
         var hasAll = phonemes.All(p => p != null);
         if (!hasAll || force)
         {
+            // With one missing, the names say which are there: phonemes made without names get the typical ones
+            var nameless = !hasAll && phonemes.All(p => string.IsNullOrEmpty(p?.Name));
             for (int i = 0; i < phonemes.Length; i++)
             {
                 var phoneme = phonemes[i];
@@ -370,7 +394,7 @@ partial class FaceFxPhonemesBinaryWriteTranslation
                 var target = (Target)i;
                 using (HeaderExport.Subrecord(writer, RecordTypes.PHTN))
                 {
-                    writer.Write(phoneme.Name, StringBinaryType.NullTerminate, writer.MetaData.Encodings.NonTranslated);
+                    writer.Write(nameless ? target.GetString(lipMode: false) : phoneme.Name, StringBinaryType.NullTerminate, writer.MetaData.Encodings.NonTranslated);
                 }
             }
         }
