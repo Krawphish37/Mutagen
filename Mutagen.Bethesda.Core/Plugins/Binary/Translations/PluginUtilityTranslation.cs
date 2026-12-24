@@ -892,15 +892,26 @@ internal static class PluginUtilityTranslation
     {
         var blank = MajorRecordInstantiator.Activator(item.FormKey, metaData.Constants.Release, item.Registration.ClassType);
         if (blank is not TMajor made) return false;
-        // As deleted: some writers refuse a live record without its data (a note)
-        blank.IsDeleted = true;
-        if (item.FormVersion is { } formVersion && blank is IFormVersionSetter versioned) versioned.FormVersion = formVersion;
         // Neither goes to the plugin: nothing is registered for the strings files or listed in a report
         var comparing = metaData with { ComparesContent = true, StringsWriter = null, TextWriting = null };
-        return PresentFields.HoldsOnlyBlanks(
-            Content(item, comparing, writeRecordTypes, translationParams),
-            Content(made, comparing, writeRecordTypes, translationParams),
-            metaData.Constants);
+        var content = Content(item, comparing, writeRecordTypes, translationParams);
+        if (HoldsNoMoreThanTheBlank()) return true;
+        // The overlay of a bare record has 0 where a new object has a value that its constructor gives it (the height of a
+        // Fallout 4 race); cleared, the new one has 0 there too
+        if (blank is not IClearable clearable) return false;
+        clearable.Clear();
+        return HoldsNoMoreThanTheBlank();
+
+        bool HoldsNoMoreThanTheBlank()
+        {
+            // As deleted: some writers refuse a live record without its data (a note)
+            blank.IsDeleted = true;
+            if (item.FormVersion is { } formVersion && blank is IFormVersionSetter versioned) versioned.FormVersion = formVersion;
+            return PresentFields.HoldsOnlyBlanks(
+                content,
+                Content(made, comparing, writeRecordTypes, translationParams),
+                metaData.Constants);
+        }
     }
 
     internal static void WriteMajorRecord<TMajor>(

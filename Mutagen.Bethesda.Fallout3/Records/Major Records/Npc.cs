@@ -186,14 +186,15 @@ partial class NpcBinaryOverlay
 
     private ReadOnlySpan<byte> StatsContent => NpcBinaryCreateTranslation.Stats(DataContent);
 
-    public Int32 BaseHealth => NpcBinaryCreateTranslation.Health(StatsContent);
-    public Byte Strength => NpcBinaryCreateTranslation.Attribute(StatsContent, 0);
-    public Byte Perception => NpcBinaryCreateTranslation.Attribute(StatsContent, 1);
-    public Byte Endurance => NpcBinaryCreateTranslation.Attribute(StatsContent, 2);
-    public Byte Charisma => NpcBinaryCreateTranslation.Attribute(StatsContent, 3);
-    public Byte Intelligence => NpcBinaryCreateTranslation.Attribute(StatsContent, 4);
-    public Byte Agility => NpcBinaryCreateTranslation.Attribute(StatsContent, 5);
-    public Byte Luck => NpcBinaryCreateTranslation.Attribute(StatsContent, 6);
+    // Without a DATA (a bare deleted record) the values a new one starts with, as in the full read
+    public Int32 BaseHealth => _dataLocation.HasValue ? NpcBinaryCreateTranslation.Health(StatsContent) : Npc.BaseHealthDefault;
+    public Byte Strength => _dataLocation.HasValue ? NpcBinaryCreateTranslation.Attribute(StatsContent, 0) : Npc.StrengthDefault;
+    public Byte Perception => _dataLocation.HasValue ? NpcBinaryCreateTranslation.Attribute(StatsContent, 1) : Npc.PerceptionDefault;
+    public Byte Endurance => _dataLocation.HasValue ? NpcBinaryCreateTranslation.Attribute(StatsContent, 2) : Npc.EnduranceDefault;
+    public Byte Charisma => _dataLocation.HasValue ? NpcBinaryCreateTranslation.Attribute(StatsContent, 3) : Npc.CharismaDefault;
+    public Byte Intelligence => _dataLocation.HasValue ? NpcBinaryCreateTranslation.Attribute(StatsContent, 4) : Npc.IntelligenceDefault;
+    public Byte Agility => _dataLocation.HasValue ? NpcBinaryCreateTranslation.Attribute(StatsContent, 5) : Npc.AgilityDefault;
+    public Byte Luck => _dataLocation.HasValue ? NpcBinaryCreateTranslation.Attribute(StatsContent, 6) : Npc.LuckDefault;
 
     public partial ParseResult DataParseCustomParse(OverlayStream stream, int offset, PreviousParse lastParsed)
     {
