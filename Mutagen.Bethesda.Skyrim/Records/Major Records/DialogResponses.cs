@@ -1,5 +1,12 @@
+using System.Buffers.Binary;
+using Mutagen.Bethesda.Plugins.Binary.Headers;
+using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
+using Mutagen.Bethesda.Plugins.Records;
+using Mutagen.Bethesda.Skyrim.Internals;
+using Mutagen.Bethesda.Translations.Binary;
+using Noggog;
 
 namespace Mutagen.Bethesda.Skyrim;
 
@@ -30,18 +37,66 @@ public partial class DialogResponses
     }
 }
 
+/// <summary>
+/// The older form of a line's flags: DATA, 8 bytes, on 924 lines of Skyrim.esm (form version 19 to 31), which hold no
+/// ENAM; the 41,256 others of the installed plugins hold ENAM and no DATA. After 2 bytes without a proven meaning (0, 2,
+/// 3, 5 or 7) stand the flags, the same bits as ENAM's (00016F8C: 0000 0100 00000000 is a goodbye), then the reset time
+/// as a decimal in days (6, 15, 18, 30 and 60 minutes, or 0).
+///
+/// Both readers give it as Flags. Form version 31 has lines of both forms (160 and 91), so the version can't say which
+/// one a line is written in: the first 2 bytes do, DialogResponseFlags.Unknown, which only the older form has.
+/// </summary>
+internal static class OlderDialogFlags
+{
+    internal const int Length = 8;
+    private const double HoursPerDay = 24;
+
+    internal static DialogResponseFlags Read(ReadOnlySpan<byte> data) => new()
+    {
+        Unknown = BinaryPrimitives.ReadUInt16LittleEndian(data),
+        Flags = (DialogResponses.Flag)BinaryPrimitives.ReadUInt16LittleEndian(data.Slice(2)),
+        ResetHours = (float)(BinaryPrimitives.ReadSingleLittleEndian(data.Slice(4)) * HoursPerDay),
+    };
+
+    internal static void Write(MutagenWriter writer, IDialogResponseFlagsGetter flags, ushort unknown)
+    {
+        using (HeaderExport.Subrecord(writer, RecordTypes.DATA))
+        {
+            writer.Write(unknown);
+            EnumBinaryTranslation<DialogResponses.Flag, MutagenFrame, MutagenWriter>.Instance.Write(writer, flags.Flags, length: 2);
+            writer.Write((float)(flags.ResetHours / HoursPerDay));
+        }
+    }
+}
+
 partial class DialogResponsesBinaryCreateTranslation
 {
+    // No installed line holds a DATA of another length, or DATA and ENAM together: what isn't read is kept as it is
+    public static partial ParseResult FillBinaryOlderFlagsCustom(MutagenFrame frame, IDialogResponsesInternal item, PreviousParse lastParsed)
+    {
+        if ((item.Flags != null || frame.GetSubrecordHeader().ContentLength != OlderDialogFlags.Length)
+            && MajorRecordUnknownSubrecords.KeepRepeat(item, frame))
+        {
+            return (int)DialogResponses_FieldIndex.Flags;
+        }
+        item.Flags = OlderDialogFlags.Read(frame.ReadSubrecord().Content);
+        return (int)DialogResponses_FieldIndex.Flags;
+    }
+
     public static partial void FillBinaryFlagsCustom(MutagenFrame frame, IDialogResponsesInternal item, PreviousParse lastParsed)
     {
-        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.Flags));
-        item.Flags = DialogResponseFlags.CreateFromBinary(frame: frame);
-        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+        if (item.Flags?.Unknown != null && MajorRecordUnknownSubrecords.KeepRepeat(item, frame)) return;
+        item.Flags = DialogResponseFlags.CreateFromBinary(frame);
     }
 }
 
 partial class DialogResponsesBinaryWriteTranslation
 {
+    public static partial void WriteBinaryOlderFlagsCustom(MutagenWriter writer, IDialogResponsesGetter item)
+    {
+        if (item.Flags is { Unknown: { } unknown } flags) OlderDialogFlags.Write(writer, flags, unknown);
+    }
+
     /// <summary>
     /// By Fallout 4's code a line's output model counts only while the flag 0x2000 says that there is one. The two stand together on
     /// all 1,967 installed lines with either. So the flag is written with a model that a program set; it is never taken off. A line
@@ -50,8 +105,8 @@ partial class DialogResponsesBinaryWriteTranslation
     public static partial void WriteBinaryFlagsCustom(MutagenWriter writer, IDialogResponsesGetter item)
     {
         var flags = item.Flags;
-        if (!item.AudioOutputOverride.IsNull && (flags != null || item.DATA == null)
-            && flags?.Flags.HasFlag(DialogResponses.Flag.AudioOutputOverride) != true)
+        if (flags?.Unknown != null) return;
+        if (!item.AudioOutputOverride.IsNull && flags?.Flags.HasFlag(DialogResponses.Flag.AudioOutputOverride) != true)
         {
             // On a copy, so that the property keeps what was read or set
             var written = flags?.DeepCopy() ?? new DialogResponseFlags();
@@ -60,4 +115,51 @@ partial class DialogResponsesBinaryWriteTranslation
         }
         flags?.WriteToBinary(writer);
     }
+}
+
+partial class DialogResponsesBinaryOverlay
+{
+    private int? _flagsLocation;
+    private int? _olderFlagsLocation;
+
+    public partial ParseResult OlderFlagsCustomParse(OverlayStream stream, int offset, PreviousParse lastParsed)
+    {
+        if (_flagsLocation == null && _olderFlagsLocation == null
+            && stream.GetSubrecordHeader().ContentLength == OlderDialogFlags.Length)
+        {
+            _olderFlagsLocation = stream.Position - offset;
+        }
+        else
+        {
+            KeepUnknownSubrecord(stream, offset);
+        }
+        return (int)DialogResponses_FieldIndex.Flags;
+    }
+
+    partial void FlagsCustomParse(OverlayStream stream, int finalPos, int offset)
+    {
+        if (_olderFlagsLocation != null)
+        {
+            KeepUnknownSubrecord(stream, offset);
+            return;
+        }
+        _flagsLocation = stream.Position - offset;
+    }
+
+    public partial IDialogResponseFlagsGetter? GetFlagsCustom()
+    {
+        if (_olderFlagsLocation is { } older)
+        {
+            return OlderDialogFlags.Read(HeaderTranslation.ExtractSubrecordMemory(_recordData, older, _package.MetaData.Constants));
+        }
+        return _flagsLocation is { } location
+            ? DialogResponseFlagsBinaryOverlay.DialogResponseFlagsFactory(_recordData.Slice(location), _package)
+            : null;
+    }
+}
+
+partial class DialogResponseFlagsBinaryOverlay
+{
+    // ENAM has no such bytes
+    public ushort? Unknown => null;
 }
