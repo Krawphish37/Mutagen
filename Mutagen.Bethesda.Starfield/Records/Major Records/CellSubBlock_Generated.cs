@@ -2032,7 +2032,7 @@ namespace Mutagen.Bethesda.Starfield
         {
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ICellGetter>.Instance.Write(
                 writer: writer,
-                items: item.Cells,
+                items: CellsToWrite(item),
                 transl: (MutagenWriter subWriter, ICellGetter subItem, TypedWriteParams conv) =>
                 {
                     try
