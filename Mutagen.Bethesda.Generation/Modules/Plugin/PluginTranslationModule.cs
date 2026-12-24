@@ -1518,6 +1518,9 @@ public class PluginTranslationModule : BinaryTranslationModule
                         {
                             if (rest.Field is not TypicalTypeGeneration typical) continue;
                             if (!typical.Enabled || !typical.IntegrateField) continue;
+                            // One that is read by hand holds what its reader found: the older form that ends here may have it in
+                            // another place (LGTM 07545E:Skyrim.esm, 72 bytes: FogMax 0.9, with FogMax behind the break)
+                            if (typical.GetFieldData().Binary == BinaryGenerationType.Custom) continue;
                             var cutOff = typical.GetFieldData().ValueWhenCutOff
                                 ?? (typical as MutagenLoquiType)?.DefaultObject
                                 ?? (typical.HasDefault ? $"{obj.ObjectName}.{typical.DefaultValueMemberName}" : null);
