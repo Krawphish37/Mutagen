@@ -1197,7 +1197,7 @@
     </xs:complexContent>
   </xs:complexType>
 
-  <!-- Three signed bytes -->
+  <!-- Three signed bytes in the file. In the code it is a P3Int16: programs that write records as text know that one -->
   <xs:complexType name="P3Int8" >
     <xs:complexContent>
       <xs:extension base="Field" />

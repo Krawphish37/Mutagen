@@ -781,7 +781,6 @@
         <Compile Include="Plugins\Binary\Translations\ModHeaderWriteLogic.cs" />
         <Compile Include="Plugins\Binary\Translations\ParseResult.cs" />
         <Compile Include="Plugins\Cache\ModContext.cs" />
-        <Compile Include="Translations\P3Int8.cs" />
         <Compile Include="Translations\Binary\P2FloatBinaryTranslation.cs" />
         <Compile Include="Translations\Binary\P2Int16BinaryTranslation.cs" />
         <Compile Include="Translations\Binary\P2IntBinaryTranslation.cs" />

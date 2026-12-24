@@ -8,7 +8,8 @@ public sealed class P3Int16BinaryTranslation<TReader, TWriter> : PrimitiveBinary
     where TWriter : IBinaryWriteStream
 {
     public static readonly P3Int16BinaryTranslation<TReader, TWriter> Instance = new();
-    public override int ExpectedLength => 4;
+    // Three numbers of two bytes. It said 4; nothing in Mutagen asks for it
+    public override int ExpectedLength => 6;
 
     public override P3Int16 Parse(TReader reader)
     {

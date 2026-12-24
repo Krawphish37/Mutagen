@@ -4,7 +4,7 @@
     <Fields>
       <!-- Written with the flags of the parts that are there (Landscape.cs) -->
       <Enum name="Flags" enumName="Landscape.Flag" recordType="DATA" byteLength="4" binary="Custom" binaryOverlay="Normal" />
-      <!-- Signed: read so, all normals but 5,463 of all plugins have the length 127, on hills too (over 99.99%); without a sign a third to two thirds -->
+      <!-- Signed bytes, which the code holds as P3Int16: read so, all normals but 5,463 of all plugins have the length 127, on hills too (over 99.99%); without a sign a third to two thirds -->
       <Array2d name="VertexNormals" recordType="VNML" fixedWidth="33" fixedHeight="33">
         <P3Int8 />
       </Array2d>

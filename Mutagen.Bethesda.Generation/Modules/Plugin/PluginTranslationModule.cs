@@ -67,7 +67,7 @@ public class PluginTranslationModule : BinaryTranslationModule
         _typeGenerations[typeof(Int64Type)] = new PrimitiveBinaryTranslationGeneration<long>(expectedLen: 8);
         _typeGenerations[typeof(P2UInt8Type)] = new PointBinaryTranslationGeneration<P2UInt8>(expectedLen: 2);
         _typeGenerations[typeof(P3UInt8Type)] = new PointBinaryTranslationGeneration<P3UInt8>(expectedLen: 3);
-        _typeGenerations[typeof(P3Int8Type)] = new PointBinaryTranslationGeneration<P3Int8>(expectedLen: 3);
+        _typeGenerations[typeof(P3Int8Type)] = new PointBinaryTranslationGeneration<P3Int16>(expectedLen: 3, typeName: "P3Int8");
         _typeGenerations[typeof(P3UInt16Type)] = new PointBinaryTranslationGeneration<P3UInt16>(expectedLen: 6);
         _typeGenerations[typeof(P2FloatType)] = new PointBinaryTranslationGeneration<P2Float>(expectedLen: 8);
         _typeGenerations[typeof(P3FloatType)] = new PointBinaryTranslationGeneration<P3Float>(expectedLen: 12);

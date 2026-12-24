@@ -6,8 +6,8 @@ namespace Mutagen.Bethesda.Generation.Modules.Binary;
 
 public class PointBinaryTranslationGeneration<T> : PrimitiveBinaryTranslationGeneration<T>
 {
-    public PointBinaryTranslationGeneration(int? expectedLen)
-        : base(expectedLen)
+    public PointBinaryTranslationGeneration(int? expectedLen, string? typeName = null)
+        : base(expectedLen, typeName)
     {
         PreferDirectTranslation = false;
         this.AdditionalCopyInParams.Add(FlipTest);
