@@ -322,6 +322,15 @@
               </xs:documentation>
             </xs:annotation>
           </xs:attribute>
+          <xs:attribute name="alsoBehindLater" type="xs:boolean" use="optional" >
+            <xs:annotation>
+              <xs:documentation>
+                For a nullable object in a part without a subrecord type of its own (an entry of a list): some files hold it behind
+                the fields that follow it here.  There it is read into the same part, as long as that part has none, and doesn't
+                begin another one.  It is written in its own place
+              </xs:documentation>
+            </xs:annotation>
+          </xs:attribute>
           <xs:attribute name="emptyIf" type="xs:string" use="optional" >
             <xs:annotation>
               <xs:documentation>

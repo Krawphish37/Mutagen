@@ -109,9 +109,10 @@
   <Object name="BodyPartItem" objType="Subrecord">
     <Fields>
       <!-- INDX begins the part. The icon stands before the model here, not behind it as in a head part (Caucasian, 000019 of both
-           games): the other way round the model was read as a part of its own, without a number -->
+           games): the other way round the model was read as a part of its own, without a number. Earlier versions wrote a new part
+           with the icon last: it goes to the part whose model it follows -->
       <Enum name="BodyPartNumber" recordType="INDX" enumName="Race.BodyPart" byteLength="4" writeIfNull="true" />
-      <RefDirect name="Icons" refName="Icons" />
+      <RefDirect name="Icons" refName="Icons" alsoBehindLater="true" />
       <RefDirect name="Model" refName="Model" />
     </Fields>
   </Object>

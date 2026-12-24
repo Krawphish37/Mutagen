@@ -51,6 +51,11 @@ public class TriggeringRecordModule : GenerationModule
         {
             throw new ArgumentException($"{obj.Name}.{field.Name}: emptyIf is for a nullable ByteArray or List");
         }
+        data.AlsoBehindLater = node.GetAttribute<bool>("alsoBehindLater");
+        if (data.AlsoBehindLater && (!field.Nullable || field is not LoquiType))
+        {
+            throw new ArgumentException($"{obj.Name}.{field.Name}: alsoBehindLater is for a nullable object");
+        }
         var markerAttr = node.GetAttribute("markerType");
         if (markerAttr != null)
         {

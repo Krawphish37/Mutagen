@@ -1017,7 +1017,8 @@ public class PluginTranslationModule : BinaryTranslationModule
                                             }
 
                                             return false;
-                                        });
+                                        },
+                                        fieldAccessor: $"item.{field.Field.Name}");
                                 }
                             }
 
@@ -1716,11 +1717,16 @@ public class PluginTranslationModule : BinaryTranslationModule
         bool doublesPotential,
         int? lastRequiredIndex,
         Accessor nextRecAccessor,
-        Func<Task<bool>> toDo)
+        Func<Task<bool>> toDo,
+        Accessor? fieldAccessor = null)
     {
         var fieldData = field.Field.GetFieldData();
         var dataSet = field.Field as DataType;
         var typelessStruct = obj.IsTypelessStruct();
+        if (fieldData.AlsoBehindLater && (!typelessStruct || !fieldData.IsTriggerForObject || fieldAccessor == null))
+        {
+            throw new ArgumentException($"{obj.Name}.{field.Field.Name}: alsoBehindLater is for a field with a subrecord type of its own, in an object that has none");
+        }
         if (typelessStruct && field.Field.GetFieldData().IsTriggerForObject)
         {
             var lastReqField = lastRequiredIndex == null ? null : obj.Fields[lastRequiredIndex.Value];
@@ -1745,7 +1751,8 @@ public class PluginTranslationModule : BinaryTranslationModule
             }
             else if (field.Field is not MarkerType)
             {
-                sb.AppendLine($"if (lastParsed.{nameof(PreviousParse.ShortCircuit)}((int){lastReqField?.IndexEnumName ?? field.Field.IndexEnumName}, translationParams)) return {nameof(ParseResult)}.Stop;");
+                var hasOne = fieldData.AlsoBehindLater ? $"{fieldAccessor} != null && " : null;
+                sb.AppendLine($"if ({hasOne}lastParsed.{nameof(PreviousParse.ShortCircuit)}((int){lastReqField?.IndexEnumName ?? field.Field.IndexEnumName}, translationParams)) return {nameof(ParseResult)}.Stop;");
             }
         }
 
@@ -1791,6 +1798,11 @@ public class PluginTranslationModule : BinaryTranslationModule
             if (doublesPotential)
             {
                 sb.AppendLine($"return new {nameof(ParseResult)}((int){field.Field.IndexEnumName}, {nextRecAccessor});");
+            }
+            else if (fieldData.AlsoBehindLater)
+            {
+                // Behind a later field, that one still says where the next part begins
+                sb.AppendLine($"return Math.Max(lastParsed.{nameof(PreviousParse.ParsedIndex)} ?? 0, (int){field.Field.IndexEnumName});");
             }
             else
             {
@@ -1940,7 +1952,8 @@ public class PluginTranslationModule : BinaryTranslationModule
                                                 converterAccessor: recConverter);
 
                                             return false;
-                                        });
+                                        },
+                                        fieldAccessor: $"this.{field.Field.Name}");
                                 }
                             }
 

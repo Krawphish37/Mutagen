@@ -73,6 +73,11 @@ public class MutagenFieldData
     public bool Circular;
     public bool NotDuplicate;
     public bool ShortCircuit;
+    /// <summary>
+    /// Files hold this field of a part (an entry of a list) in front of the ones that follow it here, but some behind them too:
+    /// there it belongs to the same part, as long as that part has none. Written in its own place
+    /// </summary>
+    public bool AlsoBehindLater;
 
     public MutagenFieldData(TypeGeneration source)
     {
