@@ -5,6 +5,7 @@ using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Plugins.Internals;
 using Mutagen.Bethesda.Plugins.Records;
+using Mutagen.Bethesda.Plugins.Records.Internals;
 using Noggog;
 using Mutagen.Bethesda.Plugins.Binary.Parameters;
 using Mutagen.Bethesda.Plugins.Cache;
@@ -127,6 +128,7 @@ internal sealed class ModHeaderWriteLogic
         AddDisallowedLowerFormIDs();
         AddLowIdTracking();
         RegisterOverriddenFormsFishing();
+        RegisterTransientTypes(modHeader);
         AddOwnIdTracking();
     }
 
@@ -341,6 +343,7 @@ internal sealed class ModHeaderWriteLogic
         SetInteriorCellCount(mod, modHeader);
         SetNextFormID(mod, modHeader);
         SetOverriddenForms(modHeader, writer.MetaData.SeparatedMasterPackage!);
+        SetTransientTypes(modHeader);
     }
     
     private void SetOutgoingMasters(MutagenWriter writer, IModGetter mod, IModHeaderCommon modHeader,
@@ -870,9 +873,12 @@ internal sealed class ModHeaderWriteLogic
             case OverriddenFormsOption.NoCheck:
                 break;
             case OverriddenFormsOption.Iterate:
+            case OverriddenFormsOption.AddMissing:
                 if (!_constants.AlwaysListsOverriddenForms && !IsMaster()) break;
                 CollectOverriddenForms();
                 break;
+            default:
+                throw new NotImplementedException();
         }
     }
 
@@ -886,6 +892,12 @@ internal sealed class ModHeaderWriteLogic
             if (context.Parent?.Record is IMajorRecordGetter parent
                     ? IsOfType(parent, _constants.OverriddenFormsExcludedParentTypes)
                     : !IsOfType(context.Record, _constants.TopLevelOverriddenFormTypes))
+            {
+                return;
+            }
+            // FormID 0 is no record (a navmesh of Homemaker.esm, Fallout 4, has it)
+            if (_params.OverriddenFormsOption == OverriddenFormsOption.AddMissing
+                && (context.Record.FormKey.ID == 0 || IsOfType(context.Record, _constants.OverriddenFormTypesNotAdded)))
             {
                 return;
             }
@@ -914,14 +926,18 @@ internal sealed class ModHeaderWriteLogic
         switch (_params.OverriddenFormsOption)
         {
             case OverriddenFormsOption.NoCheck:
+            case OverriddenFormsOption.AddMissing:
                 // An entry says that the mod overrides a record. It overrides none of a master that isn't listed any more, and
                 // the entry could not be written
                 bool IsListed(FormKey form) => form.IsNull || masters.TryLookupModKey(form.ModKey, reference: true, out _, out _);
-                if (_mod.OverriddenForms is { } held && held.Any(x => !IsListed(x.FormKey)))
-                {
-                    var kept = held.Select(x => x.FormKey).Where(IsListed).ToArray();
-                    modHeader.SetOverriddenForms(kept.Length == 0 ? null : kept);
-                }
+                var held = _mod.OverriddenForms?.Select(x => x.FormKey).ToArray() ?? [];
+                var kept = held.Where(IsListed).ToArray();
+                // Without its entry, a master's change to an object, land or navmesh in a cell is lost: the game keeps the first plugin's
+                // version. NewAtlantisPerimeterGate.esm (Starfield) lists none of its 217 navmeshes
+                _overriddenForms.ExceptWith(kept);
+                if (kept.Length == held.Length && _overriddenForms.Count == 0) break;
+                kept = [..kept, ..InListOrder(_overriddenForms)];
+                modHeader.SetOverriddenForms(kept.Length == 0 ? null : kept);
                 break;
             case OverriddenFormsOption.Iterate:
                 if (_overriddenForms.Count == 0)
@@ -930,11 +946,56 @@ internal sealed class ModHeaderWriteLogic
                 }
                 else
                 {
-                    modHeader.SetOverriddenForms(
-                        _overriddenForms.OrderBy(x => x.ModKey.FileName.String)
-                            .ThenBy(x => x.ID));
+                    modHeader.SetOverriddenForms(InListOrder(_overriddenForms));
                 }
                 break;
+        }
+    }
+
+    private static IEnumerable<FormKey> InListOrder(IEnumerable<FormKey> forms) =>
+        forms.OrderBy(x => x.ModKey.FileName.String)
+            .ThenBy(x => x.ID);
+
+    #endregion
+
+    #region Transient types
+
+    // By the game's number of their type
+    private readonly SortedDictionary<uint, List<FormKey>> _transientTypes = new();
+
+    // The game's own plugins list every scene and every topic with an EditorID, their own and overridden ones
+    private void RegisterTransientTypes(IModHeaderCommon modHeader)
+    {
+        if (modHeader is not IModHeaderTransientTypes transientTypes) return;
+        switch (_params.TransientTypesOption)
+        {
+            case TransientTypesOption.NoCheck:
+                break;
+            case TransientTypesOption.AddMissing:
+                var held = transientTypes.TransientTypeLinks.Select(x => x.FormKey).ToHashSet();
+                _recordIterationActions.Add(maj =>
+                {
+                    if (maj.Registration is not ITriggeringRecordRegistration registration
+                        || transientTypes.TransientTypeNumber(registration.TriggeringRecordType) is not { } formType
+                        || registration.TriggeringRecordType == RecordTypes.DIAL && string.IsNullOrEmpty(maj.EditorID)
+                        || !held.Add(maj.FormKey))
+                    {
+                        return;
+                    }
+                    _transientTypes.GetOrAdd(formType).Add(maj.FormKey);
+                });
+                break;
+            default:
+                throw new NotImplementedException();
+        }
+    }
+
+    private void SetTransientTypes(IModHeaderCommon modHeader)
+    {
+        if (modHeader is not IModHeaderTransientTypes transientTypes) return;
+        foreach (var (formType, formKeys) in _transientTypes)
+        {
+            transientTypes.AddTransientTypeLinks(formType, formKeys);
         }
     }
 

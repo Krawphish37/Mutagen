@@ -93,6 +93,11 @@ public sealed record GameConstants
     public IReadOnlyCollection<RecordType> OverriddenFormsExcludedParentTypes { get; init; } = [];
 
     /// <summary>
+    /// Types of record that are listed as overridden forms only when the list is made anew (OverriddenFormsOption.Iterate)
+    /// </summary>
+    public IReadOnlyCollection<RecordType> OverriddenFormTypesNotAdded { get; init; } = [];
+
+    /// <summary>
     /// Whether the game takes a stored FormID with index 0 and an object ID below 0x800 for a form of its own, whichever
     /// plugin has that index
     /// </summary>
@@ -365,6 +370,9 @@ public sealed record GameConstants
     {
         TopLevelOverriddenFormTypes = [RecordTypes.DIAL, RecordTypes.SCEN, RecordTypes.DLBR],
         OverriddenFormsExcludedParentTypes = [RecordTypes.WRLD],
+        // The game's own files don't agree on these: the four big add-ons list all the 810 they override, and three light plugins
+        // none of their 8 (0D2C13:Skyrim.esm in ccbgssse003-zombies.esl). The objects, land and navmeshes in cells are in every list
+        OverriddenFormTypesNotAdded = [RecordTypes.DIAL, RecordTypes.INFO, RecordTypes.SCEN, RecordTypes.DLBR],
     };
 
     public static readonly GameConstants EnderalLE = SkyrimLE with

@@ -45,4 +45,16 @@ internal interface IModHeaderTransientTypes
     /// The links to the listed records
     /// </summary>
     IEnumerable<IFormLinkGetter> TransientTypeLinks { get; }
+
+    /// <summary>
+    /// The game's number for a type of record that the header lists; null for one that it doesn't
+    /// </summary>
+    uint? TransientTypeNumber(RecordType type);
+
+    /// <summary>
+    /// Adds records to the list of their type
+    /// </summary>
+    /// <param name="formType">The game's number for the type</param>
+    /// <param name="formKeys">Records to add</param>
+    void AddTransientTypeLinks(uint formType, IReadOnlyCollection<FormKey> formKeys);
 }

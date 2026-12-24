@@ -140,7 +140,12 @@ public sealed record BinaryWriteParameters
     /// <summary>
     /// Logic to use to ensure a mod overridden forms list is accurate
     /// </summary>
-    public OverriddenFormsOption OverriddenFormsOption { get; init; } = OverriddenFormsOption.NoCheck;
+    public OverriddenFormsOption OverriddenFormsOption { get; init; } = OverriddenFormsOption.AddMissing;
+
+    /// <summary>
+    /// Logic to use to ensure the header's list of scenes and named topics is accurate (Fallout 4 and Starfield)
+    /// </summary>
+    public TransientTypesOption TransientTypesOption { get; init; } = TransientTypesOption.AddMissing;
 
     /// <summary>
     /// What to do with a record's unread subrecords (UnknownSubrecords) that can't be written back: leave them out (the

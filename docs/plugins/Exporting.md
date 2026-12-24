@@ -135,9 +135,18 @@ A master that only the header's transient types (`TNAM`) name counts as used, an
 #### Overridden Forms List
 A plugin's header can list the temporary placed objects, navmeshes and other child records of its masters that the plugin overrides.  The game uses this "overridden forms" list to know which plugin they come from.
 
-By default the list is written as the mod's header holds it, except for entries of a master that is no longer listed.  A new mod has none, and a mod that gets new overrides keeps its old list.
+A master's change to an object, a land record or a navmesh that isn't on the list has no effect.  So by default the overrides that are missing are added when a mod is written.  Nothing is taken off the list, except for entries of a master that is no longer listed.  Fallout 4 and Starfield mods always get their list completed, those of Skyrim, Fallout 3 and New Vegas only when they are masters.  Overridden dialogue and scenes are added in Fallout 4 and Starfield only.
 
-`WithOverriddenFormsOption(OverriddenFormsOption.Iterate)` makes the list anew from the mod's records:
+An entry for an override that was removed from the mod stays, and the game may then find no version of the record at all.  If you remove overrides from a mod that has a list, have it made anew.
+
+`WithOverriddenFormsOption` picks what is done:
+
+| Option | The list |
+| --- | --- |
+| `AddMissing` | the default, as described above |
+| `Iterate` | is made anew from the mod's records |
+| `NoCheck` | is written as the mod's header holds it, except for entries of a master that is no longer listed |
+
 ```cs
 await mod.BeginWrite
     .ToPath(path)
@@ -145,7 +154,12 @@ await mod.BeginWrite
     .WithOverriddenFormsOption(OverriddenFormsOption.Iterate)
     .WriteAsync();
 ```
-Fallout 4 and Starfield mods always get a list this way, those of Skyrim, Fallout 3 and New Vegas only when they are masters.
+`Iterate` gives a mod of Skyrim, Fallout 3 or New Vegas that isn't a master no list.
+
+#### Scenes and Named Topics
+The header of a Fallout 4 or Starfield plugin also lists its scenes, and its dialogue topics that have an EditorID, overridden ones too (`TransientTypes`, `TNAM`).  Scripts learn from it what kind of record a link means while the record itself isn't loaded.
+
+By default the ones that are missing are added when a mod is written, and nothing is taken off.  `WithTransientTypesOption(TransientTypesOption.NoCheck)` writes the list as the mod's header holds it.
 
 ### Legacy
 

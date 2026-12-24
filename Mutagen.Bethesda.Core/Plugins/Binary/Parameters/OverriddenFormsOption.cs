@@ -15,4 +15,11 @@ public enum OverriddenFormsOption
     /// In Skyrim, Fallout 3 and New Vegas a mod that isn't a master gets no list
     /// </summary>
     Iterate,
+
+    /// <summary>
+    /// Iterate source mod, and add what <see cref="Iterate"/> would list and the mod's header doesn't. Nothing is taken off, other than
+    /// entries of a master that isn't listed any more. In Skyrim, overridden dialogue and scenes are not added, and in Skyrim, Fallout 3
+    /// and New Vegas a mod that isn't a master keeps its list as it is
+    /// </summary>
+    AddMissing,
 }

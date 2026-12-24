@@ -165,6 +165,9 @@ public static class IModExt
         {
             FileSystem = fileSystem,
             MasterFlagsLookup = masterFlagsLookup,
+            // The copy's header holds what the mod's does. They are completed when the copy is written
+            OverriddenFormsOption = OverriddenFormsOption.NoCheck,
+            TransientTypesOption = TransientTypesOption.NoCheck,
             LeadingMasters = leading,
             UnencodableText = UnencodableTextOption.List,
             UnencodableTextReport = report,

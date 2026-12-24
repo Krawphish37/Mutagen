@@ -65,6 +65,27 @@ public partial class Fallout4ModHeader
 public partial class Fallout4ModHeader : IModHeaderTransientTypes
 {
     IEnumerable<IFormLinkGetter> IModHeaderTransientTypes.TransientTypeLinks => this.TransientTypes.SelectMany(x => x.EnumerateFormLinks());
+
+    // The numbers this game's own plugins list them under
+    uint? IModHeaderTransientTypes.TransientTypeNumber(RecordType type) =>
+        type == RecordTypes.DIAL ? 78
+        : type == RecordTypes.SCEN ? 126
+        : null;
+
+    void IModHeaderTransientTypes.AddTransientTypeLinks(uint formType, IReadOnlyCollection<FormKey> formKeys)
+    {
+        // A subrecord holds 64 KB at most: the number of the type and 16,382 links
+        foreach (var links in formKeys.Chunk((ushort.MaxValue - 4) / 4))
+        {
+            var list = this.TransientTypes.LastOrDefault(x => x.FormType == formType);
+            if (list == null || list.Links.Count + links.Length > (ushort.MaxValue - 4) / 4)
+            {
+                list = new TransientType() { FormType = formType };
+                this.TransientTypes.Add(list);
+            }
+            list.Links.AddRange(links.Select(x => x.ToLink<IFallout4MajorRecordGetter>()));
+        }
+    }
 }
 
 public partial class Fallout4ModHeader : IModHeaderInteriorCellCount

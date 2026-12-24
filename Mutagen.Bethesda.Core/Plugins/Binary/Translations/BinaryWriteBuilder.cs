@@ -1279,12 +1279,22 @@ public interface IBinaryModdedWriteBuilder
     IBinaryModdedWriteBuilder WithKnownMasters(params KeyedMasterStyle[] knownMasters);
 
     /// <summary>
-    /// Specifies whether the header's list of overridden forms is made anew from the mod's records. <br />
-    /// By default the list is written as the mod's header holds it.
+    /// Specifies whether the header's list of overridden forms is written as the mod's header holds it, or made anew from the mod's
+    /// records. <br />
+    /// By default what is missing is added to it.
     /// </summary>
     /// <param name="option">Option to use</param>
     /// <returns>Builder object to continue customization</returns>
     IBinaryModdedWriteBuilder WithOverriddenFormsOption(OverriddenFormsOption option);
+
+    /// <summary>
+    /// Specifies whether the header's list of scenes and named topics (TNAM, the transient types of Fallout 4 and Starfield) is
+    /// written as the mod's header holds it. <br />
+    /// By default what is missing is added to it.
+    /// </summary>
+    /// <param name="option">Option to use</param>
+    /// <returns>Builder object to continue customization</returns>
+    IBinaryModdedWriteBuilder WithTransientTypesOption(TransientTypesOption option);
 
     public IBinaryModdedWriteBuilder WithDataFolder(DirectoryPath? dataFolder);
 
@@ -2049,8 +2059,9 @@ public record BinaryModdedWriteBuilder<TModGetter> : IBinaryModdedWriteBuilder
     IBinaryModdedWriteBuilder IBinaryModdedWriteBuilder.WithKnownMasters(params KeyedMasterStyle[] knownMasters) => WithKnownMasters(knownMasters);
     
     /// <summary>
-    /// Specifies whether the header's list of overridden forms is made anew from the mod's records. <br />
-    /// By default the list is written as the mod's header holds it.
+    /// Specifies whether the header's list of overridden forms is written as the mod's header holds it, or made anew from the mod's
+    /// records. <br />
+    /// By default what is missing is added to it.
     /// </summary>
     /// <param name="option">Option to use</param>
     /// <returns>Builder object to continue customization</returns>
@@ -2069,6 +2080,28 @@ public record BinaryModdedWriteBuilder<TModGetter> : IBinaryModdedWriteBuilder
     }
 
     IBinaryModdedWriteBuilder IBinaryModdedWriteBuilder.WithOverriddenFormsOption(OverriddenFormsOption option) => WithOverriddenFormsOption(option);
+
+    /// <summary>
+    /// Specifies whether the header's list of scenes and named topics (TNAM, the transient types of Fallout 4 and Starfield) is
+    /// written as the mod's header holds it. <br />
+    /// By default what is missing is added to it.
+    /// </summary>
+    /// <param name="option">Option to use</param>
+    /// <returns>Builder object to continue customization</returns>
+    public BinaryModdedWriteBuilder<TModGetter> WithTransientTypesOption(TransientTypesOption option)
+    {
+        return this with
+        {
+            _params = _params with
+            {
+                _param = _params._param with
+                {
+                    TransientTypesOption = option
+                }
+            }
+        };
+    }
+    IBinaryModdedWriteBuilder IBinaryModdedWriteBuilder.WithTransientTypesOption(TransientTypesOption option) => WithTransientTypesOption(option);
     
     public BinaryModdedWriteBuilder<TModGetter> WithDataFolder(DirectoryPath? dataFolder)
     {
@@ -2815,8 +2848,9 @@ public record BinaryWriteBuilder<TModGetter>
     }
     
     /// <summary>
-    /// Specifies whether the header's list of overridden forms is made anew from the mod's records. <br />
-    /// By default the list is written as the mod's header holds it.
+    /// Specifies whether the header's list of overridden forms is written as the mod's header holds it, or made anew from the mod's
+    /// records. <br />
+    /// By default what is missing is added to it.
     /// </summary>
     /// <param name="option">Option to use</param>
     /// <returns>Builder object to continue customization</returns>
@@ -2829,6 +2863,27 @@ public record BinaryWriteBuilder<TModGetter>
                 _param = _params._param with
                 {
                     OverriddenFormsOption = option
+                }
+            }
+        };
+    }
+
+    /// <summary>
+    /// Specifies whether the header's list of scenes and named topics (TNAM, the transient types of Fallout 4 and Starfield) is
+    /// written as the mod's header holds it. <br />
+    /// By default what is missing is added to it.
+    /// </summary>
+    /// <param name="option">Option to use</param>
+    /// <returns>Builder object to continue customization</returns>
+    public BinaryWriteBuilder<TModGetter> WithTransientTypesOption(TransientTypesOption option)
+    {
+        return this with
+        {
+            _params = _params with
+            {
+                _param = _params._param with
+                {
+                    TransientTypesOption = option
                 }
             }
         };
