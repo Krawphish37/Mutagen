@@ -2899,6 +2899,10 @@ internal static class BinaryWriteBuilderHelper
             if (p._param.MasterFlagsLookup != null) sizes.SetTo(p._param.MasterFlagsLookup.Items);
         }
 
+        // Fallout 3 and New Vegas keep the game's own master for a mod that uses none (ModHeaderWriteLogic): its file isn't needed, as
+        // it has no masters
+        var withoutFile = p._gameRelease.ToCategory() == GameCategory.Fallout3 ? Implicits.Get(p._gameRelease).BaseMasters[0] : default(ModKey?);
+
         return p._param with
         {
             MastersListOrdering = loadOrder ?? p._param.MastersListOrdering,
@@ -2907,7 +2911,7 @@ internal static class BinaryWriteBuilderHelper
             {
                 var named = p._param.MastersContentCustomOverride?.Invoke(used) ?? used;
                 var ret = new List<ModKey>();
-                foreach (var master in locator.Locate(mod.ModKey, named, p._knownModLoadOrder, needsFile: used.Contains))
+                foreach (var master in locator.Locate(mod.ModKey, named, p._knownModLoadOrder, needsFile: m => m != withoutFile && used.Contains(m)))
                 {
                     if (sizes != null && !sizes.ContainsKey(master.ModKey))
                     {

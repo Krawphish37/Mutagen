@@ -295,7 +295,11 @@ internal sealed class ModHeaderWriteLogic
             modKeysList = readUnder.Where(modKeysList.Contains).Concat(modKeysList.Where(m => !readUnder.Contains(m))).ToList();
         }
         PutGameMasterFirst(modKeysList);
-        if (modKeysList.Count == 0 && KeptGameMaster(mod) is { } kept) modKeysList.Add(kept);
+        if (modKeysList.Count == 0)
+        {
+            modKeysList = MastersWhenNoneIsUsed(mod).ToList();
+            if (modKeysList.Count > 1) SortMasters(modKeysList);
+        }
         return SpellMasters(mod, modKeysList);
     }
 
@@ -713,6 +717,7 @@ internal sealed class ModHeaderWriteLogic
             case NoCheckIfLowerRangeDisallowed:
                 return;
             case ThrowIfLowerRangeDisallowed:
+                if (MastersWhenNoneIsUsed(_mod).Count > 0) return;
                 throw new LowerFormKeyRangeDisallowedException(_disallowedLowerFormKey.Value);
             case AddPlaceholderMasterIfLowerRangeDisallowed placeholder:
                 if (placeholder.ModKey == null)
@@ -789,12 +794,19 @@ internal sealed class ModHeaderWriteLogic
     /// </summary>
     private ModKey? KeptGameMaster(IModGetter mod)
     {
-        // Not where the caller gave the master list
+        // Not where the header's list is taken as it is
         if (_category != GameCategory.Fallout3 || _params.MastersListContent != MastersListContentOption.Iterate) return null;
         // Not _gameMaster, which NoCheckIfLowerRangeDisallowed turns off: this has nothing to do with low FormIDs
         var gameMaster = Implicits.Get(mod.GameRelease).BaseMasters[0];
         if (gameMaster == _modKey || mod.MasterReferences.All(m => m.Master != gameMaster)) return null;
         return gameMaster;
+    }
+
+    // The caller's own say about the masters (WithExplicitOverridingMasterList and others) holds for the kept one too
+    private IReadOnlyCollection<ModKey> MastersWhenNoneIsUsed(IModGetter mod)
+    {
+        if (KeptGameMaster(mod) is not { } kept) return [];
+        return _params.MastersContentCustomOverride?.Invoke([kept]) ?? [kept];
     }
 
     // Whether a master has a place among the Full ones, as all have but in Starfield. There not if its size isn't known

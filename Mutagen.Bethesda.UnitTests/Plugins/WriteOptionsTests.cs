@@ -128,6 +128,52 @@ public class WriteOptionsTests
     }
 
     /// <summary>
+    /// The caller's own say about the masters holds for the one that would be kept too
+    /// </summary>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void ListedGameMasterThatTheCallerTakesOut(bool explicitList)
+    {
+        var gameMaster = ModKey.FromFileName("FalloutNV.esm");
+        var mod = ModFactory.Activator(TestConstants.PluginModKey, GameRelease.FalloutNV);
+        mod.MasterReferences.Add(new MasterReference { Master = gameMaster });
+        var fileSystem = new MockFileSystem();
+        fileSystem.Directory.CreateDirectory("C:/Folder");
+        var path = new ModPath(Path.Combine("C:/Folder", mod.ModKey.FileName));
+        mod.WriteToBinary(path, BinaryWriteParameters.Default with
+        {
+            FileSystem = fileSystem,
+            MastersContentCustomOverride = masters => explicitList ? [] : masters.Where(m => m != gameMaster).ToArray()
+        });
+        using var reimport = ModFactory.ImportGetter(path, GameRelease.FalloutNV, new BinaryReadParameters { FileSystem = fileSystem });
+        reimport.MasterReferences.ShouldBeEmpty();
+    }
+
+    /// <summary>
+    /// The master that is kept has no masters itself, so its file isn't needed to find them all
+    /// </summary>
+    [Fact]
+    public void ListedGameMasterThatNothingUses_NeedsNoFile()
+    {
+        var gameMaster = ModKey.FromFileName("FalloutNV.esm");
+        var mod = new Mutagen.Bethesda.Fallout3.Fallout3Mod(TestConstants.PluginModKey, Mutagen.Bethesda.Fallout3.Fallout3Release.FalloutNV);
+        mod.ModHeader.MasterReferences.Add(new MasterReference { Master = gameMaster });
+        var fileSystem = new MockFileSystem();
+        fileSystem.Directory.CreateDirectory("C:/Folder");
+        var path = new ModPath(Path.Combine("C:/Folder", mod.ModKey.FileName));
+        mod.BeginWrite
+            .ToPath(path)
+            .WithLoadOrder(gameMaster)
+            .WithDataFolder("C:/Folder")
+            .WithFileSystem(fileSystem)
+            .WithAllParentMasters()
+            .Write();
+        using var reimport = ModFactory.ImportGetter(path, GameRelease.FalloutNV, new BinaryReadParameters { FileSystem = fileSystem });
+        reimport.MasterReferences.Select(x => x.Master).ShouldEqualEnumerable(gameMaster);
+    }
+
+    /// <summary>
     /// An extra master doesn't stand for the mod's own FormIDs below 0x800, unless it is the game's own
     /// </summary>
     [Theory, MutagenModAutoData(GameRelease.SkyrimSE)]
