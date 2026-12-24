@@ -35,6 +35,6 @@
       </Data>
     </Fields>
     <LinkInterface>IPlaced</LinkInterface>
-    <!-- No IOwner, though two objects of Fallout3.esm (045867, 045869) belong to one: each loop over owners would walk all cells -->
+    <LinkInterface>IOwner</LinkInterface>
   </Object>
 </Loqui>
