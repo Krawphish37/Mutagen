@@ -82,8 +82,10 @@
       </List>
     </Fields>
   </Object>
-  <!-- With bit 0 (Vertex1) or 1 (Vertex2) of Data set, the number is no vertex: it is past the navmesh's vertices (9,572 of the 9,594 that have one in DLCRobot.esm), and looks like a place
-       along the edge, in 65535ths. Not tested in the game -->
+  <!-- One piece of a cover, from Vertex1 to Vertex2. A cover that changes on its way stands as several pieces in a row: the first begins at a vertex, the last ends at one, and
+       between them the numbers are the places along the whole cover, in 65535ths. Bit 0 of Data says that Vertex1 is such a place, bit 1 that Vertex2 is.
+       By the installed plugins: behind each of the 1,495,901 pieces with bit 1 comes one with bit 0 that begins at the same place (1,425,209) or farther on, never before it, and
+       each of the 886,881 pieces with both begins before it ends (00F7A7:DLCRobot.esm) -->
   <Object name="NavmeshCover" objType="Subrecord">
     <Fields>
       <UInt16 name="Vertex1" />

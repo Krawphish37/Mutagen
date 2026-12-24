@@ -92,8 +92,10 @@
       </Int32>
     </Fields>
   </Object>
-  <!-- With bit 7 (Vertex1) or 8 (Vertex2) of Data set, the number is no vertex: it is past the navmesh's vertices (217,103 of 368,940 in three plugins), and looks like a place
-       along the edge, in 65535ths. Not tested in the game -->
+  <!-- One piece of a cover, from Vertex1 to Vertex2. A cover that changes on its way stands as several pieces in a row: the first begins at a vertex, the last ends at one, and
+       between them the numbers are the places along the whole cover, in 65535ths. Bit 7 of Data says that Vertex1 is such a place, bit 8 that Vertex2 is.
+       By three plugins: behind each of the 2,674,839 pieces with bit 8 comes one with bit 7 that begins at the same place (2,645,880) or farther on, never before it, and each of the
+       1,659,531 pieces with both begins before it ends (000636:sfta01.esm) -->
   <Object name="NavmeshCover" objType="Subrecord">
     <Fields>
       <UInt16 name="Vertex1" />

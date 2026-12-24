@@ -2,6 +2,8 @@
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
   <Object name="LightingTemplate" recordType="LGTM" objType="Record" baseClass="StarfieldMajorRecord">
     <Fields>
+      <!-- In the order of CellLighting (CELL XCLL), as five of the six installed templates have it. DefaultLightingTemplate (0300E2:Starfield.esm) still holds Fallout 4's order,
+           so it shows wrong values here: its form version (581), its length (108) and its subrecords are those of the others, and nothing else tells it apart -->
       <Data>
         <Fields>
           <Color name="AmbientColor" binaryType="Alpha" />
