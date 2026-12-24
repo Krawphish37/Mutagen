@@ -39,6 +39,7 @@ public class PluginListBinaryTranslationGeneration : BinaryTranslationGeneration
     public const string ItemStartMarker = "ItemStartMarker";
     public const string ItemEndMarker = "ItemEndMarker";
     public const string MinimumCount = "MinimumCount";
+    public const string MaximumCount = "MaximumCount";
     public const string NothingIfEmpty = "NothingIfEmpty";
 
     public override async Task<int?> ExpectedLength(ObjectGeneration objGen, TypeGeneration typeGen)
@@ -61,6 +62,7 @@ public class PluginListBinaryTranslationGeneration : BinaryTranslationGeneration
         listType.CustomData[ItemStartMarker] = node.GetAttribute("itemMarkerType", null);
         listType.CustomData[ItemEndMarker] = node.GetAttribute("itemEndMarkerType", null);
         listType.CustomData[MinimumCount] = node.GetAttribute("minimumCount", default(int));
+        listType.CustomData[MaximumCount] = node.GetAttribute("maximumCount", default(int));
         listType.CustomData[NothingIfEmpty] = node.GetAttribute("nothingIfEmpty", false);
         var asyncItem = node.GetAttribute<bool>("asyncItems", false);
         if (asyncItem && listType.SubTypeGeneration is LoquiType loqui)
@@ -174,6 +176,12 @@ public class PluginListBinaryTranslationGeneration : BinaryTranslationGeneration
         {
             args.Add($"writer: {writerAccessor}");
             var items = GetWriteAccessor(itemAccessor);
+            if (list.CustomData.TryGetValue(MaximumCount, out var maximumObj)
+                && maximumObj is int maximum
+                && maximum > 0)
+            {
+                items = $"{items}.{nameof(ListBinaryTranslationExt.RefusedOver)}({maximum}, \"{typeGen.Name}\")";
+            }
             if (list.CustomData.TryGetValue(MinimumCount, out var minimumObj)
                 && minimumObj is int minimum
                 && minimum > 0)

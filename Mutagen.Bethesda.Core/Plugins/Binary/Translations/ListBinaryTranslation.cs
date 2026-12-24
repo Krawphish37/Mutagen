@@ -1569,6 +1569,18 @@ internal static class ListBinaryTranslationExt
     }
 
     /// <summary>
+    /// The list as it is written into a subrecord that the game reads into a fixed number of places (maximumCount in the XML). Of a
+    /// longer one the game takes a byte less than its places have, so the last entry it has room for would point into another
+    /// plugin: such a list is refused
+    /// </summary>
+    /// <exception cref="ArgumentException">The list is longer</exception>
+    public static IReadOnlyList<T>? RefusedOver<T>(this IReadOnlyList<T>? items, int maximumCount, string name)
+    {
+        if (items == null || items.Count <= maximumCount) return items;
+        throw new ArgumentException($"{name} has {items.Count} entries, and the game has room for {maximumCount}");
+    }
+
+    /// <summary>
     /// The list as it is written where the games' files have none that is empty (nothingIfEmpty in the XML): an empty one is no list,
     /// so that its counter isn't written either
     /// </summary>

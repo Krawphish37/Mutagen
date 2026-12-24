@@ -10,7 +10,8 @@
       <RefDirect name="Primitive" refName="PlacedPrimitive" />
       <ByteArray name="XORD" recordType="XORD" />
       <RefDirect name="OcclusionPlane" refName="Bounding" recordType="XOCP" />
-      <RefList name="Portals" refName="Portal" recordType="XPOD" />
+      <!-- One pair of rooms: the game has room for no more. All 3,316 installed have one -->
+      <RefList name="Portals" refName="Portal" recordType="XPOD" maximumCount="1" />
       <RefDirect name="RoomPortal" refName="Bounding" recordType="XPTL" />
       <CustomLogic name="BoundData" recordType="XRMR" />
       <Int16 name="Unknown" binary="NoGeneration" nullable="True" />

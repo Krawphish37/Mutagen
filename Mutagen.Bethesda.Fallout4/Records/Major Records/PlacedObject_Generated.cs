@@ -7547,7 +7547,7 @@ namespace Mutagen.Bethesda.Fallout4
             }
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IPortalGetter>.Instance.Write(
                 writer: writer,
-                items: item.Portals,
+                items: item.Portals.RefusedOver(1, "Portals"),
                 recordType: translationParams.ConvertToCustom(RecordTypes.XPOD),
                 transl: (MutagenWriter subWriter, IPortalGetter subItem, TypedWriteParams conv) =>
                 {

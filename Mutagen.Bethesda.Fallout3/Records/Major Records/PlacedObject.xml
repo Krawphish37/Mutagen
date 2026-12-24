@@ -57,7 +57,8 @@
       <Bool name="IsOpenByDefault" boolAsMarker="ONAM" />
       <Bool name="IsIgnoredBySandbox" boolAsMarker="XIBS" />
       <RefDirect name="NavigationDoorLink" refName="NavigationDoorLink" />
-      <RefList name="Portals" refName="Portal" recordType="XPOD" />
+      <!-- One pair of rooms: the game has room for no more. All 2,127 in the two games' own plugins have one -->
+      <RefList name="Portals" refName="Portal" recordType="XPOD" maximumCount="1" />
       <RefDirect name="PortalRoom" refName="Bounding" recordType="XPTL" />
       <UInt8 name="SpeedTreeSeed" recordType="XSED" />
       <CustomLogic name="BoundData" recordType="XRMR" />

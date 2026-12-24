@@ -1805,7 +1805,7 @@ namespace Mutagen.Bethesda.Oblivion
                 header: translationParams.ConvertToCustom(RecordTypes.ANAM));
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IIdleAnimationGetter>>.Instance.Write(
                 writer: writer,
-                items: item.RelatedIdleAnimations.FilledUpTo(2),
+                items: item.RelatedIdleAnimations.RefusedOver(2, "RelatedIdleAnimations").FilledUpTo(2),
                 recordType: translationParams.ConvertToCustom(RecordTypes.DATA),
                 transl: (MutagenWriter subWriter, IFormLinkGetter<IIdleAnimationGetter> subItem, TypedWriteParams conv) =>
                 {

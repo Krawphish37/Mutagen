@@ -8,7 +8,8 @@
       </FormLink>
       <P3Float name="BoundHalfExtents" recordType="XMBO" />
       <RefDirect name="Primitive" refName="PlacedPrimitive" />
-      <RefList name="Portals" refName="Portal" recordType="XPOD" />
+      <!-- One pair of rooms: the game has room for no more. All 3,277 installed have one -->
+      <RefList name="Portals" refName="Portal" recordType="XPOD" maximumCount="1" />
       <RefDirect name="RoomPortal" refName="Bounding" recordType="XPTL" />
       <ByteArray name="XORD" recordType="XORD" />
       <RefDirect name="OcclusionPlane" refName="Bounding" recordType="XOCP" />

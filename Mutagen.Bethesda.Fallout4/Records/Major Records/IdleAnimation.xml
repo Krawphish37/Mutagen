@@ -5,8 +5,8 @@
       <RefList name="Conditions" refName="Condition" />
       <AssetLink name="BehaviorGraph" recordType="DNAM" assetType="Fallout4Behavior" />
       <String name="AnimationEvent" recordType="ENAM" />
-      <!-- The parent and the idle before it: 8 bytes in every file, also when one or both are null -->
-      <List name="RelatedIdles" recordType="ANAM" nullable="False" minimumCount="2">
+      <!-- The parent and the idle before it: 8 bytes in every file, also when one or both are null. The game has room for no more -->
+      <List name="RelatedIdles" recordType="ANAM" nullable="False" minimumCount="2" maximumCount="2">
         <FormLink>
           <Interface>IIdleRelation</Interface>
         </FormLink>

@@ -3,8 +3,8 @@
   <Object name="CameraPath" objType="Record" recordType="CPTH" baseClass="SkyrimMajorRecord">
     <Fields>
       <RefList name="Conditions" refName="Condition" />
-      <!-- The parent and the path before it: 8 bytes in every file, also when one or both are null -->
-      <List name="RelatedPaths" recordType="ANAM" nullable="False" minimumCount="2">
+      <!-- The parent and the path before it: 8 bytes in every file, also when one or both are null. Fallout 4 has room for no more -->
+      <List name="RelatedPaths" recordType="ANAM" nullable="False" minimumCount="2" maximumCount="2">
         <FormLink refName="CameraPath" />
       </List>
       <Enum name="Zoom" enumName="CameraPath.ZoomType" byteLength="1" nullable="False" binary="Custom" recordType="DATA" />

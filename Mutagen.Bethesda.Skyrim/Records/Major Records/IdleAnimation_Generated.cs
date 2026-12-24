@@ -2060,7 +2060,7 @@ namespace Mutagen.Bethesda.Skyrim
                 binaryType: StringBinaryType.NullTerminate);
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IIdleRelationGetter>>.Instance.Write(
                 writer: writer,
-                items: item.RelatedIdles.FilledUpTo(2),
+                items: item.RelatedIdles.RefusedOver(2, "RelatedIdles").FilledUpTo(2),
                 recordType: translationParams.ConvertToCustom(RecordTypes.ANAM),
                 transl: (MutagenWriter subWriter, IFormLinkGetter<IIdleRelationGetter> subItem, TypedWriteParams conv) =>
                 {

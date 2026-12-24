@@ -644,6 +644,13 @@
               </xs:documentation>
             </xs:annotation>
           </xs:attribute>
+          <xs:attribute name="maximumCount" type="xs:int" >
+            <xs:annotation>
+              <xs:documentation>
+                How many entries the game has room for: a longer list is refused when it is written
+              </xs:documentation>
+            </xs:annotation>
+          </xs:attribute>
           <xs:attribute name="minimumCount" type="xs:int" >
             <xs:annotation>
               <xs:documentation>
@@ -720,6 +727,13 @@
             <xs:annotation>
               <xs:documentation>
                 Whether an empty list is written as none: without its counter and end marker
+              </xs:documentation>
+            </xs:annotation>
+          </xs:attribute>
+          <xs:attribute name="maximumCount" type="xs:int" >
+            <xs:annotation>
+              <xs:documentation>
+                How many entries the game has room for: a longer list is refused when it is written
               </xs:documentation>
             </xs:annotation>
           </xs:attribute>
