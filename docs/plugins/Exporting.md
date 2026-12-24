@@ -60,7 +60,7 @@ The game's own master (`Skyrim.esm`, `Fallout4.esm`...) is added too, or moved t
 Fallout 3 and New Vegas load a plugin's archives only if it has a master.  So when nothing in the mod uses a master, but its header lists the game's own (`Fallout3.esm`, `FalloutNV.esm`), that one stays on the list.
 
 #### Masters List ordering
-By default, the load order will drive the order of the masters.  
+By default, the load order will drive the order of the masters.  Without one they are sorted by name, `.esm` files first; in Starfield and New Vegas the game's own master still comes before the others.  New Vegas needs `FalloutNV.esm` there: it looks up the sounds of an armor by the number in the file alone.
 
 `WithMastersListOrdering` lets you override and hand feed an alternative ordering.
 

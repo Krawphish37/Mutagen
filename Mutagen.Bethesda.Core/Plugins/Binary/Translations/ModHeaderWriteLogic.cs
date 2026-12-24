@@ -638,15 +638,17 @@ internal sealed class ModHeaderWriteLogic
     #endregion
 
     #region Master Order Sync Logic
-    private static readonly ModKey StarfieldEsm = ModKey.FromFileName("Starfield.esm");
-
-    private static readonly Comparer<ModKey> StarfieldMasterFirst = Comparer<ModKey>.Create((x, y) =>
+    private static Comparer<ModKey> OwnMasterFirst(ModKey own) => Comparer<ModKey>.Create((x, y) =>
     {
-        var xFirst = x == StarfieldEsm;
-        var yFirst = y == StarfieldEsm;
+        var xFirst = x == own;
+        var yFirst = y == own;
         if (xFirst != yFirst) return xFirst ? -1 : 1;
         return ModKey.AlphabeticalAndMastersFirst.Compare(x, y);
     });
+
+    private static readonly Comparer<ModKey> StarfieldMasterFirst = OwnMasterFirst(ModKey.FromFileName("Starfield.esm"));
+
+    private static readonly Comparer<ModKey> NewVegasMasterFirst = OwnMasterFirst(ModKey.FromFileName("FalloutNV.esm"));
 
     private void SortMasters(List<ModKey> modKeys)
     {
@@ -654,10 +656,15 @@ internal sealed class ModHeaderWriteLogic
         {
             case null:
                 // Starfield: the game's own master first (by name it would come after its DLC, "SFBGS..." and
-                // "ShatteredSpace.esm"); the rest by name as before
-                modKeys.Sort(_category == GameCategory.Starfield
-                    ? StarfieldMasterFirst
-                    : ModKey.AlphabeticalAndMastersFirst);
+                // "ShatteredSpace.esm"); the rest by name as before.
+                // New Vegas: the same (its DLCs up to F come before it). The game looks up the sounds of an armor (TNAM, SNAM) by
+                // the number in the file, as a place in the load order: FalloutNV.esm has to be 00, as in every installed plugin
+                modKeys.Sort(_constants.Release switch
+                {
+                    GameRelease.Starfield => StarfieldMasterFirst,
+                    GameRelease.FalloutNV => NewVegasMasterFirst,
+                    _ => ModKey.AlphabeticalAndMastersFirst,
+                });
                 return;
             case MastersListOrderingEnumOption e:
                 switch (e.Option)
