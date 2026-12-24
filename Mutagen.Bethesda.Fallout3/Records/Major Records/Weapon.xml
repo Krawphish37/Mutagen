@@ -119,9 +119,10 @@
       <FormLink name="SoundEquip" recordType="NAM9" refName="Sound" />
       <FormLink name="SoundUnequip" recordType="NAM8" refName="Sound" />
 
-      <FormLink name="SoundMod1Shoot3D" recordType="WMS1" refName="Sound" />
+      <!-- The silenced shots, whichever mod slot the silencer has: 3 on Weap10mmPistol (00434F:FalloutNV.esm), whose WMS1 is WPNPistolSilenced22Fire3D. No file holds a second WMS1 -->
+      <FormLink name="SoundSilencedShoot3D" recordType="WMS1" refName="Sound" />
       <FormLink name="SoundMod1ShootDist" recordType="WMS1" refName="Sound" />
-      <FormLink name="SoundMod1Shoot2D" recordType="WMS2" refName="Sound">
+      <FormLink name="SoundSilencedShoot2D" recordType="WMS2" refName="Sound">
         <ModHeaderVersioning version="1.32" />
       </FormLink>
 
