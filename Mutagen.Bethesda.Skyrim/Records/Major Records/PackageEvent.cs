@@ -19,7 +19,9 @@ partial class PackageEventBinaryWriteTranslation
 {
     public static partial void WriteBinaryTopicsCustom(MutagenWriter writer, IPackageEventGetter item)
     {
-        ATopicReferenceBinaryWriteTranslation.Write(writer, item.Topics);
+        // The older TNAM ends it too (Say, 01CCB6:Skyrim.esm)
+        if (item.Topics.Count == 0 && item.TNAM != null) return;
+        ATopicReferenceBinaryWriteTranslation.WriteAtEnd(writer, item.Topics);
     }
 }
 

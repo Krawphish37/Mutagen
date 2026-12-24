@@ -119,11 +119,13 @@
 
   <Object name="PatrolData" objType="Subrecord">
     <Fields>
-      <Float name="IdleTime" recordType="XPRD" />
+      <!-- A patrol point is XPRD, XPPA, the action's parts and TNAM, which the games read up to; without XPRD they have no place for the
+           action. All 4,794 of the two games' own plugins have both. XPRD stands alone on 12 more (032F78:Fallout3.esm) -->
+      <Float name="IdleTime" recordType="XPRD" writeIfNullWith="ScriptMarker" />
       <Bool name="ScriptMarker" boolAsMarker="XPPA" />
       <FormLink name="Idle" recordType="INAM" refName="IdleAnimation" />
       <RefDirect name="EmbeddedScript" refName="ScriptFields" />
-      <FormLink name="Topic" recordType="TNAM" refName="DialogTopic" />
+      <FormLink name="Topic" recordType="TNAM" refName="DialogTopic" writeIfNullWith="ScriptMarker" />
     </Fields>
   </Object>
 

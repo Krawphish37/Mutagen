@@ -35,7 +35,7 @@ partial class PatrolBinaryWriteTranslation
 
     public static partial void WriteBinaryTopicsCustom(MutagenWriter writer, IPatrolGetter item)
     {
-        ATopicReferenceBinaryWriteTranslation.Write(writer, item.Topics);
+        ATopicReferenceBinaryWriteTranslation.WriteAtEnd(writer, item.Topics);
     }
 }
 

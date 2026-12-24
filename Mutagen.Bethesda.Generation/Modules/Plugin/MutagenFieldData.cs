@@ -19,6 +19,10 @@ public class MutagenFieldData
     /// that writes nothing is counted but not there to read
     /// </summary>
     public bool WriteIfNull { get; set; }
+    /// <summary>
+    /// The name of a Bool of the same object: while it is on, the field is written as with <see cref="WriteIfNull"/>
+    /// </summary>
+    public string? WriteIfNullWith { get; set; }
     public RecordCollection TriggeringRecordTypes { get; } = new();
     public HashSet<string> TriggeringRecordAccessors = new();
     public string TriggeringRecordSetAccessor { get; set; }

@@ -320,6 +320,13 @@
               </xs:documentation>
             </xs:annotation>
           </xs:attribute>
+          <xs:attribute name="writeIfNullWith" type="xs:string" use="optional" >
+            <xs:annotation>
+              <xs:documentation>
+                As writeIfNull, while the Bool of this name in the same object is on
+              </xs:documentation>
+            </xs:annotation>
+          </xs:attribute>
           <xs:attribute name="binary" type="MutagenBinaryType" use="optional" >
             <xs:annotation>
               <xs:documentation>

@@ -37,7 +37,9 @@ partial class PatrolBinaryWriteTranslation
 
     public static partial void WriteBinaryTopicsCustom(MutagenWriter writer, IPatrolGetter item)
     {
-        ATopicReferenceBinaryWriteTranslation.Write(writer, item.Topics);
+        // The older TNAM, which is written next, ends it too
+        if (item.Topics.Count == 0 && item.Topic.FormKeyNullable != null) return;
+        ATopicReferenceBinaryWriteTranslation.WriteAtEnd(writer, item.Topics);
     }
 }
 

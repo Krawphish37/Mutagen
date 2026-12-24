@@ -175,7 +175,9 @@
     <Fields>
       <FormLink name="Idle" refName="IdleAnimation" recordType="INAM" nullable="False" />
       <RefDirect name="EmbeddedScript" refName="ScriptFields" singleton="true" nullable="False" />
-      <FormLink name="Topic" recordType="TNAM" refName="DialogTopic" />
+      <!-- The end of the block: the games read on until they meet it, past the end of the record too. So it is there without a topic
+           as well, as in all 27,591 blocks of the two games' own plugins -->
+      <FormLink name="Topic" recordType="TNAM" refName="DialogTopic" writeIfNull="true" />
     </Fields>
   </Object>
   <Object name="APackageFlags" abstract="true" objType="Subrecord" />

@@ -21,7 +21,7 @@ partial class PackageEventBinaryWriteTranslation
 {
     public static partial void WriteBinaryTopicsCustom(MutagenWriter writer, IPackageEventGetter item)
     {
-        ATopicReferenceBinaryWriteTranslation.Write(writer, item.Topics);
+        ATopicReferenceBinaryWriteTranslation.WriteAtEnd(writer, item.Topics);
     }
 }
 

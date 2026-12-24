@@ -1148,7 +1148,7 @@ namespace Mutagen.Bethesda.Fallout3
                 item: EmbeddedScriptItem,
                 writer: writer,
                 translationParams: translationParams);
-            FormLinkBinaryTranslation.Instance.WriteNullable(
+            FormLinkBinaryTranslation.Instance.Write(
                 writer: writer,
                 item: item.Topic,
                 header: translationParams.ConvertToCustom(RecordTypes.TNAM));

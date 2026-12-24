@@ -65,6 +65,16 @@ partial class ATopicReferenceBinaryCreateTranslation
 
 partial class ATopicReferenceBinaryWriteTranslation
 {
+    /// <summary>
+    /// The topics at the end of an action (a package's begin, end and change, a patrol point). Fallout 4 reads an action up to its
+    /// PDTO and has no other way out, so without a topic it is written with a null link: all 16,863 blocks of the installed
+    /// packages and all 8,342 patrol points have it
+    /// </summary>
+    internal static void WriteAtEnd(MutagenWriter writer, IReadOnlyList<IATopicReferenceGetter> topics)
+    {
+        Write(writer, topics.Count > 0 ? topics : [new TopicReference()]);
+    }
+
     public static void Write(MutagenWriter writer, IEnumerable<IATopicReferenceGetter> topics)
     {
         foreach (var item in topics)

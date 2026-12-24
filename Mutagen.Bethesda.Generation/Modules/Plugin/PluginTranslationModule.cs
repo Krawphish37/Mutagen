@@ -4128,16 +4128,32 @@ public class PluginTranslationModule : BinaryTranslationModule
                             }
                             using (sb.CurlyBrace(doIt: doIf))
                             {
-                                await generator.GenerateWrite(
-                                    sb: sb,
-                                    objGen: obj,
-                                    typeGen: field,
-                                    writerAccessor: WriterMemberName,
-                                    itemAccessor: accessor,
-                                    translationAccessor: null,
-                                    errorMaskAccessor: null,
-                                    converterAccessor: "translationParams");
+                                if (fieldData.WriteIfNullWith is { } with)
+                                {
+                                    sb.AppendLine($"if (item.{with})");
+                                    using (sb.CurlyBrace())
+                                    {
+                                        fieldData.WriteIfNull = true;
+                                        await GenerateFieldWrite();
+                                        fieldData.WriteIfNull = false;
+                                    }
+                                    sb.AppendLine("else");
+                                }
+                                using (sb.CurlyBrace(doIt: fieldData.WriteIfNullWith != null))
+                                {
+                                    await GenerateFieldWrite();
+                                }
                             }
+
+                            Task GenerateFieldWrite() => generator.GenerateWrite(
+                                sb: sb,
+                                objGen: obj,
+                                typeGen: field,
+                                writerAccessor: WriterMemberName,
+                                itemAccessor: accessor,
+                                translationAccessor: null,
+                                errorMaskAccessor: null,
+                                converterAccessor: "translationParams");
                         }
                     };
 

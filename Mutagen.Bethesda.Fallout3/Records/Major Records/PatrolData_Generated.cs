@@ -1265,10 +1265,20 @@ namespace Mutagen.Bethesda.Fallout3
             MutagenWriter writer,
             TypedWriteParams translationParams)
         {
-            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
-                writer: writer,
-                item: item.IdleTime,
-                header: translationParams.ConvertToCustom(RecordTypes.XPRD));
+            if (item.ScriptMarker)
+            {
+                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+                    writer: writer,
+                    item: item.IdleTime ?? default,
+                    header: translationParams.ConvertToCustom(RecordTypes.XPRD));
+            }
+            else
+            {
+                FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.WriteNullable(
+                    writer: writer,
+                    item: item.IdleTime,
+                    header: translationParams.ConvertToCustom(RecordTypes.XPRD));
+            }
             BooleanBinaryTranslation<MutagenFrame>.Instance.WriteAsMarker(
                 writer: writer,
                 item: item.ScriptMarker,
@@ -1284,10 +1294,20 @@ namespace Mutagen.Bethesda.Fallout3
                     writer: writer,
                     translationParams: translationParams);
             }
-            FormLinkBinaryTranslation.Instance.WriteNullable(
-                writer: writer,
-                item: item.Topic,
-                header: translationParams.ConvertToCustom(RecordTypes.TNAM));
+            if (item.ScriptMarker)
+            {
+                FormLinkBinaryTranslation.Instance.Write(
+                    writer: writer,
+                    item: item.Topic,
+                    header: translationParams.ConvertToCustom(RecordTypes.TNAM));
+            }
+            else
+            {
+                FormLinkBinaryTranslation.Instance.WriteNullable(
+                    writer: writer,
+                    item: item.Topic,
+                    header: translationParams.ConvertToCustom(RecordTypes.TNAM));
+            }
         }
 
         public void Write(
