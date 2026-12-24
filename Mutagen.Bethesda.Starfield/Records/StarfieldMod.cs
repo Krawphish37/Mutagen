@@ -27,6 +27,8 @@ public partial class StarfieldMod : AMod
 
     public override bool CanBeSmallMaster => true;
     
+    internal override void FollowNewFormKeys(IReadOnlySet<FormKey> formKeys) => Cells.MoveInteriorCells(formKeys);
+
     public override bool IsMaster
     {
         get => this.ModHeader.Flags.HasFlag(StarfieldModHeader.HeaderFlag.Master);

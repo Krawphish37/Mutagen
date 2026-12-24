@@ -22,6 +22,8 @@ public partial class Fallout3Mod : AMod
             this.ModHeader.Stats.Version,
             forceUseLowerFormIDRanges);
     
+    internal override void FollowNewFormKeys(IReadOnlySet<FormKey> formKeys) => Cells.MoveInteriorCells(formKeys);
+
     public override bool IsMaster
     {
         get => this.ModHeader.Flags.HasFlag(Fallout3ModHeader.HeaderFlag.Master);

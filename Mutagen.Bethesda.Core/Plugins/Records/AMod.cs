@@ -54,6 +54,15 @@ public abstract class AMod : IMod
         _allocator = new SimpleFormKeyAllocator(this);
     }
 
+    /// <summary>
+    /// After records of the mod got a new FormKey where they stand, and the links to them too: does what has to follow for cells.
+    /// The games look for an indoor cell in the block and sub-block that its FormID asks for
+    /// </summary>
+    /// <param name="formKeys">The new FormKeys</param>
+    internal virtual void FollowNewFormKeys(IReadOnlySet<FormKey> formKeys)
+    {
+    }
+
     #region NonImplemented IMod 
     IEnumerable<IFormLinkGetter> IFormLinkContainerGetter.EnumerateFormLinks(bool iterateNestedRecords) => throw new NotImplementedException();
     void IFormLinkContainer.RemapLinks(IReadOnlyDictionary<FormKey, FormKey> mapping) => throw new NotImplementedException();

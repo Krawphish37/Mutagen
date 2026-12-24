@@ -75,6 +75,13 @@ internal static class ModContextExt
                 {
                     Func<IFallout3Mod, ICellGetter, bool, string?, FormKey?, ICell> cellGetter = (mod, copyCell, dup, edid, newFormKey) =>
                     {
+                        if (dup)
+                        {
+                            // A duplicate is a cell of its own, though the mod may override the one it is made from, and goes where its own FormKey belongs
+                            var duplicate = copyCell.Duplicate(newFormKey ?? mod.GetNextFormKey(edid), CellCopyMask);
+                            mod.Cells.GetOrAddInteriorSubBlock(duplicate.FormKey).Cells.Add(duplicate);
+                            return duplicate;
+                        }
                         var formKey = copyCell.FormKey;
                         var retrievedBlock = mod.Cells.Records.FirstOrDefault(x => x.BlockNumber == blockNum);
                         if (retrievedBlock == null)
@@ -98,18 +105,10 @@ internal static class ModContextExt
                             };
                             retrievedBlock.SubBlocks.Add(subBlock);
                         }
-                        // A duplicate is a cell of its own, though the mod may override the one it is made from
-                        var cell = dup ? null : subBlock.Cells.FirstOrDefault(cell => cell.FormKey == formKey);
+                        var cell = subBlock.Cells.FirstOrDefault(cell => cell.FormKey == formKey);
                         if (cell == null)
                         {
-                            if (dup)
-                            {
-                                cell = copyCell.Duplicate(newFormKey ?? mod.GetNextFormKey(edid), CellCopyMask);
-                            }
-                            else
-                            {
-                                cell = copyCell.DeepCopy(CellCopyMask);
-                            }
+                            cell = copyCell.DeepCopy(CellCopyMask);
                             subBlock.Cells.Add(cell);
                         }
                         return cell;
@@ -180,25 +179,29 @@ internal static class ModContextExt
                     {
                         var worldspaceCopy = getOrAddAsOverride(mod, worldspace);
                         var formKey = copyCell.FormKey;
-                        var retrievedBlock = worldspaceCopy.SubCells.FirstOrDefault(x => x.BlockNumberX == blockNumX && x.BlockNumberY == blockNumY);
+                        // A duplicate goes by its own place, whatever block the one it is made from stands in: 32 cells each way to a block, 8 to a sub-block
+                        var (blockX, blockY, subBlockX, subBlockY) = dup && copyCell.Grid is { } grid
+                            ? ((short)(grid.GridX >> 5), (short)(grid.GridY >> 5), (short)(grid.GridX >> 3), (short)(grid.GridY >> 3))
+                            : (blockNumX, blockNumY, subBlockNumX, subBlockNumY);
+                        var retrievedBlock = worldspaceCopy.SubCells.FirstOrDefault(x => x.BlockNumberX == blockX && x.BlockNumberY == blockY);
                         if (retrievedBlock == null)
                         {
                             retrievedBlock = new WorldspaceBlock()
                             {
-                                BlockNumberX = blockNumX,
-                                BlockNumberY = blockNumY,
+                                BlockNumberX = blockX,
+                                BlockNumberY = blockY,
                                 GroupType = GroupTypeEnum.ExteriorCellBlock,
                                 LastModified = blockModified,
                             };
                             worldspaceCopy.SubCells.Add(retrievedBlock);
                         }
-                        var subBlock = retrievedBlock.Items.FirstOrDefault(x => x.BlockNumberX == subBlockNumX && x.BlockNumberY == subBlockNumY);
+                        var subBlock = retrievedBlock.Items.FirstOrDefault(x => x.BlockNumberX == subBlockX && x.BlockNumberY == subBlockY);
                         if (subBlock == null)
                         {
                             subBlock = new WorldspaceSubBlock()
                             {
-                                BlockNumberX = subBlockNumX,
-                                BlockNumberY = subBlockNumY,
+                                BlockNumberX = subBlockX,
+                                BlockNumberY = subBlockY,
                                 GroupType = GroupTypeEnum.ExteriorCellSubBlock,
                                 LastModified = readOnlySubBlock.LastModified,
                             };

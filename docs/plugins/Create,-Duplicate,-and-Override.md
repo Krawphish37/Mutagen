@@ -75,6 +75,20 @@ myMod.Npcs.Add(npcCopy);
 
 This pattern is necessary for nested records like Placed Objects or Cells where `DuplicateInAsNewRecord` is not available.
 
+#### Cells
+A cell stands in a block and a sub-block of its mod's or its worldspace's groups, and the games look for it there: an interior cell by the last two decimal digits of its FormID, an exterior cell by its `Grid` (blocks of 32 cells each way, sub-blocks of 8). `DuplicateIntoAsNewRecord` on a cell's [context](../linkcache/ModContexts.md) and [compaction](Compaction.md) put a cell where it belongs. For a new interior cell use `AddInteriorCell`:
+
+```cs
+myMod.Cells.AddInteriorCell(cell);
+```
+
+!!! warning "Exterior cells"
+    There is one cell for each place of a worldspace. A duplicate of an exterior cell has the `Grid` of the cell it was made from: give it another, or the game throws it away and puts its objects into the cell that was there first.
+
+    When you change a cell's `Grid`, move the cell to the block and sub-block that fit. Nothing does it for you: written in the wrong block, a cell of a master file isn't found, and its objects are missing.
+
+In Fallout 4 a duplicated cell leaves behind what refers to its files of [combined meshes and visibility](Compaction.md#compacting), as they are named by FormID.
+
 #### FormLink Behavior
 
 !!! warning "FormLinks Are Not Automatically Updated"
@@ -119,6 +133,20 @@ outputMod.Npcs.Add(npcCopy);
 ```
 
 This strategy works well if you might change your mind and not add the copied record to the outgoing mod.  It lets you get a mutable version of the record without adding it to your outgoing mod until you are certain you want to include it.
+
+### Taking a Value Away
+A field set to null isn't written. For most records that takes the value away, as the game empties a record before it reads the next plugin's version. A few keep what an earlier plugin gave them: cells (`WaterHeight`, `Regions` and others; in Fallout 3 and New Vegas every field of a cell) and dialogue topics in Fallout 4 (`Branch`, `Keyword`). To take a link away there, set it to `FormKey.Null` instead of null: that is written, as 0, and replaces the earlier one.
+
+```cs
+topic.Branch.SetTo(FormKey.Null);
+```
+
+### Objects in Combined Meshes (Fallout 4)
+A placed object can be part of its cell's combined meshes (`Cell.CombinedMeshReferences`). The game then compares two dates: that of the object's record (the low two bytes of `VersionControl`) and the cell's `PreCombinedFilesTimestamp`. An override keeps the date of the record it was copied from, so the combined mesh stays, and a moved or changed object is still seen in its old place. Set the date later than the cell's, or to 0, and the game drops the combined meshes of that cell and draws the single objects. That is right, but slower:
+
+```cs
+overrideRecord.VersionControl &= 0xFFFF0000;
+```
 
 ### Nested Records
 Some records like Placed Objects and Cells are often nested underneath other records.  This makes it harder to follow the above patterns.  For these you will want to make use of [ModContext](../linkcache/ModContexts.md) concepts.

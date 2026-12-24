@@ -22,6 +22,11 @@ public partial class Fallout4Mod : AMod
     public override uint GetDefaultInitialNextFormID(bool? forceUseLowerFormIDRanges = false) =>
         GetDefaultInitialNextFormIDStatic(this.Fallout4Release, this.ModHeader.Stats.Version, forceUseLowerFormIDRanges);
     
+    internal override void FollowNewFormKeys(IReadOnlySet<FormKey> formKeys)
+    {
+        Cells.MoveInteriorCells(formKeys);
+    }
+
     public override bool IsMaster
     {
         get => this.ModHeader.Flags.HasFlag(Fallout4ModHeader.HeaderFlag.Master);

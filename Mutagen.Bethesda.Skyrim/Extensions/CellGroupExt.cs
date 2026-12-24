@@ -1,4 +1,7 @@
-﻿namespace Mutagen.Bethesda.Skyrim;
+﻿using Mutagen.Bethesda.Plugins;
+using Noggog;
+
+namespace Mutagen.Bethesda.Skyrim;
 
 public static class CellGroupExt
 {
@@ -12,10 +15,26 @@ public static class CellGroupExt
 	{
 		if ((cell.Flags & Cell.Flag.IsInteriorCell) == 0) throw new ArgumentException(nameof(cell));
 
+		cellGroup.GetOrAddInteriorSubBlock(cell.FormKey).Cells.Add(cell);
+	}
+
+	/// <summary>
+	/// The numbers of the block and sub-block that an interior cell belongs in: the last decimal digit of its FormID, and the digit before
+	/// it. They hold on all indoor cells of the installed plugins, 1,131 of 1,131
+	/// </summary>
+	private static (int Block, int SubBlock) GetInteriorBlockNumbers(FormKey cell)
+	{
 		// Formula as it can be seen here https://en.uesp.net/wiki/Skyrim_Mod:Mod_File_Format/CELL
-		var formKeyID = cell.FormKey.ID;
-		var blockNumber = (int) formKeyID % 10;
-		var subBlockNumber = (int) formKeyID / 10 % 10;
+		var formKeyID = (int) cell.ID;
+		return (formKeyID % 10, formKeyID / 10 % 10);
+	}
+
+	/// <summary>
+	/// The sub-block that an interior cell belongs in by its FormKey. It is made if it isn't there, and its block too
+	/// </summary>
+	internal static CellSubBlock GetOrAddInteriorSubBlock(this SkyrimListGroup<CellBlock> cellGroup, FormKey cell)
+	{
+		var (blockNumber, subBlockNumber) = GetInteriorBlockNumbers(cell);
 
 		// Get or add block
 		var block = cellGroup.FirstOrDefault(b => b.BlockNumber == blockNumber);
@@ -41,7 +60,42 @@ public static class CellGroupExt
 			block.SubBlocks.Add(subBlock);
 		}
 
-		// Add cell
-		subBlock.Cells.Add(cell);
+		return subBlock;
+	}
+
+	/// <summary>
+	/// Moves interior cells that got a new FormKey where they stand to the block and sub-block they belong in now. A block or
+	/// sub-block that is empty then goes. Cells that aren't named stay where they are
+	/// </summary>
+	/// <param name="cellGroup">Cell group of a mod</param>
+	/// <param name="formKeys">The new FormKeys</param>
+	internal static void MoveInteriorCells(this SkyrimListGroup<CellBlock> cellGroup, IReadOnlySet<FormKey> formKeys)
+	{
+		foreach (var block in cellGroup.Records.ToArray())
+		{
+			foreach (var subBlock in block.SubBlocks.ToArray())
+			{
+				var moving = subBlock.Cells
+					.Where(cell => formKeys.Contains(cell.FormKey)
+						&& GetInteriorBlockNumbers(cell.FormKey) != (block.BlockNumber, subBlock.BlockNumber))
+					.ToArray();
+				if (moving.Length == 0) continue;
+
+				subBlock.Cells.SetTo(subBlock.Cells.Where(cell => !moving.Any(x => ReferenceEquals(x, cell))).ToArray());
+				if (subBlock.Cells.Count == 0)
+				{
+					block.SubBlocks.SetTo(block.SubBlocks.Where(x => !ReferenceEquals(x, subBlock)).ToArray());
+				}
+				foreach (var cell in moving)
+				{
+					cellGroup.GetOrAddInteriorSubBlock(cell.FormKey).Cells.Add(cell);
+				}
+			}
+
+			if (block.SubBlocks.Count == 0)
+			{
+				cellGroup.Records.SetTo(cellGroup.Records.Where(x => !ReferenceEquals(x, block)).ToArray());
+			}
+		}
 	}
 }

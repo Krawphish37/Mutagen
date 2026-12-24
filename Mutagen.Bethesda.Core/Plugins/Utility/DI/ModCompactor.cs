@@ -233,6 +233,7 @@ public class ModCompactor : IModCompactor
         }
 
         mod.RemapLinks(remapped);
+        (mod as AMod)?.FollowNewFormKeys(remapped.Values.ToHashSet());
         return remapped;
     }
 

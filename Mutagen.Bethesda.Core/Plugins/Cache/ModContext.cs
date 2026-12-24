@@ -24,6 +24,13 @@ namespace Mutagen.Bethesda.Plugins.Cache
         where TTargetGetter : notnull
     {
         TTarget GetOrAddAsOverride(TMod mod);
+        /// <summary>
+        /// Copies the record into a mod under a new FormKey. A nested record goes into an override of the record it is in. A cell goes into the
+        /// block that fits: an interior one by its FormID, an exterior one by its Grid. There is one cell for each place of a worldspace, so a
+        /// duplicate of an exterior cell needs another Grid, and then the block that fits that one
+        /// </summary>
+        /// <param name="mod">Mod to copy into</param>
+        /// <param name="formKey">FormKey of the copy. The mod's next free one if null</param>
         TTarget DuplicateIntoAsNewRecord(TMod mod, FormKey? formKey = null);
         TTarget DuplicateIntoAsNewRecord(TMod mod, string? editorID);
         bool TryGetParentContext<TScopedTarget, TScopedTargetGetter>([MaybeNullWhen(false)] out IModContext<TMod, TModGetter, TScopedTarget, TScopedTargetGetter> parent)

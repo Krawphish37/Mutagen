@@ -23,6 +23,8 @@ public partial class OblivionMod : AMod
             this.ModHeader.Stats.Version,
             forceUseLowerFormIDRanges);
     
+    internal override void FollowNewFormKeys(IReadOnlySet<FormKey> formKeys) => Cells.MoveInteriorCells(formKeys);
+
     public override bool IsMaster
     {
         get => this.ModHeader.Flags.HasFlag(OblivionModHeader.HeaderFlag.Master);

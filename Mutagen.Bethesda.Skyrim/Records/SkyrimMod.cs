@@ -29,6 +29,8 @@ public partial class SkyrimMod : AMod
 
     public override bool ListsOverriddenForms => true;
     
+    internal override void FollowNewFormKeys(IReadOnlySet<FormKey> formKeys) => Cells.MoveInteriorCells(formKeys);
+
     public override bool IsMaster
     {
         get => this.ModHeader.Flags.HasFlag(SkyrimModHeader.HeaderFlag.Master);

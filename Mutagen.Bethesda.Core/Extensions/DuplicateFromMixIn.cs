@@ -181,5 +181,6 @@ public static class DuplicateFromMixIn
 
         // Remap links
         modToDuplicateInto.RemapLinks(mapping);
+        (modToDuplicateInto as AMod)?.FollowNewFormKeys(mapping.Values.ToHashSet());
     }
 }
