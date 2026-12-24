@@ -7,6 +7,7 @@ using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
 using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Plugins.Meta;
+using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Starfield.Internals;
 using Noggog;
 
@@ -411,6 +412,15 @@ public partial class DialogTopic
         Yield = RecordTypeInts.YIEL,
         ZKeyObject = RecordTypeInts.ZKEY,
     }
+
+    // The two lists name 181 of their 183 members alike. ShootBow and CustomCommand have no letters of their name, and no installed
+    // topic holds either
+    private static readonly IReadOnlyDictionary<SubtypeEnum, SubtypeNameEnum> _subtypeNames = Enum.GetValues<SubtypeEnum>()
+        .Where(x => Enum.IsDefined(typeof(SubtypeNameEnum), x.ToString()))
+        .ToDictionary(x => x, x => Enum.Parse<SubtypeNameEnum>(x.ToString()));
+
+    internal static SubtypeNameEnum? NameOfSubtype(SubtypeEnum subtype) =>
+        _subtypeNames.TryGetValue(subtype, out var name) ? name : null;
 }
 
 partial class DialogTopicBinaryCreateTranslation
@@ -456,6 +466,14 @@ partial class DialogTopicBinaryCreateTranslation
         }
     }
 
+    public static partial void FillBinarySubtypeNameCustom(MutagenFrame frame, IDialogTopicInternal item, PreviousParse lastParsed)
+    {
+        var at = ValuePositionRecorder.Here(frame);
+        var subrecord = frame.ReadSubrecord(RecordTypes.SNAM);
+        item.SubtypeName = (DialogTopic.SubtypeNameEnum)BinaryPrimitives.ReadInt32LittleEndian(subrecord.Content);
+        if (at >= 0) ValuePositionRecorder.At(nameof(item.SubtypeName), at + subrecord.HeaderLength, 4);
+    }
+
     public static partial ParseResult FillBinaryInfoListCountCustom(MutagenFrame frame, IDialogTopicInternal item, PreviousParse lastParsed)
     {
         frame.ReadSubrecord(RecordTypes.TIFC);
@@ -465,6 +483,22 @@ partial class DialogTopicBinaryCreateTranslation
 
 partial class DialogTopicBinaryWriteTranslation
 {
+    /// <summary>
+    /// By the game's code the letters decide, and the number in DATA doesn't count: a topic made with a
+    /// <see cref="IDialogTopicGetter.Subtype"/> alone was a custom one in the game. So letters nobody set are written to fit the
+    /// subtype. All 99,086 installed topics have letters, and what a topic holds is written as it is.
+    /// </summary>
+    public static partial void WriteBinarySubtypeNameCustom(MutagenWriter writer, IDialogTopicGetter item)
+    {
+        var name = item.SubtypeName;
+        // A partial form holds only what it changes
+        if (name == default && !item.IsPartialForm()) name = DialogTopic.NameOfSubtype(item.Subtype) ?? name;
+        using (HeaderExport.Subrecord(writer, RecordTypes.SNAM))
+        {
+            writer.Write((int)name);
+        }
+    }
+
     public static partial void CustomBinaryEndExport(MutagenWriter writer, IDialogTopicGetter obj)
     {
         try

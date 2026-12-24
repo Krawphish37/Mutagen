@@ -14,7 +14,8 @@
           <Enum name="Subtype" enumName="DialogTopic.SubtypeEnum" byteLength="2" />
         </Fields>
       </Data>
-      <RecordType name="SubtypeName" recordType="SNAM" nullable="False" />
+      <!-- Letters nobody set are written to fit Subtype (DialogTopic.cs) -->
+      <RecordType name="SubtypeName" recordType="SNAM" nullable="False" binary="Custom" binaryOverlay="Normal" />
       <CustomLogic name="InfoCount" recordType="TIFC" />
       <Int32 name="Timestamp" binary="NoGeneration" />
       <Int32 name="Unknown" binary="NoGeneration" />

@@ -58,7 +58,8 @@ partial class DialogTopic
         Heal = 14,
         Assign = 15,
         Enter = 16,
-        Custom17 = 17,
+        /// <summary>Letters SCEN: 80,160 of the 80,460 such topics of form version 131 (00080A:DLCRobot.esm)</summary>
+        Scene = 17,
         Show = 18,
         Agree = 19,
         Refuse = 20,
@@ -167,6 +168,53 @@ partial class DialogTopic
         PlayerActivateContainer = 123,
         PlayerAquireFeaturedItem = 124,
     }
+
+    /// <summary>
+    /// The four letters (<see cref="SubtypeName"/>) each subtype has in the installed plugins: 88 in topics of form version 131,
+    /// 13 only in older ones. The other 24 subtypes are on no installed topic, so their letters aren't known here.
+    /// </summary>
+    private static readonly IReadOnlyDictionary<SubtypeEnum, RecordType> _subtypeNames = new (SubtypeEnum Subtype, string Name)[]
+    {
+        (SubtypeEnum.Custom0, "CUST"), (SubtypeEnum.Rumors, "RUMO"), (SubtypeEnum.Custom3, "FVDL"),
+        (SubtypeEnum.Call, "INTI"), (SubtypeEnum.Follow, "FLAT"), (SubtypeEnum.Move, "BRIB"), (SubtypeEnum.Attack, "ASKG"),
+        (SubtypeEnum.Inspect, "GIFF"), (SubtypeEnum.Retrieve, "ASKF"), (SubtypeEnum.Stay, "STAY"),
+        (SubtypeEnum.Release, "RELE"), (SubtypeEnum.ShowRelationships, "SHRE"), (SubtypeEnum.Reject, "FRJT"),
+        (SubtypeEnum.Heal, "HEAL"), (SubtypeEnum.Assign, "ASSI"), (SubtypeEnum.Enter, "ENTE"), (SubtypeEnum.Scene, "SCEN"),
+        (SubtypeEnum.Show, "SHOW"), (SubtypeEnum.Agree, "AGRE"), (SubtypeEnum.Refuse, "REFU"),
+        (SubtypeEnum.ExitFavorState, "FEXT"), (SubtypeEnum.MoralRefusal, "MREF"), (SubtypeEnum.Trade, "TRAD"),
+        (SubtypeEnum.PathingRefusal, "PRJT"), (SubtypeEnum.Attack25, "ATCK"), (SubtypeEnum.PowerAttack, "POAT"),
+        (SubtypeEnum.Bash, "BASH"), (SubtypeEnum.Hit, "HIT_"), (SubtypeEnum.Flee, "FLEE"), (SubtypeEnum.BleedOut, "BLED"),
+        (SubtypeEnum.AvoidThreat, "AVTH"), (SubtypeEnum.Death, "DETH"), (SubtypeEnum.Block, "BLOC"),
+        (SubtypeEnum.Taunt, "TAUT"), (SubtypeEnum.ThrowGrenade, "THGR"), (SubtypeEnum.AllyKilled, "ALKL"),
+        (SubtypeEnum.OrderFallback, "ORFB"), (SubtypeEnum.OrderMoveUp, "ORAV"), (SubtypeEnum.OrderFlank, "ORFL"),
+        (SubtypeEnum.OrderTakeCover, "ORTC"), (SubtypeEnum.Retreat, "FLBK"), (SubtypeEnum.CoverMe, "RQST"),
+        (SubtypeEnum.SuppressiveFire, "BGST"), (SubtypeEnum.CrippledLimb, "CRIL"), (SubtypeEnum.PairedAttack, "PATT"),
+        (SubtypeEnum.Steal, "STEA"), (SubtypeEnum.Yield, "YIEL"), (SubtypeEnum.AcceptYield, "ACYI"),
+        (SubtypeEnum.PickpocketCombat, "PICC"), (SubtypeEnum.Assault, "ASSA"), (SubtypeEnum.Murder, "MURD"),
+        (SubtypeEnum.MurderNC, "MUNC"), (SubtypeEnum.PickpocketNC, "PICN"), (SubtypeEnum.StealFromNC, "STFN"),
+        (SubtypeEnum.TrespassAgainstNC, "TRAN"), (SubtypeEnum.Trespass, "TRES"), (SubtypeEnum.AlertIdle, "ALIL"),
+        (SubtypeEnum.LostIdle, "LOIL"), (SubtypeEnum.NormalToAlert, "NOTA"), (SubtypeEnum.NormalToCombat, "NOTC"),
+        (SubtypeEnum.NormalToLost, "NOTL"), (SubtypeEnum.AlertToNormal, "ALTN"), (SubtypeEnum.AlertToCombat, "ALTC"),
+        (SubtypeEnum.CombatToNormal, "COTN"), (SubtypeEnum.CombatToLost, "COLO"), (SubtypeEnum.LostToNormal, "LOTN"),
+        (SubtypeEnum.LostToCombat, "LOTC"), (SubtypeEnum.DetectFriendDie, "DFDA"), (SubtypeEnum.ServiceRefusal, "SERU"),
+        (SubtypeEnum.Repair, "REPA"), (SubtypeEnum.BarterExit, "BAEX"), (SubtypeEnum.ObserveCombat, "OBCO"),
+        (SubtypeEnum.NoticeCorpse, "NOTI"), (SubtypeEnum.TimeToGo, "TITG"), (SubtypeEnum.Goodbye, "GBYE"),
+        (SubtypeEnum.Hello, "HELO"), (SubtypeEnum.PickpocketTopic, "PICT"), (SubtypeEnum.PursueIdleTopic, "PURS"),
+        (SubtypeEnum.SharedInfo, "IDAT"), (SubtypeEnum.SceneChoice, "SCCH"), (SubtypeEnum.Idle, "IDLE"),
+        (SubtypeEnum.EnterSprintBreath, "BREA"), (SubtypeEnum.EnterBowZoomBreath, "ENBZ"),
+        (SubtypeEnum.ExitBowZoomBreath, "EXBZ"), (SubtypeEnum.ActorCollidewithActor, "ACAC"),
+        (SubtypeEnum.PlayerinIronSights, "PIRN"), (SubtypeEnum.OutofBreath, "OUTB"), (SubtypeEnum.CombatGrunt, "GRNT"),
+        (SubtypeEnum.LeaveWaterBreath, "LWBS"), (SubtypeEnum.ImpatientPositive, "IMPT"),
+        (SubtypeEnum.ImpatientNegative, "IMNG"), (SubtypeEnum.ImpatientNeutral, "IMNU"),
+        (SubtypeEnum.ImpatientQuestion, "IMQU"), (SubtypeEnum.WaitingForPlayerInput, "WFPI"),
+        (SubtypeEnum.Greeting, "GREE"), (SubtypeEnum.PlayerActivateDoor, "PADR"),
+        (SubtypeEnum.PlayerActivateTerminals, "PATR"), (SubtypeEnum.PlayerActivateFurniture, "PAFU"),
+        (SubtypeEnum.PlayerActivateActivators, "PAAC"), (SubtypeEnum.PlayerActivateContainer, "PACO"),
+        (SubtypeEnum.PlayerAquireFeaturedItem, "PAFI"),
+    }.ToDictionary(x => x.Subtype, x => new RecordType(x.Name));
+
+    internal static RecordType? NameOfSubtype(SubtypeEnum subtype) =>
+        _subtypeNames.TryGetValue(subtype, out var name) ? name : default(RecordType?);
 }
 
 partial class DialogTopicBinaryCreateTranslation
@@ -212,6 +260,14 @@ partial class DialogTopicBinaryCreateTranslation
         }
     }
 
+    public static partial void FillBinarySubtypeNameCustom(MutagenFrame frame, IDialogTopicInternal item, PreviousParse lastParsed)
+    {
+        var at = ValuePositionRecorder.Here(frame);
+        var subrecord = frame.ReadSubrecord(RecordTypes.SNAM);
+        item.SubtypeName = new RecordType(BinaryPrimitives.ReadInt32LittleEndian(subrecord.Content));
+        if (at >= 0) ValuePositionRecorder.At(nameof(item.SubtypeName), at + subrecord.HeaderLength, 4);
+    }
+
     public static partial ParseResult FillBinaryInfoCountCustom(MutagenFrame frame, IDialogTopicInternal item, PreviousParse lastParsed)
     {
         frame.ReadSubrecord(RecordTypes.TIFC);
@@ -221,6 +277,24 @@ partial class DialogTopicBinaryCreateTranslation
 
 partial class DialogTopicBinaryWriteTranslation
 {
+    /// <summary>
+    /// By the game's code the letters decide, and the number in DATA doesn't count: a topic made with a
+    /// <see cref="IDialogTopicGetter.Subtype"/> alone was a custom one in the game. So letters nobody set are written to fit the
+    /// subtype. All 123,920 installed topics with content have letters, and what a topic holds is written as it is: 29,622 topics
+    /// of Fallout4.esm have the number of an older list beside them (0048EB, HELO and 82; 88 where "Unofficial Fallout 4 Patch.esp"
+    /// saved it again).
+    /// </summary>
+    public static partial void WriteBinarySubtypeNameCustom(MutagenWriter writer, IDialogTopicGetter item)
+    {
+        var name = item.SubtypeName;
+        // A partial form holds only what it changes
+        if (name == RecordType.Null && !item.IsPartialForm()) name = DialogTopic.NameOfSubtype(item.Subtype) ?? name;
+        using (HeaderExport.Subrecord(writer, RecordTypes.SNAM))
+        {
+            writer.Write(name.TypeInt);
+        }
+    }
+
     public static partial void WriteBinaryInfoCountCustom(MutagenWriter writer, IDialogTopicGetter item)
     {
         // A partial form holds only what it changes: 216866 of "Simple Everyone's Best Friend.esp" has 12 lines and no count
