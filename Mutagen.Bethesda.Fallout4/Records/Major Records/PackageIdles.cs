@@ -29,12 +29,14 @@ partial class PackageIdlesBinaryCreateTranslation
     public static partial void FillBinaryAnimationsCustom(MutagenFrame frame, IPackageIdles item, PreviousParse lastParsed)
     {
         byte? count = null;
+        long countAt = -1;
         for (int i = 0; i < 3; i++)
         {
             // The frame holds the first of the three alone, so the others are looked for in the reader behind it. The record can end here
             if (!frame.Reader.TryGetSubrecordHeader(out var next)
                 || next.RecordTypeInt is not (RecordTypeInts.IDLC or RecordTypeInts.IDLA or RecordTypeInts.IDLT)) break;
             var subRecord = frame.GetSubrecord();
+            var at = ValuePositionRecorder.Here(frame);
             if (subRecord.RecordType == RecordTypes.IDLC)
             {
                 // Counter start
@@ -43,11 +45,17 @@ partial class PackageIdlesBinaryCreateTranslation
                     throw new ArgumentException("Unexpected counter length");
                 }
                 count = subRecord.Content[0];
+                countAt = at;
                 frame.Position += subRecord.TotalLength;
             }
             else if (subRecord.RecordType == RecordTypes.IDLA)
             {
                 item.Animations = new();
+                if (ValuePositionRecorder.On)
+                {
+                    ValuePositionRecorder.List(frame, nameof(item.Animations));
+                    if (countAt >= 0) ValuePositionRecorder.CountAt(countAt + subRecord.HeaderLength, 1);
+                }
                 if (count == null)
                 {
                     item.Animations.SetTo(
@@ -65,10 +73,12 @@ partial class PackageIdlesBinaryCreateTranslation
                             triggeringRecord: RecordTypes.IDLA,
                             transl: FormLinkBinaryTranslation.Instance.Parse));
                 }
+                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             }
             else if (subRecord.RecordType == RecordTypes.IDLT)
             {
                 item.TimerSetting = subRecord.Content.Float();
+                if (at >= 0) ValuePositionRecorder.At(nameof(item.TimerSetting), at + subRecord.HeaderLength, 4);
                 frame.Position += subRecord.TotalLength;
             }
             else

@@ -109,7 +109,9 @@ partial class ArmorAddonBinaryCreateTranslation
 
     public static partial void FillBinaryBodyTemplateCustom(MutagenFrame frame, IArmorAddonInternal item, PreviousParse lastParsed)
     {
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.BodyTemplate));
         item.BodyTemplate = BodyTemplateBinaryCreateTranslation.Parse(frame);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
     }
 }
 

@@ -10,8 +10,10 @@ partial class PackageEventBinaryCreateTranslation
 {
     public static partial void FillBinaryTopicsCustom(MutagenFrame frame, IPackageEvent item, PreviousParse lastParsed)
     {
+        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, nameof(item.Topics));
         // Called once for each topic
-        item.Topics.AddRange(ATopicReferenceBinaryCreateTranslation.Factory(frame));
+        item.Topics.AddRange(ATopicReferenceBinaryCreateTranslation.Factory(frame, item.Topics.Count));
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
     }
 }
 

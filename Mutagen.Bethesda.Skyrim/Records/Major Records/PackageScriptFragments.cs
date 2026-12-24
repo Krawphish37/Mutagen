@@ -19,22 +19,30 @@ partial class PackageScriptFragmentsBinaryCreateTranslation
     public static partial void FillBinaryFlagsParseCustom(MutagenFrame frame, IPackageScriptFragments item)
     {
         var flag = (Flag)frame.ReadUInt8();
+        var at = ValuePositionRecorder.Here(frame);
         item.FileName = StringBinaryTranslation.Instance.Parse(
             reader: frame,
             stringBinaryType: StringBinaryType.PrependLengthUShort,
             encoding: frame.MetaData.Encodings.NonTranslated,
             parseWhole: true);
+        ValuePositionRecorder.Value(frame, nameof(item.FileName), at);
         if (flag.HasFlag(Flag.OnBegin))
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.OnBegin));
             item.OnBegin = ScriptFragment.CreateFromBinary(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
         if (flag.HasFlag(Flag.OnEnd))
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.OnEnd));
             item.OnEnd = ScriptFragment.CreateFromBinary(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
         if (flag.HasFlag(Flag.OnChange))
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.OnChange));
             item.OnChange = ScriptFragment.CreateFromBinary(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
     }
 }

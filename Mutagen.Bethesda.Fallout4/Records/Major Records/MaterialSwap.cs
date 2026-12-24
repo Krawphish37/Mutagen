@@ -57,19 +57,23 @@ partial class MaterialSwapBinaryCreateTranslation
         PreviousParse lastParsed)
     {
         var header = frame.ReadSubrecordHeader();
+        var at = ValuePositionRecorder.Here(frame);
         item.TreeFolder = StringBinaryTranslation.Instance.Parse(
             reader: frame.SpawnWithLength(header.ContentLength),
             parseWhole: true,
             stringBinaryType: StringBinaryType.NullTerminate);
+        ValuePositionRecorder.Value(frame, nameof(item.TreeFolder), at);
     }
 
     public static partial void FillBinarySubstitutionsCustom(MutagenFrame frame, IMaterialSwapInternal item, PreviousParse lastParsed)
     {
+        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, nameof(item.Substitutions));
         item.Substitutions.SetTo(
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<MaterialSubstitution>.Instance.Parse(
                 reader: frame.SpawnAll(),
                 triggeringRecord: MaterialSubstitution_Registration.TriggerSpecs,
                 transl: MaterialSubstitution.TryCreateFromBinary));
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         if (MaterialSwapBinaryCreateTranslation.SubstitutionFnamIsTreeFolder(frame.MetaData.FormVersion))
         {
             foreach (var sub in item.Substitutions) sub.HeldTreeFolder ??= false;

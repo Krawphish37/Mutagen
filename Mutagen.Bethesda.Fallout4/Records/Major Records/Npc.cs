@@ -129,11 +129,14 @@ partial class NpcBinaryCreateTranslation
     public static partial void FillBinaryFlagsCustom(MutagenFrame frame, INpcInternal item)
     {
         // Read normally
+        var at = ValuePositionRecorder.Here(frame);
         item.Flags = (Npc.Flag)frame.ReadUInt32();
+        if (at >= 0) ValuePositionRecorder.At(nameof(item.Flags), at, 4, ~(ulong)PcLevelMultFlag & 0xFFFF_FFFF);
     }
 
     public static partial void FillBinaryLevelCustom(MutagenFrame frame, INpcInternal item)
     {
+        var at = ValuePositionRecorder.Here(frame);
         if (Enums.HasFlag((uint)item.Flags, PcLevelMultFlag))
         {
             var raw = frame.ReadUInt16();
@@ -143,6 +146,7 @@ partial class NpcBinaryCreateTranslation
             {
                 LevelMult = f
             };
+            if (at >= 0) ValuePositionRecorder.At("Level.LevelMult", at, 2, converted: true);
         }
         else
         {
@@ -150,6 +154,7 @@ partial class NpcBinaryCreateTranslation
             {
                 Level = frame.ReadInt16()
             };
+            if (at >= 0) ValuePositionRecorder.At("Level.Level", at, 2);
         }
 
         // Clear out PcLevelMult flag, as that information is kept in the field type above

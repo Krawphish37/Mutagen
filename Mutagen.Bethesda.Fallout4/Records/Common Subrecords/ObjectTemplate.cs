@@ -20,6 +20,7 @@ partial class ObjectTemplateBinaryCreateTranslation<T>
         // The counts are held to what the subrecord holds: Toxic Raider Armour.esp ARMO 000806 says 3 includes in an
         // OBTS that holds 1, and reading 3 ran into the subrecords after it (M19)
         var end = frame.Position + frame.MetaData.Constants.SubConstants.HeaderLength + frame.ReadSubrecordHeader(RecordTypes.OBTS).ContentLength;
+        var countsAt = ValuePositionRecorder.Here(frame);
         var includeCount = frame.ReadUInt32();
         var propertyCount = frame.ReadUInt32();
         item.LevelMin = frame.ReadUInt8();
@@ -29,24 +30,44 @@ partial class ObjectTemplateBinaryCreateTranslation<T>
         item.ParentTemplateIndex = frame.ReadInt16();
         item.Default = BooleanBinaryTranslation<MutagenFrame>.Instance.Parse(frame, 1);
         var keywordCount = frame.ReadUInt8();
+        if (countsAt >= 0)
+        {
+            ValuePositionRecorder.At(nameof(item.LevelMin), countsAt + 8, 1);
+            ValuePositionRecorder.At(nameof(item.LevelMax), countsAt + 10, 1);
+            ValuePositionRecorder.At(nameof(item.ParentTemplateIndex), countsAt + 12, 2);
+            ValuePositionRecorder.At(nameof(item.Default), countsAt + 14, 1);
+            ValuePositionRecorder.List(frame, nameof(item.Keywords));
+            ValuePositionRecorder.CountAt(countsAt + 15, 1);
+        }
         item.Keywords.SetTo(
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IKeywordGetter>>
                 .Instance.Parse(
                     amount: Math.Min(keywordCount, (int)Math.Max(0, end - frame.Position) / 4),
                     reader: frame,
                     transl: FormLinkBinaryTranslation.Instance.Parse));
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         if (end - frame.Position >= 2)
         {
+            var at = ValuePositionRecorder.Here(frame);
             item.MinLevelForRanks = frame.ReadUInt8();
+            ValuePositionRecorder.Value(frame, nameof(item.MinLevelForRanks), at);
+            at = ValuePositionRecorder.Here(frame);
             item.AltLevelsPerTier = frame.ReadUInt8();
+            ValuePositionRecorder.Value(frame, nameof(item.AltLevelsPerTier), at);
         }
+        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, nameof(item.Includes));
+        if (countsAt >= 0) ValuePositionRecorder.CountAt(countsAt, 4);
         item.Includes.SetTo(
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ObjectTemplateInclude>.Instance
                 .Parse(
                     reader: frame,
                     amount: (int)Math.Min(includeCount, Math.Max(0, end - frame.Position) / 7),
                     transl: ObjectTemplateInclude.TryCreateFromBinary));
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, nameof(item.Properties));
+        if (countsAt >= 0) ValuePositionRecorder.CountAt(countsAt + 4, 4);
         item.Properties.SetTo(ReadProperties(frame, (int)Math.Min(propertyCount, Math.Max(0, end - frame.Position) / 24)).ToArray());
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         if (frame.Position < end) frame.Position = end;
         return (int)ObjectTemplate_FieldIndex.Properties;
     }
@@ -55,8 +76,47 @@ partial class ObjectTemplateBinaryCreateTranslation<T>
     {
         for (int i = 0; i < count; i++)
         {
-            yield return ReadProperty(stream.MetaData, stream.ReadSpan(24));
+            var at = ValuePositionRecorder.Here(stream);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Item(stream, i);
+            var property = ReadProperty(stream.MetaData, stream.ReadSpan(24));
+            if (at >= 0) NoteProperty(at, property);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(stream);
+            yield return property;
         }
+    }
+
+    private static void NoteProperty(long at, AObjectModProperty<T> property)
+    {
+        ValuePositionRecorder.At("FunctionType", at + 4, 1);
+        ValuePositionRecorder.At(nameof(property.Property), at + 8, 2);
+        switch (property)
+        {
+            case ObjectModBoolProperty<T> b:
+                ValuePositionRecorder.At(nameof(b.Value), at + 12, 1);
+                ValuePositionRecorder.At(nameof(b.Value2), at + 16, 1);
+                break;
+            case ObjectModStringProperty<T> s:
+                ValuePositionRecorder.At(nameof(s.Value), at + 12, 4, converted: true);
+                ValuePositionRecorder.At(nameof(s.Unused), at + 16, 4);
+                break;
+            case ObjectModEnumProperty<T> e:
+                ValuePositionRecorder.At(nameof(e.EnumIntValue), at + 12, 4);
+                ValuePositionRecorder.At(nameof(e.Unused), at + 16, 4);
+                break;
+            case ObjectModFormLinkIntProperty<T> fi:
+                ValuePositionRecorder.At(nameof(fi.Record), at + 12, 4);
+                ValuePositionRecorder.At(nameof(fi.Value), at + 16, 4);
+                break;
+            case ObjectModFormLinkFloatProperty<T> ff:
+                ValuePositionRecorder.At(nameof(ff.Record), at + 12, 4);
+                ValuePositionRecorder.At(nameof(ff.Value), at + 16, 4);
+                break;
+            default:
+                ValuePositionRecorder.At("Value", at + 12, 4);
+                ValuePositionRecorder.At("Value2", at + 16, 4);
+                break;
+        }
+        ValuePositionRecorder.At(nameof(property.Step), at + 20, 4);
     }
 
     public static AObjectModProperty<T> ReadProperty(ParsingMeta meta, ReadOnlySpan<byte> data)

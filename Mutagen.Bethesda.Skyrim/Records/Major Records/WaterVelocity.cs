@@ -64,7 +64,9 @@ partial class CellWaterVelocityBinaryCreateTranslation
 {
     public static partial void FillBinaryUnknown2Custom(MutagenFrame frame, ICellWaterVelocity item)
     {
+        var at = ValuePositionRecorder.Here(frame);
         item.Unknown2 = frame.ReadRemainingBytes();
+        ValuePositionRecorder.Value(frame, nameof(item.Unknown2), at);
     }
 }
 

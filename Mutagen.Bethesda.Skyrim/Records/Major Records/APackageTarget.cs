@@ -20,6 +20,7 @@ public partial class APackageTarget
 
     public static APackageTarget CreateFromBinary(MutagenFrame frame)
     {
+        var at = ValuePositionRecorder.Here(frame);
         APackageTarget target = ((APackageTarget.Type)frame.ReadUInt32()) switch
         {
             APackageTarget.Type.SpecificReference => new PackageTargetSpecificReference()
@@ -53,7 +54,37 @@ public partial class APackageTarget
             _ => throw new NotImplementedException(),
         };
         target.CountOrDistance = frame.ReadInt32();
+        if (at >= 0) NotePositions(target, at);
         return target;
+    }
+
+    private static void NotePositions(APackageTarget target, long at)
+    {
+        switch (target)
+        {
+            case PackageTargetSpecificReference r:
+                ValuePositionRecorder.At(nameof(r.Reference), at + 4, 4);
+                break;
+            case PackageTargetObjectID r:
+                ValuePositionRecorder.At(nameof(r.Reference), at + 4, 4);
+                break;
+            case PackageTargetObjectType r:
+                ValuePositionRecorder.At(nameof(r.Type), at + 4, 4);
+                break;
+            case PackageTargetLinkedReference r:
+                ValuePositionRecorder.At(nameof(r.Keyword), at + 4, 4);
+                break;
+            case PackageTargetAlias r:
+                ValuePositionRecorder.At(nameof(r.Alias), at + 4, 4);
+                break;
+            case PackageTargetSelf r:
+                ValuePositionRecorder.At(nameof(r.Data), at + 4, 4);
+                break;
+            case PackageTargetUnknown r:
+                ValuePositionRecorder.At(nameof(r.Data), at + 4, 4);
+                break;
+        }
+        ValuePositionRecorder.At(nameof(target.CountOrDistance), at + 8, 4);
     }
 }
 

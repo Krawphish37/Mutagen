@@ -21,13 +21,27 @@ partial class NavigationMapInfoBinaryCreateTranslation
     {
         if (frame.ReadUInt8() > 0)
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.Island));
             item.Island = IslandData.CreateFromBinary(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
     }
      
     public static partial void FillBinaryParentParseLogicCustom(MutagenFrame frame, INavigationMapInfo item)
     {
+        var at = ValuePositionRecorder.Here(frame);
         item.Parent = GetParent(frame);
+        if (at < 0) return;
+        if (item.Parent is NavigationMapInfoWorldParent)
+        {
+            ValuePositionRecorder.At("Parent.ParentWorldspace", at, 4);
+            ValuePositionRecorder.At("Parent.ParentWorldspaceCoord", at + 4, 4, converted: true);
+        }
+        else
+        {
+            ValuePositionRecorder.At("Parent.Unused", at, 4);
+            ValuePositionRecorder.At("Parent.ParentCell", at + 4, 4);
+        }
     }
 
     public static ANavigationMapInfoParent GetParent<TStream>(TStream frame)

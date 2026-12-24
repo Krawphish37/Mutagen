@@ -1,3 +1,4 @@
+using Mutagen.Bethesda.Plugins.Binary.Translations;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Noggog;
 
@@ -20,10 +21,12 @@ partial class PlacedPrimitiveBinaryCreateTranslation
 {
     public static partial void FillBinaryBoundsCustom(MutagenFrame frame, IPlacedPrimitive item)
     {
+        var at = ValuePositionRecorder.Here(frame);
         item.Bounds = new P3Float(
             frame.ReadFloat() * 2,
             frame.ReadFloat() * 2,
             frame.ReadFloat() * 2);
+        ValuePositionRecorder.Value(frame, nameof(item.Bounds), at, converted: true);
     }
 }
 

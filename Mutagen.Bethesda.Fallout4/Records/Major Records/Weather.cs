@@ -64,12 +64,28 @@ partial class WeatherBinaryCreateTranslation
         return null;
     }
 
+    private static readonly string[] Times =
+    [
+        nameof(IWeatherColor.Sunrise), nameof(IWeatherColor.Day), nameof(IWeatherColor.Sunset), nameof(IWeatherColor.Night),
+        nameof(IWeatherColor.EarlySunrise), nameof(IWeatherColor.LateSunrise), nameof(IWeatherColor.EarlySunset), nameof(IWeatherColor.LateSunset),
+    ];
+
+    private static void NoteTimes(string prefix, long at, uint formVersion)
+    {
+        for (int i = 0; i < (HasFourTimes(formVersion) ? 4 : 8); i++)
+        {
+            ValuePositionRecorder.At($"{prefix}.{Times[i]}", at + 4 * i, 4);
+        }
+    }
+
     public static void FillBinaryCloudAlphas(MutagenFrame frame, CloudLayer[] clouds, uint formVersion)
     {
         frame.ReadSubrecordHeader();
         for (int i = 0; i < NumLayersNew; i++)
         {
             if (frame.Complete) break;
+            var at = ValuePositionRecorder.Here(frame);
+            if (at >= 0) NoteTimes($"Clouds[{i}].Alphas", at, formVersion);
             if (HasFourTimes(formVersion))
             {
                 clouds[i].Alphas = new WeatherAlpha()
@@ -108,6 +124,8 @@ partial class WeatherBinaryCreateTranslation
         for (int i = 0; i < NumLayersNew; i++)
         {
             if (frame.Complete) return;
+            var at = ValuePositionRecorder.Here(frame);
+            if (at >= 0) NoteTimes($"Clouds[{i}].Colors", at, formVersion);
             if (HasFourTimes(formVersion))
             {
                 clouds[i].Colors = new WeatherColor()
@@ -143,7 +161,9 @@ partial class WeatherBinaryCreateTranslation
         frame.ReadSubrecordHeader();
         for (int i = 0; i < NumLayersNew; i++)
         {
+            var at = ValuePositionRecorder.Here(frame);
             clouds[i].YSpeed = ConvertToSpeed(frame.ReadUInt8());
+            if (at >= 0) ValuePositionRecorder.Value(frame, $"Clouds[{i}].YSpeed", at, converted: true);
         }
     }
 
@@ -158,7 +178,9 @@ partial class WeatherBinaryCreateTranslation
         frame.ReadSubrecordHeader();
         for (int i = 0; i < NumLayersNew; i++)
         {
+            var at = ValuePositionRecorder.Here(frame);
             clouds[i].XSpeed = ConvertToSpeed(frame.ReadUInt8());
+            if (at >= 0) ValuePositionRecorder.Value(frame, $"Clouds[{i}].XSpeed", at, converted: true);
         }
     }
 
@@ -170,13 +192,16 @@ partial class WeatherBinaryCreateTranslation
 
     public static void FillBinaryDisabledCloudLayers(MutagenFrame frame, CloudLayer[] clouds)
     {
+        var at = ValuePositionRecorder.Here(frame);
         var subRec = frame.ReadSubrecord();
+        if (at >= 0) at += subRec.HeaderLength;
         var raw = BinaryPrimitives.ReadUInt32LittleEndian(subRec.Content);
         uint index = 1;
         for (int i = 0; i < NumLayersNew; i++)
         {
             // Inverse because we're exposing as enabled
             clouds[i].Enabled = !Enums.HasFlag(raw, index);
+            if (at >= 0) ValuePositionRecorder.At($"Clouds[{i}].Enabled", at, 4, index, converted: true);
             index <<= 1;
         }
     }
@@ -192,7 +217,7 @@ partial class WeatherBinaryCreateTranslation
 
     public static WeatherAmbientColorSet GetBinaryDirectionalAmbientLightingColors(MutagenFrame frame)
     {
-        AmbientColors Parse()
+        AmbientColors Parse(string name)
         {
             // An old weather stores 4 of the 8, and nothing may follow them. Asked of the reader: the frame ends with the
             // first DALC in the full read
@@ -200,20 +225,23 @@ partial class WeatherBinaryCreateTranslation
             {
                 return new AmbientColors();
             }
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, $"DirectionalAmbientLightingColors.{name}");
             frame.ReadSubrecordHeader();
-            return AmbientColors.CreateFromBinary(frame.SpawnWithLength(subMeta.ContentLength, checkFraming: false));
+            var ret = AmbientColors.CreateFromBinary(frame.SpawnWithLength(subMeta.ContentLength, checkFraming: false));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            return ret;
         }
 
         return new WeatherAmbientColorSet()
         {
-            Sunrise = Parse(),
-            Day = Parse(),
-            Sunset = Parse(),
-            Night = Parse(),
-            EarlySunrise = Parse(),
-            LateSunrise = Parse(),
-            EarlySunset = Parse(),
-            LateSunset = Parse(),
+            Sunrise = Parse(nameof(WeatherAmbientColorSet.Sunrise)),
+            Day = Parse(nameof(WeatherAmbientColorSet.Day)),
+            Sunset = Parse(nameof(WeatherAmbientColorSet.Sunset)),
+            Night = Parse(nameof(WeatherAmbientColorSet.Night)),
+            EarlySunrise = Parse(nameof(WeatherAmbientColorSet.EarlySunrise)),
+            LateSunrise = Parse(nameof(WeatherAmbientColorSet.LateSunrise)),
+            EarlySunset = Parse(nameof(WeatherAmbientColorSet.EarlySunset)),
+            LateSunset = Parse(nameof(WeatherAmbientColorSet.LateSunset)),
         };
     }
 

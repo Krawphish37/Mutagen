@@ -90,16 +90,20 @@ partial class RaceBinaryCreateTranslation
 
     public static partial void FillBinaryBipedObjectNamesCustom(MutagenFrame frame, IRaceInternal item, PreviousParse lastParsed)
     {
+        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, nameof(item.BipedObjectNames));
         for (int i = 0; i < NumBipedObjectNames; i++)
         {
+            var at = ValuePositionRecorder.Here(frame);
             if (!frame.Reader.TryReadSubrecord(RecordTypes.NAME, out var subHeader)) break;
             BipedObject type = (BipedObject)i;
             var val = BinaryStringUtility.ProcessWholeToZString(subHeader.Content, frame.MetaData.Encodings.NonTranslated);
             if (!string.IsNullOrEmpty(val))
             {
                 item.BipedObjectNames[type] = val;
+                if (at >= 0) ValuePositionRecorder.At($"[{type}]", at + subHeader.HeaderLength, subHeader.ContentLength);
             }
         }
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
     }
 
     public static partial ParseResult FillBinaryFaceFxPhonemesListingParsingCustom(MutagenFrame frame, IRaceInternal item, PreviousParse lastParsed) => FaceFxPhonemesBinaryCreateTranslation.ParseFaceFxPhonemes(frame, item.FaceFxPhonemes);
@@ -112,14 +116,19 @@ partial class RaceBinaryCreateTranslation
         item.Flags &= ((Race.Flag)0x00000000FFFFFFFF);
 
         // Set upper flags
+        var at = ValuePositionRecorder.Here(frame);
         ulong flags2 = frame.ReadUInt32();
         flags2 <<= 32;
         item.Flags |= ((Race.Flag)flags2);
+        // The upper half of the flags alone
+        ValuePositionRecorder.Value(frame, nameof(item.Flags), at, converted: true);
     }
 
     public static partial void FillBinaryBodyTemplateCustom(MutagenFrame frame, IRaceInternal item, PreviousParse lastParsed)
     {
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.BodyTemplate));
         item.BodyTemplate = BodyTemplateBinaryCreateTranslation.Parse(frame);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
     }
 }
 
@@ -278,7 +287,9 @@ partial class SkillBoostBinaryCreateTranslation
 {
     public static partial void FillBinarySkillCustom(MutagenFrame frame, ISkillBoost item)
     {
+        var at = ValuePositionRecorder.Here(frame);
         item.Skill = BodyPartBinaryCreateTranslation.ReadActorValue(frame.ReadUInt8());
+        ValuePositionRecorder.Value(frame, nameof(item.Skill), at, converted: true);
     }
 }
 

@@ -62,7 +62,7 @@ partial class NavigationMapInfoBinaryCreateTranslation
         {
             // Stored Y then X
             pathingCell.Grid = P2Int16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(frame, swapCoords: true);
-            ValuePositionRecorder.Value(frame, nameof(pathingCell.Grid), at);
+            ValuePositionRecorder.Value(frame, nameof(pathingCell.Grid), at, converted: true);
         }
         if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         at = ValuePositionRecorder.Here(frame);

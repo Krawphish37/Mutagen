@@ -44,6 +44,11 @@ partial class PerkBinaryCreateTranslation
         public SubrecordFrame? EPFT { get; set; }
         public SubrecordFrame? EPFB { get; set; }
         public List<PerkCondition>? Conditions { get; set; }
+        internal long DataAt { get; set; } = -1;
+        internal long Epf2At { get; set; } = -1;
+        internal long Epf3At { get; set; } = -1;
+        internal long EpfdAt { get; set; } = -1;
+        internal long EpfbAt { get; set; } = -1;
     }
 
     private static Payload ReadPayload<TStream>(TStream stream)
@@ -52,29 +57,37 @@ partial class PerkBinaryCreateTranslation
         var ret = new Payload();
         while (stream.TryReadSubrecord(out var subFrame))
         {
+            var contentAt = ValuePositionRecorder.Here(stream);
+            if (contentAt >= 0) contentAt -= subFrame.ContentLength;
             switch (subFrame.RecordTypeInt)
             {
                 case RecordTypeInts.DATA:
                     ret.DATA = subFrame;
+                    ret.DataAt = contentAt;
                     break;
                 case RecordTypeInts.EPF2:
                     ret.EPF2 = subFrame;
+                    ret.Epf2At = contentAt;
                     break;
                 case RecordTypeInts.EPF3:
                     ret.EPF3 = subFrame;
+                    ret.Epf3At = contentAt;
                     break;
                 case RecordTypeInts.EPFD:
                     ret.EPFD = subFrame;
+                    ret.EpfdAt = contentAt;
                     break;
                 case RecordTypeInts.EPFT:
                     ret.EPFT = subFrame;
                     break;
                 case RecordTypeInts.EPFB:
                     ret.EPFB = subFrame;
+                    ret.EpfbAt = contentAt;
                     break;
                 case RecordTypeInts.PRKC:
                 case RecordTypeInts.CTDA:
                     stream.Position -= subFrame.TotalLength;
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(stream, nameof(APerkEffect.Conditions));
                     ret.Conditions = ListBinaryTranslation<PerkCondition>.Instance.Parse(
                         reader: new MutagenFrame(stream),
                         transl: (MutagenFrame r, [MaybeNullWhen(false)] out PerkCondition listSubItem) =>
@@ -83,6 +96,7 @@ partial class PerkBinaryCreateTranslation
                                 frame: r,
                                 item: out listSubItem!);
                         });
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(stream);
                     break;
                 default:
                     stream.Position -= subFrame.TotalLength;
@@ -99,6 +113,8 @@ partial class PerkBinaryCreateTranslation
         var type = (Perk.EffectType)prkeFrame.Content[0];
         var rank = prkeFrame.Content[1];
         var priority = prkeFrame.Content[2];
+        var prkeAt = ValuePositionRecorder.Here(stream);
+        if (prkeAt >= 0) prkeAt -= prkeFrame.ContentLength;
         
         var payload = ReadPayload(stream);
 
@@ -359,20 +375,95 @@ partial class PerkBinaryCreateTranslation
             throw new MalformedDataException($"Encountered an unexpected epft frame.");
         }
         stream.TryReadSubrecord(RecordTypes.PRKF, out var _);
+        if (prkeAt >= 0) NoteEffect(effect, prkeAt, payload);
         return effect;
+    }
+
+    private static void NoteEffect(APerkEffect effect, long prkeAt, Payload payload)
+    {
+        ValuePositionRecorder.At(nameof(effect.Rank), prkeAt + 1, 1);
+        ValuePositionRecorder.At(nameof(effect.Priority), prkeAt + 2, 1);
+        var data = payload.DataAt;
+        var epfd = payload.EpfdAt;
+        var epfdLength = payload.EPFD?.ContentLength ?? 0;
+        if (payload.EPF2 is { } epf2) ValuePositionRecorder.At(nameof(effect.ButtonLabel), payload.Epf2At, epf2.ContentLength);
+        if (payload.EPF3 is { } epf3) ValuePositionRecorder.At(nameof(effect.Flags), payload.Epf3At, epf3.ContentLength);
+        if (payload.EPFB is { } epfb) ValuePositionRecorder.At(nameof(effect.PerkEntryID), payload.EpfbAt, epfb.ContentLength);
+        if (data < 0) return;
+        switch (effect)
+        {
+            case PerkQuestEffect quest:
+                ValuePositionRecorder.At(nameof(quest.Quest), data, 4);
+                ValuePositionRecorder.At(nameof(quest.Stage), data + 4, 2);
+                break;
+            case PerkAbilityEffect ability:
+                ValuePositionRecorder.At(nameof(ability.Ability), data, 4);
+                break;
+            case APerkEntryPointEffect entryPoint:
+                ValuePositionRecorder.At(nameof(entryPoint.EntryPoint), data, 1);
+                ValuePositionRecorder.At(nameof(entryPoint.PerkConditionTabCount), data + 2, 1);
+                switch (entryPoint)
+                {
+                    case PerkEntryPointModifyValue value:
+                        ValuePositionRecorder.At(nameof(value.Modification), data + 1, 1, converted: true);
+                        if (epfdLength >= 4) ValuePositionRecorder.At(nameof(value.Value), epfd, 4);
+                        break;
+                    case PerkEntryPointModifyValues values:
+                        ValuePositionRecorder.At(nameof(values.Modification), data + 1, 1, converted: true);
+                        if (epfdLength < 8) break;
+                        ValuePositionRecorder.At(nameof(values.Value), epfd, 4);
+                        ValuePositionRecorder.At(nameof(values.Value2), epfd + 4, 4);
+                        break;
+                    case PerkEntryPointAddRangeToValue range when epfdLength >= 8:
+                        ValuePositionRecorder.At(nameof(range.From), epfd, 4);
+                        ValuePositionRecorder.At(nameof(range.To), epfd + 4, 4);
+                        break;
+                    case PerkEntryPointModifyActorValue av:
+                        ValuePositionRecorder.At(nameof(av.Modification), data + 1, 1, converted: true);
+                        if (epfdLength < 8) break;
+                        ValuePositionRecorder.At(nameof(av.ActorValue), epfd, 4);
+                        ValuePositionRecorder.At(nameof(av.Value), epfd + 4, 4);
+                        break;
+                    case PerkEntryPointAbsoluteValue absolute:
+                        ValuePositionRecorder.At(nameof(absolute.Negative), data + 1, 1, converted: true);
+                        break;
+                    case PerkEntryPointAddLeveledItem leveled when epfdLength >= 4:
+                        ValuePositionRecorder.At(nameof(leveled.Item), epfd, 4);
+                        break;
+                    case PerkEntryPointAddActivateChoice choice when epfdLength >= 4:
+                        ValuePositionRecorder.At(nameof(choice.Spell), epfd, 4);
+                        break;
+                    case PerkEntryPointSelectSpell spell when epfdLength >= 4:
+                        ValuePositionRecorder.At(nameof(spell.Spell), epfd, 4);
+                        break;
+                    case PerkEntryPointSelectText selectText when epfdLength > 0:
+                        ValuePositionRecorder.At(nameof(selectText.Text), epfd, epfdLength);
+                        break;
+                    case PerkEntryPointSetText setText when epfdLength > 0:
+                        ValuePositionRecorder.At(nameof(setText.Text), epfd, epfdLength);
+                        break;
+                }
+                break;
+        }
     }
     
     public static IEnumerable<APerkEffect> ParseEffects(IMutagenReadStream stream)
     {
+        int index = 0;
         while (stream.TryReadSubrecord(RecordTypes.PRKE, out var prkeFrame))
         {
-            yield return ParseEffect(stream, prkeFrame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.ItemFrom(ValuePositionRecorder.Pos(stream) - prkeFrame.TotalLength, index++);
+            var effect = ParseEffect(stream, prkeFrame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(stream);
+            yield return effect;
         }
     }
 
     public static partial void FillBinaryEffectsCustom(MutagenFrame frame, IPerkInternal item, PreviousParse lastParsed)
     {
+        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, nameof(item.Effects));
         item.Effects.SetTo(ParseEffects(frame.Reader));
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
     }
 }
 

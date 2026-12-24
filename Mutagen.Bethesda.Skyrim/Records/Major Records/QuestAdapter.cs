@@ -9,11 +9,16 @@ partial class QuestAdapterBinaryCreateTranslation
 {
     public static partial void FillBinaryFragmentCountCustom(MutagenFrame frame, IQuestAdapter item)
     {
+        var countAt = ValuePositionRecorder.Here(frame);
         var count = frame.ReadUInt16();
+        var fileNameAt = ValuePositionRecorder.Here(frame);
         item.FileName = StringBinaryTranslation.Instance.Parse(
             frame, 
             parseWhole: true, 
             stringBinaryType: StringBinaryType.PrependLengthUShort);
+        ValuePositionRecorder.Value(frame, nameof(item.FileName), fileNameAt);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, nameof(item.Fragments));
+        if (countAt >= 0) ValuePositionRecorder.CountAt(countAt, 2);
         item.Fragments.SetTo(
             ListBinaryTranslation<QuestScriptFragment>.Instance.Parse(
                 frame,
@@ -23,7 +28,11 @@ partial class QuestAdapterBinaryCreateTranslation
                     listSubItem = QuestScriptFragment.CreateFromBinary(frame);
                     return true;
                 }));
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, nameof(item.Aliases));
+        var aliasCountAt = ValuePositionRecorder.Here(frame);
         var aliasCount = frame.ReadUInt16();
+        if (aliasCountAt >= 0) ValuePositionRecorder.Count(frame, aliasCountAt);
         item.Aliases.SetTo(
             ListBinaryTranslation<QuestFragmentAlias>.Instance.Parse(
                 frame,
@@ -33,6 +42,7 @@ partial class QuestAdapterBinaryCreateTranslation
                     listSubItem = QuestFragmentAlias.CreateFromBinary(frame);
                     return true;
                 }));
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
     }
 
     public static partial void FillBinaryAliasesCustom(MutagenFrame frame, IQuestAdapter item)

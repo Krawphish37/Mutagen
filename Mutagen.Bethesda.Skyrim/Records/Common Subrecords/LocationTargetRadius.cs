@@ -31,7 +31,27 @@ partial class LocationTargetRadiusBinaryCreateTranslation
 {
     public static ALocationTarget GetLocationTarget(MutagenFrame frame)
     {
+        var at = ValuePositionRecorder.Here(frame);
         var type = (LocationTargetRadius.LocationType)frame.ReadInt32();
+        if (at >= 0)
+        {
+            switch (type)
+            {
+                case LocationTargetRadius.LocationType.NearReference:
+                case LocationTargetRadius.LocationType.InCell:
+                case LocationTargetRadius.LocationType.ObjectID:
+                case LocationTargetRadius.LocationType.LinkedReference:
+                    ValuePositionRecorder.At("Target.Link", at + 4, 4);
+                    break;
+                case LocationTargetRadius.LocationType.ObjectType:
+                    ValuePositionRecorder.At("Target.Type", at + 4, 4);
+                    break;
+                default:
+                    ValuePositionRecorder.At("Target.Type", at, 4);
+                    ValuePositionRecorder.At("Target.Data", at + 4, 4);
+                    break;
+            }
+        }
         switch (type)
         {
             case LocationTargetRadius.LocationType.NearReference:

@@ -1,4 +1,5 @@
 using Mutagen.Bethesda.Plugins.Binary.Streams;
+using Mutagen.Bethesda.Plugins.Binary.Translations;
 using System.Buffers.Binary;
 
 namespace Mutagen.Bethesda.Skyrim;
@@ -69,8 +70,10 @@ partial class WeaponDataBinaryCreateTranslation
 
     public static partial void FillBinaryFlagsCustom(MutagenFrame frame, IWeaponData item)
     {
+        var at = ValuePositionRecorder.Here(frame);
         // Read normally
         item.Flags = (WeaponData.Flag)frame.ReadUInt16();
+        ValuePositionRecorder.Value(frame, nameof(item.Flags), at);
     }
 
     public static partial void FillBinaryFlags2Custom(MutagenFrame frame, IWeaponData item)

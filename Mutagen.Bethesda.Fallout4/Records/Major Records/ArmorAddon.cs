@@ -32,8 +32,16 @@ partial class ArmorAddonBinaryCreateTranslation
     public static partial void FillBinaryWeightSliderEnabledCustom(MutagenFrame frame, IArmorAddonInternal item)
     {
         // Bit 0x02 is WeightSliderEnabled; the other bits are kept in WeightSliderUnknown (Fallout4.esm: 03 in 20 ARMA, M10)
+        var at = ValuePositionRecorder.Here(frame);
         var male = frame.ReadUInt8();
         var female = frame.ReadUInt8();
+        if (at >= 0)
+        {
+            ValuePositionRecorder.At("WeightSliderEnabled.Male", at, 1, 2);
+            ValuePositionRecorder.At("WeightSliderUnknown.Male", at, 1, 0xFD);
+            ValuePositionRecorder.At("WeightSliderEnabled.Female", at + 1, 1, 2);
+            ValuePositionRecorder.At("WeightSliderUnknown.Female", at + 1, 1, 0xFD);
+        }
         item.WeightSliderEnabled = new GenderedItem<bool>(IsEnabled(male), IsEnabled(female));
         item.WeightSliderUnknown = new GenderedItem<byte>(OtherBits(male), OtherBits(female));
     }
@@ -42,10 +50,12 @@ partial class ArmorAddonBinaryCreateTranslation
     {
         var genderFrame = frame.ReadSubrecord(RecordTypes.BSMP);
 
+        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, $"{nameof(item.BoneData)}.{(genderFrame.AsInt32() == 0 ? nameof(item.BoneData.Male) : nameof(item.BoneData.Female))}");
         ExtendedList<Bone> list = Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Bone>.Instance.Parse(
             reader: frame.SpawnAll(),
             triggeringRecord: Bone_Registration.TriggerSpecs,
             transl: Bone.TryCreateFromBinary);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         if (genderFrame.AsInt32() == 0)
         {
             item.BoneData.Male = list;

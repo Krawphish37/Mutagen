@@ -34,7 +34,9 @@ partial class SoundDescriptorBinaryCreateTranslation
 
         frame.ReadSubrecordHeader(RecordTypes.BNAM);
         
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.Data));
         item.Data.CopyInFromBinary(frame);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         return null;
     }
 

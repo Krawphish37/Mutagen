@@ -77,6 +77,8 @@ partial class FurnitureBinaryCreateTranslation
         var subFrame = frame.ReadSubrecord();
         // Read flags like normal
         item.Flags = (Furniture.Flag)BinaryPrimitives.ReadUInt16LittleEndian(subFrame.Content);
+        var at = ValuePositionRecorder.Here(frame);
+        if (at >= 0) ValuePositionRecorder.At(nameof(item.Flags), at - subFrame.ContentLength, 2, converted: true);
     }
 
     public static partial ParseResult FillBinaryFlags2Custom(MutagenFrame frame, IFurnitureInternal item, PreviousParse lastParsed)
@@ -93,6 +95,13 @@ partial class FurnitureBinaryCreateTranslation
     {
         var subFrame = stream.ReadSubrecord();
         uint raw = BinaryPrimitives.ReadUInt32LittleEndian(subFrame.Content);
+        var at = ValuePositionRecorder.Here(stream);
+        if (at >= 0)
+        {
+            at -= subFrame.ContentLength;
+            // The upper part of the flags alone; the lower is in FNAM
+            ValuePositionRecorder.At("Flags", at, 4, UpperFlagsMask, converted: true);
+        }
 
         // Clear out upper bytes of existing flags
         var curFlags = (uint)(existingFlag ?? 0);
@@ -112,6 +121,7 @@ partial class FurnitureBinaryCreateTranslation
             if (!has) continue;
             var marker = getter(i);
             marker.Enabled = true;
+            if (at >= 0) ValuePositionRecorder.At($"Markers[{i}].{nameof(marker.Enabled)}", at, 4, 1UL << i);
         }
         return ret;
     }

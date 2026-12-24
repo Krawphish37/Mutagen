@@ -70,7 +70,9 @@ partial class QuestBinaryCreateTranslation
 {
     public static partial void FillBinaryDialogConditionsCustom(MutagenFrame frame, IQuestInternal item, PreviousParse lastParsed)
     {
+        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, nameof(item.DialogConditions));
         ConditionBinaryCreateTranslation.FillConditionsList(item.DialogConditions, frame);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
     }
 
     public static partial ParseResult FillBinaryUnusedConditionsLogicCustom(MutagenFrame frame, IQuestInternal item, PreviousParse lastParsed)
@@ -81,7 +83,9 @@ partial class QuestBinaryCreateTranslation
         {
             throw new ArgumentException("Unexpected NEXT header");
         }
+        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, nameof(item.EventConditions));
         ConditionBinaryCreateTranslation.FillConditionsList(item.EventConditions, frame);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         return null;
     }
 

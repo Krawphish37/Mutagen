@@ -239,22 +239,25 @@ partial class WeatherBinaryCreateTranslation
 
     public static WeatherAmbientColorSet GetBinaryDirectionalAmbientLightingColors(MutagenFrame frame)
     {
-        AmbientColors Parse()
+        AmbientColors Parse(string name)
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, $"{nameof(Weather.DirectionalAmbientLightingColors)}.{name}");
             var subMeta = frame.ReadSubrecordHeader();
             if (subMeta.RecordType != RecordTypes.DALC)
             {
                 throw new ArgumentException();
             }
-            return AmbientColors.CreateFromBinary(frame.SpawnWithLength(subMeta.ContentLength, checkFraming: false));
+            var ret = AmbientColors.CreateFromBinary(frame.SpawnWithLength(subMeta.ContentLength, checkFraming: false));
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+            return ret;
         }
 
         return new WeatherAmbientColorSet()
         {
-            Sunrise = Parse(),
-            Day = Parse(),
-            Sunset = Parse(),
-            Night = Parse(),
+            Sunrise = Parse(nameof(WeatherAmbientColorSet.Sunrise)),
+            Day = Parse(nameof(WeatherAmbientColorSet.Day)),
+            Sunset = Parse(nameof(WeatherAmbientColorSet.Sunset)),
+            Night = Parse(nameof(WeatherAmbientColorSet.Night)),
         };
     }
 

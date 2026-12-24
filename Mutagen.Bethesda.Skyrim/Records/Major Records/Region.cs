@@ -80,13 +80,19 @@ partial class RegionBinaryCreateTranslation
         switch (dataType)
         {
             case RegionData.RegionDataType.Object:
+                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.Objects));
                 item.Objects = RegionObjects.CreateFromBinary(frame.SpawnWithLength(len, checkFraming: false));
+                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                 break;
             case RegionData.RegionDataType.Map:
+                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.Map));
                 item.Map = RegionMap.CreateFromBinary(frame.SpawnWithLength(len, checkFraming: false));
+                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                 break;
             case RegionData.RegionDataType.Grass:
+                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.Grasses));
                 item.Grasses = RegionGrasses.CreateFromBinary(frame.SpawnWithLength(len, checkFraming: false));
+                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                 break;
             case RegionData.RegionDataType.Sound:
                 if (frame.Reader.TryGetSubrecordHeader(out var nextRec, offset: len)
@@ -94,13 +100,19 @@ partial class RegionBinaryCreateTranslation
                 {
                     len += nextRec.TotalLength;
                 }
+                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.Sounds));
                 item.Sounds = RegionSounds.CreateFromBinary(frame.SpawnWithLength(len, checkFraming: false));
+                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                 break;
             case RegionData.RegionDataType.Weather:
+                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.Weather));
                 item.Weather = RegionWeather.CreateFromBinary(frame.SpawnWithLength(len, checkFraming: false));
+                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                 break;
             case RegionData.RegionDataType.Land:
+                if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.Land));
                 item.Land = RegionLand.CreateFromBinary(frame.SpawnWithLength(len, checkFraming: false));
+                if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                 break;
             default:
                 throw new NotImplementedException();

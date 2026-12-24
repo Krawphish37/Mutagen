@@ -50,10 +50,14 @@ partial class RegionDataBinaryCreateTranslation
     {
         frame.ReadSubrecordHeader(RecordTypes.RDAT);
         frame.Position += 4;
+        var at = ValuePositionRecorder.Here(frame);
         item.Flags = EnumBinaryTranslation<RegionData.RegionDataFlag, MutagenFrame, MutagenWriter>.Instance.Parse(
             reader: frame,
             length: 1);
+        ValuePositionRecorder.Value(frame, nameof(item.Flags), at);
+        at = ValuePositionRecorder.Here(frame);
         item.Priority = frame.ReadUInt8();
+        ValuePositionRecorder.Value(frame, nameof(item.Priority), at);
         frame.Position += 2;
         return (int)RegionData_FieldIndex.Priority;
     }

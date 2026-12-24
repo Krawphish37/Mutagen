@@ -52,7 +52,9 @@ partial class MagicEffectBinaryCreateTranslation
 
     public static partial void FillBinaryConditionsCustom(MutagenFrame frame, IMagicEffectInternal item, PreviousParse lastParsed)
     {
+        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, nameof(item.Conditions));
         ConditionBinaryCreateTranslation.FillConditionsList(item.Conditions, frame);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
     }
 
     public static partial void FillBinaryAssociatedItemCustom(MutagenFrame frame, IMagicEffectInternal item)
@@ -66,10 +68,12 @@ partial class MagicEffectBinaryCreateTranslation
         // Jump back and read in association FormKey
         var curPos = frame.Position;
         frame.Position -= 56;
+        var associationAt = ValuePositionRecorder.Here(frame);
         FormKey associatedItemKey = FormKeyBinaryTranslation.Instance.Parse(frame);
         frame.Position = curPos;
 
         // Finish reading archetype
+        var typeAt = ValuePositionRecorder.Here(frame);
         MagicEffectArchetype.TypeEnum archetypeEnum = (MagicEffectArchetype.TypeEnum)frame.ReadInt32();
         AMagicEffectArchetype archetype;
         switch (archetypeEnum)
@@ -175,6 +179,12 @@ partial class MagicEffectBinaryCreateTranslation
                 break;
         }
         archetype.ActorValue = (ActorValue)frame.ReadInt32();
+        if (typeAt >= 0)
+        {
+            ValuePositionRecorder.At("Archetype.ActorValue", typeAt + 4, 4);
+            ValuePositionRecorder.At("Archetype.Type", typeAt, 4);
+            ValuePositionRecorder.At("Archetype.Association", associationAt, 4);
+        }
         return archetype;
     }
 

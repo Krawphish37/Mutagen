@@ -2,6 +2,7 @@ using System.Diagnostics;
 using Noggog;
 using System.Buffers.Binary;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
+using Mutagen.Bethesda.Plugins.Binary.Translations;
 using Mutagen.Bethesda.Translations.Binary;
 
 namespace Mutagen.Bethesda.Skyrim;
@@ -72,11 +73,14 @@ partial class NpcConfigurationBinaryCreateTranslation
     public static partial void FillBinaryFlagsCustom(MutagenFrame frame, INpcConfiguration item)
     {
         // Read normally
+        var at = ValuePositionRecorder.Here(frame);
         item.Flags = (NpcConfiguration.Flag)frame.ReadUInt32();
+        if (at >= 0) ValuePositionRecorder.At(nameof(item.Flags), at, 4, ~(ulong)PcLevelMultFlag & 0xFFFF_FFFF);
     }
 
     public static partial void FillBinaryLevelCustom(MutagenFrame frame, INpcConfiguration item)
     {
+        var at = ValuePositionRecorder.Here(frame);
         if (Enums.HasFlag((uint)item.Flags, PcLevelMultFlag))
         {
             var raw = frame.ReadUInt16();
@@ -86,6 +90,7 @@ partial class NpcConfigurationBinaryCreateTranslation
             {
                 LevelMult = f
             };
+            if (at >= 0) ValuePositionRecorder.At("Level.LevelMult", at, 2, converted: true);
         }
         else
         {
@@ -93,6 +98,7 @@ partial class NpcConfigurationBinaryCreateTranslation
             {
                 Level = frame.ReadInt16()
             };
+            if (at >= 0) ValuePositionRecorder.At("Level.Level", at, 2);
         }
 
         // Clear out PcLevelMult flag, as that information is kept in the field type above

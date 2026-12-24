@@ -1,4 +1,5 @@
 using Mutagen.Bethesda.Plugins.Binary.Streams;
+using Mutagen.Bethesda.Plugins.Binary.Translations;
 
 namespace Mutagen.Bethesda.Skyrim;
 
@@ -36,7 +37,9 @@ partial class BodyPartBinaryCreateTranslation
 
     public static partial void FillBinaryActorValueCustom(MutagenFrame frame, IBodyPart item)
     {
+        var at = ValuePositionRecorder.Here(frame);
         item.ActorValue = ReadActorValue(frame.ReadUInt8());
+        ValuePositionRecorder.Value(frame, nameof(item.ActorValue), at, converted: true);
     }
 }
 

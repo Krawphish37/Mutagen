@@ -9,40 +9,58 @@ partial class AVirtualMachineAdapterBinaryCreateTranslation
 {
     public static IEnumerable<ScriptEntry> ReadEntries(MutagenFrame frame, ushort objectFormat)
     {
+        var countAt = ValuePositionRecorder.Here(frame);
         ushort count = frame.ReadUInt16();
+        if (countAt >= 0) ValuePositionRecorder.Count(frame, countAt);
         for (int i = 0; i < count; i++)
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Item(frame, i);
+            var at = ValuePositionRecorder.Here(frame);
             var scriptName = StringBinaryTranslation.Instance.Parse(
                 frame, stringBinaryType: StringBinaryType.PrependLengthUShort,
                 encoding: frame.MetaData.Encodings.NonTranslated,
                 parseWhole: true);
+            ValuePositionRecorder.Value(frame, nameof(ScriptEntry.Name), at);
+            at = ValuePositionRecorder.Here(frame);
             var scriptFlags = (ScriptEntry.Flag)frame.ReadUInt8();
+            ValuePositionRecorder.Value(frame, nameof(ScriptEntry.Flags), at);
             var entry = new ScriptEntry()
             {
                 Name = scriptName,
                 Flags = scriptFlags,
             };
             FillProperties(frame, objectFormat, entry);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             yield return entry;
         }
     }
 
     public static partial void FillBinaryScriptsCustom(MutagenFrame frame, IAVirtualMachineAdapter item)
     {
+        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, nameof(item.Scripts));
         item.Scripts.AddRange(ReadEntries(frame, item.ObjectFormat));
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
     }
 
     static void FillProperties(MutagenFrame frame, ushort objectFormat, IScriptEntry item)
     {
+        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, nameof(item.Properties));
+        var countAt = ValuePositionRecorder.Here(frame);
         var count = frame.ReadUInt16();
+        if (countAt >= 0) ValuePositionRecorder.Count(frame, countAt);
         for (int i = 0; i < count; i++)
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Item(frame, i);
+            var nameAt = ValuePositionRecorder.Here(frame);
             var name = StringBinaryTranslation.Instance.Parse(
                 frame, stringBinaryType: StringBinaryType.PrependLengthUShort, 
                 encoding: frame.MetaData.Encodings.NonTranslated,
                 parseWhole: true);
+            ValuePositionRecorder.Value(frame, nameof(ScriptProperty.Name), nameAt);
             var type = (ScriptProperty.Type)frame.ReadUInt8();
+            var flagsAt = ValuePositionRecorder.Here(frame);
             var flags = (ScriptProperty.Flag)frame.ReadUInt8();
+            ValuePositionRecorder.Value(frame, nameof(ScriptProperty.Flags), flagsAt);
             ScriptProperty prop = type switch
             {
                 ScriptProperty.Type.None => new ScriptProperty(),
@@ -66,39 +84,54 @@ partial class AVirtualMachineAdapterBinaryCreateTranslation
                     FillObject(frame, obj, objectFormat);
                     break;
                 case ScriptObjectListProperty objList:
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, nameof(objList.Objects));
+                    var objListCountAt = ValuePositionRecorder.Here(frame);
                     var objListCount = frame.ReadUInt32();
+                    if (objListCountAt >= 0) ValuePositionRecorder.Count(frame, objListCountAt);
                     for (int j = 0; j < objListCount; j++)
                     {
                         var subObj = new ScriptObjectProperty();
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.Item(frame, j);
                         FillObject(frame, subObj, objectFormat);
+                        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                         objList.Objects.Add(subObj);
                     }
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     break;
                 default:
                     prop.CopyInFromBinary(frame);
                     break;
             }
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             item.Properties.Add(prop);
         }
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
     }
 
     public static void FillObject(MutagenFrame frame, IScriptObjectProperty obj, ushort objectFormat)
     {
+        var at = ValuePositionRecorder.Here(frame);
         switch (objectFormat)
         {
             case 2:
                 obj.Unused = frame.ReadUInt16();
+                if (at >= 0) ValuePositionRecorder.At(nameof(obj.Unused), at, 2);
                 obj.Alias = frame.ReadInt16();
+                if (at >= 0) ValuePositionRecorder.At(nameof(obj.Alias), at + 2, 2);
                 obj.Object.FormKey = FormLinkBinaryTranslation.Instance.Parse(
                     reader: frame,
                     defaultVal: FormKey.Null);
+                if (at >= 0) ValuePositionRecorder.At(nameof(obj.Object), at + 4, 4);
                 break;
             case 1:
                 obj.Object.FormKey = FormLinkBinaryTranslation.Instance.Parse(
                     reader: frame,
                     defaultVal: FormKey.Null);
+                if (at >= 0) ValuePositionRecorder.At(nameof(obj.Object), at, 4);
                 obj.Alias = frame.ReadInt16();
+                if (at >= 0) ValuePositionRecorder.At(nameof(obj.Alias), at + 4, 2);
                 obj.Unused = frame.ReadUInt16();
+                if (at >= 0) ValuePositionRecorder.At(nameof(obj.Unused), at + 6, 2);
                 break;
             default:
                 throw new NotImplementedException();

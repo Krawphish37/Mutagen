@@ -54,6 +54,12 @@ partial class TerminalBinaryCreateTranslation
     {
         var subFrame = stream.ReadSubrecord();
         uint raw = BinaryPrimitives.ReadUInt32LittleEndian(subFrame.Content);
+        var at = ValuePositionRecorder.Here(stream);
+        if (at >= 0)
+        {
+            at -= subFrame.ContentLength;
+            ValuePositionRecorder.At("Flags", at, 4, UpperFlagsMask);
+        }
         var ret = (Terminal.Flag)(raw & UpperFlagsMask);
 
         // Create marker objects for sit flags
@@ -66,6 +72,7 @@ partial class TerminalBinaryCreateTranslation
             if (!has) continue;
             var marker = getter(i);
             marker.Enabled = true;
+            if (at >= 0) ValuePositionRecorder.At($"MarkerParameters[{i}].{nameof(marker.Enabled)}", at, 4, 1UL << i);
         }
         return ret;
     }
@@ -96,7 +103,9 @@ partial class TerminalBinaryCreateTranslation
         else
         {
             frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+            var at = ValuePositionRecorder.Here(frame);
             item.LoopingSound.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+            ValuePositionRecorder.Value(frame, nameof(item.LoopingSound), at);
         }
     }
 

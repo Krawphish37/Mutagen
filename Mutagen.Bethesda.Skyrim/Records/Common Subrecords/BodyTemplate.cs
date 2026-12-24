@@ -1,5 +1,6 @@
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
+using Mutagen.Bethesda.Plugins.Binary.Translations;
 using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Skyrim.Internals;
@@ -44,24 +45,34 @@ partial class BodyTemplateBinaryCreateTranslation
 
         var item = new BodyTemplate();
         item.ActsLike44 = true;
+        var at = ValuePositionRecorder.Here(frame);
         item.FirstPersonFlags = EnumBinaryTranslation<BipedObjectFlag, IMutagenReadStream, MutagenWriter>.Instance.Parse(
             reader: frame,
             length: 4);
+        ValuePositionRecorder.Value(frame, nameof(item.FirstPersonFlags), at);
         if (len == 8)
         {
+            at = ValuePositionRecorder.Here(frame);
             item.ArmorType = EnumBinaryTranslation<ArmorType, IMutagenReadStream, MutagenWriter>.Instance.Parse(
                 reader: frame,
                 length: 4);
+            ValuePositionRecorder.Value(frame, nameof(item.ArmorType), at);
         }
         else
         {
+            at = ValuePositionRecorder.Here(frame);
             item.Flags = EnumBinaryTranslation<BodyTemplate.Flag, IMutagenReadStream, MutagenWriter>.Instance.Parse(
                 reader: frame,
                 length: 1);
+            ValuePositionRecorder.Value(frame, nameof(item.Flags), at);
+            at = ValuePositionRecorder.Here(frame);
             item.Unknown = frame.ReadBytes(3);   // the three bytes after the flags byte, kept as read
+            ValuePositionRecorder.Value(frame, nameof(item.Unknown), at);
+            at = ValuePositionRecorder.Here(frame);
             item.ArmorType = EnumBinaryTranslation<ArmorType, IMutagenReadStream, MutagenWriter>.Instance.Parse(
                 reader: frame,
                 length: 4);
+            ValuePositionRecorder.Value(frame, nameof(item.ArmorType), at);
         }
         return item;
     }
@@ -76,34 +87,48 @@ partial class BodyTemplateBinaryCreateTranslation
 
         var item = new BodyTemplate();
 
+        var at = ValuePositionRecorder.Here(frame);
         item.FirstPersonFlags = EnumBinaryTranslation<BipedObjectFlag, IMutagenReadStream, MutagenWriter>.Instance.Parse(
             reader: frame,
             length: 4);
+        ValuePositionRecorder.Value(frame, nameof(item.FirstPersonFlags), at);
         if (len == 8)
         {
             if (version < 22)
             {
+                at = ValuePositionRecorder.Here(frame);
                 item.Flags = EnumBinaryTranslation<BodyTemplate.Flag, IMutagenReadStream, MutagenWriter>.Instance.Parse(
                     reader: frame,
                     length: 1);
+                ValuePositionRecorder.Value(frame, nameof(item.Flags), at);
+            at = ValuePositionRecorder.Here(frame);
             item.Unknown = frame.ReadBytes(3);   // the three bytes after the flags byte, kept as read
+            ValuePositionRecorder.Value(frame, nameof(item.Unknown), at);
             }
             else
             {
+                at = ValuePositionRecorder.Here(frame);
                 item.ArmorType = EnumBinaryTranslation<ArmorType, IMutagenReadStream, MutagenWriter>.Instance.Parse(
                     reader: frame,
                     length: 4);
+                ValuePositionRecorder.Value(frame, nameof(item.ArmorType), at);
             }
         }
         else
         {
+            at = ValuePositionRecorder.Here(frame);
             item.Flags = EnumBinaryTranslation<BodyTemplate.Flag, IMutagenReadStream, MutagenWriter>.Instance.Parse(
                 reader: frame,
                 length: 1);
+            ValuePositionRecorder.Value(frame, nameof(item.Flags), at);
+            at = ValuePositionRecorder.Here(frame);
             item.Unknown = frame.ReadBytes(3);   // the three bytes after the flags byte, kept as read
+            ValuePositionRecorder.Value(frame, nameof(item.Unknown), at);
+            at = ValuePositionRecorder.Here(frame);
             item.ArmorType = EnumBinaryTranslation<ArmorType, IMutagenReadStream, MutagenWriter>.Instance.Parse(
                 reader: frame,
                 length: 4);
+            ValuePositionRecorder.Value(frame, nameof(item.ArmorType), at);
         }
         return item;
     }

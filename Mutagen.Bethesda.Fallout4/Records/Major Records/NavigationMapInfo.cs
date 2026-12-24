@@ -21,12 +21,15 @@ partial class NavigationMapInfoBinaryCreateTranslation
     {
         if (frame.ReadUInt8() > 0)
         {
+            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.Island));
             item.Island = IslandData.CreateFromBinary(frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         }
     }
 
     public static partial void FillBinaryParentCustom(MutagenFrame frame, INavigationMapInfo item)
     {
+        var at = ValuePositionRecorder.Here(frame);
         var worldspace = FormLinkBinaryTranslation.Instance.Parse(reader: frame);
         if (worldspace.IsNull)
         {
@@ -34,6 +37,7 @@ partial class NavigationMapInfoBinaryCreateTranslation
             {
                 Cell = FormKeyBinaryTranslation.Instance.Parse(frame).ToLink<ICellGetter>()
             };
+            if (at >= 0) ValuePositionRecorder.At("Parent.Cell", at + 4, 4);
         }
         else
         {
@@ -43,6 +47,11 @@ partial class NavigationMapInfoBinaryCreateTranslation
                 // Stored Y then X: 19,888 entries fit their own location so, none the other way (M102)
                 Coord = P2Int16BinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(frame, swapCoords: true),
             };
+            if (at >= 0)
+            {
+                ValuePositionRecorder.At("Parent.Worldspace", at, 4);
+                ValuePositionRecorder.At("Parent.Coord", at + 4, 4, converted: true);
+            }
         }
     }
 }

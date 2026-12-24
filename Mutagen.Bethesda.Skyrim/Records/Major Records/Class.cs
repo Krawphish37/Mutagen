@@ -1,4 +1,5 @@
 using Mutagen.Bethesda.Plugins.Binary.Streams;
+using Mutagen.Bethesda.Plugins.Binary.Translations;
 
 namespace Mutagen.Bethesda.Skyrim;
 
@@ -12,7 +13,9 @@ partial class ClassBinaryCreateTranslation
 
     public static partial void FillBinaryTeachesCustom(MutagenFrame frame, IClassInternal item)
     {
+        var at = ValuePositionRecorder.Here(frame);
         item.Teaches = ReadTeaches(frame.ReadUInt8());
+        ValuePositionRecorder.Value(frame, nameof(item.Teaches), at, converted: true);
     }
 }
 

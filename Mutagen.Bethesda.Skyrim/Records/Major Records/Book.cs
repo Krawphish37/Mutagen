@@ -63,11 +63,14 @@ partial class BookBinaryCreateTranslation
 
     public static partial void FillBinaryFlagsCustom(MutagenFrame frame, IBookInternal item)
     {
+        var at = ValuePositionRecorder.Here(frame);
         item.Flags = (Book.Flag)frame.ReadUInt8();
+        ValuePositionRecorder.Value(frame, nameof(item.Flags), at);
     }
 
     public static partial void FillBinaryTeachesCustom(MutagenFrame frame, IBookInternal item)
     {
+        var at = ValuePositionRecorder.Here(frame);
         switch (GetTeachingOption((int)item.Flags))
         {
             case TeachesOption.None:
@@ -75,18 +78,21 @@ partial class BookBinaryCreateTranslation
                 {
                     RawContent = frame.ReadUInt32()
                 };
+                ValuePositionRecorder.Value(frame, "Teaches.RawContent", at);
                 break;
             case TeachesOption.Skill:
                 item.Teaches = new BookSkill
                 {
                     Skill = (Skill)frame.ReadInt32()
                 };
+                ValuePositionRecorder.Value(frame, "Teaches.Skill", at);
                 break;
             case TeachesOption.Spell:
                 item.Teaches = new BookSpell()
                 {
                     Spell = new FormLink<ISpellGetter>(FormLinkBinaryTranslation.Instance.Parse(frame))
                 };
+                ValuePositionRecorder.Value(frame, "Teaches.Spell", at);
                 break;
             default:
                 throw new ArgumentOutOfRangeException();

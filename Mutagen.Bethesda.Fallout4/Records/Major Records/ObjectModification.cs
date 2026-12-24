@@ -81,6 +81,7 @@ partial class AObjectModificationBinaryCreateTranslation
         PreviousParse lastParsed)
     {
         frame.ReadSubrecordHeader(RecordTypes.DATA);
+        var countsAt = ValuePositionRecorder.Here(frame);
         var includeCount = frame.ReadInt32();
         var propertyCount = frame.ReadInt32();
         item.Unknown = frame.ReadUInt16();
@@ -88,21 +89,49 @@ partial class AObjectModificationBinaryCreateTranslation
         item.MaxRank = frame.ReadUInt8();
         item.LevelTierScaledOffset = frame.ReadUInt8();
         item.AttachPoint.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+        if (countsAt >= 0)
+        {
+            ValuePositionRecorder.At(nameof(item.Unknown), countsAt + 8, 2);
+            if (item is IUnknownObjectModificationInternal) ValuePositionRecorder.At(nameof(IUnknownObjectModification.ModificationType), countsAt + 10, 4);
+            ValuePositionRecorder.At(nameof(item.MaxRank), countsAt + 14, 1);
+            ValuePositionRecorder.At(nameof(item.LevelTierScaledOffset), countsAt + 15, 1);
+            ValuePositionRecorder.At(nameof(item.AttachPoint), countsAt + 16, 4);
+            ValuePositionRecorder.List(frame, nameof(item.AttachParentSlots));
+            ValuePositionRecorder.CountAt(ValuePositionRecorder.Pos(frame), 4);
+        }
         item.AttachParentSlots.SetTo(
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IKeywordGetter>>.Instance.Parse(
                 reader: frame,
                 amount: frame.ReadInt32(),
                 transl: FormLinkBinaryTranslation.Instance.Parse));
+        if (countsAt >= 0)
+        {
+            ValuePositionRecorder.End(frame);
+            ValuePositionRecorder.List(frame, nameof(item.Items));
+            ValuePositionRecorder.CountAt(ValuePositionRecorder.Pos(frame), 4);
+        }
         item.Items.SetTo(
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ObjectModItem>.Instance.Parse(
                 reader: frame,
                 amount: frame.ReadInt32(),
                 transl: ObjectModItem.TryCreateFromBinary));
+        if (countsAt >= 0)
+        {
+            ValuePositionRecorder.End(frame);
+            ValuePositionRecorder.List(frame, nameof(item.Includes));
+            ValuePositionRecorder.CountAt(countsAt, 4);
+        }
         item.Includes.SetTo(
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<ObjectModInclude>.Instance.Parse(
                 reader: frame,
                 amount: includeCount,
                 transl: ObjectModInclude.TryCreateFromBinary));
+        if (countsAt >= 0)
+        {
+            ValuePositionRecorder.End(frame);
+            ValuePositionRecorder.List(frame, nameof(IArmorModification.Properties));
+            ValuePositionRecorder.CountAt(countsAt + 4, 4);
+        }
         switch (item)
         {
             case IArmorModificationInternal armorMod:
@@ -129,6 +158,7 @@ partial class AObjectModificationBinaryCreateTranslation
             default:
                 throw new NotImplementedException();
         }
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         return (int)AObjectModification_FieldIndex.Model;
     }
 }

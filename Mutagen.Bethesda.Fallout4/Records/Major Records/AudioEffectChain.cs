@@ -29,12 +29,14 @@ partial class AudioEffectChainBinaryCreateTranslation
     
     public static partial void FillBinaryEffectsCustom(MutagenFrame frame, IAudioEffectChainInternal item, PreviousParse lastParsed)
     {
+        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, nameof(item.Effects));
         item.Effects.SetTo( 
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<AAudioEffect>.Instance.Parse(
                 reader: frame.SpawnAll(),
                 triggeringRecord: _recordSpecs.Value,
                 translationParams: null,
                 transl: TryCreateFromBinary));
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
     }
 
     private static bool TryCreateFromBinary(

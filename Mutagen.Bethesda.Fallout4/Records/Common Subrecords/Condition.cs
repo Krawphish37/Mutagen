@@ -1002,6 +1002,7 @@ partial class ConditionBinaryCreateTranslation
     /// <summary>The data of a condition other than GetEventData, whose flags say what some parameters are (M112)</summary>
     internal static FunctionConditionData ReadFunctionData(MutagenFrame frame, Condition.Flag flags)
     {
+        var at = ValuePositionRecorder.Here(frame);
         var stored = frame.GetMemory(12);
         var one = BinaryPrimitives.ReadInt32LittleEndian(stored.Slice(4));
         var two = BinaryPrimitives.ReadInt32LittleEndian(stored.Slice(8));
@@ -1017,14 +1018,27 @@ partial class ConditionBinaryCreateTranslation
             data.ParameterTwoRecord.Clear();
             data.ParameterTwoNumber = two;
         }
+        if (at >= 0)
+        {
+            // Noted here, where it is known which of its fields a parameter went to
+            ValuePositionRecorder.At(IsRecord(paramTypes.First, one) ? nameof(data.ParameterOneRecord) : nameof(data.ParameterOneNumber), at + 4, 4,
+                converted: paramTypes.First == Condition.ParameterType.ActorValue && ActorValueNumbers.HeldBy(frame.MetaData.FormVersion));
+            ValuePositionRecorder.At(IsRecord(paramTypes.Second, two) ? nameof(data.ParameterTwoRecord) : nameof(data.ParameterTwoNumber), at + 8, 4);
+        }
         return data;
+
+        bool IsRecord(Condition.ParameterType type, int value) =>
+            type.GetCategory() == Condition.ParameterCategory.Form && !type.HoldsIndex(flags, (uint)value);
     }
 
     public static partial void FillBinaryFlagsCustom(MutagenFrame frame, ICondition item)
     {
+        var at = ValuePositionRecorder.Here(frame);
         byte b = frame.ReadUInt8();
         item.Flags = GetFlag(b);
         item.CompareOperator = GetCompareOperator(b);
+        ValuePositionRecorder.Value(frame, nameof(item.Flags), at, (ulong)(FlagMask & ~Condition.UseGlobal));
+        ValuePositionRecorder.Value(frame, nameof(item.CompareOperator), at, CompareMask);
     }
 
     public static void CustomStringImports(MutagenFrame frame, IConditionData item)
@@ -1032,13 +1046,16 @@ partial class ConditionBinaryCreateTranslation
         if (!(item is IFunctionConditionData funcData)) return;
         while (frame.Reader.TryGetSubrecord(out var subMeta))
         {
+            var at = ValuePositionRecorder.Here(frame);
             switch (subMeta.RecordType.TypeInt)
             {
                 case RecordTypeInts.CIS1:
                     funcData.ParameterOneString = BinaryStringUtility.ProcessWholeToZString(subMeta.Content, frame.MetaData.Encodings.NonTranslated);
+                    if (at >= 0) ValuePositionRecorder.At("Data.ParameterOneString", at + subMeta.HeaderLength, subMeta.ContentLength);
                     break;
                 case RecordTypeInts.CIS2:
                     funcData.ParameterTwoString = BinaryStringUtility.ProcessWholeToZString(subMeta.Content, frame.MetaData.Encodings.NonTranslated);
+                    if (at >= 0) ValuePositionRecorder.At("Data.ParameterTwoString", at + subMeta.HeaderLength, subMeta.ContentLength);
                     break;
                 default:
                     return;
@@ -1222,6 +1239,7 @@ partial class ConditionGlobalBinaryCreateTranslation
 {
     public static partial void FillBinaryDataCustom(MutagenFrame frame, IConditionGlobal item)
     {
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.Data));
         var functionIndex = frame.GetUInt16();
         if (functionIndex == ConditionBinaryCreateTranslation.EventFunctionIndex)
         {
@@ -1231,6 +1249,7 @@ partial class ConditionGlobalBinaryCreateTranslation
         {
             item.Data = ConditionBinaryCreateTranslation.ReadFunctionData(frame, item.Flags);
         }
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
     }
 
     public static partial void CustomBinaryEndImport(MutagenFrame frame, IConditionGlobal obj)
@@ -1256,6 +1275,7 @@ partial class ConditionFloatBinaryCreateTranslation
 {
     public static partial void FillBinaryDataCustom(MutagenFrame frame, IConditionFloat item)
     {
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.Data));
         var functionIndex = frame.GetUInt16();
         if (functionIndex == ConditionBinaryCreateTranslation.EventFunctionIndex)
         {
@@ -1265,6 +1285,7 @@ partial class ConditionFloatBinaryCreateTranslation
         {
             item.Data = ConditionBinaryCreateTranslation.ReadFunctionData(frame, item.Flags);
         }
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
     }
 
     public static partial void CustomBinaryEndImport(MutagenFrame frame, IConditionFloat obj)
@@ -1326,18 +1347,25 @@ partial class GetEventDataBinaryCreateTranslation
 {
     public static void FillEndingParams(MutagenFrame frame, IConditionData item)
     {
+        var at = ValuePositionRecorder.Here(frame);
         item.RunOnType = EnumBinaryTranslation<Condition.RunOnType, MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(4));
+        ValuePositionRecorder.Value(frame, nameof(item.RunOnType), at);
+        at = ValuePositionRecorder.Here(frame);
         item.Reference.SetTo(
             FormLinkBinaryTranslation.Instance.Parse(
                 reader: frame,
                 defaultVal: FormKey.Null));
+        ValuePositionRecorder.Value(frame, nameof(item.Reference), at);
         // Parameter #3 is a keyword when Run On is Linked Reference (Fallout4.esm: 347046, 054BA6, on 172 dialogue
         // conditions), and a plain number otherwise; Unknown3 keeps the number either way, and 0 and -1 mean no keyword
+        at = ValuePositionRecorder.Here(frame);
         var param3 = frame.ReadSpan(4);
         item.Unknown3 = BinaryPrimitives.ReadInt32LittleEndian(param3);
+        ValuePositionRecorder.Value(frame, nameof(item.Unknown3), at);
         if (item.RunOnType == Condition.RunOnType.LinkedReference && item.Unknown3 != 0 && item.Unknown3 != -1)
         {
             item.LinkedReferenceKeyword.SetTo(FormKeyBinaryTranslation.Instance.Parse(param3, frame.MetaData.MasterReferences));
+            ValuePositionRecorder.Value(frame, nameof(item.LinkedReferenceKeyword), at);
         }
     }
 

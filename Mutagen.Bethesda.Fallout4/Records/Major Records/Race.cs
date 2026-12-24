@@ -142,7 +142,9 @@ partial class RaceBinaryCreateTranslation
 
     public static partial void FillBinaryBipedObjectsCustom(MutagenFrame frame, IRaceInternal item, PreviousParse lastParsed)
     {
+        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, nameof(item.BipedObjects));
         FillBinaryBipedObjectsDictionary(frame, item.FormVersion, item.BipedObjects);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
     }
 
     public static void FillBinaryBipedObjectsDictionary(IMutagenReadStream frame,
@@ -153,6 +155,7 @@ partial class RaceBinaryCreateTranslation
         {
             var data = new BipedObjectData();
             dict[(BipedObject)i] = data;
+            var at = ValuePositionRecorder.Here(frame);
             var subFrame = frame.ReadSubrecord();
             if (subFrame.RecordType != RecordTypes.NAME)
             {
@@ -160,11 +163,15 @@ partial class RaceBinaryCreateTranslation
             }
 
             data.Name = subFrame.AsString(frame.MetaData.Encodings.NonTranslated);
+            if (at >= 0) ValuePositionRecorder.At($"[{(BipedObject)i}].Name", at + subFrame.HeaderLength, subFrame.ContentLength);
         }
 
         var content = frame.ReadSubrecord(RecordTypes.RBPC).Content;
+        var rbpcAt = ValuePositionRecorder.Here(frame);
+        if (rbpcAt >= 0) rbpcAt -= content.Length;
         for (int i = 0; i < NumBipedObjectNames; i++)
         {
+            if (rbpcAt >= 0) ValuePositionRecorder.At($"[{(BipedObject)i}].Conditions", rbpcAt + 4 * i, 4, converted: formVersion < 78);
             FormLink<IActorValueInformationGetter> link;
             if (formVersion < 78)
             {
@@ -186,21 +193,25 @@ partial class RaceBinaryCreateTranslation
 
     public static partial void FillBinaryMorphValuesCustom(MutagenFrame frame, IRaceInternal item, PreviousParse lastParsed)
     {
+        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, nameof(item.MorphValues));
         item.MorphValues.SetTo(
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<MorphValue>.Instance.Parse(
                 reader: frame.SpawnAll(),
                 triggeringRecord: MorphValue_Registration.TriggerSpecs,
                 transl: MorphValue.TryCreateFromBinary));
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
     }
 
     public static partial ParseResult FillBinaryBoneDataParseCustom(MutagenFrame frame, IRaceInternal item, PreviousParse lastParsed)
     {
         var genderFrame = frame.ReadSubrecord(RecordTypes.BSMP);
                 
+        if (ValuePositionRecorder.On) ValuePositionRecorder.List(frame, $"{nameof(item.BoneData)}.{(genderFrame.AsInt32() == 0 ? nameof(item.BoneData.Male) : nameof(item.BoneData.Female))}");
         ExtendedList<Bone> list = Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<Bone>.Instance.Parse(
             reader: frame.SpawnAll(),
             triggeringRecord: Bone_Registration.TriggerSpecs,
             transl: Bone.TryCreateFromBinary);
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
         if (genderFrame.AsInt32() == 0)
         {
             item.BoneData.Male = list;
@@ -214,9 +225,11 @@ partial class RaceBinaryCreateTranslation
 
     public static partial void FillBinaryFlagsCustom(MutagenFrame frame, IRaceInternal item)
     {
+        var at = ValuePositionRecorder.Here(frame);
         item.Flags = EnumBinaryTranslation<Race.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
             reader: frame,
             length: 4);
+        ValuePositionRecorder.Value(frame, nameof(item.Flags), at);
     }
 
     public static partial void FillBinaryFlags2Custom(MutagenFrame frame, IRaceInternal item)
@@ -225,9 +238,12 @@ partial class RaceBinaryCreateTranslation
         item.Flags &= ((Race.Flag)0x00000000FFFFFFFF);
 
         // Set upper flags
+        var at = ValuePositionRecorder.Here(frame);
         ulong flags2 = frame.ReadUInt32();
         flags2 <<= 32;
         item.Flags |= ((Race.Flag)flags2);
+        // The upper half of the flags alone
+        ValuePositionRecorder.Value(frame, nameof(item.Flags), at, converted: true);
     }
 }
 
