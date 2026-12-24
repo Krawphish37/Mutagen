@@ -340,13 +340,13 @@
   <Object name="PlacedObjectXCZRXCZA" objType="Subrecord" >
     <Fields>
       <FormLink name="XCZR" recordType="XCZR" unknown="true" refName="PlacedObject" nullable="False" />
-      <ByteArray name="XCZA" recordType="XCZA" unknown="true" />
+      <ByteArray name="XCZA" recordType="XCZA" unknown="true" binary="Custom" binaryOverlay="Normal" />
     </Fields>
   </Object>
   <Object name="PlacedObjectCurrentZoneCell" objType="Subrecord" >
     <Fields>
       <FormLink name="CurrentZoneCell" refName="Cell" recordType="XCZC" />
-      <ByteArray name="XCZA" recordType="XCZA" unknown="true" />
+      <ByteArray name="XCZA" recordType="XCZA" unknown="true" binary="Custom" binaryOverlay="Normal" />
     </Fields>
   </Object>
 </Loqui>

@@ -215,3 +215,70 @@ partial class PlacedObjectBinaryOverlay
         NumTraversalFluffBytes = fluffBytes;
     }
 }
+
+partial class PlacedObjectXCZRXCZABinaryCreateTranslation
+{
+    public static partial void FillBinaryXCZACustom(MutagenFrame frame, IPlacedObjectXCZRXCZA item, PreviousParse lastParsed)
+    {
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.XCZA));
+        item.XCZA = frame.ReadSubrecord().Content.ToArray();
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+    }
+}
+
+partial class PlacedObjectXCZRXCZABinaryWriteTranslation
+{
+    /// <summary>
+    /// The 4 bytes behind the reference and the cell of a water current: all installed ones have them, all 0. Fallout 4's code
+    /// steps over whatever stands there, so without them the object would lose its DATA
+    /// </summary>
+    public static partial void WriteBinaryXCZACustom(MutagenWriter writer, IPlacedObjectXCZRXCZAGetter item)
+    {
+        var bytes = item.XCZA;
+        using (HeaderExport.Subrecord(writer, RecordTypes.XCZA))
+        {
+            if (bytes == null)
+            {
+                writer.WriteZeros(4);
+            }
+            else
+            {
+                writer.Write(bytes.Value);
+            }
+        }
+    }
+}
+
+partial class PlacedObjectCurrentZoneCellBinaryCreateTranslation
+{
+    public static partial void FillBinaryXCZACustom(MutagenFrame frame, IPlacedObjectCurrentZoneCell item, PreviousParse lastParsed)
+    {
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.XCZA));
+        item.XCZA = frame.ReadSubrecord().Content.ToArray();
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+    }
+}
+
+partial class PlacedObjectCurrentZoneCellBinaryWriteTranslation
+{
+    /// <summary>
+    /// The 4 bytes behind the reference and the cell of a water current: all installed ones have them, all 0. Fallout 4's code
+    /// steps over whatever stands there, so without them the object would lose its DATA
+    /// </summary>
+    public static partial void WriteBinaryXCZACustom(MutagenWriter writer, IPlacedObjectCurrentZoneCellGetter item)
+    {
+        var bytes = item.XCZA;
+        if (bytes == null && item.CurrentZoneCell.FormKeyNullable == null) return;
+        using (HeaderExport.Subrecord(writer, RecordTypes.XCZA))
+        {
+            if (bytes == null)
+            {
+                writer.WriteZeros(4);
+            }
+            else
+            {
+                writer.Write(bytes.Value);
+            }
+        }
+    }
+}

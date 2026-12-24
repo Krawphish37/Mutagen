@@ -90,7 +90,7 @@
         <Interface>IPlaced</Interface>
       </FormLink>
       <FormLink name="CurrentZoneCell" refName="Cell" recordType="XCZC" />
-      <ByteArray name="XCZA" recordType="XCZA" />
+      <ByteArray name="XCZA" recordType="XCZA" binary="Custom" binaryOverlay="Normal" />
       <Float name="Scale" recordType="XSCL" />
       <List name="DistantLodData" recordType="XLOD">
         <Float />

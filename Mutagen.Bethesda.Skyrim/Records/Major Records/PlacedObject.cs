@@ -195,6 +195,13 @@ public partial class PlacedObject
 
 partial class PlacedObjectBinaryCreateTranslation
 {
+    public static partial void FillBinaryXCZACustom(MutagenFrame frame, IPlacedObjectInternal item, PreviousParse lastParsed)
+    {
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, nameof(item.XCZA));
+        item.XCZA = frame.ReadSubrecord().Content.ToArray();
+        if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
+    }
+
     public const byte HasImageSpaceFlag = 0x40;
     public const byte HasLightingTemplateFlag = 0x80;
 
@@ -231,6 +238,27 @@ partial class PlacedObjectBinaryCreateTranslation
 
 partial class PlacedObjectBinaryWriteTranslation
 {
+    /// <summary>
+    /// The 4 bytes behind the reference and the cell of a water current: all installed ones have them, all 0. Fallout 4's code
+    /// steps over whatever stands there, so without them the object would lose its DATA
+    /// </summary>
+    public static partial void WriteBinaryXCZACustom(MutagenWriter writer, IPlacedObjectGetter item)
+    {
+        var bytes = item.XCZA;
+        if (bytes == null && item.XCZR.FormKeyNullable == null && item.XCZC.FormKeyNullable == null) return;
+        using (HeaderExport.Subrecord(writer, RecordTypes.XCZA))
+        {
+            if (bytes == null)
+            {
+                writer.WriteZeros(4);
+            }
+            else
+            {
+                writer.Write(bytes.Value);
+            }
+        }
+    }
+
     public static partial void WriteBinaryBoundDataCustom(MutagenWriter writer, IPlacedObjectGetter item)
     {
         var lightingTemplate = item.LightingTemplate;
