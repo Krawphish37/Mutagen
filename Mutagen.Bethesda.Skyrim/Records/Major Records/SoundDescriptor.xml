@@ -10,7 +10,7 @@
       </List>
       <FormLink name="OutputModel" recordType="ONAM" refName="SoundOutputModel" />
       <!-- The older form of LoopAndRumble (see SoundDescriptor.cs): its bits without a name. Not null says that the
-           sound holds that form -->
+           sound holds that form. Without effect on a sound above form version 34, which is written with LNAM -->
       <UInt32 name="Unknown" recordType="FNAM" binary="Custom" />
       <RefList name="Conditions" refName="Condition" />
       <RefDirect name="LoopAndRumble" refName="SoundLoopAndRumble" binary="Custom" />

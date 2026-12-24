@@ -31,15 +31,18 @@ public partial class SoundDescriptor
 /// in LNAM's first byte (1, 2 or 4), 0x10 is the loop: it stands on 6 sounds, all 6 loops by name and file (0004D2A4
 /// NPCCowBreatheLPSD, NPC_Cow_Breathe_LP.wav), and none of the other 57 has LP in its name.
 ///
-/// Both readers give these bits as LoopAndRumble. Form version 34 has sounds of both forms (30 and 13), so the version
-/// can't say which one a sound is written in: FNAM's other bits do, SoundDescriptor.Unknown, which only the older form
-/// has (0 on all 63).
+/// Both readers give these bits as LoopAndRumble. Form version 34 has sounds of both forms (30 and 13), so up to there
+/// the version can't say which one a sound is written in: FNAM's other bits do, SoundDescriptor.Unknown, which only the
+/// older form has (0 on all 63). All later sounds hold LNAM and are written with it.
 /// </summary>
 internal static class OlderSoundLoop
 {
     internal const int Length = 4;
     internal const uint Kind = 0x07;
     internal const uint Loops = 0x10;
+
+    /// <summary>The last form version whose sounds hold FNAM</summary>
+    internal static bool IsOlder(ushort formVersion) => formVersion <= 34;
 
     internal static SoundLoopAndRumble Read(uint switches) => new()
     {
@@ -55,7 +58,7 @@ internal static class OlderSoundLoop
     /// </summary>
     internal static uint? ToWrite(ISoundDescriptorGetter item)
     {
-        if (item.Unknown is not { } unknown) return null;
+        if (item.Unknown is not { } unknown || !IsOlder(item.FormVersion)) return null;
         if (item.LoopAndRumble is not { } loop) return unknown;
         if (loop.Unknown > Kind || loop.Unknown2 != 0 || loop.RumbleValues != 0) return null;
         return loop.Loop switch
@@ -69,10 +72,12 @@ internal static class OlderSoundLoop
 
 partial class SoundDescriptorBinaryCreateTranslation
 {
-    // No installed sound holds an FNAM of another length, or FNAM and LNAM together: what isn't read is kept as it is
+    // No installed sound holds an FNAM of another length or in a later form version, or FNAM and LNAM together: what isn't
+    // read is kept as it is
     public static partial void FillBinaryUnknownCustom(MutagenFrame frame, ISoundDescriptorInternal item, PreviousParse lastParsed)
     {
-        if ((item.LoopAndRumble != null || frame.GetSubrecordHeader().ContentLength != OlderSoundLoop.Length)
+        if ((item.LoopAndRumble != null || !OlderSoundLoop.IsOlder(item.FormVersion)
+                || frame.GetSubrecordHeader().ContentLength != OlderSoundLoop.Length)
             && MajorRecordUnknownSubrecords.KeepRepeat(item, frame))
         {
             return;
@@ -127,7 +132,7 @@ partial class SoundDescriptorBinaryOverlay
 
     partial void UnknownCustomParse(OverlayStream stream, int finalPos, int offset)
     {
-        if (_loopLocation != null || _olderLoopLocation != null
+        if (_loopLocation != null || _olderLoopLocation != null || !OlderSoundLoop.IsOlder(FormVersion)
             || stream.GetSubrecordHeader().ContentLength != OlderSoundLoop.Length)
         {
             KeepUnknownSubrecord(stream, offset);

@@ -26,7 +26,8 @@
     <Fields>
       <Enum name="Flags" enumName="DialogResponses.Flag" byteLength="2" />
       <Float name="ResetHours" integerType="UShort" divisor="65535" multiplier="24" />
-      <!-- The first 2 bytes of the older form (DATA): not null says that the line holds that form -->
+      <!-- The first 2 bytes of the older form (DATA): not null says that the line holds that form. Without effect on a line
+           above form version 31, which is written with ENAM -->
       <UInt16 name="Unknown" nullable="True" binary="NoGeneration" />
     </Fields>
   </Object>
