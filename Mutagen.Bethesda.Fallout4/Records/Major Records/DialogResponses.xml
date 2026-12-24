@@ -14,7 +14,10 @@
       <String name="Prompt" recordType="RNAM" translated="Normal" />
       <FormLink name="Speaker" recordType="ANAM" refName="Npc" />
       <FormLink name="StartScene" recordType="TSCE" refName="Scene" />
-      <ByteArray name="INTV" recordType="INTV" />
+      <!-- The place of the phase, counted from 0, at which StartScene begins. StartScenePhase is only that phase's name: the two
+           agree on 10,635 of the 10,636 installed lines that have both (01A9B6:Fallout4.esm). By the game's code the number alone
+           counts, and a line without it starts the scene at its first phase -->
+      <UInt32 name="StartScenePhaseIndex" recordType="INTV" />
       <Int32 name="ForcedAlias" recordType="ALFA" />
       <FormLink name="AudioOutputOverride" recordType="ONAM" refName="SoundOutputModel" />
       <UInt32 name="GreetDistance" recordType="GREE" />
