@@ -83,6 +83,53 @@ public class CellTests
     }
 
     [Fact]
+    public void Compacted_ObjectWithANewFormIDLeavesTheVisibilityList()
+    {
+        var mod = new Fallout4Mod(Low, Release);
+        var some = Interior(new FormKey(Low, 0x812));
+        var all = Interior(new FormKey(Low, 0x813));
+        var stays = new PlacedObject(new FormKey(Low, 0x814), Release);
+        var goes = new PlacedObject(new FormKey(Low, 0x12345), Release);
+        var goesToo = new PlacedObject(new FormKey(Low, 0x12346), Release);
+        some.Temporary.Add(stays);
+        some.Temporary.Add(goes);
+        some.PreVisReferences = [stays.ToLink<IPlacedThingGetter>(), goes.ToLink<IPlacedThingGetter>()];
+        all.Temporary.Add(goesToo);
+        all.PreVisReferences = [goesToo.ToLink<IPlacedThingGetter>()];
+        foreach (var cell in new[] { some, all })
+        {
+            cell.PreVisFilesTimestamp = 3;
+            cell.InPreVisFileOf.SetTo(some);
+            mod.Cells.AddInteriorCell(cell);
+        }
+        ModCompaction.CompactToSmallMaster(mod);
+        goes.FormKey.ID.ShouldNotBe(0x12345u);
+        // The file names the objects by their FormIDs: it knows the one that kept its own
+        some.PreVisReferences!.Select(x => x.FormKey).ShouldBe([stays.FormKey]);
+        all.PreVisReferences.ShouldBeNull();
+        // The cells keep the file itself
+        foreach (var cell in new[] { some, all })
+        {
+            cell.PreVisFilesTimestamp.ShouldBe((ushort)3);
+            cell.InPreVisFileOf.FormKey.ShouldBe(some.FormKey);
+        }
+    }
+
+    [Fact]
+    public void InPreVisFileOf_IsNotedAsWorkedOutFromItsBytes()
+    {
+        var mod = new Fallout4Mod(Low, Release);
+        var cell = Interior(new FormKey(Low, 0x812));
+        cell.InPreVisFileOf.SetTo(cell);
+        mod.Cells.AddInteriorCell(cell);
+        using var folder = TempFolder.Factory();
+        var path = new ModPath(Low, Path.Combine(folder.Dir, Low.FileName));
+        mod.WriteToBinary(path);
+        using var overlay = Fallout4Mod.CreateFromBinaryOverlay(path, Release);
+        overlay.EnumerateMajorRecords<ICellGetter>().Single().GetValuePositions()["InPreVisFileOf"].ShouldContain(x => x.Length == 4 && x.Converted);
+    }
+
+    [Fact]
     public void HeightMap_StandsColumnByColumn()
     {
         var mod = new Fallout4Mod(Low, Release);
