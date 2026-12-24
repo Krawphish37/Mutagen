@@ -91,8 +91,9 @@ public class ThrowIfLowerRangeDisallowed : ALowerRangeDisallowedHandlerOption
 /// <summary>
 /// A class representing how to handle when lower formID ranges are used in a non-allowed way. <br />
 /// Typically this occurs when the lower ranges are used without any masters present. <br />
-/// If this occurs with this option, the base mod (first on the load order) will be added as a placeholder.
-/// If no load order exists, then an exception will be thrown
+/// If this occurs with this option, the base mod (first on the load order) will be added as a placeholder. <br />
+/// Without a load order the game's own master is used, if the mod's header lists it or WithExtraIncludedMasters names it
+/// (Skyrim SE, Fallout 4, Starfield, Fallout 3, New Vegas). Otherwise an exception is thrown
 /// </summary>
 public class AddPlaceholderMasterIfLowerRangeDisallowed : ALowerRangeDisallowedHandlerOption
 {

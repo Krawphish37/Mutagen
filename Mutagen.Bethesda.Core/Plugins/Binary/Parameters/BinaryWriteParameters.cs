@@ -112,7 +112,7 @@ public sealed record BinaryWriteParameters
     /// <summary>
     /// A class representing how to handle when lower formID ranges are used in a non-allowed way. <br />
     /// Typically this occurs when the lower ranges are used without any masters present.
-    /// By default
+    /// By default a master is added as a placeholder, see <see cref="AddPlaceholderMasterIfLowerRangeDisallowed"/>
     /// </summary>
     public ALowerRangeDisallowedHandlerOption LowerRangeDisallowedHandler { get; init; } = new AddPlaceholderMasterIfLowerRangeDisallowed();
 
