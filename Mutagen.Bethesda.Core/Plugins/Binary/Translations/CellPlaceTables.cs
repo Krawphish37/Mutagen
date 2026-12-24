@@ -1,4 +1,5 @@
 using System.Buffers.Binary;
+using System.IO.Compression;
 using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Parameters;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
@@ -35,7 +36,7 @@ internal static class CellPlaceTables
     /// Fills the tables that a finished worldspace record holds. Without exterior cells they are all zeros, as long as
     /// they were. If there are some and the tables can't tell their places, the record is given without them (the game
     /// then looks through the groups): when a table's length isn't that of the grid, two cells have one place in it, or a
-    /// cell has none or one outside it.
+    /// cell has none or one outside it, or the record is compressed.
     /// </summary>
     /// <param name="world">The record alone</param>
     /// <param name="children">
@@ -56,9 +57,12 @@ internal static class CellPlaceTables
         world.Position = 0;
         world.ReadExactly(record);
         var frame = constants.MajorRecord(record);
-        // Its length would change with every number put in, and the places with it. No installed plugin has a compressed
-        // worldspace (1,473 of them), so its tables stay as they are
-        if (frame.IsCompressed) return world;
+        var isCompressed = frame.IsCompressed;
+        if (isCompressed)
+        {
+            record = frame.Decompress(out _).HeaderAndContentData.ToArray();
+            frame = constants.MajorRecord(record);
+        }
 
         var tables = new List<SubrecordPinFrame>();
         P2Double? min = null;
@@ -83,9 +87,30 @@ internal static class CellPlaceTables
         if (tables.Count == 0) return world;
 
         var cells = Cells(record.Length, children, constants).ToArray();
-        return cells.Length == 0 || TryFill(record, tables, cells, min, max)
+        // A compressed record's length changes with every number put in, and the places with it, so with cells it is given without
+        // the tables. No installed plugin has a compressed worldspace (1,473 of them)
+        var ret = cells.Length == 0 || (!isCompressed && TryFill(record, tables, cells, min, max))
             ? new MemoryStream(record)
             : Without(record, tables);
+        return isCompressed ? Compress(ret, constants) : ret;
+    }
+
+    // The header as it is, but for the length; then the length of the content and the content compressed
+    private static Stream Compress(MemoryStream record, GameConstants constants)
+    {
+        var headerLength = constants.MajorConstants.HeaderLength;
+        var bytes = record.ToArray();
+        var ret = new MemoryStream();
+        ret.Write(bytes, 0, headerLength);
+        Span<byte> number = stackalloc byte[4];
+        BinaryPrimitives.WriteUInt32LittleEndian(number, (uint)(bytes.Length - headerLength));
+        ret.Write(number);
+        using (var zlib = new ZLibStream(ret, CompressionMode.Compress, leaveOpen: true))
+        {
+            zlib.Write(bytes, headerLength, bytes.Length - headerLength);
+        }
+        BinaryPrimitives.WriteUInt32LittleEndian(ret.GetBuffer().AsSpan(4), (uint)(ret.Length - headerLength));
+        return ret;
     }
 
     /// <summary>
@@ -184,7 +209,7 @@ internal static class CellPlaceTables
         return true;
     }
 
-    private static Stream Without(byte[] record, List<SubrecordPinFrame> tables)
+    private static MemoryStream Without(byte[] record, List<SubrecordPinFrame> tables)
     {
         var ret = new MemoryStream(record.Length);
         var from = 0;
