@@ -560,7 +560,7 @@ partial class PerkRankBinaryWriteTranslation
                             _ => throw new NotImplementedException()
                         }));
                         // As it is, a 0 too: 8 of the 4,062 installed effects hold one (27BAFD and 2C59DD in
-                        // StarWarsGenesisOverridePatch.esm), so it can't be taken for one that nobody set
+                        // StarWarsGenesisOverridePatch.esm)
                         writer.Write(entryPt.PerkConditionTabCount);
                         break;
                     default:

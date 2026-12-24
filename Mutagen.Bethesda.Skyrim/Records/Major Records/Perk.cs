@@ -509,8 +509,7 @@ partial class PerkBinaryWriteTranslation
                             PerkEntryPointSetText ltext => APerkEntryPointEffect.FunctionType.SetText,
                             _ => throw new NotImplementedException()
                         }));
-                        // 0 is taken for one that nobody set: none of the 865 installed effects of Skyrim has it
-                        writer.Write(entryPt.PerkConditionTabCount != 0 ? entryPt.PerkConditionTabCount : APerkEntryPointEffect.TabCountOf(entryPt.EntryPoint));
+                        writer.Write(entryPt.PerkConditionTabCount);
                         break;
                     default:
                         throw new NotImplementedException();

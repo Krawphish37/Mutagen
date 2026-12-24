@@ -202,32 +202,48 @@ public class NewRecordValueTests
             Modification = FO4.PerkEntryPointModifyValue.ModificationType.Multiply,
             Value = 2,
         };
+        effect.PerkConditionTabCount.ShouldBe((byte)3);
         mod.Perks.AddNew().Effects.Add(effect);
         var entryPoint = (byte)effect.EntryPoint;
         var function = (byte)FO4.APerkEntryPointEffect.FunctionType.MultiplyValue;
         Count(mod, "DATA", entryPoint, function, 3).ShouldBe(1);
         effect.PerkConditionTabCount = 2;
         Count(mod, "DATA", entryPoint, function, 2).ShouldBe(1);
+        FO4.APerkEffectMixIn.Clear(effect);
+        effect.EntryPoint = FO4.APerkEntryPointEffect.EntryType.ModWeaponAttackDamage;
+        effect.PerkConditionTabCount.ShouldBe((byte)3);
     }
 
-    [Fact]
-    public void Starfield_PerkConditionTabCount_IsWrittenAsItIs()
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void PerkConditionTabCount_ThatIsSetStays(bool entryPointFirst)
     {
         // An installed plugin has effects with 0 (27BAFD in StarWarsGenesisOverridePatch.esm: entry point 1)
+        const SF.APerkEntryPointEffect.EntryType EntryPoint = SF.APerkEntryPointEffect.EntryType.ModMyCriticalHitChance;
+        new SF.PerkEntryPointModifyValue { EntryPoint = EntryPoint }.PerkConditionTabCount.ShouldBe((byte)3);
+        var effect = entryPointFirst
+            ? new SF.PerkEntryPointModifyValue { EntryPoint = EntryPoint, PerkConditionTabCount = 0, Value = 2 }
+            : new SF.PerkEntryPointModifyValue { PerkConditionTabCount = 0, EntryPoint = EntryPoint, Value = 2 };
+        effect.PerkConditionTabCount.ShouldBe((byte)0);
+
         var mod = new SF.StarfieldMod(StarfieldKey, SF.StarfieldRelease.Starfield);
-        var effect = new SF.PerkEntryPointModifyValue
-        {
-            EntryPoint = SF.APerkEntryPointEffect.EntryType.ModMyCriticalHitChance,
-            Modification = SF.PerkEntryPointModifyValue.ModificationType.Add,
-            Value = 2,
-        };
         var rank = new SF.PerkRank();
         rank.Effects.Add(effect);
         mod.Perks.AddNew().Ranks.Add(rank);
-        var function = (byte)SF.APerkEntryPointEffect.FunctionType.AddValue;
+        var function = (byte)SF.APerkEntryPointEffect.FunctionType.SetValue;
         Count(mod, "DATA", 1, function, 0).ShouldBe(1);
-        effect.PerkConditionTabCount = 3;
-        Count(mod, "DATA", 1, function, 3).ShouldBe(1);
+
+        using var stream = new MemoryStream();
+        ((IModGetter)mod).WriteToBinary(stream);
+        using var read = SF.StarfieldMod.CreateFromBinaryOverlay(new MemoryStream(stream.ToArray()), SF.StarfieldRelease.Starfield, StarfieldKey);
+        var stored = (SF.IPerkEntryPointModifyValueGetter)read.Perks.Single().Ranks[0].Effects[0];
+        stored.PerkConditionTabCount.ShouldBe((byte)0);
+        SF.PerkEntryPointModifyValueMixIn.DeepCopy(stored).PerkConditionTabCount.ShouldBe((byte)0);
+        var other = new SF.PerkEntryPointModifyValue { EntryPoint = SF.APerkEntryPointEffect.EntryType.ModMagazineSize };
+        SF.APerkEffectMixIn.DeepCopyIn(other, stored);
+        other.PerkConditionTabCount.ShouldBe((byte)0);
+        stored.Equals(effect).ShouldBeTrue();
     }
 
     [Fact]

@@ -80,7 +80,7 @@
   <Object name="APerkEntryPointEffect" objType="Subrecord" abstract="true" baseClass="APerkEffect" selectorValue="EntryPoint">
     <Fields>
       <Enum name="EntryPoint" enumName="APerkEntryPointEffect.EntryType" byteLength="1" />
-      <UInt8 name="PerkConditionTabCount" />
+      <UInt8 name="PerkConditionTabCount" generateClassMembers="false" customClear="true" />
       <!-- In every plugin EPFB follows an EPFT: it is read and written with one -->
       <UInt16 name="PerkEntryID" recordType="EPFB" />
     </Fields>

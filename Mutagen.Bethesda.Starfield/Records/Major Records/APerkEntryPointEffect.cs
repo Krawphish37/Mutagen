@@ -11,6 +11,82 @@ namespace Mutagen.Bethesda.Starfield;
 /// </summary>
 partial class APerkEntryPointEffect
 {
+    private byte? _perkConditionTabCount;
+
+    /// <summary>
+    /// The number of condition tabs of the effect's <see cref="EntryPoint"/>, not of its conditions. Fallout 4 never applies an effect with another one.
+    /// Until it is set it is the number that the installed plugins have for the entry point, whichever that is, and 0 for one that none of
+    /// them uses. A number that is set, by a program or from a file, stays as it is, a 0 too.
+    /// </summary>
+    public byte PerkConditionTabCount
+    {
+        get => _perkConditionTabCount ?? TabCountOf(EntryPoint);
+        set => _perkConditionTabCount = value;
+    }
+
+    internal void UnsetPerkConditionTabCount() => _perkConditionTabCount = null;
+
+    /// <summary>
+    /// The number of condition tabs of an entry point, as the perks of 56 plugins have it: one number for each of 145, in 4,054 of 4,062 effects
+    /// (27BAFD in StarWarsGenesisOverridePatch.esm has 0).
+    /// 0 for an entry point that none of them uses
+    /// </summary>
+    internal static byte TabCountOf(EntryType entryPoint) => entryPoint switch
+    {
+        (EntryType)251 or EntryType.AllowJetpack or EntryType.AllowScanTrackedItems or EntryType.ApplyCombatHitSpellAttacker
+            or EntryType.ApplySneakingSpell or EntryType.ApplyStartCombatSlideSpell or EntryType.ApplyStartMantleSpell
+            or EntryType.EnableJetpackHover or EntryType.EnablePlayerShipTargetingMode or EntryType.EnablePlayerShipThrusterMode
+            or EntryType.EnableScannerZoom or EntryType.EnableScanningTargetedShipsCargoValue
+            or EntryType.EnableScanningTargetedShipsCrewCount or EntryType.EnableScanningTargetedShipsDamageRating
+            or EntryType.EnableScanningTargetedShipsHealthValues or EntryType.EnableScanningTargetedShipsInventory
+            or EntryType.EnableScanningTargetedShipsPowerAllocation or EntryType.EnableScanningTargetedShipsWeaponStats
+            or EntryType.EnableStealthMeter or EntryType.IgnoreRunningDuringDetection or EntryType.ModActorScopeStability
+            or EntryType.ModFallingDamage or EntryType.ModIncomingExplosionDamage or EntryType.ModJetpackFuelDrainMult
+            or EntryType.ModOxygenDrainRateforRunningwhileEncumbered or EntryType.ModOxygenUse
+            or EntryType.ModPersuasion_Skill_Player_Success_Chance or EntryType.ModPlanetScanMaxDistance
+            or EntryType.ModPlayerExplosionScale or EntryType.ModPlayerGravity or EntryType.ModPlayerZeroGWeaponRecoilScale
+            or EntryType.ModPlayer_Bounty or EntryType.ModRecoveredHealth or EntryType.ModResearchCost
+            or EntryType.ModResearchCritChance or EntryType.ModScopeHoldBreathOxygenDrainMult
+            or EntryType.ModShipGravJumpCalculationTime or EntryType.ModShipGravJumpDistance or EntryType.ModShipGravJumpFuelCost
+            or EntryType.ModShipSystemDamageMitigation or EntryType.ModShipSystemFullRepairChance or EntryType.ModShipSystemRepairRate
+            or EntryType.ModShipTurnSpeedBoostMode or EntryType.ModShipTurnSpeedRegularMode or EntryType.ModShipTurnSpeedThrusterMode
+            or EntryType.ModShipTurnSweetSpot or EntryType.ModShipWeaponAccuracy or EntryType.ModSneakDoorSoundLevel
+            or EntryType.ModSprintOxygenDrainRate or EntryType.ModWorkshopBuildCost or EntryType.ModifyPilotedSpaceship
+            or EntryType.ModifyShipBoostFuel or EntryType.ModifyShipBoostRechargeRate or EntryType.SetHighestPilotableClassRating
+            or EntryType.SetMaxCarryWeight or EntryType.SetPlayerGateHacking or EntryType.ShipBoostDisengagesEnemies
+            or EntryType.ShowGrenadeTrajectory => 1,
+        EntryType.Activate or EntryType.AddHarvestedItems or EntryType.AddLeveledListOnDeath or EntryType.AllowPickpocket
+            or EntryType.ApplyAimDownSightSpell or EntryType.ApplyJetpackSpell or EntryType.ApplySpellonShipBoost
+            or EntryType.ApplySpellonSpaceshipTargetLockAcquired or EntryType.ModActivityMaxRepetitions or EntryType.ModAddictionChance
+            or EntryType.ModAffinityGain or EntryType.ModArmorRating or EntryType.ModArmorWeight or EntryType.ModBashCriticalChance
+            or EntryType.ModBashingDamage or EntryType.ModBleedoutChance or EntryType.ModBleedoutHealthPercent
+            or EntryType.ModBleedoutRecoverChance or EntryType.ModBribeAmount or EntryType.ModBuyPrices
+            or EntryType.ModCommandedActorLimit or EntryType.ModConeoffireMult or EntryType.ModCraftingCost
+            or EntryType.ModCraftingFreebieChance or EntryType.ModCraftingModFreebieChance or EntryType.ModCraftingReturnQuantity
+            or EntryType.ModCriticalChanceonTargetLockedSpaceship or EntryType.ModDetectionLight or EntryType.ModDetectionMovement
+            or EntryType.ModDetectionSneakSkill or EntryType.ModFinalPlayerGroundCombatDamage
+            or EntryType.ModFinalPlayerShipCombatDamage or EntryType.ModGunRangeMult or EntryType.ModIncomingStagger
+            or EntryType.ModItemWeight or EntryType.ModKillExperience or EntryType.ModMagazineDrawSpeed or EntryType.ModMagazineSize
+            or EntryType.ModMineExplodeChance or EntryType.ModPlayerExplosionDamage or EntryType.ModPlayerMagicSlowdown
+            or EntryType.ModPowerAttackOxygen or EntryType.ModPowerGenerated or EntryType.ModSellPrices or EntryType.ModShipCargoMax
+            or EntryType.ModShipWeaponRechargeRate or EntryType.ModSpellArea or EntryType.ModSpellCost
+            or EntryType.ModWeaponReloadSpeed or EntryType.ModWeaponShotCount or EntryType.ModWeaponWeight
+            or EntryType.ModWorkshopProductionTimer or EntryType.ModifyWeaponFireRate or EntryType.Modingredientsharvested
+            or EntryType.OverrideWeaponProjectile or EntryType.SetActivateLabel or EntryType.SetFilterActivation
+            or EntryType.SetSweepAttack or EntryType.SetUndetectable => 2,
+        EntryType.ApplyCombatHitSpell or EntryType.ApplyCombatHitSpellSelf or EntryType.CanPickpocketEquippedItem
+            or EntryType.ModArmorResistance or EntryType.ModDamageResistance or EntryType.ModExp or EntryType.ModIncomingLimbDamage
+            or EntryType.ModIncomingSpellDuration or EntryType.ModIncomingSpellMagnitude or EntryType.ModIncomingWeaponDamage
+            or EntryType.ModMyCriticalHitChance or EntryType.ModMyCriticalHitDamageMult or EntryType.ModPickpocketChance
+            or EntryType.ModRicochetChance or EntryType.ModRicochetChanceSpaceship or EntryType.ModShipTargetingFireAPCost
+            or EntryType.ModSneakAttackMult or EntryType.ModSocialSkillChanceBase or EntryType.ModSocialSkillChanceMaxLevelDelta
+            or EntryType.ModSpellDuration or EntryType.ModSpellMagnitude or EntryType.ModTargetDamageResistance
+            or EntryType.ModWeaponAttackDamage or EntryType.SetCanExplodePants => 3,
+        EntryType.ModSpellEffectMagnitude or EntryType.ModTypedIncomingWeaponDamage or EntryType.ModTypedIncomingWeaponDamageSpaceship
+            or EntryType.ModTypedWeaponAttackDamage => 4,
+        _ => 0,
+    };
+
     public enum EntryType
     {
         ModBreathTimer = 0,
@@ -302,5 +378,13 @@ partial class APerkEntryPointEffect
         LString = 7,
         ActorValue = 8,
         ReplacementProjectile = 9,
+    }
+}
+
+partial class APerkEntryPointEffectSetterCommon
+{
+    private static void PerkConditionTabCountCustomClear(IAPerkEntryPointEffect item)
+    {
+        ((APerkEntryPointEffect)item).UnsetPerkConditionTabCount();
     }
 }

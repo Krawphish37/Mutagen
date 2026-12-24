@@ -75,7 +75,7 @@
   <Object name="APerkEntryPointEffect" objType="Subrecord" abstract="true" baseClass="APerkEffect">
     <Fields>
       <Enum name="EntryPoint" enumName="APerkEntryPointEffect.EntryType" byteLength="1" />
-      <UInt8 name="PerkConditionTabCount" />
+      <UInt8 name="PerkConditionTabCount" generateClassMembers="false" customClear="true" />
     </Fields>
   </Object>
   <Object name="PerkEntryPointModifyValue" objType="Subrecord" baseClass="APerkEntryPointEffect">

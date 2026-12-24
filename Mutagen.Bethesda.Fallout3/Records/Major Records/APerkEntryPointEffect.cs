@@ -2,6 +2,21 @@ namespace Mutagen.Bethesda.Fallout3;
 
 public partial class APerkEntryPointEffect
 {
+    private byte? _perkConditionTabCount;
+
+    /// <summary>
+    /// The number of condition tabs of the effect's <see cref="EntryPoint"/>, not of its conditions. New Vegas never applies an effect with another one.
+    /// Until it is set it is the number that the installed plugins have for the entry point, whichever that is, and 0 for one that none of
+    /// them uses. A number that is set, by a program or from a file, stays as it is, a 0 too.
+    /// </summary>
+    public byte PerkConditionTabCount
+    {
+        get => _perkConditionTabCount ?? TabCountOf(EntryPoint);
+        set => _perkConditionTabCount = value;
+    }
+
+    internal void UnsetPerkConditionTabCount() => _perkConditionTabCount = null;
+
     /// <summary>
     /// The number of condition tabs of an entry point, as the perks of Fallout 3 and New Vegas have it: one number for each. With any
     /// other number the games never apply the effect.
@@ -115,5 +130,13 @@ public partial class APerkEntryPointEffect
         /// Heavyweight (011468:DeadMoney.esm): the weight of weapons of 10 pounds or more
         /// </summary>
         ModifyHeavyWeaponWeight = 73,
+    }
+}
+
+partial class APerkEntryPointEffectSetterCommon
+{
+    private static void PerkConditionTabCountCustomClear(IAPerkEntryPointEffect item)
+    {
+        ((APerkEntryPointEffect)item).UnsetPerkConditionTabCount();
     }
 }
