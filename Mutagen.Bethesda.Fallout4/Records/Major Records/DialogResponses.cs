@@ -33,10 +33,13 @@ partial class DialogResponses
         HardRepeatable = 7,
     }
 
+    /// <summary>
+    /// Counted from 0: the installed lines hold 1 on 213,181, 0 on 26,268 (000B99:DLCRobot.esm) and 3 on 3,843, never 2 or 4
+    /// </summary>
     public enum SubtitlePriorityLevel
     {
-        Low = 1,
-        Normal = 2,
-        Force = 4,
+        Low = 0,
+        Normal = 1,
+        Force = 3,
     }
 }

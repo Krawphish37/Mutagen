@@ -50,12 +50,15 @@ partial class DialogResponses
         DoNotDoAllBeforeRepeating = 0x800,
     }
     
+    /// <summary>
+    /// Counted from 0: the installed lines hold 1 on 169,734, 0 on 13,528, 2 on 103 and 3 on 69 (0011BB:Starfield.esm), never 4
+    /// </summary>
     public enum SubtitlePriorityLevel
     {
-        Low = 1,
-        Normal = 2,
-        High = 3,
-        Force = 4,
+        Low = 0,
+        Normal = 1,
+        High = 2,
+        Force = 3,
     }
 }
 
