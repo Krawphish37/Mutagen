@@ -1,5 +1,7 @@
 using Mutagen.Bethesda.Plugins.Binary.Overlay;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
+using Mutagen.Bethesda.Plugins.Binary.Translations;
+using System.Buffers.Binary;
 
 namespace Mutagen.Bethesda.Fallout4;
 
@@ -14,6 +16,12 @@ public partial class ImageSpaceAdapter
         BlurRadiusBit2 = 0x08,
         BlurRadiusBit1 = 0x10,
         BlurRadiusBit0 = 0x20,
+    }
+
+    // The counts of the two vignette lists stand behind the break: a list that is set needs its count (DNAM, VignetteCounts)
+    partial void DNAMDataTypeStatePassedByHand(ref DNAMDataType passed)
+    {
+        if (DepthOfFieldVignetteRadius is { Count: > 0 } || DepthOfFieldVignetteStrength is { Count: > 0 }) passed = DNAMDataType.Break0;
     }
 }
 
@@ -35,6 +43,16 @@ partial class ImageSpaceAdapterBinaryCreateTranslation
     {
         // Don't care about counts, currently
         frame.Position += 16;
+    }
+
+    public static partial void FillBinaryVignetteCountsCustom(MutagenFrame frame, IImageSpaceAdapterInternal item)
+    {
+        var start = ValuePositionRecorder.Here(frame);
+        item.Unknown = frame.ReadUInt32();
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Value(frame, nameof(item.Unknown), start);
+        start = ValuePositionRecorder.Here(frame);
+        item.Unknown2 = frame.ReadUInt32();
+        if (ValuePositionRecorder.On) ValuePositionRecorder.Value(frame, nameof(item.Unknown2), start);
     }
 }
 
@@ -106,6 +124,14 @@ partial class ImageSpaceAdapterBinaryWriteTranslation
         writer.Write(item.FadeColor?.Count ?? 0);
         writer.Write(item.MotionBlurStrength?.Count ?? 0);
     }
+
+    // The game reads as many keys of NAM5 and NAM6 as these two say, whatever the lists hold. Without a list the number stays as it
+    // was read: 0449D1:Fallout4.esm and two others say 2 and 2 and have neither
+    public static partial void WriteBinaryVignetteCountsCustom(MutagenWriter writer, IImageSpaceAdapterGetter item)
+    {
+        writer.Write((uint?)item.DepthOfFieldVignetteRadius?.Count ?? item.Unknown);
+        writer.Write((uint?)item.DepthOfFieldVignetteStrength?.Count ?? item.Unknown2);
+    }
 }
 
 partial class ImageSpaceAdapterBinaryOverlay
@@ -127,4 +153,13 @@ partial class ImageSpaceAdapterBinaryOverlay
         // Don't care about counts, currently
         stream.Position += 16;
     }
+
+    partial void VignetteCountsCustomParse(OverlayStream stream, int offset)
+    {
+        stream.Position += 8;
+    }
+
+    public uint Unknown => _VignetteCounts_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_VignetteCountsLocation)) : default;
+
+    public uint Unknown2 => _VignetteCounts_IsSet ? BinaryPrimitives.ReadUInt32LittleEndian(_recordData.Slice(_VignetteCountsLocation + 4)) : default;
 }

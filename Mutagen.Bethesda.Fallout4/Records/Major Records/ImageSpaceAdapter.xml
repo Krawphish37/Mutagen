@@ -15,8 +15,10 @@
           <ByteArray name="Unknown4" byteLength="2" nullable="False" />
           <CustomLogic name="Counts3" byteLength="16" />
           <Break />
-          <UInt32 name="Unknown" />
-          <UInt32 name="Unknown2" />
+          <!-- The numbers of keys of NAM5 and NAM6: Unknown and Unknown2 -->
+          <CustomLogic name="VignetteCounts" byteLength="8" fills="Unknown,Unknown2" />
+          <UInt32 name="Unknown" binary="NoGeneration" />
+          <UInt32 name="Unknown2" binary="NoGeneration" />
         </Fields>
       </Data>
       <RefList name="BlurRadius" refName="KeyFrame" recordType="BNAM" />
