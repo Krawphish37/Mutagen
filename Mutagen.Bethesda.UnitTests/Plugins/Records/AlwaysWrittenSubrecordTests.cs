@@ -74,6 +74,46 @@ public class AlwaysWrittenSubrecordTests
     }
 
     [Fact]
+    public void AttackWithoutData_HasBlankData()
+    {
+        var fallout4 = new Fallout4Mod(TestConstants.PluginModKey, Fallout4Release.Fallout4);
+        fallout4.Races.AddNew().Attacks.Add(new Mutagen.Bethesda.Fallout4.Attack());
+        Count(fallout4, "ATKD", new byte[44]).ShouldBe(1);
+        Count(fallout4, "ATKE", 0).ShouldBe(1);
+
+        var skyrim = new SkyrimMod(TestConstants.PluginModKey, SkyrimRelease.SkyrimSE);
+        skyrim.Races.AddNew().Attacks.Add(new Mutagen.Bethesda.Skyrim.Attack());
+        Count(skyrim, "ATKD", new byte[44]).ShouldBe(1);
+        Count(skyrim, "ATKE", 0).ShouldBe(1);
+    }
+
+    [Fact]
+    public void Skyrim_OwnSoundWithoutASound_BeginsWithAnEmptyOne()
+    {
+        var mod = new SkyrimMod(TestConstants.PluginModKey, SkyrimRelease.SkyrimSE);
+        mod.Npcs.AddNew().Sound = new Mutagen.Bethesda.Skyrim.NpcSoundTypes
+        {
+            Types = { new Mutagen.Bethesda.Skyrim.NpcSoundType { Sounds = { new Mutagen.Bethesda.Skyrim.NpcSound() } } },
+        };
+        Count(mod, "CSDI", new byte[4]).ShouldBe(1);
+        Count(mod, "CSDC", 100).ShouldBe(1);
+    }
+
+    [Theory]
+    [InlineData(Fallout3Release.Fallout3)]
+    [InlineData(Fallout3Release.FalloutNV)]
+    public void Fallout3_NewCreatureSound_IsPlayed(Fallout3Release release)
+    {
+        var mod = new Fallout3Mod(TestConstants.PluginModKey, release);
+        mod.Creatures.AddNew().SoundTypes.Add(new Mutagen.Bethesda.Fallout3.CreatureSoundType
+        {
+            Sounds = { new Mutagen.Bethesda.Fallout3.CreatureSoundItem(), new Mutagen.Bethesda.Fallout3.CreatureSoundItem { Chance = 0 } },
+        });
+        Count(mod, "CSDC", 100).ShouldBe(1);
+        Count(mod, "CSDC", 0).ShouldBe(1);
+    }
+
+    [Fact]
     public void Fallout4_BodyPart_EndsWithItsThreeParts()
     {
         var mod = new Fallout4Mod(TestConstants.PluginModKey, Fallout4Release.Fallout4);

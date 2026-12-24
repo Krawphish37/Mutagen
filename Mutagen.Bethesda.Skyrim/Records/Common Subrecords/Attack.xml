@@ -2,7 +2,8 @@
 <Loqui xmlns="http://tempuri.org/LoquiSource.xsd">
   <Object name="Attack" objType="Subrecord">
     <Fields>
-      <RefDirect name="AttackData" refName="AttackData" />
+      <!-- ATKD begins the attack: in every installed one it stands right in front of ATKE -->
+      <RefDirect name="AttackData" refName="AttackData" writeIfNull="true" />
       <!-- All 10,531 installed attacks have it. Fallout 4 takes the subrecord behind ATKD for the name, whatever it is -->
       <String name="AttackEvent" recordType="ATKE" writeIfNull="true" />
     </Fields>

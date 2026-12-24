@@ -173,7 +173,8 @@
   </Object>
   <Object name="NpcSound" objType="Subrecord">
     <Fields>
-      <FormLink name="Sound" recordType="CSDI" refName="SoundDescriptor" />
+      <!-- CSDI begins the sound: all 78 installed ones have it, and none a chance alone -->
+      <FormLink name="Sound" recordType="CSDI" refName="SoundDescriptor" writeIfNull="true" />
       <!-- Always behind CSDI: New Vegas drops the sound without it. 100 on 77 of the 78 installed sounds -->
       <UInt8 name="SoundChance" recordType="CSDC" writeIfNull="true" writeIfNullValue="100" />
     </Fields>
