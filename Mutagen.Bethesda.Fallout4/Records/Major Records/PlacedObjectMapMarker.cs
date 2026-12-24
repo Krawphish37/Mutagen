@@ -78,6 +78,17 @@ partial class PlacedObjectMapMarker
         Satellite = 62,
         Sentinel = 63,
         USSConstitution = 64,
-        MechanistLairRaidersettlementVassalsettlementPotentialVassalsettlement = 65,
+        MechanistLair = 65,
+        /// <summary>Fizztop Grille (04DF85:DLCNukaWorld.esm)</summary>
+        RaiderSettlement = 66,
+        VassalSettlement = 67,
+        PotentialVassalSettlement = 68,
+        Galactic = 70,
+        Monorail = 73,
+        Rides = 74,
+        Safari = 75,
+        Disciples = 78,
+        Operators = 79,
+        Pack = 80,
     }
 }
