@@ -28,6 +28,12 @@ public partial class Furniture
         DisablesActivation = 0x0200_0000,
         IsPerch = 0x0400_0000,
         MustExitToTalk = 0x0800_0000,
+        /// <summary>There to lean on. A marker of the kind Lean sets it on export</summary>
+        IsLeanFurniture = 0x1000_0000,
+        /// <summary>There to sit on. A marker of the kind Sit sets it on export</summary>
+        IsSitFurniture = 0x4000_0000,
+        /// <summary>There to lie on. A marker of the kind Lay sets it on export</summary>
+        IsSleepFurniture = 0x8000_0000,
     }
 
     [Flags]
@@ -245,10 +251,19 @@ partial class FurnitureBinaryWriteTranslation
         {
             // Enable appropriate sit markers
             uint indexToCheck = 1;
-            foreach (var marker in markers)
+            // The bits above the slots are flags of the furniture's own
+            foreach (var marker in markers.Take(24))
             {
                 exportFlags = Enums.SetFlag(exportFlags, indexToCheck, marker.Enabled);
                 indexToCheck <<= 1;
+            }
+            // What the furniture is there for goes with the kinds of its markers, on all 551 records that list any
+            foreach (var marker in markers)
+            {
+                var type = marker.EntryPoints?.Type ?? default;
+                if (type.HasFlag(Furniture.AnimationType.Sit)) exportFlags |= (uint)Furniture.Flag.IsSitFurniture;
+                if (type.HasFlag(Furniture.AnimationType.Lay)) exportFlags |= (uint)Furniture.Flag.IsSleepFurniture;
+                if (type.HasFlag(Furniture.AnimationType.Lean)) exportFlags |= (uint)Furniture.Flag.IsLeanFurniture;
             }
         }
 

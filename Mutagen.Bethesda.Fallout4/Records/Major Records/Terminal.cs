@@ -124,7 +124,8 @@ partial class TerminalBinaryWriteTranslation
         {
             // Enable appropriate sit markers
             uint indexToCheck = 1;
-            foreach (var marker in markers)
+            // The bits above the slots are flags of the terminal's own
+            foreach (var marker in markers.Take((int)FurnitureBinaryCreateTranslation.NumSlots))
             {
                 exportFlags = Enums.SetFlag(exportFlags, indexToCheck, marker.Enabled);
                 indexToCheck <<= 1;
