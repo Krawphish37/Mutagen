@@ -8,7 +8,7 @@
       <FormLink name="Emittance" recordType="XEMI">
         <Interface>IEmittance</Interface>
       </FormLink>
-      <RefList name="RagdollData" refName="RagdollData" recordType="XRGD" />
+      <RefList name="RagdollData" refName="RagdollData" recordType="XRGD" nothingIfEmpty="true" />
       <FormLink name="ReferenceGroup" refName="ReferenceGroup" recordType="XRFG"/>
       <FormLink name="SourcePackIn" refName="PackIn" recordType="XPCS"/>
       <Bool name="IgnoredBySandbox" boolAsMarker="XIS2"/>

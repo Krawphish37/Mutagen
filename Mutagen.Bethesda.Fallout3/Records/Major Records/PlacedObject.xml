@@ -7,7 +7,7 @@
         <Interface>IPlaceableObject</Interface>
       </FormLink>
       <FormLink name="EncounterZone" recordType="XEZN" refName="EncounterZone" />
-      <RefList name="RagdollData" refName="RagdollData" recordType="XRGD" />
+      <RefList name="RagdollData" refName="RagdollData" recordType="XRGD" nothingIfEmpty="true" />
       <P3Float name="RagdollBipedRotation" recordType="XRGB" />
       <RefDirect name="Primitive" refName="PlacedPrimitive" />
       <Enum name="CollisionLayer" enumName="PlacedObject.CollisionLayerEnum" recordType="XTRI" byteLength="4" />

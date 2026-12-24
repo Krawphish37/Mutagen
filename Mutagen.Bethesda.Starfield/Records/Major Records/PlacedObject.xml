@@ -29,7 +29,7 @@
       <RefDirect name="LightArea" refName="AreaLight" recordType="XALD" />
       <RefDirect name="CurrentZoneCell" refName="PlacedObjectCurrentZoneCell" />
       <RefDirect name="Patrol" refName="Patrol" />
-      <RefList name="RagdollData" refName="RagdollData" recordType="XRGD" />
+      <RefList name="RagdollData" refName="RagdollData" recordType="XRGD" nothingIfEmpty="true" />
       <RefDirect name="TeleportDestination" refName="TeleportDestination" />
       <FormLink name="TeleportName" refName="Message" recordType="XTNM" />
       <FormLink name="ReferenceGroup" recordType="XRFG" refName="ReferenceGroup" />

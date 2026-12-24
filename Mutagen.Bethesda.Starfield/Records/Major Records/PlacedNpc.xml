@@ -11,7 +11,7 @@
         <Interface>IEmittance</Interface>
       </FormLink>
       <Float name="Radius" recordType="XRDS" />
-      <RefList name="RagdollData" refName="RagdollData" recordType="XRGD" />
+      <RefList name="RagdollData" refName="RagdollData" recordType="XRGD" nothingIfEmpty="true" />
       <FormLink name="ReferenceGroup" recordType="XRFG" refName="ReferenceGroup" />
       <FormLink name="SourcePackIn" refName="PackIn" recordType="XPCS"/>
       <FormLink name="PersistentLocation" recordType="XLCN" refName="Location" />

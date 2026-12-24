@@ -4,7 +4,7 @@
     <Fields>
       <RefDirect name="VirtualMachineAdapter" refName="VirtualMachineAdapter" overflowRecordType="XXXX" />
       <CustomLogic name="TrapForm" byteLength="4" recordType="NAME" />
-      <RefList name="RagdollData" refName="RagdollData" recordType="XRGD" />
+      <RefList name="RagdollData" refName="RagdollData" recordType="XRGD" nothingIfEmpty="true" />
       <FormLink name="EncounterZone" refName="EncounterZone" recordType="XEZN" />
       <Float name="HeadTrackingWeight" recordType="XHTW" />
       <Float name="FavorCost" recordType="XFVC" />

@@ -5,7 +5,7 @@
     <Fields>
       <FormLink name="Base" refName="Npc" recordType="NAME" />
       <FormLink name="EncounterZone" recordType="XEZN" refName="EncounterZone" />
-      <RefList name="RagdollData" refName="RagdollData" recordType="XRGD" />
+      <RefList name="RagdollData" refName="RagdollData" recordType="XRGD" nothingIfEmpty="true" />
       <P3Float name="RagdollBipedRotation" recordType="XRGB" />
       <RefDirect name="Patrol" refName="PatrolData" />
       <Int32 name="LevelModifier" recordType="XLCM" />
