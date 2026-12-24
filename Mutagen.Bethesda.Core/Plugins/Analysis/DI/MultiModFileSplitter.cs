@@ -465,7 +465,12 @@ public class MultiModFileSplitter : IMultiModFileSplitter
                 {
                     // A duplicated parent can bring its nested records along
                     if (!created.Add(record.Context.Record.FormKey)) continue;
-                    var duplicate = record.Context.DuplicateIntoAsNewRecord(newMod, record.Context.Record.FormKey);
+                    IMajorRecord duplicate;
+                    // Under their input FormKeys, or they would go in a second time below, and their new ones could be those of other records
+                    using (NestedRecordDuplication.KeepFormKeys())
+                    {
+                        duplicate = record.Context.DuplicateIntoAsNewRecord(newMod, record.Context.Record.FormKey);
+                    }
                     foreach (var nested in duplicate.EnumerateMajorRecords())
                     {
                         created.Add(nested.FormKey);

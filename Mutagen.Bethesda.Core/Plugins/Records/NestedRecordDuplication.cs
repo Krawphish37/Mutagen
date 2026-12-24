@@ -5,7 +5,7 @@ namespace Mutagen.Bethesda.Plugins.Records;
 
 /// <summary>
 /// The records nested in a duplicated one: the lines of a topic, the topics, branches and scenes of a quest, the cells of a
-/// worldspace with all they hold. Used by the generated code.
+/// worldspace with all they hold. The splitter of mods with too many masters and the compactor keep their FormKeys.
 /// </summary>
 public static class NestedRecordDuplication
 {

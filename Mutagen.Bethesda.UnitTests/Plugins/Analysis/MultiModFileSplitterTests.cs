@@ -772,4 +772,68 @@ public class MultiModFileSplitterTests
 
         outputList.SelectMany(m => m.EnumerateMajorRecords<IDialogResponsesGetter>()).Count().ShouldBe(15);
     }
+
+    [Fact]
+    public void Split_NestedRecordsOfTheModItself_AreInOneFragmentOnce()
+    {
+        // The records nested in one that the mod created come along with it, and have to keep their FormKeys for that:
+        // otherwise they go in twice, and in place of other records
+        var inputMod = new SkyrimMod(new ModKey("Input", ModType.Plugin), SkyrimRelease.SkyrimSE);
+        for (var i = 0; i < 12; i++)
+        {
+            inputMod.Weapons.AddNew().Template.SetTo(new FormKey(new ModKey($"Master_{i:D2}", ModType.Plugin), 0x800));
+        }
+        var topic = inputMod.DialogTopics.AddNew();
+        for (var i = 0; i < 3; i++)
+        {
+            topic.Responses.Add(new DialogResponses(inputMod));
+        }
+        var worldspace = inputMod.Worldspaces.AddNew();
+        worldspace.TopCell = new Cell(inputMod);
+        var cell = new Cell(inputMod) { Grid = new CellGrid { Point = new P2Int(0, 0) } };
+        cell.Temporary.Add(new PlacedObject(inputMod));
+        worldspace.AddCell(cell);
+
+        var outputList = new MultiModFileSplitter().Split<ISkyrimMod, ISkyrimModGetter>(inputMod, 10);
+
+        outputList.Count.ShouldBe(2);
+        outputList.SelectMany(m => m.EnumerateMajorRecords())
+            .Select(r => (r.Registration.ClassType, r.FormKey.ID))
+            .ShouldBe(
+                inputMod.EnumerateMajorRecords().Select(r => (r.Registration.ClassType, r.FormKey.ID)),
+                ignoreOrder: true);
+    }
+
+    [Fact]
+    public void Split_TopicsOfTheModItself_KeepTheLinksAmongTheirResponses()
+    {
+        var inputMod = new SkyrimMod(new ModKey("Input", ModType.Plugin), SkyrimRelease.SkyrimSE);
+        for (var i = 0; i < 2; i++)
+        {
+            var topic = inputMod.DialogTopics.AddNew();
+            for (var j = 0; j < 3; j++)
+            {
+                var response = new DialogResponses(inputMod);
+                response.Speaker.SetTo(new FormKey(new ModKey($"Speaker_{i}{j}", ModType.Plugin), 0x800));
+                if (j > 0)
+                {
+                    response.PreviousDialog.SetTo(topic.Responses[j - 1]);
+                }
+                topic.Responses.Add(response);
+            }
+        }
+
+        var outputList = new MultiModFileSplitter().Split<ISkyrimMod, ISkyrimModGetter>(inputMod, 3);
+
+        // The second topic goes into a file of its own, and all that is in it takes that file's FormKeys
+        outputList.Count.ShouldBe(2);
+        foreach (var fragment in outputList)
+        {
+            var topic = fragment.DialogTopics.Single();
+            fragment.EnumerateMajorRecords().ShouldAllBe(r => r.FormKey.ModKey == fragment.ModKey);
+            topic.Responses.Count.ShouldBe(3);
+            topic.Responses[1].PreviousDialog.FormKey.ShouldBe(topic.Responses[0].FormKey);
+            topic.Responses[2].PreviousDialog.FormKey.ShouldBe(topic.Responses[1].FormKey);
+        }
+    }
 }
