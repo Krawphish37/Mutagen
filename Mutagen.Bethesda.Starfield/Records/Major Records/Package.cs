@@ -663,7 +663,7 @@ partial class PackageBinaryWriteTranslation
     }
 
     /// <summary>
-    /// XNAM, the number for the next input. A package with inputs and a 0 there is one made in code: of the 5,605 installed
+    /// XNAM, the number for the next input. A package with inputs and a 0 there is one made in code: of the 5,621 installed
     /// packages only two hold 0, and they have no input. It gets the highest number + 1, which is what 133 of the 134 templates
     /// hold, as in Fallout 4 and Skyrim
     /// </summary>
