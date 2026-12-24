@@ -33,6 +33,28 @@ public class StringsWriterTests
         AssertStringInFile(sut, Language.French, StringsSource.IL, "Monde", 3);
     }
 
+    /// <summary>All 80 plugins installed for Skyrim have the three files in each of the game's nine languages</summary>
+    [Theory]
+    [MutagenAutoData]
+    public void AllLanguages(StringsWriter sut)
+    {
+        sut.AllLanguages = true;
+        var text = new TranslatedString(Language.French, "Bonjour");
+        text.Set(Language.English, "Hello");
+        sut.Register(text, StringsSource.Normal).ShouldBe(1u);
+        sut.Dispose();
+        AssertStringInFile(sut, Language.English, StringsSource.Normal, "Hello", 1);
+        AssertStringInFile(sut, Language.French, StringsSource.Normal, "Bonjour", 1);
+        AssertStringInFile(sut, Language.German, StringsSource.Normal, "Bonjour", 1);
+        var languages = Mutagen.Bethesda.Plugins.Meta.GameConstants.SkyrimSE.StringsLanguages;
+        languages.Count.ShouldBe(9);
+        foreach (var language in languages)
+        {
+            GetStringOverlay(sut, language, StringsSource.IL).Count.ShouldBe(0);
+            GetStringOverlay(sut, language, StringsSource.DL).Count.ShouldBe(0);
+        }
+    }
+
     /// <summary>The game finds a text by halving the list of IDs at the head of the file, whatever thread its record was written by</summary>
     [Theory]
     [MutagenAutoData]

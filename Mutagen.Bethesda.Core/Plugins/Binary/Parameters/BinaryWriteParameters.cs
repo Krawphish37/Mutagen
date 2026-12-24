@@ -106,6 +106,13 @@ public sealed record BinaryWriteParameters
     public Language? TargetLanguageOverride { get; init; }
 
     /// <summary>
+    /// Whether a localized mod gets its three strings files for every language of the game, also for those its texts don't have: such a
+    /// file holds each text in the text's own language. Without it, files are written for the languages that occur in the mod.
+    /// By the game's code, Fallout 4 stops while loading a localized plugin that has no strings files in the player's language
+    /// </summary>
+    public bool StringsFilesForAllLanguages { get; init; }
+
+    /// <summary>
     /// If a FormID has all zeros for the ID, but a non-zero mod index, then set mod index to zero as well.
     /// </summary>
     public bool CleanNulls { get; init; } = true;

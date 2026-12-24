@@ -100,6 +100,10 @@ internal sealed class ModHeaderWriteLogic
                 modHeader.RawFlags &= ~Constants.Localized;
                 writer.MetaData.TextWriting.LeavesLanguagesOut = true;
             }
+            else if (param.StringsFilesForAllLanguages)
+            {
+                writer.MetaData.StringsWriter.AllLanguages = true;
+            }
         }
         else
         {

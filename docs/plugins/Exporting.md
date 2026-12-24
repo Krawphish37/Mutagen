@@ -95,6 +95,8 @@ Be default, writing will check the compaction flag (Small/Medium/Full) master st
 
 `WithTargetLanguage` lets you set the target language (for embedded setups)
 
+`WithStringsFilesForAllLanguages` writes the strings files of a localized mod for every language of the game.  See [Strings](../Strings.md#files-for-all-languages)
+
 `WithEmbeddedEncodings` lets you override the encodings used
 
 `WithUtf8Encoding` convenience method to write embedded strings using UTF8 encoding instead of the default Windows-1252. Use this when your mod contains non-Latin characters (Russian, Japanese, etc.) that need UTF8 support.

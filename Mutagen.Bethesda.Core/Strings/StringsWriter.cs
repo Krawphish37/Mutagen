@@ -58,6 +58,11 @@ public sealed class StringsWriter : IDisposable
     /// </summary>
     internal bool FillsLanguages { get; init; } = true;
 
+    /// <summary>
+    /// Whether files are written for every language of the game (<see cref="BinaryWriteParameters.StringsFilesForAllLanguages"/>)
+    /// </summary>
+    internal bool AllLanguages { get; set; }
+
     /// <summary>Whether it stands for files. Off for UnencodableTexts.List, which writes none</summary>
     internal bool WritesFiles { get; init; } = true;
 
@@ -296,6 +301,10 @@ public sealed class StringsWriter : IDisposable
         {
             subLists.GetOrAdd(req);
         }
+        if (AllLanguages)
+        {
+            foreach (var language in GameConstants.Get(_release).StringsLanguages) subLists.GetOrAdd(language);
+        }
         foreach (var item in strs)
         {
             foreach (var lang in item.Strings)
@@ -306,8 +315,16 @@ public sealed class StringsWriter : IDisposable
             foreach (var (language, list) in subLists)
             {
                 if (item.Strings.Any(x => x.Key == language)) continue;
-                if (ForMissing(item, language, EncodingProvider.GetEncoding(_release, language)) is not { } str) continue;
-                list.Add((str, item.Index));
+                var text = ForMissing(item, language, EncodingProvider.GetEncoding(_release, language));
+                // An ID that the player's language doesn't have is shown as "LOOKUP FAILED!"
+                if (AllLanguages && !requiredLanguages.Contains(language))
+                {
+                    text ??= item.Strings
+                        .OrderBy(x => x.Key == item.Own ? 0 : x.Key == Language.English ? 1 : 2)
+                        .ThenBy(x => x.Key)
+                        .First().Value;
+                }
+                if (text != null) list.Add((text, item.Index));
             }
         }
 

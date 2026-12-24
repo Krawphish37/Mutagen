@@ -1140,6 +1140,15 @@ public interface IBinaryModdedWriteBuilder
     IBinaryModdedWriteBuilder WithStringsWriter(StringsWriter? stringsWriter);
 
     /// <summary>
+    /// Writes the strings files of a localized mod for every language of the game, also for those its texts don't have: such a file holds
+    /// each text in the text's own language. <br />
+    /// By default files are written for the languages that occur in the mod.
+    /// </summary>
+    /// <param name="on">Whether to write them for every language (default: true)</param>
+    /// <returns>Builder object to continue customization</returns>
+    IBinaryModdedWriteBuilder WithStringsFilesForAllLanguages(bool on = true);
+
+    /// <summary>
     /// If writing a localizable mod that has localization off, which language to output as the embedded strings
     /// </summary>
     /// <param name="language">Language to output as the embedded strings</param>
@@ -1694,6 +1703,28 @@ public record BinaryModdedWriteBuilder<TModGetter> : IBinaryModdedWriteBuilder
         };
     }
     IBinaryModdedWriteBuilder IBinaryModdedWriteBuilder.WithStringsWriter(StringsWriter? stringsWriter) => WithStringsWriter(stringsWriter);
+
+    /// <summary>
+    /// Writes the strings files of a localized mod for every language of the game, also for those its texts don't have: such a file holds
+    /// each text in the text's own language. <br />
+    /// By default files are written for the languages that occur in the mod.
+    /// </summary>
+    /// <param name="on">Whether to write them for every language (default: true)</param>
+    /// <returns>Builder object to continue customization</returns>
+    public BinaryModdedWriteBuilder<TModGetter> WithStringsFilesForAllLanguages(bool on = true)
+    {
+        return this with
+        {
+            _params = _params with
+            {
+                _param = _params._param with
+                {
+                    StringsFilesForAllLanguages = on
+                }
+            }
+        };
+    }
+    IBinaryModdedWriteBuilder IBinaryModdedWriteBuilder.WithStringsFilesForAllLanguages(bool on) => WithStringsFilesForAllLanguages(on);
 
     /// <summary>
     /// If writing a localizable mod that has localization off, which language to output as the embedded strings
@@ -2497,6 +2528,27 @@ public record BinaryWriteBuilder<TModGetter>
                 _param = _params._param with
                 {
                     StringsWriter = stringsWriter
+                }
+            }
+        };
+    }
+
+    /// <summary>
+    /// Writes the strings files of a localized mod for every language of the game, also for those its texts don't have: such a file holds
+    /// each text in the text's own language. <br />
+    /// By default files are written for the languages that occur in the mod.
+    /// </summary>
+    /// <param name="on">Whether to write them for every language (default: true)</param>
+    /// <returns>Builder object to continue customization</returns>
+    public BinaryWriteBuilder<TModGetter> WithStringsFilesForAllLanguages(bool on = true)
+    {
+        return this with
+        {
+            _params = _params with
+            {
+                _param = _params._param with
+                {
+                    StringsFilesForAllLanguages = on
                 }
             }
         };

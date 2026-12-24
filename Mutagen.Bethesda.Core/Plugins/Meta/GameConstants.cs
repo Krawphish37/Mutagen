@@ -67,6 +67,11 @@ public sealed record GameConstants
     public string DataFolderRelativePath { get; init; } = "Data";
 
     public bool UsesStrings => StringsLanguageFormat != null;
+
+    /// <summary>
+    /// The languages that the game's own plugins have strings files in
+    /// </summary>
+    public IReadOnlyCollection<Language> StringsLanguages { get; init; } = [];
     
     public bool SeparateMasterLoadOrders { get; init; }
     public int? SmallMasterFlag { get; }
@@ -373,6 +378,11 @@ public sealed record GameConstants
         // The game's own files don't agree on these: the four big add-ons list all the 810 they override, and three light plugins
         // none of their 8 (0D2C13:Skyrim.esm in ccbgssse003-zombies.esl). The objects, land and navmeshes in cells are in every list
         OverriddenFormTypesNotAdded = [RecordTypes.DIAL, RecordTypes.INFO, RecordTypes.SCEN, RecordTypes.DLBR],
+        StringsLanguages =
+        [
+            Language.English, Language.French, Language.German, Language.Italian, Language.Spanish, Language.Polish, Language.Russian,
+            Language.Japanese, Language.Chinese
+        ],
     };
 
     public static readonly GameConstants EnderalLE = SkyrimLE with
@@ -512,6 +522,11 @@ public sealed record GameConstants
         AlwaysListsOverriddenForms = true,
         OverriddenFormsExcludedParentTypes = [RecordTypes.WRLD],
         ReservesLowFormIDs = true,
+        StringsLanguages =
+        [
+            Language.English, Language.French, Language.German, Language.Italian, Language.Spanish, Language.Spanish_Mexico,
+            Language.Polish, Language.Portuguese_Brazil, Language.Russian, Language.Japanese, Language.Chinese
+        ],
     };
 
     public static readonly GameConstants Fallout4VR = Fallout4 with
@@ -604,6 +619,11 @@ public sealed record GameConstants
         AlwaysListsOverriddenForms = true,
         OverriddenFormsExcludedParentTypes = [RecordTypes.WRLD],
         ReservesLowFormIDs = true,
+        StringsLanguages =
+        [
+            Language.English, Language.French, Language.German, Language.Italian, Language.Spanish, Language.Polish,
+            Language.Portuguese_Brazil, Language.Japanese, Language.ChineseSimplified
+        ],
     };
 
     /// <summary> 
