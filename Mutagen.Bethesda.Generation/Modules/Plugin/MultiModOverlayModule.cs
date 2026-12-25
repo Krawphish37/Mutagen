@@ -38,6 +38,7 @@ public class MultiModOverlayModule : GenerationModule
         sb.AppendLine("using System.Diagnostics.CodeAnalysis;");
         sb.AppendLine("using Loqui;");
         sb.AppendLine("using Mutagen.Bethesda.Plugins;");
+        sb.AppendLine("using Mutagen.Bethesda.Plugins.Analysis;");
         sb.AppendLine("using Mutagen.Bethesda.Plugins.Assets;");
         sb.AppendLine("using Mutagen.Bethesda.Plugins.Binary.Parameters;");
         sb.AppendLine("using Mutagen.Bethesda.Plugins.Binary.Streams;");
@@ -1733,7 +1734,7 @@ public class MultiModOverlayModule : GenerationModule
             }
             sb.AppendLine();
 
-            WriteMaskedValidation(sb, headerClassName);
+            WriteMaskedValidation(sb, headerClassName, isHeader: true);
             sb.AppendLine();
 
             foreach (var f in modHeaderObj.IterateFields())
@@ -1776,7 +1777,7 @@ public class MultiModOverlayModule : GenerationModule
             }
             sb.AppendLine();
 
-            WriteMaskedValidation(sb, className);
+            WriteMaskedValidation(sb, className, isHeader: false);
             sb.AppendLine();
 
             foreach (var f in statsObj.IterateFields())
@@ -1819,7 +1820,8 @@ public class MultiModOverlayModule : GenerationModule
         {
             foreach (var f in modHeaderObj.IterateFields())
             {
-                if (!AggregateHeaderFieldNames.Contains(f.Name)) continue;
+                // The description is compared apart: see WriteMaskedValidation
+                if (!AggregateHeaderFieldNames.Contains(f.Name) && f.Name != "Description") continue;
                 sb.AppendLine($"{f.Name} = false,");
             }
             if (statsObj != null)
@@ -1834,7 +1836,7 @@ public class MultiModOverlayModule : GenerationModule
         }
     }
 
-    private void WriteMaskedValidation(StructuredStringBuilder sb, string className)
+    private void WriteMaskedValidation(StructuredStringBuilder sb, string className, bool isHeader)
     {
         sb.AppendLine("private void ValidateConsistency()");
         using (sb.CurlyBrace())
@@ -1844,7 +1846,16 @@ public class MultiModOverlayModule : GenerationModule
             sb.AppendLine("for (int i = 1; i < _sources.Count; i++)");
             using (sb.CurlyBrace())
             {
-                sb.AppendLine("if (!first.Equals(_sources[i], _mustMatchMask))");
+                if (isHeader)
+                {
+                    // A split file but the first says in its description which part it is
+                    sb.AppendLine("if (!first.Equals(_sources[i], _mustMatchMask)");
+                    sb.AppendLine("    || (first.Description != _sources[i].Description && !MultiModFileAnalysis.IsPartDescription(_sources[i].Description)))");
+                }
+                else
+                {
+                    sb.AppendLine("if (!first.Equals(_sources[i], _mustMatchMask))");
+                }
                 using (sb.CurlyBrace())
                 {
                     sb.AppendLine($"throw new System.IO.InvalidDataException($\"{className}: source mod {{i}} disagrees with source mod 0 on must-match fields.\");");

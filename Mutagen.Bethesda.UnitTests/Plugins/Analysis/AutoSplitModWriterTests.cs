@@ -140,6 +140,54 @@ public class AutoSplitModWriterTests
         fileSystem.File.Exists(staleFile7).ShouldBeFalse();
     }
 
+    [Theory, MutagenModAutoData]
+    public void WriteThatFitsDeletesPartsOfEarlierSplit(
+        SplitTestPayload payload,
+        DirectoryPath existingOutputDirectory,
+        IFileSystem fileSystem)
+    {
+        payload.Mod.ModHeader.Description = "TheDescription";
+        for (uint i = 0; i < 5; i++)
+        {
+            payload.CreateFormListWithContents(70);
+        }
+
+        var modKey = payload.Mod.ModKey;
+        var param = BinaryWriteParameters.Default with { FileSystem = fileSystem };
+        string FileOf(string suffix) => Path.Combine(existingOutputDirectory.Path, $"{modKey.Name}{suffix}{Path.GetExtension(modKey.FileName)}");
+        var sut = new AutoSplitModWriter(new MultiModFileSplitter());
+        sut.Write<ISkyrimMod, ISkyrimModGetter>(payload.Mod, FileOf(""), param);
+        fileSystem.File.Exists(FileOf("_2")).ShouldBeTrue();
+
+        using (var merged = SkyrimMod.Create(SkyrimRelease.SkyrimSE)
+                   .FromPath(FileOf(""))
+                   .WithFileSystem(fileSystem)
+                   .WithAutoSplitSupport()
+                   .Construct())
+        {
+            merged.ModHeader.Description.ShouldBe("TheDescription");
+            merged.FormLists.Count.ShouldBe(5);
+        }
+
+        // Not ours: another program's plugin, one that can't be read, and a part of another mod
+        var foreign = new SkyrimMod(ModKey.FromFileName(Path.GetFileName(FileOf("_3"))), SkyrimRelease.SkyrimSE);
+        foreign.WriteToBinary(FileOf("_3"), param);
+        fileSystem.File.WriteAllText(FileOf("_4"), "unreadable");
+        var other = new SkyrimMod(ModKey.FromFileName(Path.GetFileName(FileOf("_5"))), SkyrimRelease.SkyrimSE);
+        other.ModHeader.Description = "Part 5 of Other.esp (split by Mutagen)";
+        other.WriteToBinary(FileOf("_5"), param);
+
+        var small = new SkyrimMod(modKey, SkyrimRelease.SkyrimSE);
+        small.FormLists.AddNew();
+        sut.Write<ISkyrimMod, ISkyrimModGetter>(small, FileOf(""), param);
+
+        fileSystem.File.Exists(FileOf("")).ShouldBeTrue();
+        fileSystem.File.Exists(FileOf("_2")).ShouldBeFalse();
+        fileSystem.File.Exists(FileOf("_3")).ShouldBeTrue();
+        fileSystem.File.Exists(FileOf("_4")).ShouldBeTrue();
+        fileSystem.File.Exists(FileOf("_5")).ShouldBeTrue();
+    }
+
     #region Load Order with Split Tests
 
     /// <summary>
@@ -585,7 +633,9 @@ public class AutoSplitModWriterTests
             readMod.ModHeader.Flags.HasFlag(SkyrimModHeader.HeaderFlag.Localized).ShouldBeTrue($"{p} flags");
             readMod.ModHeader.Stats.Version.ShouldBe(1.71f, $"{p} version");
             readMod.ModHeader.Author.ShouldBe("TheAuthor", $"{p} author");
-            readMod.ModHeader.Description.ShouldBe("TheDescription", $"{p} description");
+            readMod.ModHeader.Description.ShouldBe(
+                p == outputPath ? "TheDescription" : $"TheDescription\r\nPart 2 of {payload.Mod.ModKey.FileName} (split by Mutagen)",
+                $"{p} description");
         }
     }
 

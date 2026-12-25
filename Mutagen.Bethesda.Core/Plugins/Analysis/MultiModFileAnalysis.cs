@@ -103,6 +103,21 @@ public static class MultiModFileAnalysis
         return IsSplitFileName(candidate.Name, baseModKey.Name);
     }
 
+    private const string PartLineEnd = " (split by Mutagen)";
+
+    /// <summary>
+    /// The line that a split write puts into the header's description of every file but the first
+    /// </summary>
+    internal static string PartLine(int number, string baseFileName) => $"Part {number} of {baseFileName}{PartLineEnd}";
+
+    /// <summary>
+    /// Whether a header's description has the line of a split file, whatever its number and mod
+    /// </summary>
+    internal static bool IsPartDescription(string? description) =>
+        description != null
+        && description.Split('\n').Any(x => x.StartsWith("Part ", StringComparison.Ordinal)
+                                            && x.TrimEnd('\r').EndsWith(PartLineEnd, StringComparison.Ordinal));
+
     /// <summary>
     /// Detects split files matching the pattern ModKey.ext, ModKey_2.ext, ModKey_3.ext, etc.
     /// First file is the base (no suffix), subsequent files have _2, _3, etc.

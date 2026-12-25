@@ -3,6 +3,7 @@ using System.Collections;
 using System.Diagnostics.CodeAnalysis;
 using Loqui;
 using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Analysis;
 using Mutagen.Bethesda.Plugins.Assets;
 using Mutagen.Bethesda.Plugins.Binary.Parameters;
 using Mutagen.Bethesda.Plugins.Binary.Streams;
@@ -521,6 +522,7 @@ internal class MergedOblivionModHeader : IOblivionModHeaderGetter
 
     private static readonly OblivionModHeader.TranslationMask _mustMatchMask = new OblivionModHeader.TranslationMask(defaultOn: true)
     {
+        Description = false,
         MasterReferences = false,
         Stats = new ModStats.TranslationMask(defaultOn: true)
         {
@@ -543,7 +545,8 @@ internal class MergedOblivionModHeader : IOblivionModHeaderGetter
         var first = _sources[0];
         for (int i = 1; i < _sources.Count; i++)
         {
-            if (!first.Equals(_sources[i], _mustMatchMask))
+            if (!first.Equals(_sources[i], _mustMatchMask)
+                || (first.Description != _sources[i].Description && !MultiModFileAnalysis.IsPartDescription(_sources[i].Description)))
             {
                 throw new System.IO.InvalidDataException($"MergedOblivionModHeader: source mod {i} disagrees with source mod 0 on must-match fields.");
             }

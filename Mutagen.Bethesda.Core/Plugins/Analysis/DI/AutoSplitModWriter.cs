@@ -1,10 +1,14 @@
 using System.IO.Abstractions;
 using Mutagen.Bethesda.Plugins.Analysis;
+using Mutagen.Bethesda.Plugins.Binary.Headers;
 using Mutagen.Bethesda.Plugins.Binary.Parameters;
 using Mutagen.Bethesda.Plugins.Exceptions;
 using Mutagen.Bethesda.Plugins.Internals;
+using Mutagen.Bethesda.Plugins.Meta;
 using Mutagen.Bethesda.Plugins.Order;
 using Mutagen.Bethesda.Plugins.Records;
+using Mutagen.Bethesda.Plugins.Records.Internals;
+using Mutagen.Bethesda.Strings;
 using Noggog;
 
 namespace Mutagen.Bethesda.Plugins.Analysis.DI;
@@ -24,6 +28,7 @@ public class AutoSplitModWriter : IAutoSplitModWriter
 
     /// <summary>
     /// Writes a mod to the specified path, automatically splitting if master limit is exceeded.
+    /// If it fits into one file, the Name_2, Name_3, ... files of an earlier split of it are deleted: those whose header's description says so.
     /// </summary>
     /// <typeparam name="TMod">Mutable mod type</typeparam>
     /// <typeparam name="TModGetter">Getter mod type</typeparam>
@@ -48,7 +53,11 @@ public class AutoSplitModWriter : IAutoSplitModWriter
         {
             // Split and write multiple files
             WriteWithSplit<TMod, TModGetter>(mod, path, param, fileSystem);
+            return;
         }
+
+        // Only now that the new file is in place
+        DeletePartsOfEarlierSplit(path, mod.GameRelease, param, fileSystem);
     }
 
     private void WriteWithSplit<TMod, TModGetter>(
@@ -70,6 +79,8 @@ public class AutoSplitModWriter : IAutoSplitModWriter
         // The master styles let it also keep Full masters within the Full FormID indices on separated master games
         var splitMods = _splitter.Split<TMod, TModGetter>(mutableMod, Constants.PluginMasterLimit, param.MasterFlagsLookup);
 
+        MarkParts(splitMods, param);
+
         // Clean up old split files that are no longer needed
         CleanupOldSplitFiles(path, splitMods.Count, fileSystem);
 
@@ -88,6 +99,98 @@ public class AutoSplitModWriter : IAutoSplitModWriter
                 StringsWriter = splitParam.StringsWriter?.ForMod(splitMod.ModKey)
             });
         }
+    }
+
+    // The game's limit of a header's description, its closing zero included
+    private const int MaxDescriptionLength = 512;
+
+    private static IMutagenEncoding DescriptionEncoding(GameRelease release, BinaryWriteParameters param) =>
+        (param.Encodings ?? GameConstants.Get(release).Encodings).NonTranslated;
+
+    /// <summary>
+    /// Every file but the first says in its header which part of which mod it is, so that a later write knows it for its own
+    /// </summary>
+    private static void MarkParts<TMod>(IReadOnlyList<TMod> splitMods, BinaryWriteParameters param)
+        where TMod : IMod
+    {
+        for (int i = 1; i < splitMods.Count; i++)
+        {
+            var header = splitMods[i].ModHeader;
+            var line = MultiModFileAnalysis.PartLine(i + 1, splitMods[0].ModKey.FileName);
+
+            // A name that the file's encoding doesn't hold couldn't be known again, and the write would refuse the text
+            var encoding = DescriptionEncoding(splitMods[i].GameRelease, param);
+            var bytes = new byte[encoding.GetByteCount(line)];
+            encoding.GetBytes(line, bytes);
+            if (encoding.GetString(bytes) != line) continue;
+
+            if (string.IsNullOrEmpty(header.Description))
+            {
+                header.Description = line;
+                continue;
+            }
+
+            // The first file has the mod's description in full
+            line = "\r\n" + line;
+            var room = Math.Max(0, MaxDescriptionLength - 1 - line.Length);
+            var own = header.Description;
+            header.Description = (own.Length > room ? own.Substring(0, room) : own) + line;
+        }
+    }
+
+    private static void DeletePartsOfEarlierSplit(
+        FilePath path,
+        GameRelease release,
+        BinaryWriteParameters param,
+        IFileSystem fileSystem)
+    {
+        foreach (var (filePath, splitNumber) in FindSplitFiles(path, fileSystem))
+        {
+            try
+            {
+                if (IsPart(filePath, MultiModFileAnalysis.PartLine(splitNumber, Path.GetFileName(path.Path)), release, param, fileSystem)
+                    && !HasMaster(path, ModKey.FromFileName(Path.GetFileName(filePath)), release, param, fileSystem))
+                {
+                    fileSystem.File.Delete(filePath);
+                }
+            }
+            catch
+            {
+                // A file that can't be read isn't known to be ours, and one that can't be deleted doesn't fail the write
+            }
+        }
+    }
+
+    // A mod made with the old parts in its load order can refer to records of theirs
+    private static bool HasMaster(
+        FilePath path,
+        ModKey master,
+        GameRelease release,
+        BinaryWriteParameters param,
+        IFileSystem fileSystem)
+    {
+        var modPath = ModPath.FromPath(path);
+        return ModHeaderFrame.FromPath(modPath, release, fileSystem)
+            .Masters(modPath.ModKey, DescriptionEncoding(release, param))
+            .Any(x => x.Master == master);
+    }
+
+    private static bool IsPart(
+        FilePath filePath,
+        string partLine,
+        GameRelease release,
+        BinaryWriteParameters param,
+        IFileSystem fileSystem)
+    {
+        var header = ModHeaderFrame.FromPath(ModPath.FromPath(filePath), release, fileSystem);
+        foreach (var subrecord in header.EnumerateSubrecords())
+        {
+            if (subrecord.RecordType != RecordTypes.SNAM) continue;
+            return subrecord.Frame.AsString(DescriptionEncoding(release, param))
+                .Split('\n')
+                .Any(x => string.Equals(x.TrimEnd('\r'), partLine, StringComparison.OrdinalIgnoreCase));
+        }
+        return false;
     }
 
     private BinaryWriteParameters AugmentParamsWithSplitModKeys<TMod>(
@@ -206,8 +309,9 @@ public class AutoSplitModWriter : IAutoSplitModWriter
         return Path.Combine(directory, splitFileName);
     }
 
-    private void CleanupOldSplitFiles(FilePath originalPath, int currentSplitCount, IFileSystem fileSystem)
+    private static List<(string Path, int SplitNumber)> FindSplitFiles(FilePath originalPath, IFileSystem fileSystem)
     {
+        var found = new List<(string Path, int SplitNumber)>();
         var directory = Path.GetDirectoryName(originalPath.Path);
         if (string.IsNullOrEmpty(directory))
         {
@@ -222,12 +326,22 @@ public class AutoSplitModWriter : IAutoSplitModWriter
 
         foreach (var filePath in fileSystem.Directory.EnumerateFiles(directory, searchPattern))
         {
-            var fileName = Path.GetFileNameWithoutExtension(filePath);
+            if (MultiModFileAnalysis.IsSplitFileName(Path.GetFileNameWithoutExtension(filePath), fileNameWithoutExtension, out var splitNumber))
+            {
+                found.Add((filePath, splitNumber));
+            }
+        }
 
+        return found;
+    }
+
+    private static void CleanupOldSplitFiles(FilePath originalPath, int currentSplitCount, IFileSystem fileSystem)
+    {
+        foreach (var (filePath, splitNumber) in FindSplitFiles(originalPath, fileSystem))
+        {
             // With new naming: currentSplitCount=2 means files are Name.esp + Name_2.esp
             // Delete files where suffix number > currentSplitCount (so _3, _4, etc.)
-            if (MultiModFileAnalysis.IsSplitFileName(fileName, fileNameWithoutExtension, out var splitNumber)
-                && splitNumber > currentSplitCount)
+            if (splitNumber > currentSplitCount)
             {
                 try
                 {
