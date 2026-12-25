@@ -600,25 +600,10 @@ public abstract class Processor
         Instructions.SetSubstitution(fileOffset + subRecord.Location + Constants.HeaderLength, b);
     }
 
+    // Mutagen writes minus zero and the smallest float as they are stored, so the originals keep them: this steps past the float
     public void ProcessZeroFloat(ReadOnlySpan<byte> span, ref long offsetLoc)
     {
         offsetLoc += 4;
-        var f = span.Float();
-        if (f == float.Epsilon)
-        {
-            Instructions.SetSubstitution(
-                offsetLoc - 4,
-                new byte[4]);
-            return;
-        }
-
-        uint floatInt = span.UInt32();
-        if (floatInt == 0x80000000)
-        {
-            Instructions.SetSubstitution(
-                offsetLoc - 4,
-                new byte[4]);
-        }
     }
 
     public bool ProcessRotationFloats(SubrecordPinFrame pin, long offsetLoc, ref int loc, int amount, float multiplier = 57.2958f)

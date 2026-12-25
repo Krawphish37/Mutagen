@@ -81,16 +81,9 @@ public sealed class FloatBinaryTranslation<TReader, TWriter> : PrimitiveBinaryTr
 
     public override void Write(TWriter writer, float item)
     {
-        // The smallest float is written as it is held, as it is read (Oblivion.esm DATorch02 and Torch02 store
-        // FalloffExponent 00000001; it was written as 0)
-        if (item == 0f)
-        {
-            writer.Write(0);
-        }
-        else
-        {
-            writer.Write(item);
-        }
+        // Every value is written as it is held, as it is read: the smallest float too (Oblivion.esm DATorch02 and Torch02
+        // store FalloffExponent 00000001), and minus zero (000816:Oblivion.esm, a door's XTEL)
+        writer.Write(item);
     }
 
     public void Write(

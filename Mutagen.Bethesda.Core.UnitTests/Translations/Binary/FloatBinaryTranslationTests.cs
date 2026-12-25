@@ -61,6 +61,16 @@ public class FloatBinaryTranslationTests
     }
     
     [Fact]
+    public void WriteMinusZero()
+    {
+        // Written as it is held (official writes it as 0): shown by its bytes, as -0.0 equals 0.0
+        var minusZero = new byte[] { 0, 0, 0, 0x80 };
+        GetWriteArray((transl, writer) => transl.Write(writer, -0f)).ShouldBe(minusZero);
+        GetWriteArray((transl, writer) => transl.Write(writer, -0f, multiplier: 2f, divisor: null)).ShouldBe(minusZero);
+        GetWriteArray((transl, writer) => transl.Write(writer, -0f, multiplier: null, divisor: 2f)).ShouldBe(minusZero);
+    }
+    
+    [Fact]
     public void WriteTypical()
     {
         RunTypicalWriteTest((transl, writer) =>
