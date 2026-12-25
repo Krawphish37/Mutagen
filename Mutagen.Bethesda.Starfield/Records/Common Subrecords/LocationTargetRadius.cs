@@ -147,7 +147,8 @@ partial class LocationTargetRadiusBinaryCreateTranslation
         var (radius, asInteger) = LocationTargetRadius.RadiusFromStored(frame.ReadUInt32());
         item.Radius = radius;
         item.RadiusStoredAsInteger = asInteger;
-        ValuePositionRecorder.Value(frame, nameof(item.Radius), at);
+        // As a whole number the four bytes aren't the decimal that Radius gives
+        ValuePositionRecorder.Value(frame, nameof(item.Radius), at, converted: asInteger);
     }
 }
 
