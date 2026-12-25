@@ -8,7 +8,7 @@
       <RefDirect name="Model" refName="Model" />
       <FormLink name="Script" recordType="SCRI" refName="Script" />
       <RefDirect name="Destructible" refName="Destructible" />
-      <ByteArray name="MarkerFlags" recordType="MNAM" nullable="False" byteLength="4" />
+      <Enum name="MarkerFlags" enumName="Furniture.MarkerFlag" recordType="MNAM" nullable="False" byteLength="4" binary="Custom" />
     </Fields>
     <LinkInterface>IPackageLocationObject</LinkInterface>
     <LinkInterface>IPackageTargetObject</LinkInterface>
