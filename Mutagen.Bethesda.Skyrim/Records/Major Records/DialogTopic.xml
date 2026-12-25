@@ -11,6 +11,9 @@
       <!-- Setting Subtype sets this to the subtype's own, as official writes it: 24 topics of the two DLCs store another
            (013DF6:Dawnguard.esm). After Subtype, so that a copy sets it last (M99) -->
       <Enum name="Category" enumName="DialogTopic.CategoryEnum" byteLength="1" binary="NoGeneration" />
+      <!-- The subtype's number as DATA holds it. Setting Subtype sets this to the subtype's own: 1,541 topics store an older
+           one, mostly six lower (013A9E:Skyrim.esm). After Subtype, so that a copy sets it last -->
+      <UInt16 name="SubtypeNumber" binary="NoGeneration" />
       <CustomLogic name="Data" recordType="DATA" />
       <CustomLogic name="SubtypeMarker" recordType="SNAM" />
       <CustomLogic name="ResponseCount" recordType="TIFC" />

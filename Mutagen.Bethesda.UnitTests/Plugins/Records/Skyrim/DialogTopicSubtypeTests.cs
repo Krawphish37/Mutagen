@@ -267,15 +267,46 @@ public class DialogTopicSubtypeTests
     }
 
     [Fact]
-    public void LegacyRecord_WritesBackRenumbered()
+    public void LegacyRecord_KeepsItsNumber()
     {
         var bytes = MakeTopicBytes(new byte[] { 0x00, 0x07, 0x49, 0x00 }, "HELO");
 
         var written = Write(ReadDirect(bytes));
 
-        Subrecord(written, "DATA").ShouldBe(new byte[] { 0x00, 0x07, 0x4F, 0x00 });
+        ReadDirect(bytes).SubtypeNumber.ShouldBe((ushort)0x49);
+        ReadOverlay(bytes).SubtypeNumber.ShouldBe((ushort)0x49);
+        Subrecord(written, "DATA").ShouldBe(new byte[] { 0x00, 0x07, 0x49, 0x00 });
         Subrecord(written, "SNAM").ShouldBe(Encoding.ASCII.GetBytes("HELO"));
         Write(ReadOverlay(bytes)).ShouldBe(written);
+        Write(((DialogTopic)ReadDirect(bytes)).DeepCopy()).ShouldBe(written);
+        Write(ReadOverlay(bytes).DeepCopy()).ShouldBe(written);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void LegacyRecord_WhoseSubtypeIsSet_GetsTodaysNumber(bool snamFirst)
+    {
+        var bytes = MakeTopicBytes(new byte[] { 0x00, 0x07, 0x49, 0x00 }, "HELO", snamFirst: snamFirst);
+
+        var topic = (DialogTopic)ReadDirect(bytes);
+        topic.SubtypeNumber.ShouldBe((ushort)0x49);
+        topic.Subtype = DialogTopic.SubtypeEnum.Hello;
+
+        Subrecord(Write(topic), "DATA").ShouldBe(new byte[] { 0x00, 0x07, 0x4F, 0x00 });
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData(new byte[] { 0x01, 0x03 })]
+    public void WithoutAStoredNumber_TheSubtypesOwn(byte[]? data)
+    {
+        var bytes = MakeTopicBytes(data, "HELO");
+
+        foreach (var topic in new[] { ReadDirect(bytes), ReadOverlay(bytes) })
+        {
+            topic.SubtypeNumber.ShouldBe((ushort)0x4F);
+        }
     }
 
     [Fact]
@@ -287,7 +318,7 @@ public class DialogTopicSubtypeTests
 
         ReadDirect(bytes).Subtype.ShouldBe(DialogTopic.SubtypeEnum.CustomFVDL);
         ReadOverlay(bytes).Subtype.ShouldBe(DialogTopic.SubtypeEnum.CustomFVDL);
-        Subrecord(written, "DATA").ShouldBe(new byte[] { 0x00, 0x07, 0x67, 0x00 });
+        Subrecord(written, "DATA").ShouldBe(new byte[] { 0x00, 0x07, 0x17, 0x00 });
         Subrecord(written, "SNAM").ShouldBe(Encoding.ASCII.GetBytes("FVDL"));
         ReadDirect(written).Subtype.ShouldBe(DialogTopic.SubtypeEnum.CustomFVDL);
         Write(ReadOverlay(bytes)).ShouldBe(written);
@@ -301,7 +332,7 @@ public class DialogTopicSubtypeTests
         var written = Write(ReadDirect(bytes));
 
         Subrecord(written, "SNAM").ShouldBe(Encoding.ASCII.GetBytes("CUST"));
-        Subrecord(written, "DATA").ShouldBe(new byte[] { 0x00, 0x00, 0x00, 0x00 });
+        Subrecord(written, "DATA").ShouldBe(new byte[] { 0x00, 0x00, 0x49, 0x00 });
         Write(ReadOverlay(bytes)).ShouldBe(written);
     }
 

@@ -40,8 +40,8 @@ public partial class DialogTopic
     private SubtypeEnum _subtype;
 
     /// <summary>
-    /// The topic's subtype. Setting it sets <see cref="Category"/> to the subtype's own (<see cref="CategoryFromSubtype"/>);
-    /// for another category, set that afterwards.
+    /// The topic's subtype. Setting it sets <see cref="Category"/> to the subtype's own (<see cref="CategoryFromSubtype"/>)
+    /// and <see cref="SubtypeNumber"/> to the subtype's number; for others, set those afterwards.
     /// </summary>
     public SubtypeEnum Subtype
     {
@@ -50,28 +50,34 @@ public partial class DialogTopic
         {
             _subtype = value;
             Category = CategoryFromSubtype(value) ?? default;
+            SubtypeNumber = OwnNumber(value);
         }
     }
+
+    // The number that the game gives the subtype today
+    internal static ushort OwnNumber(SubtypeEnum subtype) => unchecked((ushort)subtype);
 
     // What the record's DATA holds, and whether its SNAM named the subtype, while it is read: they come in either order
     private (CategoryEnum Category, ushort Number)? _dataRead;
     private bool _markerRead;
 
-    internal void ReadCategory(ReadOnlySpan<byte> data)
+    internal void ReadData(ReadOnlySpan<byte> data)
     {
         _dataRead = data.Length >= 4 ? ((CategoryEnum)data[1], BinaryPrimitives.ReadUInt16LittleEndian(data.Slice(2))) : null;
-        TakeCategory();
+        TakeData();
     }
 
     internal void ReadSubtype(SubtypeEnum subtype)
     {
         Subtype = subtype;
         _markerRead = true;
-        TakeCategory();
+        TakeData();
     }
 
-    private void TakeCategory()
+    private void TakeData()
     {
+        // The number as it is stored: an older one names the same subtype
+        SubtypeNumber = _dataRead?.Number ?? OwnNumber(Subtype);
         if (_markerRead && _dataRead is { } read && IsOwnCategory(read.Number, Subtype)) Category = read.Category;
     }
 
@@ -365,7 +371,7 @@ partial class DialogTopicBinaryCreateTranslation
         {
             item.TopicFlags = (DialogTopic.TopicFlag)content[0];
         }
-        (item as DialogTopic)?.ReadCategory(content);
+        (item as DialogTopic)?.ReadData(content);
         return (int)DialogTopic_FieldIndex.TopicFlags;
     }
 
@@ -397,7 +403,7 @@ partial class DialogTopicBinaryWriteTranslation
         {
             writer.Write((byte)item.TopicFlags);
             writer.Write((byte)item.Category);
-            writer.Write(unchecked((ushort)item.Subtype));
+            writer.Write(item.SubtypeNumber);
         }
     }
 
@@ -555,6 +561,15 @@ partial class DialogTopicBinaryOverlay
     }
 
     public DialogTopic.SubtypeEnum Subtype => DialogTopic.SubtypeFromMarker(SubtypeMarker) ?? default;
+
+    public ushort SubtypeNumber
+    {
+        get
+        {
+            var data = DataContent;
+            return data.Length >= 4 ? BinaryPrimitives.ReadUInt16LittleEndian(data.Slice(2)) : DialogTopic.OwnNumber(Subtype);
+        }
+    }
 
     public DialogTopic.CategoryEnum Category
     {

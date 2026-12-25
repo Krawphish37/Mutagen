@@ -235,7 +235,7 @@ public class SkyrimProcessor : Processor
             formKey,
             fileOffset);
 
-        // Derive DATA's subtype from SNAM, and its category where the two disagree
+        // Derive DATA's category from SNAM where the two disagree; the subtype's number is kept as it is stored
         if (majorFrame.TryFindSubrecord(RecordTypes.DATA, out var dialDataRec)
             && dialDataRec.ContentLength >= 4)
         {
@@ -250,16 +250,14 @@ public class SkyrimProcessor : Processor
             }
 
             var stored = BinaryPrimitives.ReadUInt16LittleEndian(dialDataRec.Content.Slice(2));
-            byte[] derived = new byte[3];
-            derived[0] = marked && (stored == (ushort)subtype || stored + 6 == (ushort)subtype)
+            var category = marked && (stored == (ushort)subtype || stored + 6 == (ushort)subtype)
                 ? dialDataRec.Content[1]
                 : (byte)(DialogTopic.CategoryFromSubtype(subtype) ?? default);
-            BinaryPrimitives.WriteUInt16LittleEndian(derived.AsSpan(1), (ushort)subtype);
-            if (!dialDataRec.Content.Slice(1, 3).SequenceEqual(derived))
+            if (dialDataRec.Content[1] != category)
             {
                 Instructions.SetSubstitution(
                     fileOffset + dialDataRec.Location + stream.MetaData.Constants.SubConstants.HeaderLength + 1,
-                    derived);
+                    new byte[] { category });
             }
         }
 
