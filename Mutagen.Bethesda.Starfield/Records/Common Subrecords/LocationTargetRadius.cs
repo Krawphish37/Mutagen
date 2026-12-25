@@ -1,5 +1,6 @@
 using Mutagen.Bethesda.Plugins.Binary.Streams;
 using Mutagen.Bethesda.Plugins.Binary.Translations;
+using System.Buffers.Binary;
 using System.Diagnostics;
 
 namespace Mutagen.Bethesda.Starfield;
@@ -12,6 +13,42 @@ public partial class LocationTargetRadius
     public ALocationTarget Target { get; set; } = new LocationFallback();
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
     IALocationTargetGetter ILocationTargetRadiusGetter.Target => Target;
+
+    private float _radius;
+
+    /// <summary>
+    /// The radius. Setting it sets <see cref="RadiusStoredAsInteger"/> to false; to store it as a whole number, set that afterwards.
+    /// </summary>
+    public float Radius
+    {
+        get => _radius;
+        set
+        {
+            _radius = value;
+            RadiusStoredAsInteger = false;
+        }
+    }
+
+    /// <summary>
+    /// Whether the file stores the radius as a whole number, as some of the game's packages do. A radius that is no whole
+    /// number of 0 to 8,388,608 is written as a decimal all the same.
+    /// </summary>
+    public bool RadiusStoredAsInteger { get; set; }
+
+    // The largest whole number a radius is taken for: up to it, every one is a decimal's value too, so that a save gives the
+    // same bytes. As decimals, these four bytes are below 1.2e-38, which no radius can mean
+    private const uint LargestInteger = 1 << 23;
+
+    /// <summary>
+    /// The radius that these four bytes stand for, and whether they are a whole number. 0 is a decimal.
+    /// </summary>
+    internal static (float Radius, bool AsInteger) RadiusFromStored(uint stored) =>
+        stored is > 0 and <= LargestInteger ? ((float)stored, true) : (BitConverter.UInt32BitsToSingle(stored), false);
+
+    internal static uint RadiusToStored(float radius, bool asInteger) =>
+        asInteger && radius is > 0 and <= LargestInteger && radius == MathF.Truncate(radius)
+            ? (uint)radius
+            : BitConverter.SingleToUInt32Bits(radius);
 
     public enum LocationType
     {
@@ -107,10 +144,24 @@ partial class LocationTargetRadiusBinaryCreateTranslation
     {
         item.Target = GetLocationTarget(frame);
     }
+
+    public static partial void FillBinaryRadiusCustom(MutagenFrame frame, ILocationTargetRadius item)
+    {
+        var at = ValuePositionRecorder.Here(frame);
+        var (radius, asInteger) = LocationTargetRadius.RadiusFromStored(frame.ReadUInt32());
+        item.Radius = radius;
+        item.RadiusStoredAsInteger = asInteger;
+        ValuePositionRecorder.Value(frame, nameof(item.Radius), at);
+    }
 }
 
 partial class LocationTargetRadiusBinaryWriteTranslation
 {
+    public static partial void WriteBinaryRadiusCustom(MutagenWriter writer, ILocationTargetRadiusGetter item)
+    {
+        writer.Write(LocationTargetRadius.RadiusToStored(item.Radius, item.RadiusStoredAsInteger));
+    }
+
     public static partial void WriteBinaryTargetCustom(MutagenWriter writer, ILocationTargetRadiusGetter item)
     {
         var target = item.Target;
@@ -156,6 +207,13 @@ partial class LocationTargetRadiusBinaryOverlay
     public partial IALocationTargetGetter GetTargetCustom(int location);
     public IALocationTargetGetter Target => GetTargetCustom(location: 0x0);
     #endregion
+
+    private (float Radius, bool AsInteger) StoredRadius =>
+        LocationTargetRadius.RadiusFromStored(BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0x8, 0x4)));
+
+    public float Radius => StoredRadius.Radius;
+
+    public bool RadiusStoredAsInteger => StoredRadius.AsInteger;
     
     public partial IALocationTargetGetter GetTargetCustom(int location)
     {

@@ -3,7 +3,10 @@
   <Object name="LocationTargetRadius" objType="Subrecord">
     <Fields>
       <RefDirect name="Target" refName="ALocationTarget" byteLength="8" generateClassMembers="false" binary="Custom" selectedBy="here:Int32" selectorEnum="LocationTargetRadius.LocationType" fills="Target" />
-      <Float name="Radius" />
+      <!-- Some files store it as a whole number (021E76:Starfield.esm: E8 03 00 00, 1000), which reads as a tiny decimal.
+           RadiusStoredAsInteger says so, and setting Radius sets that to false: after Radius, so that a copy sets it last -->
+      <Float name="Radius" binary="Custom" byteLength="4" generateClassMembers="false" fills="Radius,RadiusStoredAsInteger" />
+      <Bool name="RadiusStoredAsInteger" binary="NoGeneration" />
       <Break />
       <UInt32 name="CollectionIndex" />
     </Fields>
