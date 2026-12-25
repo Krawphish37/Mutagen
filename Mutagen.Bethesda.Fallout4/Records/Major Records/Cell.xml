@@ -119,6 +119,8 @@
       <Break />
       <Float name="NearHeightMid" />
       <Float name="NearHeightRange" default="10000" />
+      <!-- A short record lacks the two (590 cells): the game then takes FogNearColor and FogFarColor for them. They read as 0 there,
+           and Versioning has Break0: with the low fog's colors put in, a program that changes those would save the old ones here -->
       <Color name="ForColorHighNear" binaryType="Alpha" />
       <Color name="ForColorHighFar" binaryType="Alpha" />
       <Float name="HighDensityScale" default="1" />

@@ -23,6 +23,8 @@
           <Break />
           <Float name="NearHeightMid" />
           <Float name="NearHeightRange" default="10000" />
+          <!-- A short record lacks the two (50 templates): the game then takes FogNearColor and FogFarColor for them. They read as 0 there,
+               and DATADataTypeState has Break0 (see CellLighting in Cell.xml) -->
           <Color name="FogColorHighNear" binaryType="Alpha" />
           <Color name="FogColorHighFar" binaryType="Alpha" />
           <Float name="HighDensityScale" default="1" />
