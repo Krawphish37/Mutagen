@@ -17,7 +17,9 @@ public partial class LocationTargetRadius
     private float _radius;
 
     /// <summary>
-    /// The radius. Setting it sets <see cref="RadiusStoredAsInteger"/> to false; to store it as a whole number, set that afterwards.
+    /// The radius. Setting it sets <see cref="RadiusStoredAsInteger"/> to false; to store it as a whole number, set that afterwards.<br/>
+    /// That says whether the file stores the radius as a whole number, as some of the game's packages do. A radius that is no
+    /// whole number of 0 to 8,388,608 is written as a decimal all the same.
     /// </summary>
     public float Radius
     {
@@ -28,12 +30,6 @@ public partial class LocationTargetRadius
             RadiusStoredAsInteger = false;
         }
     }
-
-    /// <summary>
-    /// Whether the file stores the radius as a whole number, as some of the game's packages do. A radius that is no whole
-    /// number of 0 to 8,388,608 is written as a decimal all the same.
-    /// </summary>
-    public bool RadiusStoredAsInteger { get; set; }
 
     // The largest whole number a radius is taken for: up to it, every one is a decimal's value too, so that a save gives the
     // same bytes. As decimals, these four bytes are below 1.2e-38, which no radius can mean
