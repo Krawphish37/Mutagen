@@ -53,8 +53,8 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
-        #region Radius
-        public Single Radius { get; set; } = default(Single);
+        #region RadiusStoredAsInteger
+        public Boolean RadiusStoredAsInteger { get; set; } = default(Boolean);
         #endregion
         #region CollectionIndex
         public UInt32 CollectionIndex { get; set; } = default(UInt32);
@@ -101,6 +101,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.Versioning = initialValue;
                 this.Target = new MaskItem<TItem, ALocationTarget.Mask<TItem>?>(initialValue, new ALocationTarget.Mask<TItem>(initialValue));
                 this.Radius = initialValue;
+                this.RadiusStoredAsInteger = initialValue;
                 this.CollectionIndex = initialValue;
             }
 
@@ -108,11 +109,13 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Versioning,
                 TItem Target,
                 TItem Radius,
+                TItem RadiusStoredAsInteger,
                 TItem CollectionIndex)
             {
                 this.Versioning = Versioning;
                 this.Target = new MaskItem<TItem, ALocationTarget.Mask<TItem>?>(Target, new ALocationTarget.Mask<TItem>(Target));
                 this.Radius = Radius;
+                this.RadiusStoredAsInteger = RadiusStoredAsInteger;
                 this.CollectionIndex = CollectionIndex;
             }
 
@@ -128,6 +131,7 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Versioning;
             public MaskItem<TItem, ALocationTarget.Mask<TItem>?>? Target { get; set; }
             public TItem Radius;
+            public TItem RadiusStoredAsInteger;
             public TItem CollectionIndex;
             #endregion
 
@@ -144,6 +148,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Versioning, rhs.Versioning)) return false;
                 if (!object.Equals(this.Target, rhs.Target)) return false;
                 if (!object.Equals(this.Radius, rhs.Radius)) return false;
+                if (!object.Equals(this.RadiusStoredAsInteger, rhs.RadiusStoredAsInteger)) return false;
                 if (!object.Equals(this.CollectionIndex, rhs.CollectionIndex)) return false;
                 return true;
             }
@@ -153,6 +158,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Versioning);
                 hash.Add(this.Target);
                 hash.Add(this.Radius);
+                hash.Add(this.RadiusStoredAsInteger);
                 hash.Add(this.CollectionIndex);
                 return hash.ToHashCode();
             }
@@ -169,6 +175,7 @@ namespace Mutagen.Bethesda.Starfield
                     if (this.Target.Specific != null && !this.Target.Specific.All(eval)) return false;
                 }
                 if (!eval(this.Radius)) return false;
+                if (!eval(this.RadiusStoredAsInteger)) return false;
                 if (!eval(this.CollectionIndex)) return false;
                 return true;
             }
@@ -184,6 +191,7 @@ namespace Mutagen.Bethesda.Starfield
                     if (this.Target.Specific != null && this.Target.Specific.Any(eval)) return true;
                 }
                 if (eval(this.Radius)) return true;
+                if (eval(this.RadiusStoredAsInteger)) return true;
                 if (eval(this.CollectionIndex)) return true;
                 return false;
             }
@@ -202,6 +210,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.Versioning = eval(this.Versioning);
                 obj.Target = this.Target == null ? null : new MaskItem<R, ALocationTarget.Mask<R>?>(eval(this.Target.Overall), this.Target.Specific?.Translate(eval));
                 obj.Radius = eval(this.Radius);
+                obj.RadiusStoredAsInteger = eval(this.RadiusStoredAsInteger);
                 obj.CollectionIndex = eval(this.CollectionIndex);
             }
             #endregion
@@ -232,6 +241,10 @@ namespace Mutagen.Bethesda.Starfield
                     if (printMask?.Radius ?? true)
                     {
                         sb.AppendItem(Radius, "Radius");
+                    }
+                    if (printMask?.RadiusStoredAsInteger ?? true)
+                    {
+                        sb.AppendItem(RadiusStoredAsInteger, "RadiusStoredAsInteger");
                     }
                     if (printMask?.CollectionIndex ?? true)
                     {
@@ -264,6 +277,7 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Versioning;
             public MaskItem<Exception?, ALocationTarget.ErrorMask?>? Target;
             public Exception? Radius;
+            public Exception? RadiusStoredAsInteger;
             public Exception? CollectionIndex;
             #endregion
 
@@ -279,6 +293,8 @@ namespace Mutagen.Bethesda.Starfield
                         return Target;
                     case LocationTargetRadius_FieldIndex.Radius:
                         return Radius;
+                    case LocationTargetRadius_FieldIndex.RadiusStoredAsInteger:
+                        return RadiusStoredAsInteger;
                     case LocationTargetRadius_FieldIndex.CollectionIndex:
                         return CollectionIndex;
                     default:
@@ -299,6 +315,9 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case LocationTargetRadius_FieldIndex.Radius:
                         this.Radius = ex;
+                        break;
+                    case LocationTargetRadius_FieldIndex.RadiusStoredAsInteger:
+                        this.RadiusStoredAsInteger = ex;
                         break;
                     case LocationTargetRadius_FieldIndex.CollectionIndex:
                         this.CollectionIndex = ex;
@@ -322,6 +341,9 @@ namespace Mutagen.Bethesda.Starfield
                     case LocationTargetRadius_FieldIndex.Radius:
                         this.Radius = (Exception?)obj;
                         break;
+                    case LocationTargetRadius_FieldIndex.RadiusStoredAsInteger:
+                        this.RadiusStoredAsInteger = (Exception?)obj;
+                        break;
                     case LocationTargetRadius_FieldIndex.CollectionIndex:
                         this.CollectionIndex = (Exception?)obj;
                         break;
@@ -336,6 +358,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (Versioning != null) return true;
                 if (Target != null) return true;
                 if (Radius != null) return true;
+                if (RadiusStoredAsInteger != null) return true;
                 if (CollectionIndex != null) return true;
                 return false;
             }
@@ -370,6 +393,9 @@ namespace Mutagen.Bethesda.Starfield
                     sb.AppendItem(Radius, "Radius");
                 }
                 {
+                    sb.AppendItem(RadiusStoredAsInteger, "RadiusStoredAsInteger");
+                }
+                {
                     sb.AppendItem(CollectionIndex, "CollectionIndex");
                 }
             }
@@ -383,6 +409,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Versioning = this.Versioning.Combine(rhs.Versioning);
                 ret.Target = this.Target.Combine(rhs.Target, (l, r) => l.Combine(r));
                 ret.Radius = this.Radius.Combine(rhs.Radius);
+                ret.RadiusStoredAsInteger = this.RadiusStoredAsInteger.Combine(rhs.RadiusStoredAsInteger);
                 ret.CollectionIndex = this.CollectionIndex.Combine(rhs.CollectionIndex);
                 return ret;
             }
@@ -410,6 +437,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Versioning;
             public ALocationTarget.TranslationMask? Target;
             public bool Radius;
+            public bool RadiusStoredAsInteger;
             public bool CollectionIndex;
             #endregion
 
@@ -422,6 +450,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.OnOverall = onOverall;
                 this.Versioning = defaultOn;
                 this.Radius = defaultOn;
+                this.RadiusStoredAsInteger = defaultOn;
                 this.CollectionIndex = defaultOn;
             }
 
@@ -441,6 +470,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Versioning, null));
                 ret.Add((Target != null ? Target.OnOverall : DefaultOn, Target?.GetCrystal()));
                 ret.Add((Radius, null));
+                ret.Add((RadiusStoredAsInteger, null));
                 ret.Add((CollectionIndex, null));
             }
 
@@ -550,6 +580,7 @@ namespace Mutagen.Bethesda.Starfield
         new LocationTargetRadius.VersioningBreaks Versioning { get; set; }
         new ALocationTarget Target { get; set; }
         new Single Radius { get; set; }
+        new Boolean RadiusStoredAsInteger { get; set; }
         new UInt32 CollectionIndex { get; set; }
     }
 
@@ -569,6 +600,7 @@ namespace Mutagen.Bethesda.Starfield
         LocationTargetRadius.VersioningBreaks Versioning { get; }
         IALocationTargetGetter Target { get; }
         Single Radius { get; }
+        Boolean RadiusStoredAsInteger { get; }
         UInt32 CollectionIndex { get; }
 
     }
@@ -742,7 +774,8 @@ namespace Mutagen.Bethesda.Starfield
         Versioning = 0,
         Target = 1,
         Radius = 2,
-        CollectionIndex = 3,
+        RadiusStoredAsInteger = 3,
+        CollectionIndex = 4,
     }
     #endregion
 
@@ -753,9 +786,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 4;
+        public const ushort AdditionalFieldCount = 5;
 
-        public const ushort FieldCount = 4;
+        public const ushort FieldCount = 5;
 
         public static readonly Type MaskType = typeof(LocationTargetRadius.Mask<>);
 
@@ -824,6 +857,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Versioning = default(LocationTargetRadius.VersioningBreaks);
             item.Target?.Clear();
             item.Radius = default(Single);
+            item.RadiusStoredAsInteger = default(Boolean);
             item.CollectionIndex = default(UInt32);
         }
         
@@ -882,6 +916,7 @@ namespace Mutagen.Bethesda.Starfield
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include: include);
             ret.Radius = item.Radius.EqualsWithin(rhs.Radius);
+            ret.RadiusStoredAsInteger = item.RadiusStoredAsInteger == rhs.RadiusStoredAsInteger;
             ret.CollectionIndex = item.CollectionIndex == rhs.CollectionIndex;
         }
         
@@ -939,6 +974,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 sb.AppendItem(item.Radius, "Radius");
             }
+            if (printMask?.RadiusStoredAsInteger ?? true)
+            {
+                sb.AppendItem(item.RadiusStoredAsInteger, "RadiusStoredAsInteger");
+            }
             if (printMask?.CollectionIndex ?? true)
             {
                 sb.AppendItem(item.CollectionIndex, "CollectionIndex");
@@ -968,6 +1007,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Radius.EqualsWithin(rhs.Radius)) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)LocationTargetRadius_FieldIndex.RadiusStoredAsInteger) ?? true))
+            {
+                if (lhs.RadiusStoredAsInteger != rhs.RadiusStoredAsInteger) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)LocationTargetRadius_FieldIndex.CollectionIndex) ?? true))
             {
                 if (lhs.CollectionIndex != rhs.CollectionIndex) return false;
@@ -981,6 +1024,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.Versioning);
             hash.Add(item.Target);
             hash.Add(item.Radius);
+            hash.Add(item.RadiusStoredAsInteger);
             hash.Add(item.CollectionIndex);
             return hash.ToHashCode();
         }
@@ -1061,6 +1105,10 @@ namespace Mutagen.Bethesda.Starfield
             if ((copyMask?.GetShouldTranslate((int)LocationTargetRadius_FieldIndex.Radius) ?? true))
             {
                 item.Radius = rhs.Radius;
+            }
+            if ((copyMask?.GetShouldTranslate((int)LocationTargetRadius_FieldIndex.RadiusStoredAsInteger) ?? true))
+            {
+                item.RadiusStoredAsInteger = rhs.RadiusStoredAsInteger;
             }
             if ((copyMask?.GetShouldTranslate((int)LocationTargetRadius_FieldIndex.CollectionIndex) ?? true))
             {
@@ -1200,9 +1248,9 @@ namespace Mutagen.Bethesda.Starfield
             LocationTargetRadiusBinaryWriteTranslation.WriteBinaryTarget(
                 writer: writer,
                 item: item);
-            FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            LocationTargetRadiusBinaryWriteTranslation.WriteBinaryRadius(
                 writer: writer,
-                item: item.Radius);
+                item: item);
             if (whole || !item.Versioning.HasFlag(LocationTargetRadius.VersioningBreaks.Break0))
             {
                 writer.Write(item.CollectionIndex);
@@ -1218,6 +1266,19 @@ namespace Mutagen.Bethesda.Starfield
             ILocationTargetRadiusGetter item)
         {
             WriteBinaryTargetCustom(
+                writer: writer,
+                item: item);
+        }
+
+        public static partial void WriteBinaryRadiusCustom(
+            MutagenWriter writer,
+            ILocationTargetRadiusGetter item);
+
+        public static void WriteBinaryRadius(
+            MutagenWriter writer,
+            ILocationTargetRadiusGetter item)
+        {
+            WriteBinaryRadiusCustom(
                 writer: writer,
                 item: item);
         }
@@ -1258,8 +1319,10 @@ namespace Mutagen.Bethesda.Starfield
                 frame: frame,
                 item: item);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
-            if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "Radius");
-            item.Radius = FloatBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame);
+            if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "Radius");
+            LocationTargetRadiusBinaryCreateTranslation.FillBinaryRadiusCustom(
+                frame: frame,
+                item: item);
             if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
             if (frame.Complete)
             {
@@ -1272,6 +1335,10 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public static partial void FillBinaryTargetCustom(
+            MutagenFrame frame,
+            ILocationTargetRadius item);
+
+        public static partial void FillBinaryRadiusCustom(
             MutagenFrame frame,
             ILocationTargetRadius item);
 
@@ -1340,7 +1407,6 @@ namespace Mutagen.Bethesda.Starfield
         }
 
         public LocationTargetRadius.VersioningBreaks Versioning { get; private set; }
-        public Single Radius => _structData.Slice(0x8, 0x4).Float();
         public UInt32 CollectionIndex => _structData.Length <= 0xC ? default(UInt32) : BinaryPrimitives.ReadUInt32LittleEndian(_structData.Slice(0xC, 0x4));
         partial void CustomFactoryEnd(
             OverlayStream stream,

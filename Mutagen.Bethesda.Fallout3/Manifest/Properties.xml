@@ -1048,7 +1048,7 @@
     <Property name="Model" type="Model" field="Loqui" nullable="true" binary="Normal" subrecords="MODL,MODB,MODT,MODS,MODD" />
     <Property name="Script" type="IFormLinkNullable&lt;IScriptGetter&gt;" field="FormLink" nullable="true" binary="Normal" subrecords="SCRI" />
     <Property name="Destructible" type="Destructible" field="Loqui" nullable="true" binary="Normal" subrecords="DEST,DSTD" />
-    <Property name="MarkerFlags" type="MemorySlice&lt;Byte&gt;" field="ByteArray" nullable="false" binary="Normal" subrecords="MNAM" />
+    <Property name="MarkerFlags" type="Furniture.MarkerFlag" field="Enum" nullable="false" binary="Custom" subrecords="MNAM" reader="MarkerFlags" />
     <Property name="MajorFlags" type="Furniture.MajorFlag" derived="majorFlag" from="MajorRecordFlagsRaw" />
   </Object>
   <Object name="GameSetting" baseClass="Fallout3MajorRecord" objType="Record" abstract="true" recordTypes="GMST" />

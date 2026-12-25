@@ -139,15 +139,7 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
         #endregion
         #region MarkerFlags
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private MemorySlice<Byte> _MarkerFlags = new byte[4];
-        public MemorySlice<Byte> MarkerFlags
-        {
-            get => _MarkerFlags;
-            set => this._MarkerFlags = value;
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte> IFurnitureGetter.MarkerFlags => this.MarkerFlags;
+        public Furniture.MarkerFlag MarkerFlags { get; set; } = default(Furniture.MarkerFlag);
         #endregion
 
         #region To String
@@ -772,7 +764,7 @@ namespace Mutagen.Bethesda.Fallout3
         /// Aspects: IHasDestructible
         /// </summary>
         new Destructible? Destructible { get; set; }
-        new MemorySlice<Byte> MarkerFlags { get; set; }
+        new Furniture.MarkerFlag MarkerFlags { get; set; }
         #region Mutagen
         new Furniture.MajorFlag MajorFlags { get; set; }
         #endregion
@@ -829,7 +821,7 @@ namespace Mutagen.Bethesda.Fallout3
         /// </summary>
         IDestructibleGetter? Destructible { get; }
         #endregion
-        ReadOnlyMemorySlice<Byte> MarkerFlags { get; }
+        Furniture.MarkerFlag MarkerFlags { get; }
 
         #region Mutagen
         Furniture.MajorFlag MajorFlags { get; }
@@ -1124,7 +1116,7 @@ namespace Mutagen.Bethesda.Fallout3
             item.Model = null;
             item.Script.Clear();
             item.Destructible = null;
-            item.MarkerFlags = new byte[4];
+            item.MarkerFlags = default(Furniture.MarkerFlag);
             base.Clear(item);
         }
         
@@ -1229,7 +1221,7 @@ namespace Mutagen.Bethesda.Fallout3
                 rhs.Destructible,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
                 include);
-            ret.MarkerFlags = MemoryExtensions.SequenceEqual(item.MarkerFlags.Span, rhs.MarkerFlags.Span);
+            ret.MarkerFlags = item.MarkerFlags == rhs.MarkerFlags;
             base.FillEqualsMask(item, rhs, ret, include);
         }
         
@@ -1305,7 +1297,7 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if (printMask?.MarkerFlags ?? true)
             {
-                sb.AppendLine($"MarkerFlags => {SpanExt.ToHexString(item.MarkerFlags)}");
+                sb.AppendItem(item.MarkerFlags, "MarkerFlags");
             }
         }
         
@@ -1403,7 +1395,7 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((equalsMask?.GetShouldTranslate((int)Furniture_FieldIndex.MarkerFlags) ?? true))
             {
-                if (!MemoryExtensions.SequenceEqual(lhs.MarkerFlags.Span, rhs.MarkerFlags.Span)) return false;
+                if (lhs.MarkerFlags != rhs.MarkerFlags) return false;
             }
             return true;
         }
@@ -1450,7 +1442,7 @@ namespace Mutagen.Bethesda.Fallout3
             {
                 hash.Add(Destructibleitem);
             }
-            hash.AddBytes(item.MarkerFlags);
+            hash.Add(item.MarkerFlags);
             hash.Add(base.GetHashCode());
             return hash.ToHashCode();
         }
@@ -1719,7 +1711,7 @@ namespace Mutagen.Bethesda.Fallout3
             }
             if ((copyMask?.GetShouldTranslate((int)Furniture_FieldIndex.MarkerFlags) ?? true))
             {
-                item.MarkerFlags = rhs.MarkerFlags.ToArray();
+                item.MarkerFlags = rhs.MarkerFlags;
             }
             DeepCopyInCustom(
                 item: item,
@@ -1940,10 +1932,22 @@ namespace Mutagen.Bethesda.Fallout3
                     writer: writer,
                     translationParams: translationParams);
             }
-            ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
+            FurnitureBinaryWriteTranslation.WriteBinaryMarkerFlags(
                 writer: writer,
-                item: item.MarkerFlags,
-                header: translationParams.ConvertToCustom(RecordTypes.MNAM));
+                item: item);
+        }
+
+        public static partial void WriteBinaryMarkerFlagsCustom(
+            MutagenWriter writer,
+            IFurnitureGetter item);
+
+        public static void WriteBinaryMarkerFlags(
+            MutagenWriter writer,
+            IFurnitureGetter item)
+        {
+            WriteBinaryMarkerFlagsCustom(
+                writer: writer,
+                item: item);
         }
 
         public void Write(
@@ -2063,9 +2067,11 @@ namespace Mutagen.Bethesda.Fallout3
                 }
                 case RecordTypeInts.MNAM:
                 {
-                    if (ValuePositionRecorder.On) ValuePositionRecorder.Field(frame, "MarkerFlags");
-                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
-                    item.MarkerFlags = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: frame.SpawnWithLength(contentLength));
+                    if (ValuePositionRecorder.On) ValuePositionRecorder.HandRead(frame, "MarkerFlags");
+                    FurnitureBinaryCreateTranslation.FillBinaryMarkerFlagsCustom(
+                        frame: frame.SpawnWithLength(frame.MetaData.Constants.SubConstants.HeaderLength + contentLength),
+                        item: item,
+                        lastParsed: lastParsed);
                     if (ValuePositionRecorder.On) ValuePositionRecorder.End(frame);
                     return (int)Furniture_FieldIndex.MarkerFlags;
                 }
@@ -2080,6 +2086,11 @@ namespace Mutagen.Bethesda.Fallout3
                         translationParams: translationParams.WithNoConverter());
             }
         }
+
+        public static partial void FillBinaryMarkerFlagsCustom(
+            MutagenFrame frame,
+            IFurnitureInternal item,
+            PreviousParse lastParsed);
 
     }
 
@@ -2148,8 +2159,12 @@ namespace Mutagen.Bethesda.Fallout3
         #endregion
         public IDestructibleGetter? Destructible { get; private set; }
         #region MarkerFlags
-        private int? _MarkerFlagsLocation;
-        public ReadOnlyMemorySlice<Byte> MarkerFlags => _MarkerFlagsLocation.HasValue ? HeaderTranslation.ExtractSubrecordMemory(_recordData, _MarkerFlagsLocation.Value, _package.MetaData.Constants) : UtilityTranslation.Zeros.Slice(0, 4);
+        partial void MarkerFlagsCustomParse(
+            OverlayStream stream,
+            int finalPos,
+            int offset);
+        public partial Furniture.MarkerFlag GetMarkerFlagsCustom();
+        public Furniture.MarkerFlag MarkerFlags => GetMarkerFlagsCustom();
         #endregion
         partial void CustomFactoryEnd(
             OverlayStream stream,
@@ -2258,7 +2273,10 @@ namespace Mutagen.Bethesda.Fallout3
                 }
                 case RecordTypeInts.MNAM:
                 {
-                    _MarkerFlagsLocation = (stream.Position - offset);
+                    MarkerFlagsCustomParse(
+                        stream: stream,
+                        finalPos: finalPos,
+                        offset: offset);
                     return (int)Furniture_FieldIndex.MarkerFlags;
                 }
                 default:

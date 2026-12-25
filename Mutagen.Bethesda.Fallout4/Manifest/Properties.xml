@@ -2720,7 +2720,7 @@
     <Property name="Flags" type="PackageBranch.Flag" field="Enum" nullable="true" binary="Normal" subrecords="FNAM" />
     <Property name="DataInputIndices" type="ExtendedList&lt;Byte&gt;" field="List" nullable="false" binary="Normal" subrecords="PKC2" />
     <Property name="FlagsOverride" type="PackageFlagsOverride" field="Loqui" nullable="true" binary="Custom" subrecords="PFO2" reader="FlagsOverride" />
-    <Property name="FlagsOverrideUnused" type="PackageFlagsOverride" field="Loqui" nullable="true" binary="NoGeneration" subrecords="PFO2" />
+    <Property name="ParentFlagsOverride" type="PackageFlagsOverride" field="Loqui" nullable="true" binary="NoGeneration" subrecords="PFO2" />
     <Property name="Unknown" type="SliceList&lt;byte&gt;" field="List" nullable="false" binary="Normal" subrecords="PFOR" />
   </Object>
   <Object name="PackageDataBool" baseClass="APackageData" objType="Subrecord" recordTypes="BNAM,PNAM">
