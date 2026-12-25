@@ -187,7 +187,9 @@
         <UInt8 recordType="PKC2" />
       </List>
       <RefDirect name="FlagsOverride" refName="PackageFlagsOverride" binary="Custom" />
-      <RefDirect name="FlagsOverrideUnused" refName="PackageFlagsOverride" binary="NoGeneration" />
+      <!-- A second PFO2 behind the branch's own: the flag override of the Simultaneous branch that ends with this child
+           (03F70E:Fallout4.esm). It was named FlagsOverrideUnused, but it is used -->
+      <RefDirect name="ParentFlagsOverride" refName="PackageFlagsOverride" binary="NoGeneration" />
       <List name="Unknown">
         <ByteArray recordType="PFOR" />
       </List>

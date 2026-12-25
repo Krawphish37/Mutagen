@@ -19,7 +19,7 @@ A package either names a `PackageTemplate` or has a `ProcedureTree`, never both.
 `ProcedureTree` is a flat list: each branch is followed by its children, and `Root.BranchCount` says how many there are.
 
 - When you add or remove a branch, change the `BranchCount` of the branch it belongs to. Mutagen can't tell from the list where a branch ends.
-- The flag override of a `Simultaneous` branch stands behind the last of its children. It is read into `FlagsOverrideUnused` of that child, not into `FlagsOverride` of the branch (`095F46:Skyrim.esm`, `03F70E:Fallout4.esm`). Take it along when you replace the last child or add one behind it.
+- The flag override of a `Simultaneous` branch stands behind the last of its children. It is read into `ParentFlagsOverride` of that child, not into `FlagsOverride` of the branch (`095F46:Skyrim.esm`, `03F70E:Fallout4.esm`). Take it along when you replace the last child or add one behind it.
 
 ## The Second Location (Fallout 3, New Vegas)
 The files hold a package's second location twice, in `Location2` and `DialogueLocation`, always with the same content. The games take the last one. When you change it, set both.
